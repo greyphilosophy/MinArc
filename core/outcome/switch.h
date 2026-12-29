@@ -18,7 +18,7 @@ struct Grid {
         auto &row=rows.back();
         for(int j=0;j<4;j++)row[j].code<false>(f[j],bit);
     }
-    Bits solve(){
+    Bits solve(const vector<array<U,4>>* prices=nullptr){
         // Suffix cost indexed by previous predictor, 4 means no predecessor.
         vector<array<B,5>> path(rows.size());
         array<W,5> next{};
@@ -44,9 +44,11 @@ struct Grid {
         }
         Bits out;
         int p=4;
+        W rules=0,active=0;
         W tags=0,uses[4]={};
         for(size_t t=0;t<rows.size();t++){
             int j=path[t][p];
+            if(prices){U len=prices->at(t)[j];rules+=len;active+=len>1;}
             tags+=tag(p,j);uses[j]++;
             if(p!=4)out.put(j!=p);
             if(j!=p)out.put(j,2);
@@ -58,6 +60,7 @@ struct Grid {
         cerr<<"switch width="<<width<<" bits="<<out.pos<<" tags="<<tags<<" uses=";
         for(auto n:uses)cerr<<n<<' ';
         cerr<<'\n';
+        if(prices)cerr<<"alphabet rules="<<rules<<" active="<<active<<" rows="<<rows.size()<<'\n';
         out.put(0,32);
         return out;
     }
@@ -75,6 +78,9 @@ struct Reader {
             if(j==choice)throw runtime_error("redundant switch");
             choice=j;
         }
+#ifdef MINARC_ALPHA
+        if(alphabet::enabled)alphabet::begin(a.b);
+#endif
         a.lo=0;a.hi=~0u;a.x=a.b.get(32);
     }
     void finish(AC &a){

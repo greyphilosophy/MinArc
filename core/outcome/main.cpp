@@ -38,7 +38,10 @@ static void tables(){
 #include "refine.h"
 #include "adapt.h"
 #include "count.h"
+#define MINARC_ALPHA
+#include "alphabet.h"
 #include "switch.h"
+#include "alpha_grid.h"
 static Params cfg;
 constexpr int mode=7;
 using Terms = array<int16_t,4>;
@@ -178,8 +181,20 @@ template<bool decode> void process(vector<B>& data, AC& ac){
                         +(learner.phase[k]>>12)+(learner.prefix[pre]>>12)):z;
                     memory->prepare(pre,s);
                     int qr=layer.predict(*memory,pre,k,s,mode);
+#ifdef MINARC_ALPHA
+                    if(reader.width && !k && pos%reader.width==0){
+                        alphabet::remaining=min(reader.width,U(data.size()-i));
+                        alphabet::offset=pos;
+                        reader.start(ac);
+                    }
+                    U probability=reader.width?forecasts(qp,layer)[reader.choice]:layer.coded;
+                    if(alphabet::enabled)probability=alphabet::decoder.restrictProb(pos,pre,probability);
+                    if(alphabet::enabled && (probability==0||probability==(1u<<30)))++alphabet::implied;
+                    bit=ac.code<true>(probability);
+#else
                     if(reader.width && !k && pos%reader.width==0)reader.start(ac);
                     bit=ac.code<true>(reader.width?forecasts(qp,layer)[reader.choice]:layer.coded);
+#endif
                     layer.update(bit,qr,mode);
                     memory->update(bit,qp,s);
                 } else bit=ac.code<true>(U(qp)<<14);
@@ -292,7 +307,7 @@ void emit(const vector<int16_t>& v,const vector<B>& src,Params& c,const string& 
 
 // Fit both models once. The adaptive layer uses the same OCM4 predictions,
 // including the actions actually transmitted, without reading future bits.
-static void encode(vector<B> &data, const string &ocm, const string &adaptive, const char *local){
+static void encode(vector<B> &data, const string &ocm, const string &adaptive, const char *local,const char *alpha){
     const U n=data.size()-pad;
     scores.resize(8*n);
     terms.resize(8*n);
@@ -316,6 +331,7 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
     vector<Terms>().swap(terms);
     cfg.g=fit(scores,src);
     emit(scores,src,cfg,ocm);
+    AlphaGrid recursive;
     vector<Grid> grids;
     AC calibrated[2];
     bool audit=local && getenv("MINARC_SWITCH_COSTS");
@@ -339,6 +355,7 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
             stream.code<false>(layer.coded,bit);
             auto f=forecasts(qp,layer);
             for(auto &g:grids)g.add(i,k,f,bit);
+            if(alpha)recursive.add(i,k,f,bit,src,grids.back());
             if(audit)for(int j=0;j<2;j++)calibrated[j].code<false>(f[2+j],bit);
             layer.update(bit,qr,mode);
             memory->update(bit,qp,s);
@@ -356,6 +373,14 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
     out.write((char*)stream.b.v.data(),stream.b.v.size());
     out.close();
     if(!out) throw runtime_error("adaptive write failed");
+    if(alpha){
+        auto b=recursive.grid.solve(&recursive.prices);
+        ofstream file(alpha,ios::binary);
+        file.write("OCRA",4);wr(file,n);wr(file,crc32(0,src.data(),n));
+        cfg.write(file);file.put(options);file.put(std::size(widths)-1);
+        file.write((char*)b.v.data(),b.v.size());file.close();
+        if(!file)throw runtime_error("alphabet write failed");
+    }
     if(local){
         if(audit){
             for(auto &a:calibrated)a.finish();
@@ -376,7 +401,7 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
 }
 
 int main(int argc,char **argv) try {
-    if(argc!=3 && argc!=5 && argc!=6) return 2;
+    if(argc!=3 && argc!=5 && argc!=6 && argc!=7) return 2;
     ifstream in(argv[2],ios::binary|ios::ate);
     if(!in || in.tellg()<=0 || in.tellg()>block+1) return 2;
     U size=in.tellg();
@@ -386,13 +411,14 @@ int main(int argc,char **argv) try {
         if(size>block) return 2;
         vector<B> data(pad+size);
         if(!in.read((char*)data.data()+pad,size)) return 2;
-        encode(data,argv[3],argv[4],argc==6?argv[5]:nullptr);
+        encode(data,argv[3],argv[4],argc>=6?argv[5]:nullptr,argc==7?argv[6]:nullptr);
         return 0;
     }
     if(argc!=3 || string(argv[1])!="decode") return 2;
     char sig[4];
     if(!in.read(sig,4)) return 2;
-    bool local=!memcmp(sig,"OCSW",4);
+    alphabet::enabled=!memcmp(sig,"OCRA",4);
+    bool local=alphabet::enabled||!memcmp(sig,"OCSW",4);
     bool adaptive=local || !memcmp(sig,"OC5A",4);
     if(!adaptive && memcmp(sig,"OCM4",4)) return 2;
     U n=rd(in),crc=rd(in);
@@ -408,6 +434,7 @@ int main(int argc,char **argv) try {
         U id=in.get();
         if(id>=std::size(widths))return 2;
         reader.width=widths[id];
+        if(alphabet::enabled&&reader.width!=alphabet::spanBytes)return 2;
     }
     if(!in || in.tellg()>size-5) return 2;
     U bytes=size-U(in.tellg());
@@ -417,6 +444,8 @@ int main(int argc,char **argv) try {
     if(!in.read((char*)ac.b.v.data(),bytes)) return 2;
     if(!local)ac.x=ac.b.get(32);
     process<true>(data,ac);
+    if(alphabet::enabled&&alphabet::trace)
+        cerr<<"implied "<<alphabet::implied<<" end "<<ac.b.pos-30<<'\n';
     if(local)reader.finish(ac);else ac.check_end();
     if(crc32(0,data.data()+pad,n)!=crc) return 2;
     cout.write((char*)data.data()+pad,n);

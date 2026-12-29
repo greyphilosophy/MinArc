@@ -17,6 +17,9 @@ lean -DwarningAsError=true -o "$build/proofs/Witness.olean" proofs/Witness.lean
 lean -DwarningAsError=true proofs/WitnessTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Splice.olean" proofs/Splice.lean
 lean -DwarningAsError=true proofs/SpliceTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Alphabet.olean" proofs/Alphabet.lean
+lean -DwarningAsError=true proofs/AlphabetTests.lean
+lean -DwarningAsError=true proofs/AlphabetReplay.lean
 lean -DwarningAsError=true proofs/SpliceReplay.lean
 python3 -m unittest optimization.test_splice
 lean -DwarningAsError=true -o "$build/proofs/Primitives.olean" proofs/Primitives.lean

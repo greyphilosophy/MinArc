@@ -23,6 +23,12 @@ def decoder():
         if name=='switch.h':
             src=src[:src.index('struct Grid')]+src[src.index('struct Reader'):]
         main=main.replace('#include "'+name+'"',src)
+    # Keep the original OCSW-only source identical, without optional OCRA code.
+    import re
+    main=main.replace('#define MINARC_ALPHA\n#include "alphabet.h"\n','')
+    main=main.replace('#include "alpha_grid.h"\n','')
+    main=re.sub(r'#ifdef MINARC_ALPHA\n([^#]*)#else\n([^#]*)#endif\n', r'\2',main)
+    main=re.sub(r'#ifdef MINARC_ALPHA\n[^#]*#endif\n','',main)
     main=main.replace('#include <zlib.h>','')
     return '/*\n'+(ROOT/'LICENSE').read_text()+'*/\n'+main+r"""
 int main(int argc,char**argv)try{

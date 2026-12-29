@@ -95,3 +95,10 @@ cmp README.md whole.md
 ```
 
 For a fair comparison, report the framing difference separately. Below the default chunk size, ordinary modeled inputs already get a single fit. Larger mixed inputs may benefit from resets, while repeated structure across boundaries may favor a shared model.
+
+## Recursive alphabets
+
+`python3 minarc.py compress input output.min --alphabets` enables the
+universal bank and an additional arithmetic coding candidate. It can emit
+MNA9 when the new packet wins. Decompression detects the format automatically.
+See [the grammar, proofs and Calgary benchmark](proofs/ALPHABET.md).
