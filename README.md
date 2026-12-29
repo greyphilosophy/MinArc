@@ -10,6 +10,10 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
+[Target families](proofs/TARGETS.md) adds `--targets` to General. It searches
+for low-cost sets and reversible routes into them. A winning target member
+requires MNA9.
+
 [Transform search and optimality gaps](proofs/FRONTIER.md) adds `--frontier 2`
 to compare reversible descriptions through depth two. The CLI reports a
 lower bound and actual archive size. A new winning member requires MNA7.
