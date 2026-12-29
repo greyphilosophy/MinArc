@@ -10,6 +10,11 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
+[Transform search and optimality gaps](proofs/FRONTIER.md) adds `--frontier 2`
+to compare reversible descriptions through depth two. The CLI reports a
+lower bound and actual archive size. A new winning member requires MNA7.
+The page audit can also check if a particular representation is reachable.
+
 [Reconstruction plans](proofs/RECONSTRUCTION.md) adds `--reconstruct` to General.
 It compares adaptive recurrences and dependency-checked block schedules against
 the current encoder. Only a strictly smaller winning member requires MNA6.

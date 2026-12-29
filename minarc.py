@@ -17,7 +17,7 @@ HEADER = struct.Struct("<4sQI32s")
 FRAME = struct.Struct("<II32s")
 MAGIC = b"MNA1"
 MIB = 1<<20
-BANK_FLAG = 1<<31  # MNA6 only, any stored member needs persistent history
+BANK_FLAG = 1<<31  # MNA6 and MNA7, any stored member needs persistent history
 
 def digest(path):
     with path.open("rb") as f:
@@ -80,8 +80,15 @@ def read_outcome(data,temp):
         run("outcomes",["decode",packet],root,raw)
         return raw.read_bytes()
 
-def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False):
+def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
+         frontier_depth=None,frontier_limit=None):
     magic=MAGIC
+    transform_used=False
+    if frontier_depth is not None:
+        from optimization import frontier
+        bounds=frontier.ledger(frontier_depth,frontier_limit,HEADER.size)
+        if stats is not None:
+            stats['frontier']=bounds
     graph_used=False
     bank_used=False
     metrics=None
@@ -154,14 +161,19 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     graph_used=True
                     metrics['wins']+=1
                     buf=graph
+            if frontier_depth is not None:
+                selected=frontier.choose(data,buf,bounds,FRAME.size)
+                if len(selected)<len(buf):
+                    transform_used=True
+                    buf=selected
             if bank and buf[0] in TAGS:
                 bank_used=True
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
         dst.seek(0)
-        if graph_used:
-            magic=b"MNA6"
+        if graph_used or transform_used:
+            magic=b"MNA7" if transform_used else b"MNA6"
             if bank_used:
                 chunk |= BANK_FLAG
         dst.write(HEADER.pack(magic,total,chunk,sha.digest()))
@@ -179,7 +191,7 @@ def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
-        if magic not in (MAGIC,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6"):
+        if magic not in (MAGIC,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -189,7 +201,7 @@ def recover(src,out,temp,cache):
         check(len(head)==HEADER.size,"short header")
         _,size,chunk,expected=HEADER.unpack(head)
         needs_bank=magic in (b"MNA3",b"MNA4",b"MNA5")
-        if magic==b"MNA6":
+        if magic in (b"MNA6",b"MNA7"):
             needs_bank=bool(chunk & BANK_FLAG)
             chunk &= ~BANK_FLAG
         check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
@@ -204,25 +216,28 @@ def recover(src,out,temp,cache):
                 check(n==min(chunk,remaining) and 1<=m<=n+1,"bad frame dimensions")
                 data=f.read(m)
                 check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
-                if magic==b"MNA6" and data[0] in TAGS:
+                if magic in (b"MNA6",b"MNA7") and data[0] in TAGS:
                     check(needs_bank,"missing bank flag")
                 carried=bank is not None and data[0] in TAGS
                 if carried:
                     restored=bank.decode(data,n)
                 elif data[:1]==b'\0':
                     restored=data[1:]
-                elif magic==b"MNA6" and data[:1]==b'G':
+                elif magic==b"MNA7" and data[:1]==b'V':
+                    from optimization.transforms import decode as read_transform
+                    restored=read_transform(data,n)
+                elif magic in (b"MNA6",b"MNA7") and data[:1]==b'G':
                     from optimization.graph_codec import decode as read_graph
                     restored=read_graph(data,n)
                 elif data[:1]==b'R':
                     check(m==2,"invalid repeat")
                     restored=data[1:]*n
-                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6") and data[:1] in (b'T',b'E'):
+                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7") and data[:1] in (b'T',b'E'):
                     from template_codec import decode, adaptive
                     restored=(decode(data[1:],n) if data[:1]==b'T'
                               else adaptive(data[1:],n,'decode'))
-                elif ((magic in (b"MNA4",b"MNA5",b"MNA6") and data[:4] in (b'OCM4',b'OC5A'))
-                      or (magic in (b"MNA5",b"MNA6") and data[:4]==b'OCSW')):
+                elif ((magic in (b"MNA4",b"MNA5",b"MNA6",b"MNA7") and data[:4] in (b'OCM4',b'OC5A'))
+                      or (magic in (b"MNA5",b"MNA6",b"MNA7") and data[:4]==b'OCSW')):
                     check(m>=31 and int.from_bytes(data[4:8],"little")==n,"invalid outcome header")
                     restored=read_outcome(data,temp)
                 else:
@@ -255,6 +270,10 @@ def main():
         if SLIM:
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
+            p.add_argument("--frontier",type=int,choices=range(4),metavar="0..3",
+                           help="compare bounded transform programs of at most this depth (may emit MNA7)")
+            p.add_argument("--frontier-limit",type=int,metavar="N",
+                           help="cap full transform evaluations per 4096-byte page, identity free")
             p.add_argument("--reconstruct",action="store_true",
                            help="compare exact page plans and segmented recurrences (may emit MNA6)")
             p.add_argument("--bank",action="store_true",
@@ -273,6 +292,9 @@ def main():
         p.add_argument("--cache",type=Path)
         p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
     args=parser.parse_args()
+    if getattr(args,"frontier_limit",None) is not None:
+        check(args.frontier is not None and args.frontier_limit>=0,
+              "--frontier-limit needs --frontier and a nonnegative value")
     os.environ["OMP_NUM_THREADS"]=str(args.threads)
     os.environ["OMP_STACKSIZE"]="32M"
     src=args.source.resolve(strict=True)
@@ -302,11 +324,15 @@ def main():
             check(digest(out)==EXPANDED,"expanded cache checksum failed")
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
-            fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct)
+            fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
+                     args.frontier,args.frontier_limit)
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
                     output_bytes=out.stat().st_size,output_sha256=digest(out))
+        if 'frontier' in stats:
+            report['frontier']=stats.pop('frontier')
+            check(report['frontier']['upper']==report['output_bytes'],"frontier price mismatch")
         if 'reconstruction' in stats:
             report['reconstruction']=stats.pop('reconstruction')
         if stats:
