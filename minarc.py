@@ -14,6 +14,7 @@ EXPANDED = "12421feeb8149ae768597a80c258c5fc75a9e8e0d96d1fe573163d210c9dff27"
 HEADER = struct.Struct("<4sQI32s")
 FRAME = struct.Struct("<II32s")
 MAGIC = b"MNA1"
+VARIABLE = b"MNA2"
 MIB = 1<<20
 
 def digest(path):
@@ -93,16 +94,20 @@ def uncode(src,temp,out,cache=()):
 def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
-        if head[:4]!=MAGIC:
+        variable=head[:4]==VARIABLE
+        if not variable and head[:4]!=MAGIC:
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
-                  "expected MNA1 or the exact enwik9 reference archive")
+                  "expected MNA1, MNA2 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
             check(out.stat().st_size==10**9 and digest(out)==RAW,"enwik9 verification failed")
             return "enwik9 FJX2"
         check(not cache,"--cache requires the enwik9 reference archive")
         check(len(head)==HEADER.size,"short header")
         _,size,chunk,expected=HEADER.unpack(head)
-        check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
+        if variable:
+            check(1<=chunk<=1024*MIB,"invalid span limit")
+        else:
+            check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
         sha=hashlib.sha256()
         with out.open("wb") as dst:
             remaining=size
@@ -110,7 +115,8 @@ def recover(src,out,temp,cache):
                 raw=f.read(FRAME.size)
                 check(len(raw)==FRAME.size,"truncated frame")
                 n,m,key=FRAME.unpack(raw)
-                check(n==min(chunk,remaining) and 1<=m<=n+1,"bad frame dimensions")
+                valid=0<n<=min(chunk,remaining) if variable else n==min(chunk,remaining)
+                check(valid and 1<=m<=n+1,"bad frame dimensions")
                 data=f.read(m)
                 check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
                 if data[:1]==b'\0':
@@ -130,7 +136,7 @@ def recover(src,out,temp,cache):
                 remaining-=n
             check(not f.read(1),"trailing data")
             check(sha.digest()==expected,"output checksum failed")
-    return "MNA1"
+    return "MNA2" if variable else "MNA1"
 
 def main():
     start=time.monotonic()

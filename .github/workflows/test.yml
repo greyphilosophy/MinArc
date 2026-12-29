@@ -12,3 +12,10 @@ jobs:
           persist-credentials: false
       - run: bash core/build.sh
       - run: python3 selftest.py
+      - name: Install pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+      - run: lean proofs/Optimal.lean
+      - run: python3 test_optimal.py
