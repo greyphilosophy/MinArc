@@ -10,7 +10,7 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
-[MinArc V1](proofs/LANGUAGE.md) is a separate Lean specification of a bytecode language and an exact reference encoder. Its shortest-program guarantee is relative to that language. It does not change the Python CLI or certify Flex Joint 2.
+[MinArc V1](proofs/LANGUAGE.md) is a separate Lean specification of a bytecode language and an exact reference encoder. [V2](proofs/ADAPTIVE.md) adds adaptive context mixing while preserving every successful V1 program. The shortest-program guarantees apply within each language. These proofs do not certify the Python CLI or Flex Joint 2.
 
 ## Quick start
 
