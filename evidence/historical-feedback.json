@@ -1,0 +1,29 @@
+{
+  "raw_sha256": "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc",
+  "bytes": 1000000000,
+  "rows": {
+    "original": {
+      "tree": 13572498,
+      "payload": 155037715,
+      "framing": 567,
+      "total": 168610780,
+      "sha256": "e662221ac23539659fa6ef86ea3cf96d2b04bd99c1e75428b665f49996a7da8e"
+    },
+    "proposal": {
+      "tree": 12294053,
+      "payload": 155464598,
+      "framing": 567,
+      "total": 167759218,
+      "sha256": "f7cf3051c39634b110ba698655477088dc6ed146944e23e8ac631176afdfdf88"
+    },
+    "selected": {
+      "tree": 12373714,
+      "payload": 155091009,
+      "framing": 567,
+      "total": 167465290,
+      "sha256": "09221ab351aa6ca914654563a9d575b9f24b41fec189e41151db75adbc2ed3ae"
+    }
+  },
+  "winner": "selected",
+  "verified": true
+}

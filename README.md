@@ -1,2 +1,70 @@
 # MinArc
-Experimental universal lossless compression using Minimum Description Length, context trees and Flex Joint 2 adaptive prediction.
+
+MinArc is an experimental lossless compressor for arbitrary byte streams. Its goal is universal compression. Give it a file without telling it the format, and let it learn which patterns are worth describing. The decoder needs only the archive and the software.
+
+The starting point is **MinArc General 1.0-rc1**. It applies Jorma Rissanen’s Minimum Description Length (MDL) principle by charging each candidate for both its model and the data encoded with that model. A predictor that saves 100 bytes but costs 120 bytes to describe loses. See [research and credits](RESEARCH.md) for PTP-MDL and other foundations.
+
+Universality is a research goal. No lossless compressor can shrink every input, and MinArc has no proven asymptotic guarantee. For incompressible data it can store the original bytes plus framing.
+
+**Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
+
+## Quick start
+
+Build from source on little-endian x86-64 Linux with Python 3.11+, GNU C++17, OpenMP and zlib headers. On Ubuntu install `g++`, `zlib1g-dev` and a suitable `python3`. Keep assertions enabled.
+
+```bash
+bash core/build.sh
+python3 selftest.py
+python3 minarc.py compress README.md sample.min
+python3 minarc.py test sample.min
+python3 minarc.py decompress sample.min recovered.md
+cmp README.md recovered.md
+```
+
+Choose new destination names. The CLI refuses overwrites, including links. It stages results beside the destination and publishes by hard link, so use a local filesystem with hard-link support. Archives contain file contents only. They omit paths, permissions and timestamps. Digest and CRC checks help catch accidental damage.
+
+Use `-j 1` through `-j 16` to set the OpenMP thread limit for the job. The default is four. Multiple threads primarily help on multi-region operations. `--chunk-mib 1` through `--chunk-mib 64` controls ordinary compression with a default of eight. Small chunks bound the fitting cost and can weaken compression by resetting history more often. Keep space for the output and temporary data. The test command decodes to a temporary file before discarding it. The CLI emits a JSON receipt with sizes, output digest, whole-process CPU seconds including children, elapsed seconds and peak individual RSS in KiB. Use `MINARC_VERBOSE=1` for native logs.
+
+## How General chooses
+
+The core uses the Flex Joint 2 optimizer. It fits a dyadic probability tree on bit history with time splits, measures the model transmission cost, and can reprice and splice competing fits. It evaluates explicit, MS5 and Aspen tree encodings, fixed and adaptive payloads, per-stream mixing, and extended predictors on the chosen tree. The extension adds multiple matches, interrupted-match and word hints, and eight adaptive context predictors. The winning candidate must pay for its model, payload, framing and stream endings. Search is finite. There is no global optimality claim.
+
+The wrapper stores a single repeat byte for long constant chunks, stores tiny inputs or unprofitable members literally, and can fall back to literal storage on an oversized fit queue. A typical nontrivial fit uses hundreds of MiB. The 8 MiB default limits a bit-position queue to 512 MiB before other structures. Allow several GiB for larger workloads. Compression can be slow on highly repetitive data with deep trees.
+
+General can restore General and Slim MNA1 archives and the exact historical enwik9 FlexFeedback archive. It does not use the fitted enwik9 preset to encode. The historical Joint 2 archive was fit globally. Its 168,610,780-byte result does not predict the size obtained with independent MNA1 chunks. The native research reader under core also understands trusted legacy PT02, MS05, MR03 and FJ family streams. Legacy literal streams lack integrity checks, so use the public CLI for new files.
+
+## Tests and measurements
+
+See [historical results](RESULTS.md) for paired CPU, size and memory measurements. The evidence directory separates release-candidate runs from earlier full-corpus records. Run `python3 benchmark.py /path/to/enwik9 > my-run.jsonl` for the seven-file comparison for this edition. It reads the local Bash executable for one sample. The results are not directly comparable if sample hashes differ.
+
+## Ordinary archive format
+
+MNA1 uses little-endian integers. The 48-byte header contains four magic bytes, uint64 source length, uint32 maximum chunk bytes and the 32-byte SHA-256 of the source. Each chunk uses uint32 uncompressed length, uint32 stored length, the 32-byte digest of its stored member, then the member. A member is a zero byte followed by literal data, ASCII R followed by one repeated byte, or a native MinArc packet. A literal chunk therefore adds 41 bytes beyond its data and the shared file header. Empty files contain the header only. The exact FJX2 reference remains in its original format. These formats have no implied compatibility with the unrelated MAR1 reader.
+
+## Research priorities
+
+1. Compare fixed chunks with variable boundaries on mixed files. Charge for boundary metadata and lost history.
+2. Test sharing models across chunks. Count every byte the decoder needs and measure peak memory.
+3. Reduce the cost of trying multiple predictors. Report encode and decode CPU separately alongside total archive size.
+4. Define a source class and study redundancy as input size grows. Keep empirical results separate from proofs.
+
+[Contributions](CONTRIBUTING.md) are welcome. This repository contains General only. Slim and earlier enwik9 experiments appear in the historical measurements for comparison.
+
+## License
+
+[MIT](LICENSE). External libraries retain their own licenses.
+
+## Whole-file Flex Joint 2 experiment
+
+To test whether a shared model beats independent chunks, use the native optimizer directly after building. It considers one fit over the file, with separate payload regions of up to 64 MiB. The fitter accepts up to 1 GiB of input and can fall back to literal storage if a history queue exceeds 125 million entries. Larger inputs bypass fitting. Memory use can greatly exceed input size.
+
+Run in a fresh directory containing the checkout files. The raw packet lacks the MNA1 wrapper and its SHA-256 checks. Use only trusted local data and verify recovery with the native reader.
+
+```bash
+set -C
+python3 core/pack.py README.md whole.fj
+OMP_NUM_THREADS=4 core/restore whole.fj > whole.md
+cmp README.md whole.md
+```
+
+For a fair comparison, report the framing difference separately. Below the default chunk size, ordinary modeled inputs already get a single fit. Larger mixed inputs may benefit from resets, while repeated structure across boundaries may favor a shared model.

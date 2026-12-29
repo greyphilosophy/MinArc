@@ -1,0 +1,10 @@
+/core/fit
+/core/mix
+/core/payload
+/core/restore
+/core/run
+/core/tree
+__pycache__/
+*.min
+/enwik9
+/recovered.md

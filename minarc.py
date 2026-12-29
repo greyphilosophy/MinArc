@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""MinArc release candidate 1. Single-file CLI for trusted local data."""
+import argparse, hashlib, json, os, resource, struct, subprocess, sys, tempfile, time
+from pathlib import Path
+
+SLIM = False
+EDITION = "Slim" if SLIM else "General"
+ROOT = Path(__file__).resolve().parent
+CORE = ROOT / "core"
+RAW = "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc"
+REFERENCE = "09221ab351aa6ca914654563a9d575b9f24b41fec189e41151db75adbc2ed3ae"
+TREE = "2b826bbeb40bdf0fa571d2f285ed287f4c6be441cbf54d8015614441f46f3ac8"
+EXPANDED = "12421feeb8149ae768597a80c258c5fc75a9e8e0d96d1fe573163d210c9dff27"
+HEADER = struct.Struct("<4sQI32s")
+FRAME = struct.Struct("<II32s")
+MAGIC = b"MNA1"
+MIB = 1<<20
+
+def digest(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f,"sha256").hexdigest()
+
+def check(value, msg):
+    if not value:
+        raise ValueError(msg)
+
+def run(exe, args, cwd, dest=None, stdin=None):
+    env = dict(os.environ)
+    for name in ("CHECKPOINT", "SAVE_REGIONS", "MINARC_AUDIT", "OMP_THREAD_LIMIT"):
+        env.pop(name,None)
+    command = [CORE / exe, *args]
+    if exe.endswith(".py"):
+        command.insert(0,sys.executable)
+    with open(stdin or os.devnull,"rb") as fin, open(dest or os.devnull,"wb") as fout:
+        r = subprocess.run(command, cwd=cwd, env=env, stdin=fin, stdout=fout, stderr=subprocess.PIPE)
+    if r.returncode and not (exe=="fit" and r.returncode==75):
+        raise RuntimeError(f"{exe} exited {r.returncode}  "+r.stderr[-700:].decode(errors="replace"))
+    if os.getenv("MINARC_VERBOSE"):
+        sys.stderr.buffer.write(r.stderr)
+    return r.returncode
+
+def member(data, temp):
+    if len(data) <= 80:
+        return b'\0'+data
+    if data.count(data[:1])==len(data):
+        return b'R'+data[:1]
+    src, out = temp/"raw", temp/"packet"
+    src.write_bytes(data)
+    if SLIM:
+        tree = temp/"tree"
+        if run("fit",[src,"1","1",tree],temp,stdin=CORE/"costs")==75:
+            return b'\0'+data
+        run("slim",["fit",src,tree],temp,out)
+    else:
+        run("pack.py",[src,out],temp)
+    if out.stat().st_size >= len(data)+1:
+        return b'\0'+data
+    return out.read_bytes()
+
+def pack(src,out,temp,chunk,cache):
+    size=src.stat().st_size
+    if SLIM and size==10**9 and digest(src)==RAW:
+        tree=CORE/"enwik9.asp"
+        check(digest(tree)==TREE,"incorrect enwik9 model")
+        run("slim",["fixed",src,tree,*cache],temp,out)
+        check(digest(out)==REFERENCE,"fixed encoder does not match reference")
+        return "enwik9 FJX2"
+    check(not cache,"--cache requires unmodified enwik9")
+    sha=hashlib.sha256()
+    total=0
+    with src.open("rb") as f, out.open("wb") as dst:
+        dst.write(bytes(HEADER.size))
+        while data:=f.read(chunk):
+            sha.update(data)
+            total+=len(data)
+            with tempfile.TemporaryDirectory(dir=temp) as td:
+                buf=member(data,Path(td))
+            dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
+            dst.write(buf)
+        check(total==size,"input size changed")
+        dst.seek(0)
+        dst.write(HEADER.pack(MAGIC,total,chunk,sha.digest()))
+    return "MNA1"
+
+def uncode(src,temp,out,cache=()):
+    if SLIM:
+        with src.open("rb") as f:
+            check(f.read(4) in (b"FJX0",b"FJX2"),"this member requires MinArc General")
+        run("slim",["decode",src,*cache],temp,out)
+    else:
+        run("restore",[src],temp,out)
+
+def recover(src,out,temp,cache):
+    with src.open("rb") as f:
+        head=f.read(HEADER.size)
+        if head[:4]!=MAGIC:
+            check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
+                  "expected MNA1 or the exact enwik9 reference archive")
+            uncode(src,temp,out,cache)
+            check(out.stat().st_size==10**9 and digest(out)==RAW,"enwik9 verification failed")
+            return "enwik9 FJX2"
+        check(not cache,"--cache requires the enwik9 reference archive")
+        check(len(head)==HEADER.size,"short header")
+        _,size,chunk,expected=HEADER.unpack(head)
+        check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
+        sha=hashlib.sha256()
+        with out.open("wb") as dst:
+            remaining=size
+            while remaining:
+                raw=f.read(FRAME.size)
+                check(len(raw)==FRAME.size,"truncated frame")
+                n,m,key=FRAME.unpack(raw)
+                check(n==min(chunk,remaining) and 1<=m<=n+1,"bad frame dimensions")
+                data=f.read(m)
+                check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
+                if data[:1]==b'\0':
+                    restored=data[1:]
+                elif data[:1]==b'R':
+                    check(m==2,"invalid repeat")
+                    restored=data[1:]*n
+                else:
+                    check(m>=12 and int.from_bytes(data[4:8],"little")==n,"invalid model header")
+                    packet,raw=temp/"packet",temp/"raw"
+                    packet.write_bytes(data)
+                    uncode(packet,temp,raw)
+                    restored=raw.read_bytes()
+                check(len(restored)==n,"wrong member length")
+                sha.update(restored)
+                dst.write(restored)
+                remaining-=n
+            check(not f.read(1),"trailing data")
+            check(sha.digest()==expected,"output checksum failed")
+    return "MNA1"
+
+def main():
+    start=time.monotonic()
+    parser=argparse.ArgumentParser(description=f"MinArc {EDITION} • local, trusted files")
+    parser.add_argument("--version",action="version",version=f"MinArc {EDITION} 1.0-rc1")
+    commands=parser.add_subparsers(dest="mode",required=True)
+    for name in ("compress","decompress","test"):
+        p=commands.add_parser(name)
+        p.add_argument("source",type=Path)
+        if name!="test":
+            p.add_argument("destination",type=Path)
+        p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
+        if SLIM:
+            p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
+        if name=="compress":
+            p.add_argument("--chunk-mib",type=int,default=8,choices=range(1,65),metavar="1..64",
+                           help="MNA1 member size, default 8 MiB")
+    if SLIM:
+        p=commands.add_parser("prepare",help="expand the optional enwik9 cache once")
+        p.add_argument("destination",type=Path)
+        p.set_defaults(source=CORE/"enwik9.asp",threads=1)
+        p=commands.add_parser("probe",help="compare the first 128 KiB of every region in both directions")
+        p.add_argument("source",type=Path,help="enwik9 reference .min")
+        p.add_argument("original",type=Path,help="original enwik9")
+        p.add_argument("--cache",type=Path)
+        p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
+    args=parser.parse_args()
+    os.environ["OMP_NUM_THREADS"]=str(args.threads)
+    os.environ["OMP_STACKSIZE"]="32M"
+    src=args.source.resolve(strict=True)
+    check(src.is_file(),"expected a regular input file")
+    cache=[]
+    if getattr(args,"cache",None):
+        entry=args.cache.resolve(strict=True)
+        check(entry.is_file() and entry.stat().st_size==21689868 and digest(entry)==EXPANDED,"wrong cache")
+        cache=["--cache",entry]
+    target=args.destination.absolute() if hasattr(args,"destination") else None
+    if target:
+        check(not os.path.lexists(target),"destination exists")
+    with tempfile.TemporaryDirectory(dir=target.parent if target else None) as td:
+        temp=Path(td).resolve()
+        out=temp/"result"
+        if args.mode=="probe":
+            source=args.original.resolve(strict=True)
+            check(digest(src)==REFERENCE and digest(source)==RAW,"wrong reference or original")
+            run("slim",["probe",src,source,"131072",*cache],temp)
+            print(json.dumps(dict(regions=15,matched_prefix_bytes=15*131072,
+                                  wall_s=round(time.monotonic()-start,4))))
+            return
+        if args.mode=="prepare":
+            check(digest(src)==TREE,"incorrect enwik9 model")
+            run("slim",["prepare",src],temp,out)
+            check(digest(out)==EXPANDED,"expanded cache checksum failed")
+            fmt="enwik9 expanded tree"
+        elif args.mode=="compress":
+            fmt=pack(src,out,temp,args.chunk_mib*MIB,cache)
+        else:
+            fmt=recover(src,out,temp,cache)
+        report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
+                    output_bytes=out.stat().st_size,output_sha256=digest(out))
+        if target:
+            os.link(out,target)
+    parent,child=[resource.getrusage(who) for who in (resource.RUSAGE_SELF,resource.RUSAGE_CHILDREN)]
+    report.update(wall_s=round(time.monotonic()-start,4),
+                  cpu_s=round(sum(a.ru_utime+a.ru_stime for a in (parent,child)),4),
+                  peak_process_KiB=max(parent.ru_maxrss,child.ru_maxrss))
+    print(json.dumps(report))
+
+if __name__=="__main__":
+    try:
+        main()
+    except (OSError,ValueError,RuntimeError) as e:
+        sys.exit(f"MinArc {EDITION} • {e}")
