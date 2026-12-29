@@ -24,7 +24,7 @@ The tally and gaps are keyed by preceding byte and partial byte, with a separate
 
 The decoder starts fresh at the file boundary. After decoding a legacy packet it feeds the recovered bytes through the same bank without consuming an arithmetic stream. Chunks therefore require sequential reconstruction. Changing chunk size can change choices. The encoder holds six candidate streams per chunk, and large chunks can require substantial memory. The implementation assumes trusted data.
 
-The compression report lists framed totals in tag order under `bank.path_bytes`. The seventh entry of `bank.wins` counts prior-mode wins. `bank.prior_bytes` prices the same input with the same chunk boundaries under the previous residual search. No histories, diagnostic counters or probability tables are transmitted.
+The compression report lists framed totals in tag order under `bank.path_bytes`. The final entry of `bank.wins` counts prior-mode wins. See [the extension](OUTCOME.md) for the two additional paths and MNA4 framing. `bank.prior_bytes` prices the same input with the same chunk boundaries under the previous residual search. No histories, diagnostic counters or probability tables are transmitted.
 
 ## What is optimal?
 

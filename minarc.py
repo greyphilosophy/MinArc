@@ -59,6 +59,23 @@ def member(data, temp):
         return b'\0'+data
     return out.read_bytes()
 
+def outcomes(data, temp):
+    """Two complete packets from one causal OCM4 fit."""
+    with tempfile.TemporaryDirectory(dir=temp) as td:
+        root=Path(td)
+        src,ocm,adaptive=(root/file for file in ("input","ocm4","adaptive5"))
+        src.write_bytes(data)
+        run("outcomes",["encode",src,ocm,adaptive],root)
+        return ocm.read_bytes(),adaptive.read_bytes()
+
+def read_outcome(data,temp):
+    with tempfile.TemporaryDirectory(dir=temp) as td:
+        root=Path(td)
+        packet,raw=root/"packet",root/"raw"
+        packet.write_bytes(data)
+        run("outcomes",["decode",packet],root,raw)
+        return raw.read_bytes()
+
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None):
     magic=MAGIC
     size=src.stat().st_size
@@ -74,8 +91,10 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None):
     with src.open("rb") as f, out.open("wb") as dst, ExitStack() as stack:
         bank=stack.enter_context(Bank()) if use_bank else None
         if bank and stats is not None:
-            stats.update(prior_bytes=HEADER.size, path_bytes=[HEADER.size]*len(TAGS),
-                         wins=[0]*(len(TAGS)+1))
+            stats.update(prior_bytes=HEADER.size, previous_bank_bytes=HEADER.size,
+                         paths=["carry","depth1","depth2","tally","recent","lifetime",
+                                "ocm4","adaptive5"],
+                         path_bytes=[HEADER.size]*(len(TAGS)+2), wins=[0]*(len(TAGS)+3))
         dst.write(bytes(HEADER.size))
         while data:=f.read(chunk):
             sha.update(data)
@@ -91,15 +110,24 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None):
                     buf=selected
             if bank:
                 candidate,sizes=bank.encode(data)
+                ocm,adaptive=outcomes(data,temp)
+                # Old packets win ties. The native magic already identifies
+                # each new path. No separate selector or history is sent.
+                choices=(buf,candidate,ocm,adaptive)
+                choice=min(range(4), key=lambda j:len(choices[j]))
                 if stats is not None:
                     stats['prior_bytes']+=FRAME.size+len(buf)
-                    for j,cost in enumerate(sizes):
+                    stats['previous_bank_bytes']+=FRAME.size+min(len(buf),len(candidate))
+                    costs=(*sizes,len(ocm),len(adaptive))
+                    for j,cost in enumerate(costs):
                         stats['path_bytes'][j]+=FRAME.size+cost
-                    winner=candidate[0]-128 if len(candidate)<len(buf) else len(TAGS)
+                    winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1)[choice]
                     stats['wins'][winner]+=1
-                if len(candidate)<len(buf):
+                if choice>=2:
+                    magic=b"MNA4"
+                elif choice==1 and magic!=b"MNA4":
                     magic=b"MNA3"
-                    buf=candidate
+                buf=choices[choice]
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
@@ -119,7 +147,7 @@ def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
-        if magic not in (MAGIC,b"MNA2",b"MNA3"):
+        if magic not in (MAGIC,b"MNA2",b"MNA3",b"MNA4"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -131,7 +159,7 @@ def recover(src,out,temp,cache):
         check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
         sha=hashlib.sha256()
         with out.open("wb") as dst, ExitStack() as stack:
-            bank=stack.enter_context(Bank()) if magic==b"MNA3" else None
+            bank=stack.enter_context(Bank()) if magic in (b"MNA3",b"MNA4") else None
             remaining=size
             while remaining:
                 raw=f.read(FRAME.size)
@@ -148,10 +176,13 @@ def recover(src,out,temp,cache):
                 elif data[:1]==b'R':
                     check(m==2,"invalid repeat")
                     restored=data[1:]*n
-                elif magic in (b"MNA2",b"MNA3") and data[:1] in (b'T',b'E'):
+                elif magic in (b"MNA2",b"MNA3",b"MNA4") and data[:1] in (b'T',b'E'):
                     from template_codec import decode, adaptive
                     restored=(decode(data[1:],n) if data[:1]==b'T'
                               else adaptive(data[1:],n,'decode'))
+                elif magic==b"MNA4" and data[:4] in (b'OCM4',b'OC5A'):
+                    check(m>=31 and int.from_bytes(data[4:8],"little")==n,"invalid outcome header")
+                    restored=read_outcome(data,temp)
                 else:
                     check(m>=12 and int.from_bytes(data[4:8],"little")==n,"invalid model header")
                     packet,raw=temp/"packet",temp/"raw"
@@ -159,7 +190,7 @@ def recover(src,out,temp,cache):
                     uncode(packet,temp,raw)
                     restored=raw.read_bytes()
                 check(len(restored)==n,"wrong member length")
-                if bank and not carried:
+                if bank and not carried and remaining>n:
                     bank.observe(restored)
                 sha.update(restored)
                 dst.write(restored)
@@ -183,7 +214,7 @@ def main():
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
             p.add_argument("--bank",action="store_true",
-                           help="include residual modes and persistent synchronized predictors (may emit MNA3)")
+                           help="include residual modes, persistent predictors, OCM4 and Adaptive5 (up to MNA4)")
             p.add_argument("--residual",action="store_true",
                            help="also test shared errors and midpoint splits (may emit MNA2)")
             p.add_argument("--chunk-mib",type=int,default=8,choices=range(1,65),metavar="1..64",

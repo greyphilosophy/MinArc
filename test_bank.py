@@ -54,7 +54,7 @@ class BankTests(unittest.TestCase):
                 self.assertEqual(sum(stats["wins"]),2)
                 self.assertEqual(stats["wins"][-1],1)
                 self.assertLess(arc.stat().st_size, stats["prior_bytes"])
-            self.assertEqual(fmt,'MNA3')
+            self.assertIn(fmt, ('MNA3','MNA4'))
             self.assertEqual(arc.read_bytes()[88:90],b'RQ')
             self.assertEqual(minarc.recover(arc,dst,d,[]),fmt)
             self.assertEqual(dst.read_bytes(),data)
