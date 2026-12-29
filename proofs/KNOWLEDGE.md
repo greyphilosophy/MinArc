@@ -46,3 +46,5 @@ With the compiled Lean modules on LEAN_PATH, run `python3 proofs/search_costs.py
 ```
 
 Rows give stored, generator, residual, framing and total in a single unit. Group only comparable costs. If a stream contains embedded metadata, either remove it before charging it separately or keep that cost bundled in the stream. Likewise a whole executable cost includes more than generator code. Sharing rows give gross savings, standalone cost and marginal cost. Compare these at fixed sites in the same unit, and do not add overlapping marginal savings.
+
+[Joint optimization](JOINT.md) proves existence for shared dependencies and gives a strict saving with actual two-output V1 descriptions.
