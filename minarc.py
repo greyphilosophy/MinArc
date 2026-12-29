@@ -59,14 +59,17 @@ def member(data, temp):
         return b'\0'+data
     return out.read_bytes()
 
-def outcomes(data, temp):
-    """Two complete packets from one causal OCM4 fit."""
+def outcomes(data, temp, switching=False):
+    """Complete packets from one causal OCM4 fit."""
     with tempfile.TemporaryDirectory(dir=temp) as td:
         root=Path(td)
         src,ocm,adaptive=(root/file for file in ("input","ocm4","adaptive5"))
         src.write_bytes(data)
-        run("outcomes",["encode",src,ocm,adaptive],root)
-        return ocm.read_bytes(),adaptive.read_bytes()
+        paths = [ocm,adaptive]
+        if switching:
+            paths.append(root/"local")
+        run("outcomes",["encode",src,*paths],root)
+        return tuple(path.read_bytes() for path in paths)
 
 def read_outcome(data,temp):
     with tempfile.TemporaryDirectory(dir=temp) as td:
@@ -91,10 +94,10 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None):
     with src.open("rb") as f, out.open("wb") as dst, ExitStack() as stack:
         bank=stack.enter_context(Bank()) if use_bank else None
         if bank and stats is not None:
-            stats.update(prior_bytes=HEADER.size, previous_bank_bytes=HEADER.size,
+            stats.update(prior_bytes=HEADER.size, previous_bank_bytes=HEADER.size, unswitched_bytes=HEADER.size,
                          paths=["carry","depth1","depth2","tally","recent","lifetime",
-                                "ocm4","adaptive5"],
-                         path_bytes=[HEADER.size]*(len(TAGS)+2), wins=[0]*(len(TAGS)+3))
+                                "ocm4","adaptive5","switch"],
+                         path_bytes=[HEADER.size]*(len(TAGS)+3), wins=[0]*(len(TAGS)+4))
         dst.write(bytes(HEADER.size))
         while data:=f.read(chunk):
             sha.update(data)
@@ -110,22 +113,25 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None):
                     buf=selected
             if bank:
                 candidate,sizes=bank.encode(data)
-                ocm,adaptive=outcomes(data,temp)
+                ocm,adaptive,local=outcomes(data,temp,switching=True)
                 # Old packets win ties. The native magic already identifies
                 # each new path. No separate selector or history is sent.
-                choices=(buf,candidate,ocm,adaptive)
-                choice=min(range(4), key=lambda j:len(choices[j]))
+                choices=(buf,candidate,ocm,adaptive,local)
+                choice=min(range(len(choices)), key=lambda j:len(choices[j]))
                 if stats is not None:
                     stats['prior_bytes']+=FRAME.size+len(buf)
                     stats['previous_bank_bytes']+=FRAME.size+min(len(buf),len(candidate))
-                    costs=(*sizes,len(ocm),len(adaptive))
+                    stats['unswitched_bytes']+=FRAME.size+min(map(len,choices[:-1]))
+                    costs=(*sizes,len(ocm),len(adaptive),len(local))
                     for j,cost in enumerate(costs):
                         stats['path_bytes'][j]+=FRAME.size+cost
-                    winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1)[choice]
+                    winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1,len(TAGS)+2)[choice]
                     stats['wins'][winner]+=1
-                if choice>=2:
+                if choice==4:
+                    magic=b"MNA5"
+                elif choice>=2 and magic!=b"MNA5":
                     magic=b"MNA4"
-                elif choice==1 and magic!=b"MNA4":
+                elif choice==1 and magic not in (b"MNA4",b"MNA5"):
                     magic=b"MNA3"
                 buf=choices[choice]
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
@@ -147,7 +153,7 @@ def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
-        if magic not in (MAGIC,b"MNA2",b"MNA3",b"MNA4"):
+        if magic not in (MAGIC,b"MNA2",b"MNA3",b"MNA4",b"MNA5"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -159,7 +165,7 @@ def recover(src,out,temp,cache):
         check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
         sha=hashlib.sha256()
         with out.open("wb") as dst, ExitStack() as stack:
-            bank=stack.enter_context(Bank()) if magic in (b"MNA3",b"MNA4") else None
+            bank=stack.enter_context(Bank()) if magic in (b"MNA3",b"MNA4",b"MNA5") else None
             remaining=size
             while remaining:
                 raw=f.read(FRAME.size)
@@ -176,11 +182,12 @@ def recover(src,out,temp,cache):
                 elif data[:1]==b'R':
                     check(m==2,"invalid repeat")
                     restored=data[1:]*n
-                elif magic in (b"MNA2",b"MNA3",b"MNA4") and data[:1] in (b'T',b'E'):
+                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5") and data[:1] in (b'T',b'E'):
                     from template_codec import decode, adaptive
                     restored=(decode(data[1:],n) if data[:1]==b'T'
                               else adaptive(data[1:],n,'decode'))
-                elif magic==b"MNA4" and data[:4] in (b'OCM4',b'OC5A'):
+                elif ((magic in (b"MNA4",b"MNA5") and data[:4] in (b'OCM4',b'OC5A'))
+                      or (magic==b"MNA5" and data[:4]==b'OCSW')):
                     check(m>=31 and int.from_bytes(data[4:8],"little")==n,"invalid outcome header")
                     restored=read_outcome(data,temp)
                 else:
@@ -214,7 +221,7 @@ def main():
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
             p.add_argument("--bank",action="store_true",
-                           help="include residual modes, persistent predictors, OCM4 and Adaptive5 (up to MNA4)")
+                           help="include residual modes, persistent predictors, OCM4, Adaptive5 and local switching (up to MNA5)")
             p.add_argument("--residual",action="store_true",
                            help="also test shared errors and midpoint splits (may emit MNA2)")
             p.add_argument("--chunk-mib",type=int,default=8,choices=range(1,65),metavar="1..64",

@@ -1,7 +1,9 @@
-"""Reproduce and unpack the 14-file OCM4, Adaptive5 and bank comparison."""
+"""Reproduce and unpack the 14-file OCM4, Adaptive5, switching and bank comparison."""
 import argparse
 import hashlib
 import json
+import os
+from switch_audit import inspect_packet
 from pathlib import Path
 import struct
 import subprocess
@@ -67,19 +69,28 @@ def benchmark(folder, dest):
         root = Path(td)
         raw, archive = root/'input', root/'bank'
         raw.write_bytes(data)
-        packets = minarc.outcomes(data,root)
+        paths = [root/name for name in ('ocm','adaptive','switch')]
+        proc = subprocess.run([minarc.CORE/'outcomes','encode',raw,*paths],
+                              env=dict(os.environ,MINARC_SWITCH_COSTS='1'),
+                              capture_output=True,text=True,check=True)
+        packets = [p.read_bytes() for p in paths]
+        audit = inspect_packet(packets[-1],proc.stderr)
+        (dest/'costs.log').write_text(proc.stderr)
+        (dest/'audit.json').write_text(json.dumps(audit,indent=2)+'\n')
         candidates = {}
-        for name, pkt in zip(('OCM4','Adaptive5'),packets,strict=True):
-            member = minarc.HEADER.pack(b'MNA4',len(data),8<<20,sha(data))
+        for name, pkt in zip(('OCM4','Adaptive5','Switch'),packets,strict=True):
+            magic = b'MNA5' if name=='Switch' else b'MNA4'
+            member = minarc.HEADER.pack(magic,len(data),8<<20,sha(data))
             member += minarc.FRAME.pack(len(data),len(pkt),sha(pkt)) + pkt
             # Original standalone readers used MNA1. Only normalize magic for comparison.
-            if sha(header+b'MNA1'+member[4:]).hex() != REFERENCE[pkt[:4]]:
+            if name!='Switch' and sha(header+b'MNA1'+member[4:]).hex() != REFERENCE[pkt[:4]]:
                 raise ValueError('reference mismatch for '+name)
             candidates[name] = header+member
         report = json.loads(subprocess.check_output(
             [sys.executable,minarc.__file__,'compress',raw,archive,'--bank']))
         candidates['Bank'] = header+archive.read_bytes()
-        if len(candidates['Bank']) > min(map(len,candidates.values())):
+        if len(candidates['Bank']) != min(len(header)+report['bank']['unswitched_bytes'],
+                                          len(candidates['Switch'])):
             raise ValueError('bank size regression')
         for name, blob in candidates.items():
             if unpack(blob) != entries:
