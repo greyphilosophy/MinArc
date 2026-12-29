@@ -8,6 +8,9 @@ export LEAN_PATH="$build"
 lean -DwarningAsError=true -o "$build/proofs/Primitives.olean" proofs/Primitives.lean
 lean -DwarningAsError=true -o "$build/proofs/Length.olean" proofs/Length.lean
 lean -DwarningAsError=true proofs/LengthTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Knowledge.olean" proofs/Knowledge.lean
+lean -DwarningAsError=true proofs/KnowledgeTests.lean
+python3 proofs/search_costs.py
 lean -DwarningAsError=true -o "$build/proofs/Mixer.olean" proofs/Mixer.lean
 lean -DwarningAsError=true proofs/MixerTests.lean
 if [ "$#" -eq 2 ]; then
