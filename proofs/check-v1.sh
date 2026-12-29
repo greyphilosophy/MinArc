@@ -22,6 +22,12 @@ lean -DwarningAsError=true -o "$build/proofs/Template.olean" proofs/Template.lea
 lean -DwarningAsError=true proofs/TemplateTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Bank.olean" proofs/Bank.lean
 lean -DwarningAsError=true proofs/BankTests.lean
+for unit in Segments Reconstruction; do
+  lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
+  lean -DwarningAsError=true "proofs/${unit}Tests.lean"
+done
+python3 -m optimization.graph_proof > "$build/proofs/MeasuredGraph.lean"
+lean --root="$build" -DwarningAsError=true "$build/proofs/MeasuredGraph.lean"
 lean -DwarningAsError=true -o "$build/proofs/Switch.olean" proofs/Switch.lean
 lean -DwarningAsError=true proofs/SwitchTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Outcome.olean" proofs/Outcome.lean

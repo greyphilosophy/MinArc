@@ -10,6 +10,10 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
+[Reconstruction plans](proofs/RECONSTRUCTION.md) adds `--reconstruct` to General.
+It compares adaptive recurrences and dependency-checked block schedules against
+the current encoder. Only a strictly smaller winning member requires MNA6.
+
 [Witnesses and certificates](proofs/WITNESS.md) formalizes five bounds and compares complete Calgary packages.
 
 [Optimal local switching](proofs/SWITCH.md) adds a packet with an exact minimum over four forecasts on five fixed grids. New switched archives use MNA5.
