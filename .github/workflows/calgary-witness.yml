@@ -1,13 +1,15 @@
 name: Calgary 511909 verification
 on:
   workflow_dispatch:
-  push:
-    branches: [research/calgary-witness]
+  pull_request:
+    types: [synchronize]
+    branches: [research/local-switch]
     paths: [.github/workflows/calgary-witness.yml]
 permissions:
   contents: read
 jobs:
   verify:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'research/calgary-witness' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
