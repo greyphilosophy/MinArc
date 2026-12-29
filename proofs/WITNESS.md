@@ -53,3 +53,9 @@ python3 research/residual_check.py Bank.mfd
 Only the portable archive is needed to unpack. Extract it into an empty directory with ZPAQ, then run `bash r` there. The MinArc adapters check directory and decoded content CRCs. The full file comparisons are external tests.
 
 The [pinned replay job](https://github.com/greyphilosophy/MinArc/actions/runs/52623033930) runs the original `r` unmodified on GitHub, then checks all 14 individual SHA-256 values. The workflow is manual for future runs to avoid launching a multi-hour job on ordinary commits.
+
+## Replacing an arithmetic prefix
+
+[Splice.lean](Splice.lean) applies this comparison to the 498,866-byte raw payload.
+[The replay and general compressor experiment](SPLICE.md) separate the
+six-byte payload result from the 511,909-byte self-contained comparison.

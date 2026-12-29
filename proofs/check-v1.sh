@@ -15,6 +15,10 @@ python3 -m optimization.frontier_audit "$build/page" --depth 2 --concrete --lean
 lean --root="$build" -DwarningAsError=true "$build/Page.lean"
 lean -DwarningAsError=true -o "$build/proofs/Witness.olean" proofs/Witness.lean
 lean -DwarningAsError=true proofs/WitnessTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Splice.olean" proofs/Splice.lean
+lean -DwarningAsError=true proofs/SpliceTests.lean
+lean -DwarningAsError=true proofs/SpliceReplay.lean
+python3 -m unittest optimization.test_splice
 lean -DwarningAsError=true -o "$build/proofs/Primitives.olean" proofs/Primitives.lean
 lean -DwarningAsError=true -o "$build/proofs/Length.olean" proofs/Length.lean
 lean -DwarningAsError=true proofs/LengthTests.lean
