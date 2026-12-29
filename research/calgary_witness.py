@@ -58,6 +58,32 @@ int main(int argc,char**argv)try{
 }catch(...){return 1;}
 """
 
+def five_reader(core):
+    """Adapt the user's original Five study reader to the same one-file envelope."""
+    import re
+    def expand(name):
+        txt=(core/name).read_text().replace('#pragma once','')
+        return re.sub(r'#include "([A-Za-z_0-9]+[.]h)"',lambda m:expand(m[1]),txt)
+    txt=expand('eight.cpp').replace('#include <zlib.h>','')
+    head,main=txt.split('int main(int argc,char**argv)try{')
+    common=decoder().split('int main(int argc,char**argv)try{')[1]
+    envelope=common.split(' need(size<=block+1')[0].replace('0x35414e4d','0x31414e4d')
+    read=main[main.index('    options=31;'):main.index('    cout.write')]
+    read=read[:read.index('        ifstream in')]+"""
+        string bytesIn(istreambuf_iterator<char>(f),{});
+        need(bytesIn.size()==size);
+        istringstream in(bytesIn);
+"""+read[read.index('        char sig'):].replace('crc32(0,copy.data()+pad,n)','check(copy.data()+pad,n)')
+    return head+'int main(int argc,char**argv)try{'+envelope+"""
+    argc=3;
+""" +read+"""
+    need(n==total);U at=pad;
+    for(auto&s:order){auto file=fopen(s.c_str(),"wbx");need(file);
+    U n=names[s];need(fwrite(result.data()+at,1,n,file)==n && !fclose(file));at+=n;}
+    return 0;
+}catch(...){return 1;}
+"""
+
 def folder(entries,pkt):
     raw=b''.join(d for _,d in entries)
     return (co.table(entries)+co.minarc.HEADER.pack(b'MNA5',len(raw),8<<20,co.sha(raw))+
@@ -66,10 +92,11 @@ def folder(entries,pkt):
 def verify(dst,entries):
     for name,data in entries: require((dst/name).read_bytes()==data)
 
-def package(dst,archive,zpaq,entries):
+def package(dst,archive,zpaq,entries,five=None):
     src=dst/'src';src.mkdir()
-    (src/'c.C').write_text(decoder())
-    (src/'r').write_text('set -e\ng++ -std=c++17 -O3 c.C -o b\n./b d\n')
+    (src/'c.C').write_text(five_reader(five) if five else decoder())
+    extra=' -ffp-contract=off' if five else ''
+    (src/'r').write_text(f'set -e\ng++ -std=c++17 -O3{extra} c.C -o b\n./b d\n')
     (src/'d').write_bytes(archive)
     target=dst/'minarc.zpaq'
     run(src,zpaq,'a',target,'c.C','r','d','-method','50','-threads','1')
@@ -94,6 +121,13 @@ def main():
         run(dst,'bash','r')
         verify(dst,data.items())
         print('Champion matches all 14 files')
+        return
+    if action=='five':
+        archive=src/'archives/calgary-f42.mfd'
+        require(digest(archive)=='439089eefae59e8cf89a0ee13e7d6d39b8363391703c9551e4ea71d0e2e18b3c')
+        result=package(dst,archive.read_bytes(),zpaq,data.items(),src/'core')
+        (dst/'report.json').write_text(json.dumps(result,indent=2)+'\n')
+        print(result)
         return
     require(digest(src)==BASE)
     if action=='baseline':
