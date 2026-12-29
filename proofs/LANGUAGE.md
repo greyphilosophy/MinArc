@@ -62,15 +62,28 @@ The operators draw on [HutterHunting’s synthesis families](https://github.com/
 
 The entropy primitive adapts Jarek Duda’s [asymmetric numeral systems](https://arxiv.org/abs/1311.2540). A weight w assigns frequencies w + 1 and 256 − w to zero and one, with total 257. V1 uses a single natural-number rank and one output byte per bit. The reference constructor pays for weights and all rank bytes. It demonstrates invertibility and allows generated weights. It makes no compression-ratio claim.
 
+## Determining the minimum length
+
+[Length.lean](Length.lean) answers two questions without requiring the caller to supply a winning program.
+
+- `fits x k` decides whether any successful V1 program for x costs at most k bytes. The theorem `fits_iff` proves both directions, including negative answers.
+- `minLength x` returns the first attainable byte count. Theorems `exact_length` and `unique_length` show that a program reaches this cost, no cheaper one works, and the number is unique. Multiple programs can still tie. Theorem `length_agrees` equates this calculation to the length returned by the original reference solver.
+
+The checker starts with a lower bound derived from the interpreter. Empty output costs zero. A single byte costs two. Two bytes cost three. For longer outputs, a program of at most three bytes can only produce a constant run of at most 255 bytes. The checker tries simple witnesses, then uses a complete depth-first budget search if needed. The literal gives a finite stopping bound. Hard cases remain exponential.
+
+For example, the six-byte literal `[0,1,2,3,4,5]` and the four-byte program `[9,2,5,1]` both produce `[1,2,3,4,5]`. Three bytes cannot suffice because the output is neither short nor constant. Theorem `progression_length` extends this to every sequence of 3–255 successive multiples of any nonzero byte, starting with that byte and wrapping modulo 256. It makes no claim about arbitrary starting offsets.
+
+[LengthTests.lean](LengthTests.lean) checks concrete lengths, budgets, overflow boundaries and the formal interface. It also enumerates all 65,793 programs of zero through two bytes as an independent regression check on the lower bound. The general proof covers all lengths.
+
 ## Reproduce
 
 From the repository root with Lean 4.19.0 installed, run
 
 ```sh
-lean -DwarningAsError=true proofs/Primitives.lean
+bash proofs/check-v1.sh
 ```
 
-The file uses only Std. Its final commands print axiom dependencies. To try the interpreter, append the following to a local copy.
+The proofs use only Std. The check builds in a temporary directory, prints axiom dependencies and runs the length tests. To try the interpreter, append the following to a local copy.
 
 ```lean
 open MinArc.V1

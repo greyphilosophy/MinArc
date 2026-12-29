@@ -370,7 +370,7 @@ theorem irreducible {x p : Bytes} (h : Shortest decode x p)
   h.2 q ((output_eq eq).symm.trans h.1)
 
 -- A nontrivial optimum without evaluating the brute-force specification.
-private theorem one_exec (b : UInt8) :
+theorem one_exec (b : UInt8) :
     exec [b] = none ∨ exec [b] = some ([], []) ∨ exec [b] = some ([], [[]]) := by
   by_cases h0 : b = 0
   · subst b; exact Or.inr (Or.inl rfl)
@@ -385,11 +385,11 @@ private theorem one_exec (b : UInt8) :
   dsimp only
   split <;> decide
 
-private def finish : Option State → Option Bytes
+def finish : Option State → Option Bytes
   | some (x, []) => some x
   | _ => none
 
-private theorem tiny (p x : Bytes) (small : p.length ≤ 2)
+theorem tiny (p x : Bytes) (small : p.length ≤ 2)
     (ok : decode p = some x) : x.length ≤ 1 := by
   have short : ∀ t : Option Bytes, (t = none ∨ t = some []) → t = some x → x.length ≤ 1 := by
     rintro t (rfl|rfl) eq <;> simp_all
