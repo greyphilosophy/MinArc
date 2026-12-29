@@ -12,6 +12,10 @@ lean -DwarningAsError=true -o "$build/proofs/Knowledge.olean" proofs/Knowledge.l
 lean -DwarningAsError=true proofs/KnowledgeTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Joint.olean" proofs/Joint.lean
 lean -DwarningAsError=true proofs/JointTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Optimize.olean" proofs/Optimize.lean
+lean -DwarningAsError=true proofs/OptimizeTests.lean
+python3 -m unittest -v optimization.test_optimizer
+python3 -m optimization.history
 python3 proofs/search_costs.py
 lean -DwarningAsError=true -o "$build/proofs/Mixer.olean" proofs/Mixer.lean
 lean -DwarningAsError=true proofs/MixerTests.lean
