@@ -7,6 +7,116 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Parsons predictor search
+
+[Optimizer](parsons.py) · [Models](parsons.h) · [Lean](Parsons.lean) ·
+[Measured prices and handoff receipts](parsons.json)
+
+The [contest archive](https://mattmahoney.net/dc/calgary_561481.zip)
+is a 561,973-byte transport ZIP. Its two entries cost 547,670 bytes for
+`a`, 13,796 for `d.zpaq`, and 15 in filename and per-file charges under
+the [rules](https://mattmahoney.net/dc/calgary.html). The expanded C++
+is 48,036 bytes. Model constants embedded in that code are included in
+the compressed source charge. We unpacked and inspected the pinned source
+without executing the entrant's program.
+
+| Contents of a | Bytes |
+|---|---:|
+| 14 file descriptors and 4 stream sizes | 131 |
+| Ten text and code files | 444,324 |
+| obj1 plus selected geo bytes | 7,467 |
+| obj2 | 40,443 |
+| Remaining geo | 37,361 |
+| pic | 17,944 |
+
+The source routes 4,928 geo bytes to the obj1 stream. It also uses two
+delta strides on that part. Treat the stream assignments as a joint
+representation. The 568,668-byte experimental repack has 555,044 bytes
+of streams and 13,624 bytes of packaging. Against Parsons this is
+7,374 more data bytes and 187 fewer packaging bytes. This accounting
+does not assign those bytes to individual algorithms.
+
+### Search and evidence
+
+The 573,115-byte MinArc control has an independent [replay](boot.json)
+for all 3,141,622 bytes in alphabetical concatenation. This research track
+emits stdout. Competition scores require all fourteen files. The repack
+of Szewczyk uses a different decoder and remains conditional.
+
+Each bit enables one causal component in the existing round 10 reader.
+These small experiments are inspired by the public description. They do
+not implement the entrant's exact models.
+
+| Bit value | Candidate |
+|---:|---|
+| 1 | Single hard-gated LSTM cell with bounded local online updates |
+| 2 | Tagged 32-bit history cache of residuals and cell or teacher features |
+| 4 | Binary PPM with 16-bit, 8-bit and uniform backoff |
+| 8 | Adaptive residual mixer in place of fixed feature coefficients |
+| 16 | File-specific bit-position counts |
+
+Only the teacher forecast and file number enter prediction. The model
+updates after observing a bit. Every mask re-encodes all 18,022,496
+main decisions and an independent interval reader checks the decisions
+using recorded probabilities. The rest of the packet stays fixed. A
+separate small test regenerates predictions from decoded bits. Sampling
+the most promising masks by stream length can miss a cheaper decoder.
+
+The finalist set contains the control, cache, cell plus cache, PPM plus
+mixer, cache plus PPM plus mixer, all five and the first stream winner.
+Duplicates count once. Each gets an actual compact ELF and a two-file
+compiler package. The latter includes preprocessed source, build commands,
+assembly and linker script in d.tar.xz plus payload and 23 bytes of file
+charges. It keeps 4,800 geo bytes in the data file that the ELF packs with
+its prefix. The compiler and system utilities are assumed available.
+Extraction and compilation are measured and the loadable image is compared
+byte for byte after removing the section table. The local research format
+does not establish submission eligibility.
+
+Lean proves causal synchronization under an interval premise, cache
+and range properties, the gap arithmetic and least **measured** prices.
+It does not verify C++ floating point or the x86 implementation. The actual
+loader handoff is checked with Carry.lean. Only the control inherits the
+pinned replay. Changed inner programs remain conditional. Neither the
+cached teacher nor the receipts ship. No new decoder replay time is
+inferred from a screen or a handoff.
+
+### Reproduction
+
+Use GCC 14.2, Lean 4.19, Linux x86-64 with seccomp notifications, zpaq 7.15
+and the dependencies of the fusion and compact loader experiments.
+
+```sh
+python3 parsons.py
+python3 -m unittest test_parsons test_boot test_carry
+python3 parsons.py --run NEW_DIR CALGARY cc580.zip ROUND10_ELF PREDICTIONS calgary_561481.zip /path/to/zpaq
+```
+
+Use the original 573,614-byte round 10 ELF. PREDICTIONS is the pinned
+`trial/predictions` from fusion.py. To regenerate it, run fusion.capture,
+then fusion.setup on the trial directory and fusion.recode with the returned
+key and mask 0. The prior teacher capture and forecast preparation took
+1,721.868 and 456.666 CPU seconds, respectively, already recorded in
+fusion.json. The prior standalone replay took 1,047.570 CPU seconds.
+The new report sums archive audit, screen (including compilation), builds,
+compiler round trips, handoffs and final Lean validation. Stage wall times
+overlap. Costs exclude downloads, interpreter startup, CLI orchestration,
+development tests and prior runs. Peak process RSS is a high-water mark,
+not an incremental memory cost.
+
+| Mask | Main stream | Standalone ELF | Compiler package |
+|---:|---:|---:|---:|
+| 0 | 497,190 | 573,115 | 580,253 |
+| 2 | 497,181 | 573,353 | 580,968 |
+| 3 | 497,179 | 573,673 | 580,966 |
+| 12 | 497,106 | 573,353 | 580,889 |
+| 14 | 497,078 | 573,399 | 580,865 |
+| 31 | 497,080 | 573,748 | 580,867 |
+
+The 32 screens took 341.371 CPU seconds. The full measured workflow took
+537.723 CPU seconds. Mask 14 saved 112 stream bytes and added 396 packed
+bytes. The control remains the cheapest finalist in each format.
+
 ## Proof-carrying loader transformations
 
 [Carry.lean](Carry.lean) separates five obligations.
