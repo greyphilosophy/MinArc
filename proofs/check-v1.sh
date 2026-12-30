@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -eu
+cd -- "$(dirname -- "$0")/.."
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+mkdir "$build/proofs"
+export LEAN_PATH="$build"
+lean -DwarningAsError=true -o "$build/proofs/Primitives.olean" proofs/Primitives.lean
+lean -DwarningAsError=true -o "$build/proofs/Length.olean" proofs/Length.lean
+lean -DwarningAsError=true proofs/LengthTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Mixer.olean" proofs/Mixer.lean
+lean -DwarningAsError=true proofs/MixerTests.lean
+if [ "$#" -eq 2 ]; then
+  lean --run proofs/Trace.lean "$1" "$2"
+else
+  python3 - "$build/input" <<'PY'
+from pathlib import Path
+import sys
+Path(sys.argv[1]).write_bytes((b"AbCd-abc 42!\n"*4 + bytes(range(256)) +
+    bytes([255])*160 + b"test words and more words\n")*2)
+PY
+  lean --run proofs/Trace.lean "$build/input" "$build/trace"
+  echo "ffecab4e819cc1653a4c4cf22c46673d13623b88e226cbc6fedf593b78db45f2  $build/trace" | sha256sum -c -
+fi

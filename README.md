@@ -8,6 +8,10 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## Formal research
+
+[MinArc V1](proofs/LANGUAGE.md) is a separate Lean specification of a bytecode language and an exact reference encoder. [V2](proofs/ADAPTIVE.md) adds adaptive context mixing while preserving every successful V1 program. The shortest-program guarantees apply within each language. These proofs do not certify the Python CLI or Flex Joint 2.
+
 ## Quick start
 
 Build from source on little-endian x86-64 Linux with Python 3.11+, GNU C++17, OpenMP and zlib headers. On Ubuntu install `g++`, `zlib1g-dev` and a suitable `python3`. Keep assertions enabled.
