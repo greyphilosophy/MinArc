@@ -68,11 +68,12 @@ def adapt(archive,packed):
     return code,payload
 
 
-def build(archive,packed,work,*,transform=None,flags=(),trace=False,states=False,inspect=None):
+def build(archive,packed,work,*,transform=None,flags=(),trace=False,states=False,inspect=None,
+          adapter=adapt,run_header=None):
     backend=s.backend()
     if states and not trace:
         raise ValueError("state observations need a diagnostic build")
-    code,payload=adapt(archive,packed)
+    code,payload=adapter(archive,packed)
     if transform:
         code=transform(code)
     if trace:
@@ -83,7 +84,7 @@ def build(archive,packed,work,*,transform=None,flags=(),trace=False,states=False
         shutil.copyfile(ROOT/'trace.h',work/'trace.h')
     for name in ('image.ld','pre.h'):
         shutil.copyfile(ROOT/name,work/name)
-    run=(ROOT/'run.h').read_text()
+    run=run_header if run_header is not None else (ROOT/'run.h').read_text()
     if packed:
         run=run.replace('for (Init', 'unpack();\n  for (Init')
         if 'unpack();' not in run:

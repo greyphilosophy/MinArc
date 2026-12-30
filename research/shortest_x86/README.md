@@ -7,6 +7,126 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Joint Skibiński and Rhatushnyak search
+
+[joint.py](joint.py) compares the two historical families under a single
+Linux x86-64 stdout contract. It transcodes an existing Calgary archive.
+It cannot encode arbitrary input. It consumes the two original contest
+downloads at build time and uses the local Calgary files as a verification
+oracle. A saved ELF has no file inputs or external reader. No contest
+source, archived data, temporary traces or executables are in the repo.
+
+Run in a disposable Linux environment. The tool compiles and executes
+third-party C++ after checking pinned archive and source hashes. Use the
+historical prerequisites below, GCC 14.2, Lean 4.19 and pyppmd 1.3.3.
+Allow room for at least two 137,684,640-byte temporary traces and the
+candidate images. The CLI runs phases sequentially. For the optional
+dispatch audit add `--rattle "$lib"` as described below.
+
+```sh
+python3 -m pip install -r requirements-x86.txt pyppmd==1.3.3
+python3 joint.py /path/to/pc.ha /path/to/cc589.zip /path/to/calgary --output restore > receipt.json
+lean -DwarningAsError=true Joint.lean
+python3 -m unittest -v test_joint
+```
+
+### How the search works
+
+The [April 2005 reader](https://mattmahoney.net/dc/pc.ha) supplies
+the comparison baseline and the design of several alternatives. The
+[May 2006 archive](https://mattmahoney.net/dc/cc589.zip) supplies the
+base decision stream, 224-word dictionary, 256 counters, follower
+histories, line endings, file order and rolling picture states.
+The source adapter packs the counters into 1,066 bytes, reconstructs
+dictionary pointers and embeds offsets for all 14 files. The compact
+reader applies the earlier Skibiński adapter's ordered bank loops to
+the twelve mixers, nine character maps and five calibration tables.
+Only the first eight of those nine maps participate in the snapshot,
+as in the May source.
+
+The six rows are unchanged prediction, four independent modifications
+and all four together. Cross these with five final probability choices.
+The five changes under study are:
+
+1. Exchange raw byte codes 128 and 129 in the first ten files before
+   prediction and invert the exchange before the original transforms.
+   This tests a restricted renaming of the token alphabet.
+2. Save character history after the first book instead of the second.
+   File order and the line-ending stream stay fixed.
+3. Restore Skibiński's serial hash operand for one sparse context and
+   his first long-range sparse weight, keeping the added follower contexts.
+4. Use Skibiński's final calibration formula on the May feature values,
+   alone, in text mode, or with a quarter or half weight. Every updated
+   probability is consumed at the next decision, including at boundaries.
+5. Substitute two Skibiński byte neighborhoods in the picture predictor
+   while retaining the three rolling bit patterns across four scanlines.
+
+Each row runs a complete predictor pass and checks its reconstructed
+output. A second pass over its recorded probabilities builds five real
+arithmetic streams. The two final formulas can share a pass because
+the state update uses the observed label independently of the blend.
+The original arithmetic stream must be reproduced byte for byte.
+The original 5,702 side bytes are appended to each stream. Each linked
+ELF embeds exactly one program and stream. Its measured price includes
+all headers, constants, tables, alignment and executable code.
+
+### Full Calgary results
+
+[Measurements](joint.json) give complete ELF prices in bytes. Columns
+denote the Skibiński formula's weight. Text uses it only for text-mode
+updates. The last row at 50% is the designated five-change hybrid.
+
+| Predictor | 0% | 25% | 50% | 100% | Text |
+|---|---:|---:|---:|---:|---:|
+| Compact May | 604,489 | 604,617 | 604,617 | 604,617 | 604,521 |
+| Token exchange | 604,617 | 604,713 | 604,713 | 604,681 | 604,649 |
+| Earlier snapshot | 604,969 | 605,097 | 605,097 | 605,065 | 605,001 |
+| Sparse | 604,585 | 604,681 | 604,681 | 604,681 | 604,617 |
+| Picture | 604,489 | 604,649 | 604,649 | 604,617 | 604,553 |
+| Combined | 605,033 | 605,161 | 605,161 | 605,129 | 605,097 |
+
+| Standalone replay | Payload | Code | Other | Total | CPU seconds |
+|---|---:|---:|---:|---:|---:|
+| Skibiński control | 592,292 | 19,046 | 3,262 | 614,600 | 277.65 |
+| Rhatushnyak control | 582,142 | 20,680 | 2,723 | 605,545 | 297.83 |
+| Compact May | 582,142 | 19,594 | 2,753 | 604,489 | 296.79 |
+| Picture hybrid | 582,155 | 19,594 | 2,740 | 604,489 | 245.33 |
+| Five-change hybrid | 582,720 | 19,691 | 2,750 | 605,161 | ≈292.90 |
+
+The first minimum wins ties. The 1,056-byte improvement over the May
+control comes entirely from the reader. The picture hybrid adds 13
+payload bytes and leaves 5 bytes of alignment padding instead of 18.
+The five-change variant adds 578 payload bytes and 94 non-payload
+bytes relative to the compact reader.
+
+Every stream passed independent interval decoding against all
+22,947,440 captured decisions. That validation uses recorded probabilities.
+The five programs above also executed unaided in empty directories
+and reproduced all 3,141,622 manifest-checked bytes. The other 27
+executables were priced only. Rattle dispatched every instruction in
+the compact and picture readers (5,373 each) and combined reader (5,409).
+
+[Joint.lean](Joint.lean) proves the byte involution, prefix checkpoint
+identities, serial consumption, label-conditioned blend law, arithmetic
+split and midpoint properties, and scanline and rolling-bit identities.
+The CLI checks the ordered 6 × 5 grid and minimum including both controls
+in Lean. These are abstract proofs with measured inputs. Source adaptation,
+the compiler, ELF execution and the historical models remain empirical.
+The search does not cover every subset, alternative ordering or x86 program.
+
+Measured phases consumed approximately 2,872.10 CPU seconds including
+1,410.50 for the five standalone replays. Repeated builds bring the
+total to about 2,876.80. That includes preprocessing and probe compilation,
+six captures, arithmetic encoding, interval validation, linking, instruction
+lifting, the three dispatch audits and Lean. The staged benchmark used
+overlapping processes. The combined reader's raw CPU counter included
+21.93 seconds of separately timed encoding and linking in another thread.
+The table and phase sum subtract those costs once. The receipt preserves
+the raw reading. High-water memory counters include prior children.
+These single-run timings under different loads do not establish speed
+rankings. Development, dependency installation, report writing and unit
+tests are outside the benchmark.
+
 ## Historical target — PAsQDa, April 2005
 
 The [Calgary leaderboard](https://mattmahoney.net/dc/calgary.html) lists
