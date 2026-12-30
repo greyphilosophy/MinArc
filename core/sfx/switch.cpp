@@ -69,6 +69,9 @@ extern "C" __attribute__((noreturn,force_align_arg_pointer)) void start(){
     for(auto &a:cfg.actions)a=actions.get(2);
     U grid=packet[10+guide];
     if(grid>=size(widths))reject();
+#ifdef COMPACT_ALPHA
+    if(widths[grid]!=alphabet::spanBytes)reject();
+#endif
     reader.choice=4;
     reader.width=widths[grid];
     const B* stream=packet+11+guide;
@@ -99,3 +102,11 @@ extern "C" void *memmove(void *dst,const void *src,size_t n){
     return dst;
 }
 extern "C" void *memcpy(void *dst,const void *src,size_t n){return memmove(dst,src,n);}
+
+#ifdef COMPACT_ALPHA
+extern "C" const char *find_char(const char *s,int c) asm("strchr");
+extern "C" const char *find_char(const char *s,int c){
+    while(*s && *s!=c)++s;
+    return *s==c?s:nullptr;
+}
+#endif

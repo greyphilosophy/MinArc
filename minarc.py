@@ -69,7 +69,7 @@ def member(data, temp, online=True):
         return b'\0'+data
     return out.read_bytes()
 
-def outcomes(data, temp, switching=False):
+def outcomes(data, temp, switching=False, alphabets=False, derived=False):
     """Complete packets from one causal OCM4 fit."""
     with tempfile.TemporaryDirectory(dir=temp) as td:
         root=Path(td)
@@ -78,6 +78,12 @@ def outcomes(data, temp, switching=False):
         paths = [ocm,adaptive]
         if switching:
             paths.append(root/"local")
+        if alphabets:
+            check(switching,"alphabet coding requires switching")
+            paths.append(root/"alphabet")
+        if derived:
+            check(alphabets,"derived coding requires recursive alphabets")
+            paths.append(root/"derived")
         run("outcomes",["encode",src,*paths],root)
         return tuple(path.read_bytes() for path in paths)
 
@@ -90,7 +96,11 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,
+         alphabets=False,derived=False):
+    alphabets = alphabets or derived
+    use_bank = use_bank or alphabets
+    alpha_used = False
     set_used=False
     if sets:
         from collections import Counter
@@ -138,6 +148,11 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                          paths=["carry","depth1","depth2","tally","recent","lifetime",
                                 "ocm4","adaptive5","switch"],
                          path_bytes=[HEADER.size]*(len(TAGS)+3), wins=[0]*(len(TAGS)+4))
+            if alphabets:
+                for path in (["recursive","derived"] if derived else ["recursive"]):
+                    stats["paths"].append(path)
+                    stats["path_bytes"].append(HEADER.size)
+                    stats["wins"].append(0)
         dst.write(bytes(HEADER.size))
         while data:=f.read(chunk):
             sha.update(data)
@@ -153,19 +168,19 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     buf=selected
             if bank:
                 candidate,sizes=bank.encode(data)
-                ocm,adaptive,local=outcomes(data,temp,switching=True)
+                ocm,adaptive,local,*extra=outcomes(data,temp,True,alphabets,derived)
                 # Old packets win ties. The native magic already identifies
                 # each new path. No separate selector or history is sent.
-                choices=(buf,candidate,ocm,adaptive,local)
+                choices=(buf,candidate,ocm,adaptive,local,*extra)
                 choice=min(range(len(choices)), key=lambda j:len(choices[j]))
                 if stats is not None:
                     stats['prior_bytes']+=FRAME.size+len(buf)
                     stats['previous_bank_bytes']+=FRAME.size+min(len(buf),len(candidate))
-                    stats['unswitched_bytes']+=FRAME.size+min(map(len,choices[:-1]))
-                    costs=(*sizes,len(ocm),len(adaptive),len(local))
+                    stats['unswitched_bytes']+=FRAME.size+min(map(len,choices[:4]))
+                    costs=(*sizes,len(ocm),len(adaptive),len(local),*map(len,extra))
                     for j,cost in enumerate(costs):
                         stats['path_bytes'][j]+=FRAME.size+cost
-                    winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1,len(TAGS)+2)[choice]
+                    winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1,len(TAGS)+2,len(TAGS)+3,len(TAGS)+4)[choice]
                     stats['wins'][winner]+=1
                 if choice==4:
                     magic=b"MNA5"
@@ -200,6 +215,8 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 set_used=True
             if targets and buf[:1]==b'Y':
                 target_used=True
+            if alphabets and buf[:4] in (b"OCRA",b"OCPD"):
+                alpha_used=True
             if splice and buf[:1]==b'A':
                 splice_used=True
             if bank and buf[0] in TAGS:
@@ -208,12 +225,14 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             dst.write(buf)
         check(total==size,"input size changed")
         dst.seek(0)
-        if graph_used or transform_used or splice_used or target_used or set_used:
+        if alpha_used or graph_used or transform_used or splice_used or target_used or set_used:
             magic=b"MNA8" if splice_used else b"MNA7" if transform_used else b"MNA6"
             if target_used:
                 magic=b"MNA9"
             if set_used:
                 magic=b"MNS1"
+            if alpha_used:
+                magic=b"MNAA"
             if bank_used:
                 chunk |= BANK_FLAG
         dst.write(HEADER.pack(magic,total,chunk,sha.digest()))
@@ -239,7 +258,7 @@ def recover(src,out,temp,cache):
         if magic == b"MAB1" and not SLIM:
             from optimization import abstraction
             return abstraction.recover(src,out,temp)
-        if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNX1"):
+        if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNAA",b"MNX1"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -249,7 +268,7 @@ def recover(src,out,temp,cache):
         check(len(head)==HEADER.size,"short header")
         _,size,chunk,expected=HEADER.unpack(head)
         needs_bank=magic in (b"MNA3",b"MNA4",b"MNA5")
-        if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNX1"):
+        if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNAA",b"MNX1"):
             needs_bank=bool(chunk & BANK_FLAG)
             chunk &= ~BANK_FLAG
         # Only prototype MNA2 partitions used the 1 GiB span.
@@ -270,7 +289,7 @@ def recover(src,out,temp,cache):
                 check(valid and 1<=m<=n+1,"bad frame dimensions")
                 data=f.read(m)
                 check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
-                if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[0] in TAGS:
+                if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNAA") and data[0] in TAGS:
                     check(needs_bank,"missing bank flag")
                 carried=bank is not None and data[0] in TAGS
                 if carried:
@@ -281,34 +300,35 @@ def recover(src,out,temp,cache):
                     from optimization.layout import recover as restore_layout
                     check(n==size,"expected one layout member")
                     restored=restore_layout(data,n,lambda pkt: read_outcome(pkt,temp))
-                elif magic==b"MNS1" and data[:1]==b'S':
+                elif magic in (b"MNS1",b"MNAA") and data[:1]==b'S':
                     from optimization.sets import decode as read_sets
                     restored=read_sets(data,n)
                     if data[1]:
                         restored=read_outcome(restored,temp)
-                elif magic in (b"MNA9",b"MNS1") and data[:1]==b'Y':
+                elif magic in (b"MNA9",b"MNS1",b"MNAA") and data[:1]==b'Y':
                     from optimization.targets import decode as read_target
                     restored=read_target(data,n)
                     if data[1]&2:
                         restored=read_outcome(restored,temp)
-                elif magic in (b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'A':
+                elif magic in (b"MNA8",b"MNA9",b"MNS1",b"MNAA") and data[:1]==b'A':
                     from optimization.splice import decode as read_splice
                     restored=read_splice(data,n)
-                elif magic in (b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'V':
+                elif magic in (b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNAA") and data[:1]==b'V':
                     from optimization.transforms import decode as read_transform
                     restored=read_transform(data,n)
-                elif magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'G':
+                elif magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNAA") and data[:1]==b'G':
                     from optimization.graph_codec import decode as read_graph
                     restored=read_graph(data,n)
                 elif data[:1]==b'R':
                     check(m==2,"invalid repeat")
                     restored=data[1:]*n
-                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1] in (b'T',b'E'):
+                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNAA") and data[:1] in (b'T',b'E'):
                     from template_codec import decode, adaptive
                     restored=(decode(data[1:],n) if data[:1]==b'T'
                               else adaptive(data[1:],n,'decode'))
-                elif ((magic in (b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:4] in (b'OCM4',b'OC5A'))
-                      or (magic in (b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:4]==b'OCSW')):
+                elif ((magic in (b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNAA") and data[:4] in (b'OCM4',b'OC5A'))
+                      or (magic in (b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNAA") and data[:4]==b'OCSW')
+                      or (magic==b'MNAA' and data[:4] in (b'OCRA',b'OCPD'))):
                     check(m>=31 and int.from_bytes(data[4:8],"little")==n,"invalid outcome header")
                     restored=read_outcome(data,temp)
                 else:
@@ -337,6 +357,7 @@ def main():
         sfx.add_argument("source",type=Path)
         sfx.add_argument("destination",type=Path)
         sfx.add_argument("--verify",action="store_true",help="rebuild and compare an existing executable")
+        sfx.add_argument("--portfolio",action="store_true",help="compare seven single-member prediction and alphabet readers")
         sfx.add_argument("--causal",action="store_true",help="include all structured and causal predictor builds")
         sfx.add_argument("--regions",type=Path,help="JSON array of byte lengths for structured SFX search")
         sfx.add_argument("--lean",action="store_true",help="check the measured minimum in Lean")
@@ -377,6 +398,8 @@ def main():
                            help="certify indexed set partitions (may emit MNS1)")
             p.add_argument("--targets",action="store_true",
                            help="try indexed target families and shared transforms (may emit MNA9)")
+            p.add_argument("--alphabets",action="store_true",help="compare recursive supports with the bank")
+            p.add_argument("--derived-alphabets",action="store_true",help="also compare history-derived supports")
             p.add_argument("--splice",action="store_true",
                            help="compare a packed alphabet prefix and raw suffix (may emit MNA8)")
             p.add_argument("--frontier",type=int,choices=range(4),metavar="0..3",
@@ -415,7 +438,13 @@ def main():
         if not args.source.is_file():
             raise ValueError("expected a regular input file")
         with tempfile.TemporaryDirectory(dir=None if args.verify else target.parent) as td:
-            print(json.dumps(build(args.source,target,Path(td).resolve(),outcomes,args.verify,args.lean,regions,args.causal)))
+            if args.portfolio:
+                check(not args.causal,"use --regions with --portfolio, or use --causal separately")
+                from optimization.portfolio import build as compete
+                result=compete(args.source,target,Path(td).resolve(),outcomes,args.verify,args.lean,regions)
+            else:
+                result=build(args.source,target,Path(td).resolve(),outcomes,args.verify,args.lean,regions,args.causal)
+            print(json.dumps(result))
         return
     if args.mode=="insufficiency":
         from optimization.insufficiency import main as audit_main
@@ -471,7 +500,8 @@ def main():
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
-                     args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only)
+                     args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
+                     alphabets=args.alphabets,derived=args.derived_alphabets)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
