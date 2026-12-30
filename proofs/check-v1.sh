@@ -5,7 +5,7 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
-for unit in Frontier TransformBytes; do
+for unit in Frontier TransformBytes Expansion; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
   lean -DwarningAsError=true "proofs/${unit}Tests.lean"
 done

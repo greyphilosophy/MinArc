@@ -236,7 +236,7 @@ def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
-        if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1"):
+        if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNX1"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -246,7 +246,7 @@ def recover(src,out,temp,cache):
         check(len(head)==HEADER.size,"short header")
         _,size,chunk,expected=HEADER.unpack(head)
         needs_bank=magic in (b"MNA3",b"MNA4",b"MNA5")
-        if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1"):
+        if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNX1"):
             needs_bank=bool(chunk & BANK_FLAG)
             chunk &= ~BANK_FLAG
         # Only prototype MNA2 partitions used the 1 GiB span.
@@ -274,6 +274,10 @@ def recover(src,out,temp,cache):
                     restored=bank.decode(data,n)
                 elif data[:1]==b'\0':
                     restored=data[1:]
+                elif magic==b"MNX1":
+                    from optimization.layout import recover as restore_layout
+                    check(n==size,"expected one layout member")
+                    restored=restore_layout(data,n,lambda pkt: read_outcome(pkt,temp))
                 elif magic==b"MNS1" and data[:1]==b'S':
                     from optimization.sets import decode as read_sets
                     restored=read_sets(data,n)
@@ -340,6 +344,9 @@ def main():
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
+            if not SLIM:
+                p.add_argument("--expand",type=Path,metavar="PLAN.json",
+                               help="search reversible region programs for a single chunk")
             p.add_argument("--sets",action="store_true",
                            help="certify indexed set partitions (may emit MNS1)")
             p.add_argument("--targets",action="store_true",
@@ -383,6 +390,12 @@ def main():
         entry=args.cache.resolve(strict=True)
         check(entry.is_file() and entry.stat().st_size==21689868 and digest(entry)==EXPANDED,"wrong cache")
         cache=["--cache",entry]
+    recipe=None
+    if getattr(args,"expand",None):
+        from optimization import layout
+        check(0<src.stat().st_size<=args.chunk_mib*MIB,"layout needs a nonempty single chunk")
+        recipe=json.loads(args.expand.read_text())
+        layout.programs(layout.generate(recipe),src.stat().st_size)
     target=args.destination.absolute() if hasattr(args,"destination") else None
     if target:
         check(not os.path.lexists(target),"destination exists")
@@ -405,21 +418,34 @@ def main():
         elif args.mode=="compress":
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only)
+            if recipe is not None:
+                raw=src.read_bytes()
+                def evaluate(wire):
+                    return layout.offer(raw,wire,lambda x: outcomes(x,temp,True))
+                blob,layout_report=layout.upgrade(raw,out.read_bytes(),recipe,evaluate)
+                if layout_report['winner']>=0:
+                    out.write_bytes(blob)
+                    fmt="MNX1"
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
                     output_bytes=out.stat().st_size,output_sha256=digest(out))
+        incumbent=report['output_bytes']
+        if recipe is not None:
+            report['expansion']=layout_report
+            incumbent=layout_report['prior_bytes']
+            check(layout_report['selected_bytes']==report['output_bytes'],"layout price mismatch")
         if 'sets' in stats:
             report['sets']=stats.pop('sets')
-            expected=stats.get('frontier',{}).get('prior_bytes',report['output_bytes'])
+            expected=stats.get('frontier',{}).get('prior_bytes',incumbent)
             check(report['sets']['selected_bytes']==expected,"set price mismatch")
         if 'targets' in stats:
             report['targets']=stats.pop('targets')
-            expected=stats.get('frontier',{}).get('prior_bytes',report['output_bytes'])
+            expected=stats.get('frontier',{}).get('prior_bytes',incumbent)
             check(report['targets']['selected_bytes']==report.get('sets',{}).get('prior_bytes',expected),"target price mismatch")
         if 'frontier' in stats:
             report['frontier']=stats.pop('frontier')
-            check(report['frontier']['upper']==report['output_bytes'],"frontier price mismatch")
+            check(report['frontier']['upper']==incumbent,"frontier price mismatch")
         if 'reconstruction' in stats:
             report['reconstruction']=stats.pop('reconstruction')
         if stats:
