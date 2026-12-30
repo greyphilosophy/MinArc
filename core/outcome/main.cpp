@@ -375,21 +375,7 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
     }
 }
 
-int main(int argc,char **argv) try {
-    if(argc!=3 && argc!=5 && argc!=6) return 2;
-    ifstream in(argv[2],ios::binary|ios::ate);
-    if(!in || in.tellg()<=0 || in.tellg()>block+1) return 2;
-    U size=in.tellg();
-    in.seekg(0);
-    initialize();
-    if(argc>=5 && string(argv[1])=="encode"){
-        if(size>block) return 2;
-        vector<B> data(pad+size);
-        if(!in.read((char*)data.data()+pad,size)) return 2;
-        encode(data,argv[3],argv[4],argc==6?argv[5]:nullptr);
-        return 0;
-    }
-    if(argc!=3 || string(argv[1])!="decode") return 2;
+static int decode_packet(istream& in, U size) {
     char sig[4];
     if(!in.read(sig,4)) return 2;
     bool local=!memcmp(sig,"OCSW",4);
@@ -420,7 +406,34 @@ int main(int argc,char **argv) try {
     if(local)reader.finish(ac);else ac.check_end();
     if(crc32(0,data.data()+pad,n)!=crc) return 2;
     cout.write((char*)data.data()+pad,n);
-    return !cout;
+    return !cout.flush();
+}
+
+#ifdef MINARC_SFX
+extern "C" const char packet[], packet_end[];
+int main() try {
+    initialize();
+    string bytes(packet,packet_end);
+    istringstream in(bytes);
+    return decode_packet(in,bytes.size());
+#else
+int main(int argc,char **argv) try {
+    if(argc!=3 && argc!=5 && argc!=6) return 2;
+    ifstream in(argv[2],ios::binary|ios::ate);
+    if(!in || in.tellg()<=0 || in.tellg()>block+1) return 2;
+    U size=in.tellg();
+    in.seekg(0);
+    initialize();
+    if(argc>=5 && string(argv[1])=="encode"){
+        if(size>block) return 2;
+        vector<B> data(pad+size);
+        if(!in.read((char*)data.data()+pad,size)) return 2;
+        encode(data,argv[3],argv[4],argc==6?argv[5]:nullptr);
+        return 0;
+    }
+    if(argc!=3 || string(argv[1])!="decode") return 2;
+    return decode_packet(in,size);
+#endif
 } catch(const exception& e){
     cerr<<e.what()<<endl;
     return 2;

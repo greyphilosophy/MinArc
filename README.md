@@ -8,6 +8,23 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## Smallest standalone executable
+
+On Linux x86-64, ask General to compare complete, statically linked
+self-extractors. Each prints the original file to standard output.
+
+```sh
+bash core/build.sh
+python3 minarc.py sfx input.bin restore --lean > prices.json
+./restore > recovered.bin
+cmp input.bin recovered.bin
+python3 minarc.py sfx input.bin restore --verify --lean
+```
+
+The [SFX certificate](proofs/SFX.md) covers the exact list of eligible
+builds for this input and toolchain. Extraction needs only the executable
+and a compatible Linux kernel. Run only executables you trust.
+
 ## Formal research
 
 [Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental

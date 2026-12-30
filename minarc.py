@@ -326,6 +326,11 @@ def main():
     parser.add_argument("--version",action="version",version=f"MinArc {EDITION} 1.0-rc1")
     commands=parser.add_subparsers(dest="mode",required=True)
     if not SLIM:
+        sfx=commands.add_parser("sfx",help="smallest tested standalone Linux x86-64 ELF")
+        sfx.add_argument("source",type=Path)
+        sfx.add_argument("destination",type=Path)
+        sfx.add_argument("--verify",action="store_true",help="rebuild and compare an existing executable")
+        sfx.add_argument("--lean",action="store_true",help="check the measured minimum in Lean")
         audit=commands.add_parser("insufficiency",help="audit five finite Calgary restrictions")
         audit.add_argument("folder",type=Path)
         audit.add_argument("champion",type=Path)
@@ -368,6 +373,14 @@ def main():
         p.add_argument("--cache",type=Path)
         p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
     args=parser.parse_args()
+    if args.mode=="sfx":
+        from optimization.sfx import build
+        target=args.destination.absolute()
+        if not args.source.is_file():
+            raise ValueError("expected a regular input file")
+        with tempfile.TemporaryDirectory(dir=None if args.verify else target.parent) as td:
+            print(json.dumps(build(args.source,target,Path(td).resolve(),outcomes,args.verify,args.lean)))
+        return
     if args.mode=="insufficiency":
         from optimization.insufficiency import main as audit_main
         return audit_main(args.folder,args.champion,args.keep)

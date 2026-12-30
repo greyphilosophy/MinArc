@@ -73,6 +73,8 @@ python3 -m optimization.history
 python3 proofs/search_costs.py
 lean -DwarningAsError=true -o "$build/proofs/Mixer.olean" proofs/Mixer.lean
 lean -DwarningAsError=true proofs/MixerTests.lean
+lean -DwarningAsError=true -o "$build/proofs/SFX.olean" proofs/SFX.lean
+lean -DwarningAsError=true proofs/SFXTests.lean
 if [ "$#" -eq 2 ]; then
   lean --run proofs/Trace.lean "$1" "$2"
 else
