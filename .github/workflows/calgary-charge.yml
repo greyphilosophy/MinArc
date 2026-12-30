@@ -4,6 +4,7 @@ on:
   push:
     branches: [research/calgary-charge]
     paths: ['.github/workflows/calgary-charge.yml']
+concurrency: calgary-champion-trace
 permissions:
   contents: read
 jobs:
