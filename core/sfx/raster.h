@@ -4,8 +4,13 @@ namespace raster {
 using Byte=unsigned char;
 using Word=unsigned;
 static Byte table[1<<21][2];
-static int weights[34][12];
-static int odds[256],probability[4097];
+#ifdef MINARC_WIDE_RASTER
+constexpr int Radius=3840, Banks=1025, Gain=13;
+#else
+constexpr int Radius=2048, Banks=34, Gain=14;
+#endif
+static int weights[Banks][12];
+static int odds[256],probability[2*Radius+1];
 
 static void run(Byte *data,Word n,Word width,const Byte *packet){
     for(int i=0;i<256;i++){
@@ -14,11 +19,11 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
         odds[i]=k*16+((v<<4)>>k)-16;
     }
     unsigned long v=1ul<<30;
-    for(int i=0;i<=2048;i++){
+    for(int i=0;i<=Radius;i++){
         unsigned long a=v>>12;
         int p=int((a*65536)/(a+(1<<18)));
-        probability[2048+i]=p;
-        probability[2048-i]=65536-p;
+        probability[Radius+i]=p;
+        probability[Radius-i]=65536-p;
         v+=(v*2843+524288)>>20;
     }
     Word low=0,high=~0u,code=0;
@@ -43,15 +48,19 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
             (up^two), (left&255)*65536u+up, (two<<16)+up};
         Byte *rows[12];
         int x[12],sum=0;
+#ifdef MINARC_WIDE_RASTER
+        int *local=weights[1+(keys[4]&1023)];
+#else
         int *local=weights[1+(keys[3]&31)];
+#endif
         for(Word j=0;j<12;j++){
             Word key=(keys[j]+j*0x9e3779b9u)*0x85ebca6bu;
             Byte *r=rows[j]=table[key>>11];
             x[j]=odds[r[1]]-odds[r[0]];
             sum+=x[j]*(weights[0][j]+local[j]);
         }
-        int z=(sum>>12)+2048;
-        int p=probability[z<0?0:z>4096?4096:z];
+        int z=(sum>>12)+Radius;
+        int p=probability[z<0?0:z>2*Radius?2*Radius:z];
         Word mid=low+(((unsigned long)(high-low)*(65536-p))>>16);
 #ifdef PACK_FIELDS
         int bit=(data[i/8]>>(7-i%8))&1;
@@ -70,7 +79,7 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
             high=high*256+255;
         }
         for(int j=0;j<12;j++){
-            int d=((bit*65536-p)*x[j]+8192)>>14;
+            int d=((bit*65536-p)*x[j]+(1<<(Gain-1)))>>Gain;
             for(int* w:{weights[0],local}){
                 int u=w[j]+d;
                 w[j]=u< -32768?-32768:u>32768?32768:u;

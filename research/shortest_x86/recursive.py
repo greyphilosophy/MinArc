@@ -151,13 +151,14 @@ for(int j=0;j<nx;j+=8){
     )
 
 
-def build(w, src, mode, packet):
+def build(w, src, mode, packet, adapter=None):
     import grammar
 
     t = clock()
     folder = w / str(mode)
     folder.mkdir(exist_ok=True)
-    (folder / 'decoder.cpp').write_text(source(src, w, mode))
+    code = source(src, w, mode)
+    (folder / 'decoder.cpp').write_text(adapter(code) if adapter else code)
     (folder / 'packet.S').write_text(
         '.section .stream,"a"\n.global packet,packet_end\npacket:\n.incbin "payload"\npacket_end:\n.section .note.GNU-stack,"",@progbits\n'
     )
@@ -195,12 +196,15 @@ def build(w, src, mode, packet):
     return blob, dict(mode=mode, **shape, build=elapsed(t))
 
 
-def wrap(w, blob, n, depth):
+def wrap(w, blob, n, depth, normalize=None):
     t = clock()
     tool = s.backend().tool
     front = blob[:-n]
     defs = ['-DLENGTH=' + str(len(front)), '-DDEPTH=' + str(depth)]
     tool(w, 'gcc', '-O3', '-DHOST', *defs, HERE / 'prefix.c', '-o', 'compress')
+    if normalize:
+        front = normalize(front)
+        defs.append('-DNORMALIZE')
     packed = tool(w, './compress', data=front)
     (w / 'payload').write_bytes(packed + blob[-n:])
     tool(w, 'gcc', '-c', 'packet.S', '-o', 'packet.o')
