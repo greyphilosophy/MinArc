@@ -71,7 +71,12 @@ static Offer choose(const Bytes &raw,U width){
             for(auto &t:search->finalists)
                 best.consider(0,calibration::discoveryMode,n,t.packet());
 #ifndef FIT_CAPTURE
-            if(fit)optimizeStreams(best,events);
+            if(fit){
+                calibration::gradient::optimize(events,[&](Bytes packet){
+                    best.consider(0,calibration::gradient::mode,n,move(packet));
+                });
+                optimizeStreams(best,events);
+            }
 #endif
             if(compete){
                 auto alt=predictAll(v);
@@ -118,7 +123,9 @@ static Bytes getGroup(istream &in,U n,U w){
     require(length && length<=2*n && (route==7 || length>=n));
     if(route!=4 && route!=5 && route!=7)require(length==n);
     Bytes buf(size);require(bool(in.read((char*)buf.data(),size)));
-    if(mode>=image::patchMode){
+    // Mode 17 uses the existing span width to distinguish raster and ordinary groups.
+    static_assert(image::patchMode==calibration::gradient::mode);
+    if(mode>image::patchMode || (mode==image::patchMode && w)){
         require(!route && length==n);
         return image::restore(move(buf),n,w,mode);
     }

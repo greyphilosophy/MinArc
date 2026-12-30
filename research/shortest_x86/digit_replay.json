@@ -1,0 +1,27 @@
+{
+  "winner": "a4190bb874ee30d3dea15e45913ae72f226a5773058a73b960b9c0aeaa3b4e28",
+  "replay": {
+    "wall": 3552.721504,
+    "user": 3241.909231,
+    "system": 36.112386,
+    "maxrss_KiB": 757532
+  },
+  "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "output_bytes": 3141622,
+  "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "path": {
+    "path": "1",
+    "parent": "e10c33b0c76207eeb1ef005b0b38680d6444b2a9a33d0f90cd8a04f3670acc03",
+    "sha": "a4190bb874ee30d3dea15e45913ae72f226a5773058a73b960b9c0aeaa3b4e28",
+    "reader": 1580,
+    "packed": 12968,
+    "tail": 558950,
+    "total": 573498,
+    "build_check": {
+      "wall": 5.504207,
+      "user": 3.997665,
+      "system": 0.893766,
+      "maxrss_KiB": 34176
+    }
+  }
+}

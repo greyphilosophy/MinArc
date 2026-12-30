@@ -23,7 +23,7 @@ class WeightTests(unittest.TestCase):
                     self.assertEqual(result.stdout,original)
             self.assertNotEqual((d/'15').read_bytes(), (d/'16').read_bytes())
             data = bytearray((d/'15').read_bytes())
-            for pos,value in [(22,17),(21,4),(8,data[8]^1),(34,16),(35,8)]:
+            for pos,value in [(22,18),(21,4),(8,data[8]^1),(34,16),(35,8)]:
                 bad = data.copy()
                 bad[pos] = value
                 (d/'bad').write_bytes(bad)

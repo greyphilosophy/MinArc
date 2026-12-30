@@ -11,7 +11,11 @@ struct Expert {
 #ifndef CACHED_PPM
     backoff::Model ppm{};
 #endif
+#ifdef INLINE_MATCH
+    static constexpr int Channels=INPUTS+2;
+#else
     static constexpr int Channels=INPUTS+1;
+#endif
 #else
     static constexpr int Channels=INPUTS;
 #endif
@@ -72,6 +76,9 @@ struct Expert {
 #else
         features[INPUTS]=stretchOdds(ppm.forecast())-base;
 #endif
+#endif
+#ifdef INLINE_MATCH
+        features[INPUTS+1]=(res>>16)*float(MATCH_GAIN);
 #endif
         float z=0;
         for(int j=0;j<LAYERS;j++){

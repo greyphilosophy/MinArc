@@ -1,5 +1,10 @@
 # Image models in MinArc General
 
+The merged reader dispatches mode 17 by span width. Width zero selects
+the [six-rate learner](DECODED_GRADIENT.md), while a valid raster width
+selects the image patch. Both groups can occur in the same JX01 packet.
+The measurements below use the indicated pre-integration baseline.
+
 General saved **156,804 bytes on 25 images** and 997 more on the two
 historical streams. On all 27 archives, the saving is **140,196 bytes with
 one shared default reader**. If the two historical streams are the entire

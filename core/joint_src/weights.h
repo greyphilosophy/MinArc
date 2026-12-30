@@ -72,6 +72,7 @@ struct Layer {
 #include "discovery.h"
 #include "events.h"
 #include "arithmetic.h"
+#include "gradient.h"
 #ifndef JX_READ
 #include "fit.h"
 #endif
@@ -83,6 +84,7 @@ template<bool reading> struct Weighted : Experts {
     Discovery *search=nullptr;
     Machine *custom=nullptr;
     Calibrator *fitted=nullptr;
+    gradient::Learner *learner=nullptr;
     Layer layers[reading?1:count];
     AC streams[reading?1:count];
     int forecast(int z,int q,const int *teacher,U pre,int depth,int k,bool active){
@@ -91,6 +93,7 @@ template<bool reading> struct Weighted : Experts {
         if constexpr(reading){
             if(custom)return custom->forecast(i);
             int q8=layers[0].predict(i,selected);
+            if(learner)return learner->predict(q8,fieldsOf(i,k,left,q8));
             return fitted?int(fitted->predict(q8,fieldsOf(i,k,left,q8))):q8;
         }
         if(search)search->forecast(i);
@@ -105,6 +108,7 @@ template<bool reading> struct Weighted : Experts {
         if constexpr(reading){
             if(custom)custom->learn(bit);else layers[0].learn(bit,selected);
             if(fitted)fitted->update(bit);
+            if(learner)learner->learn(bit);
         }
         else for(int j=0;j<count;j++){
             if(j==3 && events)events->push_back({U(layers[j].prediction)|(key<<16)|(U(bit)<<31)});
@@ -129,14 +133,19 @@ static array<Bytes,count+1> price(const Bytes &raw,Discovery *search=nullptr,vec
     return streams;
 }
 static Bytes restore(Bytes packet,U n,U mode){
-    require(mode>=first && mode<=fittedMode);
+    require(mode>=first && mode<=gradient::mode);
     memset(weights,0,sizeof(weights));
     Bytes data(pad+n);
     vector<Cell> cells(1<<25);vector<U> last(1<<21);
     auto expert=make_unique<Weighted<true>>();
     unique_ptr<Machine> custom;
     Calibrator fitted;
-    if(mode==fittedMode){
+    gradient::Learner learner;
+    if(mode==gradient::mode){
+        learner.parse(packet);
+        expert->selected=3;
+        expert->learner=&learner;
+    }else if(mode==fittedMode){
         fitted.parse(packet);
         expert->selected=3;
         expert->fitted=&fitted;

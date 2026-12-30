@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 cd -- "$(dirname -- "$0")/.."
+lean -DwarningAsError=true proofs/X86General.lean
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
@@ -95,6 +96,8 @@ lean -DwarningAsError=true proofs/SFXTests.lean
 lean -DwarningAsError=true proofs/Structured.lean
 lean -DwarningAsError=true proofs/Causal.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
+lean -DwarningAsError=true proofs/DecodedGradient.lean
+python3 -m unittest test_gradient.GradientTests.test_prices
 lean -DwarningAsError=true proofs/ImageModels.lean
 python3 research/check_images.py
 python3 -m unittest test_arithmetic_fit.FitTests.test_receipts

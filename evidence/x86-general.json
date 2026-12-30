@@ -1,0 +1,249 @@
+{
+  "scope": "Synthetic regression inputs, no held-out or corpus claim",
+  "compiler": "g++ 14.2.0",
+  "threads": 1,
+  "chunk_bytes": 8388608,
+  "frame_bytes": 40,
+  "header_bytes": 48,
+  "shared_decoder": "Existing portable V reader, zero additional per-file decoder bytes",
+  "inputs": [
+    "bytes(range(256))*15",
+    "rng.randbytes(988)",
+    "b'green eyes and a coffee cup\\n'*41",
+    "b'Z'*4097",
+    "rng.randbytes(211)+bytes(range(240))*3"
+  ],
+  "rng": "Python random.Random(18), sampled in listed order",
+  "cases": [
+    {
+      "name": "binary",
+      "input_sha256": "83dc02d901e8a49ca4b947863025472430413d6c2ecf1cabe93ec6202765a123",
+      "prior": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 3840,
+        "output_bytes": 533,
+        "output_sha256": "8edf7717a3adcef4dae9a14f62ece57badbd6fdf16f9eb38bcc3f137c6523728",
+        "wall_s": 18.3541,
+        "cpu_s": 9.9099,
+        "peak_process_KiB": 273920
+      },
+      "search": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA7",
+        "input_bytes": 3840,
+        "output_bytes": 97,
+        "output_sha256": "1a61a8aab1ac77c80a66df2dc2239d5d452f331d7cfd923ab02ee698f7a98d14",
+        "x86_search": {
+          "prior_bytes": 533,
+          "selected_bytes": 97,
+          "proposed_bytes": 97,
+          "pages": 1,
+          "wins": 1,
+          "evaluated": 198,
+          "aliases": 29
+        },
+        "wall_s": 16.3879,
+        "cpu_s": 7.5754,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA7",
+        "input_bytes": 97,
+        "output_bytes": 3840,
+        "output_sha256": "83dc02d901e8a49ca4b947863025472430413d6c2ecf1cabe93ec6202765a123",
+        "wall_s": 0.0684,
+        "cpu_s": 0.3308,
+        "peak_process_KiB": 14592
+      }
+    },
+    {
+      "name": "noise",
+      "input_sha256": "07bb7fd7919d3f33e92a6d85164c6e7c2c5792a82dc256a9ea010c9228999606",
+      "prior": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 988,
+        "output_bytes": 1077,
+        "output_sha256": "ae82e84a27045e610473d8e622ef0badf2f530b9fe977e979bf2825992e994e2",
+        "wall_s": 4.2303,
+        "cpu_s": 2.4434,
+        "peak_process_KiB": 273792
+      },
+      "search": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 988,
+        "output_bytes": 1077,
+        "output_sha256": "ae82e84a27045e610473d8e622ef0badf2f530b9fe977e979bf2825992e994e2",
+        "x86_search": {
+          "prior_bytes": 1077,
+          "selected_bytes": 1077,
+          "proposed_bytes": 1078,
+          "pages": 1,
+          "wins": 0,
+          "evaluated": 198,
+          "aliases": 12
+        },
+        "wall_s": 3.6798,
+        "cpu_s": 3.5752,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 1077,
+        "output_bytes": 988,
+        "output_sha256": "07bb7fd7919d3f33e92a6d85164c6e7c2c5792a82dc256a9ea010c9228999606",
+        "wall_s": 0.0212,
+        "cpu_s": 0.3942,
+        "peak_process_KiB": 14592
+      }
+    },
+    {
+      "name": "text",
+      "input_sha256": "982cf7de6d66cbb8e2dce11697ea04bd645b4fb53499844b2c4a62132e59ae6b",
+      "prior": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 1148,
+        "output_bytes": 281,
+        "output_sha256": "5e37504ccb07eda2076da68bbc9037b67c8b4e435d30937bef4d890576c281c6",
+        "wall_s": 4.164,
+        "cpu_s": 4.4313,
+        "peak_process_KiB": 273920
+      },
+      "search": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 1148,
+        "output_bytes": 281,
+        "output_sha256": "5e37504ccb07eda2076da68bbc9037b67c8b4e435d30937bef4d890576c281c6",
+        "x86_search": {
+          "prior_bytes": 281,
+          "selected_bytes": 281,
+          "proposed_bytes": 1095,
+          "pages": 1,
+          "wins": 0,
+          "evaluated": 198,
+          "aliases": 24
+        },
+        "wall_s": 7.0005,
+        "cpu_s": 5.0008,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 281,
+        "output_bytes": 1148,
+        "output_sha256": "982cf7de6d66cbb8e2dce11697ea04bd645b4fb53499844b2c4a62132e59ae6b",
+        "wall_s": 4.1741,
+        "cpu_s": 2.4865,
+        "peak_process_KiB": 273024
+      }
+    },
+    {
+      "name": "repeated",
+      "input_sha256": "252a3370c1b76874608df4bddcec49b44df2367ea4b618aa7a5acb4b35709c97",
+      "prior": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 4097,
+        "output_bytes": 90,
+        "output_sha256": "0acfbcee39fc837242afc7c2f1c27af6694025eba9f1ad5bbd5d2549317ebcef",
+        "wall_s": 0.0262,
+        "cpu_s": 0.6054,
+        "peak_process_KiB": 14336
+      },
+      "search": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 4097,
+        "output_bytes": 90,
+        "output_sha256": "0acfbcee39fc837242afc7c2f1c27af6694025eba9f1ad5bbd5d2549317ebcef",
+        "x86_search": {
+          "prior_bytes": 90,
+          "selected_bytes": 90,
+          "proposed_bytes": 98,
+          "pages": 2,
+          "wins": 0,
+          "evaluated": 198,
+          "aliases": 44
+        },
+        "wall_s": 0.9796,
+        "cpu_s": 1.3508,
+        "peak_process_KiB": 33196
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 90,
+        "output_bytes": 4097,
+        "output_sha256": "252a3370c1b76874608df4bddcec49b44df2367ea4b618aa7a5acb4b35709c97",
+        "wall_s": 0.0654,
+        "cpu_s": 0.9181,
+        "peak_process_KiB": 14592
+      }
+    },
+    {
+      "name": "mixed",
+      "input_sha256": "6c58d3d155b3102e23ef6fe52bd3e0a6641af077ccfd8690abf7143a7d00be45",
+      "prior": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 931,
+        "output_bytes": 783,
+        "output_sha256": "384869644f018dd077d739718355f48a004f491bf11f1bfad699a468549a6e24",
+        "wall_s": 10.5239,
+        "cpu_s": 8.9561,
+        "peak_process_KiB": 273920
+      },
+      "search": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA7",
+        "input_bytes": 931,
+        "output_bytes": 422,
+        "output_sha256": "f449d187bad9a00a22704f4af38fe696cc2f4006a03576c9f54db2e3265c20ec",
+        "x86_search": {
+          "prior_bytes": 783,
+          "selected_bytes": 422,
+          "proposed_bytes": 422,
+          "pages": 1,
+          "wins": 1,
+          "evaluated": 198,
+          "aliases": 8
+        },
+        "wall_s": 9.2479,
+        "cpu_s": 8.4813,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA7",
+        "input_bytes": 422,
+        "output_bytes": 931,
+        "output_sha256": "6c58d3d155b3102e23ef6fe52bd3e0a6641af077ccfd8690abf7143a7d00be45",
+        "wall_s": 0.0263,
+        "cpu_s": 0.3462,
+        "peak_process_KiB": 14592
+      }
+    }
+  ]
+}
