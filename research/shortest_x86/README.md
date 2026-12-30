@@ -7,6 +7,83 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Historical target — PAsQDa, April 2005
+
+The [Calgary leaderboard](https://mattmahoney.net/dc/calgary.html) lists
+Alexander Rhatushnyak at 608,980 bytes in December 2004 without an archive
+link. The next smaller linked entry is Przemysław Skibiński's
+[pc.ha](https://mattmahoney.net/dc/pc.ha) at 603,416 bytes. Its decoder
+credits Mahoney, Rhatushnyak and Skibiński.
+
+[historical.py](historical.py) imports this single pinned entry. It is
+a research comparison for a fixed target. It cannot encode a new
+corpus. The repository contains the adapter and measurements only.
+Supply the original file locally. Requirements are those for the x86
+search plus libarchive with RAR support. The command compiles historical
+third-party C++ and runs the resulting images. Use a disposable Linux
+x86-64 environment. Hash checks reject different inputs before extraction.
+The names in the archive are never used as output paths.
+
+```sh
+python3 historical.py /path/to/pc.ha /path/to/calgary --output restore
+lean -DwarningAsError=true Historical.lean
+```
+
+Add `--rattle "$lib"` for the semantic dispatch audit described below.
+The program writes the 14 files to stdout in manifest order, without a
+directory. Each build must match the manifest-checked concatenation
+before the smaller image may be saved. No clock, compiler, archive
+utility, input files or shared libraries are needed at replay.
+
+### Translating the score
+
+The HA envelope occupies 55 bytes. Its stored members are a 10,875-byte
+RAR containing the 39,773-byte C++ source and a 592,486-byte PAsQDa
+archive. The latter includes a 194-byte directory, replaced here by
+a compiled offset and size table. The retained 592,292 bytes include
+the side stream for line endings and its length. Native code uses 32-bit
+model words, a private output buffer, anonymous zero-filled mappings,
+and Linux write and exit syscalls. Model order and output order differ.
+For example, book2 is decoded first and the character model saves a
+snapshot afterwards. The picture uses a dedicated model. These choices
+are potential experiments for MinArc's general encoder. This comparison
+does not isolate their individual contributions.
+
+The two builds differ only in table representation. One keeps 256
+20-byte counter entries and a dictionary pointer table. The other
+uses seven bytes per counter, including four byte transitions, two
+ten-bit counts and two two-bit probability indices. It also reconstructs
+pointers to 223 consecutive NUL-terminated words. [Historical.lean](Historical.lean)
+proves the count and index packing identity, disjointness of ordered
+intervals and the reported byte arithmetic. Checks of compiler output,
+the dictionary implementation and complete reconstruction are empirical.
+
+### Staged results
+
+[Receipts](historical.json) cover two standalone programs and their
+replays in empty working directories. GCC 14.2 produced byte-identical
+images on rebuild. Every size includes headers, executable code, embedded
+data, alignment and tables. Additional work memory is allocated at runtime.
+
+| Program | Stream | Code | Other ELF | Total | Build CPU (s) | Audit CPU (s) | Replay CPU (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original tables | 592,292 | 23,754 | 8,434 | 624,480 | 1.52 | 2.84 | 272.29 |
+| Packed tables | 592,292 | 23,956 | 3,408 | 619,656 | 1.22 | 1.94 | 253.91 |
+
+Rattle dispatched 6,501 and 6,550 instructions respectively. Both
+reproduced all 3,141,622 bytes. Single runs overlapped with other work.
+Each build time includes extraction, adaptation and instruction lifting.
+The data was supplied by the historical archive, so no encoder was run.
+An additional hosted port reproduced the 14 files separately in 169.06
+CPU seconds. That diagnostic and test-suite costs are outside the table.
+
+Relative to the 632,288-byte CompactSwitch program, the packed version
+saved 30,776 stream bytes and spent 18,144 more on its reader, a net
+12,632-byte improvement. This is a smaller witness for the same Linux
+stdout contract, subject to any separately imposed time and memory
+limits. It remains 16,240 bytes above the historical HA price, which
+allows an external unpacker and compiler.
+
 ## Proof-checked address rewrites
 
 Use `--certified` to require a Lean check of each local change, price
