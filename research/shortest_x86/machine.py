@@ -45,7 +45,7 @@ def shrink(source):
     return ''.join(lines),count
 
 
-def link(work,source,mode,packet,ordered):
+def link(work,source,mode,packet,ordered,symbols=None):
     backend=s.backend()
     script=(backend.BASE/'image.ld').read_text().replace('*(.text*)',
         '__code_start = .; *(.text*) __code_end = .;')
@@ -60,6 +60,8 @@ def link(work,source,mode,packet,ordered):
         *libs,'-o','image')
     sym={fields[2]:int(fields[0],16) for line in backend.tool(work,'nm','image').splitlines()
          if len(fields:=line.split())==3}
+    if symbols is not None:
+        symbols.update(sym)
     backend.strip_sections(work/'image')
     blob=(work/'image').read_bytes()
     start,end=sym[b'__code_start'],sym[b'__code_end']
@@ -110,7 +112,7 @@ def verified(work,blob,data):
         raise ValueError('x86 replay mismatch')
 
 
-def optimize(data,dump=None):
+def optimize(data,dump=None,certify=False,rattle=None):
     """Use the complete previous menu plus the linked x86 reader variants."""
     from bench_deflate import clock,elapsed,digest
     start=clock()
@@ -136,8 +138,14 @@ def optimize(data,dump=None):
                     report['models'][mode]=dict(floor=floor,fit=timing)
                     continue
                 t=clock()
-                blob,row=search(work,mode,n,packet,dump)
-                row.update(fit=timing,search=elapsed(t))
+                if certify:
+                    import certified
+                    blob,row=certified.search(work,mode,n,packet)
+                    row.update(fit=timing,search=elapsed(t))
+                    certified.validate(blob,row,rattle)
+                else:
+                    blob,row=search(work,mode,n,packet,dump)
+                    row.update(fit=timing,search=elapsed(t))
                 t=clock()
                 verified(work,blob,data)
                 row['replay']=elapsed(t)
