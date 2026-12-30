@@ -184,13 +184,15 @@ def link(work, level, total, n, packet, plan, tile):
                 program_bytes=len(program),expanded_bytes=len(plan))
 
 
-def variants(data, lengths, work, outcomes):
+def variants(data, lengths, work, outcomes, causal=False):
     from .sfx import tool
     blocks=split(data,lengths)
     prepare(work)
     for level in range(1,5):
         body,program,picture=arrange(blocks,level,work)
         packet=outcomes(body,work,True)[-1]
+        if causal and level==3:
+            records_input=body,program,packet
         tile=b''
         if picture:
             x,width=picture
@@ -199,3 +201,6 @@ def variants(data, lengths, work, outcomes):
     # Same fitted stream and same inverse program. Charge the grammar and
     # the native interpreter once, with no assumption that factoring wins.
     yield NAMES[4],link(work,5,len(data),len(body),packet,program,tile)
+    if causal:
+        from .causal import variants as extra
+        yield from extra(work, *records_input, outcomes)

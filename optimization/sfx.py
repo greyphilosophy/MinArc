@@ -128,14 +128,14 @@ def candidates(data, work, outcomes):
                 yield 'compactSwitch', *compact_switch(packet, n)
 
 
-def statement(n, rows, index, structured=False):
-    check = 'checkStructured' if structured else 'check'
+def statement(n, rows, index, structured=False, causal=False):
+    check = 'checkCausal' if causal else 'checkStructured' if structured else 'check'
     entries = ', '.join(f'⟨.{r["name"]}, {r["reader"]}, {r["payload"]}⟩' for r in rows)
     return (f'example : MinArc.SFX.{check} {n} [{entries}] {index} '
             f'{rows[index]["bytes"]} = true := by decide')
 
 
-def build(src, target, work, outcomes, verify=False, lean=False, regions=None):
+def build(src, target, work, outcomes, verify=False, lean=False, regions=None, causal=False):
     if platform.system() != 'Linux' or platform.machine() != 'x86_64':
         raise ValueError('sfx requires Linux x86-64')
     if not verify and os.path.lexists(target):
@@ -149,10 +149,12 @@ def build(src, target, work, outcomes, verify=False, lean=False, regions=None):
     image, best = work/'image', work/'best'
     rows = []
     profile = 'linux-x86_64-static-v2'
+    if causal and regions is None:
+        regions = [len(data)]
     if regions is not None:
         from . import structured
         structured.split(data, regions)
-        profile = 'linux-x86_64-structured-v3'
+        profile = 'linux-x86_64-causal-v4' if causal else 'linux-x86_64-structured-v3'
 
     def trial(name, costs):
         image.chmod(0o700)
@@ -175,11 +177,11 @@ def build(src, target, work, outcomes, verify=False, lean=False, regions=None):
             tiny(work, len(data), flags)
         trial(name, dict(payload=len(payload)))
     if regions is not None:
-        for name, costs in structured.variants(data, regions, work, outcomes):
+        for name, costs in structured.variants(data, regions, work, outcomes, causal):
             trial(name, costs)
     i = choose([r['bytes'] for r in rows])
     winner = rows[i]
-    claim = statement(len(data), rows, i, regions is not None)
+    claim = statement(len(data), rows, i, regions is not None, causal)
     if lean:
         source = (ROOT/'proofs/SFX.lean').read_text()+'\n'+claim+'\n'
         tool(ROOT, 'lean', '-DwarningAsError=true', '--stdin', data=source.encode())

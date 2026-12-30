@@ -33,6 +33,10 @@ With known region lengths, add `--regions lengths.json` to both SFX commands.
 The [structured search](proofs/STRUCTURED.md) tries five additional builds
 and keeps every eligible prior candidate. Only the builder reads the JSON array.
 
+Add `--causal` to include [five more predictors and transforms](proofs/CAUSAL.md).
+It enables structured search, treating a nonempty input of up to 64 MiB as
+one region unless you supply lengths. Use the same flags for verification.
+
 ## Formal research
 
 [Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental

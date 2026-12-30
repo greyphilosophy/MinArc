@@ -41,6 +41,9 @@ static void tables(){
 #include "adapt.h"
 #include "count.h"
 #include "switch.h"
+#ifdef CAUSAL
+#include "../sfx/causal.h"
+#endif
 #ifdef MINARC_SWITCH_ELF
 static Params cfg{0,0,0};
 #else
@@ -203,7 +206,11 @@ template<bool decode> void process(vector<B>& data, AC& ac){
                     memory->prepare(pre,s);
                     int qr=layer.predict(*memory,pre,k,s,mode);
                     if(reader.width && !k && pos%reader.width==0)reader.start(ac);
+#ifdef CAUSAL
+                    bit=causal::step(ac,layer,qp,x,k,pre,depth,active,stride!=0,p,pos);
+#else
                     bit=ac.code<true>(reader.width?forecasts(qp,layer)[reader.choice]:layer.coded);
+#endif
                     layer.update(bit,qr,mode);
                     memory->update(bit,qp,s);
                 } else bit=ac.code<true>(U(qp)<<14);
