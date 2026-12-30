@@ -37,8 +37,22 @@ struct Reader {
     }
 };
 
+#ifdef ERROR_ROUTE
+#include "../../research/discovery/feedback.h"
+static Calibration correction;
+struct Feedback : Reader {
+    template<bool decode> U code(U p,U bit) {
+        return correction.step<ERROR_ROUTE,decode>(static_cast<Reader&>(*this),p>>14,bit);
+    }
+};
+#endif
+
 extern "C" __attribute__((noreturn,force_align_arg_pointer)) void start() {
+#ifdef ERROR_ROUTE
+    Feedback r;
+#else
     Reader r;
+#endif
     for (int i=0;i<32;i++) r.next();
     tables();
     online_model<true>(data_bytes,r,cells,last);

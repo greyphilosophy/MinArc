@@ -113,3 +113,8 @@ including 4.434 setup/search. See probe.json for encode/build/decode splits.
 A second independent ledger and replay check took 32.446 CPU s.
 The final Lean run took 3.234 CPU s. The operator and selection unit tests
 took 1.444 CPU s. A separate small CLI smoke test took 10.603 CPU s.
+
+## OCM1 feedback
+
+Use [the feedback experiment](FEEDBACK.md) to rank models against OCM1's own
+probabilities and compare the downstream cost of the byte proposals.
