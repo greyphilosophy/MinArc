@@ -95,6 +95,8 @@ lean -DwarningAsError=true proofs/SFXTests.lean
 lean -DwarningAsError=true proofs/Structured.lean
 lean -DwarningAsError=true proofs/Causal.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
+lean -DwarningAsError=true proofs/ImageModels.lean
+python3 research/check_images.py
 python3 -m unittest test_arithmetic_fit.FitTests.test_receipts
 if [ "$#" -eq 2 ]; then
   lean --run proofs/Trace.lean "$1" "$2"

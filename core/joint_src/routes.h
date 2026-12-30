@@ -7,7 +7,9 @@
 #define DISCOVERY_SHIFT 4
 #define RASTER_MODE 2
 #define RASTER_RATE 13
+#include "image_patch.h"
 #define JOINT_PAGE
+#define IMAGE_PATCH
 #define PACK_FIELDS
 namespace writePage {
 #include "../sfx/raster.h"
@@ -16,6 +18,7 @@ namespace writePage {
 namespace readPage {
 #include "../sfx/raster.h"
 }
+#undef IMAGE_PATCH
 #undef JOINT_PAGE
 
 struct Span { U begin,end,width; }; // width 0 ordinary, 1 numeric, >=8 bitmap

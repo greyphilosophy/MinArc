@@ -43,11 +43,39 @@ def run(exe, args, cwd, dest=None, stdin=None):
         sys.stderr.buffer.write(r.stderr)
     return r.returncode
 
+def image_upgrade(data, src, prior, temp, sizes):
+    """Only the winning prior packet can supply a patchable regional plan."""
+    if len(data)>8*MIB:
+        return prior
+    regional=prior[:4]==b"JX01"
+    if not data.startswith((b"BM", b"\xff\xd8")):
+        if not regional or not any(int.from_bytes(prior[i:i+4],"little")>=8
+                                   for i in range(17,17+8*prior[12],8)):
+            return prior
+    seed=None
+    if regional:
+        seed=temp/"prior"
+        seed.write_bytes(prior)
+    trial=temp/"images"
+    try:
+        run("joint",["i",src],temp,trial,stdin=seed)
+        packet=trial.read_bytes()
+        if not packet:
+            return prior
+        check(packet[:4]==b"JX01" and int.from_bytes(packet[4:8],"little")==len(data),
+              "invalid image candidate")
+    except (OSError, ValueError, RuntimeError) as error:
+        print(f"Skipping image candidate: {error}",file=sys.stderr)
+        return prior
+    sizes["images"]=len(packet)
+    return packet if len(packet)<len(prior) else prior
+
 def member(data, temp, online=True, retain=None, experts=True, ledger=None, joint=True):
     if len(data) <= 80:
         return b'\0'+data
     if data.count(data[:1])==len(data):
         return b'R'+data[:1]
+    sizes={}
     src, out = temp/"raw", temp/"packet"
     src.write_bytes(data)
     if SLIM:
@@ -88,13 +116,15 @@ def member(data, temp, online=True, retain=None, experts=True, ledger=None, join
                 except (OSError, ValueError, RuntimeError) as error:
                     print(f"Skipping joint candidate: {error}",file=sys.stderr)
             out=min(offers,key=lambda f:f.stat().st_size)
-            if ledger is not None:
-                sizes={f.name:f.stat().st_size for f in offers}
-                sizes["literal"]=len(data)+1
-                ledger.append(sizes)
-    if out.stat().st_size >= len(data)+1:
-        return b'\0'+data
-    return out.read_bytes()
+            sizes={f.name:f.stat().st_size for f in offers}
+    winner=b'\0'+data if out.stat().st_size>=len(data)+1 else out.read_bytes()
+    if not SLIM and online and experts and joint:
+        winner=image_upgrade(data,src,winner,temp,sizes)
+    if ledger is not None and sizes:
+        sizes.setdefault("packet",out.stat().st_size)
+        sizes["literal"]=len(data)+1
+        ledger.append(sizes)
+    return winner
 
 def outcomes(data, temp, switching=False):
     """Complete packets from one causal OCM4 fit."""
