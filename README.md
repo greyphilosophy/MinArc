@@ -10,6 +10,9 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
+[Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental
+alphabet grammars, continuous training and five final predictor fits.
+
 [Set relationships and certificates](proofs/SETS.md) adds `--sets` to General.
 It checks a minimum-cost partition of raw bytes and eligible prediction guidance.
 A winning set member requires MNS1.
