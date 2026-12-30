@@ -102,3 +102,10 @@ For a fair comparison, report the framing difference separately. Below the defau
 universal bank and an additional arithmetic coding candidate. It can emit
 MNA9 when the new packet wins. Decompression detects the format automatically.
 See [the grammar, proofs and Calgary benchmark](proofs/ALPHABET.md).
+
+## Predictor-derived alphabets
+
+`python3 minarc.py compress input output.min --derived-alphabets` includes
+the existing bank and recursive candidates plus history-derived arithmetic
+coding. A winning OCPD packet requires the MNAA reader. For the format,
+costs and limitations see [predictor-derived alphabets](proofs/DERIVED.md).

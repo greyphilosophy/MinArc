@@ -5,7 +5,7 @@ struct AlphaGrid {
     vector<Forecasts> predictions;
     vector<U> base;
     vector<array<U,4>> prices;
-    void add(U i,int k,const Forecasts& f,int bit,const vector<B>& src,const Grid& prior){
+    void add(U i,int k,const Forecasts& f,const vector<B>& src,const Grid& prior,derived::DerivedGrid* extra){
         predictions.push_back(f);base.push_back(f[0]);
         if(k!=7||((i+1)%grid.width&&i+1!=src.size()))return;
         U n=base.size()/8;
@@ -42,6 +42,7 @@ struct AlphaGrid {
                 prices.back()[z]=1;
             }
         }
+        if(extra)extra->region(data,n,predictions,row,prices.back());
         predictions.clear();base.clear();
     }
 };

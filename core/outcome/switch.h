@@ -79,6 +79,11 @@ struct Reader {
             choice=j;
         }
 #ifdef MINARC_ALPHA
+        if(derived::enabled){
+            W first=a.b.pos;
+            derived::overlay.begin(a.b,alphabet::offset,alphabet::remaining);
+            if(alphabet::trace)cerr<<"derived "<<alphabet::offset<<" "<<first<<" "<<a.b.pos<<'\n';
+        }
         if(alphabet::enabled)alphabet::begin(a.b);
 #endif
         a.lo=0;a.hi=~0u;a.x=a.b.get(32);

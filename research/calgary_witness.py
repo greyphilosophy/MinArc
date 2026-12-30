@@ -26,6 +26,8 @@ def decoder():
     # Keep the original OCSW-only source identical, without optional OCRA code.
     import re
     main=main.replace('#define MINARC_ALPHA\n#include "alphabet.h"\n','')
+    for header in ('derived.h','derived_grid.h'):
+        main=main.replace(f'#include "{header}"\n','')
     main=main.replace('#include "alpha_grid.h"\n','')
     main=re.sub(r'#ifdef MINARC_ALPHA\n([^#]*)#else\n([^#]*)#endif\n', r'\2',main)
     main=re.sub(r'#ifdef MINARC_ALPHA\n[^#]*#endif\n','',main)

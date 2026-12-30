@@ -17,7 +17,7 @@ HEADER = struct.Struct("<4sQI32s")
 FRAME = struct.Struct("<II32s")
 MAGIC = b"MNA1"
 MIB = 1<<20
-BANK_FLAG = 1<<31  # MNA6 through MNA9, any stored member needs persistent history
+BANK_FLAG = 1<<31  # MNA6 through MNAA, any stored member needs persistent history
 
 def digest(path):
     with path.open("rb") as f:
@@ -60,7 +60,7 @@ def member(data, temp):
         return b'\0'+data
     return out.read_bytes()
 
-def outcomes(data, temp, switching=False,alphabets=False):
+def outcomes(data, temp, switching=False,alphabets=False,derived=False):
     """Complete packets from one causal OCM4 fit."""
     with tempfile.TemporaryDirectory(dir=temp) as td:
         root=Path(td)
@@ -72,6 +72,9 @@ def outcomes(data, temp, switching=False,alphabets=False):
         if alphabets:
             check(switching,"alphabet coding requires switching")
             paths.append(root/"alphabet")
+        if derived:
+            check(alphabets,"derived coding requires recursive alphabets")
+            paths.append(root/"derived")
         run("outcomes",["encode",src,*paths],root)
         return tuple(path.read_bytes() for path in paths)
 
@@ -84,8 +87,10 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,alphabets=False):
+         frontier_depth=None,frontier_limit=None,splice=False,alphabets=False,derived=False):
     magic=MAGIC
+    derived_used=False
+    alphabets=alphabets or derived
     alphabet_used=False
     splice_used=False
     use_bank=use_bank or alphabets
@@ -126,6 +131,10 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             stats['paths'].append('recursive')
             stats['path_bytes'].append(HEADER.size)
             stats['wins'].append(0)
+            if derived:
+                stats['paths'].append('derived')
+                stats['path_bytes'].append(HEADER.size)
+                stats['wins'].append(0)
         dst.write(bytes(HEADER.size))
         while data:=f.read(chunk):
             sha.update(data)
@@ -141,7 +150,7 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     buf=selected
             if bank:
                 candidate,sizes=bank.encode(data)
-                ocm,adaptive,local,*extra=outcomes(data,temp,switching=True,alphabets=alphabets)
+                ocm,adaptive,local,*extra=outcomes(data,temp,switching=True,alphabets=alphabets,derived=derived)
                 # Old packets win ties. The native magic already identifies
                 # each new path. No separate selector or history is sent.
                 choices=(buf,candidate,ocm,adaptive,local,*extra)
@@ -153,7 +162,7 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     costs=(*sizes,len(ocm),len(adaptive),len(local),*map(len,extra))
                     for j,cost in enumerate(costs):
                         stats['path_bytes'][j]+=FRAME.size+cost
-                    winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1,len(TAGS)+2,len(TAGS)+3)[choice]
+                    winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1,len(TAGS)+2,len(TAGS)+3,len(TAGS)+4)[choice]
                     stats['wins'][winner]+=1
                 if choice==4:
                     magic=b"MNA5"
@@ -179,6 +188,8 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 if len(selected)<len(buf):
                     transform_used=True
                     buf=selected
+            if derived and buf[:4]==b'OCPD':
+                derived_used=True
             if alphabets and buf[:4]==b'OCRA':
                 alphabet_used=True
             if splice and buf[:1]==b'A':
@@ -189,8 +200,8 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             dst.write(buf)
         check(total==size,"input size changed")
         dst.seek(0)
-        if graph_used or transform_used or splice_used or alphabet_used:
-            magic=b"MNA9" if alphabet_used else b"MNA8" if splice_used else b"MNA7" if transform_used else b"MNA6"
+        if graph_used or transform_used or splice_used or alphabet_used or derived_used:
+            magic=b"MNAA" if derived_used else b"MNA9" if alphabet_used else b"MNA8" if splice_used else b"MNA7" if transform_used else b"MNA6"
             if bank_used:
                 chunk |= BANK_FLAG
         dst.write(HEADER.pack(magic,total,chunk,sha.digest()))
@@ -208,7 +219,7 @@ def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
-        if magic not in (MAGIC,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9"):
+        if magic not in (MAGIC,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNAA"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -218,7 +229,7 @@ def recover(src,out,temp,cache):
         check(len(head)==HEADER.size,"short header")
         _,size,chunk,expected=HEADER.unpack(head)
         needs_bank=magic in (b"MNA3",b"MNA4",b"MNA5")
-        if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9"):
+        if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNAA"):
             needs_bank=bool(chunk & BANK_FLAG)
             chunk &= ~BANK_FLAG
         check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
@@ -233,32 +244,33 @@ def recover(src,out,temp,cache):
                 check(n==min(chunk,remaining) and 1<=m<=n+1,"bad frame dimensions")
                 data=f.read(m)
                 check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
-                if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[0] in TAGS:
+                if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNAA") and data[0] in TAGS:
                     check(needs_bank,"missing bank flag")
                 carried=bank is not None and data[0] in TAGS
                 if carried:
                     restored=bank.decode(data,n)
                 elif data[:1]==b'\0':
                     restored=data[1:]
-                elif magic in (b"MNA8",b"MNA9") and data[:1]==b'A':
+                elif magic in (b"MNA8",b"MNA9",b"MNAA") and data[:1]==b'A':
                     from optimization.splice import decode as read_splice
                     restored=read_splice(data,n)
-                elif magic in (b"MNA7",b"MNA8",b"MNA9") and data[:1]==b'V':
+                elif magic in (b"MNA7",b"MNA8",b"MNA9",b"MNAA") and data[:1]==b'V':
                     from optimization.transforms import decode as read_transform
                     restored=read_transform(data,n)
-                elif magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[:1]==b'G':
+                elif magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNAA") and data[:1]==b'G':
                     from optimization.graph_codec import decode as read_graph
                     restored=read_graph(data,n)
                 elif data[:1]==b'R':
                     check(m==2,"invalid repeat")
                     restored=data[1:]*n
-                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[:1] in (b'T',b'E'):
+                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNAA") and data[:1] in (b'T',b'E'):
                     from template_codec import decode, adaptive
                     restored=(decode(data[1:],n) if data[:1]==b'T'
                               else adaptive(data[1:],n,'decode'))
-                elif ((magic in (b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[:4] in (b'OCM4',b'OC5A'))
-                      or (magic in (b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[:4]==b'OCSW')
-                      or (magic==b'MNA9' and data[:4]==b'OCRA')):
+                elif ((magic in (b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNAA") and data[:4] in (b'OCM4',b'OC5A'))
+                      or (magic in (b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNAA") and data[:4]==b'OCSW')
+                      or (magic in (b'MNA9',b'MNAA') and data[:4]==b'OCRA')
+                      or (magic==b'MNAA' and data[:4]==b'OCPD')):
                     check(m>=31 and int.from_bytes(data[4:8],"little")==n,"invalid outcome header")
                     restored=read_outcome(data,temp)
                 else:
@@ -291,6 +303,8 @@ def main():
         if SLIM:
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
+            p.add_argument("--derived-alphabets",action="store_true",
+                           help="add predictor-derived supports and escape calibration (includes --alphabets)")
             p.add_argument("--alphabets",action="store_true",
                            help="enable --bank plus recursive alphabet arithmetic coding (MNA9)")
             p.add_argument("--splice",action="store_true",
@@ -350,7 +364,7 @@ def main():
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
-                     args.frontier,args.frontier_limit,args.splice,args.alphabets)
+                     args.frontier,args.frontier_limit,args.splice,args.alphabets,args.derived_alphabets)
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
