@@ -336,6 +336,8 @@ def main():
         gln=commands.add_parser("gln",help="compare seven Lean-generated OCM1 standalone builds")
         gln.add_argument("source",type=Path)
         gln.add_argument("destination",type=Path)
+        gln.add_argument("--mixer",action="store_true",help="add causal contexts to the raw-byte mixer")
+        gln.add_argument("--jobs",type=int,choices=range(1,8),default=1,help="parallel mixer trials")
         sfx=commands.add_parser("sfx",help="smallest tested standalone Linux x86-64 ELF")
         sfx.add_argument("source",type=Path)
         sfx.add_argument("destination",type=Path)
@@ -408,6 +410,12 @@ def main():
         check(args.functions and 1<=args.function_depth<=32,
               "--function-depth requires --functions and a depth of 1..32")
     if args.mode=="gln":
+        if args.mixer:
+            from research.gln.mixer import run as mix_run
+            print(json.dumps(mix_run(args.source,args.destination,args.jobs),indent=2))
+            return
+        if args.jobs != 1:
+            parser.error("--jobs requires --mixer")
         from research.gln.bench import run
         with tempfile.TemporaryDirectory() as td:
             print(json.dumps(run(args.source,args.destination,Path(td).resolve()),indent=2))

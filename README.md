@@ -41,6 +41,8 @@ one region unless you supply lengths. Use the same flags for verification.
 
 [Lean-generated arithmetic transforms](research/gln/README.md) adds the opt-in
 `python3 minarc.py gln input.bin restore.run` experiment for compact OCM1.
+Add [`--mixer`](research/gln/MIXER.md) to predict the original data with
+extra causal contexts. This saved 637 bytes on the Calgary OCM1 test.
 
 [Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental
 alphabet grammars, continuous training and five final predictor fits.

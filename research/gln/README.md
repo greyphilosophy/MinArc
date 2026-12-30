@@ -1,5 +1,7 @@
 # Finite arithmetic transforms for MinArc General
 
+See the [adaptive mixer](MIXER.md) for the raw-byte follow-up.
+
 Run on Linux x86-64 from the project root with Lean 4.19.0, Python 3, GCC/G++,
 GNU ld and zlib development headers. The experiment has its own command.
 The regular SFX search, archive readers and default selection stay unchanged.

@@ -9,7 +9,12 @@ struct Cell {
         if(no>5) no=3+no/2;
     }
 };
+#ifdef GLN_CONTEXT
+#include "gln_context.h"
+constexpr int N=24+extra;
+#else
 constexpr int N=24;
+#endif
 struct Mixer { int w[N]={}; };
 static Mixer weights[640];
 static int logs[256], prob[8193];
@@ -32,6 +37,9 @@ static void tables(){
 }
 template<bool decode, class Data, class Coder, class Cells, class Last>
 void online_model(Data& data, Coder& ac, Cells& cells, Last& last){
+#ifdef GLN_CONTEXT
+    GlnHistory history;
+#endif
     U word=0,prev=0,older=0,classes=0,fold=0,col=0,match=0,len=0;
     for(U i=pad;i<data.size();i++){
         const B *p=data.data()+i;
@@ -56,13 +64,22 @@ void online_model(Data& data, Coder& ac, Cells& cells, Last& last){
             b,c,a+c*256,a+d*256,a+p[-5]*256,p[-4]*256u+p[-8],
             word,word*197+prev,word+older*271,prev*197+older+a*65537,
             classes&4095,classes,a+256*(classes&32767),fold,col%128*256+a};
+#ifdef GLN_CONTEXT
+        history.advance(b,a);
+        for(int j=0;j<extra;j++)keys[23+j]=history.keys[j];
+#endif
         for(int j=0;j<N-1;j++)keys[j]=hash32(keys[j]+U(j)*2654435769u);
         U pre=1;
         for(int k=0;k<8;k++){
             int x[N]; Cell* rows[N-1];int depth=0;
             for(int j=0;j<N-1;j++){
                 U id=keys[j]+pre*0x9e3779b9u;
-                Cell &r=cells[id>>7]; rows[j]=&r;
+#ifdef GLN_CONTEXT
+                Cell &r=j<23 ? cells[id>>7] : glnCells[id>>10];
+#else
+                Cell &r=cells[id>>7];
+#endif
+                rows[j]=&r;
                 if(r.tag!=uint16_t(id))r={uint16_t(id),{0,0}};
                 x[j]=logs[r.count[1]]-logs[r.count[0]];
                 if(j<8&&x[j])depth=j;
