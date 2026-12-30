@@ -121,3 +121,13 @@ class SFX(unittest.TestCase):
         self.assertTrue(r['lean_checked'])
         self.assertEqual(r['output_bytes'], min(c['bytes'] for c in r['candidates']))
         self.assertEqual(subprocess.check_output([exe], cwd='/', env={}), src.read_bytes())
+
+    def test_causal(self):
+        src, exe = self.tmp/'in', self.tmp/'out'
+        src.write_bytes((b'one two\nthree four  \n'+bytes(range(38)))*24)
+        r = self.invoke(src, exe, '--causal', '--lean')
+        self.assertEqual(len(r['candidates']), 21)
+        self.assertEqual(r['profile'], 'linux-x86_64-causal-v4')
+        self.assertTrue(r['lean_checked'])
+        self.assertGreater(r['candidates'][-1]['side_bytes'], 4)
+        self.assertEqual(subprocess.check_output([exe], cwd='/', env={}), src.read_bytes())

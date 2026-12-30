@@ -7,6 +7,7 @@ inductive Kind where
   | order0 | order1 | order2 | order4 | delta0 | delta1 | delta2 | delta4
   | OCM1 | OCM4 | OC5A | OCSW | compactSwitch
   | sharedOrder | adaptiveNumbers | records | spatial | recursive
+  | failureHistory | hierarchical | markov | implicitRecords | formatStream
   deriving DecidableEq
 
 def priorRoutes (n : Nat) : List Kind :=
@@ -66,6 +67,18 @@ def structuredRoutes (n : Nat) : List Kind :=
 
 def check (n : Nat) := checkTable (routes n)
 def checkStructured (n : Nat) := checkTable (structuredRoutes n)
+
+def causalRoutes (n : Nat) : List Kind :=
+  structuredRoutes n ++ [.failureHistory, .hierarchical, .markov, .implicitRecords, .formatStream]
+
+def checkCausal (n : Nat) := checkTable (causalRoutes n)
+
+theorem causalNoRegression {n i bytes : Nat} {rows : List Row}
+    (ok : checkCausal n rows i bytes = true)
+    (size : Kind → Nat) (measured : ∀ r ∈ rows, size r.kind = price r)
+    {k : Kind} (old : k ∈ structuredRoutes n) : bytes ≤ size k := by
+  have h := optimalTable ok size (fun _ => True) measured (by simp)
+  exact h.2 k (List.mem_append.mpr (.inl old))
 
 theorem structuredNoRegression {n i bytes : Nat} {rows : List Row}
     (ok : checkStructured n rows i bytes = true)

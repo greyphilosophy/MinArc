@@ -337,6 +337,7 @@ def main():
         sfx.add_argument("source",type=Path)
         sfx.add_argument("destination",type=Path)
         sfx.add_argument("--verify",action="store_true",help="rebuild and compare an existing executable")
+        sfx.add_argument("--causal",action="store_true",help="include all structured and causal predictor builds")
         sfx.add_argument("--regions",type=Path,help="JSON array of byte lengths for structured SFX search")
         sfx.add_argument("--lean",action="store_true",help="check the measured minimum in Lean")
         abstract=commands.add_parser("abstract",help="assemble and run a trusted reusable MAB1 plan")
@@ -401,7 +402,7 @@ def main():
         if not args.source.is_file():
             raise ValueError("expected a regular input file")
         with tempfile.TemporaryDirectory(dir=None if args.verify else target.parent) as td:
-            print(json.dumps(build(args.source,target,Path(td).resolve(),outcomes,args.verify,args.lean,regions)))
+            print(json.dumps(build(args.source,target,Path(td).resolve(),outcomes,args.verify,args.lean,regions,args.causal)))
         return
     if args.mode=="insufficiency":
         from optimization.insufficiency import main as audit_main

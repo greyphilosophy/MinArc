@@ -55,6 +55,9 @@ struct AC {
 
 #ifdef LEVEL
 #include "restore.h"
+#if CAUSAL == 5
+#include "format.h"
+#endif
 #endif
 static array<B,pad+LENGTH> output;
 extern "C" __attribute__((noreturn,force_align_arg_pointer)) void start(){
@@ -73,6 +76,9 @@ extern "C" __attribute__((noreturn,force_align_arg_pointer)) void start(){
     process<true>(output,ac);
     reader.finish(ac);
 #ifdef LEVEL
+#if CAUSAL == 5
+    formatting::run(output.data()+pad,LENGTH,tile);
+#endif
     restore(output.data()+pad);
 #else
     emit_bytes(output.data()+pad);

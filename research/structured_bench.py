@@ -23,6 +23,7 @@ def corpus(folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--causal', action='store_true', help='include five causal alternatives')
     parser.add_argument('folder', type=Path)
     parser.add_argument('destination', type=Path)
     args = parser.parse_args()
@@ -33,7 +34,8 @@ def main():
         regions.write_text(json.dumps(list(map(len, blocks.values()))))
         exe = args.destination.absolute()
         report = json.loads(subprocess.check_output([
-            sys.executable, ROOT/'minarc.py', 'sfx', src, exe, '--regions', regions, '--lean']))
+            sys.executable, ROOT/'minarc.py', 'sfx', src, exe, '--regions', regions, '--lean',
+            *(['--causal'] if args.causal else [])]))
     recovered = subprocess.check_output([exe], env={}, cwd='/')
     offset = 0
     for name, original in blocks.items():

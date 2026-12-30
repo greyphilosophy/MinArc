@@ -73,3 +73,24 @@ class Structured(unittest.TestCase):
         self.assertEqual(claim,report['claim'])
         source=(ROOT/'proofs/SFX.lean').read_text()+'\n'+claim+'\n'
         tool(ROOT,'lean','-DwarningAsError=true','--stdin',data=source.encode())
+
+    def test_causal_certificate(self):
+        import json
+        from optimization.sfx import ROOT, choose, statement, tool
+        report=json.loads((ROOT/'evidence/causal-sfx.json').read_text())
+        prior=json.loads((ROOT/'evidence/structured-sfx.json').read_text())
+        rows=report['candidates']
+        self.assertEqual(report['input_sha256'],prior['input_sha256'])
+        self.assertEqual(rows[:-5],prior['candidates'])
+        for r in rows[-5:]:
+            self.assertEqual(r['guidance_bytes']+r['arithmetic_bytes']+r['side_bytes'],r['payload'])
+            self.assertEqual(r['payload']+r['reader'],r['bytes'])
+            self.assertLessEqual(r['program_bytes'],r['reader'])
+        i=choose([r['bytes'] for r in rows])
+        self.assertEqual(rows[i]['name'],report['winner'])
+        self.assertEqual(rows[i]['bytes'],report['output_bytes'])
+        self.assertEqual(rows[i]['sha256'],report['output_sha256'])
+        claim=statement(report['input_bytes'],rows,i,True,True)
+        self.assertEqual(claim,report['claim'])
+        source=(ROOT/'proofs/SFX.lean').read_text()+'\n'+claim+'\n'
+        tool(ROOT,'lean','-DwarningAsError=true','--stdin',data=source.encode())

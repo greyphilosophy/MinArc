@@ -28,3 +28,12 @@ motivated this experiment. MinArc uses its own region planner, recursive
 least-squares predictor, packed-row arithmetic coder and byte-pair grammar
 for restoration instructions. The [measurements](proofs/STRUCTURED.md)
 charge each of these components to the executable that uses it.
+
+## Causal prediction in the standalone reader
+
+Alexander Rhatushnyak's [2010 Calgary submission](https://mattmahoney.net/dc/cc580.zip)
+inspired the two confidence thresholds, layered prediction, dynamic Markov
+state splitting, recurring-distance inference and separate formatting channel.
+MinArc implements these in its own switching model. The entry's compressed
+source, word list and state table are not distributed or required. See the
+[experiment and accounting](proofs/CAUSAL.md).
