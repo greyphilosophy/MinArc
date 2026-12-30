@@ -1,0 +1,1418 @@
+{
+  "tune": {
+    "rows": [
+      {
+        "params": [
+          0.014,
+          0.05,
+          9e-11,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.09
+        ],
+        "packed": 12901,
+        "total": 572771,
+        "sha": "65df374b44e096adeef5de080cd5f7e80ffd280674f15429f01a448c3e672b71",
+        "cost": {
+          "wall_s": 2.42467,
+          "cpu_s": 2.418662,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.08,
+          9e-11,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.09
+        ],
+        "packed": 12883,
+        "total": 572753,
+        "sha": "2d644da20ebf5f243819651318b555842bdd172a5584fe96e2095ec908c1ba73",
+        "cost": {
+          "wall_s": 3.748915,
+          "cpu_s": 3.738625,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          9e-11,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.09
+        ],
+        "packed": 12882,
+        "total": 572752,
+        "sha": "53ccb18e230958ff9363f6744da12fa52290c2c3012c8b11729792e4c9897517",
+        "cost": {
+          "wall_s": 4.96047,
+          "cpu_s": 4.940185,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.12,
+          9e-11,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.09
+        ],
+        "packed": 12887,
+        "total": 572757,
+        "sha": "5f1668375694f48207734c9254a12d9b53c8cf58e253cce478e77c08aef6f8d7",
+        "cost": {
+          "wall_s": 2.574944,
+          "cpu_s": 2.557391,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.15,
+          9e-11,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.09
+        ],
+        "packed": 12897,
+        "total": 572767,
+        "sha": "c6d835d6518670fc1691695b03547fe66abb7f0deaebf5614c49afb9a390555b",
+        "cost": {
+          "wall_s": 4.120422,
+          "cpu_s": 4.105364,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          8e-11,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.09
+        ],
+        "packed": 12894,
+        "total": 572764,
+        "sha": "5451ffec734032250c3c5a470aef90ea91b6496cbad1f6f5da8fd1d321ca6681",
+        "cost": {
+          "wall_s": 3.142762,
+          "cpu_s": 3.123419,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1e-10,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.09
+        ],
+        "packed": 12876,
+        "total": 572746,
+        "sha": "02ca9d079ac277b458d1d290bf9859ae4d7b42b803c69470dee11992e50e9092",
+        "cost": {
+          "wall_s": 2.672659,
+          "cpu_s": 2.641988,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.09
+        ],
+        "packed": 12872,
+        "total": 572742,
+        "sha": "753c20c252e3b9bc03ec7d8d066ed9f6890e2cc8f257c20a45b8f46d92a44075",
+        "cost": {
+          "wall_s": 2.885127,
+          "cpu_s": 2.878383,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.04
+        ],
+        "packed": 12868,
+        "total": 572738,
+        "sha": "a361799068de06ac3360ec316218fa78d0817f5aeeebdd40735656a3195664f7",
+        "cost": {
+          "wall_s": 2.720074,
+          "cpu_s": 2.720547,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.06
+        ],
+        "packed": 12868,
+        "total": 572738,
+        "sha": "6f1e454c8640fee7ed0c057ea31cbc359cf1a3afb8f0f0233e9821b7d3d28e55",
+        "cost": {
+          "wall_s": 2.146717,
+          "cpu_s": 2.137997,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.12
+        ],
+        "packed": 12877,
+        "total": 572747,
+        "sha": "2c1e42fe4fe5e491b0aa1a7ca29c38d98e70c1823338ecc5b987c808128e0654",
+        "cost": {
+          "wall_s": 1.214416,
+          "cpu_s": 1.216001,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.32,
+          2.0,
+          1.48,
+          1.24,
+          0.16
+        ],
+        "packed": 12886,
+        "total": 572756,
+        "sha": "406c45fcca12aa6203d6e70a22a99b2e721480b8fdb95a1e63f4b237cc55c1d8",
+        "cost": {
+          "wall_s": 1.558556,
+          "cpu_s": 1.546737,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.16,
+          2.0,
+          1.48,
+          1.24,
+          0.04
+        ],
+        "packed": 12889,
+        "total": 572759,
+        "sha": "b8c30658e5afdedf6dfe4899decfa8f65b9fb39e5e23c7d2eed198518d3638d8",
+        "cost": {
+          "wall_s": 2.091658,
+          "cpu_s": 2.073472,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.24,
+          2.0,
+          1.48,
+          1.24,
+          0.04
+        ],
+        "packed": 12876,
+        "total": 572746,
+        "sha": "97f9dd79b565076c6b94161558a77898194329ba981727ce2efc7cc9157bf63e",
+        "cost": {
+          "wall_s": 2.452393,
+          "cpu_s": 2.444913,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.48,
+          1.24,
+          0.04
+        ],
+        "packed": 12861,
+        "total": 572731,
+        "sha": "6ead6af11a82c62adbb12b93ecffe810174e53e7fdc77dde555b6e418f0014b8",
+        "cost": {
+          "wall_s": 1.801119,
+          "cpu_s": 1.778307,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.45,
+          1.5,
+          1.48,
+          1.24,
+          0.04
+        ],
+        "packed": 12862,
+        "total": 572732,
+        "sha": "c12a48820091bd4bdee4573c1c325982d2cb4e31cec049bba4338521e3e18aa9",
+        "cost": {
+          "wall_s": 1.637484,
+          "cpu_s": 1.60215,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.45,
+          1.8,
+          1.48,
+          1.24,
+          0.04
+        ],
+        "packed": 12861,
+        "total": 572731,
+        "sha": "dd9a36fc315713213d6592a94f41e4ac6e101bea39ebd9e5c52abb81bafe1fd5",
+        "cost": {
+          "wall_s": 2.103266,
+          "cpu_s": 2.087212,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.3,
+          1.48,
+          1.24,
+          0.04
+        ],
+        "packed": 12865,
+        "total": 572735,
+        "sha": "0ffe075f51864c62b54a6a5ea13aa2ef5a4ec602a3f78b749ceec6e29db9f219",
+        "cost": {
+          "wall_s": 1.175628,
+          "cpu_s": 1.171961,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.0,
+          1.24,
+          0.04
+        ],
+        "packed": 12861,
+        "total": 572731,
+        "sha": "093751b7aa6eb703b0502173dd855ee9898ac9064a8617652e54a53c315fc7c2",
+        "cost": {
+          "wall_s": 1.633177,
+          "cpu_s": 1.631429,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12860,
+        "total": 572730,
+        "sha": "0cc7c090e90b140442c3ca59e683e53f81695ce48c9b7ff74adfe992bec8b35a",
+        "cost": {
+          "wall_s": 0.992504,
+          "cpu_s": 0.99686,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.75,
+          1.24,
+          0.04
+        ],
+        "packed": 12865,
+        "total": 572735,
+        "sha": "5c3502ec292248d253a0855ac1704cddb7132ade88c8256954ef6b3d9e1ced5d",
+        "cost": {
+          "wall_s": 1.131869,
+          "cpu_s": 1.132699,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          0.9,
+          0.04
+        ],
+        "packed": 12861,
+        "total": 572731,
+        "sha": "4cd4208b441bf8f0ea42fb08b1332783e5420edbcea331d419673e44aab27305",
+        "cost": {
+          "wall_s": 1.362083,
+          "cpu_s": 1.35429,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.1,
+          0.04
+        ],
+        "packed": 12860,
+        "total": 572730,
+        "sha": "d5dd02df7ef44c8fa0614f7fa3d955cd8172baf562c714b6bb006efa316a87cb",
+        "cost": {
+          "wall_s": 1.523399,
+          "cpu_s": 1.52116,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.5,
+          0.04
+        ],
+        "packed": 12863,
+        "total": 572733,
+        "sha": "ad334a5f19951c87752a1127eb75f38582c0dec1f81f67a6a71a24fd4515461c",
+        "cost": {
+          "wall_s": 1.503504,
+          "cpu_s": 1.501112,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.01,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12882,
+        "total": 572752,
+        "sha": "b7226b1d7ed637c89c061571190d8ab26b44790cbc957cb5169311d5de0b741d",
+        "cost": {
+          "wall_s": 2.418909,
+          "cpu_s": 2.419113,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.012,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12864,
+        "total": 572734,
+        "sha": "43c9ee7a1b45fa378e92f31b0bbc4a685eade591b0db0da59a3aa63b76d61f1e",
+        "cost": {
+          "wall_s": 1.305308,
+          "cpu_s": 1.298163,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.016,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12869,
+        "total": 572739,
+        "sha": "bb1307bb06629049d0dc39e5882110f5120f2d4c8085be665da819b047e00b07",
+        "cost": {
+          "wall_s": 1.426456,
+          "cpu_s": 1.423241,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.018,
+          0.1,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12894,
+        "total": 572764,
+        "sha": "bddae00f85a7d71c2722049d3699142ee7bb0492a86f778cae5169b3c942a9f1",
+        "cost": {
+          "wall_s": 1.885023,
+          "cpu_s": 1.857289,
+          "peak_process_KiB": 34048
+        }
+      }
+    ],
+    "best": {
+      "params": [
+        0.014,
+        0.1,
+        1.15e-10,
+        0.45,
+        2.0,
+        1.25,
+        1.24,
+        0.04
+      ],
+      "packed": 12860,
+      "total": 572730,
+      "sha": "0cc7c090e90b140442c3ca59e683e53f81695ce48c9b7ff74adfe992bec8b35a",
+      "cost": {
+        "wall_s": 0.992504,
+        "cpu_s": 0.99686,
+        "peak_process_KiB": 34048
+      }
+    },
+    "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+    "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "cost": {
+      "wall_s": 65.520045,
+      "cpu_s": 65.68605,
+      "peak_process_KiB": 448860
+    }
+  },
+  "fine": {
+    "rows": [
+      {
+        "params": [
+          0.014,
+          0.075,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12869,
+        "total": 572739,
+        "sha": "e0972251ac81241507ea4c6dd9131e22daa382713e98ad722edd03ec469ad107",
+        "cost": {
+          "wall_s": 2.745711,
+          "cpu_s": 2.713773,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.09,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12863,
+        "total": 572733,
+        "sha": "0f515daf1a8f197abfb1f1299e7280764c553b1ea7805b9e28a4b25de5def6fd",
+        "cost": {
+          "wall_s": 1.670888,
+          "cpu_s": 1.60916,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12858,
+        "total": 572728,
+        "sha": "11a3fa198f95b949fc0a88546c400ac10f0c1e6f253fd8cc74a0544f336c05e3",
+        "cost": {
+          "wall_s": 1.9603,
+          "cpu_s": 1.953051,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.135,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12861,
+        "total": 572731,
+        "sha": "8079b72ccb0a818f03303f82f023335b5b8916a10a21b13bd6962c2fecadcb3e",
+        "cost": {
+          "wall_s": 2.522544,
+          "cpu_s": 2.516001,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.0
+        ],
+        "packed": 12867,
+        "total": 572737,
+        "sha": "89082ec9eed6683684d24790661d967d870b7a97d603ebf9d091930cf99ae9d7",
+        "cost": {
+          "wall_s": 1.836771,
+          "cpu_s": 1.785873,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.02
+        ],
+        "packed": 12859,
+        "total": 572729,
+        "sha": "12f76bc25eceb0267f614258d4530000011209aca3622cf8dd41deba67fe3a0e",
+        "cost": {
+          "wall_s": 2.257361,
+          "cpu_s": 2.092889,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.03
+        ],
+        "packed": 12858,
+        "total": 572728,
+        "sha": "486b3631214cbcd0c36a1d38c185952557a4184d277fb3eccf80f7ff329c5d2a",
+        "cost": {
+          "wall_s": 6.71304,
+          "cpu_s": 2.843408,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.05
+        ],
+        "packed": 12859,
+        "total": 572729,
+        "sha": "b252f442839fd8a65bc50417b2b6d4a0112a0931aca99ae6a9f2063d2b808009",
+        "cost": {
+          "wall_s": 8.309203,
+          "cpu_s": 3.457021,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.05e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12861,
+        "total": 572731,
+        "sha": "04ea814f7820519fee152247d8c03a9481fb71f4491971cf93d879beaadeb1ba",
+        "cost": {
+          "wall_s": 7.535454,
+          "cpu_s": 3.300373,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.25e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12860,
+        "total": 572730,
+        "sha": "cabe1489d179763d6a399eded7842963e49330703b43a5d5230f1362ab7ec147",
+        "cost": {
+          "wall_s": 6.718816,
+          "cpu_s": 2.922154,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.4e-10,
+          0.45,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12865,
+        "total": 572735,
+        "sha": "c25320cca5d130d657f31111c2638fb4825b82b8b2d299b0bb0e18019fd4ab11",
+        "cost": {
+          "wall_s": 7.042754,
+          "cpu_s": 2.739506,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.4,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12861,
+        "total": 572731,
+        "sha": "131da21f2255f94506b2c149614a1293c11f7e552a7bc87d034ec0b30c2d6629",
+        "cost": {
+          "wall_s": 7.818654,
+          "cpu_s": 3.409459,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.52,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12857,
+        "total": 572727,
+        "sha": "6141649427c4238c0bd07f7171beda1a36fdbbf8d8057ff2ed35762d5e366f9b",
+        "cost": {
+          "wall_s": 3.845723,
+          "cpu_s": 2.311617,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.6,
+          2.0,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12855,
+        "total": 572725,
+        "sha": "5b6dd3b6c91a9b3311e206229744e5cd62b04b3b78383e680679b3277ac9bd83",
+        "cost": {
+          "wall_s": 2.393421,
+          "cpu_s": 1.90376,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.6,
+          1.9,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12855,
+        "total": 572725,
+        "sha": "1558a5f211fe75b01f3602766af7aa9284189abd6c22ed8c3196e4690c41c689",
+        "cost": {
+          "wall_s": 1.997004,
+          "cpu_s": 1.98441,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.6,
+          2.1,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12856,
+        "total": 572726,
+        "sha": "5b7bb9a5c7b1a53438e97198e5e359d9019adedd2389528fd8e054add2df6563",
+        "cost": {
+          "wall_s": 1.940776,
+          "cpu_s": 1.920972,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.6,
+          2.5,
+          1.25,
+          1.24,
+          0.04
+        ],
+        "packed": 12861,
+        "total": 572731,
+        "sha": "c57aec9a733b4492494979187285dbb3615a213b5dc36cf67b5154510e30fc7a",
+        "cost": {
+          "wall_s": 1.805877,
+          "cpu_s": 1.784024,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.6,
+          2.0,
+          1.1,
+          1.24,
+          0.04
+        ],
+        "packed": 12856,
+        "total": 572726,
+        "sha": "9ddec0155b551f364136595c6678a7c7ce9677c37836a92d0d6bfd29a93ae377",
+        "cost": {
+          "wall_s": 2.896565,
+          "cpu_s": 2.600427,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.6,
+          2.0,
+          1.35,
+          1.24,
+          0.04
+        ],
+        "packed": 12856,
+        "total": 572726,
+        "sha": "fc847020b028ba5fe837250fb177d06def077e0e58c111a22743bb6f36287288",
+        "cost": {
+          "wall_s": 3.645538,
+          "cpu_s": 2.771227,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.6,
+          2.0,
+          1.25,
+          1.15,
+          0.04
+        ],
+        "packed": 12855,
+        "total": 572725,
+        "sha": "807767262440257ff94f75f4a5b961f8dc0ac568214eab3126f12bd1f9f191fa",
+        "cost": {
+          "wall_s": 8.985979,
+          "cpu_s": 4.222781,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "params": [
+          0.014,
+          0.11,
+          1.15e-10,
+          0.6,
+          2.0,
+          1.25,
+          1.35,
+          0.04
+        ],
+        "packed": 12856,
+        "total": 572726,
+        "sha": "8b4bb5c85e85e69e3deace737874b67f3e8447db8e48cdadea6928202d5b4320",
+        "cost": {
+          "wall_s": 4.663636,
+          "cpu_s": 3.08772,
+          "peak_process_KiB": 34048
+        }
+      }
+    ],
+    "best": {
+      "params": [
+        0.014,
+        0.11,
+        1.15e-10,
+        0.6,
+        2.0,
+        1.25,
+        1.24,
+        0.04
+      ],
+      "packed": 12855,
+      "total": 572725,
+      "sha": "5b6dd3b6c91a9b3311e206229744e5cd62b04b3b78383e680679b3277ac9bd83",
+      "cost": {
+        "wall_s": 2.393421,
+        "cpu_s": 1.90376,
+        "peak_process_KiB": 34048
+      }
+    },
+    "cost": {
+      "wall_s": 96.434873,
+      "cpu_s": 62.757482,
+      "peak_process_KiB": 442080
+    }
+  },
+  "compact": {
+    "rows": [
+      {
+        "edits": 1,
+        "total": 572720,
+        "loader": 1081,
+        "sha": "8906dcf342f95439cf5dc043578d8e0ae183d5ec62a7b8383ac926d99053ef49",
+        "cost": {
+          "wall_s": 1.245412,
+          "cpu_s": 1.226627,
+          "peak_process_KiB": 33920
+        }
+      },
+      {
+        "edits": 2,
+        "total": 572718,
+        "loader": 1079,
+        "sha": "a88640dfddb62d33217410fd36ca84516033aba5ffd8fe7dd868af160035a31e",
+        "cost": {
+          "wall_s": 0.692212,
+          "cpu_s": 0.667659,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "edits": 3,
+        "total": 572716,
+        "loader": 1077,
+        "sha": "50b85eddb395a9718f11e18e38d84975874d0a63d513b314a90a9a3f5e89c9ac",
+        "cost": {
+          "wall_s": 1.445495,
+          "cpu_s": 1.420239,
+          "peak_process_KiB": 34048
+        }
+      },
+      {
+        "edits": 4,
+        "total": 572716,
+        "loader": 1077,
+        "sha": "49099546e4b8726823aa870ccfc70dee9e80137f6bfd7e0c1ecf38c78a3d4a2f",
+        "cost": {
+          "wall_s": 1.603256,
+          "cpu_s": 1.495618,
+          "peak_process_KiB": 34048
+        }
+      }
+    ],
+    "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+    "cost": {
+      "wall_s": 10.3752,
+      "cpu_s": 10.782199,
+      "peak_process_KiB": 444580
+    }
+  },
+  "encode": {
+    "setup": {
+      "wall_s": 24.627482,
+      "cpu_s": 24.454766,
+      "peak_process_KiB": 1145512
+    },
+    "rows": [
+      {
+        "policy": 0,
+        "main": 497026,
+        "sha": "f532345d8038e2c8f9375c9586c19fe4eab0a869de5d12b76dd5f0d76be44d9c",
+        "time": {
+          "wall_s": 21.166342,
+          "cpu_s": 21.143823,
+          "peak_process_KiB": 1145512
+        }
+      },
+      {
+        "policy": 1,
+        "main": 497024,
+        "sha": "38bbfb2cc571d5b087c67f5563c13ba5707bee0985d3903d8a6380367fd7fbc0",
+        "time": {
+          "wall_s": 19.880737,
+          "cpu_s": 19.85945,
+          "peak_process_KiB": 1145512
+        }
+      },
+      {
+        "policy": 2,
+        "main": 497089,
+        "sha": "054f409c83210cdc01dad04d2acfade5b6219faf4aec6eaa925ca2f060d42646",
+        "time": {
+          "wall_s": 27.467943,
+          "cpu_s": 27.240785,
+          "peak_process_KiB": 1145512
+        }
+      },
+      {
+        "policy": 4,
+        "main": 497085,
+        "sha": "19851abffc7922a1c24e0f19c0903645eea8aff6da3d9183d435eb4b6fff228e",
+        "time": {
+          "wall_s": 64.013274,
+          "cpu_s": 35.156714,
+          "peak_process_KiB": 1145512
+        }
+      },
+      {
+        "policy": 8,
+        "main": 497037,
+        "sha": "d66ac1e5e3897e816cf8540df0adb40105fa4a48268ec147898fdea7fc980e16",
+        "time": {
+          "wall_s": 42.833393,
+          "cpu_s": 38.903087,
+          "peak_process_KiB": 1145512
+        }
+      },
+      {
+        "policy": 16,
+        "main": 497027,
+        "sha": "b734a45afdffb5de06928ce5422b003a67f17a4af421313d3a3e1f8c2e88b1d4",
+        "time": {
+          "wall_s": 33.040365,
+          "cpu_s": 32.672618,
+          "peak_process_KiB": 1145512
+        }
+      },
+      {
+        "policy": 31,
+        "main": 497098,
+        "sha": "f1c3503bcb90ccf043abe9820db0f56ac405908c6fa596209f6067200f09eb21",
+        "time": {
+          "wall_s": 28.505525,
+          "cpu_s": 28.422394,
+          "peak_process_KiB": 1145512
+        }
+      }
+    ],
+    "cost": {
+      "wall_s": 261.54099,
+      "cpu_s": 227.856989,
+      "peak_process_KiB": 1145512
+    }
+  },
+  "builds": [
+    {
+      "params": [
+        0.014,
+        0.1,
+        1.15e-10,
+        0.45,
+        2.0,
+        1.25,
+        1.24,
+        0.04
+      ],
+      "packed": 12860,
+      "total": 572730,
+      "sha": "0cc7c090e90b140442c3ca59e683e53f81695ce48c9b7ff74adfe992bec8b35a",
+      "cost": {
+        "wall_s": 1.377553,
+        "cpu_s": 1.381394,
+        "peak_process_KiB": 39552
+      },
+      "policy": 0,
+      "main": 497026,
+      "stream": "f532345d8038e2c8f9375c9586c19fe4eab0a869de5d12b76dd5f0d76be44d9c",
+      "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+      "cost_with_build": {
+        "wall_s": 6.752931,
+        "cpu_s": 6.704012,
+        "peak_process_KiB": 39552
+      }
+    },
+    {
+      "params": [
+        0.014,
+        0.1,
+        1.15e-10,
+        0.45,
+        2.0,
+        1.25,
+        1.24,
+        0.04
+      ],
+      "packed": 12882,
+      "total": 572750,
+      "sha": "7fce6cfc64830abecfc59da2a722d59793063cdfa74f4bcc01a5c68420fe5e8b",
+      "cost": {
+        "wall_s": 2.346231,
+        "cpu_s": 2.260801,
+        "peak_process_KiB": 39440
+      },
+      "policy": 1,
+      "main": 497024,
+      "stream": "38bbfb2cc571d5b087c67f5563c13ba5707bee0985d3903d8a6380367fd7fbc0",
+      "inner": "9f9c7e50f04e7165189b5c60a81ba8efc44227543b9241f11b5414a1f135df54",
+      "cost_with_build": {
+        "wall_s": 9.200023,
+        "cpu_s": 8.892451,
+        "peak_process_KiB": 39440
+      }
+    },
+    {
+      "params": [
+        0.014,
+        0.1,
+        1.15e-10,
+        0.45,
+        2.0,
+        1.25,
+        1.24,
+        0.04
+      ],
+      "packed": 12893,
+      "total": 572826,
+      "sha": "0d584ba27ca70ad412e921f95034c02b4ff55faf9d8c67d35d0a4b40c525de20",
+      "cost": {
+        "wall_s": 7.02052,
+        "cpu_s": 3.049078,
+        "peak_process_KiB": 39628
+      },
+      "policy": 2,
+      "main": 497089,
+      "stream": "054f409c83210cdc01dad04d2acfade5b6219faf4aec6eaa925ca2f060d42646",
+      "inner": "8621a060d555311f8edd0d35769f8cb1b7ca96f5c2d7f45fd8aed20c46daa663",
+      "cost_with_build": {
+        "wall_s": 32.155614,
+        "cpu_s": 14.658492,
+        "peak_process_KiB": 39628
+      }
+    },
+    {
+      "params": [
+        0.014,
+        0.1,
+        1.15e-10,
+        0.45,
+        2.0,
+        1.25,
+        1.24,
+        0.04
+      ],
+      "packed": 12891,
+      "total": 572820,
+      "sha": "cf728e1dfff8f25acaf5e1e8a312e686813e4a761dc16761ad08083a242d7437",
+      "cost": {
+        "wall_s": 2.776689,
+        "cpu_s": 2.747609,
+        "peak_process_KiB": 39628
+      },
+      "policy": 4,
+      "main": 497085,
+      "stream": "19851abffc7922a1c24e0f19c0903645eea8aff6da3d9183d435eb4b6fff228e",
+      "inner": "52fec04276d35fd3aa3f85f282bea38879e4e2ad0189cd06f93a5630f9d0a67c",
+      "cost_with_build": {
+        "wall_s": 15.958949,
+        "cpu_s": 11.260322,
+        "peak_process_KiB": 39628
+      }
+    },
+    {
+      "params": [
+        0.014,
+        0.1,
+        1.15e-10,
+        0.45,
+        2.0,
+        1.25,
+        1.24,
+        0.04
+      ],
+      "packed": 12874,
+      "total": 572755,
+      "sha": "5ce1911b38a8931cc464adad05fe52fa4d62f41a657db6423e415e522ad75840",
+      "cost": {
+        "wall_s": 2.513988,
+        "cpu_s": 2.420987,
+        "peak_process_KiB": 39628
+      },
+      "policy": 8,
+      "main": 497037,
+      "stream": "d66ac1e5e3897e816cf8540df0adb40105fa4a48268ec147898fdea7fc980e16",
+      "inner": "943ad15d712a8d50174c387c3c26118cc1353a54f4b46f336734c9ab7b858f61",
+      "cost_with_build": {
+        "wall_s": 9.694705,
+        "cpu_s": 9.479788,
+        "peak_process_KiB": 39628
+      }
+    },
+    {
+      "params": [
+        0.014,
+        0.1,
+        1.15e-10,
+        0.45,
+        2.0,
+        1.25,
+        1.24,
+        0.04
+      ],
+      "packed": 12882,
+      "total": 572753,
+      "sha": "17a963a98b5462252e4f1f40d0001da9c61c050d93663d6c81a1e4940a47e630",
+      "cost": {
+        "wall_s": 1.252031,
+        "cpu_s": 1.246346,
+        "peak_process_KiB": 39628
+      },
+      "policy": 16,
+      "main": 497027,
+      "stream": "b734a45afdffb5de06928ce5422b003a67f17a4af421313d3a3e1f8c2e88b1d4",
+      "inner": "53b6bbb40782e8b047ebb3a30ce421803b94f1c15fe024cda40fe63672ec65ff",
+      "cost_with_build": {
+        "wall_s": 6.791323,
+        "cpu_s": 6.766313,
+        "peak_process_KiB": 39628
+      }
+    },
+    {
+      "params": [
+        0.014,
+        0.1,
+        1.15e-10,
+        0.45,
+        2.0,
+        1.25,
+        1.24,
+        0.04
+      ],
+      "packed": 12954,
+      "total": 572896,
+      "sha": "2e3bccf95ca8647682b81cb6d28ecd52fa944f02cf6d40fc83f517d30c87596e",
+      "cost": {
+        "wall_s": 1.857718,
+        "cpu_s": 1.844996,
+        "peak_process_KiB": 39628
+      },
+      "policy": 31,
+      "main": 497098,
+      "stream": "f1c3503bcb90ccf043abe9820db0f56ac405908c6fa596209f6067200f09eb21",
+      "inner": "f6b6b3f83f1c33ff53a3d14e938d3bb5fb95aa21a6d0202edac6767923761c9c",
+      "cost_with_build": {
+        "wall_s": 6.270966,
+        "cpu_s": 6.247845,
+        "peak_process_KiB": 39628
+      }
+    }
+  ],
+  "sources": {
+    "adaptive.py": "63902b34d660ea6d5b9e5db5f00777997d34e4d0a512c7b7f905ec716c815d5b",
+    "adaptive_expert.h": "6e7866b5347587ec74aea0fc1c7e2fcb67e13be77dbbbf0fab924cf612217ec0",
+    "adaptive_plan.inc": "a96087671212f207da376c6f9f6e37f48a0a658977902281281dd4f5524408e1",
+    "adaptive_encode.cpp": "387036b1144bbeec79e568650e783990526bf937efadc928b7714e34ba2b6ea2",
+    "Adaptive.lean": "e557e5c1e1440080d9398593140b024261d16025802261176f6d464fb0edeb42",
+    "adaptive_reference.json": "c7997b8a7d83e324c5f51abd3d50d5bf695d42de9abae2613c7db87ebbdfdfe1",
+    "handoff.c": "4e56fd4659a03f03e762e607817c70537ac7197159cbfc613d7f2805e58e6cf3",
+    "partition_loader.S": "2e9d8226c7abf26d04fdccb6f943db6a8768691abb83b621a0aec68934839101",
+    "pasqda/recode.cpp": "e34a7950ff9665fe16a186b57a83dec2562a69124b146e0753512d07cb22f853",
+    "pasqda/validate.cpp": "2b12af38d8c224d7e73b49187560c92dfde10db4f49171c9363d8ff6a548d001",
+    "prefix.c": "e032ed0010e315426e0ac01b766e8df53cbef69774583d93a6d65ce782be6a52",
+    "numeric.h": "fe32ec24ac844b7cdecb3c91f1b06d15cec053b6704077958aa2479b7ae733fa",
+    "post.h": "0310946fd91a3461d4106687fb837b5fdf2f2ce79f629c2743ee37aebdb3e95e",
+    "patch.h": "057c690e58010c571403bf48175cceaa81ebd03f0ae8b50221b39eb02c8eb400",
+    "backoff.h": "46232651385f584ca00ecdef118d43e440408251f9a175d81a91b9c0fbec20da",
+    "composition.h": "32cb9132517ec86398cb4fbf354a2f10b03b19292176d0985de07ee9db262aa3",
+    "../../core/sfx/raster.h": "5e53df74c702664d697e4003ee3416939946e7baacf0a8bd5a28f621db38e0e1",
+    "../calgary.sha256": "d43489f46927be191f12ca3259b04b4f4fd871e549d4f3abf2de734c2014fc54"
+  },
+  "certificate": {
+    "winner": "49099546e4b8726823aa870ccfc70dee9e80137f6bfd7e0c1ecf38c78a3d4a2f",
+    "minimum": 572716,
+    "distinct": 59,
+    "proof": "1110b8ccd491175ad7b3c63c2b629adedc00189143f062b072b89e4de10e0149"
+  },
+  "validation": {
+    "wall_s": 3.308174,
+    "cpu_s": 5.988441,
+    "peak_process_KiB": 461612
+  },
+  "sum_cpu_s": 437.080384,
+  "sum_wall_s": 524.003793
+}

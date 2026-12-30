@@ -7,6 +7,49 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Reusing predictor state and shortening the loader
+
+[Search](adaptive.py) · [Policies](adaptive_expert.h) · [Lean](Adaptive.lean) · [Measurements](adaptive.json)
+
+Starting from [PR #59](https://github.com/greyphilosophy/MinArc/pull/59)
+at 9537ca60251db5d4d3f278754ed19b93ee60bdaa, this uses its expert.h,
+learned.inc and [replay receipt](adaptive_reference.json). Rebuilding the
+control reproduces the 497,026-byte main stream and original inner ELF.
+The five policies reuse existing state across 18,022,496 cached Calgary
+decisions. Each stream was checked using recorded probabilities. Under
+the same first-pass packing parameters, the complete control costs
+572,730 bytes. Faster updates after misses save two stream bytes but
+add 22 packed bytes. Forgetting, reset, variance scaling, allocation
+and the joint policy cost 96, 90, 25, 23 and 166 extra bytes respectively.
+
+Two rounds of tuning the outer coder reduced the packed decoder and
+seismic header from 12,901 to 12,855 bytes. Shortening the predicate,
+empty-path setup and write loop reduced the loader including masks
+from 1,086 to 1,077 bytes. Caching a constant tied. Adding 37,781
+geophysical, 497,026 main, 5,702 side and 18,275 picture bytes gives
+572,716 bytes. Lean checks the minimum over 59 distinct measured
+programs. Greedy tuning leaves untested combinations. This is a solid
+stdout benchmark, with no contest archive framing.
+
+The winning wrapper was stopped at the execution boundary and the
+entire recovered ELF matched PR #59 byte for byte. Exact reconstruction
+of the 3,141,622 bytes relies on that replay and equivalent execution
+conditions. No fresh full replay was timed. Changed losing readers were
+not run end to end. The recorded stages consumed 437.08 CPU seconds,
+524.00 summed wall seconds (some overlap), excluding prior capture,
+prior replay, development, separate tests and driver startup.
+
+Run from this directory with Lean 4.19, the existing Python dependencies
+and Linux x86-64 with GCC 14 and seccomp support. The first command
+checks saved evidence. Reproduction also requires the PR #59 signals
+and levels files in CACHE and the stream synthesis checkpoint.
+
+```sh
+python3 adaptive.py
+python3 -m unittest test_adaptive test_indicators test_partition test_parsons test_carry test_boot
+python3 adaptive.py --run NEW_DIR MinArc-Calgary-572771.run CALGARY CACHE MinArc-Stream-Synthesis.zip
+```
+
 ## Residual indicators in the heavyweight reader
 
 [Search](indicators.py) · [Causal layer](indicators.h) · [Lean](Indicators.lean) · [Prices](indicators.json)
