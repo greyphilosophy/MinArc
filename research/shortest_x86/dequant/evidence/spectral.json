@@ -1,0 +1,11 @@
+{
+  "prefix": "66f201115e05784a04ed4b70c22a343c5363848944f9e673fb2a304ef4169bd7",
+  "source": "0f29ba368e25445fc4838d2cb4798ada3704438d0c12d1f0d1c9b7696034a9ad",
+  "audit": {
+    "wall": 10.72992,
+    "user": 5.349588,
+    "system": 1.595861,
+    "cpu": 6.945449,
+    "max_process_KiB": 33792
+  }
+}

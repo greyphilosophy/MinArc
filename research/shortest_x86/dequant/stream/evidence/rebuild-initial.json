@@ -1,0 +1,28 @@
+{
+  "row": {
+    "id": 128,
+    "key": 8,
+    "law": 2,
+    "main": 497026,
+    "stream": "f532345d8038e2c8f9375c9586c19fe4eab0a869de5d12b76dd5f0d76be44d9c",
+    "packed": 12901,
+    "front": 24680,
+    "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+    "total": 572771,
+    "sha": "65df374b44e096adeef5de080cd5f7e80ffd280674f15429f01a448c3e672b71"
+  },
+  "setup": {
+    "wall": 2.942771,
+    "user": 1.869352,
+    "system": 1.044251,
+    "cpu": 2.913603,
+    "max_process_KiB": 34048
+  },
+  "rebuild": {
+    "wall": 37.542466,
+    "user": 34.228123,
+    "system": 3.259154,
+    "cpu": 37.487277,
+    "max_process_KiB": 129856
+  }
+}

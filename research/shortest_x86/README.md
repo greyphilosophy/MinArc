@@ -11,6 +11,19 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Walsh and low-rank search
+
+The [dequant command](dequant/README.md) repacks a full Calgary checkpoint,
+prices complete executables and checks the finite minimum in Lean. Its
+published ledger covers 126 new files and the original 572,864-byte image.
+The selected reader saves 15 bytes at unchanged main-stream size.
+
+The [arithmetic command](dequant/stream/README.md) starts from that
+572,849-byte reader and optimizes the main stream and its decoder together.
+It compares 20 predictors with seven coding and implementation choices each.
+The compiled winner is 572,771 bytes. See the
+[byte and CPU ledger](dequant/stream/BENCHMARK.md) for the exact scope.
+
 ## Calgary predictor extensions
 
 [Round 14](APPROXIMATE.md) reuses match pointers in the main predictor
