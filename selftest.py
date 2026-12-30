@@ -43,4 +43,4 @@ if not (root/"core/slim").exists():
     subprocess.run([sys.executable, "-m", "unittest", "-v", "test_template", "test_bank", "test_outcomes",
                     "optimization.test_segments", "optimization.test_reconstruction",
                     "optimization.test_bitpack", "optimization.test_frontier", "optimization.test_targets",
-                    "optimization.test_sets"], cwd=root, check=True)
+                    "optimization.test_sets", "optimization.test_insufficiency"], cwd=root, check=True)
