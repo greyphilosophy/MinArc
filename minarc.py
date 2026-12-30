@@ -90,7 +90,13 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,online=True):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True):
+    set_used=False
+    if sets:
+        from collections import Counter
+        set_stats=Counter(prior_bytes=HEADER.size,selected_bytes=HEADER.size)
+        if stats is not None:
+            stats['sets']=set_stats
     if targets:
         from optimization import targets as families
         target_stats=families.ledger(HEADER.size)
@@ -182,11 +188,16 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 buf=splice_choose(data,buf)
             if targets:
                 buf=families.choose(data,buf,target_stats,FRAME.size)
+            if sets:
+                from optimization.sets import choose as choose_sets
+                buf=choose_sets(data,buf,set_stats,FRAME.size)
             if frontier_depth is not None:
                 selected=frontier.choose(data,buf,bounds,FRAME.size)
                 if len(selected)<len(buf):
                     transform_used=True
                     buf=selected
+            if sets and buf[:1]==b'S':
+                set_used=True
             if targets and buf[:1]==b'Y':
                 target_used=True
             if splice and buf[:1]==b'A':
@@ -197,10 +208,12 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             dst.write(buf)
         check(total==size,"input size changed")
         dst.seek(0)
-        if graph_used or transform_used or splice_used or target_used:
+        if graph_used or transform_used or splice_used or target_used or set_used:
             magic=b"MNA8" if splice_used else b"MNA7" if transform_used else b"MNA6"
             if target_used:
                 magic=b"MNA9"
+            if set_used:
+                magic=b"MNS1"
             if bank_used:
                 chunk |= BANK_FLAG
         dst.write(HEADER.pack(magic,total,chunk,sha.digest()))
@@ -223,7 +236,7 @@ def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
-        if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9"):
+        if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -233,7 +246,7 @@ def recover(src,out,temp,cache):
         check(len(head)==HEADER.size,"short header")
         _,size,chunk,expected=HEADER.unpack(head)
         needs_bank=magic in (b"MNA3",b"MNA4",b"MNA5")
-        if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9"):
+        if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1"):
             needs_bank=bool(chunk & BANK_FLAG)
             chunk &= ~BANK_FLAG
         # Only prototype MNA2 partitions used the 1 GiB span.
@@ -254,36 +267,41 @@ def recover(src,out,temp,cache):
                 check(valid and 1<=m<=n+1,"bad frame dimensions")
                 data=f.read(m)
                 check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
-                if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[0] in TAGS:
+                if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[0] in TAGS:
                     check(needs_bank,"missing bank flag")
                 carried=bank is not None and data[0] in TAGS
                 if carried:
                     restored=bank.decode(data,n)
                 elif data[:1]==b'\0':
                     restored=data[1:]
-                elif magic==b"MNA9" and data[:1]==b'Y':
+                elif magic==b"MNS1" and data[:1]==b'S':
+                    from optimization.sets import decode as read_sets
+                    restored=read_sets(data,n)
+                    if data[1]:
+                        restored=read_outcome(restored,temp)
+                elif magic in (b"MNA9",b"MNS1") and data[:1]==b'Y':
                     from optimization.targets import decode as read_target
                     restored=read_target(data,n)
                     if data[1]&2:
                         restored=read_outcome(restored,temp)
-                elif magic in (b"MNA8",b"MNA9") and data[:1]==b'A':
+                elif magic in (b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'A':
                     from optimization.splice import decode as read_splice
                     restored=read_splice(data,n)
-                elif magic in (b"MNA7",b"MNA8",b"MNA9") and data[:1]==b'V':
+                elif magic in (b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'V':
                     from optimization.transforms import decode as read_transform
                     restored=read_transform(data,n)
-                elif magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[:1]==b'G':
+                elif magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'G':
                     from optimization.graph_codec import decode as read_graph
                     restored=read_graph(data,n)
                 elif data[:1]==b'R':
                     check(m==2,"invalid repeat")
                     restored=data[1:]*n
-                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[:1] in (b'T',b'E'):
+                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1] in (b'T',b'E'):
                     from template_codec import decode, adaptive
                     restored=(decode(data[1:],n) if data[:1]==b'T'
                               else adaptive(data[1:],n,'decode'))
-                elif ((magic in (b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[:4] in (b'OCM4',b'OC5A'))
-                      or (magic in (b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[:4]==b'OCSW')):
+                elif ((magic in (b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:4] in (b'OCM4',b'OC5A'))
+                      or (magic in (b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:4]==b'OCSW')):
                     check(m>=31 and int.from_bytes(data[4:8],"little")==n,"invalid outcome header")
                     restored=read_outcome(data,temp)
                 else:
@@ -317,6 +335,8 @@ def main():
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
+            p.add_argument("--sets",action="store_true",
+                           help="certify indexed set partitions (may emit MNS1)")
             p.add_argument("--targets",action="store_true",
                            help="try indexed target families and shared transforms (may emit MNA9)")
             p.add_argument("--splice",action="store_true",
@@ -376,15 +396,19 @@ def main():
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
-                     args.frontier,args.frontier_limit,args.splice,args.targets,online=not args.general_only)
+                     args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only)
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
                     output_bytes=out.stat().st_size,output_sha256=digest(out))
+        if 'sets' in stats:
+            report['sets']=stats.pop('sets')
+            expected=stats.get('frontier',{}).get('prior_bytes',report['output_bytes'])
+            check(report['sets']['selected_bytes']==expected,"set price mismatch")
         if 'targets' in stats:
             report['targets']=stats.pop('targets')
             expected=stats.get('frontier',{}).get('prior_bytes',report['output_bytes'])
-            check(report['targets']['selected_bytes']==expected,"target price mismatch")
+            check(report['targets']['selected_bytes']==report.get('sets',{}).get('prior_bytes',expected),"target price mismatch")
         if 'frontier' in stats:
             report['frontier']=stats.pop('frontier')
             check(report['frontier']['upper']==report['output_bytes'],"frontier price mismatch")

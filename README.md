@@ -10,6 +10,10 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
+[Set relationships and certificates](proofs/SETS.md) adds `--sets` to General.
+It checks a minimum-cost partition of raw bytes and eligible prediction guidance.
+A winning set member requires MNS1.
+
 [Target families](proofs/TARGETS.md) adds `--targets` to General. It searches
 for low-cost sets and reversible routes into them. A winning target member
 requires MNA9.
