@@ -1,0 +1,257 @@
+{
+  "method": "Each file compressed separately with -j1 using python3 -E -S minarc.py. Prior uses --no-auto, search uses defaults. Decoded each default archive and checked bytes. Checked equal-price archives for byte identity. CPU timings are single observations on a shared host.",
+  "generator": "rng=random.Random(18); binary=bytes(range(256))*15; noise=rng.randbytes(988); text=b'green eyes and a coffee cup\\n'*41; repeated=b'Z'*4097; mixed=rng.randbytes(211)+bytes(range(240))*3",
+  "results": [
+    {
+      "name": "binary",
+      "input_sha256": "83dc02d901e8a49ca4b947863025472430413d6c2ecf1cabe93ec6202765a123",
+      "prior": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 3840,
+        "output_bytes": 533,
+        "output_sha256": "8edf7717a3adcef4dae9a14f62ece57badbd6fdf16f9eb38bcc3f137c6523728",
+        "wall_s": 15.5159,
+        "cpu_s": 7.0382,
+        "peak_process_KiB": 273920
+      },
+      "search": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA7",
+        "input_bytes": 3840,
+        "output_bytes": 97,
+        "output_sha256": "1a61a8aab1ac77c80a66df2dc2239d5d452f331d7cfd923ab02ee698f7a98d14",
+        "auto": {
+          "prior_bytes": 533,
+          "selected_bytes": 97,
+          "cpu_ns": 56101252,
+          "attempts": {
+            "transform": 1
+          },
+          "winners": {
+            "transform": 1
+          },
+          "skips": {},
+          "evaluated": 198
+        },
+        "wall_s": 15.6601,
+        "cpu_s": 7.2351,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA7",
+        "input_bytes": 97,
+        "output_bytes": 3840,
+        "output_sha256": "83dc02d901e8a49ca4b947863025472430413d6c2ecf1cabe93ec6202765a123",
+        "wall_s": 0.1716,
+        "cpu_s": 0.522,
+        "peak_process_KiB": 14720
+      }
+    },
+    {
+      "name": "noise",
+      "input_sha256": "07bb7fd7919d3f33e92a6d85164c6e7c2c5792a82dc256a9ea010c9228999606",
+      "prior": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 988,
+        "output_bytes": 1077,
+        "output_sha256": "ae82e84a27045e610473d8e622ef0badf2f530b9fe977e979bf2825992e994e2",
+        "wall_s": 3.7669,
+        "cpu_s": 3.0298,
+        "peak_process_KiB": 273920
+      },
+      "search": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 988,
+        "output_bytes": 1077,
+        "output_sha256": "ae82e84a27045e610473d8e622ef0badf2f530b9fe977e979bf2825992e994e2",
+        "auto": {
+          "prior_bytes": 1077,
+          "selected_bytes": 1077,
+          "cpu_ns": 2999919,
+          "attempts": {},
+          "winners": {
+            "prior": 1
+          },
+          "skips": {
+            "no_transform_signal_or_room": 1
+          },
+          "evaluated": 0
+        },
+        "wall_s": 8.8746,
+        "cpu_s": 4.1393,
+        "peak_process_KiB": 273792
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 1077,
+        "output_bytes": 988,
+        "output_sha256": "07bb7fd7919d3f33e92a6d85164c6e7c2c5792a82dc256a9ea010c9228999606",
+        "wall_s": 0.017,
+        "cpu_s": 0.5972,
+        "peak_process_KiB": 14720
+      }
+    },
+    {
+      "name": "text",
+      "input_sha256": "982cf7de6d66cbb8e2dce11697ea04bd645b4fb53499844b2c4a62132e59ae6b",
+      "prior": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 1148,
+        "output_bytes": 281,
+        "output_sha256": "5e37504ccb07eda2076da68bbc9037b67c8b4e435d30937bef4d890576c281c6",
+        "wall_s": 8.3349,
+        "cpu_s": 6.6923,
+        "peak_process_KiB": 273920
+      },
+      "search": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 1148,
+        "output_bytes": 281,
+        "output_sha256": "5e37504ccb07eda2076da68bbc9037b67c8b4e435d30937bef4d890576c281c6",
+        "auto": {
+          "prior_bytes": 281,
+          "selected_bytes": 281,
+          "cpu_ns": 31054373,
+          "attempts": {
+            "splice": 1,
+            "transform": 1
+          },
+          "winners": {
+            "prior": 1
+          },
+          "skips": {},
+          "evaluated": 198
+        },
+        "wall_s": 12.0553,
+        "cpu_s": 6.4236,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 281,
+        "output_bytes": 1148,
+        "output_sha256": "982cf7de6d66cbb8e2dce11697ea04bd645b4fb53499844b2c4a62132e59ae6b",
+        "wall_s": 6.7122,
+        "cpu_s": 3.313,
+        "peak_process_KiB": 273024
+      }
+    },
+    {
+      "name": "repeated",
+      "input_sha256": "252a3370c1b76874608df4bddcec49b44df2367ea4b618aa7a5acb4b35709c97",
+      "prior": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 4097,
+        "output_bytes": 90,
+        "output_sha256": "0acfbcee39fc837242afc7c2f1c27af6694025eba9f1ad5bbd5d2549317ebcef",
+        "wall_s": 0.0353,
+        "cpu_s": 0.4218,
+        "peak_process_KiB": 14720
+      },
+      "search": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 4097,
+        "output_bytes": 90,
+        "output_sha256": "0acfbcee39fc837242afc7c2f1c27af6694025eba9f1ad5bbd5d2549317ebcef",
+        "auto": {
+          "prior_bytes": 90,
+          "selected_bytes": 90,
+          "cpu_ns": 12824,
+          "attempts": {},
+          "winners": {
+            "prior": 1
+          },
+          "skips": {
+            "tiny_or_constant_prefix": 1
+          },
+          "evaluated": 0
+        },
+        "wall_s": 0.6893,
+        "cpu_s": 0.5932,
+        "peak_process_KiB": 16000
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 90,
+        "output_bytes": 4097,
+        "output_sha256": "252a3370c1b76874608df4bddcec49b44df2367ea4b618aa7a5acb4b35709c97",
+        "wall_s": 0.0416,
+        "cpu_s": 0.3982,
+        "peak_process_KiB": 14720
+      }
+    },
+    {
+      "name": "mixed",
+      "input_sha256": "6c58d3d155b3102e23ef6fe52bd3e0a6641af077ccfd8690abf7143a7d00be45",
+      "prior": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 931,
+        "output_bytes": 783,
+        "output_sha256": "384869644f018dd077d739718355f48a004f491bf11f1bfad699a468549a6e24",
+        "wall_s": 15.1586,
+        "cpu_s": 5.8861,
+        "peak_process_KiB": 273920
+      },
+      "search": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA7",
+        "input_bytes": 931,
+        "output_bytes": 422,
+        "output_sha256": "f449d187bad9a00a22704f4af38fe696cc2f4006a03576c9f54db2e3265c20ec",
+        "auto": {
+          "prior_bytes": 783,
+          "selected_bytes": 422,
+          "cpu_ns": 24783028,
+          "attempts": {
+            "transform": 1
+          },
+          "winners": {
+            "transform": 1
+          },
+          "skips": {},
+          "evaluated": 198
+        },
+        "wall_s": 20.0521,
+        "cpu_s": 9.4485,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA7",
+        "input_bytes": 422,
+        "output_bytes": 931,
+        "output_sha256": "6c58d3d155b3102e23ef6fe52bd3e0a6641af077ccfd8690abf7143a7d00be45",
+        "wall_s": 0.0785,
+        "cpu_s": 0.479,
+        "peak_process_KiB": 14720
+      }
+    }
+  ]
+}

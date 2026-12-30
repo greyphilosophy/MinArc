@@ -28,4 +28,17 @@ theorem exact {α β : Type} (decode : α → β) (size : α → Nat)
     (old alt : α) (raw : β) (before : decode old = raw) (checked : decode alt = raw) :
     decode (if size alt < size old then alt else old) = raw := by
   split <;> assumption
+
+-- A screen may admit any subset, including none. A strict replacement
+-- in each round bounds the final price regardless of missed opportunities.
+def screened (prior : Nat) (admitted : List Nat) := admitted.foldl offer prior
+
+theorem screenedBound (prior : Nat) (admitted : List Nat) :
+    screened prior admitted ≤ prior := by
+  induction admitted generalizing prior with
+  | nil => exact Nat.le_refl _
+  | cons a rest ih =>
+    have h : offer prior a ≤ prior := by unfold offer; split <;> omega
+    exact Nat.le_trans (ih (offer prior a)) h
+
 end X86General

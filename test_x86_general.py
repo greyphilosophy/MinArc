@@ -44,7 +44,7 @@ class Integration(unittest.TestCase):
                 return json.loads(subprocess.check_output(cmd,cwd=t))
             raw = bytes(range(256))*15
             (d/'src').write_bytes(raw)
-            old=call('compress','src','old',isolated=True)
+            old=call('compress','src','old','--no-auto',isolated=True)
             self.assertNotIn('x86_search',old)
             r=call('compress','src','new','--x86-search')
             audit=r['x86_search']

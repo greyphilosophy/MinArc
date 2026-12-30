@@ -44,4 +44,4 @@ if not (root/"core/slim").exists():
                     "optimization.test_segments", "optimization.test_reconstruction",
                     "optimization.test_bitpack", "optimization.test_frontier", "optimization.test_targets",
                     "optimization.test_sets", "optimization.test_insufficiency",
-                    "optimization.test_layout", "test_x86_general"], cwd=root, check=True)
+                    "optimization.test_layout", "test_x86_general", "test_automatic"], cwd=root, check=True)
