@@ -340,6 +340,7 @@ def main():
         choice.add_argument("--feedback",action="store_true",help="score causal residuals and downstream OCM1 costs")
         choice.add_argument("--switch-errors",action="store_true",help="discover recursive OCSW error corrections")
         choice.add_argument("--tune-switch-errors",action="store_true",help="also price 28 OCSW calibration choices")
+        choice.add_argument("--compact-opt",action="store_true",help="certify 211 compact OCSW builds (requires Lean, serial)")
         op.add_argument("--jobs",type=int,default=1,choices=range(1,7))
         sfx=commands.add_parser("sfx",help="smallest tested standalone Linux x86-64 ELF")
         sfx.add_argument("source",type=Path)
@@ -413,7 +414,9 @@ def main():
         check(args.functions and 1<=args.function_depth<=32,
               "--function-depth requires --functions and a depth of 1..32")
     if args.mode=="discover":
-        if args.tune_switch_errors:
+        if args.compact_opt:
+            from research.discovery.compact import run
+        elif args.tune_switch_errors:
             from research.discovery.tune import run
         elif args.switch_errors:
             from research.discovery.switching import run

@@ -41,6 +41,10 @@ static void tables(){
 #include "adapt.h"
 #include "count.h"
 #include "switch.h"
+#ifdef OPT_BANK
+#include "../../research/discovery/compact.h"
+static compact::Bank<OPT_BANK,OPT_KEY> bank;
+#endif
 #ifdef DISCOVERY_TRACE
 static ofstream discoveryTrace;
 #endif
@@ -216,7 +220,12 @@ template<bool decode> void process(vector<B>& data, AC& ac){
 #ifdef CAUSAL
                     bit=causal::step(ac,layer,qp,x,k,pre,depth,active,stride!=0,p,pos);
 #else
-#ifdef DISCOVERY_MASK
+#ifdef OPT_BANK
+                    auto f=forecasts(qp,layer);
+                    bank.begin(f[OPT_BANK==4?reader.choice:0], k, errors.history[1]);
+                    bit=ac.code<true>(bank.apply(f[reader.choice]));
+                    bank.learn(bit);
+#elif defined(DISCOVERY_MASK)
                     U selected=forecasts(qp,layer)[reader.choice];
                     U adjusted=correction.predict(selected);
                     bit=ac.code<true>(adjusted);
@@ -352,11 +361,18 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
     process<false>(data,stream);
     vector<B> src(data.begin()+pad,data.end());
     fitTerms(cfg,scores,src);
+#ifdef OPT_TRACE
+    vector<B> histories(8*n);
+    ofstream traceFile("forecasts",ios::binary);
+#endif
     Errors errors;
     for(U i=0;i<n;i++){
         int pre=1;
         for(int k=0;k<8;k++){
             U j=i*8+k;
+#ifdef OPT_TRACE
+            histories[j]=errors.history[1];
+#endif
             scores[j]=errors.predict(cfg.combine(scores[j],terms[j].data()),pre,k);
             int bit=(src[i]>>(7-k))&1;
             errors.learn(bit);
@@ -388,6 +404,10 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
             int qr=layer.predict(*memory,pre,k,s,mode);
             stream.code<false>(layer.coded,bit);
             auto f=forecasts(qp,layer);
+#ifdef OPT_TRACE
+            traceFile.write((char*)f.data(),16);
+            traceFile.put(histories[i*8+k]);
+#endif
             for(auto &g:grids)g.add(i,k,f,bit);
 #ifdef MINARC_GRID_PROGRESS
             MINARC_GRID_PROGRESS(grids,n,i,k);
@@ -400,6 +420,10 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
         }
         memory->radix.update(src[i]);
     }
+#ifdef OPT_TRACE
+    traceFile.close();
+    if(!traceFile)throw runtime_error("forecast trace");
+#endif
     stream.finish();
     ofstream out(adaptive,ios::binary);
     out.write("OC5A",4);

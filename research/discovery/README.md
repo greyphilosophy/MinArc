@@ -123,3 +123,8 @@ probabilities and compare the downstream cost of the byte proposals.
 
 [OCSW error discovery](SWITCH.md) tests higher-order, joint and recursive
 corrections with sampled downstream cost measurement and complete ELF pricing.
+
+## Compact decoder optimization
+
+[Joint schedule and reader search](COMPACT.md) compares 211 builds,
+including shared statistics, reused error history and x86-64 parity kernels.

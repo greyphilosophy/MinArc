@@ -1,0 +1,1791 @@
+{
+  "source": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "size": 3141622,
+  "setup": 6.030069999999999,
+  "fit": 129.82831900000002,
+  "fit_wall": 136.20743952900375,
+  "fit_peak_kib": 697896,
+  "search_compile": 11.041180999999998,
+  "search_cpu": 28.524321000000008,
+  "policies": {
+    "4": 1.84289,
+    "0": 6.56956,
+    "1": 6.61568,
+    "2": 6.77966,
+    "3": 6.58708
+  },
+  "schedules": {
+    "00": {
+      "payload": 634720,
+      "stream": 634613
+    },
+    "01": {
+      "payload": 625456,
+      "stream": 625349
+    },
+    "02": {
+      "payload": 623289,
+      "stream": 623182
+    },
+    "03": {
+      "payload": 622808,
+      "stream": 622701
+    },
+    "04": {
+      "payload": 622701,
+      "stream": 622594
+    },
+    "10": {
+      "payload": 634727,
+      "stream": 634620
+    },
+    "11": {
+      "payload": 625456,
+      "stream": 625349
+    },
+    "12": {
+      "payload": 623293,
+      "stream": 623186
+    },
+    "13": {
+      "payload": 622813,
+      "stream": 622706
+    },
+    "14": {
+      "payload": 622703,
+      "stream": 622596
+    },
+    "20": {
+      "payload": 634770,
+      "stream": 634663
+    },
+    "21": {
+      "payload": 625498,
+      "stream": 625391
+    },
+    "22": {
+      "payload": 623335,
+      "stream": 623228
+    },
+    "23": {
+      "payload": 622858,
+      "stream": 622751
+    },
+    "24": {
+      "payload": 622750,
+      "stream": 622643
+    },
+    "30": {
+      "payload": 634787,
+      "stream": 634680
+    },
+    "31": {
+      "payload": 625511,
+      "stream": 625404
+    },
+    "32": {
+      "payload": 623344,
+      "stream": 623237
+    },
+    "33": {
+      "payload": 622866,
+      "stream": 622759
+    },
+    "34": {
+      "payload": 622756,
+      "stream": 622649
+    },
+    "4": {
+      "payload": 622638,
+      "stream": 622531
+    }
+  },
+  "rows": [
+    {
+      "sid": "4",
+      "key": -1,
+      "profile": -1,
+      "total": 632306,
+      "reader": 9668
+    },
+    {
+      "sid": "00",
+      "key": 0,
+      "profile": 0,
+      "total": 644340,
+      "reader": 9620
+    },
+    {
+      "sid": "01",
+      "key": 0,
+      "profile": 0,
+      "total": 635076,
+      "reader": 9620
+    },
+    {
+      "sid": "02",
+      "key": 0,
+      "profile": 0,
+      "total": 632909,
+      "reader": 9620
+    },
+    {
+      "sid": "03",
+      "key": 0,
+      "profile": 0,
+      "total": 632428,
+      "reader": 9620
+    },
+    {
+      "sid": "04",
+      "key": 0,
+      "profile": 0,
+      "total": 632321,
+      "reader": 9620
+    },
+    {
+      "sid": "00",
+      "key": 0,
+      "profile": 1,
+      "total": 644356,
+      "reader": 9636
+    },
+    {
+      "sid": "01",
+      "key": 0,
+      "profile": 1,
+      "total": 635092,
+      "reader": 9636
+    },
+    {
+      "sid": "02",
+      "key": 0,
+      "profile": 1,
+      "total": 632925,
+      "reader": 9636
+    },
+    {
+      "sid": "03",
+      "key": 0,
+      "profile": 1,
+      "total": 632444,
+      "reader": 9636
+    },
+    {
+      "sid": "04",
+      "key": 0,
+      "profile": 1,
+      "total": 632337,
+      "reader": 9636
+    },
+    {
+      "sid": "00",
+      "key": 1,
+      "profile": 0,
+      "total": 644308,
+      "reader": 9588
+    },
+    {
+      "sid": "01",
+      "key": 1,
+      "profile": 0,
+      "total": 635044,
+      "reader": 9588
+    },
+    {
+      "sid": "02",
+      "key": 1,
+      "profile": 0,
+      "total": 632877,
+      "reader": 9588
+    },
+    {
+      "sid": "03",
+      "key": 1,
+      "profile": 0,
+      "total": 632396,
+      "reader": 9588
+    },
+    {
+      "sid": "04",
+      "key": 1,
+      "profile": 0,
+      "total": 632289,
+      "reader": 9588
+    },
+    {
+      "sid": "00",
+      "key": 1,
+      "profile": 1,
+      "total": 644356,
+      "reader": 9636
+    },
+    {
+      "sid": "01",
+      "key": 1,
+      "profile": 1,
+      "total": 635092,
+      "reader": 9636
+    },
+    {
+      "sid": "02",
+      "key": 1,
+      "profile": 1,
+      "total": 632925,
+      "reader": 9636
+    },
+    {
+      "sid": "03",
+      "key": 1,
+      "profile": 1,
+      "total": 632444,
+      "reader": 9636
+    },
+    {
+      "sid": "04",
+      "key": 1,
+      "profile": 1,
+      "total": 632337,
+      "reader": 9636
+    },
+    {
+      "sid": "00",
+      "key": 2,
+      "profile": 0,
+      "total": 644340,
+      "reader": 9620
+    },
+    {
+      "sid": "01",
+      "key": 2,
+      "profile": 0,
+      "total": 635076,
+      "reader": 9620
+    },
+    {
+      "sid": "02",
+      "key": 2,
+      "profile": 0,
+      "total": 632909,
+      "reader": 9620
+    },
+    {
+      "sid": "03",
+      "key": 2,
+      "profile": 0,
+      "total": 632428,
+      "reader": 9620
+    },
+    {
+      "sid": "04",
+      "key": 2,
+      "profile": 0,
+      "total": 632321,
+      "reader": 9620
+    },
+    {
+      "sid": "00",
+      "key": 2,
+      "profile": 1,
+      "total": 644372,
+      "reader": 9652
+    },
+    {
+      "sid": "01",
+      "key": 2,
+      "profile": 1,
+      "total": 635108,
+      "reader": 9652
+    },
+    {
+      "sid": "02",
+      "key": 2,
+      "profile": 1,
+      "total": 632941,
+      "reader": 9652
+    },
+    {
+      "sid": "03",
+      "key": 2,
+      "profile": 1,
+      "total": 632460,
+      "reader": 9652
+    },
+    {
+      "sid": "04",
+      "key": 2,
+      "profile": 1,
+      "total": 632353,
+      "reader": 9652
+    },
+    {
+      "sid": "00",
+      "key": 3,
+      "profile": 0,
+      "total": 644324,
+      "reader": 9604
+    },
+    {
+      "sid": "01",
+      "key": 3,
+      "profile": 0,
+      "total": 635060,
+      "reader": 9604
+    },
+    {
+      "sid": "02",
+      "key": 3,
+      "profile": 0,
+      "total": 632893,
+      "reader": 9604
+    },
+    {
+      "sid": "03",
+      "key": 3,
+      "profile": 0,
+      "total": 632412,
+      "reader": 9604
+    },
+    {
+      "sid": "04",
+      "key": 3,
+      "profile": 0,
+      "total": 632305,
+      "reader": 9604
+    },
+    {
+      "sid": "00",
+      "key": 3,
+      "profile": 1,
+      "total": 644340,
+      "reader": 9620
+    },
+    {
+      "sid": "01",
+      "key": 3,
+      "profile": 1,
+      "total": 635076,
+      "reader": 9620
+    },
+    {
+      "sid": "02",
+      "key": 3,
+      "profile": 1,
+      "total": 632909,
+      "reader": 9620
+    },
+    {
+      "sid": "03",
+      "key": 3,
+      "profile": 1,
+      "total": 632428,
+      "reader": 9620
+    },
+    {
+      "sid": "04",
+      "key": 3,
+      "profile": 1,
+      "total": 632321,
+      "reader": 9620
+    },
+    {
+      "sid": "00",
+      "key": 4,
+      "profile": 0,
+      "total": 644308,
+      "reader": 9588
+    },
+    {
+      "sid": "01",
+      "key": 4,
+      "profile": 0,
+      "total": 635044,
+      "reader": 9588
+    },
+    {
+      "sid": "02",
+      "key": 4,
+      "profile": 0,
+      "total": 632877,
+      "reader": 9588
+    },
+    {
+      "sid": "03",
+      "key": 4,
+      "profile": 0,
+      "total": 632396,
+      "reader": 9588
+    },
+    {
+      "sid": "04",
+      "key": 4,
+      "profile": 0,
+      "total": 632289,
+      "reader": 9588
+    },
+    {
+      "sid": "00",
+      "key": 4,
+      "profile": 1,
+      "total": 644372,
+      "reader": 9652
+    },
+    {
+      "sid": "01",
+      "key": 4,
+      "profile": 1,
+      "total": 635108,
+      "reader": 9652
+    },
+    {
+      "sid": "02",
+      "key": 4,
+      "profile": 1,
+      "total": 632941,
+      "reader": 9652
+    },
+    {
+      "sid": "03",
+      "key": 4,
+      "profile": 1,
+      "total": 632460,
+      "reader": 9652
+    },
+    {
+      "sid": "04",
+      "key": 4,
+      "profile": 1,
+      "total": 632353,
+      "reader": 9652
+    },
+    {
+      "sid": "10",
+      "key": 0,
+      "profile": 0,
+      "total": 644331,
+      "reader": 9604
+    },
+    {
+      "sid": "11",
+      "key": 0,
+      "profile": 0,
+      "total": 635060,
+      "reader": 9604
+    },
+    {
+      "sid": "12",
+      "key": 0,
+      "profile": 0,
+      "total": 632897,
+      "reader": 9604
+    },
+    {
+      "sid": "13",
+      "key": 0,
+      "profile": 0,
+      "total": 632417,
+      "reader": 9604
+    },
+    {
+      "sid": "14",
+      "key": 0,
+      "profile": 0,
+      "total": 632307,
+      "reader": 9604
+    },
+    {
+      "sid": "10",
+      "key": 0,
+      "profile": 1,
+      "total": 644347,
+      "reader": 9620
+    },
+    {
+      "sid": "11",
+      "key": 0,
+      "profile": 1,
+      "total": 635076,
+      "reader": 9620
+    },
+    {
+      "sid": "12",
+      "key": 0,
+      "profile": 1,
+      "total": 632913,
+      "reader": 9620
+    },
+    {
+      "sid": "13",
+      "key": 0,
+      "profile": 1,
+      "total": 632433,
+      "reader": 9620
+    },
+    {
+      "sid": "14",
+      "key": 0,
+      "profile": 1,
+      "total": 632323,
+      "reader": 9620
+    },
+    {
+      "sid": "10",
+      "key": 1,
+      "profile": 0,
+      "total": 644299,
+      "reader": 9572
+    },
+    {
+      "sid": "11",
+      "key": 1,
+      "profile": 0,
+      "total": 635028,
+      "reader": 9572
+    },
+    {
+      "sid": "12",
+      "key": 1,
+      "profile": 0,
+      "total": 632865,
+      "reader": 9572
+    },
+    {
+      "sid": "13",
+      "key": 1,
+      "profile": 0,
+      "total": 632385,
+      "reader": 9572
+    },
+    {
+      "sid": "14",
+      "key": 1,
+      "profile": 0,
+      "total": 632275,
+      "reader": 9572
+    },
+    {
+      "sid": "10",
+      "key": 1,
+      "profile": 1,
+      "total": 644347,
+      "reader": 9620
+    },
+    {
+      "sid": "11",
+      "key": 1,
+      "profile": 1,
+      "total": 635076,
+      "reader": 9620
+    },
+    {
+      "sid": "12",
+      "key": 1,
+      "profile": 1,
+      "total": 632913,
+      "reader": 9620
+    },
+    {
+      "sid": "13",
+      "key": 1,
+      "profile": 1,
+      "total": 632433,
+      "reader": 9620
+    },
+    {
+      "sid": "14",
+      "key": 1,
+      "profile": 1,
+      "total": 632323,
+      "reader": 9620
+    },
+    {
+      "sid": "10",
+      "key": 2,
+      "profile": 0,
+      "total": 644347,
+      "reader": 9620
+    },
+    {
+      "sid": "11",
+      "key": 2,
+      "profile": 0,
+      "total": 635076,
+      "reader": 9620
+    },
+    {
+      "sid": "12",
+      "key": 2,
+      "profile": 0,
+      "total": 632913,
+      "reader": 9620
+    },
+    {
+      "sid": "13",
+      "key": 2,
+      "profile": 0,
+      "total": 632433,
+      "reader": 9620
+    },
+    {
+      "sid": "14",
+      "key": 2,
+      "profile": 0,
+      "total": 632323,
+      "reader": 9620
+    },
+    {
+      "sid": "10",
+      "key": 2,
+      "profile": 1,
+      "total": 644379,
+      "reader": 9652
+    },
+    {
+      "sid": "11",
+      "key": 2,
+      "profile": 1,
+      "total": 635108,
+      "reader": 9652
+    },
+    {
+      "sid": "12",
+      "key": 2,
+      "profile": 1,
+      "total": 632945,
+      "reader": 9652
+    },
+    {
+      "sid": "13",
+      "key": 2,
+      "profile": 1,
+      "total": 632465,
+      "reader": 9652
+    },
+    {
+      "sid": "14",
+      "key": 2,
+      "profile": 1,
+      "total": 632355,
+      "reader": 9652
+    },
+    {
+      "sid": "10",
+      "key": 3,
+      "profile": 0,
+      "total": 644315,
+      "reader": 9588
+    },
+    {
+      "sid": "11",
+      "key": 3,
+      "profile": 0,
+      "total": 635044,
+      "reader": 9588
+    },
+    {
+      "sid": "12",
+      "key": 3,
+      "profile": 0,
+      "total": 632881,
+      "reader": 9588
+    },
+    {
+      "sid": "13",
+      "key": 3,
+      "profile": 0,
+      "total": 632401,
+      "reader": 9588
+    },
+    {
+      "sid": "14",
+      "key": 3,
+      "profile": 0,
+      "total": 632291,
+      "reader": 9588
+    },
+    {
+      "sid": "10",
+      "key": 3,
+      "profile": 1,
+      "total": 644347,
+      "reader": 9620
+    },
+    {
+      "sid": "11",
+      "key": 3,
+      "profile": 1,
+      "total": 635076,
+      "reader": 9620
+    },
+    {
+      "sid": "12",
+      "key": 3,
+      "profile": 1,
+      "total": 632913,
+      "reader": 9620
+    },
+    {
+      "sid": "13",
+      "key": 3,
+      "profile": 1,
+      "total": 632433,
+      "reader": 9620
+    },
+    {
+      "sid": "14",
+      "key": 3,
+      "profile": 1,
+      "total": 632323,
+      "reader": 9620
+    },
+    {
+      "sid": "10",
+      "key": 4,
+      "profile": 0,
+      "total": 644315,
+      "reader": 9588
+    },
+    {
+      "sid": "11",
+      "key": 4,
+      "profile": 0,
+      "total": 635044,
+      "reader": 9588
+    },
+    {
+      "sid": "12",
+      "key": 4,
+      "profile": 0,
+      "total": 632881,
+      "reader": 9588
+    },
+    {
+      "sid": "13",
+      "key": 4,
+      "profile": 0,
+      "total": 632401,
+      "reader": 9588
+    },
+    {
+      "sid": "14",
+      "key": 4,
+      "profile": 0,
+      "total": 632291,
+      "reader": 9588
+    },
+    {
+      "sid": "10",
+      "key": 4,
+      "profile": 1,
+      "total": 644379,
+      "reader": 9652
+    },
+    {
+      "sid": "11",
+      "key": 4,
+      "profile": 1,
+      "total": 635108,
+      "reader": 9652
+    },
+    {
+      "sid": "12",
+      "key": 4,
+      "profile": 1,
+      "total": 632945,
+      "reader": 9652
+    },
+    {
+      "sid": "13",
+      "key": 4,
+      "profile": 1,
+      "total": 632465,
+      "reader": 9652
+    },
+    {
+      "sid": "14",
+      "key": 4,
+      "profile": 1,
+      "total": 632355,
+      "reader": 9652
+    },
+    {
+      "sid": "20",
+      "key": 0,
+      "profile": 0,
+      "total": 644358,
+      "reader": 9588
+    },
+    {
+      "sid": "21",
+      "key": 0,
+      "profile": 0,
+      "total": 635086,
+      "reader": 9588
+    },
+    {
+      "sid": "22",
+      "key": 0,
+      "profile": 0,
+      "total": 632923,
+      "reader": 9588
+    },
+    {
+      "sid": "23",
+      "key": 0,
+      "profile": 0,
+      "total": 632446,
+      "reader": 9588
+    },
+    {
+      "sid": "24",
+      "key": 0,
+      "profile": 0,
+      "total": 632338,
+      "reader": 9588
+    },
+    {
+      "sid": "20",
+      "key": 0,
+      "profile": 1,
+      "total": 644390,
+      "reader": 9620
+    },
+    {
+      "sid": "21",
+      "key": 0,
+      "profile": 1,
+      "total": 635118,
+      "reader": 9620
+    },
+    {
+      "sid": "22",
+      "key": 0,
+      "profile": 1,
+      "total": 632955,
+      "reader": 9620
+    },
+    {
+      "sid": "23",
+      "key": 0,
+      "profile": 1,
+      "total": 632478,
+      "reader": 9620
+    },
+    {
+      "sid": "24",
+      "key": 0,
+      "profile": 1,
+      "total": 632370,
+      "reader": 9620
+    },
+    {
+      "sid": "20",
+      "key": 1,
+      "profile": 0,
+      "total": 644390,
+      "reader": 9620
+    },
+    {
+      "sid": "21",
+      "key": 1,
+      "profile": 0,
+      "total": 635118,
+      "reader": 9620
+    },
+    {
+      "sid": "22",
+      "key": 1,
+      "profile": 0,
+      "total": 632955,
+      "reader": 9620
+    },
+    {
+      "sid": "23",
+      "key": 1,
+      "profile": 0,
+      "total": 632478,
+      "reader": 9620
+    },
+    {
+      "sid": "24",
+      "key": 1,
+      "profile": 0,
+      "total": 632370,
+      "reader": 9620
+    },
+    {
+      "sid": "20",
+      "key": 1,
+      "profile": 1,
+      "total": 644454,
+      "reader": 9684
+    },
+    {
+      "sid": "21",
+      "key": 1,
+      "profile": 1,
+      "total": 635182,
+      "reader": 9684
+    },
+    {
+      "sid": "22",
+      "key": 1,
+      "profile": 1,
+      "total": 633019,
+      "reader": 9684
+    },
+    {
+      "sid": "23",
+      "key": 1,
+      "profile": 1,
+      "total": 632542,
+      "reader": 9684
+    },
+    {
+      "sid": "24",
+      "key": 1,
+      "profile": 1,
+      "total": 632434,
+      "reader": 9684
+    },
+    {
+      "sid": "20",
+      "key": 2,
+      "profile": 0,
+      "total": 644390,
+      "reader": 9620
+    },
+    {
+      "sid": "21",
+      "key": 2,
+      "profile": 0,
+      "total": 635118,
+      "reader": 9620
+    },
+    {
+      "sid": "22",
+      "key": 2,
+      "profile": 0,
+      "total": 632955,
+      "reader": 9620
+    },
+    {
+      "sid": "23",
+      "key": 2,
+      "profile": 0,
+      "total": 632478,
+      "reader": 9620
+    },
+    {
+      "sid": "24",
+      "key": 2,
+      "profile": 0,
+      "total": 632370,
+      "reader": 9620
+    },
+    {
+      "sid": "20",
+      "key": 2,
+      "profile": 1,
+      "total": 644422,
+      "reader": 9652
+    },
+    {
+      "sid": "21",
+      "key": 2,
+      "profile": 1,
+      "total": 635150,
+      "reader": 9652
+    },
+    {
+      "sid": "22",
+      "key": 2,
+      "profile": 1,
+      "total": 632987,
+      "reader": 9652
+    },
+    {
+      "sid": "23",
+      "key": 2,
+      "profile": 1,
+      "total": 632510,
+      "reader": 9652
+    },
+    {
+      "sid": "24",
+      "key": 2,
+      "profile": 1,
+      "total": 632402,
+      "reader": 9652
+    },
+    {
+      "sid": "20",
+      "key": 3,
+      "profile": 0,
+      "total": 644342,
+      "reader": 9572
+    },
+    {
+      "sid": "21",
+      "key": 3,
+      "profile": 0,
+      "total": 635070,
+      "reader": 9572
+    },
+    {
+      "sid": "22",
+      "key": 3,
+      "profile": 0,
+      "total": 632907,
+      "reader": 9572
+    },
+    {
+      "sid": "23",
+      "key": 3,
+      "profile": 0,
+      "total": 632430,
+      "reader": 9572
+    },
+    {
+      "sid": "24",
+      "key": 3,
+      "profile": 0,
+      "total": 632322,
+      "reader": 9572
+    },
+    {
+      "sid": "20",
+      "key": 3,
+      "profile": 1,
+      "total": 644390,
+      "reader": 9620
+    },
+    {
+      "sid": "21",
+      "key": 3,
+      "profile": 1,
+      "total": 635118,
+      "reader": 9620
+    },
+    {
+      "sid": "22",
+      "key": 3,
+      "profile": 1,
+      "total": 632955,
+      "reader": 9620
+    },
+    {
+      "sid": "23",
+      "key": 3,
+      "profile": 1,
+      "total": 632478,
+      "reader": 9620
+    },
+    {
+      "sid": "24",
+      "key": 3,
+      "profile": 1,
+      "total": 632370,
+      "reader": 9620
+    },
+    {
+      "sid": "20",
+      "key": 4,
+      "profile": 0,
+      "total": 644358,
+      "reader": 9588
+    },
+    {
+      "sid": "21",
+      "key": 4,
+      "profile": 0,
+      "total": 635086,
+      "reader": 9588
+    },
+    {
+      "sid": "22",
+      "key": 4,
+      "profile": 0,
+      "total": 632923,
+      "reader": 9588
+    },
+    {
+      "sid": "23",
+      "key": 4,
+      "profile": 0,
+      "total": 632446,
+      "reader": 9588
+    },
+    {
+      "sid": "24",
+      "key": 4,
+      "profile": 0,
+      "total": 632338,
+      "reader": 9588
+    },
+    {
+      "sid": "20",
+      "key": 4,
+      "profile": 1,
+      "total": 644422,
+      "reader": 9652
+    },
+    {
+      "sid": "21",
+      "key": 4,
+      "profile": 1,
+      "total": 635150,
+      "reader": 9652
+    },
+    {
+      "sid": "22",
+      "key": 4,
+      "profile": 1,
+      "total": 632987,
+      "reader": 9652
+    },
+    {
+      "sid": "23",
+      "key": 4,
+      "profile": 1,
+      "total": 632510,
+      "reader": 9652
+    },
+    {
+      "sid": "24",
+      "key": 4,
+      "profile": 1,
+      "total": 632402,
+      "reader": 9652
+    },
+    {
+      "sid": "30",
+      "key": 0,
+      "profile": 0,
+      "total": 644375,
+      "reader": 9588
+    },
+    {
+      "sid": "31",
+      "key": 0,
+      "profile": 0,
+      "total": 635099,
+      "reader": 9588
+    },
+    {
+      "sid": "32",
+      "key": 0,
+      "profile": 0,
+      "total": 632932,
+      "reader": 9588
+    },
+    {
+      "sid": "33",
+      "key": 0,
+      "profile": 0,
+      "total": 632454,
+      "reader": 9588
+    },
+    {
+      "sid": "34",
+      "key": 0,
+      "profile": 0,
+      "total": 632344,
+      "reader": 9588
+    },
+    {
+      "sid": "30",
+      "key": 0,
+      "profile": 1,
+      "total": 644407,
+      "reader": 9620
+    },
+    {
+      "sid": "31",
+      "key": 0,
+      "profile": 1,
+      "total": 635131,
+      "reader": 9620
+    },
+    {
+      "sid": "32",
+      "key": 0,
+      "profile": 1,
+      "total": 632964,
+      "reader": 9620
+    },
+    {
+      "sid": "33",
+      "key": 0,
+      "profile": 1,
+      "total": 632486,
+      "reader": 9620
+    },
+    {
+      "sid": "34",
+      "key": 0,
+      "profile": 1,
+      "total": 632376,
+      "reader": 9620
+    },
+    {
+      "sid": "30",
+      "key": 1,
+      "profile": 0,
+      "total": 644391,
+      "reader": 9604
+    },
+    {
+      "sid": "31",
+      "key": 1,
+      "profile": 0,
+      "total": 635115,
+      "reader": 9604
+    },
+    {
+      "sid": "32",
+      "key": 1,
+      "profile": 0,
+      "total": 632948,
+      "reader": 9604
+    },
+    {
+      "sid": "33",
+      "key": 1,
+      "profile": 0,
+      "total": 632470,
+      "reader": 9604
+    },
+    {
+      "sid": "34",
+      "key": 1,
+      "profile": 0,
+      "total": 632360,
+      "reader": 9604
+    },
+    {
+      "sid": "30",
+      "key": 1,
+      "profile": 1,
+      "total": 644455,
+      "reader": 9668
+    },
+    {
+      "sid": "31",
+      "key": 1,
+      "profile": 1,
+      "total": 635179,
+      "reader": 9668
+    },
+    {
+      "sid": "32",
+      "key": 1,
+      "profile": 1,
+      "total": 633012,
+      "reader": 9668
+    },
+    {
+      "sid": "33",
+      "key": 1,
+      "profile": 1,
+      "total": 632534,
+      "reader": 9668
+    },
+    {
+      "sid": "34",
+      "key": 1,
+      "profile": 1,
+      "total": 632424,
+      "reader": 9668
+    },
+    {
+      "sid": "30",
+      "key": 2,
+      "profile": 0,
+      "total": 644375,
+      "reader": 9588
+    },
+    {
+      "sid": "31",
+      "key": 2,
+      "profile": 0,
+      "total": 635099,
+      "reader": 9588
+    },
+    {
+      "sid": "32",
+      "key": 2,
+      "profile": 0,
+      "total": 632932,
+      "reader": 9588
+    },
+    {
+      "sid": "33",
+      "key": 2,
+      "profile": 0,
+      "total": 632454,
+      "reader": 9588
+    },
+    {
+      "sid": "34",
+      "key": 2,
+      "profile": 0,
+      "total": 632344,
+      "reader": 9588
+    },
+    {
+      "sid": "30",
+      "key": 2,
+      "profile": 1,
+      "total": 644439,
+      "reader": 9652
+    },
+    {
+      "sid": "31",
+      "key": 2,
+      "profile": 1,
+      "total": 635163,
+      "reader": 9652
+    },
+    {
+      "sid": "32",
+      "key": 2,
+      "profile": 1,
+      "total": 632996,
+      "reader": 9652
+    },
+    {
+      "sid": "33",
+      "key": 2,
+      "profile": 1,
+      "total": 632518,
+      "reader": 9652
+    },
+    {
+      "sid": "34",
+      "key": 2,
+      "profile": 1,
+      "total": 632408,
+      "reader": 9652
+    },
+    {
+      "sid": "30",
+      "key": 3,
+      "profile": 0,
+      "total": 644359,
+      "reader": 9572
+    },
+    {
+      "sid": "31",
+      "key": 3,
+      "profile": 0,
+      "total": 635083,
+      "reader": 9572
+    },
+    {
+      "sid": "32",
+      "key": 3,
+      "profile": 0,
+      "total": 632916,
+      "reader": 9572
+    },
+    {
+      "sid": "33",
+      "key": 3,
+      "profile": 0,
+      "total": 632438,
+      "reader": 9572
+    },
+    {
+      "sid": "34",
+      "key": 3,
+      "profile": 0,
+      "total": 632328,
+      "reader": 9572
+    },
+    {
+      "sid": "30",
+      "key": 3,
+      "profile": 1,
+      "total": 644391,
+      "reader": 9604
+    },
+    {
+      "sid": "31",
+      "key": 3,
+      "profile": 1,
+      "total": 635115,
+      "reader": 9604
+    },
+    {
+      "sid": "32",
+      "key": 3,
+      "profile": 1,
+      "total": 632948,
+      "reader": 9604
+    },
+    {
+      "sid": "33",
+      "key": 3,
+      "profile": 1,
+      "total": 632470,
+      "reader": 9604
+    },
+    {
+      "sid": "34",
+      "key": 3,
+      "profile": 1,
+      "total": 632360,
+      "reader": 9604
+    },
+    {
+      "sid": "30",
+      "key": 4,
+      "profile": 0,
+      "total": 644375,
+      "reader": 9588
+    },
+    {
+      "sid": "31",
+      "key": 4,
+      "profile": 0,
+      "total": 635099,
+      "reader": 9588
+    },
+    {
+      "sid": "32",
+      "key": 4,
+      "profile": 0,
+      "total": 632932,
+      "reader": 9588
+    },
+    {
+      "sid": "33",
+      "key": 4,
+      "profile": 0,
+      "total": 632454,
+      "reader": 9588
+    },
+    {
+      "sid": "34",
+      "key": 4,
+      "profile": 0,
+      "total": 632344,
+      "reader": 9588
+    },
+    {
+      "sid": "30",
+      "key": 4,
+      "profile": 1,
+      "total": 644439,
+      "reader": 9652
+    },
+    {
+      "sid": "31",
+      "key": 4,
+      "profile": 1,
+      "total": 635163,
+      "reader": 9652
+    },
+    {
+      "sid": "32",
+      "key": 4,
+      "profile": 1,
+      "total": 632996,
+      "reader": 9652
+    },
+    {
+      "sid": "33",
+      "key": 4,
+      "profile": 1,
+      "total": 632518,
+      "reader": 9652
+    },
+    {
+      "sid": "34",
+      "key": 4,
+      "profile": 1,
+      "total": 632408,
+      "reader": 9652
+    },
+    {
+      "sid": "4",
+      "key": 0,
+      "profile": 0,
+      "total": 632242,
+      "reader": 9604
+    },
+    {
+      "sid": "4",
+      "key": 0,
+      "profile": 1,
+      "total": 632242,
+      "reader": 9604
+    },
+    {
+      "sid": "4",
+      "key": 1,
+      "profile": 0,
+      "total": 632242,
+      "reader": 9604
+    },
+    {
+      "sid": "4",
+      "key": 1,
+      "profile": 1,
+      "total": 632258,
+      "reader": 9620
+    },
+    {
+      "sid": "4",
+      "key": 2,
+      "profile": 0,
+      "total": 632258,
+      "reader": 9620
+    },
+    {
+      "sid": "4",
+      "key": 2,
+      "profile": 1,
+      "total": 632258,
+      "reader": 9620
+    },
+    {
+      "sid": "4",
+      "key": 3,
+      "profile": 0,
+      "total": 632226,
+      "reader": 9588
+    },
+    {
+      "sid": "4",
+      "key": 3,
+      "profile": 1,
+      "total": 632226,
+      "reader": 9588
+    },
+    {
+      "sid": "4",
+      "key": 4,
+      "profile": 0,
+      "total": 632226,
+      "reader": 9588
+    },
+    {
+      "sid": "4",
+      "key": 4,
+      "profile": 1,
+      "total": 632322,
+      "reader": 9684
+    }
+  ],
+  "control": "abab6a474bf2609aed51a33f196c9c4dc358d8332b287bf783a49e2811890679",
+  "image": "6b4bd3e46b6ba54e1ec287c8bce08a298fb649b3101303ed09be1b07cebf170b",
+  "packet_cpu": 0.427609,
+  "compiler": 40.435777,
+  "linker": 3.276645999999994,
+  "link_cpu": 44.864676,
+  "check_build": 10.000613000000001,
+  "replay": 31.827362,
+  "checks": {
+    "00": {
+      "bits": 5076868,
+      "tags": 57227
+    },
+    "10": {
+      "bits": 5076922,
+      "tags": 57385
+    },
+    "20": {
+      "bits": 5077266,
+      "tags": 57431
+    },
+    "30": {
+      "bits": 5077402,
+      "tags": 57333
+    },
+    "01": {
+      "bits": 5002757,
+      "tags": 15263
+    },
+    "11": {
+      "bits": 5002760,
+      "tags": 15393
+    },
+    "21": {
+      "bits": 5003094,
+      "tags": 15313
+    },
+    "31": {
+      "bits": 5003194,
+      "tags": 15317
+    },
+    "02": {
+      "bits": 4985423,
+      "tags": 4051
+    },
+    "12": {
+      "bits": 4985451,
+      "tags": 4003
+    },
+    "22": {
+      "bits": 4985785,
+      "tags": 4067
+    },
+    "32": {
+      "bits": 4985862,
+      "tags": 3973
+    },
+    "03": {
+      "bits": 4981576,
+      "tags": 962
+    },
+    "13": {
+      "bits": 4981610,
+      "tags": 934
+    },
+    "23": {
+      "bits": 4981975,
+      "tags": 950
+    },
+    "33": {
+      "bits": 4982034,
+      "tags": 950
+    },
+    "04": {
+      "bits": 4980719,
+      "tags": 239
+    },
+    "14": {
+      "bits": 4980730,
+      "tags": 231
+    },
+    "24": {
+      "bits": 4981105,
+      "tags": 239
+    },
+    "34": {
+      "bits": 4981155,
+      "tags": 235
+    },
+    "4": {
+      "bits": 4980210,
+      "tags": 261
+    }
+  },
+  "bounds": {
+    "00": {
+      "rows": 49088,
+      "bits": 5076868,
+      "sha256": "f8a11eb835d70a113c1d0fa1651a04c0da7a0a4610bfcf1e3a435512b85816ff"
+    },
+    "01": {
+      "rows": 12272,
+      "bits": 5002757,
+      "sha256": "b3b8ef8eb63b4772cf77484f2ba90ee5e9b3e6e4b0877d686bdd5cda364d8f4b"
+    },
+    "02": {
+      "rows": 3068,
+      "bits": 4985423,
+      "sha256": "fad8fab89c1790b45080d08ec7ddf148b1e342b5a0fe951cff17ee8c063cc656"
+    },
+    "03": {
+      "rows": 767,
+      "bits": 4981576,
+      "sha256": "4be141d466918d32f8cd97027749cd7025081964c79e22b9037a68ac066f54c7"
+    },
+    "04": {
+      "rows": 192,
+      "bits": 4980719,
+      "sha256": "ed40bd9dc4e79ecf8385d25ecb3a8bdf4aafb6ffc58271f2b352e39c89dc30cb"
+    },
+    "10": {
+      "rows": 49088,
+      "bits": 5076922,
+      "sha256": "89d308ed429239e9b73f6315c50bc0a82374019626f1a2d036c2c08f1eb3659c"
+    },
+    "11": {
+      "rows": 12272,
+      "bits": 5002760,
+      "sha256": "477512d7146f3a6d746cdf5527a39f9fdb5f3531800966ba17920467cdac8b90"
+    },
+    "12": {
+      "rows": 3068,
+      "bits": 4985451,
+      "sha256": "66788b054a511a341a87e94cc695685c18505744f788b052348974f7cd963b05"
+    },
+    "13": {
+      "rows": 767,
+      "bits": 4981610,
+      "sha256": "4dcb74cf6e2b57f783f1eeb69fe77c2b4702ca62579691b824e72526ca143ef3"
+    },
+    "14": {
+      "rows": 192,
+      "bits": 4980730,
+      "sha256": "b87e95f95fe58c344d7f6895e208ece291039ef9a966ab8f9d6de3ad1d8b0ec6"
+    },
+    "20": {
+      "rows": 49088,
+      "bits": 5077266,
+      "sha256": "0d6d6dab049b543d193c349cc8537428a440e4000519b48e6a8a75745399c830"
+    },
+    "21": {
+      "rows": 12272,
+      "bits": 5003094,
+      "sha256": "d9329200605a6e22fd6ec4bda73fc8f1bcc073df0f6ae8f78bda0d2fa646b05b"
+    },
+    "22": {
+      "rows": 3068,
+      "bits": 4985785,
+      "sha256": "fc4f8f453731f225a296e4ecc6227212a43100db343792cbdce721693b6b07a0"
+    },
+    "23": {
+      "rows": 767,
+      "bits": 4981975,
+      "sha256": "6557f37e6a8826912ef10209d353f31fd9dc0cd67ad24bae73c50d8342b08231"
+    },
+    "24": {
+      "rows": 192,
+      "bits": 4981105,
+      "sha256": "c5df2f72a1a54a4a379cf3c7b92607655cd4bd7969003bac5aacb7d45a0e78d1"
+    },
+    "30": {
+      "rows": 49088,
+      "bits": 5077402,
+      "sha256": "f68ff6c9864eca83f58ca72be52ea809df48ed74e436a3adc07b023956eac824"
+    },
+    "31": {
+      "rows": 12272,
+      "bits": 5003194,
+      "sha256": "e0667e3acc66f4b05692ac3bbf955dc6890747dd5525102ed2af8ed00152297b"
+    },
+    "32": {
+      "rows": 3068,
+      "bits": 4985862,
+      "sha256": "38580b167c51fd8a943cb11e79806425d6e403adb6b5b1fb80d94422f6915abb"
+    },
+    "33": {
+      "rows": 767,
+      "bits": 4982034,
+      "sha256": "4c413d9f4508788707328d1fb2bfa0c1f01c742db3900de8b49021630580e2aa"
+    },
+    "34": {
+      "rows": 192,
+      "bits": 4981155,
+      "sha256": "8502624cca8a18d4100e5e96c44706e7294a6f0901495dc34b1dde48d98146b2"
+    }
+  },
+  "proof_cpu": 13.713276,
+  "extract_cpu": 148.55918000000003,
+  "recovered": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "peak_child_kib": 704896,
+  "winner": {
+    "sid": "4",
+    "key": 3,
+    "profile": 0,
+    "total": 632226,
+    "reader": 9588
+  },
+  "cpu": 424.3889980000001,
+  "timing_scope": "Sum of complete successful benchmark stages, including the Lean checker. No aggregate wall time because independent stages overlapped."
+}
