@@ -50,6 +50,10 @@ lean -DwarningAsError=true -o "$build/proofs/Abstraction.olean" proofs/Abstracti
 lean -DwarningAsError=true proofs/AbstractionTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Vocabulary.olean" proofs/Vocabulary.lean
 lean -DwarningAsError=true proofs/VocabularyTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Functions.olean" proofs/Functions.lean
+lean -DwarningAsError=true proofs/FunctionRun.lean
+lean -DwarningAsError=true proofs/FunctionsTests.lean
+python3 -m unittest optimization.test_functions
 python3 -m unittest optimization.test_vocabulary
 python3 -m unittest optimization.test_abstraction
 lean -DwarningAsError=true -o "$build/proofs/Knowledge.olean" proofs/Knowledge.lean

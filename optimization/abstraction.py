@@ -113,6 +113,9 @@ def assemble(plan):
 
 
 def execute(data, output, work, checks=()):
+    if data.startswith(bytes([0, 1, 0, 23])):
+        from .functions import run
+        return run(data, output, work, checks)
     # Compile only repository code. Program bytes are data, never Lean source.
     build = work/"abstraction"
     (build/"proofs").mkdir(parents=True)
