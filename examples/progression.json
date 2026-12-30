@@ -1,0 +1,8 @@
+{
+  "declare": [
+    {"name": "double", "body": ["dup", "concat"]},
+    {"name": "quadruple", "body": [["call", "double"], ["call", "double"]]}
+  ],
+  "seed": [1],
+  "main": [["repeat", "quadruple", 6], "scan"]
+}

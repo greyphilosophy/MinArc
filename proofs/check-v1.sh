@@ -46,6 +46,9 @@ lean -DwarningAsError=true proofs/LengthTests.lean
 lean -DwarningAsError=true -o "$build/proofs/ChampionBudget.olean" proofs/ChampionBudget.lean
 lean -DwarningAsError=true proofs/ChampionBudgetTests.lean
 lean -DwarningAsError=true proofs/ChampionTrace.lean
+lean -DwarningAsError=true -o "$build/proofs/Abstraction.olean" proofs/Abstraction.lean
+lean -DwarningAsError=true proofs/AbstractionTests.lean
+python3 -m unittest optimization.test_abstraction
 lean -DwarningAsError=true -o "$build/proofs/Knowledge.olean" proofs/Knowledge.lean
 lean -DwarningAsError=true proofs/KnowledgeTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Joint.olean" proofs/Joint.lean

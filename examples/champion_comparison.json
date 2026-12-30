@@ -1,0 +1,15 @@
+{
+  "declare": [
+    {"name": "combine", "body": [
+      "add", "save", ["run", 2, 1], ["run", 2, 0], "swap", "gather"
+    ]}
+  ],
+  "seed": [105, 234, 166, 221],
+  "main": [
+    "dup", "save", ["byte", 0], "gather", "save", ["run", 32, 2], ["byte", 1], ["run", 223, 0], "swap", "gather", "swap",
+    "dup", "save", ["byte", 1], "gather", "save", ["run", 192, 2], ["byte", 1], ["run", 63, 0], "swap", "gather", "swap",
+    "dup", "save", ["byte", 2], "gather", "save", ["run", 255, 2], ["byte", 1], ["run", 0, 0], "swap", "gather", "swap",
+    "save", ["byte", 3], "gather", "save", ["byte", 1], ["run", 255, 1], ["run", 0, 0], "swap", "gather",
+    ["repeat", "combine", 3]
+  ]
+}
