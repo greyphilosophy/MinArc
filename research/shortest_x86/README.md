@@ -4,6 +4,89 @@ This standalone MinArc experiment asks how few machine-code bytes can
 produce a given byte string and return within a specified work budget.
 It leaves all General encoders, readers and archive prices unchanged.
 
+The [standalone builder](standalone.py) now tries OCM1 automatically.
+The tiny64 experiment below has its own instruction grammar and prices.
+
+## Automatic OCM1 selection
+
+Run from this folder on Linux x86-64 with GCC, G++, binutils, zlib
+development headers and Python 3.11+. No prior MinArc build is needed.
+
+```sh
+python3 standalone.py original restore
+./restore > recovered
+cmp original recovered
+python3 bench_auto.py /path/to/calgary
+lean -DwarningAsError=true Automatic.lean
+```
+
+The default compares OCM1 against the cheapest complete literal, repeating
+pattern or DEFLATE executable for nonempty inputs through 64 MiB, the
+current OCM1 model limit. Outside that range it retains the previous menu.
+Use --fast to omit OCM1, --raw to wrap an existing raw stream, or --minarc
+for the separate full SFX search documented below. The full SFX menu has
+its own 4 KiB minimum for OCM1. No change to General or tiny64 selection.
+
+### Break-even rule
+
+Let B be the smallest previous ELF and R the measured OCM1 reader
+including framing. A strict win permits at most B − R − 1 payload bytes.
+A tie keeps the prior program. On GCC 14.2 here, R was 2,372 versus
+1,787 for DEFLATE. OCM1 therefore needs at least 586 fewer payload bytes
+to beat DEFLATE, and may still lose to literal or period. The minimum
+OCM1 payload is five bytes. With the 241-byte literal reader in this
+build, no input of 2,136 bytes or less can win with OCM1. These sizes
+are measured per build. There is no assumed crossover by file size alone.
+
+The builder links the original fixed-length OCM1 reader with reserved
+packet space. It measures the prefix, replaces the placeholder with the
+winning payload, and shrinks the first ELF load segment to the actual
+size. Virtual addresses stay fixed. There is no extra selector byte.
+An OCM1 winner must execute and reproduce the complete source before
+it can be saved. Toolchain failures and replay mismatches are errors.
+
+The previous menu is priced first. If its size rules out even a five-byte
+OCM1 payload the model is skipped. Otherwise [bounded.cpp](bounded.cpp)
+uses the existing forward model and range coder. After each decision:
+
+```text
+minimum final payload bytes = ceil((emitted bits + pending bits + 34) / 8)
+```
+
+Emitting a bit settles all pending complements. An underflow defers one
+more. Neither can decrease their sum. Finish adds one pending bit, emits
+a bit plus all pending complements and appends 32 zero bits. The encoder
+can quit as soon as the rounded bound exceeds the allowance. Winning
+streams always need a complete fit. [Automatic.lean](Automatic.lean)
+checks these arithmetic rules under the stated coder semantics, not the
+C++ implementation or ELF loader. Tests compare cutoff and full streams
+with the original OCM1 encoder. Exact cutoff requires some work and does
+not predict every winner from an input sample.
+
+### Default measurements
+
+[Receipts](auto.jsonl) include compiler, input hashes, per-process peak
+memory and CPU and wall seconds. Each selected ELF recovered exactly.
+Build CPU includes compiler startup and the OCM1 winner replay. Timings
+are single runs. Memory figures are cumulative process high-water marks.
+
+| Input | Previous ELF | Default ELF | Decision |
+|---|---:|---:|---|
+| AB repeated 16 times | 273 | 273 | Reader floor, literal |
+| Random 4 KiB | 4,337 | 4,337 | Prefix floor, literal |
+| Repeated 2 KiB block, 16 KiB | 4,004 | 4,004 | Prefix floor, DEFLATE |
+| Mixed 24,800 bytes | 4,230 | 4,230 | Prefix floor, DEFLATE |
+| First 32 KiB of book1 | 16,254 | 13,362 | OCM1 |
+| Calgary solid | 1,022,532 | 656,629 | OCM1 |
+
+The mixed case stopped after 14,820 of 198,400 binary decisions. Calgary
+used 47.80 CPU seconds to build and verify, then 23.96 to recover
+independently. The measured 654,257-byte payload matched the original
+OCM1 candidate byte for byte. The Calgary target is one concatenated
+stream without a directory.
+
+## Bounded instruction search
+
 Run here with Python 3.11+ and the repository Lean toolchain.
 
 ```sh
@@ -81,7 +164,7 @@ search. Source files here are original MIT code following
 [RFC 1951](https://www.rfc-editor.org/rfc/rfc1951).
 
 ```sh
-python3 standalone.py original restore
+python3 standalone.py --fast original restore
 ./restore > recovered
 cmp original recovered
 # Or embed an existing single raw DEFLATE stream, without recompressing it.
@@ -168,7 +251,7 @@ python3 -m unittest
 python3 bench_minarc.py /path/to/calgary
 ```
 
-The default and --raw modes are unchanged. The new mode compares the
+The --raw mode wraps existing streams. The --fast mode preserves the previous menu. The new mode compares the
 existing literal, period and raw DEFLATE executables with the applicable
 [MinArc SFX](../../optimization/sfx.py) menu. The SFX builder includes
 its own literal, shortest-period, LZ and context models plus OCM1 and
