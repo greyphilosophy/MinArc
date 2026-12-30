@@ -1,0 +1,447 @@
+{
+  "files": 14,
+  "raw": 3141622,
+  "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "directory": 143,
+  "cpu": "x86_64",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "literal": {
+    "total": 3141804,
+    "sha256": "5396b0650015c07a1defa1dfe787bbe44fe969777ddb70b4c5ec965138d58c34",
+    "verified_files": 14,
+    "encode": {
+      "cpu_s": 17.2632,
+      "wall_s": 20.2905,
+      "peak_process_KiB": 548660,
+      "abstraction": {
+        "header": 37,
+        "declarations": 0,
+        "main": 2,
+        "seed": 3141622,
+        "specializations": 0,
+        "blocks": 0,
+        "inferred": 0,
+        "total": 3141661
+      },
+      "output_bytes": 3141661
+    },
+    "decode": {
+      "edition": "General",
+      "operation": "decompress",
+      "format": "MAB1",
+      "input_bytes": 3141661,
+      "output_bytes": 3141622,
+      "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "wall_s": 20.596,
+      "cpu_s": 16.8283,
+      "peak_process_KiB": 550108
+    }
+  },
+  "typed": {
+    "total": 3141814,
+    "sha256": "614e10eed7f5798ae7e4b97abf31cf5db128d4f992876ce019e833cc2e31c871",
+    "verified_files": 14,
+    "encode": {
+      "cpu_s": 17.0973,
+      "wall_s": 24.7227,
+      "peak_process_KiB": 551780,
+      "abstraction": {
+        "header": 37,
+        "declarations": 9,
+        "main": 4,
+        "seed": 3141621,
+        "specializations": 1,
+        "blocks": 2,
+        "inferred": 0,
+        "total": 3141671
+      },
+      "output_bytes": 3141671
+    },
+    "decode": {
+      "edition": "General",
+      "operation": "decompress",
+      "format": "MAB1",
+      "input_bytes": 3141671,
+      "output_bytes": 3141622,
+      "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "wall_s": 23.1967,
+      "cpu_s": 16.6534,
+      "peak_process_KiB": 550376
+    }
+  },
+  "optimized": {
+    "total": 1695884,
+    "sha256": "fbda5e91db7310bbcd4bf2ab7b2101b370f82f14d506a59dfdff78f3514a3094",
+    "verified_files": 14,
+    "encode": {
+      "edition": "General",
+      "operation": "abstract",
+      "format": "MAB1",
+      "input_bytes": 3141622,
+      "output_bytes": 1695741,
+      "output_sha256": "281c4a088c95752b0a839a4bfac9459dd873797dc40c973555bc83847ca76439",
+      "abstraction": {
+        "total": 1695741,
+        "winner": 19,
+        "menu": [
+          {
+            "route": "literal",
+            "total": 3141661,
+            "header": 39,
+            "dictionary": 0,
+            "arguments": 0,
+            "calls": 0,
+            "escapes": 0,
+            "literals": 3141622
+          },
+          {
+            "route": "constant",
+            "total": 2524059,
+            "entries": 64,
+            "direct": 54,
+            "header": 44,
+            "dictionary": 491,
+            "calls": 152474,
+            "arguments": 0,
+            "literals": 2354747,
+            "extra_index": 3688,
+            "escapes": 12615
+          },
+          {
+            "route": "constant",
+            "total": 2254343,
+            "entries": 512,
+            "direct": 62,
+            "header": 44,
+            "dictionary": 4374,
+            "calls": 233393,
+            "arguments": 0,
+            "literals": 1923326,
+            "extra_index": 76076,
+            "escapes": 17130
+          },
+          {
+            "route": "constant",
+            "total": 1868209,
+            "entries": 4096,
+            "direct": 59,
+            "header": 44,
+            "dictionary": 38122,
+            "calls": 339209,
+            "arguments": 0,
+            "literals": 1286017,
+            "extra_index": 183549,
+            "escapes": 21268
+          },
+          {
+            "route": "constant",
+            "total": 1758518,
+            "entries": 8192,
+            "direct": 54,
+            "header": 44,
+            "dictionary": 76248,
+            "calls": 376853,
+            "arguments": 0,
+            "literals": 1055118,
+            "extra_index": 224085,
+            "escapes": 26170
+          },
+          {
+            "route": "constant",
+            "total": 1699823,
+            "entries": 16384,
+            "direct": 45,
+            "header": 44,
+            "dictionary": 152750,
+            "calls": 412803,
+            "arguments": 0,
+            "literals": 829387,
+            "extra_index": 266008,
+            "escapes": 38831
+          },
+          {
+            "route": "constant",
+            "total": 1703264,
+            "entries": 22713,
+            "direct": 40,
+            "header": 44,
+            "dictionary": 213622,
+            "calls": 427287,
+            "arguments": 0,
+            "literals": 724673,
+            "extra_index": 284804,
+            "escapes": 52834
+          },
+          {
+            "route": "mixed",
+            "total": 2551335,
+            "entries": 64,
+            "direct": 45,
+            "header": 44,
+            "dictionary": 433,
+            "calls": 156773,
+            "arguments": 45049,
+            "literals": 2337213,
+            "extra_index": 3237,
+            "escapes": 8586
+          },
+          {
+            "route": "mixed",
+            "total": 2300226,
+            "entries": 512,
+            "direct": 68,
+            "header": 44,
+            "dictionary": 3899,
+            "calls": 242820,
+            "arguments": 95782,
+            "literals": 1870383,
+            "extra_index": 67023,
+            "escapes": 20275
+          },
+          {
+            "route": "mixed",
+            "total": 1882977,
+            "entries": 4096,
+            "direct": 65,
+            "header": 44,
+            "dictionary": 35045,
+            "calls": 365662,
+            "arguments": 176432,
+            "literals": 1090055,
+            "extra_index": 191615,
+            "escapes": 24124
+          },
+          {
+            "route": "mixed",
+            "total": 1765739,
+            "entries": 8192,
+            "direct": 62,
+            "header": 44,
+            "dictionary": 71198,
+            "calls": 409055,
+            "arguments": 200950,
+            "literals": 818453,
+            "extra_index": 236830,
+            "escapes": 29209
+          },
+          {
+            "route": "mixed",
+            "total": 1725347,
+            "entries": 16384,
+            "direct": 53,
+            "header": 44,
+            "dictionary": 145778,
+            "calls": 442459,
+            "arguments": 217170,
+            "literals": 603419,
+            "extra_index": 276181,
+            "escapes": 40296
+          },
+          {
+            "route": "mixed",
+            "total": 1726928,
+            "entries": 17597,
+            "direct": 51,
+            "header": 44,
+            "dictionary": 156923,
+            "calls": 444885,
+            "arguments": 218674,
+            "literals": 584483,
+            "extra_index": 280061,
+            "escapes": 41858
+          },
+          {
+            "route": "residual",
+            "total": 2524059,
+            "entries": 64,
+            "direct": 54,
+            "header": 44,
+            "dictionary": 491,
+            "calls": 152474,
+            "arguments": 0,
+            "literals": 2354747,
+            "extra_index": 3688,
+            "escapes": 12615
+          },
+          {
+            "route": "residual",
+            "total": 2254343,
+            "entries": 512,
+            "direct": 62,
+            "header": 44,
+            "dictionary": 4374,
+            "calls": 233393,
+            "arguments": 0,
+            "literals": 1923326,
+            "extra_index": 76076,
+            "escapes": 17130
+          },
+          {
+            "route": "residual",
+            "total": 1868209,
+            "entries": 4096,
+            "direct": 59,
+            "header": 44,
+            "dictionary": 38122,
+            "calls": 339209,
+            "arguments": 0,
+            "literals": 1286017,
+            "extra_index": 183549,
+            "escapes": 21268
+          },
+          {
+            "route": "residual",
+            "total": 1758518,
+            "entries": 8192,
+            "direct": 54,
+            "header": 44,
+            "dictionary": 76248,
+            "calls": 376853,
+            "arguments": 0,
+            "literals": 1055118,
+            "extra_index": 224085,
+            "escapes": 26170
+          },
+          {
+            "route": "residual",
+            "total": 1699823,
+            "entries": 16384,
+            "direct": 45,
+            "header": 44,
+            "dictionary": 152750,
+            "calls": 412803,
+            "arguments": 0,
+            "literals": 829387,
+            "extra_index": 266008,
+            "escapes": 38831
+          },
+          {
+            "route": "residual",
+            "total": 1696239,
+            "entries": 24576,
+            "direct": 39,
+            "header": 44,
+            "dictionary": 229534,
+            "calls": 435131,
+            "arguments": 7844,
+            "literals": 673395,
+            "extra_index": 293577,
+            "escapes": 56714
+          },
+          {
+            "route": "residual",
+            "total": 1695741,
+            "entries": 27282,
+            "direct": 36,
+            "header": 44,
+            "dictionary": 254312,
+            "calls": 443075,
+            "arguments": 15788,
+            "literals": 615527,
+            "extra_index": 304490,
+            "escapes": 62505
+          }
+        ],
+        "target_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "checked": true
+      },
+      "wall_s": 71.4854,
+      "cpu_s": 44.4068,
+      "peak_process_KiB": 472588
+    },
+    "decode": {
+      "edition": "General",
+      "operation": "decompress",
+      "format": "MAB1",
+      "input_bytes": 1695741,
+      "output_bytes": 3141622,
+      "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "wall_s": 28.9165,
+      "cpu_s": 21.402,
+      "peak_process_KiB": 543016
+    },
+    "source_package": {
+      "total": 1723043,
+      "overhead": 27159,
+      "sha256": "391b3798ae2da9bd3278f2e16119c958e80877fb974b76670f051693cae4d607",
+      "creation": {
+        "wall_s": 0.0736,
+        "cpu_s": 0.0577,
+        "peak_process_KiB": 19584
+      },
+      "extraction": {
+        "wall_s": 0.0179,
+        "cpu_s": 0.0171,
+        "peak_process_KiB": 19584
+      },
+      "restore": {
+        "wall_s": 29.4675,
+        "cpu_s": 20.4056,
+        "peak_process_KiB": 536180
+      },
+      "verified_files": 14
+    }
+  },
+  "general": {
+    "total": 654500,
+    "sha256": "278515dd1fd6da83185aa419c67675575a55e530bf17f1a6c1740741d5613ed7",
+    "verified_files": 14,
+    "encode": {
+      "edition": "General",
+      "operation": "compress",
+      "format": "MNA1",
+      "input_bytes": 3141622,
+      "output_bytes": 654357,
+      "output_sha256": "07191397e18fc426f2fd2af33dc451750b34b625f67d7cb16981586b6e9e1ec6",
+      "wall_s": 55.2903,
+      "cpu_s": 55.2953,
+      "peak_process_KiB": 274688
+    },
+    "decode": {
+      "edition": "General",
+      "operation": "decompress",
+      "format": "MNA1",
+      "input_bytes": 654357,
+      "output_bytes": 3141622,
+      "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "wall_s": 19.7997,
+      "cpu_s": 19.8343,
+      "peak_process_KiB": 144640
+    },
+    "source_package": {
+      "total": 671077,
+      "overhead": 16577,
+      "sha256": "7841167a45cc977045f937e217e81626349921146accbd85975389e145057135",
+      "creation": {
+        "wall_s": 0.0309,
+        "cpu_s": 0.0168,
+        "peak_process_KiB": 17244
+      },
+      "extraction": {
+        "wall_s": 0.0039,
+        "cpu_s": 0.0039,
+        "peak_process_KiB": 17244
+      },
+      "restore": {
+        "wall_s": 41.7855,
+        "cpu_s": 29.7484,
+        "peak_process_KiB": 213772
+      },
+      "verified_files": 14
+    }
+  },
+  "combined": {
+    "encode": {
+      "edition": "General",
+      "operation": "compress",
+      "format": "MNA1",
+      "input_bytes": 3141622,
+      "output_bytes": 654357,
+      "output_sha256": "07191397e18fc426f2fd2af33dc451750b34b625f67d7cb16981586b6e9e1ec6",
+      "wall_s": 123.8604,
+      "cpu_s": 113.6403,
+      "peak_process_KiB": 545088
+    },
+    "same_archive_as": "general"
+  }
+}

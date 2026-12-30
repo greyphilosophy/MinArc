@@ -341,6 +341,7 @@ def main():
         abstract=commands.add_parser("abstract",help="assemble and run a trusted reusable MAB1 plan")
         abstract.add_argument("source",type=Path)
         abstract.add_argument("destination",type=Path)
+        abstract.add_argument("--discover",action="store_true",help="infer a vocabulary from raw input")
         abstract.set_defaults(threads=1)
         audit=commands.add_parser("insufficiency",help="audit five finite Calgary restrictions")
         audit.add_argument("folder",type=Path)
@@ -357,7 +358,9 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
             if not SLIM:
-                p.add_argument("--abstract",type=Path,metavar="PLAN.json",
+                choices=p.add_mutually_exclusive_group()
+                choices.add_argument("--discover",action="store_true",help="compare inferred MAB1 vocabularies")
+                choices.add_argument("--abstract",type=Path,metavar="PLAN.json",
                                help="compare a trusted reusable MAB1 program against the incumbent")
                 p.add_argument("--expand",type=Path,metavar="PLAN.json",
                                help="search reversible region programs for a single chunk")
@@ -435,7 +438,10 @@ def main():
         abstraction_report=None
         if args.mode=="abstract":
             from optimization import abstraction
-            blob,abstraction_report=abstraction.encode(json.loads(src.read_text()),temp)
+            if args.discover:
+                blob,abstraction_report=abstraction.discover(src.read_bytes(),temp)
+            else:
+                blob,abstraction_report=abstraction.encode(json.loads(src.read_text()),temp)
             out.write_bytes(blob)
             fmt="MAB1"
         elif args.mode=="prepare":
@@ -454,10 +460,13 @@ def main():
                 if layout_report['winner']>=0:
                     out.write_bytes(blob)
                     fmt="MNX1"
-            if getattr(args,"abstract",None):
+            if getattr(args,"abstract",None) or getattr(args,"discover",False):
                 from optimization import abstraction
-                blob,abstraction_report=abstraction.encode(json.loads(args.abstract.read_text()),
-                                                           temp,src.read_bytes())
+                if args.discover:
+                    blob,abstraction_report=abstraction.discover(src.read_bytes(),temp)
+                else:
+                    blob,abstraction_report=abstraction.encode(json.loads(args.abstract.read_text()),
+                                                               temp,src.read_bytes())
                 prior=out.stat().st_size
                 abstraction_report.update(prior=prior,selected=len(blob)<prior)
                 if len(blob)<prior:
