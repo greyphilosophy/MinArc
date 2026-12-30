@@ -39,6 +39,9 @@ one region unless you supply lengths. Use the same flags for verification.
 
 ## Formal research
 
+[Lean-generated arithmetic transforms](research/gln/README.md) adds the opt-in
+`python3 minarc.py gln input.bin restore.run` experiment for compact OCM1.
+
 [Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental
 alphabet grammars, continuous training and five final predictor fits.
 

@@ -333,6 +333,9 @@ def main():
     parser.add_argument("--version",action="version",version=f"MinArc {EDITION} 1.0-rc1")
     commands=parser.add_subparsers(dest="mode",required=True)
     if not SLIM:
+        gln=commands.add_parser("gln",help="compare seven Lean-generated OCM1 standalone builds")
+        gln.add_argument("source",type=Path)
+        gln.add_argument("destination",type=Path)
         sfx=commands.add_parser("sfx",help="smallest tested standalone Linux x86-64 ELF")
         sfx.add_argument("source",type=Path)
         sfx.add_argument("destination",type=Path)
@@ -404,6 +407,11 @@ def main():
     if getattr(args,"function_depth",None) is not None:
         check(args.functions and 1<=args.function_depth<=32,
               "--function-depth requires --functions and a depth of 1..32")
+    if args.mode=="gln":
+        from research.gln.bench import run
+        with tempfile.TemporaryDirectory() as td:
+            print(json.dumps(run(args.source,args.destination,Path(td).resolve()),indent=2))
+        return
     if args.mode=="sfx":
         from optimization.sfx import build
         regions=None
