@@ -96,6 +96,8 @@ lean -DwarningAsError=true proofs/SFXTests.lean
 lean -DwarningAsError=true proofs/Structured.lean
 lean -DwarningAsError=true proofs/Causal.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
+lean -DwarningAsError=true proofs/DecodedGradient.lean
+python3 -m unittest test_gradient.GradientTests.test_prices
 python3 -m unittest test_arithmetic_fit.FitTests.test_receipts
 if [ "$#" -eq 2 ]; then
   lean --run proofs/Trace.lean "$1" "$2"
