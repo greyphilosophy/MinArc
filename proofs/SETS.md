@@ -141,3 +141,7 @@ edge checks plus the guidance graph's 264 account for 196,615 in total.
 
 Both source ZIPs were extracted into clean directories. Rebuilding each
 one and running its bundled restore script recovered all 14 files exactly.
+
+These source sizes describe the original study. After integration the current
+package takes its core file list from the current checkout so that it also
+includes the OCM1 reader. The historical control still uses its pinned tree.

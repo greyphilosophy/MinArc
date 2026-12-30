@@ -21,7 +21,7 @@ def assemble(dst,model,kind,n,parts):
   f.write(struct.pack('<4sII',f'FJX{kind}'.encode(),n,model.stat().st_size))
   for part in [model,*parts]:
    with open(part,'rb') as g:shutil.copyfileobj(g,f)
-def choose(source,target,folder,tags,rec,run):
+def choose(source,target,folder,tags,rec,run,all_trees=False):
  n=source.stat().st_size
  options={'literal':n+1};plans={}
  flex=options['literal'];mr=None
@@ -47,20 +47,27 @@ def choose(source,target,folder,tags,rec,run):
   if t=='r':mr=options['r21']
  key=min(options,key=options.get)
  if tags:
-  t=key[0] if key!='literal' else min(tags,key=lambda tag:options[tag+'21'])
-  base=folder/t
-  models=[base,base.with_suffix('.ms'),base.with_suffix('.asp')]
-  kind=min(range(3),key=lambda j:models[j].stat().st_size)
-  tree=models[kind]
-  run('extension',['run',source,base,folder/'extension'])
-  parts=[folder/f'extension.{r}' for r in range(count)]
-  ext=t+str(kind)+'X'
-  options[ext]=12+tree.stat().st_size+sum(part.stat().st_size for part in parts)
+  preferred=key[0] if key!='literal' else min(tags,key=lambda tag:options[tag+'21'])
   rec['joint_size']=options[key]
-  if options[ext]<options[key]:
+  winner=None
+  for t in (tags if all_trees else [preferred]):
+   base=folder/t
+   models=[base,base.with_suffix('.ms'),base.with_suffix('.asp')]
+   kind=min(range(3),key=lambda j:models[j].stat().st_size)
+   tree=models[kind]
+   stem='extension_'+t if all_trees else 'extension'
+   run(stem,['run',source,base,folder/stem])
+   parts=[folder/f'{stem}.{r}' for r in range(count)]
+   ext=t+str(kind)+'X'
+   options[ext]=12+tree.stat().st_size+sum(part.stat().st_size for part in parts)
+   if options[ext]<options[key]:
+    key=ext
+    winner=tree,kind,parts
+  if winner:
+   tree,kind,parts=winner
    assemble(target,tree,kind,n,parts)
-   rec.update(options=options,flex=flex,mr=mr,choice=ext,size=options[ext],tree=tree.stat().st_size,magic=f'FJX{kind}')
-   assert target.stat().st_size==options[ext]
+   rec.update(options=options,flex=flex,mr=mr,choice=key,size=options[key],tree=tree.stat().st_size,magic=f'FJX{kind}')
+   assert target.stat().st_size==options[key]
    return
  rec.update(options=options,flex=flex,mr=mr,choice=key,size=options[key])
  with open(target,'xb') as o:
@@ -84,7 +91,7 @@ def choose(source,target,folder,tags,rec,run):
        pos,length=(raw,learned)[mode][r][1][k]
        f=(a,b)[mode];f.seek(pos);o.write(f.read(length))
  assert target.stat().st_size==rec['size']
-def pack(source,target):
+def pack(source,target,all_trees=False):
  source,target=Path(source).resolve(),Path(target).resolve()
  if target.exists():raise FileExistsError(target)
  for key in ('SAVE_REGIONS','CHECKPOINT'):os.environ.pop(key,None)
@@ -115,7 +122,7 @@ def pack(source,target):
     tags.append(k)
     den=p.stat().st_size;num=p.with_suffix('.ms').stat().st_size
     if k=='r' and num>=den:break
-  choose(source,target,folder,tags,rec,run)
+  choose(source,target,folder,tags,rec,run,all_trees)
  rec['encode_cpu_s']=round(cpu()-start,6);rec['encode_wall_s']=round(time.monotonic()-wall,6)
  rec['encode_peak_process_KiB']=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
  return rec

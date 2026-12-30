@@ -68,6 +68,14 @@ The wrapper stores a single repeat byte for long constant chunks, stores tiny in
 
 General can restore General and Slim MNA1 archives and the exact historical enwik9 FlexFeedback archive. It does not use the fitted enwik9 preset to encode. The historical Joint 2 archive was fit globally. Its 168,610,780-byte result does not predict the size obtained with independent MNA1 chunks. The native research reader under core also understands trusted legacy PT02, MS05, MR03 and FJ family streams. Legacy literal streams lack integrity checks, so use the public CLI for new files.
 
+### Online context mixing
+
+Standard compression tries OCM1 on each nonconstant chunk of at least 4,096 bytes. The original search still runs. The encoder replaces its result only for a strictly smaller complete member, including the OCM1 header. Ties and optional encoder failures retain the original candidate. There is no new selector byte. Use `python3 minarc.py compress input old.min --general-only` for readers predating OCM1. Rebuild with `bash core/build.sh` before decoding new archives.
+
+An OCM1 member starts with ASCII OCM1, uint32 raw length, uint32 CRC-32 of the original bytes (both little-endian), then one terminated arithmetic stream. The predictor resets for each member. Twenty-three hashed count predictors and one match predictor feed four adaptive weight sets. Extra encoding work and the decoder binary are outside the stored-byte objective. The direct whole-file research tool below still produces native Flex Joint packets.
+
+[Selection proof](proofs/OCM1Selection.lean) covers the MNA1 size comparison with identical chunking and retained candidates. Native round trips and probability traces are tested separately. Run `python3 test_online.py` and `python3 test_trace.py` after building. Use Lean 4.19.0 to check the proof.
+
 ## Tests and measurements
 
 See [historical results](RESULTS.md) for paired CPU, size and memory measurements. The evidence directory separates release-candidate runs from earlier full-corpus records. Run `python3 benchmark.py /path/to/enwik9 > my-run.jsonl` for the seven-file comparison for this edition. It reads the local Bash executable for one sample. The results are not directly comparable if sample hashes differ.
@@ -103,3 +111,16 @@ cmp README.md whole.md
 ```
 
 For a fair comparison, report the framing difference separately. Below the default chunk size, ordinary modeled inputs already get a single fit. Larger mixed inputs may benefit from resets, while repeated structure across boundaries may favor a shared model.
+
+## Experimental minimum-size partitions
+
+[Lean-checked partition search](proofs/README.md) compares one shared fit with every partition on a specified boundary grid, up to 1 GiB per member. It minimizes total archive bytes. Only the encoder needs Lean. After building the native tools and installing the toolchain from `lean-toolchain`, try
+
+```bash
+python3 optimal.py README.md research.min --grid-bytes 4096
+lean research.min.lean
+python3 minarc.py decompress research.min research.md
+cmp README.md research.md
+```
+
+Use new destinations. This experiment writes MNP1 and a separate proof file. Ordinary `minarc.py compress` continues to produce MNA1. The proof concerns the recorded candidate sizes. It establishes neither the correctness of the native codec nor a minimum across all possible compressors.

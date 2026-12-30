@@ -16,3 +16,7 @@ MinArc grew out of experiments with general compression and enwik9. General uses
 ## Software and data
 
 The build uses GCC, libstdc++, OpenMP and [zlib](https://zlib.net/). The CLI uses Python’s standard library. Historical measurements include Matt Mahoney’s [Large Text Compression Benchmark](https://mattmahoney.net/dc/textdata.html) enwik9 data derived from Wikipedia. No corpus, external predictor weights or prebuilt executables are distributed here.
+
+## Online context mixing
+
+OCM1 was developed in the MinArc research build after studying the online mixing in Kamila Szewczyk’s [Calgary 511,909-byte entry](https://mattmahoney.net/dc/calgary-511909.zpaq). It uses its own integer predictor, model state and arithmetic stream. The archive needs no pretrained weights or Calgary-specific information.

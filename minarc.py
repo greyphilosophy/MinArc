@@ -16,6 +16,7 @@ EXPANDED = "12421feeb8149ae768597a80c258c5fc75a9e8e0d96d1fe573163d210c9dff27"
 HEADER = struct.Struct("<4sQI32s")
 FRAME = struct.Struct("<II32s")
 MAGIC = b"MNA1"
+VARIABLE = b"MNP1"
 MIB = 1<<20
 BANK_FLAG = 1<<31  # MNA6 through MNA9, any stored member needs persistent history
 
@@ -42,7 +43,7 @@ def run(exe, args, cwd, dest=None, stdin=None):
         sys.stderr.buffer.write(r.stderr)
     return r.returncode
 
-def member(data, temp):
+def member(data, temp, online=True):
     if len(data) <= 80:
         return b'\0'+data
     if data.count(data[:1])==len(data):
@@ -56,6 +57,14 @@ def member(data, temp):
         run("slim",["fit",src,tree],temp,out)
     else:
         run("pack.py",[src,out],temp)
+        if online and len(data)>=4096:
+            challenger=temp/"online"
+            try:
+                run("online",["c",src],temp,challenger)
+                if challenger.stat().st_size < out.stat().st_size:
+                    out=challenger
+            except (OSError, RuntimeError) as error:
+                print(f"Skipping OCM1 candidate: {error}",file=sys.stderr)
     if out.stat().st_size >= len(data)+1:
         return b'\0'+data
     return out.read_bytes()
@@ -81,7 +90,7 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True):
     set_used=False
     if sets:
         from collections import Counter
@@ -134,7 +143,7 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             sha.update(data)
             total+=len(data)
             with tempfile.TemporaryDirectory(dir=temp) as td:
-                buf=member(data,Path(td))
+                buf=member(data,Path(td)) if online else member(data,Path(td),online=False)
             if residual or bank:
                 from template_codec import choose
                 selected=choose(data,buf)
@@ -216,13 +225,18 @@ def uncode(src,temp,out,cache=()):
             check(f.read(4) in (b"FJX0",b"FJX2"),"this member requires MinArc General")
         run("slim",["decode",src,*cache],temp,out)
     else:
-        run("restore",[src],temp,out)
+        with src.open("rb") as f:
+            online=f.read(4)==b"OCM1"
+        if online:
+            run("online",["d",src],temp,out)
+        else:
+            run("restore",[src],temp,out)
 
 def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
-        if magic not in (MAGIC,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1"):
+        if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -235,7 +249,12 @@ def recover(src,out,temp,cache):
         if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1"):
             needs_bank=bool(chunk & BANK_FLAG)
             chunk &= ~BANK_FLAG
-        check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
+        # Only prototype MNA2 partitions used the 1 GiB span.
+        variable = magic == VARIABLE or (magic == b"MNA2" and chunk == 1024*MIB)
+        if variable:
+            check(1<=chunk<=1024*MIB,"invalid span limit")
+        else:
+            check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
         sha=hashlib.sha256()
         with out.open("wb") as dst, ExitStack() as stack:
             bank=stack.enter_context(Bank()) if needs_bank else None
@@ -244,7 +263,8 @@ def recover(src,out,temp,cache):
                 raw=f.read(FRAME.size)
                 check(len(raw)==FRAME.size,"truncated frame")
                 n,m,key=FRAME.unpack(raw)
-                check(n==min(chunk,remaining) and 1<=m<=n+1,"bad frame dimensions")
+                valid=0<n<=min(chunk,remaining) if variable else n==min(chunk,remaining)
+                check(valid and 1<=m<=n+1,"bad frame dimensions")
                 data=f.read(m)
                 check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
                 if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[0] in TAGS:
@@ -314,6 +334,7 @@ def main():
         if SLIM:
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
+            p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
             p.add_argument("--sets",action="store_true",
                            help="certify indexed set partitions (may emit MNS1)")
             p.add_argument("--targets",action="store_true",
@@ -375,7 +396,7 @@ def main():
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
-                     args.frontier,args.frontier_limit,args.splice,args.targets,args.sets)
+                     args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only)
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,

@@ -16,7 +16,7 @@ def package(data, old):
     def git(*args):
         return subprocess.check_output(['git',*args],cwd=ROOT)
     paths = SOURCE + ['optimization/'+m+'.py' for m in MODULES]
-    paths += git('ls-tree','-r','--name-only',BASE,'core').decode().splitlines()
+    paths += git('ls-tree','-r','--name-only',BASE if old else 'HEAD','core').decode().splitlines()
     if not old:
         paths.append('optimization/sets.py')
     f = BytesIO()
