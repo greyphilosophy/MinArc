@@ -5,7 +5,7 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
-for unit in Frontier TransformBytes; do
+for unit in Frontier TransformBytes Expansion; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
   lean -DwarningAsError=true "proofs/${unit}Tests.lean"
 done
@@ -43,6 +43,9 @@ python3 -m unittest optimization.test_splice
 lean -DwarningAsError=true -o "$build/proofs/Primitives.olean" proofs/Primitives.lean
 lean -DwarningAsError=true -o "$build/proofs/Length.olean" proofs/Length.lean
 lean -DwarningAsError=true proofs/LengthTests.lean
+lean -DwarningAsError=true -o "$build/proofs/ChampionBudget.olean" proofs/ChampionBudget.lean
+lean -DwarningAsError=true proofs/ChampionBudgetTests.lean
+lean -DwarningAsError=true proofs/ChampionTrace.lean
 lean -DwarningAsError=true -o "$build/proofs/Knowledge.olean" proofs/Knowledge.lean
 lean -DwarningAsError=true proofs/KnowledgeTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Joint.olean" proofs/Joint.lean

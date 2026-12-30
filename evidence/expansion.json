@@ -1,0 +1,621 @@
+{
+  "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "input_bytes": 3141622,
+  "files": 14,
+  "directory_bytes": 143,
+  "stream_frame_bytes": 88,
+  "baseline_flags": [
+    "--bank",
+    "--sets",
+    "-j",
+    "1"
+  ],
+  "recipe": {
+    "lengths": [
+      111261,
+      768771,
+      610856,
+      102400,
+      377109,
+      21504,
+      246814,
+      53161,
+      82199,
+      513216,
+      39611,
+      71646,
+      49379,
+      93695
+    ],
+    "plans": [
+      {
+        "order": [
+          1,
+          2,
+          7,
+          8,
+          4,
+          0,
+          13,
+          10,
+          12,
+          11,
+          5,
+          6,
+          3,
+          9
+        ],
+        "trees": [
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "choice",
+            [
+              "id"
+            ],
+            [
+              "rows",
+              216
+            ]
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ]
+        ]
+      },
+      {
+        "order": [
+          1,
+          2,
+          7,
+          8,
+          4,
+          0,
+          13,
+          10,
+          12,
+          11,
+          5,
+          6,
+          3,
+          9
+        ],
+        "trees": [
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "split",
+            200,
+            [
+              "id"
+            ],
+            [
+              "then",
+              [
+                "choice",
+                [
+                  "numeric",
+                  1
+                ],
+                [
+                  "numeric",
+                  2
+                ]
+              ],
+              [
+                "lanes",
+                4
+              ]
+            ]
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "rows",
+            216
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ]
+        ]
+      },
+      {
+        "order": [
+          1,
+          2,
+          7,
+          8,
+          4,
+          0,
+          13,
+          10,
+          12,
+          11,
+          5,
+          6,
+          3,
+          9
+        ],
+        "trees": [
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "choice",
+            [
+              "id"
+            ],
+            [
+              "split",
+              200,
+              [
+                "id"
+              ],
+              [
+                "then",
+                [
+                  "numeric",
+                  1
+                ],
+                [
+                  "lanes",
+                  4
+                ]
+              ]
+            ]
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "then",
+            [
+              "rows",
+              216
+            ],
+            [
+              "spatial",
+              216
+            ]
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ],
+          [
+            "id"
+          ]
+        ]
+      }
+    ]
+  },
+  "control": {
+    "edition": "General",
+    "operation": "compress",
+    "format": "MNS1",
+    "input_bytes": 3141622,
+    "output_bytes": 623148,
+    "output_sha256": "ff93394ba82b924e1078dde6c51299b60abc6c475de3a86ccf3004c43c659650",
+    "sets": {
+      "prior_bytes": 623172,
+      "selected_bytes": 623148,
+      "disjoint": 107123,
+      "inclusion": 2538364,
+      "dominated": 107123,
+      "difference": 206567,
+      "intersection": 731170,
+      "checked_edges": 196615,
+      "raw_member_bytes": 2763332,
+      "guidance_bytes": 96,
+      "replacement_bytes": 72,
+      "guidance_wins": 1,
+      "wins": 1
+    },
+    "bank": {
+      "prior_bytes": 654357,
+      "previous_bank_bytes": 654357,
+      "unswitched_bytes": 623570,
+      "paths": [
+        "carry",
+        "depth1",
+        "depth2",
+        "tally",
+        "recent",
+        "lifetime",
+        "ocm4",
+        "adaptive5",
+        "switch"
+      ],
+      "path_bytes": [
+        802101,
+        799167,
+        799202,
+        786902,
+        786156,
+        787124,
+        633028,
+        623570,
+        623172
+      ],
+      "wins": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "wall_s": 281.2891,
+    "cpu_s": 273.2731,
+    "peak_process_KiB": 673740
+  },
+  "selection": {
+    "prior_bytes": 623148,
+    "selected_bytes": 617860,
+    "winner": 3,
+    "plans": [
+      {
+        "name": "O",
+        "member": 620202
+      },
+      {
+        "name": "OR",
+        "member": 619966
+      },
+      {
+        "name": "N",
+        "member": 618120
+      },
+      {
+        "name": "N2",
+        "member": 617772
+      },
+      {
+        "name": "S",
+        "member": 643447
+      },
+      {
+        "name": "NS",
+        "member": 641658
+      }
+    ],
+    "assembly": {
+      "wall_s": 0.0708,
+      "cpu_s": 0.0284,
+      "peak_process_KiB": 21888
+    }
+  },
+  "candidates": {
+    "O": {
+      "program": 86,
+      "native": [
+        629923,
+        620535,
+        620144
+      ],
+      "wrapped": [
+        629895,
+        620507,
+        620116
+      ],
+      "winner": 2,
+      "member": 620202,
+      "encode": {
+        "wall_s": 124.9136,
+        "cpu_s": 124.7268,
+        "peak_process_KiB": 673480
+      },
+      "decode": {
+        "wall_s": 161.847,
+        "cpu_s": 149.9434,
+        "peak_process_KiB": 720448
+      },
+      "exact_bytes": 3141622,
+      "sha256": "0565eb4bfb083b3932652c8fec7ef5b71fdae04812f717f81cd3d0964fda48bb",
+      "archive_bytes": 620433
+    },
+    "OR": {
+      "program": 88,
+      "native": [
+        629683,
+        620276,
+        619905
+      ],
+      "wrapped": [
+        629656,
+        620249,
+        619878
+      ],
+      "winner": 2,
+      "member": 619966,
+      "encode": {
+        "wall_s": 115.6035,
+        "cpu_s": 115.4504,
+        "peak_process_KiB": 673480
+      },
+      "decode": {
+        "wall_s": 117.6925,
+        "cpu_s": 113.9834,
+        "peak_process_KiB": 720160
+      },
+      "exact_bytes": 3141622,
+      "sha256": "bd6ff8410aef4f6c29048c59bd3f5a745a72dea7ca9506d814381c6e97c00716",
+      "archive_bytes": 620197
+    },
+    "N": {
+      "program": 100,
+      "native": [
+        627680,
+        618445,
+        618047
+      ],
+      "wrapped": [
+        627653,
+        618418,
+        618020
+      ],
+      "winner": 2,
+      "member": 618120,
+      "encode": {
+        "wall_s": 133.1351,
+        "cpu_s": 132.6842,
+        "peak_process_KiB": 673608
+      },
+      "decode": {
+        "wall_s": 169.2886,
+        "cpu_s": 141.7203,
+        "peak_process_KiB": 720436
+      },
+      "exact_bytes": 3141622,
+      "sha256": "7b043ca3b6e9c25ee92a106e01b73d6e35c3c3b4f398a0eb7d0689c5a5931e24",
+      "archive_bytes": 618351
+    },
+    "N2": {
+      "program": 100,
+      "native": [
+        627314,
+        618111,
+        617701
+      ],
+      "wrapped": [
+        627285,
+        618082,
+        617672
+      ],
+      "winner": 2,
+      "member": 617772,
+      "encode": {
+        "wall_s": 129.105,
+        "cpu_s": 128.8831,
+        "peak_process_KiB": 673508
+      },
+      "decode": {
+        "wall_s": 147.0319,
+        "cpu_s": 135.2309,
+        "peak_process_KiB": 720468
+      },
+      "exact_bytes": 3141622,
+      "sha256": "52f43e804b5d3529b851e883cda27cd6b13d5862f4f7deb2dcf249e6ac9e1414",
+      "archive_bytes": 618003
+    },
+    "S": {
+      "program": 92,
+      "native": [
+        654149,
+        643728,
+        643385
+      ],
+      "wrapped": [
+        654119,
+        643698,
+        643355
+      ],
+      "winner": 2,
+      "member": 643447,
+      "encode": {
+        "wall_s": 120.1376,
+        "cpu_s": 119.8844,
+        "peak_process_KiB": 674020
+      },
+      "decode": {
+        "wall_s": 239.7463,
+        "cpu_s": 200.5528,
+        "peak_process_KiB": 720352
+      },
+      "exact_bytes": 3141622,
+      "sha256": "03feb05dccebab91605ca84c3b6bbe0fc4a99de78301db3c094f12607bea6e6b",
+      "archive_bytes": 643678
+    },
+    "NS": {
+      "program": 104,
+      "native": [
+        652185,
+        641954,
+        641585
+      ],
+      "wrapped": [
+        652154,
+        641923,
+        641554
+      ],
+      "winner": 2,
+      "member": 641658,
+      "encode": {
+        "wall_s": 92.1555,
+        "cpu_s": 92.0462,
+        "peak_process_KiB": 674284
+      },
+      "decode": {
+        "wall_s": 121.7767,
+        "cpu_s": 119.9246,
+        "peak_process_KiB": 720032
+      },
+      "exact_bytes": 3141622,
+      "sha256": "e3fd0b054657064ca65ea3f022a047ca21ae5bbddd14494d32494667835bc70c",
+      "archive_bytes": 641889
+    }
+  },
+  "packages": {
+    "base": {
+      "archive_bytes": 623291,
+      "archive_sha256": "3b7608cf53306a71a7983577a5bdeab3ad9ea946511ecd0d03a1ceb30d4d269c",
+      "package_bytes": 650714,
+      "package_sha256": "34bbff8e3bc19461113b2eeae181282f16d7c95c8fa5ba551e7edfeb28fdb1ae",
+      "package_overhead": 27423,
+      "exact_files": 14,
+      "creation": {
+        "wall_s": 5.6122,
+        "cpu_s": 5.0345,
+        "peak_process_KiB": 89548
+      },
+      "extraction": {
+        "wall_s": 5.6969,
+        "cpu_s": 5.3626,
+        "peak_process_KiB": 89548
+      },
+      "compile_and_restore": {
+        "wall_s": 114.0594,
+        "cpu_s": 113.1721,
+        "peak_process_KiB": 720040
+      },
+      "decoder": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNS1",
+        "input_bytes": 623148,
+        "output_bytes": 3141622,
+        "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "wall_s": 104.8668,
+        "cpu_s": 104.402,
+        "peak_process_KiB": 720040
+      }
+    },
+    "trial": {
+      "archive_bytes": 618003,
+      "archive_sha256": "3b51ed138f7f7d3ed30df7a057fc50a43c858f2eef86dd459eb6df4ccab52a96",
+      "package_bytes": 647754,
+      "package_sha256": "45ff2cf6c2a08718fb80aa79628f89945531aa4e3d493bd9e1a19d4745df68e5",
+      "package_overhead": 29751,
+      "exact_files": 14,
+      "creation": {
+        "wall_s": 9.6228,
+        "cpu_s": 7.0435,
+        "peak_process_KiB": 89752
+      },
+      "extraction": {
+        "wall_s": 7.6204,
+        "cpu_s": 6.358,
+        "peak_process_KiB": 89752
+      },
+      "compile_and_restore": {
+        "wall_s": 207.679,
+        "cpu_s": 170.9439,
+        "peak_process_KiB": 720036
+      },
+      "decoder": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNX1",
+        "input_bytes": 617860,
+        "output_bytes": 3141622,
+        "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "wall_s": 194.179,
+        "cpu_s": 159.9108,
+        "peak_process_KiB": 720036
+      }
+    }
+  },
+  "search_cpu_s": 986.9766,
+  "candidate_replay_cpu_s": 861.3554
+}

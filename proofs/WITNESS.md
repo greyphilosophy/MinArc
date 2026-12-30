@@ -59,3 +59,5 @@ The [pinned replay job](https://github.com/greyphilosophy/MinArc/actions/runs/52
 [Splice.lean](Splice.lean) applies this comparison to the 498,866-byte raw payload.
 [The replay and general compressor experiment](SPLICE.md) separate the
 six-byte payload result from the 511,909-byte self-contained comparison.
+
+See [the V1 budget audit](CHAMPION_BUDGET.md) for the Calgary translation bounds and comparison replay.

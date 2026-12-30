@@ -34,6 +34,10 @@ build. The 9,268-byte reader cost includes the ELF headers.
 [Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental
 alphabet grammars, continuous training and five final predictor fits.
 
+[Reversible region programs](proofs/EXPANSION.md) adds `--expand PLAN.json`
+to General for single-chunk inputs. It compares layouts and predictors with
+the ordinary winner and uses MNX1 only for strict improvements.
+
 [Insufficiency certificates](proofs/INSUFFICIENCY.md) adds a General audit
 that tests five restrictions against exact Calgary reconstructions and the
 pinned 511909 reference.
