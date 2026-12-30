@@ -10,7 +10,9 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
-[The synchronized predictor bank](proofs/BANK.md) adds `--bank` to General. It tries all residual options plus six persistent predictors. New packets require an MNA3-capable decoder.
+[OCM4 and Adaptive5](proofs/OUTCOME.md) join the bank as restart-local alternatives. New winning packets require an MNA4-capable reader.
+
+[The synchronized predictor bank](proofs/BANK.md) adds `--bank` to General. It tries all residual options plus six persistent predictors. Persistent packets were introduced in MNA3.
 
 [Shared prediction errors](proofs/RESIDUAL.md) describes an opt-in General encoder. Build the native tools and pass `--residual` to compress. If a new mode wins, the archive requires an MNA2-capable reader.
 

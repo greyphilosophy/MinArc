@@ -10,3 +10,4 @@ __pycache__/
 /recovered.md
 /core/errors
 /core/bank
+/core/outcomes

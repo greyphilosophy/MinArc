@@ -6,3 +6,4 @@ for unit in fit tree payload mix run decode errors bank; do
   if [ "$unit" = decode ]; then dest=restore; fi
   "${CXX:-g++}" -std=c++17 -O3 -fopenmp -s "$unit.cpp" -lz -o "$dest"
 done
+"${CXX:-g++}" -std=c++17 -O3 -fopenmp -s outcome/main.cpp -lz -o outcomes
