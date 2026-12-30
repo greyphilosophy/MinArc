@@ -127,10 +127,7 @@ def build_all(w,archive,corpus,old):
 DIGIT_SHA = 'a4190bb874ee30d3dea15e45913ae72f226a5773058a73b960b9c0aeaa3b4e28'
 
 
-def repack(w,archive,corpus,old):
-    start = r.clock()
-    data = load(w,'build')
-    _,_,_,build = prev.prepare(w,archive,corpus,old)
+def digit_masks(w):
     digits = []
     for mask in f.d.seed_masks():
         raw = mask.to_bytes(8,'big').lstrip(b'\0')
@@ -145,6 +142,13 @@ def repack(w,archive,corpus,old):
     path.write_text('#define DIGIT_MASKS\nstatic Z masks[32];\n'
                     'static const B digits[] __attribute__((aligned(1)))={'+
                     ','.join(map(str,digits))+'};\n'+params)
+
+
+def repack(w,archive,corpus,old):
+    start = r.clock()
+    data = load(w,'build')
+    _,_,_,build = prev.prepare(w,archive,corpus,old)
+    digit_masks(w)
     # Reuse each already verified arithmetic payload. Only change the outer reader.
     for i,row in enumerate(data['rows'][:6]):
         t = r.clock()

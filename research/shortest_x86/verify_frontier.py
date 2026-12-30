@@ -42,7 +42,10 @@ if __name__=='__main__':
     parser.add_argument('calgary',type=Path)
     args=parser.parse_args()
     data=f.receipt(args.stage)
-    if args.stage == 12:
+    if args.stage == 13:
+        import knowledge
+        knowledge.check(data)
+    elif args.stage == 12:
         import relations
         relations.check(data)
     elif args.stage == 11:

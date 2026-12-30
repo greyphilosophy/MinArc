@@ -9,6 +9,10 @@ The tiny64 experiment below has its own instruction grammar and prices.
 
 ## Calgary predictor extensions
 
+[Round 13](KNOWLEDGE.md) records per-decision prediction gains, screens
+a distilled predictor and prices all 32 subsets of the five round 12
+experts. The compact control remains the minimum at 573,498 bytes.
+
 The [round 11 transform search](TRANSFORMS.md) reached 573,566 bytes.
 The [round 12 predictor screen](RELATIONS.md) tests five families inside
 the main arithmetic predictor and prices two loader layouts, including
