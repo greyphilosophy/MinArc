@@ -5,6 +5,14 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
+for unit in Frontier TransformBytes; do
+  lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
+  lean -DwarningAsError=true "proofs/${unit}Tests.lean"
+done
+lean -DwarningAsError=true -o "$build/proofs/TransformPage.olean" proofs/TransformPage.lean
+python3 -c 'import sys; sys.stdout.buffer.write(bytes(i*(i+1)//2 for i in range(12)))' > "$build/page"
+python3 -m optimization.frontier_audit "$build/page" --depth 2 --concrete --lean "$build/Page.lean"
+lean --root="$build" -DwarningAsError=true "$build/Page.lean"
 lean -DwarningAsError=true -o "$build/proofs/Witness.olean" proofs/Witness.lean
 lean -DwarningAsError=true proofs/WitnessTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Primitives.olean" proofs/Primitives.lean
