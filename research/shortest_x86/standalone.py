@@ -295,16 +295,25 @@ if __name__=='__main__':
     p.add_argument('source',type=Path)
     p.add_argument('output',type=Path)
     modes=p.add_mutually_exclusive_group()
+    modes.add_argument('--x86',action='store_true',help='search and verify linked x86 reader variants')
+    p.add_argument('--lift',type=Path,help='new directory for --x86 instruction records')
     modes.add_argument('--ocm1',action='store_true',help='skip CompactSwitch')
     modes.add_argument('--fast',action='store_true',help='skip OCM1 and keep the previous fast menu')
     modes.add_argument('--minarc',action='store_true',help='also fit and replay MinArc SFX')
-    p.add_argument('--lean',action='store_true',help='check measured prices with --minarc')
+    p.add_argument('--lean',action='store_true',help='check measured prices with --minarc or --x86')
     modes.add_argument('--raw',action='store_true',help='wrap one existing raw DEFLATE stream')
     args=p.parse_args()
-    if args.lean and not args.minarc:
-        p.error('--lean needs --minarc')
+    if args.lean and not (args.minarc or args.x86):
+        p.error('--lean needs --minarc or --x86')
     data=args.source.read_bytes()
-    if args.minarc:
+    if args.lift and not args.x86:
+        p.error('--lift requires --x86')
+    if args.x86:
+        import machine
+        blob,report=machine.optimize(data,args.lift)
+        if args.lean:
+            machine.prove(report)
+    elif args.minarc:
         blob,report=race(data,args.lean)
     elif args.raw:
         blob=image(data)
