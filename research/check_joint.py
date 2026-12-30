@@ -29,7 +29,8 @@ def check(src, old, new):
         elif row[0] == 'group':
             prices = {(0,3):int(row[2])}
         elif row[0] == 'price':
-            prices[int(row[1]),int(row[2])] = int(row[3])
+            key = int(row[1]), int(row[2])
+            prices[key] = min(prices.get(key, int(row[3])), int(row[3]))
         elif row[0] == 'winner':
             route,mode,size = map(int,row[1:])
             assert prices[route,mode] == size == min(prices.values())

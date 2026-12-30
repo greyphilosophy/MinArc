@@ -41,10 +41,14 @@ static Offer choose(const Bytes &raw,U width){
         Bytes v=r==7?dictionary(raw,false,2*n):transform(raw,r,false);
         if(r && (r==7?dictionary(v,true,n):transform(v,r,true))!=raw)continue;
         if(!width && !r && n>=32768){
-            auto streams=calibration::price(v);
+            auto search=make_unique<calibration::Discovery>();
+            auto streams=calibration::price(v,search.get());
             best.consider(0,0,n,move(streams[0]));
             for(int j=0;j<calibration::count;j++)
                 best.consider(0,calibration::first+j,n,move(streams[j+1]));
+            require(search->ready);
+            for(auto &t:search->finalists)
+                best.consider(0,calibration::discoveryMode,n,t.packet());
             if(compete){
                 auto alt=predictAll(v);
                 for(U m=1;m<3;m++)best.consider(0,m,n,move(alt[m]));
@@ -84,7 +88,7 @@ static void encode(const Bytes &src){
 
 static Bytes getGroup(istream &in,U n,U w){
     U route=in.get(),mode=in.get(),length=rd(in),size=rd(in);
-    require(in && route<=7 && mode<calibration::first+calibration::count && size && size<=n);
+    require(in && route<=7 && mode<=calibration::discoveryMode && size && size<=n);
     require(length && length<=2*n && (route==7 || length>=n));
     if(route!=4 && route!=5 && route!=7)require(length==n);
     Bytes buf(size);require(bool(in.read((char*)buf.data(),size)));
