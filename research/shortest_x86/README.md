@@ -7,6 +7,63 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Proof-carrying loader transformations
+
+[Carry.lean](Carry.lean) separates five obligations.
+
+1. Check every byte of the recovered ELF against a pinned reference. On Linux
+   x86-64, [handoff.c](handoff.c) stops a freshly rebuilt, byte-identical
+   wrapper at execveat and reads the actual memfd before denying execution.
+2. Require independent reconstruction evidence for that inner program,
+   target, output interface and execution context.
+3. Compose the two facts assuming successful, equivalent launch. The Lean
+   theorem is conditional on that premise. The observer, Linux, toolchain,
+   SHA-256 bindings and prior measurements remain trusted.
+4. Reuse a receipt only with a separately trusted pin and matching bindings,
+   including verifier sources. An untrusted cache alone grants nothing.
+5. Recheck changed packaging. Fall back to replay for an unproven native
+   candidate or reject changed references. Keep the external files case
+   conditional until a complete independent replay is available.
+
+Run from this directory with the compact loader dependencies, GCC, Linux
+seccomp user notification, procfs and Lean 4.19. The two input paths denote
+the 568,668-byte wrapper and Szewczyk's December 19 original, respectively.
+Use a private scratch cache for a fresh check. For reuse, authenticate the
+commit containing this pin independently of the cache.
+
+```sh
+python3 carry.py "$(mktemp -d)" /path/to/packed /path/to/restore
+python3 carry.py carry_cache /path/to/packed /path/to/restore --pin 3dd2efaeb79a7b1791e5826bf4368d82a585733f7e19043b28102c20a85e1914
+python3 -m unittest test_carry test_boot
+```
+
+For native optimization add `--carry CACHE` and optionally `--pin SHA256`
+to `boot.py --run NEW_DIR REFERENCE CALGARY`. The unchanged native inner
+ELF can inherit the round 10 stdout replay under equivalent launch.
+A carried result writes carried.json. Default runs still replay.
+The stdout receipt cannot establish correctness of the 14-file decoder.
+
+[Measurements](carry_results.json) include a separate native control.
+The external ELF charges 1,195 loader bytes including masks, 12,429
+compressed prefix bytes and 555,044 unchanged bytes. It recovered all
+578,044 bytes at handoff. The 1,038-byte host receipt brings combined
+storage to 569,706 bytes if bundled, excluding verification tooling and
+reference files. Neither checker nor receipt runs or ships in the ELF.
+
+| External operation | Wall seconds | CPU seconds |
+|---|---:|---:|
+| Original build, separate run | 6.764653 | 6.505441 |
+| Fresh verification including rebuild | 23.116002 | 10.823870 |
+| Pinned reuse | 0.032486 | 0.017810 |
+
+Verification timings cover the Python operation and waited children,
+excluding interpreter startup. The fresh run includes 4.178353 CPU seconds
+to rebuild, 2.232968 to observe and 4.376915 for Lean. The balance covers
+input, binding, cache and other overhead. These are single-run observations.
+An earlier replay produced only six matching files (1,383,336 bytes) in
+8,439.364 wall seconds. Its sandbox did not record the decoder's CPU time.
+Full reconstruction, total decoder costs and a new minimum remain open.
+
 ## Compact prefix loader
 
 **573,115 bytes** is the smallest verified executable here. It saves 383
