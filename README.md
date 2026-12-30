@@ -8,6 +8,37 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## Formal research
+
+[Target families](proofs/TARGETS.md) adds `--targets` to General. It searches
+for low-cost sets and reversible routes into them. A winning target member
+requires MNA9.
+
+[Transform search and optimality gaps](proofs/FRONTIER.md) adds `--frontier 2`
+to compare reversible descriptions through depth two. The CLI reports a
+lower bound and actual archive size. A new winning member requires MNA7.
+The page audit can also check if a particular representation is reachable.
+
+[Reconstruction plans](proofs/RECONSTRUCTION.md) adds `--reconstruct` to General.
+It compares adaptive recurrences and dependency-checked block schedules against
+the current encoder. Only a strictly smaller winning member requires MNA6.
+
+[Witnesses and certificates](proofs/WITNESS.md) formalizes five bounds and compares complete Calgary packages.
+
+[Optimal local switching](proofs/SWITCH.md) adds a packet with an exact minimum over four forecasts on five fixed grids. New switched archives use MNA5.
+
+[OCM4 and Adaptive5](proofs/OUTCOME.md) join the bank as restart-local alternatives. New winning packets require an MNA4-capable reader.
+
+[The synchronized predictor bank](proofs/BANK.md) adds `--bank` to General. It tries all residual options plus six persistent predictors. Persistent packets were introduced in MNA3.
+
+[Shared prediction errors](proofs/RESIDUAL.md) describes an opt-in General encoder. Build the native tools and pass `--residual` to compress. If a new mode wins, the archive requires an MNA2-capable reader.
+
+[Competition bounds](proofs/COMPETITION.md) explain the 88 million byte target and when shared corrections beat separate ones.
+
+[Joint optimization](optimization/README.md) compares plans with shared setup costs and emits Lean certificates for finite menus.
+
+[MinArc V1](proofs/LANGUAGE.md) is a separate Lean specification of a bytecode language and an exact reference encoder. [V2](proofs/ADAPTIVE.md) adds adaptive context mixing while preserving every successful V1 program. The shortest-program guarantees apply within each language. These proofs do not certify the Python CLI or Flex Joint 2.
+
 ## Quick start
 
 Build from source on little-endian x86-64 Linux with Python 3.11+, GNU C++17, OpenMP and zlib headers. On Ubuntu install `g++`, `zlib1g-dev` and a suitable `python3`. Keep assertions enabled.
@@ -76,3 +107,16 @@ cmp README.md whole.md
 ```
 
 For a fair comparison, report the framing difference separately. Below the default chunk size, ordinary modeled inputs already get a single fit. Larger mixed inputs may benefit from resets, while repeated structure across boundaries may favor a shared model.
+
+## Experimental minimum-size partitions
+
+[Lean-checked partition search](proofs/README.md) compares one shared fit with every partition on a specified boundary grid, up to 1 GiB per member. It minimizes total archive bytes. Only the encoder needs Lean. After building the native tools and installing the toolchain from `lean-toolchain`, try
+
+```bash
+python3 optimal.py README.md research.min --grid-bytes 4096
+lean research.min.lean
+python3 minarc.py decompress research.min research.md
+cmp README.md research.md
+```
+
+Use new destinations. This experiment writes MNP1 and a separate proof file. Ordinary `minarc.py compress` continues to produce MNA1. The proof concerns the recorded candidate sizes. It establishes neither the correctness of the native codec nor a minimum across all possible compressors.

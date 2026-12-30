@@ -8,4 +8,8 @@ __pycache__/
 *.min
 /enwik9
 /recovered.md
+/core/errors
+/core/bank
+/core/outcomes
+*.min.lean
 /core/online

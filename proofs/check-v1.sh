@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -eu
+cd -- "$(dirname -- "$0")/.."
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+mkdir "$build/proofs"
+export LEAN_PATH="$build"
+for unit in Frontier TransformBytes; do
+  lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
+  lean -DwarningAsError=true "proofs/${unit}Tests.lean"
+done
+for unit in TargetRank Targets; do
+  lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
+done
+lean -DwarningAsError=true proofs/TargetsTests.lean
+lean -DwarningAsError=true -o "$build/proofs/TransformPage.olean" proofs/TransformPage.lean
+python3 -c 'import sys; sys.stdout.buffer.write(bytes(i*(i+1)//2 for i in range(12)))' > "$build/page"
+python3 -m optimization.frontier_audit "$build/page" --depth 2 --concrete --lean "$build/Page.lean"
+lean --root="$build" -DwarningAsError=true "$build/Page.lean"
+lean -DwarningAsError=true -o "$build/proofs/Witness.olean" proofs/Witness.lean
+lean -DwarningAsError=true proofs/WitnessTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Splice.olean" proofs/Splice.lean
+lean -DwarningAsError=true proofs/SpliceTests.lean
+lean -DwarningAsError=true proofs/SpliceReplay.lean
+python3 -m unittest optimization.test_splice
+lean -DwarningAsError=true -o "$build/proofs/Primitives.olean" proofs/Primitives.lean
+lean -DwarningAsError=true -o "$build/proofs/Length.olean" proofs/Length.lean
+lean -DwarningAsError=true proofs/LengthTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Knowledge.olean" proofs/Knowledge.lean
+lean -DwarningAsError=true proofs/KnowledgeTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Joint.olean" proofs/Joint.lean
+lean -DwarningAsError=true proofs/JointTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Optimize.olean" proofs/Optimize.lean
+lean -DwarningAsError=true proofs/OptimizeTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Competition.olean" proofs/Competition.lean
+lean -DwarningAsError=true proofs/CompetitionTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Template.olean" proofs/Template.lean
+lean -DwarningAsError=true proofs/TemplateTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Bank.olean" proofs/Bank.lean
+lean -DwarningAsError=true proofs/BankTests.lean
+for unit in Segments Reconstruction; do
+  lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
+  lean -DwarningAsError=true "proofs/${unit}Tests.lean"
+done
+python3 -m optimization.graph_proof > "$build/proofs/MeasuredGraph.lean"
+lean --root="$build" -DwarningAsError=true "$build/proofs/MeasuredGraph.lean"
+lean -DwarningAsError=true -o "$build/proofs/Switch.olean" proofs/Switch.lean
+lean -DwarningAsError=true proofs/SwitchTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Outcome.olean" proofs/Outcome.lean
+lean -DwarningAsError=true proofs/OutcomeTests.lean
+python3 -m optimization.competition > "$build/proofs/RegionData.lean"
+lean --root="$build" -DwarningAsError=true -o "$build/proofs/RegionData.olean" "$build/proofs/RegionData.lean"
+lean -DwarningAsError=true proofs/Recorded.lean
+python3 -m unittest -v optimization.test_optimizer
+python3 -m optimization.history
+python3 proofs/search_costs.py
+lean -DwarningAsError=true -o "$build/proofs/Mixer.olean" proofs/Mixer.lean
+lean -DwarningAsError=true proofs/MixerTests.lean
+if [ "$#" -eq 2 ]; then
+  lean --run proofs/Trace.lean "$1" "$2"
+else
+  python3 - "$build/input" <<'PY'
+from pathlib import Path
+import sys
+Path(sys.argv[1]).write_bytes((b"AbCd-abc 42!\n"*4 + bytes(range(256)) +
+    bytes([255])*160 + b"test words and more words\n")*2)
+PY
+  lean --run proofs/Trace.lean "$build/input" "$build/trace"
+  echo "ffecab4e819cc1653a4c4cf22c46673d13623b88e226cbc6fedf593b78db45f2  $build/trace" | sha256sum -c -
+fi
