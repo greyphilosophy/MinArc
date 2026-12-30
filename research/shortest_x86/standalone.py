@@ -69,14 +69,19 @@ def allowance(incumbent,reader):
     return max(0,incumbent-reader-1)
 
 
-def template(work,n,capacity):
-    """Link the real OCM1 reader once. Reserve space for any winning payload."""
+def backend():
     import sys
     sys.path.insert(0,str(ROOT.parents[1]))
     try:
         from optimization import sfx
     finally:
         sys.path.pop(0)
+    return sfx
+
+
+def template(work,n,capacity):
+    """Link the real OCM1 reader once. Reserve space for any winning payload."""
+    sfx = backend()
     marker = b'OCM1-end'
     with (work/'payload').open('wb') as f:
         f.write(marker)
@@ -118,7 +123,7 @@ def bounded(data,cap,work):
     return p.stdout,8*len(data),len(p.stdout)
 
 
-def automatic(data):
+def online(data):
     incumbent,report = choose(data)
     report['previous'] = report['selected']
     report['previous_bytes'] = len(incumbent)
@@ -144,6 +149,70 @@ def automatic(data):
         if len(blob)>=len(incumbent) or subprocess.check_output([path],cwd=work,env={})!=data:
             raise RuntimeError('OCM1 replay or size mismatch')
         report.update(ocm1='verified',selected='OCM1',output_bytes=len(blob))
+        return blob,report
+
+
+def switch_floor(n):
+    rows = (n+16383)//16384
+    return 11+(n+32767)//32768+(33+3*rows+7)//8
+
+
+def switch_fit(work,data,cap):
+    import os
+    (work/'input').write_bytes(data)
+    subprocess.run(['g++','-std=c++17','-O3','-fopenmp',ROOT/'switch_bound.cpp',
+                    '-lz','-o',work/'fit'],check=True)
+    env = dict(os.environ,OMP_NUM_THREADS='1')
+    env.pop('MINARC_SWITCH_COSTS',None)
+    p = subprocess.run(['./fit','encode','input','base','adaptive','local',str(cap)],
+                       cwd=work,env=env,stdout=subprocess.PIPE)
+    if p.returncode==3:
+        position,floor = map(int,p.stdout.split())
+        if floor<=cap or not 0<position<=len(data):
+            raise RuntimeError('invalid CompactSwitch stopping bound')
+        return None,position,floor
+    p.check_returncode()
+    payload,_ = backend().compact_switch((work/'local').read_bytes(),len(data))
+    return payload,len(data),len(payload)
+
+
+def automatic(data):
+    incumbent,report = online(data)
+    n = len(data)
+    report.update(before_switch=report['selected'],before_switch_bytes=len(incumbent))
+    if not 0<n<=1<<26:
+        report['switch']='outside-model-range'
+        return incumbent,report
+    with tempfile.TemporaryDirectory() as d:
+        work = Path(d)
+        def link(payload):
+            (work/'payload').write_bytes(payload)
+            backend().tiny(work,n,['-DMINARC_SWITCH_ELF','-Wl,--no-relax'])
+            blob = (work/'image').read_bytes()
+            if not blob.endswith(payload):
+                raise RuntimeError('unsupported CompactSwitch ELF layout')
+            return blob
+        # Packet is last. Disable relaxation so its length cannot shrink code.
+        probe = b'CompactSwitch'
+        reader = len(link(probe))-len(probe)
+        cap = allowance(len(incumbent),reader)
+        floor = switch_floor(n)
+        report.update(switch_reader=reader,switch_allowance=cap,switch_minimum=floor)
+        if floor>cap:
+            report.update(switch='reader-floor',switch_floor=floor,switch_position=0)
+            return incumbent,report
+        payload,pos,floor = switch_fit(work,data,cap)
+        report.update(switch_floor=floor,switch_position=pos)
+        if payload is None or len(payload)>cap:
+            report['switch']='prefix-floor' if payload is None else 'final-price'
+            return incumbent,report
+        blob = link(payload)
+        path = work/'image'
+        path.chmod(0o700)
+        if (len(blob)!=reader+len(payload) or len(blob)>=len(incumbent)
+                or subprocess.check_output([path],cwd=work,env={})!=data):
+            raise RuntimeError('CompactSwitch replay or size mismatch')
+        report.update(switch='verified',selected='CompactSwitch',output_bytes=len(blob))
         return blob,report
 
 
@@ -226,6 +295,7 @@ if __name__=='__main__':
     p.add_argument('source',type=Path)
     p.add_argument('output',type=Path)
     modes=p.add_mutually_exclusive_group()
+    modes.add_argument('--ocm1',action='store_true',help='skip CompactSwitch')
     modes.add_argument('--fast',action='store_true',help='skip OCM1 and keep the previous fast menu')
     modes.add_argument('--minarc',action='store_true',help='also fit and replay MinArc SFX')
     p.add_argument('--lean',action='store_true',help='check measured prices with --minarc')
@@ -239,6 +309,8 @@ if __name__=='__main__':
     elif args.raw:
         blob=image(data)
         report=dict(selected='deflate',deflate_payload=len(data),output_bytes=len(blob))
+    elif args.ocm1:
+        blob,report=online(data)
     elif args.fast:
         blob,report=choose(data)
     else:
