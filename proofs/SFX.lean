@@ -6,6 +6,8 @@ inductive Kind where
   | literal | period | lz
   | order0 | order1 | order2 | order4 | delta0 | delta1 | delta2 | delta4
   | OCM1 | OCM4 | OC5A | OCSW | compactSwitch
+  | sharedOrder | adaptiveNumbers | records | spatial | recursive
+  | failureHistory | hierarchical | markov | implicitRecords | formatStream
   deriving DecidableEq
 
 def priorRoutes (n : Nat) : List Kind :=
@@ -28,16 +30,16 @@ structure Row where
 
 def price (r : Row) := r.reader + r.payload
 
-def check (n : Nat) (rows : List Row) (i bytes : Nat) : Bool :=
-  decide (rows.map Row.kind = routes n) &&
+def checkTable (menu : List Kind) (rows : List Row) (i bytes : Nat) : Bool :=
+  decide (rows.map Row.kind = menu) &&
   (rows[i]?.map price == some bytes) &&
   rows.all (fun r => decide (bytes ≤ price r))
 
-theorem sound {n i bytes : Nat} {rows : List Row} (ok : check n rows i bytes = true) :
-    rows.map Row.kind = routes n ∧
+theorem soundTable {menu : List Kind} {i bytes : Nat} {rows : List Row} (ok : checkTable menu rows i bytes = true) :
+    rows.map Row.kind = menu ∧
     (∃ r ∈ rows, rows[i]? = some r ∧ price r = bytes) ∧
     ∀ r ∈ rows, bytes ≤ price r := by
-  simp [check, List.all_eq_true] at ok
+  simp [checkTable, List.all_eq_true] at ok
   refine ⟨ok.1.1, ?_, ok.2⟩
   cases h : rows[i]? with
   | none => simp [h] at ok
@@ -46,19 +48,58 @@ theorem sound {n i bytes : Nat} {rows : List Row} (ok : check n rows i bytes = t
 
 -- One reproducible image per route in a fixed build environment. Native
 -- execution and file measurement establish the two premises externally.
-theorem optimal {n i bytes : Nat} {rows : List Row} (ok : check n rows i bytes = true)
+theorem optimalTable {menu : List Kind} {i bytes : Nat} {rows : List Row} (ok : checkTable menu rows i bytes = true)
     (size : Kind → Nat) (exactRecovery : Kind → Prop)
     (measured : ∀ r ∈ rows, size r.kind = price r)
     (tested : ∀ r ∈ rows, exactRecovery r.kind) :
-    (∃ k ∈ routes n, exactRecovery k ∧ size k = bytes) ∧
-    ∀ k ∈ routes n, bytes ≤ size k := by
-  obtain ⟨eq, ⟨r, hr, _, hp⟩, least⟩ := sound ok
+    (∃ k ∈ menu, exactRecovery k ∧ size k = bytes) ∧
+    ∀ k ∈ menu, bytes ≤ size k := by
+  obtain ⟨eq, ⟨r, hr, _, hp⟩, least⟩ := soundTable ok
   rw [← eq]
   refine ⟨⟨r.kind,List.mem_map_of_mem hr,tested r hr,(measured r hr).trans hp⟩,?_⟩
   intro k hk
   obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hk
   rw [measured s hs]
   exact least s hs
+
+def structuredRoutes (n : Nat) : List Kind :=
+  routes n ++ [.sharedOrder, .adaptiveNumbers, .records, .spatial, .recursive]
+
+def check (n : Nat) := checkTable (routes n)
+def checkStructured (n : Nat) := checkTable (structuredRoutes n)
+
+def causalRoutes (n : Nat) : List Kind :=
+  structuredRoutes n ++ [.failureHistory, .hierarchical, .markov, .implicitRecords, .formatStream]
+
+def checkCausal (n : Nat) := checkTable (causalRoutes n)
+
+theorem causalNoRegression {n i bytes : Nat} {rows : List Row}
+    (ok : checkCausal n rows i bytes = true)
+    (size : Kind → Nat) (measured : ∀ r ∈ rows, size r.kind = price r)
+    {k : Kind} (old : k ∈ structuredRoutes n) : bytes ≤ size k := by
+  have h := optimalTable ok size (fun _ => True) measured (by simp)
+  exact h.2 k (List.mem_append.mpr (.inl old))
+
+theorem structuredNoRegression {n i bytes : Nat} {rows : List Row}
+    (ok : checkStructured n rows i bytes = true)
+    (size : Kind → Nat) (measured : ∀ r ∈ rows, size r.kind = price r)
+    {k : Kind} (old : k ∈ routes n) : bytes ≤ size k := by
+  have h := optimalTable ok size (fun _ => True) measured (by simp)
+  exact h.2 k (List.mem_append.mpr (.inl old))
+
+theorem sound {n i bytes : Nat} {rows : List Row} (ok : check n rows i bytes = true) :
+    rows.map Row.kind = routes n ∧
+    (∃ r ∈ rows, rows[i]? = some r ∧ price r = bytes) ∧
+    ∀ r ∈ rows, bytes ≤ price r := by
+  exact soundTable ok
+
+theorem optimal {n i bytes : Nat} {rows : List Row} (ok : check n rows i bytes = true)
+    (size : Kind → Nat) (exactRecovery : Kind → Prop)
+    (measured : ∀ r ∈ rows, size r.kind = price r)
+    (tested : ∀ r ∈ rows, exactRecovery r.kind) :
+    (∃ k ∈ routes n, exactRecovery k ∧ size k = bytes) ∧
+    ∀ k ∈ routes n, bytes ≤ size k := by
+  exact optimalTable ok size exactRecovery measured tested
 
 -- The native OCSW route remains eligible, even if the compact one loses.
 theorem noRegression {n i bytes : Nat} {rows : List Row} (ok : check n rows i bytes = true)

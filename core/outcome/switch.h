@@ -85,7 +85,7 @@ struct Reader {
     }
     void finish(AC &a){
         a.b.pos-=30;
-#ifdef MINARC_SWITCH_ELF
+#if defined(MINARC_SWITCH_ELF) && !defined(CAUSAL_ENCODE)
         U rest=a.b.bytes*8-a.b.pos;
         if(rest<32 || rest>39 || a.b.get(32) || a.b.get(rest-32))reject();
 #else

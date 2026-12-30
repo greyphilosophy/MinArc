@@ -15,3 +15,12 @@ example : (routes 67108864).length = 16 := by decide
 example : (priorRoutes 3141622).length = 15 := by decide
 example : check 3141622 ((priorRoutes 3141622).map fun k => ⟨k,1,0⟩) 0 1 = false := by decide
 #print axioms noRegression
+example : (structuredRoutes 3141622).length = 21 := by decide
+example : checkStructured 3141622 ((routes 3141622).map fun k => ⟨k,1,0⟩) 0 1 = false := by decide
+example : checkStructured 3141622 ((structuredRoutes 3141622).map fun k => ⟨k,1,1⟩) 0 1 = false := by decide
+#print axioms structuredNoRegression
+#print axioms optimalTable
+example : (causalRoutes 3141622).length = 26 := by decide
+example : checkCausal 3141622 ((structuredRoutes 3141622).map fun k => ⟨k,1,0⟩) 0 1 = false := by decide
+example : checkCausal 3141622 ((causalRoutes 3141622).map fun k => ⟨k,2,1⟩) 0 2 = false := by decide
+#print axioms causalNoRegression

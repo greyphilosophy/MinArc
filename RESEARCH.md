@@ -20,3 +20,20 @@ The build uses GCC, libstdc++, OpenMP and [zlib](https://zlib.net/). The CLI use
 ## Online context mixing
 
 OCM1 was developed in the MinArc research build after studying the online mixing in Kamila Szewczyk’s [Calgary 511,909-byte entry](https://mattmahoney.net/dc/calgary-511909.zpaq). It uses its own integer predictor, model state and arithmetic stream. The archive needs no pretrained weights or Calgary-specific information.
+
+## Structured self-extractors
+
+Clinton Mills’s December 2026 [Calgary Challenge entry](https://mattmahoney.net/dc/calgary.html)
+motivated this experiment. MinArc uses its own region planner, recursive
+least-squares predictor, packed-row arithmetic coder and byte-pair grammar
+for restoration instructions. The [measurements](proofs/STRUCTURED.md)
+charge each of these components to the executable that uses it.
+
+## Causal prediction in the standalone reader
+
+Alexander Rhatushnyak's [2010 Calgary submission](https://mattmahoney.net/dc/cc580.zip)
+inspired the two confidence thresholds, layered prediction, dynamic Markov
+state splitting, recurring-distance inference and separate formatting channel.
+MinArc implements these in its own switching model. The entry's compressed
+source, word list and state table are not distributed or required. See the
+[experiment and accounting](proofs/CAUSAL.md).
