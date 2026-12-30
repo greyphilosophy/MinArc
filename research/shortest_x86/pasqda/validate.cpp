@@ -43,6 +43,7 @@ struct Reader {
     }
 };
 
+#ifndef MINARC_CODER_ONLY
 int main() {
     uint8_t side[4];
     if (std::fread(side,1,4,stdin)!=4) return 1;
@@ -60,3 +61,4 @@ int main() {
     }
     return std::getc(stdin)==EOF ? 0 : 4;
 }
+#endif

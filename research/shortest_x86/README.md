@@ -7,6 +7,122 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Recursive reader search
+
+[recursive.py](recursive.py) adds a family based on the
+[July 2010 entry](https://mattmahoney.net/dc/cc580.zip) to the bounded
+joint grammar. This is a Calgary transcode experiment. Its only runtime
+input is its own Linux x86-64 executable. The two old contest archives are
+required at build time. No third-party source or payload is checked in.
+
+### Reproduction
+
+Use the Python, GCC 14.2, GNU ld 2.44 and Lean 4.19 setup below. Run the
+bench command in a disposable Linux environment. It compiles hash-pinned
+third-party C++ and runs generated code. The packed readers require
+Linux memfd_create and execveat with executable memfds enabled. Output
+goes to a new path. The command-line benchmark runs sequentially.
+
+```sh
+python3 recursive.py check recursive.json
+python3 -m unittest -v test_recursive test_grammar test_joint
+python3 recursive.py bench /path/to/cc580.zip /path/to/cc589.zip /path/to/calgary --output restore > new.json
+python3 recursive.py check new.json
+```
+
+### Five extensions
+
+1. **Adaptive calibration.** The 2010 decoder uses two error histories,
+   hierarchical mixers and adaptive probability maps. The optional extra
+   calibration in [post.h](post.h) uses the last three large-error flags
+   and 64 bins of the reference probability to select a shrunk estimate.
+2. **Recursive prediction.** An optional two-level correction indexes each
+   table with the previous layer's probability and two recent history
+   bits. Only previously decoded labels update the tables.
+3. **Generated state.** The 2010 base includes dynamic Markov splitting.
+   An optional second structure grows a suffix tree from observed labels,
+   descending at most 15 edges and allocating at most 32,768 nodes. New
+   edges require 16 observations. No learned state is serialized.
+4. **Compressed reader.** [prefix.c](prefix.c) arithmetic-codes the entire
+   ELF prefix, including headers, native instructions and initialized
+   data. A standalone bootstrap restores that prefix, appends the intact
+   packet and asks Linux to execute the reconstructed ELF. A build-time
+   verification version instead outputs the inner ELF for byte comparison.
+5. **Joint search.** Cross the eight combinations of extra predictors and
+   the previous winning reader with 21 choices of wrapper. These include
+   raw delivery, four one-pass settings and all 16 ordered two-pass pairs.
+   Each pass uses contexts of length zero up to one, two, three or four
+   preceding bytes. A second pass compresses the entire new prefix. File
+   size includes every bootstrap and all packet bytes once. No selector
+   or certificate is needed by the winner.
+
+[Recursive.lean](Recursive.lean) proves bounds for the counters and
+calibration, layer causality, safe fresh indices, the SSE2 rounding
+identity, the range split, conditional wrapper composition and complete
+coverage of the 189 rows. The checker replays the preceding ledger and
+instantiates a minimum theorem for the union of the 320 previous layouts
+and these 189 rows. The direct old control overlaps the prior search.
+Only that control gains wrapper choices among the earlier configurations.
+The theorem uses measured component lengths. Compiler correctness, the
+decoder implementation and Linux execution remain empirical. The
+offline checker verifies the price certificate and metadata, while the
+benchmark performs reconstruction.
+
+### Full Calgary result
+
+The [receipt](recursive.json) gives complete prices and SHA-256 hashes.
+Each payload includes the unchanged 5,702-byte side stream. The first
+eight rows share the native 2010 predictor. A, R and T enable additional
+calibration, recursive correction and generated suffix-tree states.
+
+| Reader | Payload | Raw ELF | Best single pass | Best double pass |
+|---|---:|---:|---:|---:|
+| 2010 | 572,282 | 590,818 | 584,934 | 586,206 |
+| A | 572,276 | 591,036 | 585,085 | 586,379 |
+| R | 572,355 | 591,115 | 585,175 | 586,469 |
+| A + R | 572,438 | 591,326 | 585,361 | 586,672 |
+| T | 576,026 | 594,786 | 588,834 | 590,103 |
+| A + T | 576,082 | 595,034 | 589,011 | 590,321 |
+| R + T | 576,176 | 595,096 | 589,098 | 590,381 |
+| A + R + T | 576,256 | 595,336 | 589,302 | 590,582 |
+| 2006 control | 582,142 | 604,487 | 596,332 | 597,704 |
+
+The winner uses the 2010 base and one pass with three contexts.
+The main stream takes 566,580 bytes and the side stream takes 5,702.
+The bootstrap occupies 799 bytes and its encoded ELF prefix takes 11,853.
+The 18,536-byte inner prefix is reconstructed at runtime. Total on
+disk is **584,934 bytes**. Calibration alone saves six payload bytes
+but increases the best complete image by 151 bytes.
+
+Every 2010 stream passed independent interval decoding against all
+22,947,440 recorded decisions. The reference probe and the winning
+standalone ELF both recovered 3,141,622 manifest-checked bytes. We
+reused the concurrent standalone replay only after matching the
+complete executable and output hashes. The 180 wrapper builds each
+checked exact recovery of their immediate inner ELF. Other predictor
+variants were priced and interval-tested without separate full native
+replays.
+
+| Measured phase | CPU seconds |
+|---|---:|
+| Input checks and tool builds | 5.241 |
+| Reference replay and trace | 515.821 |
+| Re-encoding | 15.904 |
+| Independent interval decoding | 18.694 |
+| Native readers including control | 8.445 |
+| Compression, linking and wrapper checks | 60.500 |
+| Selection and hash check | 0.004 |
+| Combined Lean certificate | 6.866 |
+| Standalone reconstruction and byte comparison | 327.000 |
+| **Total timed phases** | **958.475** |
+
+Replay took 327.546 wall seconds with a process high-water mark
+of 591,936 KiB. The staged benchmark overlapped jobs.
+CPU sums use process and reaped child user plus system time. They exclude
+development trials, regression tests, orchestration outside timed sections
+and the earlier grammar benchmark whose receipt is rechecked. Running
+the sequential CLI also records an overall measurement.
+
 ## Bounded joint grammar and minimum certificate
 
 [grammar.py](grammar.py) expands the joint search below. The input is the
