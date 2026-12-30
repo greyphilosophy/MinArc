@@ -156,3 +156,5 @@ cmp README.md research.md
 ```
 
 Use new destinations. This experiment writes MNP1 and a separate proof file. Ordinary `minarc.py compress` continues to produce MNA1. The proof concerns the recorded candidate sizes. It establishes neither the correctness of the native codec nor a minimum across all possible compressors.
+
+General also supports [named computations and bounded iteration](proofs/ABSTRACTION.md) in the optional MAB1 format.

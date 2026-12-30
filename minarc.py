@@ -236,6 +236,9 @@ def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
+        if magic == b"MAB1" and not SLIM:
+            from optimization import abstraction
+            return abstraction.recover(src,out,temp)
         if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNX1"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
@@ -335,6 +338,10 @@ def main():
         sfx.add_argument("destination",type=Path)
         sfx.add_argument("--verify",action="store_true",help="rebuild and compare an existing executable")
         sfx.add_argument("--lean",action="store_true",help="check the measured minimum in Lean")
+        abstract=commands.add_parser("abstract",help="assemble and run a trusted reusable MAB1 plan")
+        abstract.add_argument("source",type=Path)
+        abstract.add_argument("destination",type=Path)
+        abstract.set_defaults(threads=1)
         audit=commands.add_parser("insufficiency",help="audit five finite Calgary restrictions")
         audit.add_argument("folder",type=Path)
         audit.add_argument("champion",type=Path)
@@ -350,6 +357,8 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
             if not SLIM:
+                p.add_argument("--abstract",type=Path,metavar="PLAN.json",
+                               help="compare a trusted reusable MAB1 program against the incumbent")
                 p.add_argument("--expand",type=Path,metavar="PLAN.json",
                                help="search reversible region programs for a single chunk")
             p.add_argument("--sets",action="store_true",
@@ -423,7 +432,13 @@ def main():
             print(json.dumps(dict(regions=15,matched_prefix_bytes=15*131072,
                                   wall_s=round(time.monotonic()-start,4))))
             return
-        if args.mode=="prepare":
+        abstraction_report=None
+        if args.mode=="abstract":
+            from optimization import abstraction
+            blob,abstraction_report=abstraction.encode(json.loads(src.read_text()),temp)
+            out.write_bytes(blob)
+            fmt="MAB1"
+        elif args.mode=="prepare":
             check(digest(src)==TREE,"incorrect enwik9 model")
             run("slim",["prepare",src],temp,out)
             check(digest(out)==EXPANDED,"expanded cache checksum failed")
@@ -439,15 +454,27 @@ def main():
                 if layout_report['winner']>=0:
                     out.write_bytes(blob)
                     fmt="MNX1"
+            if getattr(args,"abstract",None):
+                from optimization import abstraction
+                blob,abstraction_report=abstraction.encode(json.loads(args.abstract.read_text()),
+                                                           temp,src.read_bytes())
+                prior=out.stat().st_size
+                abstraction_report.update(prior=prior,selected=len(blob)<prior)
+                if len(blob)<prior:
+                    out.write_bytes(blob)
+                    fmt="MAB1"
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
                     output_bytes=out.stat().st_size,output_sha256=digest(out))
         incumbent=report['output_bytes']
+        if abstraction_report is not None:
+            report['abstraction']=abstraction_report
+            incumbent=abstraction_report.get('prior',incumbent)
         if recipe is not None:
             report['expansion']=layout_report
+            check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
-            check(layout_report['selected_bytes']==report['output_bytes'],"layout price mismatch")
         if 'sets' in stats:
             report['sets']=stats.pop('sets')
             expected=stats.get('frontier',{}).get('prior_bytes',incumbent)
