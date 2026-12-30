@@ -24,6 +24,19 @@ lean -DwarningAsError=true proofs/WitnessTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Splice.olean" proofs/Splice.lean
 lean -DwarningAsError=true proofs/SpliceTests.lean
 lean -DwarningAsError=true proofs/SpliceReplay.lean
+for unit in Alphabet Derived Training FinalFit; do
+  lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
+  lean -DwarningAsError=true "proofs/${unit}Tests.lean"
+done
+lean -DwarningAsError=true proofs/FitEvidence.lean
+check_schedule() {
+  local result
+  result=$(lean -DwarningAsError=true --run "proofs/$1Replay.lean" "evidence/alphabets/$2.txt")
+  echo "$result"
+  test "$result" = "$3"
+}
+check_schedule Alphabet Recursive "Verified 192 descriptors, 839 bits, 3141622 bytes"
+check_schedule Derived Predictor "Verified 192 schedules, 1342 bits, 3141622 bytes"
 python3 -m unittest optimization.test_splice
 lean -DwarningAsError=true -o "$build/proofs/Primitives.olean" proofs/Primitives.lean
 lean -DwarningAsError=true -o "$build/proofs/Length.olean" proofs/Length.lean
