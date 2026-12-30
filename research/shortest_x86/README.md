@@ -75,6 +75,25 @@ check compared cached and uncached recoding of configuration [1,1,13].
 Both emitted 497,198 identical bytes. Their CPU times were 7.475 and
 39.656 s respectively. All three extra checks are outside the search table.
 
+### Optional ZIP delivery
+
+This is a separate measurement with an external ZIP reader. With zlib
+1.4, storing the 573,614-byte ELF and trying DEFLATE levels 1 through 9
+gave a minimum package of 573,512 bytes. The best body uses 573,400
+bytes plus 112 ZIP bytes for the single file named restore. Four levels
+tie. All ten packages unpacked to the same verified ELF. Pricing and
+round trips used 0.168 additional CPU seconds, excluding Lean. Different
+zlib builds can choose other encodings. The raw minimum is unchanged.
+
+```sh
+python3 envelope.py
+python3 envelope.py --image restore10 --output calgary.zip > zip-run.json
+```
+
+The first command checks the [recorded prices](envelope.json) in Lean.
+The second rebuilds from the pinned ELF, checks and saves the shortest
+ZIP. This delivery excludes the external unpacker's size and runtime.
+
 ### What the comparisons mean
 
 The [Calgary archive list](https://mattmahoney.net/dc/calgary.html)
