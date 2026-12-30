@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Supply original c.C, d and BOOK1.
 set -euo pipefail
-if [ "$#" != 3 ]; then echo 'expected c.C, d, BOOK1' >&2; exit 2; fi
+if [ "$#" != 3 ] && [ "$#" != 4 ]; then echo 'expected c.C, d, BOOK1, [output.csv]' >&2; exit 2; fi
 
 sourcefile=$(realpath "$1")
 stream=$(realpath "$2")
 book=$(realpath "$3")
+if [ "$#" = 4 ]; then trace=$(realpath -m "$4"); fi
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -33,3 +34,10 @@ ks.probe(d/'alt/input',d/'alt',9216,compact[0]-144)
 print(check.compare(raw,book.read_bytes(),d/'ref',d/'alt'))
 PY
 lean -DwarningAsError=true --run proofs/SpliceReplay.lean "$work/ref/bits.csv" "$stream" "$work/compact.ks"
+for unit in Primitives Length ChampionBudget; do
+  lean -DwarningAsError=true -o "$work/proofs/$unit.olean" "proofs/$unit.lean"
+done
+lean -DwarningAsError=true --run proofs/ChampionTrace.lean "$work/ref/bits.csv" "$stream"
+if [ "$#" = 4 ]; then
+  (set -C; cat "$work/ref/bits.csv" > "$trace")
+fi
