@@ -57,3 +57,52 @@ checks all 14 canonical lowercase files, fits the record transform again,
 replays the least expensive build per reader and compares every byte.
 Research outputs are temporary and carry no deployment cost. The decoder
 requires the Linux x86-64 syscall ABI and enough RAM for its model tables.
+
+## Calgary results
+
+All 12 selected executables reproduced the complete 3,141,622-byte
+concatenation. Three builds per reader yielded 36 prices and 24 distinct
+image hashes. The 627,608-byte winner uses the existing dual failure-history
+model, the level-three record transform and GCC 14.2 link-time optimization.
+The same model previously occupied 627,640 bytes. The 32-byte saving is
+entirely in the reader. The runner also reproduced the previous image hash.
+
+| Reader | Payload | Everything else | ELF bytes | Decode CPU seconds |
+|---|---:|---:|---:|---:|
+| Switch | 623,068 | 9,268 | 632,336 | 130.31 |
+| Failure history | 622,627 | 9,620 | 632,247 | 158.56 |
+| Persistent | 622,017 | 10,436 | 632,453 | 146.30 |
+| Suffix | 621,943 | 10,564 | 632,507 | 161.86 |
+| Champion-inspired | 621,606 | 10,852 | 632,458 | 186.27 |
+| Recursive | 623,031 | 10,260 | 633,291 | 164.47 |
+| Derived | 622,971 | 11,524 | 634,495 | 143.48 |
+| Records + switch | 616,519 | 11,220 | 627,739 | 132.87 |
+| Records + failure history | 616,052 | 11,556 | **627,608** | 135.78 |
+| Records + persistent | 615,402 | 12,372 | 627,774 | 169.29 |
+| Records + suffix | 615,325 | 12,500 | 627,825 | 163.04 |
+| Records + champion-inspired | **615,061** | 12,788 | 627,849 | 170.85 |
+
+Payload includes 107 guidance bytes and the terminated stream. The second
+cost column includes ELF metadata, code, constants, padding and the 332-byte
+inverse program where applicable. The champion-inspired stream saves 991
+bytes over the winner, but the other costs rise by 1,232 bytes.
+
+The installed-reader archive comparison includes 143 directory bytes,
+48 header bytes, 40 frame bytes and the complete native packet. Switch,
+recursive and derived archives cost 623,315, 623,278 and 623,218 bytes.
+Both new archives passed named extraction with direct comparison of all
+14 files, taking 123.26 and 107.91 CPU seconds respectively. The reader
+and Python runtime are installed separately. The native helper used here
+was 142,136 bytes. Neither archive is a self-extracting score.
+
+The successful staged benchmark charges 2,823.65 CPU seconds, including
+166.16 for a reused records fit from the structured study. We regenerated
+the record ordering, compared its bytes and inverse plan, reused the
+matching switch fit and regenerated the four correction streams. The flat
+fit was fresh and matched the packet used for concurrent recoding. Linking
+cost 32.39 CPU seconds, executable replay 1,863.08, native packet and
+directory verification 342.34, and price certification 2.42. Single runs
+under different loads do not establish relative speed. The receipt totals
+successful benchmark phases once. Retries after memory exhaustion, exploratory
+builds, repeated tests, CI and orchestration outside those phases were not
+metered as part of that total.

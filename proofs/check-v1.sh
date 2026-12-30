@@ -107,3 +107,4 @@ PY
   lean --run proofs/Trace.lean "$build/input" "$build/trace"
   echo "ffecab4e819cc1653a4c4cf22c46673d13623b88e226cbc6fedf593b78db45f2  $build/trace" | sha256sum -c -
 fi
+python3 -c 'import json; from optimization.portfolio import check_lean; check_lean(json.load(open("evidence/portfolio.json"))["rows"])'

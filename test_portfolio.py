@@ -36,3 +36,25 @@ class Portfolio(unittest.TestCase):
     @unittest.skipUnless(shutil.which('lean'),'requires Lean 4.19')
     def test_prices(self):
         p.check_lean(self.sample())
+
+class CalgaryReceipt(unittest.TestCase):
+    def test_manifest_and_prices(self):
+        import json
+        receipt=json.loads((p.ROOT/'evidence/portfolio.json').read_text())
+        manifest=(p.ROOT/'research/calgary.sha256').read_text().splitlines()
+        self.assertEqual(sorted(manifest),sorted(x['sha256']+'  '+x['name']
+                                                for x in receipt['files']))
+        self.assertEqual(sum(x['bytes'] for x in receipt['files']),3141622)
+        rows=receipt['rows']
+        p.certificate(rows)
+        best=min(rows,key=lambda r:r['total'])
+        self.assertEqual((best['name'],best['sha256']),
+                         (receipt['winner'],receipt['winning_sha256']))
+        for row in rows:
+            self.assertEqual(row['reader']+row['payload'],row['total'])
+            self.assertEqual(row['guidance']+row['stream'],row['payload'])
+        for a in receipt['archive']:
+            self.assertEqual(a['directory']+a['header']+a['frame']+a['packet_bytes'],
+                             a['archive_bytes'])
+        self.assertAlmostEqual(sum(v for k,v in receipt['cpu_seconds'].items() if k!='total'),
+                               receipt['cpu_seconds']['total'])
