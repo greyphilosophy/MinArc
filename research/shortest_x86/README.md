@@ -71,3 +71,83 @@ Coverage of the x86 grammar and interpreter correctness are tested in
 Python and are outside the Lean proof. Enumeration grows exponentially.
 Use tiny inputs. Large inputs are suitable only for testing bounds or
 individual witnesses. The code is original under MinArc's MIT license.
+
+## Standalone DEFLATE baseline
+
+The second experiment compares complete Linux x86-64 executables.
+It does not add a free decompression instruction to tiny64-v1.
+The search is over compiled templates, separate from exhaustive tiny64
+search. Source files here are original MIT code following
+[RFC 1951](https://www.rfc-editor.org/rfc/rfc1951).
+
+```sh
+python3 standalone.py original restore
+./restore > recovered
+cmp original recovered
+# Or embed an existing single raw DEFLATE stream, without recompressing it.
+python3 standalone.py --raw stream.deflate inflate
+./inflate > out
+```
+
+Build on Linux x86-64 with Python 3.11+, GCC supporting -Oz, GNU ld and
+objcopy. Ordinary compression uses Python zlib level 9, one stream and
+no preset dictionary. The generated ELF only needs the Linux kernel.
+The entry point writes bytes to stdout and exits. Output names and file
+boundaries are external. The raw mode expects exactly one stream with
+no zlib/gzip container or trailing bytes. Invalid streams may produce a
+partial output before the reader exits with an error. Raw DEFLATE has no
+checksum. Use trusted inputs and check the result, since output size is
+not capped by the reader.
+
+The compiler produces a fixed freestanding decoder. The builder packages
+its machine code, constant tables and input together. Stored blocks,
+canonical fixed and dynamic Huffman codes, bit extraction, overlaps and
+the rolling 32 KiB history are implemented in inflate.c. The program
+does not need the source, a loader library, zlib or an input file.
+The only syscalls are write and exit. The builder compares the literal
+writer and DEFLATE executable, plus a repeating seed of up to 256 bytes
+when applicable. The smallest complete executable wins. The literal
+wins ties. The raw option bypasses selection. As with any executable,
+only run files built from trusted code.
+
+### Verification and measurement
+
+```sh
+python3 -m unittest
+build=$(mktemp -d)
+lean -o "$build/Bounds.olean" Bounds.lean
+LEAN_PATH="$build" lean -DwarningAsError=true Standalone.lean
+python3 bench_deflate.py /path/to/calgary
+```
+
+Standalone.lean proves the price ceiling for this selector assuming
+correct candidates. The machine code is tested empirically. Tests include
+the maximum distance and match length, an empty distance alphabet,
+multiple blocks, repeated copies, invalid and truncated input.
+The proof does not cover ELF execution or all possible compressed streams.
+
+[Measurements](deflate.jsonl) record 20 inputs. Each selected executable
+and each forced DEFLATE executable ran in an empty working directory
+apart from the executable, with an empty environment, and recovered the
+input exactly. The first five cases are development examples. The 14
+manifest-verified Calgary files and their concatenation are comparisons.
+Treat the solid run separately from individual runs.
+
+| Input | Raw DEFLATE | DEFLATE ELF | Selected ELF |
+|---|---:|---:|---:|
+| Counting 0 to 31 | 34 | 1,821 | 273 |
+| AB repeated 16 times | 6 | 1,793 | 273 |
+| hello world plus newline, 32 times | 19 | 1,806 | 346 |
+| Calgary concatenated | 1,020,745 | 1,022,532 | 1,022,532 |
+
+The measured GCC 14 build costs 176 ELF bytes, 1,603 decoder and table
+bytes and 8 bytes of stream length. The 14 separate executables total
+1,042,769 bytes. The solid input is one 3,141,622-byte string in manifest
+order. It has no directory and does not qualify as a Calgary submission.
+
+The one-time build of all three templates took 0.201 CPU seconds.
+Selection and encoding for the solid run used 0.393 CPU seconds and
+recovery used 0.077 CPU seconds. The harness measures encoding in memory
+including zlib replay, then times execution and output capture separately.
+Peak memory fields are cumulative process high-water marks through each
+stage, not incremental allocation. Timing and code sizes vary by system.
