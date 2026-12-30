@@ -7,6 +7,88 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Integrated Calgary recipes
+
+[The integrated search](fusion.py) runs inside the Round 10 x86-64 reader.
+It retains the teacher, 18-bank residual mixer, PPM, numeric stream,
+Hamming patch model, prefix packer and winning layout flags. The old
+program is the control. The [nine measured programs](fusion.json) cover
+the explicit ablations below. Other mask combinations remain open.
+
+| Main mask | Page variant | Main | Page | Packed prefix | Complete ELF |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 497,190 | 18,275 | 12,968 | **573,614** |
+| 0 | 1 | 497,190 | 18,276 | 12,981 | 573,628 |
+| 1 | 0 | 497,181 | 18,275 | 13,305 | 573,942 |
+| 18 | 0 | 497,124 | 18,275 | 13,415 | 573,995 |
+| 20 | 0 | 497,166 | 18,275 | 13,447 | 574,069 |
+| 22 | 0 | 497,104 | 18,275 | 13,485 | 574,045 |
+| 30 | 0 | 497,153 | 18,275 | 13,503 | 574,112 |
+| 31 | 0 | 497,144 | 18,275 | 13,602 | 574,202 |
+| 31 | 1 | 497,144 | 18,276 | 13,608 | 574,209 |
+
+Every total includes the other 37,783 geo bytes, 5,702 side bytes and
+1,696 bootstrap bytes. The packed prefix includes the 4,800 raw seismic
+header bytes. All model choices are compiled into the priced binary.
+The trace and forecast cache are host-only. No external inputs are needed
+by the emitted ELF.
+
+[Shared predictor code](fusion.h) uses these mask values.
+
+* 1 regenerates 20 bits for each of 241 news markers and 128 bits from
+  the repeated obj2 resource header. The dictionary escape distinguishes
+  two shell lines. Remaining decimal digits are still coded. Both models
+  learn the implied bits, while the arithmetic interval is left alone.
+  The host rejects a wrong implication or count. This saves nine main
+  bytes alone, despite removing 4,948 arithmetic decisions.
+* 2 adds hashed word-prefix and previous-word bit counts over the
+  teacher's transformed text. 4 adds lane and stride contexts for the
+  two object files. The prediction path switches at file boundaries.
+* 16 adds per-file, per-bit mixer rows alongside the shared correction
+  on the existing Expert forecast. 8 adds a per-weight cumulative
+  squared-gradient term to the learning rule. Comparing 22 with 30,
+  this update increased the stream by 49 bytes.
+* Page variant 1 replaces one distant-row context with a local combination
+  of the left and previous-row strips. It retains the existing patch votes.
+
+The [Lean model](Fusion.lean) proves reconstruction and final state equality
+for a conforming omission trace, normalized interval bypass, causal header
+access, context bounds and a minimum over the measured menu. Extending an
+earlier lower bound requires its original assumptions. The proof takes
+native prices as inputs. It does not certify compiler semantics or global
+optimality. Every recoded stream is checked with an independent interval
+decoder. The winning and fully enabled ELFs each reproduced all 3,141,622
+bytes of the manifest concatenation exactly.
+
+| Phase | CPU seconds |
+|---|---:|
+| Source capture and verification | 1,721.868 |
+| Page encode and decode | 504.144 |
+| Search including control, build and packing | 836.590 |
+| Winning ELF replay | 3,518.146 |
+| Fully enabled ELF replay | 3,166.156 |
+| Lean certificate | 8.387 |
+| **Measured benchmark total** | **9,755.291** |
+
+Phases overlapped on a loaded host. Timings are individual observations.
+The total sums top-level CPU costs once, including child processes. It
+excludes development, tests and an abandoned attempt to capture the trace
+from an instrumented incumbent that reached 1,200 seconds of wall time.
+Its CPU cost was not recorded. The completed capture uses the pinned
+cc580 source and matches the exact Round 10 signal digest.
+
+Run the saved certificate or rebuild in a new directory using the same
+GCC 14.2.0, binutils 2.44, Lean 4.19.0 and pyppmd environment as Round 10.
+
+```sh
+python3 fusion.py
+python3 -m unittest test_fusion test_recipes
+python3 fusion.py --run /tmp/fusion-work /path/to/calgary /path/to/cc580.zip /path/to/round10.run
+```
+
+The work directory retains fusion.json and trial/elf0 through trial/elf8.
+Use the receipt's zero-based index to locate the winner.
+
 ## Independent semantic recipes
 
 [recipes.py](recipes.py) adds a second search that can change the bytes fed

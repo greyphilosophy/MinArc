@@ -113,7 +113,13 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
         Word c=three>>6,d=four>>6;
         keys[20]=five;
         keys[21]=six;
+#ifdef FUSION_SPATIAL
+        // Combine patches with the aligned left, upper and upper-left
+        // bytes on the oriented page. Every bit is already decoded.
+        keys[22]=(left&255)|((up>>8)<<8)|((window(stride)>>8)<<16);
+#else
         keys[22]=window(8*stride-8);
+#endif
         keys[23]=window(12*stride-8);
         keys[24]=(a&31)|((b&31)<<5)|((c&31)<<10)|((d&31)<<15);
         keys[25]=up^(two<<1)^(three<<2)^(four<<3);
