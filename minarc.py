@@ -346,6 +346,8 @@ def main():
         discovery=abstract.add_mutually_exclusive_group()
         discovery.add_argument("--functions",action="store_true",help="synthesize reversible prediction functions")
         discovery.add_argument("--discover",action="store_true",help="infer a vocabulary from raw input")
+        abstract.add_argument("--function-depth",type=int,metavar="1..32",
+                              help="maximum recursive function layers (default 8)")
         abstract.set_defaults(threads=1)
         audit=commands.add_parser("insufficiency",help="audit five finite Calgary restrictions")
         audit.add_argument("folder",type=Path)
@@ -363,6 +365,8 @@ def main():
             p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
             if not SLIM:
                 choices=p.add_mutually_exclusive_group()
+                p.add_argument("--function-depth",type=int,metavar="1..32",
+                               help="maximum recursive function layers (default 8)")
                 choices.add_argument("--functions",action="store_true",help="compare synthesized MAB1 predictors")
                 choices.add_argument("--discover",action="store_true",help="compare inferred MAB1 vocabularies")
                 choices.add_argument("--abstract",type=Path,metavar="PLAN.json",
@@ -397,6 +401,9 @@ def main():
         p.add_argument("--cache",type=Path)
         p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
     args=parser.parse_args()
+    if getattr(args,"function_depth",None) is not None:
+        check(args.functions and 1<=args.function_depth<=32,
+              "--function-depth requires --functions and a depth of 1..32")
     if args.mode=="sfx":
         from optimization.sfx import build
         regions=None
@@ -450,7 +457,7 @@ def main():
             from optimization import abstraction
             if args.functions:
                 from optimization import functions
-                blob,abstraction_report=functions.discover(src.read_bytes(),temp)
+                blob,abstraction_report=functions.discover(src.read_bytes(),temp,args.function_depth or functions.DEFAULT_DEPTH)
             elif args.discover:
                 blob,abstraction_report=abstraction.discover(src.read_bytes(),temp)
             else:
@@ -477,7 +484,7 @@ def main():
                 from optimization import abstraction
                 if args.functions:
                     from optimization import functions
-                    blob,abstraction_report=functions.discover(src.read_bytes(),temp)
+                    blob,abstraction_report=functions.discover(src.read_bytes(),temp,args.function_depth or functions.DEFAULT_DEPTH)
                 elif args.discover:
                     blob,abstraction_report=abstraction.discover(src.read_bytes(),temp)
                 else:

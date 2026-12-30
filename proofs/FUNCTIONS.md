@@ -1,5 +1,7 @@
 # Higher-order predictor discovery in MAB1
 
+The current [recursive search](RECURSIVE_FUNCTIONS.md) extends this two-layer baseline to a configurable 32 layers.
+
 The new search is opt-in. It uses NumPy on the encoder, the existing
 OCM1 binary when built, and Lean 4.19.0. Run only on trusted inputs.
 

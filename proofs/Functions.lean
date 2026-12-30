@@ -128,7 +128,7 @@ def decode (data : ByteArray) : Option ByteArray := do
     guard (pos < data.size)
     let n := data[pos]!.toNat
     pos := pos+1
-    guard (1 ≤ n && n ≤ 2 && pos+n*5 ≤ data.size)
+    guard (1 ≤ n && n ≤ 32 && pos+n*5 ≤ data.size)
     let mut program := identity
     for _ in [:n] do
       let tag := data[pos]!.toNat
