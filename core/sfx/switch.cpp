@@ -53,6 +53,9 @@ struct AC {
 #include "../outcome/main.cpp"
 #undef abs
 
+#ifdef LEVEL
+#include "restore.h"
+#endif
 static array<B,pad+LENGTH> output;
 extern "C" __attribute__((noreturn,force_align_arg_pointer)) void start(){
     initialize();
@@ -69,7 +72,11 @@ extern "C" __attribute__((noreturn,force_align_arg_pointer)) void start(){
     AC ac{{stream,U(uintptr_t(packet_end)-uintptr_t(stream))},0,0,0};
     process<true>(output,ac);
     reader.finish(ac);
+#ifdef LEVEL
+    restore(output.data()+pad);
+#else
     emit_bytes(output.data()+pad);
+#endif
 }
 
 // Freestanding GCC may lower copies and zero initialization to library calls.

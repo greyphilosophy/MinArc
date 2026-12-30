@@ -128,13 +128,14 @@ def candidates(data, work, outcomes):
                 yield 'compactSwitch', *compact_switch(packet, n)
 
 
-def statement(n, rows, index):
+def statement(n, rows, index, structured=False):
+    check = 'checkStructured' if structured else 'check'
     entries = ', '.join(f'⟨.{r["name"]}, {r["reader"]}, {r["payload"]}⟩' for r in rows)
-    return (f'example : MinArc.SFX.check {n} [{entries}] {index} '
+    return (f'example : MinArc.SFX.{check} {n} [{entries}] {index} '
             f'{rows[index]["bytes"]} = true := by decide')
 
 
-def build(src, target, work, outcomes, verify=False, lean=False):
+def build(src, target, work, outcomes, verify=False, lean=False, regions=None):
     if platform.system() != 'Linux' or platform.machine() != 'x86_64':
         raise ValueError('sfx requires Linux x86-64')
     if not verify and os.path.lexists(target):
@@ -147,26 +148,38 @@ def build(src, target, work, outcomes, verify=False, lean=False):
         raise ValueError('expected a runnable regular file')
     image, best = work/'image', work/'best'
     rows = []
-    for name, payload, flags in candidates(data, work, outcomes):
-        (work/'payload').write_bytes(payload)
-        if flags is None:
-            native(work)
-        else:
-            tiny(work, len(data), flags)
+    profile = 'linux-x86_64-static-v2'
+    if regions is not None:
+        from . import structured
+        structured.split(data, regions)
+        profile = 'linux-x86_64-structured-v3'
+
+    def trial(name, costs):
         image.chmod(0o700)
         before, charged = time.monotonic(), cpu()
         if tool(work, './image', data=b'') != data:
             raise ValueError(f'{name} failed exact recovery')
         elapsed, decode_cpu = time.monotonic()-before, cpu()-charged
         size = image.stat().st_size
-        rows.append(dict(name=name, bytes=size, reader=size-len(payload),
-                         payload=len(payload), sha256=sha(image.read_bytes()),
+        rows.append(dict(name=name, bytes=size, reader=size-costs["payload"], **costs,
+                         sha256=sha(image.read_bytes()),
                          decode_wall_s=round(elapsed,6), decode_cpu_s=round(decode_cpu,6)))
         if choose([r['bytes'] for r in rows]) == len(rows)-1:
             image.replace(best)
+
+    for name, payload, flags in candidates(data, work, outcomes):
+        (work/'payload').write_bytes(payload)
+        if flags is None:
+            native(work)
+        else:
+            tiny(work, len(data), flags)
+        trial(name, dict(payload=len(payload)))
+    if regions is not None:
+        for name, costs in structured.variants(data, regions, work, outcomes):
+            trial(name, costs)
     i = choose([r['bytes'] for r in rows])
     winner = rows[i]
-    claim = statement(len(data), rows, i)
+    claim = statement(len(data), rows, i, regions is not None)
     if lean:
         source = (ROOT/'proofs/SFX.lean').read_text()+'\n'+claim+'\n'
         tool(ROOT, 'lean', '-DwarningAsError=true', '--stdin', data=source.encode())
@@ -175,7 +188,7 @@ def build(src, target, work, outcomes, verify=False, lean=False):
             raise ValueError('executable differs from rebuilt minimum')
     else:
         os.link(best, target)
-    return dict(profile='linux-x86_64-static-v2', input_bytes=len(data), input_sha256=sha(data),
+    return dict(profile=profile, **({} if regions is None else dict(regions=regions)), input_bytes=len(data), input_sha256=sha(data),
                 output_bytes=winner['bytes'], output_sha256=winner['sha256'], winner=winner['name'],
                 candidates=rows, lean_checked=lean, claim=claim, verified_existing=verify,
                 wall_s=round(time.monotonic()-start,6), cpu_s=round(cpu()-initial,6),
