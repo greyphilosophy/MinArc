@@ -1,0 +1,12 @@
+{
+  "declare": [
+    {"name": "double", "body": ["dup", "add"]},
+    {"name": "prefixThen", "params": [["x", "byte"], ["f", "block"]],
+     "body": [["byte", "$x"], ["call", "$f"]]}
+  ],
+  "main": [
+    ["apply", "prefixThen", 1, "double"],
+    ["apply", "prefixThen", 2, "double"],
+    ["apply", "prefixThen", 1, "double"]
+  ]
+}
