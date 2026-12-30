@@ -70,7 +70,12 @@ static Offer choose(const Bytes &raw,U width){
             for(auto &t:search->finalists)
                 best.consider(0,calibration::discoveryMode,n,t.packet());
 #ifndef FIT_CAPTURE
-            if(fit)optimizeStreams(best,events);
+            if(fit){
+                calibration::gradient::optimize(events,[&](Bytes packet){
+                    best.consider(0,calibration::gradient::mode,n,move(packet));
+                });
+                optimizeStreams(best,events);
+            }
 #endif
             if(compete){
                 auto alt=predictAll(v);
@@ -113,7 +118,7 @@ static void encode(const Bytes &src){
 
 static Bytes getGroup(istream &in,U n,U w){
     U route=in.get(),mode=in.get(),length=rd(in),size=rd(in);
-    require(in && route<=7 && mode<=calibration::fittedMode && size && size<=n);
+    require(in && route<=7 && mode<=calibration::gradient::mode && size && size<=n);
     require(length && length<=2*n && (route==7 || length>=n));
     if(route!=4 && route!=5 && route!=7)require(length==n);
     Bytes buf(size);require(bool(in.read((char*)buf.data(),size)));
