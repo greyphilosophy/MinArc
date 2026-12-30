@@ -10,6 +10,10 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
+[Insufficiency certificates](proofs/INSUFFICIENCY.md) adds a General audit
+that tests five restrictions against exact Calgary reconstructions and the
+pinned 511909 reference.
+
 [Set relationships and certificates](proofs/SETS.md) adds `--sets` to General.
 It checks a minimum-cost partition of raw bytes and eligible prediction guidance.
 A winning set member requires MNS1.

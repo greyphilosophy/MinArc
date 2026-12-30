@@ -1,0 +1,166 @@
+{
+  "scope": "Calgary 14 / installed OCSW / finite INS1 controls",
+  "target_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "verified_files": 14,
+  "prices": {
+    "A": {
+      "total": 623316,
+      "native": 623084,
+      "frames": 1,
+      "overhead": 232,
+      "sha256": "51f8edc785625418a6fc50cf5dacc2c73af4d2712b5f6d72871b30f18e699817",
+      "encode_cpu_s": 107.379,
+      "decode_cpu_s": 134.8121
+    },
+    "R": {
+      "total": 622936,
+      "native": 622701,
+      "frames": 1,
+      "overhead": 235,
+      "sha256": "fccedf6925e523a8dc5aa4f73372be55cef31116d1dc53172d0c342c9b422d85",
+      "encode_cpu_s": 110.2761,
+      "decode_cpu_s": 136.4506
+    },
+    "O": {
+      "total": 620376,
+      "native": 620144,
+      "frames": 1,
+      "overhead": 232,
+      "sha256": "578845ea0592eb14e84e769a22bf878027c8bd69cfe468c2d943e72ebcf4d60e",
+      "encode_cpu_s": 146.865,
+      "decode_cpu_s": 140.9167
+    },
+    "OR": {
+      "total": 620140,
+      "native": 619905,
+      "frames": 1,
+      "overhead": 235,
+      "sha256": "c1961c032e9285fe385fa8c2405d2dea935f14cc45635429f00f00646367b230",
+      "encode_cpu_s": 150.2994,
+      "decode_cpu_s": 119.3668
+    },
+    "cold": {
+      "total": 640005,
+      "native": 639253,
+      "frames": 14,
+      "overhead": 752,
+      "sha256": "d21fbb34c51fb4009d26eef435623275b14234727e6369f4514e82225651b107"
+    }
+  },
+  "primitive": {
+    "controls": [
+      623316
+    ],
+    "candidate": 622936,
+    "saving": 380,
+    "verdict": "strict improvement"
+  },
+  "order": {
+    "controls": [
+      623316
+    ],
+    "candidate": 620376,
+    "saving": 2940,
+    "verdict": "strict improvement"
+  },
+  "composition": {
+    "controls": [
+      623316,
+      622936,
+      620376
+    ],
+    "candidate": 620140,
+    "saving": 236,
+    "verdict": "strict improvement"
+  },
+  "sharing": {
+    "controls": [
+      640005
+    ],
+    "candidate": 623316,
+    "saving": 16689,
+    "verdict": "strict improvement"
+  },
+  "native_sharing": {
+    "controls": [
+      639253
+    ],
+    "candidate": 623084,
+    "saving": 16169,
+    "verdict": "strict improvement"
+  },
+  "guidance": {
+    "original": 96,
+    "fixed_bytes": 622988,
+    "cuts": [
+      60,
+      68,
+      96
+    ],
+    "recursion": {
+      "controls": [
+        77,
+        78,
+        76,
+        75,
+        75,
+        75,
+        74,
+        73,
+        78
+      ],
+      "candidate": 72,
+      "saving": 1,
+      "verdict": "strict improvement"
+    },
+    "description": {
+      "controls": [
+        72
+      ],
+      "candidate": 70,
+      "saving": 2,
+      "verdict": "strict improvement"
+    },
+    "body_bits": 542,
+    "expanded_sha256": "3159806822c8fee8addac39e74af80a0f58818f8442a6e9f4550ff6b0676b1dc",
+    "compact_hex": "4a013b97b76ff8d54d730fb9d4d02c2fc2781fd7f078e1962bb9c2d0a5f9f701437cf05b950e6920b7c7fffbfb7ffe23ff2e00709434832260701fa1450edef7bf3c0100f023"
+  },
+  "champion": {
+    "bytes": 511909,
+    "sha256": "341b193bb986db06e0fdd78001362c09d5511cc7a1aee378f8907e9d937c7b02",
+    "verification": "archive identity only",
+    "fixed_bytes_above_champion": 111079,
+    "portable_reference_prices": [
+      634064,
+      631032,
+      630769
+    ],
+    "conditional_portable_gap": 118860
+  },
+  "portable": {
+    "O": {
+      "layout": "O",
+      "archive_bytes": 631136,
+      "sha256": "ba87aa1c8a487088622fad5890d6e80f2bcc446d0d876dc59cd9478b846973e8",
+      "exact_files": 14,
+      "reader_sha256": "231f188b7630aa94ce29b3eb89fadc53cb4b424c6340f478da4c578f1a112194",
+      "components": {
+        "c.C": 29353,
+        "r": 41,
+        "d": 620376
+      }
+    },
+    "OR": {
+      "layout": "OR",
+      "archive_bytes": 630995,
+      "sha256": "6da48097692af1e55fdf46d7f8a285d9f8225f64dfba3f28ad50a149aa7dfd27",
+      "exact_files": 14,
+      "reader_sha256": "231f188b7630aa94ce29b3eb89fadc53cb4b424c6340f478da4c578f1a112194",
+      "components": {
+        "c.C": 29353,
+        "r": 41,
+        "d": 620140
+      }
+    }
+  }
+}

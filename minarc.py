@@ -325,6 +325,11 @@ def main():
     parser=argparse.ArgumentParser(description=f"MinArc {EDITION} • local, trusted files")
     parser.add_argument("--version",action="version",version=f"MinArc {EDITION} 1.0-rc1")
     commands=parser.add_subparsers(dest="mode",required=True)
+    if not SLIM:
+        audit=commands.add_parser("insufficiency",help="audit five finite Calgary restrictions")
+        audit.add_argument("folder",type=Path)
+        audit.add_argument("champion",type=Path)
+        audit.add_argument("--keep",type=Path,help="retain raw controls in a new directory")
     for name in ("compress","decompress","test"):
         p=commands.add_parser(name)
         p.add_argument("source",type=Path)
@@ -363,6 +368,9 @@ def main():
         p.add_argument("--cache",type=Path)
         p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
     args=parser.parse_args()
+    if args.mode=="insufficiency":
+        from optimization.insufficiency import main as audit_main
+        return audit_main(args.folder,args.champion,args.keep)
     if getattr(args,"frontier_limit",None) is not None:
         check(args.frontier is not None and args.frontier_limit>=0,
               "--frontier-limit needs --frontier and a nonnegative value")
