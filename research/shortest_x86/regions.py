@@ -48,6 +48,11 @@ def prepare(w, archive, calgary, trace):
 
 
 def flags(setting):
+    if setting == 'multi':
+        return flags('wide') + ['-DMINARC_MULTISCALE']
+    if len(setting) == 4 and setting[0] == 'compose':
+        _, segment, direct, embed = setting
+        return flags((1, 28, 1)) + [f'-DSEGMENT={segment}', f'-DDIRECT={direct}', f'-DEMBED={embed}']
     if setting == 'wide':
         return ['-DPICTURE', '-DMINARC_WIDE_RASTER']
     if setting == 'pic':

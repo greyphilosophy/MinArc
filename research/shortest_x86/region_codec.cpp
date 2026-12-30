@@ -6,7 +6,11 @@
 #endif
 #include "../../core/sfx/raster.h"
 #else
+#ifdef SEGMENT
+#include "composition.h"
+#else
 #include "numeric.h"
+#endif
 #endif
 static unsigned char buf[513216], stream[1048576];
 int main(){

@@ -9,7 +9,12 @@ constexpr int Radius=3840, Banks=1025, Gain=13;
 #else
 constexpr int Radius=2048, Banks=34, Gain=14;
 #endif
-static int weights[Banks][12];
+#ifdef MINARC_MULTISCALE
+constexpr int Features=20;
+#else
+constexpr int Features=12;
+#endif
+static int weights[Banks][Features];
 static int odds[256],probability[2*Radius+1];
 
 static void run(Byte *data,Word n,Word width,const Byte *packet){
@@ -40,20 +45,31 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
         };
         Word left=window(0),up=window(stride-8),two=window(2*stride-8);
         Word a=up>>6,b=two>>6;
+#ifdef MINARC_MULTISCALE
+        Word three=window(3*stride-8),four=window(4*stride-8);
+        Word eight=window(8*stride-8);
+#endif
         Word keys[]={left,up,two, (left&7)+(a&31)*8,
             (left&31)+(a&127)*32, (left&127)+(a&511)*128,
             (left&7)+(a&31)*8+(b&31)*256,
             (left&15)+(a&127)*16+(b&127)*2048,
             (left&3)+((a>>1)&7)*4+((b>>1)&7)*32,
-            (up^two), (left&255)*65536u+up, (two<<16)+up};
-        Byte *rows[12];
-        int x[12],sum=0;
+            (up^two), (left&255)*65536u+up, (two<<16)+up,
+#ifdef MINARC_MULTISCALE
+            three, four, eight, (up^four), (up<<16)+three,
+            (a&31)+((b&31)<<5)+(((three>>6)&31)<<10),
+            (left&15)+((up&255)<<4)+((two&255)<<12),
+            (left&15)+((up>>8)<<4)+((two>>8)<<12)
+#endif
+        };
+        Byte *rows[Features];
+        int x[Features],sum=0;
 #ifdef MINARC_WIDE_RASTER
         int *local=weights[1+(keys[4]&1023)];
 #else
         int *local=weights[1+(keys[3]&31)];
 #endif
-        for(Word j=0;j<12;j++){
+        for(Word j=0;j<Features;j++){
             Word key=(keys[j]+j*0x9e3779b9u)*0x85ebca6bu;
             Byte *r=rows[j]=table[key>>11];
             x[j]=odds[r[1]]-odds[r[0]];
@@ -78,7 +94,7 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
             low<<=8;
             high=high*256+255;
         }
-        for(int j=0;j<12;j++){
+        for(int j=0;j<Features;j++){
             int d=((bit*65536-p)*x[j]+(1<<(Gain-1)))>>Gain;
             for(int* w:{weights[0],local}){
                 int u=w[j]+d;

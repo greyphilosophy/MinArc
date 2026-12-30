@@ -98,10 +98,14 @@ static U word(int v) {
     }
     return ((U)(v<0)<<31)|(exp<<24)|m;
 }
-// The rank grid becomes four times coarser at each large exponent.
+// Keep the old factor-four forecast transform for previously priced readers.
+// Composition selects the monotone base-16 map used in Regions.grid.
+#ifndef GEO_STEP
+#define GEO_STEP 4
+#endif
 static int physical(int v) {
     int x=absval(v),factor=1;
-    if(x>=16384){factor=4;x-=12288;while(x>=65536){factor*=4;x-=61440;}}
+    if(x>=16384){factor=4;x-=12288;while(x>=65536){factor*=GEO_STEP;x-=61440;}}
     return (v<0?-x:x)*factor;
 }
 static int quantize(int v) {
@@ -109,32 +113,33 @@ static int quantize(int v) {
     if(x>=16384){
         offset=12288;
         x/=4;
-        while(x>=65536){x/=4;offset+=61440;}
+        while(x>=65536){x/=GEO_STEP;offset+=61440;}
     }
     return v<0?-(x+offset):x+offset;
 }
 constexpr int K=ORDER;
 struct Predictor {
     double a[K],hist[K],P[K][K];
-    double predict(){
+    double predict(int order=K){
         double y=0;
-        for(int i=0;i<K;i++)y+=a[i]*hist[i];
+        for(int i=0;i<order;i++)y+=a[i]*hist[i];
         return y;
     }
-    void train(double value,double prediction){
-        double q[K]={},d=.995;
-        for(int i=0;i<K;i++){
-            for(int j=0;j<K;j++)q[i]+=P[i][j]*hist[j];
+    void train(double value,double prediction,int order=K,double decay=.995){
+        double q[K]={},d=decay;
+        for(int i=0;i<order;i++){
+            for(int j=0;j<order;j++)q[i]+=P[i][j]*hist[j];
             d+=hist[i]*q[i];
         }
-        for(int i=K-1;i>=0;--i){
+        for(int i=order-1;i>=0;--i){
             double g=q[i]/d;
             a[i]+=g*(value-prediction);
-            for(int j=0;j<K;j++)P[i][j]=(P[i][j]-g*q[j])/.995;
+            for(int j=0;j<order;j++)P[i][j]=(P[i][j]-g*q[j])/decay;
             hist[i]=i?hist[i-1]:value;
         }
     }
 };
+#ifndef SEGMENT
 static void run(B *output,const B *packet){
     Coder ac{};
 #ifndef ENCODE_REGION
@@ -185,4 +190,5 @@ static void run(B *output,const B *packet){
     }
     ac.finish();
 }
+#endif
 }

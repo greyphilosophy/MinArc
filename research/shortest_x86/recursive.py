@@ -196,14 +196,20 @@ def build(w, src, mode, packet, adapter=None):
     return blob, dict(mode=mode, **shape, build=elapsed(t))
 
 
-def wrap(w, blob, n, depth, normalize=None):
+def wrap(w, blob, n, depth, normalize=None, *, mixed=False, extra=0):
     t = clock()
     tool = s.backend().tool
     front = blob[:-n]
     defs = ['-DLENGTH=' + str(len(front)), '-DDEPTH=' + str(depth)]
+    if mixed:
+        defs.extend(['-DMIX_PREFIX', '-ffp-contract=off'])
+    if extra:
+        if not 0 < extra < len(front) - 4:
+            raise ValueError('invalid prefix extension')
+        defs.append(f'-DFILTER_SIZE={len(front)-extra}')
     tool(w, 'gcc', '-O3', '-DHOST', *defs, HERE / 'prefix.c', '-o', 'compress')
     if normalize:
-        front = normalize(front)
+        front = normalize(front[:-extra]) + front[-extra:] if extra else normalize(front)
         defs.append('-DNORMALIZE')
     packed = tool(w, './compress', data=front)
     (w / 'payload').write_bytes(packed + blob[-n:])

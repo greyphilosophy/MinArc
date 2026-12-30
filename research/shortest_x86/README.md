@@ -7,6 +7,135 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Joint numerical, spatial and reader search
+
+[composition.py](composition.py) adds 32 complete x86-64 programs to the
+earlier searches below. Use the same pinned 2010 source archive and
+Calgary manifest on Linux x86-64. Run in an isolated environment because
+the benchmark builds external code and executes generated ELFs. Give
+the output a fresh filename.
+
+```sh
+python3 composition.py bench /path/to/cc580.zip /path/to/calgary --output restore > run.json
+python3 composition.py check run.json
+python3 composition.py check composition.json
+python3 -m unittest -v test_composition test_regions test_recursive test_joint test_grammar
+```
+
+Pass `--trace /path/to/bits` to reuse a previously captured decision
+stream. The builder checks its hash and interval-decodes the retained
+stream. It checks the ten specialist streams by round trip and checks
+each bootstrap against its whole inner ELF before selecting by length.
+The output is the concatenation in sorted filename order. Checking a
+receipt offline regenerates the Lean price proof and checks the recorded
+winner, output digest and timing arithmetic. Only a benchmark executes
+the program. The experiment fails closed if the new rows cannot match
+or improve the pinned previous minimum.
+
+### Grammar
+
+The [Mills entry](https://mattmahoney.net/dc/calgary.html) informed
+the numerical segment preset and executable history masks. The program
+builds from MinArc code, the pinned 2010 archive and the Calgary data.
+It needs no Mills executable, training file or external tables at replay.
+The new grammar uses the region search's main arithmetic stream, side
+information and normalized branch targets. Each bit below selects a
+different part of the program. All 32 combinations were measured.
+
+| Index bit | Clear | Set |
+|---|---|---|
+| 4 | 12 raster contexts | 20 contexts spanning up to eight prior rows |
+| 3 | Order 16 and decay 0.995 per record | 35 segments with local orders and decay |
+| 2 | Binary residual rANS | Direct 28-bit rANS over physical cells |
+| 1 | Code header deltas in the numerical stream | Transpose them and pack with the decoder |
+| 0 | Three-context integer prefix coder | 32 masked contexts and four adaptive weight banks |
+
+Both numerical routes in [composition.h](composition.h) use 24 headers
+of 48 words and a 28-word header in record 24 (one-based). The old reader
+always used 48. Orders and forgetting factors are fixed by the preset
+and included in the reader. The optimizer chooses between schedules.
+It does not enumerate arbitrary cuts or fit new orders.
+
+The original regional predictor used a factor of four recursively in its
+forecast transform. At high exponents this could map distinct ranks to
+the same physical prediction. Its rank residual still carried the exact
+answer. The new numerical paths use the base-16 physical grid proved in
+Regions.lean and remove unused intermediate cells. Every occupied signed
+rank must survive the conversion to a physical value and back. Direct
+coding updates the error scale after each sample and uses a heavy-tailed
+CDF at adjacent cell midpoints. Each rank gets at least one slot.
+
+Embedded headers occupy 4,800 bytes before prefix compression. They are
+charged once in the packed reader. The branch filter stops before the
+headers. The arithmetic side channel remains in the payload. The mixer
+runs before Linux replaces the bootstrap with the inner image, so its
+temporary tables are absent during corpus reconstruction.
+
+### Measured costs
+
+[composition.json](composition.json) includes separate timings and hashes.
+The table follows one path through the search. Changing the order can
+change individual savings.
+
+| Program | Complete bytes | Saved at this step |
+|---|---:|---:|
+| Previous regional minimum | 583,189 | |
+| New sample grid, header layout and baseline reader (0) | 581,985 | 1,204 |
+| Segmented prediction (8) | 581,478 | 507 |
+| Direct numerical intervals (12) | 581,398 | 80 |
+| Headers with reader (14) | 580,931 | 467 |
+| Multiscale raster (30) | 580,016 | 915 |
+| Mixed prefix (31) | **578,637** | **1,379** |
+
+The winning file contains 500,712 main bytes, 5,702 side bytes, 38,629
+numerical sample bytes, 20,359 picture bytes, 11,539 packed reader bytes
+including headers and 1,696 bootstrap bytes including ELF overhead.
+Reverting only segmentation costs 379 bytes. Reverting only direct
+intervals costs 253, moving headers back costs 618, reverting spatial
+contexts costs 920 and reverting the mixer costs 1,379. These ablations
+are conditional on the other four switches.
+
+[Composition.lean](Composition.lean) proves the compact grid inverse,
+reset and update identities, causal raster bounds, positive CDF slots
+given monotone rounding, unique cell selection, the rANS inverse,
+interval selection, header address uniqueness, placement and price
+coverage. The generated proof reads the segment preset, checks its
+bounds and total, and joins the price minimum to the earlier regional
+certificate. The earlier sets are retained as a union. There is no
+cross product with every historical reader. These are mathematical
+models with measured prices. The proofs assume compiler and CPU
+behavior, including floating-point arithmetic. They do not verify
+native execution or cover all possible x86-64 programs.
+
+### Replay and CPU accounting
+
+The two builds agreed on all 32 ELF sizes and hashes. The selected
+standalone ELF ran with an empty environment in a temporary directory
+and reproduced all 3,141,622 bytes by direct comparison. SHA-256 of
+the output was `3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124`.
+The replay used 332.752 seconds elapsed with a reported peak
+process RSS of 593,848 KiB. Only the winner underwent a
+full standalone replay.
+
+| Phase | CPU seconds |
+|---|---:|
+| Inclusive search and selection with cached trace | 71.702606 |
+| Lean union proof | 20.907165 |
+| Standalone replay and byte comparison | 332.122987 |
+| **Total with cached trace** | **424.732758** |
+| Pinned trace preparation, build and capture from recursive.json | 518.638288 |
+| **Total with one trace capture** | **943.371046** |
+
+The inclusive search covers input checks, recoding, ten specialist
+round trips, 16 reader builds and 32 wrapper builds with inner image
+checks. CPU costs add across processes, even where phases overlapped.
+The trace-inclusive total combines measurements from different runs.
+Earlier price receipts are inputs, with their proofs rechecked here.
+Additional validation outside the benchmark included an independent
+rebuild (68.805587 CPU seconds) and a preliminary price proof (30.520309
+CPU seconds). Prototype development and regression tests are excluded.
+No external trace, proof, compiler or receipt is required by the ELF.
+
 ## Region-specific x86-64 readers
 
 [regions.py](regions.py) extends the recursive Calgary experiment with a
