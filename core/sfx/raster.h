@@ -49,7 +49,14 @@ static void orient(Byte *data, Word n, Word width){
 }
 #endif
 
+#ifdef JOINT_PAGE
+static void run(Byte *data,Word n,Word width,const Byte *packet,const Byte *end,vector<Byte> &stream){
+    memset(table,0,sizeof(table));
+    memset(weights,0,sizeof(weights));
+    auto take=[&](){require(packet!=end);return *packet++;};
+#else
 static void run(Byte *data,Word n,Word width,const Byte *packet){
+#endif
 #if RASTER_DIRECTION && defined(PACK_FIELDS)
     orient(data,n,width);
 #endif
@@ -68,7 +75,11 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
     }
     Word low=0,high=~0u,code=0;
 #ifndef PACK_FIELDS
+#ifdef JOINT_PAGE
+    for(int k=0;k<4;k++)code=code*256+take();
+#else
     for(int k=0;k<4;k++)code=code*256+*packet++;
+#endif
 #endif
     const Word stride=8*width;
     for(Word i=0;i<n*8;i++){
@@ -156,9 +167,17 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
         if(bit)low=mid+1;else high=mid;
         while((low^high)<(1u<<24)){
 #ifdef PACK_FIELDS
+#ifdef JOINT_PAGE
+            stream.push_back(low>>24);
+#else
             putchar(low>>24);
+#endif
+#else
+#ifdef JOINT_PAGE
+            code=code*256+take();
 #else
             code=code*256+*packet++;
+#endif
 #endif
             low<<=8;
             high=high*256+255;
@@ -183,9 +202,16 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
         }
     }
 #ifdef PACK_FIELDS
+#ifdef JOINT_PAGE
+    for(int i=0;i<4;i++,low<<=8)stream.push_back(low>>24);
+#else
     for(int i=0;i<4;i++,low<<=8)putchar(low>>24);
+#endif
 #elif RASTER_DIRECTION
     orient(data,n,width);
+#ifdef JOINT_PAGE
+    require(packet==end);
+#endif
 #endif
 }
 }

@@ -18,3 +18,5 @@ __pycache__/
 /core/feedback/charge
 /core/feedback/replay
 /core/feedback/select
+/core/joint
+/core/joint_read
