@@ -72,7 +72,7 @@ def ledger(header):
                 pages=0,wins=0,evaluated=0,aliases=0)
 
 
-def _page(raw,ops,stats):
+def search_page(raw,ops,stats):
     # Use the unified frontier only for identical continuations. Beam
     # selection is heuristic and never establishes a global lower bound.
     best = (1+bitpack.quote(raw,len(raw))[0],b'',raw)
@@ -108,7 +108,7 @@ def choose(raw,incumbent,stats,frame):
     ops = kernels()
     candidate = bytearray(b'V')
     for pos in range(0,len(raw),bitpack.LIMIT):
-        candidate.extend(_page(raw[pos:pos+bitpack.LIMIT],ops,stats))
+        candidate.extend(search_page(raw[pos:pos+bitpack.LIMIT],ops,stats))
         stats['pages'] += 1
     stats['prior_bytes'] += frame+len(incumbent)
     stats['proposed_bytes'] += frame+len(candidate)
