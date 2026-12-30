@@ -37,6 +37,9 @@ Add `--causal` to include [five more predictors and transforms](proofs/CAUSAL.md
 It enables structured search, treating a nonempty input of up to 64 MiB as
 one region unless you supply lengths. Use the same flags for verification.
 
+The optional [operator discovery experiment](research/discovery/README.md)
+compares four reversible families and their joint plan against standalone OCM1.
+
 ## Formal research
 
 [Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental

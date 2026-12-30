@@ -333,6 +333,10 @@ def main():
     parser.add_argument("--version",action="version",version=f"MinArc {EDITION} 1.0-rc1")
     commands=parser.add_subparsers(dest="mode",required=True)
     if not SLIM:
+        op=commands.add_parser("discover",help="benchmark reversible OCM1 operator plans (NumPy)")
+        op.add_argument("source",type=Path)
+        op.add_argument("destination",type=Path)
+        op.add_argument("--jobs",type=int,default=1,choices=range(1,7))
         sfx=commands.add_parser("sfx",help="smallest tested standalone Linux x86-64 ELF")
         sfx.add_argument("source",type=Path)
         sfx.add_argument("destination",type=Path)
@@ -404,6 +408,10 @@ def main():
     if getattr(args,"function_depth",None) is not None:
         check(args.functions and 1<=args.function_depth<=32,
               "--function-depth requires --functions and a depth of 1..32")
+    if args.mode=="discover":
+        from research.discovery.bench import run
+        print(json.dumps(run(args.source,args.destination,args.jobs),indent=2))
+        return
     if args.mode=="sfx":
         from optimization.sfx import build
         regions=None

@@ -1,0 +1,55 @@
+{
+  "selected": {
+    "diagonal": [
+      146,
+      [
+        2,
+        2,
+        0
+      ]
+    ],
+    "sparse": [
+      145,
+      [
+        4,
+        1,
+        2
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "name": "diagonal",
+      "payload": 654258,
+      "selectors": 576,
+      "reader": 2592,
+      "total": 657426,
+      "changed": 1,
+      "proxy_payload_gain": -1,
+      "encode": 24.580737,
+      "build": 0.2734279999999991,
+      "decode": 35.46048400000001,
+      "sha256": "dabf540a4c442a68adcb06604142ba04faec78aa7302f1f3f83c9ad9001e7fab",
+      "recovered": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "child_kib": 145128
+    },
+    {
+      "name": "sparse",
+      "payload": 654260,
+      "selectors": 576,
+      "reader": 2592,
+      "total": 657428,
+      "changed": 1,
+      "proxy_payload_gain": -1,
+      "encode": 20.39,
+      "build": 0.3430289999999978,
+      "decode": 28.083136000000003,
+      "sha256": "1f9e2fee16801b00228b7b5f8e693a41c202181ea736717b20a7f134aefa70e9",
+      "recovered": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "child_kib": 145052
+    }
+  ],
+  "setup_search": 4.434348999999999,
+  "cpu": 113.79377199999999,
+  "wall": 64.62481690300046
+}
