@@ -16,13 +16,14 @@ class WeightTests(unittest.TestCase):
                             m.ROOT/'research/test_weights.cpp','-lz','-o',test],check=True)
             subprocess.run([test,d],check=True)
             original = (d/'raw').read_bytes()
-            for mode in range(5,15):
+            for mode in range(5,17):
                 with self.subTest(mode=mode):
                     result = subprocess.run([m.CORE/'joint_read','d',d/str(mode)],
                                             check=True,capture_output=True)
                     self.assertEqual(result.stdout,original)
-            data = bytearray((d/'5').read_bytes())
-            for pos,value in [(22,15),(21,4),(8,data[8]^1)]:
+            self.assertNotEqual((d/'15').read_bytes(), (d/'16').read_bytes())
+            data = bytearray((d/'15').read_bytes())
+            for pos,value in [(22,16),(21,4),(8,data[8]^1),(34,16),(35,8)]:
                 bad = data.copy()
                 bad[pos] = value
                 (d/'bad').write_bytes(bad)

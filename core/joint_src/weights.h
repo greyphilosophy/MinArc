@@ -69,21 +69,29 @@ struct Layer {
     }
 };
 
+#include "discovery.h"
+
 template<bool reading> struct Weighted : Experts {
     int native=0,selected=0;
+    Discovery *search=nullptr;
+    Machine *custom=nullptr;
     Layer layers[reading?1:count];
     AC streams[reading?1:count];
     int forecast(int z,int q,const int *teacher,U pre,int depth,int k,bool active){
         native=Experts::forecast(z,q,teacher,pre,depth,k,active);
         Input i(native,q,pre,depth,active,left);
-        if constexpr(reading)return layers[0].predict(i,selected);
+        if constexpr(reading)return custom?custom->forecast(i):layers[0].predict(i,selected);
+        if(search)search->forecast(i);
         for(int j=0;j<count;j++)layers[j].predict(i,j);
         return native;
     }
     void update(int bit,int,int q){
         // Preserve the independent OCX1 trajectory under every candidate.
         Experts::update(bit,native,q);
-        if constexpr(reading)layers[0].learn(bit,selected);
+        if constexpr(!reading){if(search)search->update(bit);}
+        if constexpr(reading){
+            if(custom)custom->learn(bit);else layers[0].learn(bit,selected);
+        }
         else for(int j=0;j<count;j++){
             streams[j].template code<false>(U(layers[j].prediction)<<14,bit);
             layers[j].learn(bit,j);
@@ -91,11 +99,12 @@ template<bool reading> struct Weighted : Experts {
     }
 };
 
-static array<Bytes,count+1> price(const Bytes &raw){
+static array<Bytes,count+1> price(const Bytes &raw,Discovery *search=nullptr){
     memset(weights,0,sizeof(weights));
     Bytes data(pad);data.insert(data.end(),raw.begin(),raw.end());
     vector<Cell> cells(1<<25);vector<U> last(1<<21);
     auto expert=make_unique<Weighted<false>>();
+    expert->search=search;
     AC teacher,base;
     online_model<false>(data,teacher,cells,last,expert.get(),&base);
     array<Bytes,count+1> streams;
@@ -104,12 +113,20 @@ static array<Bytes,count+1> price(const Bytes &raw){
     return streams;
 }
 static Bytes restore(Bytes packet,U n,U mode){
-    require(mode>=first && mode<first+count);
+    require(mode>=first && mode<=discoveryMode);
     memset(weights,0,sizeof(weights));
     Bytes data(pad+n);
     vector<Cell> cells(1<<25);vector<U> last(1<<21);
     auto expert=make_unique<Weighted<true>>();
-    expert->selected=mode-first;
+    unique_ptr<Machine> custom;
+    if(mode==discoveryMode){
+        custom=make_unique<Machine>();
+        custom->program=Program::parse(packet);
+        U len=custom->program.save().size();
+        require(packet.size()>=len+5);
+        packet.erase(packet.begin(),packet.begin()+len);
+        expert->custom=custom.get();
+    }else expert->selected=mode-first;
     AC ac;init(ac,move(packet));
     online_model<true>(data,ac,cells,last,expert.get());
     ac.check_end();data.erase(data.begin(),data.begin()+pad);return data;

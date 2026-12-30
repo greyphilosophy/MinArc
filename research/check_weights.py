@@ -28,7 +28,7 @@ def collect(srcdir, controls, work):
                 prices.clear()
             if line.startswith('price 0 '):
                 _,_,mode,size = line.split()
-                prices[int(mode)] = int(size)
+                prices[int(mode)] = min(prices.get(int(mode), int(size)), int(size))
         assert all(mode in prices for mode in range(5,15))
         assert prices[0] == prev['streams'][-1]
         assert row['streams'][-1] == min(prices.values())
