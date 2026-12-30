@@ -20,7 +20,9 @@ struct CMap {CMap(int,int){} void set(int){} void mix(Mixer&){}};
 static int ilog(int){return 0;}
 static int pos,bpos,b1,c0=1;
 #include "match.inc"
+#ifndef INLINE_MATCH
 #include "approximate.h"
+#endif
 static void advance(int y){
     c0+=c0+y;
     bpos=(bpos+1)&7;

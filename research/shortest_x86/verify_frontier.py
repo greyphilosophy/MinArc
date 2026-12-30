@@ -42,7 +42,10 @@ if __name__=='__main__':
     parser.add_argument('calgary',type=Path)
     args=parser.parse_args()
     data=f.receipt(args.stage)
-    if args.stage == 14:
+    if args.stage == 15:
+        import inline_match
+        inline_match.check(data)
+    elif args.stage == 14:
         import approximate
         approximate.check(data)
     elif args.stage == 13:
