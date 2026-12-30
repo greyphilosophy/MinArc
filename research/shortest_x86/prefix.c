@@ -39,6 +39,9 @@ static const Z masks[]={
 #ifndef FOURTH
 #define FOURTH(h) (((h)>>16)&255)
 #endif
+#ifndef MASKED_HISTORY
+#define MASKED_HISTORY(k,v) (v)
+#endif
 typedef union {float f; int i;} Bits;
 #else
 static B counts[1<<21][2];
@@ -76,7 +79,7 @@ static void code(void) {
                 weights[2304+((history>>8)&255)*8+j],weights[4352+FOURTH(history)*8+j]};
             const Z h=0x9e3779b97f4a7c15ul;
             for(U k=0;k<PREFIX_WIDTH;k++){
-                float *r=rows[k]=counts[(((history&masks[k])*h+k+1)*h+c)*h>>42];
+                float *r=rows[k]=counts[((MASKED_HISTORY(k,(history&masks[k]))*h+k+1)*h+c)*h>>42];
                 feature[k]=(Bits){.f=r[1]+PREFIX_ALPHA}.i-(Bits){.f=r[0]+PREFIX_ALPHA}.i;
             }
             for(U t=0;t<4;t++)for(U k=0;k<PREFIX_WIDTH;k++)sum+=feature[k]*w[t][k];

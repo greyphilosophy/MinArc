@@ -1,0 +1,33 @@
+{
+  "input_sha": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "raw": 3141622,
+  "total": 2010333,
+  "sha": "a43a487f0462d7c355f44f499dc203d736559da3c3dcaf501dabad0561ba8fa1",
+  "exact": true,
+  "encode": {
+    "wall": 127.826797,
+    "user": 55.293268,
+    "system": 0.672292,
+    "cpu": 55.96556,
+    "max_process_KiB": 21352
+  },
+  "decode": {
+    "wall": 171.61272,
+    "user": 72.451748,
+    "system": 0.809446,
+    "cpu": 73.261194,
+    "max_process_KiB": 29288
+  },
+  "plan": {
+    "mask": 75,
+    "reused": false,
+    "pilot_trials": 3
+  },
+  "with_check": {
+    "wall": 300.068298,
+    "user": 127.870441,
+    "system": 1.64103,
+    "cpu": 129.511471,
+    "max_process_KiB": 29288
+  }
+}

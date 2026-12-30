@@ -2,6 +2,14 @@
 set -eu
 cd -- "$(dirname -- "$0")/.."
 lean -DwarningAsError=true proofs/X86General.lean
+lean -DwarningAsError=true proofs/WalshOffer.lean
+python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
+(
+  cd research/shortest_x86
+  python3 -m unittest dequant.test_dequant dequant.test_certificate dequant.stream.test_stream
+  python3 -c 'from dequant.certify import prove,HERE; prove(HERE/"evidence",check_only=True)'
+  python3 -c 'from dequant.stream.runner import prove,EVIDENCE; prove(EVIDENCE,frozen=True)'
+)
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
