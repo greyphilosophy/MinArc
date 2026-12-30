@@ -3,6 +3,9 @@
 
 #include "joint_src/weights.h"
 
+#ifdef FIT_CAPTURE
+static const char *argvTrace;
+#endif
 struct Offer {
     U route=0,mode=3,length=0;
     Bytes data;
@@ -12,6 +15,15 @@ struct Offer {
     }
 };
 
+#ifndef JX_READ
+static void optimizeStreams(Offer &best,vector<calibration::Event> &events){
+    calibration::fit::optimize(events,[&](const calibration::Calibrator &c,Bytes stream){
+        auto packet=c.save();
+        cerr<<"fitted "<<c.rate<<" "<<c.kind<<" "<<packet.size()<<" "<<stream.size()<<"\n";
+        packet.insert(packet.end(),stream.begin(),stream.end());
+        best.consider(0,calibration::fittedMode,events.size()/8,move(packet));
+    });
+}
 static Offer choose(const Bytes &raw,U width){
     U n=raw.size();
     Offer best{0,3,n,raw};
@@ -42,13 +54,24 @@ static Offer choose(const Bytes &raw,U width){
         if(r && (r==7?dictionary(v,true,n):transform(v,r,true))!=raw)continue;
         if(!width && !r && n>=32768){
             auto search=make_unique<calibration::Discovery>();
-            auto streams=calibration::price(v,search.get());
+            vector<calibration::Event> events;
+            bool fit=n<=(1u<<23);
+            if(fit)events.reserve(8*v.size());
+            auto streams=calibration::price(v,search.get(),fit?&events:nullptr);
+#ifdef FIT_CAPTURE
+            ofstream trace(string(argvTrace)+".events",ios::binary);
+            trace.write((char*)events.data(),events.size()*sizeof(events[0]));
+            trace.close();require(bool(trace));
+#endif
             best.consider(0,0,n,move(streams[0]));
             for(int j=0;j<calibration::count;j++)
                 best.consider(0,calibration::first+j,n,move(streams[j+1]));
             require(search->ready);
             for(auto &t:search->finalists)
                 best.consider(0,calibration::discoveryMode,n,t.packet());
+#ifndef FIT_CAPTURE
+            if(fit)optimizeStreams(best,events);
+#endif
             if(compete){
                 auto alt=predictAll(v);
                 for(U m=1;m<3;m++)best.consider(0,m,n,move(alt[m]));
@@ -86,9 +109,11 @@ static void encode(const Bytes &src){
     }
 }
 
+#endif
+
 static Bytes getGroup(istream &in,U n,U w){
     U route=in.get(),mode=in.get(),length=rd(in),size=rd(in);
-    require(in && route<=7 && mode<=calibration::discoveryMode && size && size<=n);
+    require(in && route<=7 && mode<=calibration::fittedMode && size && size<=n);
     require(length && length<=2*n && (route==7 || length>=n));
     if(route!=4 && route!=5 && route!=7)require(length==n);
     Bytes buf(size);require(bool(in.read((char*)buf.data(),size)));
@@ -160,6 +185,7 @@ static void legacy(istream &in,U size){
 }
 #endif
 
+#ifndef FIT_REPLAY
 int main(int argc,char **argv)try{
     if(argc!=3)return 2;
     ifstream in(argv[2],ios::binary|ios::ate);
@@ -169,6 +195,9 @@ int main(int argc,char **argv)try{
     if(string(argv[1])=="c"){
         require(size<=block);
         Bytes src(size);require(bool(in.read((char*)src.data(),size)));
+#ifdef FIT_CAPTURE
+        argvTrace=argv[2];
+#endif
         encode(src);
     }else
 #else
@@ -178,3 +207,5 @@ int main(int argc,char **argv)try{
     {require(string(argv[1])=="d");decode(in);}
     cout.flush();stats();return !cout;
 }catch(const exception &e){cerr<<e.what()<<"\n";return 2;}
+
+#endif

@@ -70,19 +70,32 @@ struct Layer {
 };
 
 #include "discovery.h"
+#include "events.h"
+#include "arithmetic.h"
+#ifndef JX_READ
+#include "fit.h"
+#endif
 
 template<bool reading> struct Weighted : Experts {
     int native=0,selected=0;
+    vector<Event> *events=nullptr;
+    U key=0;
     Discovery *search=nullptr;
     Machine *custom=nullptr;
+    Calibrator *fitted=nullptr;
     Layer layers[reading?1:count];
     AC streams[reading?1:count];
     int forecast(int z,int q,const int *teacher,U pre,int depth,int k,bool active){
         native=Experts::forecast(z,q,teacher,pre,depth,k,active);
         Input i(native,q,pre,depth,active,left);
-        if constexpr(reading)return custom?custom->forecast(i):layers[0].predict(i,selected);
+        if constexpr(reading){
+            if(custom)return custom->forecast(i);
+            int q8=layers[0].predict(i,selected);
+            return fitted?int(fitted->predict(q8,fieldsOf(i,k,left,q8))):q8;
+        }
         if(search)search->forecast(i);
         for(int j=0;j<count;j++)layers[j].predict(i,j);
+        if(events)key=fieldsOf(i,k,left,layers[3].prediction);
         return native;
     }
     void update(int bit,int,int q){
@@ -91,20 +104,23 @@ template<bool reading> struct Weighted : Experts {
         if constexpr(!reading){if(search)search->update(bit);}
         if constexpr(reading){
             if(custom)custom->learn(bit);else layers[0].learn(bit,selected);
+            if(fitted)fitted->update(bit);
         }
         else for(int j=0;j<count;j++){
+            if(j==3 && events)events->push_back({U(layers[j].prediction)|(key<<16)|(U(bit)<<31)});
             streams[j].template code<false>(U(layers[j].prediction)<<14,bit);
             layers[j].learn(bit,j);
         }
     }
 };
 
-static array<Bytes,count+1> price(const Bytes &raw,Discovery *search=nullptr){
+static array<Bytes,count+1> price(const Bytes &raw,Discovery *search=nullptr,vector<Event> *events=nullptr){
     memset(weights,0,sizeof(weights));
     Bytes data(pad);data.insert(data.end(),raw.begin(),raw.end());
     vector<Cell> cells(1<<25);vector<U> last(1<<21);
     auto expert=make_unique<Weighted<false>>();
     expert->search=search;
+    expert->events=events;
     AC teacher,base;
     online_model<false>(data,teacher,cells,last,expert.get(),&base);
     array<Bytes,count+1> streams;
@@ -113,13 +129,18 @@ static array<Bytes,count+1> price(const Bytes &raw,Discovery *search=nullptr){
     return streams;
 }
 static Bytes restore(Bytes packet,U n,U mode){
-    require(mode>=first && mode<=discoveryMode);
+    require(mode>=first && mode<=fittedMode);
     memset(weights,0,sizeof(weights));
     Bytes data(pad+n);
     vector<Cell> cells(1<<25);vector<U> last(1<<21);
     auto expert=make_unique<Weighted<true>>();
     unique_ptr<Machine> custom;
-    if(mode==discoveryMode){
+    Calibrator fitted;
+    if(mode==fittedMode){
+        fitted.parse(packet);
+        expert->selected=3;
+        expert->fitted=&fitted;
+    }else if(mode==discoveryMode){
         custom=make_unique<Machine>();
         custom->program=Program::parse(packet);
         U len=custom->program.save().size();
