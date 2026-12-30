@@ -25,8 +25,13 @@ def package(folder, work, name):
     start = meter()
     sources = ["LICENSE", "minarc.py", "bank_codec.py", "calgary_outcomes.py", "switch_audit.py"]
     build = b"set -eu\n"
-    if name == "general":
-        require((work/name).read_bytes()[88:92] == b"OCM1", "expected OCM1 control")
+    if name in ("general", "functions"):
+        if name == "general":
+            require((work/name).read_bytes()[88:92] == b"OCM1", "expected OCM1 control")
+        else:
+            require((work/name).read_bytes()[36:41] == bytes([0,1,0,23,2]), "expected OCM1 functions")
+            sources += ["lean-toolchain", "optimization/__init__.py", "optimization/abstraction.py",
+                        "optimization/functions.py", "proofs/Functions.lean", "proofs/FunctionRun.lean"]
         sources += ["core/online.cpp", "core/codec.h", "core/online_model.h"]
         build += b"g++ -std=c++17 -O3 -fopenmp -s core/online.cpp -lz -o core/online\n"
     else:

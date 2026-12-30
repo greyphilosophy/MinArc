@@ -341,7 +341,9 @@ def main():
         abstract=commands.add_parser("abstract",help="assemble and run a trusted reusable MAB1 plan")
         abstract.add_argument("source",type=Path)
         abstract.add_argument("destination",type=Path)
-        abstract.add_argument("--discover",action="store_true",help="infer a vocabulary from raw input")
+        discovery=abstract.add_mutually_exclusive_group()
+        discovery.add_argument("--functions",action="store_true",help="synthesize reversible prediction functions")
+        discovery.add_argument("--discover",action="store_true",help="infer a vocabulary from raw input")
         abstract.set_defaults(threads=1)
         audit=commands.add_parser("insufficiency",help="audit five finite Calgary restrictions")
         audit.add_argument("folder",type=Path)
@@ -359,6 +361,7 @@ def main():
             p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
             if not SLIM:
                 choices=p.add_mutually_exclusive_group()
+                choices.add_argument("--functions",action="store_true",help="compare synthesized MAB1 predictors")
                 choices.add_argument("--discover",action="store_true",help="compare inferred MAB1 vocabularies")
                 choices.add_argument("--abstract",type=Path,metavar="PLAN.json",
                                help="compare a trusted reusable MAB1 program against the incumbent")
@@ -438,7 +441,10 @@ def main():
         abstraction_report=None
         if args.mode=="abstract":
             from optimization import abstraction
-            if args.discover:
+            if args.functions:
+                from optimization import functions
+                blob,abstraction_report=functions.discover(src.read_bytes(),temp)
+            elif args.discover:
                 blob,abstraction_report=abstraction.discover(src.read_bytes(),temp)
             else:
                 blob,abstraction_report=abstraction.encode(json.loads(src.read_text()),temp)
@@ -460,9 +466,12 @@ def main():
                 if layout_report['winner']>=0:
                     out.write_bytes(blob)
                     fmt="MNX1"
-            if getattr(args,"abstract",None) or getattr(args,"discover",False):
+            if getattr(args,"abstract",None) or getattr(args,"discover",False) or getattr(args,"functions",False):
                 from optimization import abstraction
-                if args.discover:
+                if args.functions:
+                    from optimization import functions
+                    blob,abstraction_report=functions.discover(src.read_bytes(),temp)
+                elif args.discover:
                     blob,abstraction_report=abstraction.discover(src.read_bytes(),temp)
                 else:
                     blob,abstraction_report=abstraction.encode(json.loads(args.abstract.read_text()),
