@@ -7,6 +7,123 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Proof-checked address rewrites
+
+Use `--certified` to require a Lean check of each local change, price
+all linked images, verify both model finalists and independently replay
+the winner. This search uses the 13 compiler profiles and both section
+orders from `--x86`. It replaces the earlier experimental flag-scan pass
+with a separate exact-address pass. It leaves the other modes unchanged.
+
+```sh
+python3 -m pip install -r requirements-x86.txt
+lean -DwarningAsError=true Direct.lean
+python3 standalone.py --certified original restore
+./restore > recovered
+cmp original recovered
+python3 certified.py /path/to/calgary > measurement.json
+```
+
+### Lean processor semantics
+
+MinArc's local kernel uses the repository's Lean 4.19.0 toolchain.
+The optional [Rattle bridge](rattle/Bridge.lean) imports
+[X86.Isa](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86)
+from a separately built, pinned Apache-2.0 dependency under Lean 4.33.1.
+The dependency remains in its own checkout. To include the model audit,
+use elan with both toolchains installed, or supply the corresponding
+Lean executables explicitly. Run the following from this directory.
+
+```sh
+sh rattle/prepare.sh /path/to/new-rattle-checkout
+export RATTLE_LEAN="$(cd /path/to/new-rattle-checkout/x86-model/x86/lean && elan which lean)"
+lib=/path/to/new-rattle-checkout/x86-model/x86/lean/.lake/build/lib/lean
+python3 standalone.py --certified --rattle "$lib" original restore
+python3 certified.py --rattle "$lib" /path/to/calgary > audited.json
+```
+
+The bridge exposes the upstream processor transition and maps exact
+instruction bytes to the model's instruction computation. The audit
+requires strict decoding of every finalist code record in the stated
+long-mode profile. It fails on an ambiguous or unknown form. It also
+proves equality of the two effective offsets under the address equation
+in Rattle's own working register and execution model. The audit does
+not simulate all 3.1 million output bytes in Lean.
+
+Coverage depends on the upstream model. See its
+[coverage notes](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86/docs/COVERAGE.md)
+and [omitted encodings](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86/lean/X86/Decode/Unmodelled.lean).
+Examples include retired XOP, 3DNow!, some Xeon Phi instructions,
+enclave and system-management behavior, and device memory. Complete
+raw encoding representation does not imply complete ISA semantics.
+
+### What the local proof checks
+
+[The optimizer](certified.py) finds accumulator loads and stores with a
+named absolute address. It labels each site, reassembles RIP-relative
+alternatives, and reads both instruction byte strings from the linked
+images. The assembler must resolve the displacement. [Direct.lean](Direct.lean)
+independently decodes the supported bytes and checks all of the following.
+
+- Original A1/A3 moffs64 and replacement 8B/89 with ModRM 05.
+- Same direction and 32-bit or REX.W 64-bit width.
+- Identical effective address after sign-extending the new displacement
+  and adding the new instruction end address.
+- Strict reduction in encoded length.
+
+The proof covers every input register file, flags and little-endian
+memory in a flat, nonfaulting model. It composes across sequences with
+common intervening state transformations. Instruction pointers denote
+relocated control points. This assumes ordinary RAM and no observation
+of code addresses or intermediate traps. The compiler, symbol extraction,
+relocation of unrelated instructions and correspondence of the rest of
+the binary are outside the local proof. Invalid proofs abort the build.
+The size certificate is finite. Only finalists need to replay successfully.
+The raw code, loader and output system calls remain empirical checks.
+
+### Calgary measurement with Rattle enabled
+
+[Staged receipt](certified.json) for all 14 SHA-256 checked files in
+manifest order, 3,141,622 bytes to stdout. Both payloads were freshly
+fit and matched the previous bytes. This format has no file directory.
+The reader charges cover every ELF byte, including headers, constants,
+padding and all decoder code. Packet bytes include all model parameters,
+guidance, tags, termination and padding. The encoder, Lean, Rattle and
+proof records stay on the build side.
+
+| Model | Code | Other ELF | Payload | Total |
+|---|---:|---:|---:|---:|
+| OCM1 | 2,073 | 232 | 654,257 | 656,562 |
+| CompactSwitch, same layout before | 8,985 | 267 | 623,068 | 632,320 |
+| CompactSwitch, after | 8,958 | 262 | 623,068 | 632,288 |
+
+78 builds produced 44 distinct images. All 236 edits across the search
+passed 109 distinct Lean checks after deduplication. The winning nine
+edits saved 27 instruction bytes and reduced alignment by five bytes.
+Rattle resolved all 573 OCM1 and 2,430 CompactSwitch code records.
+OCM1 had no qualifying edits. Both finalists restored all bytes, and
+the selected image did so again in a clean working directory.
+
+| Stage | CPU seconds |
+|---|---:|
+| Literal, period and DEFLATE comparison | 0.652 |
+| OCM1 and CompactSwitch fits | 133.873 |
+| Compilation, linking and instruction search | 18.598 |
+| Lean local checks and Rattle audits | 11.034 |
+| Both finalist replays | 209.031 |
+| Lean minimum check | 2.570 |
+| Stages through certification | 375.758 |
+| Independent winner replay | 149.947 |
+| Total including independent replay | 525.705 |
+
+The staged run replayed byte-identical finalists to those in the final
+ledger, with overlapping work. The switch fit used the conservative
+baseline allowance and completed without a cutoff. Wall and CPU times
+per stage are recorded separately. Peak process RSS was 704,896 KiB.
+Totals exclude one-time dependency installation and Rattle compilation,
+development runs and the regression suite. The CLI times its own run
+including a second execution of the winner.
+
 ## Linked x86-64 instruction search
 
 This opt-in experiment extends the standalone builder. Keep the bounded

@@ -295,6 +295,8 @@ if __name__=='__main__':
     p.add_argument('source',type=Path)
     p.add_argument('output',type=Path)
     modes=p.add_mutually_exclusive_group()
+    modes.add_argument('--certified',action='store_true',help='require Lean for every direct-address rewrite')
+    p.add_argument('--rattle',type=Path,help='Rattle build directory for --certified dispatch audit')
     modes.add_argument('--x86',action='store_true',help='search and verify linked x86 reader variants')
     p.add_argument('--lift',type=Path,help='new directory for --x86 instruction records')
     modes.add_argument('--ocm1',action='store_true',help='skip CompactSwitch')
@@ -303,12 +305,17 @@ if __name__=='__main__':
     p.add_argument('--lean',action='store_true',help='check measured prices with --minarc or --x86')
     modes.add_argument('--raw',action='store_true',help='wrap one existing raw DEFLATE stream')
     args=p.parse_args()
-    if args.lean and not (args.minarc or args.x86):
-        p.error('--lean needs --minarc or --x86')
+    if args.lean and not (args.minarc or args.x86 or args.certified):
+        p.error('--lean needs --minarc, --x86 or --certified')
     data=args.source.read_bytes()
     if args.lift and not args.x86:
         p.error('--lift requires --x86')
-    if args.x86:
+    if args.rattle and not args.certified:
+        p.error('--rattle requires --certified')
+    if args.certified:
+        import certified
+        blob,report=certified.optimize(data,args.rattle)
+    elif args.x86:
         import machine
         blob,report=machine.optimize(data,args.lift)
         if args.lean:
