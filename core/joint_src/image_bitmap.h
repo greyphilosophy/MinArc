@@ -1,5 +1,5 @@
 #pragma once
-#include "image_bits.h"
+#include "image_screen.h"
 namespace image {
 struct Bitmap {
     U offset,width,height,depth,stride,extent;
@@ -17,13 +17,25 @@ struct Bitmap {
         extent=offset+stride*height;
     }
 };
+// Screen expensive full-colour candidates by the fraction of exact
+// horizontal or vertical copies. The screen runs only on the encoder.
+#ifndef JX_READ
+inline bool repeated(const Bytes &raw,const Bitmap &b){
+    U copies=0,step=b.depth/8;
+    for(U y=0;y<b.height;y++)for(U x=0;x<b.width;x++){
+        auto p=raw.data()+b.offset+y*b.stride+x*step;
+        copies+=(x && !memcmp(p,p-step,step)) || (y && !memcmp(p,p-b.stride,step));
+    }
+    return copies*5>=b.width*b.height;
+}
+#endif
 // The stored row order is also the prediction order. Never rewrite a palette,
 // unused alpha byte, row padding, profile or bytes following the pixel array.
 inline void bitmap(Bytes &file,Bytes &side,Bytes &stream,U mode,bool dec){
     Bitmap b(dec?side:file,file.size());
     bool binary=mode==binaryMode;
     U channels=b.depth/8,step=binary?b.stride:b.width*channels;
-    require(binary?(b.depth==1&&b.stride>=8):(channels && mode>=bmpMode && mode<binaryMode));
+    require(binary?(b.depth==1&&b.stride>=8):(channels && ((mode>=bmpMode && mode<binaryMode) || mode>=screenMode)));
     U body=step*b.height;
     if(!dec){
         side.assign(file.begin(),file.begin()+b.offset);
@@ -49,6 +61,10 @@ inline void bitmap(Bytes &file,Bytes &side,Bytes &stream,U mode,bool dec){
             Bytes page(file.begin()+b.offset,file.begin()+b.extent);
             writePage::raster::run(page.data(),body,b.stride,nullptr,nullptr,stream,true);
         }
+        return;
+    }
+    if(mode>=screenMode){
+        screen(file,stream,dec,mode,b.offset,b.width,b.height,b.stride,channels);
         return;
     }
     U variant=mode-bmpMode;

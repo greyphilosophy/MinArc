@@ -1,7 +1,8 @@
 #pragma once
 // Shared integer log-odds mixer. All state belongs to one JX01 group.
 namespace image {
-constexpr U patchMode=17, bmpMode=18, binaryMode=24, jpegMode=25, lastMode=27;
+constexpr U patchMode=17, bmpMode=18, binaryMode=24, jpegMode=25, coefficientMode=27;
+constexpr U progressiveMode=28, screenMode=29, lastMode=30;
 constexpr U limit=8u<<20;
 inline int magnitude(int x){return x?32-__builtin_clz(unsigned(abs(x))):0;}
 inline U le(const Bytes &v,size_t pos){
@@ -39,11 +40,11 @@ struct Model {
     bool reading;
     vector<array<B,2>> counts;
     int weights[512][features]{},odds[256]{},sigmoid[8193]{};
-    Model(bool decode,Bytes &stream,bool single):reading(decode),counts(slots*features){
+    Model(bool decode,Bytes &stream,bool single,U multiplier=2):reading(decode),counts(slots*features){
         if(decode)init(ac,move(stream));
         if(single)for(auto &w:weights)w[0]=scale;
         for(U i=0;i<256;i++){
-            U x=2*i+1,k=31-__builtin_clz(x);
+            U x=multiplier*i+1,k=31-__builtin_clz(x);
             odds[i]=128*k+((x<<7)>>k)-128;
         }
         uint64_t v=1u<<24;
@@ -57,7 +58,7 @@ struct Model {
         return reading?ac.code<true>(p<<14):ac.code<false>(p<<14,b);
     }
     // A fixed average and a learned mix use exactly the same observations.
-    U mix(U b,U bank,const Key &key,U count,bool learn){
+    U mix(U b,U bank,const Key &key,U count,bool learn,bool fastDecay=false,bool discount=false){
         require(bank<512 && count>=1 && count<=features);
         int *w=weights[bank],x[features],sum=0;
         array<B,2> *rows[features];
@@ -71,9 +72,10 @@ struct Model {
         int y=bit(b,p);
         for(U j=0;j<count;j++){
             auto &v=*rows[j];
-            if(learn)w[j]=clamp(w[j]+((65536*y-p)*x[j])/262144,-2*scale,3*scale);
-            if(v[y]==255)for(auto &a:v)a=(a+1)/2;
+            if(learn)w[j]=clamp(w[j]+((65536*y-p)*x[j])/(fastDecay?524288:262144),-2*scale,3*scale);
+            if(v[y]==(fastDecay?31:255))for(auto &a:v)a=(a+1)/2;
             v[y]++;
+            if(discount && v[1-y]>5)v[1-y]=3+v[1-y]/2;
         }
         return y;
     }

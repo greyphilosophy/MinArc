@@ -56,8 +56,8 @@ class ImageTests(unittest.TestCase):
 
     def test_modes(self):
         # Each reported price follows an independent group inverse and equality check.
-        for raw, modes in [(bitmap(), range(18,24)), (bitmap(59,-32,32), range(18,24)),
-                           (bitmap(65,47,8),range(18,21)), (bitmap(91,64,1),[24]),
+        for raw, modes in [(bitmap(), [*range(18,24),29,30]), (bitmap(59,-32,32), [*range(18,24),29,30]),
+                           (bitmap(65,47,8),[18,19,20,29]), (bitmap(91,64,1),[24]),
                            (jpeg(), range(25,28))]:
             with self.subTest(modes=modes):
                 r = self.encode(raw)
