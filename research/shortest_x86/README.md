@@ -7,9 +7,17 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Calgary predictor extensions
+
+The [round 11 transform search](TRANSFORMS.md) reached 573,566 bytes.
+The [round 12 predictor screen](RELATIONS.md) tests five families inside
+the main arithmetic predictor and prices two loader layouts, including
+the 573,498-byte control from the reversible depth-three work. The detailed
+historical results below describe the first ten rounds.
+
 ## Sequential Calgary search
 
-The current minimum is **573,614 bytes** over the previous discovery
+Through round 10 the minimum was **573,614 bytes** over the previous discovery
 family and 414 additional measured rows, including one repeated control
 in each of 10 rounds. Each round first reproduces the incumbent ELF by digest.
 A new minimum must pass Lean and a fresh byte comparison of the selected

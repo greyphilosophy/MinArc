@@ -197,7 +197,7 @@ def build(w, src, mode, packet, adapter=None, *, flags=()):
     return blob, dict(mode=mode, **shape, build=elapsed(t))
 
 
-def wrap(w, blob, n, depth, normalize=None, *, mixed=False, extra=0, custom_masks=False):
+def wrap(w, blob, n, depth, normalize=None, *, mixed=False, extra=0, custom_masks=False, encode_extra=None):
     t = clock()
     tool = s.backend().tool
     front = blob[:-n]
@@ -214,6 +214,10 @@ def wrap(w, blob, n, depth, normalize=None, *, mixed=False, extra=0, custom_mask
     if normalize:
         front = normalize(front[:-extra]) + front[-extra:] if extra else normalize(front)
         defs.append('-DNORMALIZE')
+    if encode_extra is not None:
+        if not extra or len(encode_extra) != extra:
+            raise ValueError("wrong header length")
+        front = front[:-extra] + encode_extra
     packed = tool(w, './compress', data=front)
     (w / 'payload').write_bytes(packed + blob[-n:])
     tool(w, 'gcc', '-c', 'packet.S', '-o', 'packet.o')

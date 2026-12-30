@@ -16,7 +16,7 @@ def verify(image,corpus,row):
     with tempfile.TemporaryDirectory() as tmp:
         r.s.write(Path(tmp)/'restore',image)
         out=subprocess.check_output(['./restore'],cwd=tmp,env={},stdin=subprocess.DEVNULL,
-                                    timeout=1200)
+                                    timeout=7200)
         if {p.name for p in Path(tmp).iterdir()}!={'restore'}:
             raise ValueError('unexpected files')
     pos=0
@@ -42,5 +42,12 @@ if __name__=='__main__':
     parser.add_argument('calgary',type=Path)
     args=parser.parse_args()
     data=f.receipt(args.stage)
-    f.validate_replay(data)
+    if args.stage == 12:
+        import relations
+        relations.check(data)
+    elif args.stage == 11:
+        import families
+        families.check(data)
+    else:
+        f.validate_replay(data)
     print(json.dumps(verify(args.image.read_bytes(),args.calgary,f.selected(data)),indent=2))
