@@ -118,3 +118,8 @@ took 1.444 CPU s. A separate small CLI smoke test took 10.603 CPU s.
 
 Use [the feedback experiment](FEEDBACK.md) to rank models against OCM1's own
 probabilities and compare the downstream cost of the byte proposals.
+
+## Compact switching reader
+
+[OCSW error discovery](SWITCH.md) tests higher-order, joint and recursive
+corrections with sampled downstream cost measurement and complete ELF pricing.

@@ -1,0 +1,543 @@
+{
+  "rows": [
+    {
+      "name": "tune0",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 4,
+      "limit": 4096,
+      "stream": 622647,
+      "encode": 1.01703,
+      "tags": 261,
+      "bits": 4981169,
+      "padding": 7,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632390,
+      "sha256": "d78c93102f5a11c6bc358d86cd0237328991583262db4ce102cdc5275ffa877a"
+    },
+    {
+      "name": "tune1",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 8,
+      "limit": 4096,
+      "stream": 622630,
+      "encode": 0.981929,
+      "tags": 261,
+      "bits": 4981036,
+      "padding": 4,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632373,
+      "sha256": "aafb8bfa5d3d3bfd4e35145261bad56030d337aa0c03f5b3a6f0bcb95def0388"
+    },
+    {
+      "name": "tune2",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 32,
+      "limit": 4096,
+      "stream": 622627,
+      "encode": 1.08507,
+      "tags": 261,
+      "bits": 4981013,
+      "padding": 3,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632370,
+      "sha256": "50d58dd29918d260d7543b93cf745d14677c9a9cb3609d35e907fc65d6aa473f"
+    },
+    {
+      "name": "tune3",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 64,
+      "limit": 4096,
+      "stream": 622639,
+      "encode": 0.928781,
+      "tags": 261,
+      "bits": 4981111,
+      "padding": 1,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632382,
+      "sha256": "95b7b6b7cf4a525d99c774d8fae959d09f8bc616446693d47be11c6dc8874e57"
+    },
+    {
+      "name": "tune4",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 4,
+      "limit": 16384,
+      "stream": 622649,
+      "encode": 0.9995,
+      "tags": 261,
+      "bits": 4981187,
+      "padding": 5,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632392,
+      "sha256": "ef90f4affb2c0779bf9a2390ba06abcb31b1940c9a738e3cde2dc0848b7e246c"
+    },
+    {
+      "name": "tune5",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 8,
+      "limit": 16384,
+      "stream": 622634,
+      "encode": 0.943843,
+      "tags": 261,
+      "bits": 4981067,
+      "padding": 5,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632377,
+      "sha256": "c7e01021dd8310b18a5bc8b2155a54315d01cc6c5d05ff81e46e96ed01a8e1dd"
+    },
+    {
+      "name": "tune6",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 16,
+      "limit": 16384,
+      "stream": 622626,
+      "encode": 1.14286,
+      "tags": 261,
+      "bits": 4981001,
+      "padding": 7,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632369,
+      "sha256": "716c4b18daee4d82d8bb546c1052b07c8cdd2c3525e3a883688364bc44f04c79"
+    },
+    {
+      "name": "tune7",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 32,
+      "limit": 16384,
+      "stream": 622622,
+      "encode": 1.34026,
+      "tags": 261,
+      "bits": 4980976,
+      "padding": 0,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632365,
+      "sha256": "85d73c22191abf4264199d39f2d9a6a9fa265ea48c7cc73643abb5ef2c98cab2"
+    },
+    {
+      "name": "tune8",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 64,
+      "limit": 16384,
+      "stream": 622631,
+      "encode": 0.983798,
+      "tags": 261,
+      "bits": 4981046,
+      "padding": 2,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632374,
+      "sha256": "bf4e3c34c841b5297a0646fffd43be7c58957c4550daaa1e2673ff45750cc9e6"
+    },
+    {
+      "name": "tune9",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 4,
+      "limit": 32768,
+      "stream": 622665,
+      "encode": 1.09451,
+      "tags": 261,
+      "bits": 4981317,
+      "padding": 3,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632408,
+      "sha256": "a98fc252b27d18918537df856e070735ddeca088225c6e51147c650c577210c2"
+    },
+    {
+      "name": "tune10",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 8,
+      "limit": 32768,
+      "stream": 622651,
+      "encode": 1.0192,
+      "tags": 261,
+      "bits": 4981202,
+      "padding": 6,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632394,
+      "sha256": "f2f6722de4b538dd8d4e679e50e3f1a43bad178d7b408a392bf87ef2f2063699"
+    },
+    {
+      "name": "tune11",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 16,
+      "limit": 32768,
+      "stream": 622640,
+      "encode": 0.98483,
+      "tags": 261,
+      "bits": 4981120,
+      "padding": 0,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632383,
+      "sha256": "ff406856aac6fadc8a154aaf53573f5b780b0afd5a79137bbbdba5766eb337f4"
+    },
+    {
+      "name": "tune12",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 32,
+      "limit": 32768,
+      "stream": 622635,
+      "encode": 1.04764,
+      "tags": 261,
+      "bits": 4981078,
+      "padding": 2,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632378,
+      "sha256": "cbecb878b50c4f59d219175438ec60161d761feb04c107d316d887d0f7ba1f88"
+    },
+    {
+      "name": "tune13",
+      "masks": [
+        21,
+        0,
+        0
+      ],
+      "prior": 64,
+      "limit": 32768,
+      "stream": 622638,
+      "encode": 1.05377,
+      "tags": 261,
+      "bits": 4981100,
+      "padding": 4,
+      "framing": 107,
+      "reader": 9636,
+      "total": 632381,
+      "sha256": "31ded9f55a12b619220671c385867bbd6d4b652ce1441592c14baa9aaa82274a"
+    },
+    {
+      "name": "tune14",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 4,
+      "limit": 4096,
+      "stream": 622614,
+      "encode": 1.04941,
+      "tags": 261,
+      "bits": 4980910,
+      "padding": 2,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632389,
+      "sha256": "8815da6f995ea749dac094d9a5b9d4b5fe3a267499f6dd796a020b5acbb6b1cf"
+    },
+    {
+      "name": "tune15",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 8,
+      "limit": 4096,
+      "stream": 622576,
+      "encode": 1.02271,
+      "tags": 261,
+      "bits": 4980606,
+      "padding": 2,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632351,
+      "sha256": "377ab7830f6dd7866df5ed9a67d9b83352c1321c10f2fff022978ce44258df27"
+    },
+    {
+      "name": "tune16",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 32,
+      "limit": 4096,
+      "stream": 622549,
+      "encode": 1.0974,
+      "tags": 261,
+      "bits": 4980388,
+      "padding": 4,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632324,
+      "sha256": "4914712dac5c13bc197deec970748c359ada3660b3f07239f13fb8b271be87c6"
+    },
+    {
+      "name": "tune17",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 64,
+      "limit": 4096,
+      "stream": 622562,
+      "encode": 1.03545,
+      "tags": 261,
+      "bits": 4980496,
+      "padding": 0,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632337,
+      "sha256": "a259c6138df302871cdcedac3d96a8cc0d799e2aaa1ad8d449f2ee1f72d810ef"
+    },
+    {
+      "name": "tune18",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 4,
+      "limit": 16384,
+      "stream": 622616,
+      "encode": 1.06469,
+      "tags": 261,
+      "bits": 4980923,
+      "padding": 5,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632391,
+      "sha256": "73e92045c80d1ebf8a3cbebd834a85802831fe01548602d8961319b724ce9b84"
+    },
+    {
+      "name": "tune19",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 8,
+      "limit": 16384,
+      "stream": 622573,
+      "encode": 1.01789,
+      "tags": 261,
+      "bits": 4980579,
+      "padding": 5,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632348,
+      "sha256": "8c08d42904bb1693b5c92f8f157f5f1c6e16af10f80bd535118dce478943845c"
+    },
+    {
+      "name": "tune20",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 16,
+      "limit": 16384,
+      "stream": 622543,
+      "encode": 1.08756,
+      "tags": 261,
+      "bits": 4980344,
+      "padding": 0,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632318,
+      "sha256": "efacd0e1923b8893bff5148eb42784946e0c8ae6db9ebb1e924c838808e25f93"
+    },
+    {
+      "name": "tune21",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 32,
+      "limit": 16384,
+      "stream": 622531,
+      "encode": 1.11565,
+      "tags": 261,
+      "bits": 4980242,
+      "padding": 6,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632306,
+      "sha256": "abab6a474bf2609aed51a33f196c9c4dc358d8332b287bf783a49e2811890679"
+    },
+    {
+      "name": "tune22",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 64,
+      "limit": 16384,
+      "stream": 622536,
+      "encode": 1.05049,
+      "tags": 261,
+      "bits": 4980288,
+      "padding": 0,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632311,
+      "sha256": "485c81d9ecb04968286c930a0ed8b81f04d35cbcaeb5e52e3a51a8a306d38652"
+    },
+    {
+      "name": "tune23",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 4,
+      "limit": 32768,
+      "stream": 622629,
+      "encode": 1.20028,
+      "tags": 261,
+      "bits": 4981029,
+      "padding": 3,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632404,
+      "sha256": "ed09eb2983bb45ddbca9fcef973f633f2a4384f342c4179d8cca5b8679dcd06b"
+    },
+    {
+      "name": "tune24",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 8,
+      "limit": 32768,
+      "stream": 622586,
+      "encode": 1.17413,
+      "tags": 261,
+      "bits": 4980684,
+      "padding": 4,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632361,
+      "sha256": "5b31427fc7cb200031cc5534e0367eb24be5170eae09915074cdbc6b56c53e5d"
+    },
+    {
+      "name": "tune25",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 16,
+      "limit": 32768,
+      "stream": 622556,
+      "encode": 1.03043,
+      "tags": 261,
+      "bits": 4980441,
+      "padding": 7,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632331,
+      "sha256": "5c4777bccca6f091d56102c3ea7858fcd632577ea2c2eefa6b4fdf3be42fa32c"
+    },
+    {
+      "name": "tune26",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 32,
+      "limit": 32768,
+      "stream": 622538,
+      "encode": 1.06982,
+      "tags": 261,
+      "bits": 4980304,
+      "padding": 0,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632313,
+      "sha256": "48edcd4c0b790d2e4d7d46d01e353e453c233359e9960cc4f513c31382c1a852"
+    },
+    {
+      "name": "tune27",
+      "masks": [
+        21,
+        11,
+        19
+      ],
+      "prior": 64,
+      "limit": 32768,
+      "stream": 622538,
+      "encode": 1.01409,
+      "tags": 261,
+      "bits": 4980298,
+      "padding": 6,
+      "framing": 107,
+      "reader": 9668,
+      "total": 632313,
+      "sha256": "2110c7db8d9e0002a3acadc0862c89d728c40ca7488e73996b67177652469b8d"
+    }
+  ],
+  "compiler": 3.028984,
+  "encoding": 30.567172000000003,
+  "builds": 25.464489999999998,
+  "winner": "tune21",
+  "replay": 136.845314,
+  "recovered": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "cpu": 195.90596
+}

@@ -333,10 +333,13 @@ def main():
     parser.add_argument("--version",action="version",version=f"MinArc {EDITION} 1.0-rc1")
     commands=parser.add_subparsers(dest="mode",required=True)
     if not SLIM:
-        op=commands.add_parser("discover",help="benchmark reversible OCM1 operator plans (NumPy)")
+        op=commands.add_parser("discover",help="benchmark reversible operator plans")
         op.add_argument("source",type=Path)
         op.add_argument("destination",type=Path)
-        op.add_argument("--feedback",action="store_true",help="score causal residuals and downstream OCM1 costs")
+        choice=op.add_mutually_exclusive_group()
+        choice.add_argument("--feedback",action="store_true",help="score causal residuals and downstream OCM1 costs")
+        choice.add_argument("--switch-errors",action="store_true",help="discover recursive OCSW error corrections")
+        choice.add_argument("--tune-switch-errors",action="store_true",help="also price 28 OCSW calibration choices")
         op.add_argument("--jobs",type=int,default=1,choices=range(1,7))
         sfx=commands.add_parser("sfx",help="smallest tested standalone Linux x86-64 ELF")
         sfx.add_argument("source",type=Path)
@@ -410,7 +413,11 @@ def main():
         check(args.functions and 1<=args.function_depth<=32,
               "--function-depth requires --functions and a depth of 1..32")
     if args.mode=="discover":
-        if args.feedback:
+        if args.tune_switch_errors:
+            from research.discovery.tune import run
+        elif args.switch_errors:
+            from research.discovery.switching import run
+        elif args.feedback:
             from research.discovery.feedback import run
         else:
             from research.discovery.bench import run

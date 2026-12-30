@@ -41,6 +41,13 @@ static void tables(){
 #include "adapt.h"
 #include "count.h"
 #include "switch.h"
+#ifdef DISCOVERY_TRACE
+static ofstream discoveryTrace;
+#endif
+#ifdef DISCOVERY_MASK
+#include "../../research/discovery/switch_error.h"
+static Correction correction;
+#endif
 #ifdef CAUSAL
 #include "../sfx/causal.h"
 #endif
@@ -209,7 +216,18 @@ template<bool decode> void process(vector<B>& data, AC& ac){
 #ifdef CAUSAL
                     bit=causal::step(ac,layer,qp,x,k,pre,depth,active,stride!=0,p,pos);
 #else
+#ifdef DISCOVERY_MASK
+                    U selected=forecasts(qp,layer)[reader.choice];
+                    U adjusted=correction.predict(selected);
+                    bit=ac.code<true>(adjusted);
+                    correction.learn(bit);
+#else
                     bit=ac.code<true>(reader.width?forecasts(qp,layer)[reader.choice]:layer.coded);
+#ifdef DISCOVERY_TRACE
+                    U record[2]={forecasts(qp,layer)[reader.choice],U(reader.choice*2+bit)};
+                    discoveryTrace.write((char*)record,sizeof(record));
+#endif
+#endif
 #endif
                     layer.update(bit,qr,mode);
                     memory->update(bit,qp,s);
@@ -437,7 +455,15 @@ static int decode_packet(istream& in, U size) {
     ac.b.v.resize(bytes);
     if(!in.read((char*)ac.b.v.data(),bytes)) return 2;
     if(!local)ac.x=ac.b.get(32);
+#ifdef DISCOVERY_TRACE
+    if(!local)return 2;
+    discoveryTrace.open("decisions",ios::binary);
+#endif
     process<true>(data,ac);
+#ifdef DISCOVERY_TRACE
+    discoveryTrace.close();
+    if(!discoveryTrace)return 2;
+#endif
     if(local)reader.finish(ac);else ac.check_end();
     if(crc32(0,data.data()+pad,n)!=crc) return 2;
     cout.write((char*)data.data()+pad,n);
