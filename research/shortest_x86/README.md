@@ -1,5 +1,7 @@
 # Shortest x86 program
 
+See [predictor discovery and raw x86 search](DISCOVERY_ENGINE.md) for the round 18 optimizer, machine contracts and measured limits.
+
 See [the unified x86 optimizer](UNIFIED.md) for the round 17 search and its proof boundaries.
 
 This standalone MinArc experiment asks how few machine-code bytes can
