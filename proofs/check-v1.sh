@@ -94,6 +94,8 @@ lean -DwarningAsError=true -o "$build/proofs/SFX.olean" proofs/SFX.lean
 lean -DwarningAsError=true proofs/SFXTests.lean
 lean -DwarningAsError=true proofs/Structured.lean
 lean -DwarningAsError=true proofs/Causal.lean
+lean -DwarningAsError=true proofs/ArithmeticFit.lean
+python3 -m unittest test_arithmetic_fit.FitTests.test_receipts
 if [ "$#" -eq 2 ]; then
   lean --run proofs/Trace.lean "$1" "$2"
 else
