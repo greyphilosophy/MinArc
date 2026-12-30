@@ -39,6 +39,8 @@ members. A win can select MNA7 or a later compatible container. No x86
 instructions, emulators or external weights are embedded. The portable
 V decoder handles recovery.
 
+The [five synthetic regression cases](evidence/x86-general.json) record complete archive sizes, CPU and wall times, memory use and recovery hashes.
+
 The [standalone optimizer](research/shortest_x86/DISCOVERY_ENGINE.md)
 also supports bounded raw program search, Z3 checks and Calgary research
 through `python3 -m optimization.x86 --help`. Those experiments stay

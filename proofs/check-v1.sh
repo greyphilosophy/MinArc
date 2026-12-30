@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
-lean -DwarningAsError=true proofs/X86General.lean
 cd -- "$(dirname -- "$0")/.."
+lean -DwarningAsError=true proofs/X86General.lean
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
