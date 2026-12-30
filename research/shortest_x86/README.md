@@ -7,6 +7,191 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Sequential Calgary search
+
+The current minimum is **573,614 bytes** over the previous discovery
+family and 414 additional measured rows, including one repeated control
+in each of 10 rounds. Each round first reproduces the incumbent ELF by digest.
+A new minimum must pass Lean and a fresh byte comparison of the selected
+standalone executable against all 14 manifest files before the next expansion.
+The contract is Linux x86-64, empty environment, no input files, sorted
+concatenation on stdout. The selected patch matcher requires POPCNT.
+
+| Round | Rows | Whole ELF | Saved | Search CPU s | Proof CPU s | Replay CPU s | Total CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1. Tail calibration | 41 | 578,011 | 4 | 161.37 | 32.24 | 291.47 | 485.08 |
+| 2. Residual mixer | 41 | 576,325 | 1,686 | 203.14 | 35.77 | 308.43 | 547.34 |
+| 3. Scan and neighborhood | 36 | 575,736 | 589 | 156.07 | 22.27 | 237.40 | 415.73 |
+| 4. Patch matching | 13 | 574,914 | 822 | 310.61 | 23.35 | 276.51 | 610.47 |
+| 5. Conditional mixer | 41 | 574,488 | 426 | 395.68 | 46.12 | 333.39 | 775.19 |
+| 6. Seismic distribution | 61 | 574,207 | 281 | 201.23 | 37.44 | 279.39 | 518.06 |
+| 7. Byte PPM | 25 | 574,035 | 172 | 892.14 | 36.51 | 363.33 | 1,291.98 |
+| 8. Reader packing | 97 | 574,034 | 1 | 159.68 | 40.84 | 338.43 | 538.95 |
+| 9. Gradient conditioning | 34 | 574,034 | 0 | 451.45 | 39.47 | 340.42 | 831.35 |
+| 10. Compiler layout | 25 | 573,614 | 420 | 56.96 | 43.22 | 377.69 | 477.87 |
+| Sum | 414 | | 4,401 | 2,988.33 | 357.23 | 3,146.45 | 6,492.01 |
+
+Measured on a Xeon Platinum 8573C with GCC 14.2 and Lean 4.19.0. Search
+includes preparation, recoding, compilation, all losing trials,
+stream checks and bootstrap reconstruction. Timings include process and
+child user and system CPU. Totals use unrounded values. Cold setup adds
+518.638 CPU s for the original 2010 trace and 283.380 CPU s for the
+instrumented forecast capture ([signals.json](signals.json)). The combined
+cost is **7,294.03 CPU s**. The pinned previous search is an
+input. Its historical CPU is in [discovery.json](discovery.json). We also
+spent 35.272 CPU s rechecking that baseline before starting. Research,
+independent tests and development retries are outside benchmark CPU. An
+aborted seismic pilot lasted about 100 wall seconds before the fix below.
+The high-water RSS field is cumulative for each measuring process and its
+largest child, so it can include earlier work such as Lean.
+
+| Final physical component | Bytes |
+|---|---:|
+| Main arithmetic stream | 497,190 |
+| Side information | 5,702 |
+| Seismic samples | 37,783 |
+| Image | 18,275 |
+| Compressed decoder and seismic header bytes | 12,968 |
+| Loader including ELF overhead | 1,696 |
+| **Complete executable** | **573,614** |
+
+The 4,800 uncompressed seismic header bytes are inside the packed prefix.
+All schedules, weights at initialization, model code and constants needed
+at replay are charged in the file. Tables learned during decoding start
+from the reader's initialization. No reference trace, search receipts or
+champion program are read at replay.
+
+- ELF SHA-256 `7a85d23955b53241a4e1664aedf87006747628dff4a74bdb3af26eb7cb1f898e`
+- Output SHA-256 `3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124`
+- Output 3,141,622 bytes, 378.135 wall seconds
+
+An additional clean build reproduced the exact bytes in 9.001 CPU s.
+A second execution with stdin closed to data verified the manifest offsets,
+individual SHA-256 digests, exact bytes and absence of a trailing suffix
+in 379.655 CPU s. See [frontier_members.json](frontier_members.json).
+These two replays ran concurrently, so their CPU is useful for budgeting
+but the wall times are not isolated speed benchmarks. A separate round 9
+check compared cached and uncached recoding of configuration [1,1,13].
+Both emitted 497,198 identical bytes. Their CPU times were 7.475 and
+39.656 s respectively. All three extra checks are outside the search table.
+
+### What the comparisons mean
+
+The [Calgary archive list](https://mattmahoney.net/dc/calgary.html)
+reports package sizes. [rivals.json](rivals.json) records actual ELF sizes
+and hashes after extraction. Only lengths and physical byte matches are
+compared. The external programs were not revalidated against our stdout
+contract. This is not an official contest entry.
+
+| Entry | Archive | Extracted ELF | Identical stored suffix |
+|---|---:|---:|---:|
+| Mills | 574,266 | 574,462 | ZIP |
+| Szewczyk | 570,421 | 582,643 | 555,799 |
+| Szewczyk | 567,847 | 578,044 | 555,056 |
+| Szewczyk | 548,447 | 568,882 | 533,119 |
+| Immediata | 544,546 | 566,754 | 527,562 |
+| Szewczyk | 540,067 | 561,105 | 524,546 |
+
+For each ZPAQ file we measured the longest identical suffix just before
+the six-byte trailer. The boundary does not establish the semantics of
+every byte. The 561,481-byte Parsons ZIP contains 547,670 bytes of data,
+13,796 of packaged source and 15 of ZIP overhead. It has no comparable
+standalone ELF. Recompute the table with `python3 rivals.py DIRECTORY`
+using NUMBER.zpaq (574266.zip for Mills), with each original extracted
+member under NUMBER/. The script reads these files without executing them.
+
+Round 6 first passed Mills. Relative to the Mills physical split, the
+main and side streams saved 1,426 bytes and the picture saved 851. The
+seismic samples cost 277 more and the reader cost 1,745 more. The net
+was 255 bytes. The latest ELF beats Mills by 848 bytes. Reaching
+568,882 now requires 4,732 further bytes. External archive framing
+can reverse the ranking, as proved for two entries in [Comparison.lean](Comparison.lean).
+
+The split explains why the next target is hard. The 548,447-byte
+archive's extracted ELF has a 533,119-byte common suffix and 35,763
+remaining bytes. MinArc has a 558,950-byte fixed tail and 14,664 bytes
+outside it. The 21,099-byte saving outside that suffix only partly
+offsets the 25,831-byte longer tail. This physical comparison does not
+assign the difference to one predictor.
+
+Lean checks that all 25 compiler options have the same 558,950-byte
+stream total and at least 14,664 bytes of packed reader and bootstrap.
+To beat 568,882 by reader improvements alone, at most 9,931 bytes
+are available. To match a 511,909-byte budget, stream savings must be
+at least 47,041 bytes plus every byte of reader overhead. That last
+bound applies to a hypothetical equal byte budget. The 511,909 archive
+and our ELF have different delivery rules.
+
+### Mechanisms and checks
+
+1. Calibrate the smaller tail probability. Also test histories of recent
+   prediction errors. The original predictor keeps its own state.
+2. Record five intermediate probabilities, eight component forecasts,
+   file and context information and the original probability for
+   18,022,496 decisions. Verify the reference decisions and strip every
+   target bit before forecasting. Learn residual log odds online.
+3. Reverse the vertical or horizontal scan and search bit neighborhoods
+   and update rates. Restore orientation before emitting the page.
+4. Following the patch-matching direction described in Andrew Epstein's
+   Calgary entry, compare causal strips in a linked index, vote by Hamming
+   distance and add nearest-class distance as a second mixer feature.
+5. Specialize the correction by partial byte, file, disagreement, confidence
+   and failure history. All weights are updated after recovering the bit.
+6. Tune the initial covariance, scale, memory and clipping of the numerical
+   predictor. One pilot reached a zero frequency at sample index 11,591.
+   The new variants evaluate the smaller tail in factored form to avoid
+   cancellation. Round6 proves the rational identity. The old control
+   retains its original arithmetic.
+7. Inspired by Szewczyk's targeted PPM and the PPM component of Parsons's
+   entry, track transformed byte suffixes in a trie. Exclude known symbols,
+   distribute escape mass, and test count-update exclusion. Convert the
+   resulting byte distribution into eight sequential binary probabilities.
+8. Price different numbers of prefix masks, initial weights, smoothing
+   and update rates. Each bootstrap must regenerate the full inner ELF.
+9. Scale learning by an estimate of logistic curvature and discount shared
+   banks. The host can cache the PPM levels from the control. The deployed
+   decoder recomputes them online.
+10. Recompile the fixed-packet winner with a bounded list of GCC options.
+    Keep the entire packet digest fixed and compare the wrapped programs.
+    Disabling the second instruction scheduling pass with
+    `-fno-schedule-insns2` saved 420 packed bytes.
+
+### Certificate boundary and reproduction
+
+[Grid.lean](Grid.lean) independently enumerates the ordered choices.
+[frontier.py](frontier.py) generates the measured Lean rows from each
+receipt. [Frontier.lean](Frontier.lean) checks coverage, component totals,
+the control and the minimum, then takes the union with the preceding
+family. For every strict improvement the checker also proves that the new
+length was absent from the previous priced family. Each round fixes the
+previously selected settings it does not vary. This covers the union
+of those finite tables, with no extrapolation to their Cartesian product
+or all x86-64 programs. The model lemmas cover mathematical invariants.
+The correspondence of compiled code, measured sizes, floating-point
+behavior and output bytes is tested empirically. Only selected programs
+receive full standalone replay. Offline checking does not execute an ELF.
+
+Run in isolation with the pinned archive, pyppmd and compiler from the
+discovery experiment. The check command needs only the repository, Python
+and Lean. Each benchmark uses prior checked-in receipts. Omit the optional
+trace and signals arguments to regenerate both from the pinned reference.
+
+```sh
+python3 frontier_cli.py check 10
+python3 -m unittest -v test_frontier
+python3 frontier_cli.py bench 9 /path/to/cc580.zip /path/to/calgary --output restore9 > run9.json
+python3 frontier_cli.py check 9 --receipt run9.json
+python3 frontier_cli.py bench 10 /path/to/cc580.zip /path/to/calgary --incumbent restore9 --output restore10 > run10.json
+python3 frontier_cli.py check 10 --receipt run10.json
+python3 verify_frontier.py 10 restore10 /path/to/calgary
+```
+
+Pass `--trace /path/to/bits` to reuse the pinned reference decisions.
+Rounds 2 through 9 accept `--signals /path/to/signals` for the verified
+576,719,872-byte forecast capture. Round 10 takes its packet from the
+hash-checked round 9 program and regenerates the embedded headers. The
+builder refuses unexpected control hashes or stream mismatches.
+
 ## Discovering Calgary program parameters
 
 [discovery.py](discovery.py) evaluates 72 full Linux x86-64 ELFs. The

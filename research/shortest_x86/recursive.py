@@ -151,7 +151,7 @@ for(int j=0;j<nx;j+=8){
     )
 
 
-def build(w, src, mode, packet, adapter=None):
+def build(w, src, mode, packet, adapter=None, *, flags=()):
     import grammar
 
     t = clock()
@@ -172,6 +172,7 @@ def build(w, src, mode, packet, adapter=None):
         '-std=gnu++17',
         '-Oz',
         '-fno-inline-functions-called-once',
+        *flags,
         '-fpermissive',
         '-fno-strict-aliasing',
         '-fno-threadsafe-statics',

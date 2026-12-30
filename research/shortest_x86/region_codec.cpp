@@ -4,6 +4,9 @@
 #ifdef ENCODE_REGION
 #define PACK_FIELDS
 #endif
+#ifdef PATCH_ROWS
+#include "patch.h"
+#endif
 #include "../../core/sfx/raster.h"
 #else
 #ifdef SEGMENT

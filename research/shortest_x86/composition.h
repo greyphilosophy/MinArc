@@ -63,7 +63,11 @@ static U cut(int i,double mean,double scale){
 #if LAW == 1
     double v=2.56+z*z;
 #elif LAW == 2
+#ifdef GEO_TENTHS
+    double v=GEO_TENTHS*GEO_TENTHS*.01+z*z;
+#else
     double v=4.84+z*z;
+#endif
 #else
     double v=1+z*z;
 #endif
@@ -73,7 +77,15 @@ static U cut(int i,double mean,double scale){
 #if LAW == 1
     double p=.5+.25*u*(3-t);
 #else
+#ifdef GEO_PRIOR
+    // Evaluate the smaller tail directly. The expanded polynomial can
+    // reverse two adjacent cuts by one tick when the CDF rounds to one.
+    double a=magnitude(u),b=1-a;
+    double tail=b*b*b*(8+a*(9+3*a))/16;
+    double p=u<0?tail:1-tail;
+#else
     double p=.5+u*(15+t*(3*t-10))/16;
+#endif
 #endif
     return i+limit+U((p<0?0:p>1?1:p)*(base-2*limit));
 #else
@@ -158,7 +170,11 @@ static void run(B *output,const B *packet){
             reset=false;
             if(SEGMENT){k=span.order;decay=1.-1./span.memory;}
             pred={};
+#ifdef GEO_PRIOR
+            for(int j=0;j<k;j++)pred.P[j][j]=1./(1u<<GEO_PRIOR);
+#else
             for(int j=0;j<k;j++)pred.P[j][j]=.01;
+#endif
         }
         for(int j=0;j<absval(span.length);j++,output+=4){
             U w=0;
@@ -206,7 +222,9 @@ static void run(B *output,const B *packet){
 #if DIRECT
                 value=dist.sample(value,mean,width);
                 double e=magnitude(expand(value)-mean);
-#if LAW
+#ifdef GEO_MEMORY
+                width+=((e<width*GEO_CAP?e:width*GEO_CAP)-width)/GEO_MEMORY;
+#elif LAW
                 width+=(e<width*5?e:width*5)*.125-width*.125;
 #else
                 width+=(e<width*6?e:width*6)*.0625-width*.0625;
