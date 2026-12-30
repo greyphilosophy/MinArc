@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as td:
     ]:
         src.write_bytes(data)
         old, new = folder/(label+'.old'), folder/(label+'.new')
-        run(*cli, 'compress', src, new)
+        run(*cli, 'compress', src, new, '--no-experts')
         packet = new.read_bytes()[88:]
         if expected is not None:
             assert packet.startswith(expected), label
@@ -80,7 +80,7 @@ with tempfile.TemporaryDirectory() as td:
     d = Path(td)
     data = bytes(1 << 20) + bytes(range(256))*64
     (d/'source').write_bytes(data)
-    run(*cli, 'compress', d/'source', d/'mixed', '--chunk-mib', '1')
+    run(*cli, 'compress', d/'source', d/'mixed', '--chunk-mib', '1', '--no-experts')
     blob = (d/'mixed').read_bytes()
     assert blob[88:90] == b'R\0' and blob[130:134] == b'OCM1'
     run(*cli, 'decompress', d/'mixed', d/'out')

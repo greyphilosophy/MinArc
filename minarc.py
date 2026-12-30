@@ -43,7 +43,7 @@ def run(exe, args, cwd, dest=None, stdin=None):
         sys.stderr.buffer.write(r.stderr)
     return r.returncode
 
-def member(data, temp, online=True, retain=None):
+def member(data, temp, online=True, retain=None, experts=True, ledger=None):
     if len(data) <= 80:
         return b'\0'+data
     if data.count(data[:1])==len(data):
@@ -61,12 +61,27 @@ def member(data, temp, online=True, retain=None):
             os.link(out, retain)
         if online and len(data)>=4096:
             challenger=temp/"online"
-            try:
-                run("online",["c",src],temp,challenger)
-                if challenger.stat().st_size < out.stat().st_size:
-                    out=challenger
-            except (OSError, RuntimeError) as error:
-                print(f"Skipping OCM1 candidate: {error}",file=sys.stderr)
+            trial=temp/"expert"
+            offers=[out]
+            if experts:
+                try:
+                    run("online",["pair",src,trial],temp,challenger)
+                    if not trial.is_file() or not trial.stat().st_size:
+                        raise RuntimeError("missing OCX1 packet")
+                    offers.extend([challenger,trial])
+                except (OSError, RuntimeError) as error:
+                    print(f"Skipping OCX1 candidate: {error}",file=sys.stderr)
+            if len(offers)==1:
+                try:
+                    run("online",["c",src],temp,challenger)
+                    offers.append(challenger)
+                except (OSError, RuntimeError) as error:
+                    print(f"Skipping OCM1 candidate: {error}",file=sys.stderr)
+            out=min(offers,key=lambda f:f.stat().st_size)
+            if ledger is not None:
+                sizes={f.name:f.stat().st_size for f in offers}
+                sizes["literal"]=len(data)+1
+                ledger.append(sizes)
     if out.stat().st_size >= len(data)+1:
         return b'\0'+data
     return out.read_bytes()
@@ -92,7 +107,7 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None):
     set_used=False
     if sets:
         from collections import Counter
@@ -145,8 +160,8 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             sha.update(data)
             total+=len(data)
             with tempfile.TemporaryDirectory(dir=temp) as td:
-                if retain is not None and size <= chunk:
-                    buf=member(data,Path(td),online,retain)
+                if retain is not None or not experts or ledger is not None:
+                    buf=member(data,Path(td),online,retain if size<=chunk else None,experts,ledger)
                 else:
                     buf=member(data,Path(td)) if online else member(data,Path(td),online=False)
             if residual or bank:
@@ -231,7 +246,7 @@ def uncode(src,temp,out,cache=()):
         run("slim",["decode",src,*cache],temp,out)
     else:
         with src.open("rb") as f:
-            online=f.read(4)==b"OCM1"
+            online=f.read(4) in (b"OCM1",b"OCX1")
         if online:
             run("online",["d",src],temp,out)
         else:
@@ -367,8 +382,10 @@ def main():
         if SLIM:
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
-            p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
+            p.add_argument("--general-only",action="store_true",help="disable both online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--no-experts",action="store_true",
+                               help="keep OCM1 but disable the OCX1 challenger")
                 p.add_argument("--global-tree",action="store_true",
                                help="also fit one Joint 2 tree across chunks (up to 1 GiB)")
                 p.add_argument("--feedback",action="store_true",
@@ -452,6 +469,7 @@ def main():
         check(not os.path.lexists(target),"destination exists")
     stats={}
     flex_report=None
+    online_rows=[]
     with tempfile.TemporaryDirectory(dir=target.parent if target else None) as td:
         temp=Path(td).resolve()
         out=temp/"result"
@@ -483,7 +501,8 @@ def main():
             flex=not SLIM and (args.global_tree or args.feedback)
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
-                     retain=temp/"whole" if flex else None)
+                     retain=temp/"whole" if flex else None,
+                     experts=not SLIM and not args.no_experts,ledger=online_rows)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -516,6 +535,8 @@ def main():
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
                     output_bytes=out.stat().st_size,output_sha256=digest(out))
+        if online_rows:
+            report["member_offers"]=online_rows
         incumbent=report['output_bytes']
         if flex_report is not None:
             report["flex"]=flex_report

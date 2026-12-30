@@ -1,27 +1,38 @@
 #include "codec.h"
 #include "online_model.h"
-template<bool decode> void process(vector<B>& data, AC& ac){
+#include "general_experts.h"
+template<bool decode> void process(vector<B>& data, AC& ac,bool enhanced=false,AC* trial=nullptr){
     vector<Cell> cells(1<<25);
     vector<U> last(1<<21);
-    online_model<decode>(data,ac,cells,last);
+    auto expert=enhanced?make_unique<Experts>():nullptr;
+    online_model<decode>(data,ac,cells,last,expert.get(),trial);
 }
 int main(int argc,char**argv){
-    if(argc!=3)return 2;
+    bool pair=argc==4&&string(argv[1])=="pair";
+    if(argc!=3&&!pair)return 2;
     ifstream in(argv[2],ios::binary|ios::ate);
     if(!in||in.tellg()<1||in.tellg()>67108876)return 2;
     U size=in.tellg();in.seekg(0);tables();AC ac;
-    if(string(argv[1])=="c"){
+    if(pair||string(argv[1])=="c"){
         vector<B> v(pad+size);
         if(!in.read((char*)v.data()+pad,size))return 2;
-        process<false>(v,ac);ac.finish();
+        AC alt;
+        process<false>(v,ac,pair,pair?&alt:nullptr);ac.finish();
+        if(pair){
+            alt.finish();
+            ofstream f(argv[3],ios::binary);
+            f.write("OCX1",4);wr(f,size);wr(f,crc32(0,v.data()+pad,size));
+            f.write((char*)alt.b.v.data(),alt.b.v.size());
+            f.close();if(!f)return 2;
+        }
         cout.write("OCM1",4);wr(cout,size);wr(cout,crc32(0,v.data()+pad,size));
         cout.write((char*)ac.b.v.data(),ac.b.v.size());
     }else{
-        char sig[4];if(size<17||!in.read(sig,4)||memcmp(sig,"OCM1",4))return 2;
+        char sig[4];if(size<17||!in.read(sig,4)||(memcmp(sig,"OCM1",4)&&memcmp(sig,"OCX1",4)))return 2;
         U n=rd(in),crc=rd(in);if(!n||n>67108864)return 2;
         vector<B> v(pad+n);ac.b.v.resize(size-12);
         if(!in.read((char*)ac.b.v.data(),size-12))return 2;
-        ac.x=ac.b.get(32);process<true>(v,ac);ac.check_end();
+        ac.x=ac.b.get(32);process<true>(v,ac,sig[2]=='X');ac.check_end();
         if(crc32(0,v.data()+pad,n)!=crc)return 2;
         cout.write((char*)v.data()+pad,n);
     }

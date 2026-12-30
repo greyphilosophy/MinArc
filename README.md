@@ -114,7 +114,7 @@ Use `--global-tree` or `--feedback` to compare [whole-file Joint 2 and adaptive 
 
 ### Online context mixing
 
-Standard compression tries OCM1 on each nonconstant chunk of at least 4,096 bytes. The original search still runs. The encoder replaces its result only for a strictly smaller complete member, including the OCM1 header. Ties and optional encoder failures retain the original candidate. There is no new selector byte. Use `python3 minarc.py compress input old.min --general-only` for readers predating OCM1. Rebuild with `bash core/build.sh` before decoding new archives.
+Standard compression tries OCM1 and [OCX1](proofs/GENERAL_EXPERTS.md) together for each nonconstant chunk of at least 4,096 bytes. The encoder compares complete packets against the ordinary Joint 2 result and the literal fallback. OCX1 needs a rebuilt reader. Use `--no-experts` for OCM1 compatibility or `--general-only` to disable both online candidates. Rebuild with `bash core/build.sh` before decoding new archives.
 
 An OCM1 member starts with ASCII OCM1, uint32 raw length, uint32 CRC-32 of the original bytes (both little-endian), then one terminated arithmetic stream. The predictor resets for each member. Twenty-three hashed count predictors and one match predictor feed four adaptive weight sets. Extra encoding work and the decoder binary are outside the stored-byte objective. The direct whole-file research tool below still produces native Flex Joint packets.
 
