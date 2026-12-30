@@ -108,6 +108,10 @@ The wrapper stores a single repeat byte for long constant chunks, stores tiny in
 
 General can restore General and Slim MNA1 archives and the exact historical enwik9 FlexFeedback archive. It does not use the fitted enwik9 preset to encode. The historical Joint 2 archive was fit globally. Its 168,610,780-byte result does not predict the size obtained with independent MNA1 chunks. The native research reader under core also understands trusted legacy PT02, MS05, MR03 and FJ family streams. Legacy literal streams lack integrity checks, so use the public CLI for new files.
 
+### Whole-file fitting and adaptive feedback
+
+Use `--global-tree` or `--feedback` to compare [whole-file Joint 2 and adaptive tree offers](proofs/FLEX_FEEDBACK.md) with the existing archive, including OCM1. The latter flag includes both searches.
+
 ### Online context mixing
 
 Standard compression tries OCM1 on each nonconstant chunk of at least 4,096 bytes. The original search still runs. The encoder replaces its result only for a strictly smaller complete member, including the OCM1 header. Ties and optional encoder failures retain the original candidate. There is no new selector byte. Use `python3 minarc.py compress input old.min --general-only` for readers predating OCM1. Rebuild with `bash core/build.sh` before decoding new archives.

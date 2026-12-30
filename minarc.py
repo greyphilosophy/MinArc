@@ -43,7 +43,7 @@ def run(exe, args, cwd, dest=None, stdin=None):
         sys.stderr.buffer.write(r.stderr)
     return r.returncode
 
-def member(data, temp, online=True):
+def member(data, temp, online=True, retain=None):
     if len(data) <= 80:
         return b'\0'+data
     if data.count(data[:1])==len(data):
@@ -57,6 +57,8 @@ def member(data, temp, online=True):
         run("slim",["fit",src,tree],temp,out)
     else:
         run("pack.py",[src,out],temp)
+        if retain is not None:
+            os.link(out, retain)
         if online and len(data)>=4096:
             challenger=temp/"online"
             try:
@@ -90,7 +92,7 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None):
     set_used=False
     if sets:
         from collections import Counter
@@ -143,7 +145,10 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             sha.update(data)
             total+=len(data)
             with tempfile.TemporaryDirectory(dir=temp) as td:
-                buf=member(data,Path(td)) if online else member(data,Path(td),online=False)
+                if retain is not None and size <= chunk:
+                    buf=member(data,Path(td),online,retain)
+                else:
+                    buf=member(data,Path(td)) if online else member(data,Path(td),online=False)
             if residual or bank:
                 from template_codec import choose
                 selected=choose(data,buf)
@@ -364,6 +369,10 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
             if not SLIM:
+                p.add_argument("--global-tree",action="store_true",
+                               help="also fit one Joint 2 tree across chunks (up to 1 GiB)")
+                p.add_argument("--feedback",action="store_true",
+                               help="include global tree and reprice eligible adaptive predictions")
                 choices=p.add_mutually_exclusive_group()
                 p.add_argument("--function-depth",type=int,metavar="1..32",
                                help="maximum recursive function layers (default 8)")
@@ -442,6 +451,7 @@ def main():
     if target:
         check(not os.path.lexists(target),"destination exists")
     stats={}
+    flex_report=None
     with tempfile.TemporaryDirectory(dir=target.parent if target else None) as td:
         temp=Path(td).resolve()
         out=temp/"result"
@@ -470,8 +480,10 @@ def main():
             check(digest(out)==EXPANDED,"expanded cache checksum failed")
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
+            flex=not SLIM and (args.global_tree or args.feedback)
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
-                     args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only)
+                     args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
+                     retain=temp/"whole" if flex else None)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -495,11 +507,19 @@ def main():
                 if len(blob)<prior:
                     out.write_bytes(blob)
                     fmt="MAB1"
+            if flex:
+                from optimization.flex_feedback import compete
+                flex_report=compete(src,out,temp,args.feedback,recover)
+                if flex_report["winner"]!="incumbent":
+                    fmt="MNP1"
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
                     output_bytes=out.stat().st_size,output_sha256=digest(out))
         incumbent=report['output_bytes']
+        if flex_report is not None:
+            report["flex"]=flex_report
+            incumbent=flex_report['prior_bytes']
         if abstraction_report is not None:
             report['abstraction']=abstraction_report
             incumbent=abstraction_report.get('prior',incumbent)
