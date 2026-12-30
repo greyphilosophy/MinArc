@@ -6,7 +6,11 @@ struct Count {
         int mass[2];
         U lo[2],hi[2],seen[2],last[2][4];
     };
+#ifdef MINARC_SWITCH_ELF
+    Pair tab[1<<22];
+#else
     vector<Pair> tab=vector<Pair>(1<<22);
+#endif
     Pair* row[8];U key[8],word=0,prev=0;
     int x[81]={};
     struct Rate {U n[2];};
