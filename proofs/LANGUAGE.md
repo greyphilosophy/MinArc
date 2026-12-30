@@ -64,6 +64,8 @@ The entropy primitive adapts Jarek Duda’s [asymmetric numeral systems](https:/
 
 ## Determining the minimum length
 
+[Joint cost proofs](KNOWLEDGE.md) connect the V1 minimum to stored knowledge, generator instructions, residual bytes and framing.
+
 [Length.lean](Length.lean) answers two questions without requiring the caller to supply a winning program.
 
 - `fits x k` decides whether any successful V1 program for x costs at most k bytes. The theorem `fits_iff` proves both directions, including negative answers.
