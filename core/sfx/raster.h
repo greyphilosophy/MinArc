@@ -4,20 +4,55 @@ namespace raster {
 using Byte=unsigned char;
 using Word=unsigned;
 static Byte table[1<<21][2];
-#ifdef MINARC_WIDE_RASTER
+#ifdef RASTER_RATE
+constexpr int Radius=3840, Banks=1025, Gain=RASTER_RATE;
+#elif defined(MINARC_WIDE_RASTER)
 constexpr int Radius=3840, Banks=1025, Gain=13;
 #else
 constexpr int Radius=2048, Banks=34, Gain=14;
 #endif
-#ifdef MINARC_MULTISCALE
+#if RASTER_MODE == 2
+constexpr int Features=28;
+#elif defined(MINARC_MULTISCALE)
 constexpr int Features=20;
 #else
 constexpr int Features=12;
 #endif
+#ifdef PATCH_ROWS
+static int weights[Banks][Features+2];
+#else
 static int weights[Banks][Features];
+#endif
 static int odds[256],probability[2*Radius+1];
 
+#if RASTER_DIRECTION
+// Reverse rows and/or reverse pixel order within rows. The two operations
+// commute, so the same loop in the encoder and reader is sufficient.
+static void orient(Byte *data, Word n, Word width){
+#if RASTER_DIRECTION & 1
+    for(Word i=0;i<n/2;i++){
+        Word j=n-width-(i/width)*width+i%width;
+        Byte b=data[j];data[j]=data[i];data[i]=b;
+    }
+#endif
+#if RASTER_DIRECTION & 2
+    auto reverse=[](Byte b){
+        b=(b>>4)|(b<<4);
+        b=(b&0xcc)>>2|(b&0x33)<<2;
+        return Byte((b&0xaa)>>1|(b&0x55)<<1);
+    };
+    for(Word i=0;i<n;i+=width)for(Word j=0;j<width/2;j++){
+        Byte *a=data+i+j,*z=data+i+width-1-j;
+        Byte b=reverse(*a);*a=reverse(*z);*z=b;
+    }
+#endif
+}
+#endif
+
 static void run(Byte *data,Word n,Word width,const Byte *packet){
+#if RASTER_DIRECTION && defined(PACK_FIELDS)
+    orient(data,n,width);
+#endif
     for(int i=0;i<256;i++){
         Word v=4*i+1;
         int k=31-__builtin_clz(v);
@@ -53,7 +88,7 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
         Word eight=window(8*stride-8);
 #endif
 #endif
-        Word keys[]={left,up,two, (left&7)+(a&31)*8,
+        Word keys[Features]={left,up,two, (left&7)+(a&31)*8,
             (left&31)+(a&127)*32, (left&127)+(a&511)*128,
             (left&7)+(a&31)*8+(b&31)*256,
             (left&15)+(a&127)*16+(b&127)*2048,
@@ -73,9 +108,27 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
         keys[18]=(left&15)+(((up>>DISCOVERY_SHIFT)&63)<<4)+((two&63)<<10);
         keys[19]=(left&15)+((up&63)<<4)+(((two>>DISCOVERY_SHIFT)&63)<<10);
 #endif
+#if RASTER_MODE == 2
+        Word five=window(5*stride-8),six=window(6*stride-8);
+        Word c=three>>6,d=four>>6;
+        keys[20]=five;
+        keys[21]=six;
+        keys[22]=window(8*stride-8);
+        keys[23]=window(12*stride-8);
+        keys[24]=(a&31)|((b&31)<<5)|((c&31)<<10)|((d&31)<<15);
+        keys[25]=up^(two<<1)^(three<<2)^(four<<3);
+        keys[26]=left*65536u+two;
+        keys[27]=(a&7)|((b&7)<<3)|((c&7)<<6)|((d&7)<<9)|(((five>>6)&7)<<12)|(((six>>6)&7)<<15);
+#endif
         Byte *rows[Features];
+#ifdef PATCH_ROWS
+        int x[Features+2],sum=0;
+#else
         int x[Features],sum=0;
-#ifdef MINARC_WIDE_RASTER
+#endif
+#if RASTER_MODE
+        int *local=weights[1+(keys[8]&255)+256*((left>>2)&3)];
+#elif defined(MINARC_WIDE_RASTER)
         int *local=weights[1+(keys[4]&1023)];
 #else
         int *local=weights[1+(keys[3]&31)];
@@ -86,6 +139,11 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
             x[j]=odds[r[1]]-odds[r[0]];
             sum+=x[j]*(weights[0][j]+local[j]);
         }
+#ifdef PATCH_ROWS
+        bool active=patch::predict(window,stride,left,up,two,x[Features],x[Features+1]);
+        for(int j=Features;j<Features+2;j++)
+            sum+=x[j]*(weights[0][j]+local[j]);
+#endif
         int z=(sum>>12)+Radius;
         int p=probability[z<0?0:z>2*Radius?2*Radius:z];
         Word mid=low+(((unsigned long)(high-low)*(65536-p))>>16);
@@ -105,12 +163,20 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
             low<<=8;
             high=high*256+255;
         }
+#ifdef PATCH_ROWS
+        if(active)patch::learn(bit);
+        for(int j=0;j<Features+2;j++){
+#else
         for(int j=0;j<Features;j++){
+#endif
             int d=((bit*65536-p)*x[j]+(1<<(Gain-1)))>>Gain;
             for(int* w:{weights[0],local}){
                 int u=w[j]+d;
                 w[j]=u< -32768?-32768:u>32768?32768:u;
             }
+#ifdef PATCH_ROWS
+            if(j>=Features)continue;
+#endif
             Byte *r=rows[j];
             if(r[bit]<255)++r[bit];
             if(r[1-bit]>5)r[1-bit]=3+r[1-bit]/2;
@@ -118,6 +184,8 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
     }
 #ifdef PACK_FIELDS
     for(int i=0;i<4;i++,low<<=8)putchar(low>>24);
+#elif RASTER_DIRECTION
+    orient(data,n,width);
 #endif
 }
 }
