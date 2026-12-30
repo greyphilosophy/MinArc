@@ -10,6 +10,9 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
+[Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental
+alphabet grammars, continuous training and five final predictor fits.
+
 [Insufficiency certificates](proofs/INSUFFICIENCY.md) adds a General audit
 that tests five restrictions against exact Calgary reconstructions and the
 pinned 511909 reference.
