@@ -46,7 +46,8 @@ def check(src, old, new):
             args[2].write_bytes((old/'wire').read_bytes()[88:])
             dest.write_bytes(bytes(costs['online']))
         elif exe == 'joint':
-            dest.write_bytes((new/'packet').read_bytes())
+            # This receipt predates the optional image competition.
+            dest.write_bytes(b'' if args[0]=='i' else (new/'packet').read_bytes())
         else:
             raise ValueError(exe)
 

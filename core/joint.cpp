@@ -2,6 +2,7 @@
 #include "joint_src/adaptive.h"
 
 #include "joint_src/weights.h"
+#include "joint_src/images.h"
 
 #ifdef FIT_CAPTURE
 static const char *argvTrace;
@@ -118,10 +119,16 @@ static void encode(const Bytes &src){
 
 static Bytes getGroup(istream &in,U n,U w){
     U route=in.get(),mode=in.get(),length=rd(in),size=rd(in);
-    require(in && route<=7 && mode<=calibration::gradient::mode && size && size<=n);
+    require(in && route<=7 && mode<=image::lastMode && size && size<=n);
     require(length && length<=2*n && (route==7 || length>=n));
     if(route!=4 && route!=5 && route!=7)require(length==n);
     Bytes buf(size);require(bool(in.read((char*)buf.data(),size)));
+    // Mode 17 uses the existing span width to distinguish raster and ordinary groups.
+    static_assert(image::patchMode==calibration::gradient::mode);
+    if(mode>image::patchMode || (mode==image::patchMode && w)){
+        require(!route && length==n);
+        return image::restore(move(buf),n,w,mode);
+    }
     if(mode>=calibration::first){
         require(!route && !w);
         return calibration::restore(move(buf),n,mode);
@@ -197,7 +204,18 @@ int main(int argc,char **argv)try{
     require(in && in.tellg()>0 && in.tellg()<=block+512);
     U size=in.tellg();in.seekg(0);tables();
 #ifndef JX_READ
-    if(string(argv[1])=="c"){
+    if(string(argv[1])=="i"){
+        require(size<=image::limit);
+        Bytes src(size);require(bool(in.read((char*)src.data(),size)));
+        Bytes prior;
+        for(int b;(b=cin.get())!=EOF;){
+            require(prior.size()<=size+512);
+            prior.push_back(B(b));
+        }
+        image::Search search(src);
+        search.run(prior);
+        if(!search.best.empty())cout.write((char*)search.best.data(),search.best.size());
+    }else if(string(argv[1])=="c"){
         require(size<=block);
         Bytes src(size);require(bool(in.read((char*)src.data(),size)));
 #ifdef FIT_CAPTURE

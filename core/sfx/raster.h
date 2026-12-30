@@ -18,7 +18,7 @@ constexpr int Features=20;
 #else
 constexpr int Features=12;
 #endif
-#ifdef PATCH_ROWS
+#if defined(PATCH_ROWS) || defined(IMAGE_PATCH)
 static int weights[Banks][Features+2];
 #else
 static int weights[Banks][Features];
@@ -50,7 +50,14 @@ static void orient(Byte *data, Word n, Word width){
 #endif
 
 #ifdef JOINT_PAGE
-static void run(Byte *data,Word n,Word width,const Byte *packet,const Byte *end,vector<Byte> &stream){
+static void run(Byte *data,Word n,Word width,const Byte *packet,const Byte *end,vector<Byte> &stream
+#ifdef IMAGE_PATCH
+                ,bool usePatch=false
+#endif
+                ){
+#ifdef IMAGE_PATCH
+    image::Dictionary dictionary(usePatch);
+#endif
     memset(table,0,sizeof(table));
     memset(weights,0,sizeof(weights));
     auto take=[&](){require(packet!=end);return *packet++;};
@@ -132,7 +139,7 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
         keys[27]=(a&7)|((b&7)<<3)|((c&7)<<6)|((d&7)<<9)|(((five>>6)&7)<<12)|(((six>>6)&7)<<15);
 #endif
         Byte *rows[Features];
-#ifdef PATCH_ROWS
+#if defined(PATCH_ROWS) || defined(IMAGE_PATCH)
         int x[Features+2],sum=0;
 #else
         int x[Features],sum=0;
@@ -150,8 +157,12 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
             x[j]=odds[r[1]]-odds[r[0]];
             sum+=x[j]*(weights[0][j]+local[j]);
         }
-#ifdef PATCH_ROWS
+#if defined(PATCH_ROWS) || defined(IMAGE_PATCH)
+#ifdef IMAGE_PATCH
+        bool active=dictionary.predict(window,stride,left,up,two,x[Features],x[Features+1]);
+#else
         bool active=patch::predict(window,stride,left,up,two,x[Features],x[Features+1]);
+#endif
         for(int j=Features;j<Features+2;j++)
             sum+=x[j]*(weights[0][j]+local[j]);
 #endif
@@ -182,8 +193,12 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
             low<<=8;
             high=high*256+255;
         }
-#ifdef PATCH_ROWS
+#if defined(PATCH_ROWS) || defined(IMAGE_PATCH)
+#ifdef IMAGE_PATCH
+        if(active)dictionary.learn(bit);
+#else
         if(active)patch::learn(bit);
+#endif
         for(int j=0;j<Features+2;j++){
 #else
         for(int j=0;j<Features;j++){
@@ -193,7 +208,7 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
                 int u=w[j]+d;
                 w[j]=u< -32768?-32768:u>32768?32768:u;
             }
-#ifdef PATCH_ROWS
+#if defined(PATCH_ROWS) || defined(IMAGE_PATCH)
             if(j>=Features)continue;
 #endif
             Byte *r=rows[j];
