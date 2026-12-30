@@ -36,6 +36,9 @@ static const Z masks[]={
 #define PREFIX_ALPHA .05f
 #define PREFIX_RATE 8.77e-11f
 #endif
+#ifndef FOURTH
+#define FOURTH(h) (((h)>>16)&255)
+#endif
 typedef union {float f; int i;} Bits;
 #else
 static B counts[1<<21][2];
@@ -44,6 +47,13 @@ static void code(void) {
     U low=0,high=~0u;
 #ifdef MIX_PREFIX
     Z history=0;
+#ifdef DIGIT_MASKS
+    const B *p0=digits;
+    for(U k=0;k<32;k++){
+        while(*p0!=66) masks[k]=masks[k]*256+*p0++;
+        p0++;
+    }
+#endif
     for(int j=0;j<6400;j++)for(int k=0;k<PREFIX_WIDTH;k++)weights[j][k]=PREFIX_PRIOR;
 #else
     U history=0;
@@ -63,7 +73,7 @@ static void code(void) {
             float *rows[32],feature[32],sum=0;
             U j=7-b;
             float *w[]={weights[c],weights[256+(history&255)*8+j],
-                weights[2304+((history>>8)&255)*8+j],weights[4352+((history>>16)&255)*8+j]};
+                weights[2304+((history>>8)&255)*8+j],weights[4352+FOURTH(history)*8+j]};
             const Z h=0x9e3779b97f4a7c15ul;
             for(U k=0;k<PREFIX_WIDTH;k++){
                 float *r=rows[k]=counts[(((history&masks[k])*h+k+1)*h+c)*h>>42];
@@ -152,6 +162,9 @@ static void send(long fd,const B *p,Z n){
 }
 __attribute__((noreturn,force_align_arg_pointer)) void start(void){
     code();
+#ifdef UNDO_HEADER
+    undo_header(recovered+FILTER_SIZE);
+#endif
 #ifdef NORMALIZE
     // The builder checks that this reversible filter has no collisions.
     #ifndef FILTER_SIZE

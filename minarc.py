@@ -117,7 +117,13 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False):
+    if x86_search:
+        from optimization import x86_general
+        x86_general.kernels()
+        search_stats=x86_general.ledger(HEADER.size)
+        if stats is not None:
+            stats['x86_search']=search_stats
     set_used=False
     if sets:
         from collections import Counter
@@ -223,6 +229,11 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 buf=choose_sets(data,buf,set_stats,FRAME.size)
             if frontier_depth is not None:
                 selected=frontier.choose(data,buf,bounds,FRAME.size)
+                if len(selected)<len(buf):
+                    transform_used=True
+                    buf=selected
+            if x86_search:
+                selected=x86_general.choose(data,buf,search_stats,FRAME.size)
                 if len(selected)<len(buf):
                     transform_used=True
                     buf=selected
@@ -396,6 +407,8 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--x86-search",action="store_true",
+                               help="search verified x86 kernels for portable V members (optional dependencies)")
                 p.add_argument("--no-joint",action="store_true",
                                help="retain OCX1 but skip the regional joint search")
                 p.add_argument("--no-experts",action="store_true",
@@ -517,7 +530,7 @@ def main():
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
-                     joint=not SLIM and not args.no_joint)
+                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -563,6 +576,10 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if 'x86_search' in stats:
+            report['x86_search']=stats.pop('x86_search')
+            check(report['x86_search']['selected_bytes']==incumbent,"x86 price mismatch")
+            incumbent=report['x86_search']['prior_bytes']
         if 'sets' in stats:
             report['sets']=stats.pop('sets')
             expected=stats.get('frontier',{}).get('prior_bytes',incumbent)

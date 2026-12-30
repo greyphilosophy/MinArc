@@ -1,5 +1,9 @@
 # Shortest x86 program
 
+See [predictor discovery and raw x86 search](DISCOVERY_ENGINE.md) for the round 18 optimizer, machine contracts and measured limits.
+
+See [the unified x86 optimizer](UNIFIED.md) for the round 17 search and its proof boundaries.
+
 This standalone MinArc experiment asks how few machine-code bytes can
 produce a given byte string and return within a specified work budget.
 It leaves all General encoders, readers and archive prices unchanged.
@@ -7,9 +11,25 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Calgary predictor extensions
+
+[Round 14](APPROXIMATE.md) reuses match pointers in the main predictor
+and brings in the 573,115-byte compact loader control. The combined
+edit model saves 16 arithmetic bytes at a cost of 166 packed bytes.
+
+[Round 13](KNOWLEDGE.md) records per-decision prediction gains, screens
+a distilled predictor and prices all 32 subsets of the five round 12
+experts. The compact control remains the minimum at 573,498 bytes.
+
+The [round 11 transform search](TRANSFORMS.md) reached 573,566 bytes.
+The [round 12 predictor screen](RELATIONS.md) tests five families inside
+the main arithmetic predictor and prices two loader layouts, including
+the 573,498-byte control from the reversible depth-three work. The detailed
+historical results below describe the first ten rounds.
+
 ## Sequential Calgary search
 
-The current minimum is **573,614 bytes** over the previous discovery
+Through round 10 the minimum was **573,614 bytes** over the previous discovery
 family and 414 additional measured rows, including one repeated control
 in each of 10 rounds. Each round first reproduces the incumbent ELF by digest.
 A new minimum must pass Lean and a fresh byte comparison of the selected
