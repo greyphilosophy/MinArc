@@ -1,5 +1,7 @@
 # OCM4 and Adaptive5 in General
 
+The following benchmark predates [local switching](SWITCH.md). The current benchmark script also tests that candidate.
+
 Build with `bash core/build.sh`, then use `python3 minarc.py compress input archive --bank`.
 The two additional candidates port the MinArc OCM4 joint study (allpw, numeric mask 8, flags 7) and MinArc General Adaptive5 combined study (OC5A, mask 31). The encoder fits on the current chunk. It does not repeat the earlier sweep over feature subsets. Both candidates restart each chunk. The six persistent predictors observe the restored bytes regardless of the winner. The reader recognizes MNA4 when the encoder selects a new packet. Its four-byte tag occupies the existing magic field.
 

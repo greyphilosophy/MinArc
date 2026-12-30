@@ -113,7 +113,7 @@ struct Count {
 };
 struct Model {
     int w[3][256][81]={},*g[3],x[81],n=0;
-    U coded; U visits[256]={};int frac;
+    int index,depth; U coded; U visits[256]={};int frac;
     int predict(const Count& c,int pre,int k,int z,int mode){
         g[0]=w[0][k];g[1]=w[1][pre];g[2]=w[2][clamp(16+(z>>7),0,31)];
         n=56;copy(c.x,c.x+56,x);
@@ -126,7 +126,7 @@ struct Model {
         for(int j=0;j<n;j++)sum+=int64_t(g[0][j]+g[1][j]+g[2][j])*x[j];
         int id=4096+clipScore(z+int(sum>>((options&16)?20:12)));
         int d=(options&1)?min(24,12+Count::lg(1+c.evidence)/2):16;
-        coded=fine[d][id];
+        index=id; depth=d; coded=fine[d][id];
         return prob[id];
     }
     void update(int bit,int q,int){

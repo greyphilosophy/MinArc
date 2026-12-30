@@ -38,6 +38,7 @@ static void tables(){
 #include "refine.h"
 #include "adapt.h"
 #include "count.h"
+#include "switch.h"
 static Params cfg;
 constexpr int mode=7;
 using Terms = array<int16_t,4>;
@@ -177,7 +178,8 @@ template<bool decode> void process(vector<B>& data, AC& ac){
                         +(learner.phase[k]>>12)+(learner.prefix[pre]>>12)):z;
                     memory->prepare(pre,s);
                     int qr=layer.predict(*memory,pre,k,s,mode);
-                    bit=ac.code<true>(layer.coded);
+                    if(reader.width && !k && pos%reader.width==0)reader.start(ac);
+                    bit=ac.code<true>(reader.width?forecasts(qp,layer)[reader.choice]:layer.coded);
                     layer.update(bit,qr,mode);
                     memory->update(bit,qp,s);
                 } else bit=ac.code<true>(U(qp)<<14);
@@ -290,7 +292,7 @@ void emit(const vector<int16_t>& v,const vector<B>& src,Params& c,const string& 
 
 // Fit both models once. The adaptive layer uses the same OCM4 predictions,
 // including the actions actually transmitted, without reading future bits.
-static void encode(vector<B> &data, const string &ocm, const string &adaptive){
+static void encode(vector<B> &data, const string &ocm, const string &adaptive, const char *local){
     const U n=data.size()-pad;
     scores.resize(8*n);
     terms.resize(8*n);
@@ -314,6 +316,10 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive){
     vector<Terms>().swap(terms);
     cfg.g=fit(scores,src);
     emit(scores,src,cfg,ocm);
+    vector<Grid> grids;
+    AC calibrated[2];
+    bool audit=local && getenv("MINARC_SWITCH_COSTS");
+    if(local)for(U w:widths)grids.emplace_back(w);
     options=31;
     auto memory=make_unique<Count>();
     Model layer;
@@ -331,6 +337,9 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive){
             memory->prepare(pre,s);
             int qr=layer.predict(*memory,pre,k,s,mode);
             stream.code<false>(layer.coded,bit);
+            auto f=forecasts(qp,layer);
+            for(auto &g:grids)g.add(i,k,f,bit);
+            if(audit)for(int j=0;j<2;j++)calibrated[j].code<false>(f[2+j],bit);
             layer.update(bit,qr,mode);
             memory->update(bit,qp,s);
             if(action) learner.learn(action,k,pre,bit*65536-qp);
@@ -347,26 +356,44 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive){
     out.write((char*)stream.b.v.data(),stream.b.v.size());
     out.close();
     if(!out) throw runtime_error("adaptive write failed");
+    if(local){
+        if(audit){
+            for(auto &a:calibrated)a.finish();
+            cerr<<"fixed "<<calibrated[0].b.v.size()<<' '<<calibrated[1].b.v.size()<<'\n';
+        }
+        Bits best;
+        int id=0;
+        for(int j=0;j<int(grids.size());j++){
+            auto b=grids[j].solve();
+            if(!j || b.v.size()<best.v.size()){best=move(b);id=j;}
+        }
+        ofstream file(local,ios::binary);
+        file.write("OCSW",4);wr(file,n);wr(file,crc32(0,src.data(),n));
+        cfg.write(file);file.put(options);file.put(id);
+        file.write((char*)best.v.data(),best.v.size());file.close();
+        if(!file)throw runtime_error("switch write failed");
+    }
 }
 
 int main(int argc,char **argv) try {
-    if(argc!=3 && argc!=5) return 2;
+    if(argc!=3 && argc!=5 && argc!=6) return 2;
     ifstream in(argv[2],ios::binary|ios::ate);
     if(!in || in.tellg()<=0 || in.tellg()>block+1) return 2;
     U size=in.tellg();
     in.seekg(0);
     initialize();
-    if(argc==5 && string(argv[1])=="encode"){
+    if(argc>=5 && string(argv[1])=="encode"){
         if(size>block) return 2;
         vector<B> data(pad+size);
         if(!in.read((char*)data.data()+pad,size)) return 2;
-        encode(data,argv[3],argv[4]);
+        encode(data,argv[3],argv[4],argc==6?argv[5]:nullptr);
         return 0;
     }
     if(argc!=3 || string(argv[1])!="decode") return 2;
     char sig[4];
     if(!in.read(sig,4)) return 2;
-    bool adaptive=!memcmp(sig,"OC5A",4);
+    bool local=!memcmp(sig,"OCSW",4);
+    bool adaptive=local || !memcmp(sig,"OC5A",4);
     if(!adaptive && memcmp(sig,"OCM4",4)) return 2;
     U n=rd(in),crc=rd(in);
     if(!n || n>block) return 2;
@@ -377,15 +404,20 @@ int main(int argc,char **argv) try {
         options=in.get();
         if(options!=31) return 2;
     }
+    if(local){
+        U id=in.get();
+        if(id>=std::size(widths))return 2;
+        reader.width=widths[id];
+    }
     if(!in || in.tellg()>size-5) return 2;
     U bytes=size-U(in.tellg());
     AC ac;
     vector<B> data(n+pad);
     ac.b.v.resize(bytes);
     if(!in.read((char*)ac.b.v.data(),bytes)) return 2;
-    ac.x=ac.b.get(32);
+    if(!local)ac.x=ac.b.get(32);
     process<true>(data,ac);
-    ac.check_end();
+    if(local)reader.finish(ac);else ac.check_end();
     if(crc32(0,data.data()+pad,n)!=crc) return 2;
     cout.write((char*)data.data()+pad,n);
     return !cout;
