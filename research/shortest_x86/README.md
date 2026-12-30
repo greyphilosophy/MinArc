@@ -7,6 +7,80 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Independent semantic recipes
+
+[recipes.py](recipes.py) adds a second search that can change the bytes fed
+to the predictor. It uses a separate, simpler model than round 10. The
+**573,614-byte incumbent still wins**. To check the saved measurements,
+run the first command. The second rebuilds and replays the experimental
+ELF. Add `--incumbent PATH` to emit the smaller of the new ELF and the
+digest-pinned round 10 program. The output and its adjacent .json receipt
+must be new paths.
+
+```sh
+python3 recipes.py
+python3 recipes.py /path/to/calgary /tmp/recipes.run
+python3 -m unittest test_recipes
+```
+
+The pinned manifest supplies 14 independent frames. The one-byte recipe
+selects transforms and model components. A three-byte little-endian length
+counts transformed bytes. Four bytes terminate each range stream. The
+decoder consumes the next frame immediately after the last renormalization.
+The reader contains all branches, so its size is fixed across choices.
+
+* Bits 0–1 select identity, NUL-delimited article bodies with canonical
+  decimal length recovery, or two- or four-byte lane transposition. Partial
+  final rows stay in place. Bit 7 removes duplicate resource metadata
+  before transposition. The encoder requires identical headers and
+  consistent lengths. It stores the resource map offset.
+* Bits 2–3 select base byte contexts or add stride 2, 4 or 216 contexts.
+  The page uses causal pixel neighborhoods on the 216-byte rows.
+* Bit 4 adds hashed conditional bit counts keyed by the evolving lowercase
+  word prefix, optionally paired with the previous word. This models
+  continuations without enumerating a full vocabulary.
+* Bit 5 adds per-weight accumulated squared gradients and a bucketed
+  inverse-root rate to a fixed update. Bit 6 enables a local second mixer
+  keyed by the previous byte class and bit position. Both learn after
+  decoding the current bit. Counters use frame epochs and weights reset.
+  See [recipes.cpp](recipes.cpp) for the shared encoder and reader.
+
+### Calgary measurements
+
+The [receipt](recipes.json) covers 228 frame encodes. Independent resets
+make these sufficient to price all 1,068,725,302,198,272 combinations
+of the specified menus. The reader occupies 2,424 bytes, including ELF
+headers. Frame headers cost 56 bytes. Coded streams including termination
+cost 878,949 bytes. The 881,429-byte ELF reproduced all 3,141,622 bytes.
+With all recipe bits clear the same reader would cost 1,020,449 bytes
+including its frames. CPU time was 267.35 s for compilation and search,
+26.70 s for ELF replay and 5.37 s for the Lean receipt check. Timings are
+single observations on this host. No external decoder or dictionary is used.
+
+Holding every other selected bit fixed gives the following frame savings.
+Do not add the rows together because the features interact.
+
+| Enabled feature | Bytes saved |
+|---|---:|
+| Second mixer across 14 files | 67,928 |
+| Spatial contexts on pic | 46,117 |
+| Word contexts across 10 text and source files | 18,115 |
+| Adaptive rates where selected | 11,706 |
+| Four-byte stride contexts on obj2 | 9,169 |
+| Article regeneration on news | 767 |
+
+Removing 28 raw resource header bytes increased the obj2 frame by four
+bytes at its winning predictor settings. The search rejected that transform.
+
+[Recipes.lean](Recipes.lean) checks abstract reconstruction properties,
+causal indexing, rate damping, mixer bounds, interval splitting and the
+minimum over independent menus plus the incumbent. The checker validates
+the recipe IDs and instantiates the proof with the measured costs. Native
+code correctness, the measured costs and completeness beyond these menus
+are outside this proof. Byte equality is tested by executing the generated
+reader. The search does not combine these predictors with the incumbent's
+shared arithmetic state.
+
 ## Sequential Calgary search
 
 The current minimum is **573,614 bytes** over the previous discovery
