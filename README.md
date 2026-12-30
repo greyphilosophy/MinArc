@@ -10,6 +10,8 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
+[Competition bounds](proofs/COMPETITION.md) explain the 88 million byte target and when shared corrections beat separate ones.
+
 [Joint optimization](optimization/README.md) compares plans with shared setup costs and emits Lean certificates for finite menus.
 
 [MinArc V1](proofs/LANGUAGE.md) is a separate Lean specification of a bytecode language and an exact reference encoder. [V2](proofs/ADAPTIVE.md) adds adaptive context mixing while preserving every successful V1 program. The shortest-program guarantees apply within each language. These proofs do not certify the Python CLI or Flex Joint 2.

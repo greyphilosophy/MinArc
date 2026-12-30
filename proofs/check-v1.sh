@@ -14,6 +14,11 @@ lean -DwarningAsError=true -o "$build/proofs/Joint.olean" proofs/Joint.lean
 lean -DwarningAsError=true proofs/JointTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Optimize.olean" proofs/Optimize.lean
 lean -DwarningAsError=true proofs/OptimizeTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Competition.olean" proofs/Competition.lean
+lean -DwarningAsError=true proofs/CompetitionTests.lean
+python3 -m optimization.competition > "$build/proofs/RegionData.lean"
+lean --root="$build" -DwarningAsError=true -o "$build/proofs/RegionData.olean" "$build/proofs/RegionData.lean"
+lean -DwarningAsError=true proofs/Recorded.lean
 python3 -m unittest -v optimization.test_optimizer
 python3 -m optimization.history
 python3 proofs/search_costs.py
