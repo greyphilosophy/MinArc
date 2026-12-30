@@ -2,6 +2,8 @@
 """MinArc release candidate 1. Single-file CLI for trusted local data."""
 import argparse, hashlib, json, os, resource, struct, subprocess, sys, tempfile, time
 from pathlib import Path
+from contextlib import ExitStack
+from bank_codec import Bank, TAGS
 
 SLIM = False
 EDITION = "Slim" if SLIM else "General"
@@ -57,7 +59,7 @@ def member(data, temp):
         return b'\0'+data
     return out.read_bytes()
 
-def pack(src,out,temp,chunk,cache,residual=False):
+def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None):
     magic=MAGIC
     size=src.stat().st_size
     if SLIM and size==10**9 and digest(src)==RAW:
@@ -69,19 +71,35 @@ def pack(src,out,temp,chunk,cache,residual=False):
     check(not cache,"--cache requires unmodified enwik9")
     sha=hashlib.sha256()
     total=0
-    with src.open("rb") as f, out.open("wb") as dst:
+    with src.open("rb") as f, out.open("wb") as dst, ExitStack() as stack:
+        bank=stack.enter_context(Bank()) if use_bank else None
+        if bank and stats is not None:
+            stats.update(prior_bytes=HEADER.size, path_bytes=[HEADER.size]*len(TAGS),
+                         wins=[0]*(len(TAGS)+1))
         dst.write(bytes(HEADER.size))
         while data:=f.read(chunk):
             sha.update(data)
             total+=len(data)
             with tempfile.TemporaryDirectory(dir=temp) as td:
                 buf=member(data,Path(td))
-            if residual:
+            if residual or bank:
                 from template_codec import choose
                 selected=choose(data,buf)
                 if len(selected)<len(buf):
-                    magic=b"MNA2"
+                    if magic==MAGIC:
+                        magic=b"MNA2"
                     buf=selected
+            if bank:
+                candidate,sizes=bank.encode(data)
+                if stats is not None:
+                    stats['prior_bytes']+=FRAME.size+len(buf)
+                    for j,cost in enumerate(sizes):
+                        stats['path_bytes'][j]+=FRAME.size+cost
+                    winner=candidate[0]-128 if len(candidate)<len(buf) else len(TAGS)
+                    stats['wins'][winner]+=1
+                if len(candidate)<len(buf):
+                    magic=b"MNA3"
+                    buf=candidate
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
@@ -101,7 +119,7 @@ def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
-        if magic not in (MAGIC,b"MNA2"):
+        if magic not in (MAGIC,b"MNA2",b"MNA3"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -112,7 +130,8 @@ def recover(src,out,temp,cache):
         _,size,chunk,expected=HEADER.unpack(head)
         check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
         sha=hashlib.sha256()
-        with out.open("wb") as dst:
+        with out.open("wb") as dst, ExitStack() as stack:
+            bank=stack.enter_context(Bank()) if magic==b"MNA3" else None
             remaining=size
             while remaining:
                 raw=f.read(FRAME.size)
@@ -121,12 +140,15 @@ def recover(src,out,temp,cache):
                 check(n==min(chunk,remaining) and 1<=m<=n+1,"bad frame dimensions")
                 data=f.read(m)
                 check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
-                if data[:1]==b'\0':
+                carried=bank is not None and data[0] in TAGS
+                if carried:
+                    restored=bank.decode(data,n)
+                elif data[:1]==b'\0':
                     restored=data[1:]
                 elif data[:1]==b'R':
                     check(m==2,"invalid repeat")
                     restored=data[1:]*n
-                elif magic==b"MNA2" and data[:1] in (b'T',b'E'):
+                elif magic in (b"MNA2",b"MNA3") and data[:1] in (b'T',b'E'):
                     from template_codec import decode, adaptive
                     restored=(decode(data[1:],n) if data[:1]==b'T'
                               else adaptive(data[1:],n,'decode'))
@@ -137,6 +159,8 @@ def recover(src,out,temp,cache):
                     uncode(packet,temp,raw)
                     restored=raw.read_bytes()
                 check(len(restored)==n,"wrong member length")
+                if bank and not carried:
+                    bank.observe(restored)
                 sha.update(restored)
                 dst.write(restored)
                 remaining-=n
@@ -158,6 +182,8 @@ def main():
         if SLIM:
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
+            p.add_argument("--bank",action="store_true",
+                           help="include residual modes and persistent synchronized predictors (may emit MNA3)")
             p.add_argument("--residual",action="store_true",
                            help="also test shared errors and midpoint splits (may emit MNA2)")
             p.add_argument("--chunk-mib",type=int,default=8,choices=range(1,65),metavar="1..64",
@@ -184,6 +210,7 @@ def main():
     target=args.destination.absolute() if hasattr(args,"destination") else None
     if target:
         check(not os.path.lexists(target),"destination exists")
+    stats={}
     with tempfile.TemporaryDirectory(dir=target.parent if target else None) as td:
         temp=Path(td).resolve()
         out=temp/"result"
@@ -200,11 +227,13 @@ def main():
             check(digest(out)==EXPANDED,"expanded cache checksum failed")
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
-            fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual)
+            fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats)
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
                     output_bytes=out.stat().st_size,output_sha256=digest(out))
+        if stats:
+            report["bank"]=stats
         if target:
             os.link(out,target)
     parent,child=[resource.getrusage(who) for who in (resource.RUSAGE_SELF,resource.RUSAGE_CHILDREN)]
