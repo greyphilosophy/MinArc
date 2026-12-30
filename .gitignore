@@ -11,3 +11,4 @@ __pycache__/
 /core/errors
 /core/bank
 /core/outcomes
+*.min.lean

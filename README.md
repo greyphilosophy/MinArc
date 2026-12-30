@@ -99,3 +99,16 @@ cmp README.md whole.md
 ```
 
 For a fair comparison, report the framing difference separately. Below the default chunk size, ordinary modeled inputs already get a single fit. Larger mixed inputs may benefit from resets, while repeated structure across boundaries may favor a shared model.
+
+## Experimental minimum-size partitions
+
+[Lean-checked partition search](proofs/README.md) compares one shared fit with every partition on a specified boundary grid, up to 1 GiB per member. It minimizes total archive bytes. Only the encoder needs Lean. After building the native tools and installing the toolchain from `lean-toolchain`, try
+
+```bash
+python3 optimal.py README.md research.min --grid-bytes 4096
+lean research.min.lean
+python3 minarc.py decompress research.min research.md
+cmp README.md research.md
+```
+
+Use new destinations. This experiment writes MNP1 and a separate proof file. Ordinary `minarc.py compress` continues to produce MNA1. The proof concerns the recorded candidate sizes. It establishes neither the correctness of the native codec nor a minimum across all possible compressors.

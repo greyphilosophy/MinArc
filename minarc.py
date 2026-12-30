@@ -16,6 +16,7 @@ EXPANDED = "12421feeb8149ae768597a80c258c5fc75a9e8e0d96d1fe573163d210c9dff27"
 HEADER = struct.Struct("<4sQI32s")
 FRAME = struct.Struct("<II32s")
 MAGIC = b"MNA1"
+VARIABLE = b"MNP1"
 MIB = 1<<20
 BANK_FLAG = 1<<31  # MNA6 through MNA9, any stored member needs persistent history
 
@@ -209,7 +210,7 @@ def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
-        if magic not in (MAGIC,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9"):
+        if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -222,7 +223,12 @@ def recover(src,out,temp,cache):
         if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9"):
             needs_bank=bool(chunk & BANK_FLAG)
             chunk &= ~BANK_FLAG
-        check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
+        # Only prototype MNA2 partitions used the 1 GiB span.
+        variable = magic == VARIABLE or (magic == b"MNA2" and chunk == 1024*MIB)
+        if variable:
+            check(1<=chunk<=1024*MIB,"invalid span limit")
+        else:
+            check(MIB<=chunk<=64*MIB and chunk%MIB==0,"invalid chunk size")
         sha=hashlib.sha256()
         with out.open("wb") as dst, ExitStack() as stack:
             bank=stack.enter_context(Bank()) if needs_bank else None
@@ -231,7 +237,8 @@ def recover(src,out,temp,cache):
                 raw=f.read(FRAME.size)
                 check(len(raw)==FRAME.size,"truncated frame")
                 n,m,key=FRAME.unpack(raw)
-                check(n==min(chunk,remaining) and 1<=m<=n+1,"bad frame dimensions")
+                valid=0<n<=min(chunk,remaining) if variable else n==min(chunk,remaining)
+                check(valid and 1<=m<=n+1,"bad frame dimensions")
                 data=f.read(m)
                 check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
                 if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9") and data[0] in TAGS:
