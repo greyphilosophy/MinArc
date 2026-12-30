@@ -1,6 +1,8 @@
 #include "joint_src/routes.h"
 #include "joint_src/adaptive.h"
 
+#include "joint_src/weights.h"
+
 struct Offer {
     U route=0,mode=3,length=0;
     Bytes data;
@@ -38,7 +40,16 @@ static Offer choose(const Bytes &raw,U width){
     for(U r:{0u,pick}){
         Bytes v=r==7?dictionary(raw,false,2*n):transform(raw,r,false);
         if(r && (r==7?dictionary(v,true,n):transform(v,r,true))!=raw)continue;
-        if(!r && sample.size()==n){
+        if(!width && !r && n>=32768){
+            auto streams=calibration::price(v);
+            best.consider(0,0,n,move(streams[0]));
+            for(int j=0;j<calibration::count;j++)
+                best.consider(0,calibration::first+j,n,move(streams[j+1]));
+            if(compete){
+                auto alt=predictAll(v);
+                for(U m=1;m<3;m++)best.consider(0,m,n,move(alt[m]));
+            }
+        }else if(!r && sample.size()==n){
             for(U m=0;m<3;m++)best.consider(r,m,n,move(probe[m]));
         }else if(compete){
             auto streams=predictAll(v);
@@ -73,10 +84,14 @@ static void encode(const Bytes &src){
 
 static Bytes getGroup(istream &in,U n,U w){
     U route=in.get(),mode=in.get(),length=rd(in),size=rd(in);
-    require(in && route<=7 && mode<=4 && size && size<=n);
+    require(in && route<=7 && mode<calibration::first+calibration::count && size && size<=n);
     require(length && length<=2*n && (route==7 || length>=n));
     if(route!=4 && route!=5 && route!=7)require(length==n);
     Bytes buf(size);require(bool(in.read((char*)buf.data(),size)));
+    if(mode>=calibration::first){
+        require(!route && !w);
+        return calibration::restore(move(buf),n,mode);
+    }
     if(mode==4){
         require(!route&&w>=8&&w<=1024&&n%w==0);
         Bytes out(n),empty;
