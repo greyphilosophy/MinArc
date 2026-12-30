@@ -9,6 +9,7 @@ static Forecasts forecasts(int qp,const Model &m){
 static int tag(int p,int i){return p==4?2:p==i?1:3;}
 
 struct Grid {
+#ifndef MINARC_SWITCH_ELF
     using Row=array<AC,4>;
     vector<Row> rows;
     U width;
@@ -61,6 +62,7 @@ struct Grid {
         out.put(0,32);
         return out;
     }
+#endif
 };
 
 struct Reader {
@@ -72,15 +74,28 @@ struct Reader {
         if(choice!=4)a.b.pos-=30;
         if(choice==4 || a.b.get()){
             int j=a.b.get(2);
+#ifdef MINARC_SWITCH_ELF
+            if(j==choice)reject();
+#else
             if(j==choice)throw runtime_error("redundant switch");
+#endif
             choice=j;
         }
         a.lo=0;a.hi=~0u;a.x=a.b.get(32);
     }
     void finish(AC &a){
         a.b.pos-=30;
+#ifdef MINARC_SWITCH_ELF
+        U rest=a.b.bytes*8-a.b.pos;
+        if(rest<32 || rest>39 || a.b.get(32) || a.b.get(rest-32))reject();
+#else
         if(a.b.get(32) || a.b.v.size()*8-a.b.pos>7 ||
            a.b.get(int(a.b.v.size()*8-a.b.pos)))throw runtime_error("bad switch padding");
+#endif
     }
 };
+#ifdef MINARC_SWITCH_ELF
+static Reader reader{0,0};
+#else
 static Reader reader;
+#endif

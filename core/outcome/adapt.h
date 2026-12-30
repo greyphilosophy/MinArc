@@ -1,6 +1,10 @@
 // Width-specific categorical models. Each row predicts one byte as 8,4,2 or 1
 // symbols. Prefix sums on the binary trees factor each categorical prediction.
+#ifdef MINARC_SWITCH_ELF
+static constexpr int options=31;
+#else
 static int options;
+#endif
 static U fine[25][8193];
 static void initialize(){
  tables();
@@ -20,7 +24,11 @@ static int log64(U n){
 }
 struct Radix {
  struct Row {U count[4][512]={}; int cost[4]={};U seen=0;};
+#ifdef MINARC_SWITCH_ELF
+ Row rows[16384];
+#else
  vector<Row> rows=vector<Row>((options&2)?16384:0);
+#endif
  Row *r;int choice;
  static int index(int w,int k,int pre){
     int depth=k%w;

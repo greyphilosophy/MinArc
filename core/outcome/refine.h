@@ -52,12 +52,17 @@ struct Guided {
 };
 struct Params {
     int flags=0,m=0,g=4096;
+#ifdef MINARC_SWITCH_ELF
+    B actions[(LENGTH+REGION-1)/REGION];
+#else
     vector<B> scales,actions;
+#endif
     int delta[4]={};
     int combine(int z,const int16_t *x)const{
         int d=0;for(int j=0;j<4;j++)d+=delta[j]*int(x[j]);
         return clipScore(z+scaled(d,12));
     }
+#ifndef MINARC_SWITCH_ELF
     int apply(int s,U pos)const{
         return m&16?oldScale(s,scales[pos/32768]):s;
     }
@@ -90,4 +95,5 @@ struct Params {
         for(B &a:actions)a=b.get(2);
         if(b.get((8-b.pos%8)%8))throw runtime_error("bad padding");
     }
+#endif
 };

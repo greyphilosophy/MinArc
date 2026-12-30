@@ -1,4 +1,6 @@
+#ifndef MINARC_SWITCH_ELF
 #include "../codec.h"
+#endif
 // OCM3: all context state and mixer weights restart at the member boundary.
 struct Cell {
     uint16_t tag;
@@ -39,8 +41,20 @@ static void tables(){
 #include "adapt.h"
 #include "count.h"
 #include "switch.h"
+#ifdef MINARC_SWITCH_ELF
+static Params cfg{0,0,0};
+#else
 static Params cfg;
+#endif
 constexpr int mode=7;
+#ifdef MINARC_SWITCH_ELF
+// Single extraction. Linux supplies zero-filled, lazily mapped storage.
+static array<Cell,1<<25> cells;
+static array<U,1<<21> last;
+static Count state{};
+template<bool decode> void process(array<B,LENGTH+pad>& data, AC& ac){
+    Count *memory=&state;
+#else
 using Terms = array<int16_t,4>;
 static vector<int16_t> scores;
 static vector<Terms> terms;
@@ -51,9 +65,14 @@ template<bool decode> void process(vector<B>& data, AC& ac){
     vector<U> last(1<<21);
     unique_ptr<Count> memory;
     if constexpr(decode) if(options) memory=make_unique<Count>();
+#endif
     Model layer; Errors errors; Guided learner;
     int stride=0; Net net; Hierarchy levels{}; Numeric numbers{};
+#ifdef MINARC_SWITCH_ELF
+    static_assert(decode);
+#else
     vector<U> previous(mask&PERIOD?1<<18:0);
+#endif
 
     U word=0,prev=0,older=0,classes=0,fold=0,col=0,match=0,len=0;
     for(U i=pad;i<data.size();i++){
@@ -71,6 +90,7 @@ template<bool decode> void process(vector<B>& data, AC& ac){
             }
             // Propose long periods from previous occurrences of sampled 4-grams.
             // Require three complete rows for the numerical predictors.
+#ifndef MINARC_SWITCH_ELF
             if(mask&PERIOD){
                 for(int j=1;j<=1024;j+=13){
                     U key;memcpy(&key,p-j-3,4);
@@ -83,6 +103,7 @@ template<bool decode> void process(vector<B>& data, AC& ac){
                     if(loss<best){best=loss;lag=distance;}
                 }
             }
+#endif
             stride=(lag>=2 && 5*best<4*adjacent && best<500)?lag:0;
         }
         U a=p[-1],b=p[-2],c=p[-3],d=p[-4],u=a|32;
@@ -163,11 +184,14 @@ template<bool decode> void process(vector<B>& data, AC& ac){
             features[3]=score-beforeCalibration;
             U pos=i-pad;
             int bit;
+#ifndef MINARC_SWITCH_ELF
             if constexpr (!decode) {
                 scores[pos*8+k]=clipScore(score);
                 copy_n(features,4,terms[pos*8+k].begin());
                 bit=(data[i]>>(7-k))&1;
-            } else {
+            } else
+#endif
+            {
                 int z=cfg.combine(clipScore(score),features);
                 z=gain(errors.predict(z,pre,k),cfg.g);
                 if(!k && pos%REGION==0) learner=Guided{};
@@ -208,6 +232,7 @@ template<bool decode> void process(vector<B>& data, AC& ac){
 
 // Joint logistic fit for the four additive contributions. The base predictor
 // trajectory is fixed. Sample one bit in thirteen, then measure full packets.
+#ifndef MINARC_SWITCH_ELF
 static void fitTerms(Params& c,const vector<int16_t>& scores,const vector<B>& src){
     const auto& v=terms;
     double d[4]={};
@@ -375,21 +400,7 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
     }
 }
 
-int main(int argc,char **argv) try {
-    if(argc!=3 && argc!=5 && argc!=6) return 2;
-    ifstream in(argv[2],ios::binary|ios::ate);
-    if(!in || in.tellg()<=0 || in.tellg()>block+1) return 2;
-    U size=in.tellg();
-    in.seekg(0);
-    initialize();
-    if(argc>=5 && string(argv[1])=="encode"){
-        if(size>block) return 2;
-        vector<B> data(pad+size);
-        if(!in.read((char*)data.data()+pad,size)) return 2;
-        encode(data,argv[3],argv[4],argc==6?argv[5]:nullptr);
-        return 0;
-    }
-    if(argc!=3 || string(argv[1])!="decode") return 2;
+static int decode_packet(istream& in, U size) {
     char sig[4];
     if(!in.read(sig,4)) return 2;
     bool local=!memcmp(sig,"OCSW",4);
@@ -420,8 +431,36 @@ int main(int argc,char **argv) try {
     if(local)reader.finish(ac);else ac.check_end();
     if(crc32(0,data.data()+pad,n)!=crc) return 2;
     cout.write((char*)data.data()+pad,n);
-    return !cout;
+    return !cout.flush();
+}
+
+#ifdef MINARC_SFX
+extern "C" const char packet[], packet_end[];
+int main() try {
+    initialize();
+    string bytes(packet,packet_end);
+    istringstream in(bytes);
+    return decode_packet(in,bytes.size());
+#else
+int main(int argc,char **argv) try {
+    if(argc!=3 && argc!=5 && argc!=6) return 2;
+    ifstream in(argv[2],ios::binary|ios::ate);
+    if(!in || in.tellg()<=0 || in.tellg()>block+1) return 2;
+    U size=in.tellg();
+    in.seekg(0);
+    initialize();
+    if(argc>=5 && string(argv[1])=="encode"){
+        if(size>block) return 2;
+        vector<B> data(pad+size);
+        if(!in.read((char*)data.data()+pad,size)) return 2;
+        encode(data,argv[3],argv[4],argc==6?argv[5]:nullptr);
+        return 0;
+    }
+    if(argc!=3 || string(argv[1])!="decode") return 2;
+    return decode_packet(in,size);
+#endif
 } catch(const exception& e){
     cerr<<e.what()<<endl;
     return 2;
 }
+#endif
