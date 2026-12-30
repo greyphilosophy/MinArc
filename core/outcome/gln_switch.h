@@ -54,8 +54,14 @@ static int step(AC &ac,int qp,const Model &layer,int pre,int k,const B *p){
     prepare(pre,k,p);
     int offset=0;
     for(int d:delta)offset+=d;
+#ifdef GLN_SINGLE
+    int z=clipScore(layer.index-4096+offset);
+    if(reader.choice>=2)z=clipScore(z*(reader.choice==2?15:17)/16);
+    int bit=ac.code<true>(reader.choice==1 ? U(qp)<<14 : fine[layer.depth][4096+z]);
+#else
     auto f=corrected(qp,layer.index,layer.depth,offset);
     int bit=ac.code<true>(f[reader.choice]);
+#endif
     learn(bit,layer.index);
     return bit;
 }

@@ -337,6 +337,7 @@ def main():
         gln.add_argument("source",type=Path)
         gln.add_argument("destination",type=Path)
         profiles=gln.add_mutually_exclusive_group()
+        profiles.add_argument("--decoder",action="store_true",help="price six decoder profiles per compact OCSW subset")
         profiles.add_argument("--switch",action="store_true",help="search all 32 compact OCSW subsets")
         gln.add_argument("--replay-all",action="store_true",help="also run every standalone switching image")
         profiles.add_argument("--mixer",action="store_true",help="add causal contexts to the raw-byte mixer")
@@ -413,18 +414,22 @@ def main():
         check(args.functions and 1<=args.function_depth<=32,
               "--function-depth requires --functions and a depth of 1..32")
     if args.mode=="gln":
+        if args.decoder:
+            from research.gln.decoder import run as decoder_run
+            print(json.dumps(decoder_run(args.source,args.destination,args.jobs,args.replay_all),indent=2))
+            return
         if args.switch:
             from research.gln.switch_search import run as switch_run
             print(json.dumps(switch_run(args.source,args.destination,args.jobs,args.replay_all),indent=2))
             return
         if args.replay_all:
-            parser.error("--replay-all requires --switch")
+            parser.error("--replay-all requires --switch or --decoder")
         if args.mixer:
             from research.gln.mixer import run as mix_run
             print(json.dumps(mix_run(args.source,args.destination,args.jobs),indent=2))
             return
         if args.jobs != 1:
-            parser.error("--jobs requires --mixer or --switch")
+            parser.error("--jobs requires --mixer, --switch or --decoder")
         from research.gln.bench import run
         with tempfile.TemporaryDirectory() as td:
             print(json.dumps(run(args.source,args.destination,Path(td).resolve()),indent=2))

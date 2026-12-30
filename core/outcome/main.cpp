@@ -89,8 +89,15 @@ template<bool decode> void process(vector<B>& data, AC& ac){
             int best=2048,lag=0,adjacent=0;
             for(int t=1;t<=512;t++){
                 int loss=0;
-                for(int j=1;j<=1024;j+=5)
+                for(int j=1;j<=1024;j+=5){
+#ifdef GLN_NIBBLE_COUNT
+                    static constexpr B ones[]={0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4};
+                    U value=p[-j]^p[-j-t];
+                    loss+=ones[value&15]+ones[value>>4];
+#else
                     loss+=__builtin_popcount(p[-j]^p[-j-t]);
+#endif
+                }
                 if(t==1)adjacent=loss;
                 if(loss<best){best=loss;lag=t;}
             }
@@ -202,13 +209,28 @@ template<bool decode> void process(vector<B>& data, AC& ac){
                 z=gain(errors.predict(z,pre,k),cfg.g);
                 if(!k && pos%REGION==0) learner=Guided{};
                 int action=cfg.actions[pos/REGION];
+#ifdef GLN_SINGLE
+                int s=z;
+                if(action){
+                    learner.x=clamp(z>>4,-96,96);
+                    s=clipScore(z+((learner.x*learner.slope)>>16)
+                        +(learner.phase[k]>>12)+(learner.prefix[pre]>>12));
+                }
+                int qp=prob[4096+s];
+                if(memory){
+#else
                 int qp=action?learner.predict(z,k,pre):prob[4096+z];
                 if(memory){
                     int s=action?clipScore(z+((learner.x*learner.slope)>>16)
                         +(learner.phase[k]>>12)+(learner.prefix[pre]>>12)):z;
+#endif
                     memory->prepare(pre,s);
                     int qr=layer.predict(*memory,pre,k,s,mode);
+#ifdef GLN_FIXED
+                    if(!k && pos%GLN_FIXED==0)reader.start(ac);
+#else
                     if(reader.width && !k && pos%reader.width==0)reader.start(ac);
+#endif
 #ifdef GLN_BATCH
                     bit=glnsw::step(qp,layer,pre,k,p,pos);
 #elif defined(GLN_CONTEXT) && defined(MINARC_SWITCH_ELF)

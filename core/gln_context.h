@@ -5,6 +5,22 @@ static_assert(GLN_CONTEXT > 0 && GLN_CONTEXT <= 31);
 constexpr int extra = __builtin_popcount(GLN_CONTEXT);
 static Cell glnCells[1u<<22];
 
+#if defined(GLN_GENERATE) && (GLN_CONTEXT & 12)
+// One visit per divisor. Only the low byte of each sum is consumed.
+static B d2[256], e4[256];
+static void make_coefficients(){
+    for(U d=1;d<=256;++d)
+        for(U n=d;n<=256;n+=d){
+#if GLN_CONTEXT & 4
+            ++d2[n-1];
+#endif
+#if GLN_CONTEXT & 8
+            e4[n-1]+=240u*d*d*d;
+#endif
+        }
+}
+#endif
+
 struct GlnHistory {
     U keys[extra] = {};
     static B swap4(B x) { return B((x<<4)|(x>>4)); }
@@ -21,11 +37,15 @@ struct GlnHistory {
         push(swap4(B(swap4(a)-swap4(b))), 8, 0xffff);
 #endif
 #if GLN_CONTEXT & 4
+#ifndef GLN_GENERATE
         static constexpr B d2[256] = {GLN_D2};
+#endif
         push(B(a-d2[b])&15, 4, 0xffff);
 #endif
 #if GLN_CONTEXT & 8
+#ifndef GLN_GENERATE
         static constexpr B e4[256] = {GLN_E4};
+#endif
         push(B(a-e4[b])>>4, 4, 0xffff);
 #endif
 #if GLN_CONTEXT & 16

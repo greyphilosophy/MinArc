@@ -44,7 +44,8 @@ one region unless you supply lengths. Use the same flags for verification.
 Add [`--mixer`](research/gln/MIXER.md) to predict the original data with
 extra causal contexts. This saved 637 bytes on the Calgary OCM1 test.
 Use [`--switch`](research/gln/SWITCH.md) to compare all 32 context subsets
-in compact OCSW. The smallest measured Calgary build is 632,186 bytes.
+in compact OCSW. [`--decoder`](research/gln/DECODER.md) also searches six reader
+profiles per subset and reached 631,641 bytes on full Calgary.
 
 [Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental
 alphabet grammars, continuous training and five final predictor fits.
