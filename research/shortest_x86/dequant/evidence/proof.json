@@ -1,0 +1,31 @@
+{
+  "transcript": [
+    {
+      "file": "proofs/SFX.lean",
+      "sha": "6767825d55ce83f6d2edb4ae4c73b18dec7e310be477355cda25ed5df0fd4f44",
+      "log": ""
+    },
+    {
+      "file": "Dequant.lean",
+      "sha": "79e97702d28d28f9915c04266658f9476f9404b18dcc6178afc9ff9229c5963f",
+      "log": "'MinArc.Dequant.SQ.ticket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MinArc.Dequant.Rank.exact' depends on axioms: [propext, Quot.sound]\n'MinArc.Dequant.Walsh.character' does not depend on any axioms\n'MinArc.Dequant.Walsh.gauge' depends on axioms: [propext]\n'MinArc.Dequant.reduce' does not depend on any axioms\n'MinArc.Dequant.canonical' depends on axioms: [propext, Quot.sound]\n'MinArc.Dequant.SQ.unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MinArc.Dequant.actualMinimum' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "file": "Samples.lean",
+      "sha": "0f29ba368e25445fc4838d2cb4798ada3704438d0c12d1f0d1c9b7696034a9ad",
+      "log": "'MinArc.Dequant.SpectralEvidence.sample1' does not depend on any axioms\n'MinArc.Dequant.SpectralEvidence.maximum1' does not depend on any axioms\n'MinArc.Dequant.SpectralEvidence.sample2' does not depend on any axioms\n'MinArc.Dequant.SpectralEvidence.maximum2' does not depend on any axioms\n'MinArc.Dequant.SpectralEvidence.sample3' does not depend on any axioms\n'MinArc.Dequant.SpectralEvidence.maximum3' does not depend on any axioms\n"
+    },
+    {
+      "file": "Calgary.lean",
+      "sha": "21b22d3f429e551bdc458bdbb8cb7889321730699b10187627769da5c55d43a9",
+      "log": "'MinArc.Dequant.Calgary.minimum' depends on axioms: [propext, Quot.sound]\n'MinArc.Dequant.Calgary.price' does not depend on any axioms\n'MinArc.Dequant.Calgary.acrossGrid' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "time": {
+    "wall": 122.978666,
+    "user": 64.262381,
+    "system": 10.059582,
+    "cpu": 74.321963,
+    "max_process_KiB": 509268
+  }
+}

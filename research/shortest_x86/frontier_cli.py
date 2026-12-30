@@ -4,11 +4,10 @@ import json
 from pathlib import Path
 import tempfile
 
-import frontier as f
-from frontier import r
-
 
 def bench(root,args):
+    import frontier as f
+    from frontier import r
     setup={}
     trace=args.trace
     if trace is None:
@@ -52,7 +51,39 @@ def main():
     run.add_argument('--signals',type=Path)
     run.add_argument('--incumbent',type=Path)
     run.add_argument('--output',type=Path,required=True)
+    dq=subs.add_parser('dequant',help='repack the pinned Calgary checkpoint and certify the minimum')
+    dq.add_argument('calgary',type=Path)
+    dq.add_argument('control',type=Path)
+    dq.add_argument('directory',type=Path)
+    dq.add_argument('--jobs',type=int,default=1)
+    dq.add_argument('--verify-existing',action='store_true',help='check a completed search with a fresh replay')
+    stream=subs.add_parser('arithmetic',help='optimize the Calgary arithmetic stream and verify the ELF')
+    stream.add_argument('calgary',type=Path)
+    stream.add_argument('control',type=Path,help='pinned 572849-byte checkpoint')
+    stream.add_argument('directory',type=Path,help='fresh result directory')
+    stream.add_argument('--checkpoint',type=Path,required=True,
+                        help='local stream-synthesis ZIP with the key 5 reader and counter table')
+    stream.add_argument('--jobs',type=int,default=1)
+    stream.add_argument('--cache',type=Path,help='reuse the pinned signals and levels')
+    stream.add_argument('--rebuild-only',action='store_true',
+                        help='rebuild the published winner and compare its digest, skipping native replay')
     args=parser.parse_args()
+    if args.command=='arithmetic':
+        from dequant.stream.runner import run as arithmetic
+        print(json.dumps(arithmetic(args),indent=2))
+        return
+    if args.command=='dequant':
+        from dequant.search import search, replay
+        from dequant.certify import verify_receipt, prove
+        if not args.verify_existing:
+            search(args.directory,args.control,args.calgary,args.jobs)
+        verify_receipt(args.directory,args.control,args.calgary)
+        prove(args.directory)
+        replay(args.directory,args.calgary)
+        from dequant.summary import summarize
+        print(json.dumps(summarize(args.directory),indent=2))
+        return
+    import frontier as f
     if args.stage<1 or not hasattr(f,f'grid{args.stage}'):
         parser.error('unknown stage')
     if args.command=='bench' and args.stage==10 and not args.incumbent:

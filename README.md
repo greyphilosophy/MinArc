@@ -25,11 +25,23 @@ The JSON `auto` section reports attempts, skips, winners, transform
 evaluations, selection CPU nanoseconds and both archive sizes including
 framing. Use top-level `cpu_s` for the complete job. See the
 [five synthetic comparisons](evidence/automatic-general.json).
-`--no-auto` restores the earlier selection policy. Explicit codec and
+`--no-auto` restores the earlier selection policy. Explicit member codec and
 model flags also bypass this screen. Thread and chunk settings still
 allow automatic selection. Full per-page emulation-backed search,
 persistent predictor banks and whole-file search remain opt-in. Slim
 is unchanged.
+
+## Optional masked arithmetic search
+
+Use `python3 minarc.py compress input archive --walsh` to compare a compact
+15-bit adaptive coder against the complete General archive on inputs from
+one byte through 8 MiB. The existing result wins ties and remains the only
+candidate on larger inputs. MNW1 archives require this updated reader.
+This whole-file comparison runs after member selection. Use
+`--no-auto --walsh` to compare against the earlier member policy.
+See [measurements and wire format](proofs/WALSH.md). The
+[Calgary standalone search](research/shortest_x86/dequant/stream/README.md)
+prices the full Linux executable separately.
 
 ## Optional x86 search in General
 

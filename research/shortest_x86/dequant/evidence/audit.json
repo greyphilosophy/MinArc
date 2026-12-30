@@ -1,0 +1,52 @@
+{
+  "tensors": [
+    {
+      "mask": 16,
+      "schedules": 28,
+      "zeroes": 128,
+      "ones": 128
+    },
+    {
+      "mask": 83,
+      "schedules": 28,
+      "zeroes": 128,
+      "ones": 128
+    },
+    {
+      "mask": 4096,
+      "schedules": 28,
+      "zeroes": 128,
+      "ones": 128
+    },
+    {
+      "mask": 55296,
+      "schedules": 28,
+      "zeroes": 128,
+      "ones": 128
+    },
+    {
+      "mask": 131072,
+      "schedules": 28,
+      "zeroes": 128,
+      "ones": 128
+    },
+    {
+      "mask": 14155776,
+      "schedules": 28,
+      "zeroes": 128,
+      "ones": 128
+    }
+  ],
+  "schedules": 1584,
+  "representatives": 126,
+  "collapsed": 1458,
+  "control": 1,
+  "witness": "21b22d3f429e551bdc458bdbb8cb7889321730699b10187627769da5c55d43a9",
+  "check": {
+    "wall": 17.603105,
+    "user": 6.522634,
+    "system": 3.017603,
+    "cpu": 9.540237,
+    "max_process_KiB": 34048
+  }
+}
