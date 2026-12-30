@@ -9,6 +9,10 @@ The tiny64 experiment below has its own instruction grammar and prices.
 
 ## Calgary predictor extensions
 
+[Round 14](APPROXIMATE.md) reuses match pointers in the main predictor
+and brings in the 573,115-byte compact loader control. The combined
+edit model saves 16 arithmetic bytes at a cost of 166 packed bytes.
+
 [Round 13](KNOWLEDGE.md) records per-decision prediction gains, screens
 a distilled predictor and prices all 32 subsets of the five round 12
 experts. The compact control remains the minimum at 573,498 bytes.
