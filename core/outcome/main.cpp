@@ -41,6 +41,9 @@ static void tables(){
 #include "adapt.h"
 #include "count.h"
 #include "switch.h"
+#ifdef GLN_CONTEXT
+#include "gln_switch.h"
+#endif
 #ifdef CAUSAL
 #include "../sfx/causal.h"
 #endif
@@ -206,7 +209,11 @@ template<bool decode> void process(vector<B>& data, AC& ac){
                     memory->prepare(pre,s);
                     int qr=layer.predict(*memory,pre,k,s,mode);
                     if(reader.width && !k && pos%reader.width==0)reader.start(ac);
-#ifdef CAUSAL
+#ifdef GLN_BATCH
+                    bit=glnsw::step(qp,layer,pre,k,p,pos);
+#elif defined(GLN_CONTEXT) && defined(MINARC_SWITCH_ELF)
+                    bit=glnsw::step(ac,qp,layer,pre,k,p);
+#elif defined(CAUSAL)
                     bit=causal::step(ac,layer,qp,x,k,pre,depth,active,stride!=0,p,pos);
 #else
                     bit=ac.code<true>(reader.width?forecasts(qp,layer)[reader.choice]:layer.coded);
@@ -356,6 +363,9 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
     auto memory=make_unique<Count>();
     Model layer;
     Guided learner;
+#ifdef GLN_CAPTURE
+    ofstream trace("base.bin",ios::binary);
+#endif
     for(U i=0;i<n;i++){
         if(i%REGION==0) learner=Guided{};
         int action=cfg.actions[i/REGION],pre=1;
@@ -368,6 +378,11 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
                 +(learner.phase[k]>>12)+(learner.prefix[pre]>>12)):z;
             memory->prepare(pre,s);
             int qr=layer.predict(*memory,pre,k,s,mode);
+#ifdef GLN_CAPTURE
+            const uint16_t pair[]={uint16_t(layer.index), uint16_t(qp)};
+            trace.write(reinterpret_cast<const char*>(pair),4);
+            trace.put(layer.depth);
+#endif
             stream.code<false>(layer.coded,bit);
             auto f=forecasts(qp,layer);
             for(auto &g:grids)g.add(i,k,f,bit);
@@ -392,6 +407,10 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
     out.close();
     if(!out) throw runtime_error("adaptive write failed");
     if(local){
+#ifdef GLN_CAPTURE
+        trace.close();
+        if(!trace) throw runtime_error("forecast trace write failed");
+#endif
         if(audit){
             for(auto &a:calibrated)a.finish();
             cerr<<"fixed "<<calibrated[0].b.v.size()<<' '<<calibrated[1].b.v.size()<<'\n';

@@ -1,6 +1,7 @@
 # Finite arithmetic transforms for MinArc General
 
 See the [adaptive mixer](MIXER.md) for the raw-byte follow-up.
+See [compact switching](SWITCH.md) for all 32 subsets in OCSW.
 
 Run on Linux x86-64 from the project root with Lean 4.19.0, Python 3, GCC/G++,
 GNU ld and zlib development headers. The experiment has its own command.
