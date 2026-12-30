@@ -43,7 +43,7 @@ def run(exe, args, cwd, dest=None, stdin=None):
         sys.stderr.buffer.write(r.stderr)
     return r.returncode
 
-def member(data, temp):
+def member(data, temp, online=True):
     if len(data) <= 80:
         return b'\0'+data
     if data.count(data[:1])==len(data):
@@ -57,6 +57,14 @@ def member(data, temp):
         run("slim",["fit",src,tree],temp,out)
     else:
         run("pack.py",[src,out],temp)
+        if online and len(data)>=4096:
+            challenger=temp/"online"
+            try:
+                run("online",["c",src],temp,challenger)
+                if challenger.stat().st_size < out.stat().st_size:
+                    out=challenger
+            except (OSError, RuntimeError) as error:
+                print(f"Skipping OCM1 candidate: {error}",file=sys.stderr)
     if out.stat().st_size >= len(data)+1:
         return b'\0'+data
     return out.read_bytes()
@@ -82,7 +90,7 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,online=True):
     if targets:
         from optimization import targets as families
         target_stats=families.ledger(HEADER.size)
@@ -129,7 +137,7 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             sha.update(data)
             total+=len(data)
             with tempfile.TemporaryDirectory(dir=temp) as td:
-                buf=member(data,Path(td))
+                buf=member(data,Path(td)) if online else member(data,Path(td),online=False)
             if residual or bank:
                 from template_codec import choose
                 selected=choose(data,buf)
@@ -204,7 +212,12 @@ def uncode(src,temp,out,cache=()):
             check(f.read(4) in (b"FJX0",b"FJX2"),"this member requires MinArc General")
         run("slim",["decode",src,*cache],temp,out)
     else:
-        run("restore",[src],temp,out)
+        with src.open("rb") as f:
+            online=f.read(4)==b"OCM1"
+        if online:
+            run("online",["d",src],temp,out)
+        else:
+            run("restore",[src],temp,out)
 
 def recover(src,out,temp,cache):
     with src.open("rb") as f:
@@ -303,6 +316,7 @@ def main():
         if SLIM:
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
+            p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
             p.add_argument("--targets",action="store_true",
                            help="try indexed target families and shared transforms (may emit MNA9)")
             p.add_argument("--splice",action="store_true",
@@ -362,7 +376,7 @@ def main():
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
-                     args.frontier,args.frontier_limit,args.splice,args.targets)
+                     args.frontier,args.frontier_limit,args.splice,args.targets,online=not args.general_only)
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
