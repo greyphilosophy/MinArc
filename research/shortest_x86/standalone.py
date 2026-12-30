@@ -65,6 +65,88 @@ def choose(data):
         deflate_elf=len(choices['deflate']),period_elf=len(choices['period']) if 'period' in choices else None,output_bytes=len(choices[winner]))
 
 
+def allowance(incumbent,reader):
+    return max(0,incumbent-reader-1)
+
+
+def template(work,n,capacity):
+    """Link the real OCM1 reader once. Reserve space for any winning payload."""
+    import sys
+    sys.path.insert(0,str(ROOT.parents[1]))
+    try:
+        from optimization import sfx
+    finally:
+        sys.path.pop(0)
+    marker = b'OCM1-end'
+    with (work/'payload').open('wb') as f:
+        f.write(marker)
+        f.truncate(capacity)
+    sfx.tiny(work,n,['-DONLINE'])
+    image = work/'image'
+    size = image.stat().st_size
+    with image.open('rb') as f:
+        prefix = f.read(size-capacity)
+        if (f.read(len(marker))!=marker or
+                struct.unpack_from('<QQ',prefix,96)!=(size,size) or
+                struct.unpack_from('<IIQ',prefix,64)!=(1,5,0)):
+            raise RuntimeError('unsupported OCM1 ELF layout')
+    return prefix
+
+
+def attach(prefix,payload):
+    header = bytearray(prefix)
+    size = len(header)+len(payload)
+    # Shorten the last section of the first LOAD. All virtual addresses,
+    # including the separate page-aligned zero-initialized LOAD, stay fixed.
+    struct.pack_into('<QQ',header,96,size,size)
+    return bytes(header)+payload
+
+
+def bounded(data,cap,work):
+    compiler = work/'bounded'
+    subprocess.run(['g++','-std=c++17','-O3','-fopenmp',ROOT/'bounded.cpp',
+                    '-lz','-o',compiler],check=True)
+    p = subprocess.run([compiler,str(len(data)),str(cap)],input=data,stdout=subprocess.PIPE)
+    if p.returncode==3:
+        decisions,floor = map(int,p.stdout.split())
+        if floor<=cap:
+            raise RuntimeError('invalid OCM1 stopping bound')
+        return None,decisions,floor
+    p.check_returncode()
+    if not 5<=len(p.stdout)<=cap:
+        raise RuntimeError('invalid OCM1 price')
+    return p.stdout,8*len(data),len(p.stdout)
+
+
+def automatic(data):
+    incumbent,report = choose(data)
+    report['previous'] = report['selected']
+    report['previous_bytes'] = len(incumbent)
+    if not 0<len(data)<=1<<26:
+        report['ocm1'] = 'outside-model-range'
+        return incumbent,report
+    with tempfile.TemporaryDirectory() as d:
+        work = Path(d)
+        prefix = template(work,len(data),len(incumbent))
+        cap = allowance(len(incumbent),len(prefix))
+        report.update(ocm1_reader=len(prefix),ocm1_allowance=cap)
+        if cap<5:
+            report.update(ocm1='reader-floor',ocm1_floor=5,ocm1_decisions=0)
+            return incumbent,report
+        payload,decisions,floor = bounded(data,cap,work)
+        report.update(ocm1_floor=floor,ocm1_decisions=decisions)
+        if payload is None:
+            report['ocm1']='prefix-floor'
+            return incumbent,report
+        blob = attach(prefix,payload)
+        path = work/'verify'
+        write(path,blob)
+        if len(blob)>=len(incumbent) or subprocess.check_output([path],cwd=work,env={})!=data:
+            raise RuntimeError('OCM1 replay or size mismatch')
+        report.update(ocm1='verified',selected='OCM1',output_bytes=len(blob))
+        return blob,report
+
+
 def pick(prior, candidate):
     return 'minarc' if candidate < prior else 'prior'
 
@@ -144,6 +226,7 @@ if __name__=='__main__':
     p.add_argument('source',type=Path)
     p.add_argument('output',type=Path)
     modes=p.add_mutually_exclusive_group()
+    modes.add_argument('--fast',action='store_true',help='skip OCM1 and keep the previous fast menu')
     modes.add_argument('--minarc',action='store_true',help='also fit and replay MinArc SFX')
     p.add_argument('--lean',action='store_true',help='check measured prices with --minarc')
     modes.add_argument('--raw',action='store_true',help='wrap one existing raw DEFLATE stream')
@@ -156,7 +239,9 @@ if __name__=='__main__':
     elif args.raw:
         blob=image(data)
         report=dict(selected='deflate',deflate_payload=len(data),output_bytes=len(blob))
-    else:
+    elif args.fast:
         blob,report=choose(data)
+    else:
+        blob,report=automatic(data)
     write(args.output,blob)
     print(json.dumps(report))
