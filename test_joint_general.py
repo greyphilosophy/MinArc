@@ -12,6 +12,18 @@ import minarc as m
 
 
 class Joint(unittest.TestCase):
+    def test_adaptive(self):
+        with tempfile.TemporaryDirectory() as folder:
+            test=Path(folder)/'test'
+            packet=Path(folder)/'packet'
+            subprocess.run(['g++','-std=c++17','-O1','-ffp-contract=off','-fopenmp',
+                            m.ROOT/'research/test_adaptive.cpp','-lz','-o',test],check=True)
+            forced=subprocess.run([test],capture_output=True,check=True)
+            packet.write_bytes(forced.stdout)
+            restored=subprocess.run([m.CORE/'joint_read','d',packet],
+                                    capture_output=True,check=True)
+            self.assertEqual(restored.stdout,forced.stderr)
+
     def test_cli(self):
         with tempfile.TemporaryDirectory() as folder:
             src, wire, dest = (Path(folder)/name for name in ('src','wire','dest'))

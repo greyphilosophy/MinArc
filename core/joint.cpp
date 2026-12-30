@@ -1,4 +1,5 @@
 #include "joint_src/routes.h"
+#include "joint_src/adaptive.h"
 
 struct Offer {
     U route=0,mode=3,length=0;
@@ -17,26 +18,32 @@ static Offer choose(const Bytes &raw,U width){
         writePage::raster::run(page.data(),n,width,nullptr,nullptr,stream);
         best.consider(0,4,n,move(stream));
     }
-    // PPM screen on the same prefix. Only the best improving transformation
-    // advances alongside identity. Each finalist is priced under all models.
-    U pick=0;
+    // Prune by actual terminated sample bytes. Keep identity OCX1.
+    Bytes sample(raw.begin(),raw.begin()+min(n,16384u));
+    auto probe=predictAll(sample);
+    U base=probe[0].size(),pick=0,minimum=base;
+    bool compete=100*min(probe[1].size(),probe[2].size())<99*base;
+    cerr<<"probe "<<base<<" "<<probe[1].size()<<" "<<probe[2].size()<<" "<<compete<<"\n";
     if(width<8 && n>=4096){
-        Bytes sample(raw.begin(),raw.begin()+min(n,16384u));
-        U minimum=~0u;
-        for(U route:{0u,1u,2u,3u,4u,5u,6u}){
-            if(route && ((route<=3)!=(width==1)))continue;
-            Bytes v=transform(sample,route,false);
-            if(route && v==sample)continue;
-            U size=ppmCodec(v,v.size(),false).size();
+        if(width==1)minimum=probe[1].size();
+        for(U route:{1u,2u,3u,4u,5u,6u,7u}){
+            if((route<=3)!=(width==1))continue;
+            Bytes v=route==7?dictionary(sample,false,2*n):transform(sample,route,false);
+            if(v==sample)continue;
+            U size=width==1?ppmCodec(v,v.size(),false).size():onlyExpert(v).size();
             cerr<<"screen "<<route<<" "<<size<<"\n";
             if(size<minimum){minimum=size;pick=route;}
         }
     }
     for(U r:{0u,pick}){
-        Bytes v=transform(raw,r,false);
-        if(r && transform(v,r,true)!=raw)continue;
-        auto streams=predictAll(v);
-        for(U m=0;m<3;m++)best.consider(r,m,v.size(),move(streams[m]));
+        Bytes v=r==7?dictionary(raw,false,2*n):transform(raw,r,false);
+        if(r && (r==7?dictionary(v,true,n):transform(v,r,true))!=raw)continue;
+        if(!r && sample.size()==n){
+            for(U m=0;m<3;m++)best.consider(r,m,n,move(probe[m]));
+        }else if(compete){
+            auto streams=predictAll(v);
+            for(U m=0;m<3;m++)best.consider(r,m,v.size(),move(streams[m]));
+        }else best.consider(r,0,v.size(),onlyExpert(v));
         if(!pick)break;
     }
     cerr<<"winner "<<best.route<<" "<<best.mode<<" "<<best.data.size()<<"\n";
@@ -44,7 +51,7 @@ static Offer choose(const Bytes &raw,U width){
 }
 
 static void encode(const Bytes &src){
-    auto plan=detect(src);
+    auto plan=refine(src,detect(src));
     Bytes main;
     vector<pair<U,Bytes>> groups;
     for(auto s:plan){
@@ -66,9 +73,9 @@ static void encode(const Bytes &src){
 
 static Bytes getGroup(istream &in,U n,U w){
     U route=in.get(),mode=in.get(),length=rd(in),size=rd(in);
-    require(in && route<=6 && mode<=4 && size && size<=n);
-    require(length>=n && length<=2*n);
-    if(route!=4 && route!=5)require(length==n);
+    require(in && route<=7 && mode<=4 && size && size<=n);
+    require(length && length<=2*n && (route==7 || length>=n));
+    if(route!=4 && route!=5 && route!=7)require(length==n);
     Bytes buf(size);require(bool(in.read((char*)buf.data(),size)));
     if(mode==4){
         require(!route&&w>=8&&w<=1024&&n%w==0);
@@ -77,7 +84,8 @@ static Bytes getGroup(istream &in,U n,U w){
         return out;
     }
     if(mode==3){require(!route&&size==n);return buf;}
-    Bytes out=transform(decodeStream(move(buf),length,mode),route,true);
+    Bytes coded=decodeStream(move(buf),length,mode);
+    Bytes out=route==7?dictionary(coded,true,n):transform(move(coded),route,true);
     require(out.size()==n);
     return out;
 }
