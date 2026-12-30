@@ -4,10 +4,10 @@ This standalone MinArc experiment asks how few machine-code bytes can
 produce a given byte string and return within a specified work budget.
 It leaves all General encoders, readers and archive prices unchanged.
 
-The [standalone builder](standalone.py) now tries OCM1 automatically.
+The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
-## Automatic OCM1 selection
+## Automatic OCM1 and CompactSwitch selection
 
 Run from this folder on Linux x86-64 with GCC, G++, binutils, zlib
 development headers and Python 3.11+. No prior MinArc build is needed.
@@ -16,16 +16,115 @@ development headers and Python 3.11+. No prior MinArc build is needed.
 python3 standalone.py original restore
 ./restore > recovered
 cmp original recovered
+python3 bench_switch.py /path/to/calgary > measurements.jsonl
+python3 bench_switch.py --verify measurements.jsonl
+python3 audit_switch.py /path/to/calgary > unbounded.jsonl
+python3 bench_switch.py --verify measurements.jsonl --audit unbounded.jsonl
+lean -DwarningAsError=true Switch.lean
+```
+
+The default starts with the cheapest literal, repeating pattern or
+DEFLATE executable. For nonempty inputs through 64 MiB, it challenges
+that program with OCM1 and then CompactSwitch. Ties retain the incumbent.
+Only the winning ELF ships. Selection adds zero bytes. The tool executes
+each new model winner before accepting it. Use `--ocm1` to stop after
+the online model, `--fast` to skip both models, `--raw` to wrap an existing
+raw stream, or `--minarc` for the separate full SFX search below.
+General and tiny64 keep their own menus.
+
+### When switching pays
+
+On full Calgary the CompactSwitch reader costs 9,268 bytes and the OCM1
+reader costs 2,372. CompactSwitch must save **at least 6,897 payload bytes**
+to win. It also has to beat any smaller baseline. Both reader lengths are
+measured at build time with the input length compiled in. The 16 KiB random control gave a 9,284-byte switch reader. The switch
+probe uses the same linker script, a final packet and disabled linker
+relaxation. The winning packet is relinked because its end address matters.
+The final length and packet tail are checked before acceptance.
+
+For n positive bytes the minimum packet costs
+
+```text
+11 + ceil(n / 32768) + ceil((33 + 3 * ceil(n / 16384)) / 8)
+```
+
+Ten fitted bytes and one width ID accompany the guidance. Each block
+needs two closing bits and at least one tag bit, with one extra bit
+for the first tag and 32 bits of final lookahead. With these reader
+sizes even the 17-byte minimum cannot beat literal through 9,044 input
+bytes. If the minimum cannot win, fitting is skipped.
+
+Otherwise [switch_bound.cpp](switch_bound.cpp) uses the native encoder.
+After fitting, every 4,096 bytes and at the end of the switching pass,
+each block contributes the least emitted plus pending bits across its
+four forecasts. Partial blocks count and future blocks contribute zero
+before framing. Emission settles pending bits and renormalization cannot
+decrease that total. The encoder stops only if **all five widths** are
+too expensive, even with minimum tags and closing costs. Survivors
+run the original dynamic program and pay the actual rounded packet size.
+The JSON field `switch_floor` is a lower bound on early exits and an
+exact payload price on completion. The original native tool is unchanged
+when compiled without the progress hook.
+
+[Switch.lean](Switch.lean) proves minimum selection, tie behavior,
+conditional exactness, the crossover and the price bounds for all widths.
+The receipt check evaluates the numeric comparisons in Lean. It assumes
+the measured sizes and prefix bounds. Executable correctness and the C++
+implementation are tested empirically. This search certifies no global
+minimum over arbitrary x86 programs.
+
+### Calgary results
+
+All 14 files were checked against the repository SHA-256 manifest. The
+solid target is the 3,141,622-byte concatenation in manifest order.
+This contract restores stdout only. It carries no file directory, names
+or per-file checksums. Each individual result pays for a separate ELF.
+
+| Input | OCM1 ELF | CompactSwitch ELF | Winner |
+|---|---:|---:|---|
+| book1 | 201,862 | 206,997 | OCM1 |
+| book2 | 130,066 | 135,037 | OCM1 |
+| book1 followed by book2 | 326,763 | 329,450 | OCM1 |
+| pic | 44,330 | 32,932 | CompactSwitch |
+| Full Calgary solid | 656,629 | 632,336 | CompactSwitch |
+
+OCM1 won 13 of the 14 separate files. Choosing per file cost 689,249
+bytes, down from 700,647 for OCM1 alone and 768,781 for CompactSwitch alone. File size is a poor proxy.
+The combined books still favor OCM1 while the smaller pic favors switching.
+
+For solid Calgary, the OCM1 payload was 654,257 bytes. CompactSwitch
+could spend at most 647,360 bytes and spent 623,068. The 16,384-byte
+grid used 192 blocks, 261 tag bits, 384 close bits and 4,983,009
+renormalization bits. Adding 32 lookahead bits and two padding bits
+gives 622,961 bytes, plus 10 fitted bytes, 96 guidance bytes and one
+width byte. With ELF headers, code, constants and alignment included,
+the net saving was 24,293 bytes (3.70%). The literal and DEFLATE
+alternatives cost 3,141,863 and 1,022,532 bytes.
+
+Selection and verification took 421.11 CPU seconds (482.28 wall).
+The independent replay took 187.49 CPU seconds (198.85 wall), versus
+23.96 CPU seconds for the earlier OCM1 replay. Peak process RSS
+was 705,024 KiB. Selection optimizes bytes. Use `--ocm1` to trade
+some compression for faster decoding.
+
+[Selection receipts](switch.jsonl) include the cold build, both model
+fits when eligible, verification of model winners and a separately
+timed replay after removing the source. Memory is the cumulative
+per-process high-water mark in KiB. Independent cases ran concurrently
+with one model thread per case. Timing varies with machine load.
+[Unbounded controls](unbounded.jsonl) price the complete switch programs
+even when the default stops early. These diagnostic runs are separate
+from selection. The smaller controls reuse one compiled native encoder.
+For solid Calgary the unrestricted fit produced a byte-identical packet
+and the linked program matched the previously verified executable by
+direct comparison. The selector itself carries no audit data.
+
+## OCM1 stage
+
+```sh
 python3 bench_auto.py /path/to/calgary
 lean -DwarningAsError=true Automatic.lean
 ```
-
-The default compares OCM1 against the cheapest complete literal, repeating
-pattern or DEFLATE executable for nonempty inputs through 64 MiB, the
-current OCM1 model limit. Outside that range it retains the previous menu.
-Use --fast to omit OCM1, --raw to wrap an existing raw stream, or --minarc
-for the separate full SFX search documented below. The full SFX menu has
-its own 4 KiB minimum for OCM1. No change to General or tiny64 selection.
 
 ### Break-even rule
 
@@ -63,14 +162,14 @@ C++ implementation or ELF loader. Tests compare cutoff and full streams
 with the original OCM1 encoder. Exact cutoff requires some work and does
 not predict every winner from an input sample.
 
-### Default measurements
+### OCM1 stage measurements
 
 [Receipts](auto.jsonl) include compiler, input hashes, per-process peak
 memory and CPU and wall seconds. Each selected ELF recovered exactly.
 Build CPU includes compiler startup and the OCM1 winner replay. Timings
 are single runs. Memory figures are cumulative process high-water marks.
 
-| Input | Previous ELF | Default ELF | Decision |
+| Input | Previous ELF | OCM1 stage ELF | Decision |
 |---|---:|---:|---|
 | AB repeated 16 times | 273 | 273 | Reader floor, literal |
 | Random 4 KiB | 4,337 | 4,337 | Prefix floor, literal |

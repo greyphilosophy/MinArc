@@ -364,6 +364,9 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
             stream.code<false>(layer.coded,bit);
             auto f=forecasts(qp,layer);
             for(auto &g:grids)g.add(i,k,f,bit);
+#ifdef MINARC_GRID_PROGRESS
+            MINARC_GRID_PROGRESS(grids,n,i,k);
+#endif
             if(audit)for(int j=0;j<2;j++)calibrated[j].code<false>(f[2+j],bit);
             layer.update(bit,qr,mode);
             memory->update(bit,qp,s);

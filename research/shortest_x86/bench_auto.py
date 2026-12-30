@@ -1,4 +1,4 @@
-"""Compare default selection against the previous menu, one thread per build."""
+"""Compare OCM1 selection against the previous menu, one thread per build."""
 from pathlib import Path
 import json
 import random
@@ -11,7 +11,7 @@ from bench_minarc import environment
 import standalone as s
 
 
-def measure(data):
+def measure(data, options=('--ocm1',)):
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         src = root/'input'
@@ -19,7 +19,7 @@ def measure(data):
         src.write_bytes(data)
         start = clock()
         report = json.loads(subprocess.check_output(
-            [sys.executable,s.ROOT/'standalone.py',src,exe]))
+            [sys.executable,s.ROOT/'standalone.py',src,exe,*options]))
         report['build'] = elapsed(start)
         src.unlink()
         start = clock()
