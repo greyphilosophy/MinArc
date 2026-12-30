@@ -6,6 +6,9 @@ namespace geo {
 struct Span { short length; B order, memory; };
 // Preset from the Mills Calgary segment lengths, orders and decay classes.
 // Negative lengths denote header words. Memory is the inverse decay loss.
+#ifdef DISCOVERY_PLAN
+#include "learned.inc"
+#else
 static constexpr Span plan[]={
     {-48,0,0},{1346,20,128},
     {-48,0,0},{1346,24,64},
@@ -33,6 +36,7 @@ static constexpr Span plan[]={
     {-28,0,0},{292,16,128},
     {-48,0,0},{256,8,16},{432,24,64},
 };
+#endif
 using W=unsigned long;
 constexpr U base=1u<<28;
 // Only a subset of the representable words occurs. Each next band
@@ -56,9 +60,25 @@ static U cut(int i,double mean,double scale){
     if(i>=limit)return base;
     double z=(.5*(expand(i-1)+expand(i))-mean)/scale;
     double root;
+#if LAW == 1
+    double v=2.56+z*z;
+#elif LAW == 2
+    double v=4.84+z*z;
+#else
     double v=1+z*z;
+#endif
     asm("sqrtsd %1,%0":"=x"(root):"x"(v));
+#if LAW == 1 || LAW == 2
+    double u=z/root,t=u*u;
+#if LAW == 1
+    double p=.5+.25*u*(3-t);
+#else
+    double p=.5+u*(15+t*(3*t-10))/16;
+#endif
+    return i+limit+U((p<0?0:p>1?1:p)*(base-2*limit));
+#else
     return i+limit+U((.5+.5*z/root)*(base-2*limit));
+#endif
 }
 struct Direct {
     W state;
@@ -186,7 +206,11 @@ static void run(B *output,const B *packet){
 #if DIRECT
                 value=dist.sample(value,mean,width);
                 double e=magnitude(expand(value)-mean);
+#if LAW
+                width+=(e<width*5?e:width*5)*.125-width*.125;
+#else
                 width+=(e<width*6?e:width*6)*.0625-width*.0625;
+#endif
                 if(width<1)width=1;
 #else
                 int guess=compact(mean>4000000?4000000:mean< -4000000?-4000000:int(mean));

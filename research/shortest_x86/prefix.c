@@ -19,6 +19,9 @@ static B recovered[LENGTH];
 // Mills Calgary mask set with four adaptive weight banks. The prefix
 // reader exits via execveat before the Calgary model allocates its tables.
 static float counts[1<<22][2],weights[6400][32];
+#ifdef DISCOVERY_MASK
+#include "masks.inc"
+#else
 static const Z masks[]={
     0,255,0xff00,0xffc7,0xc7,0xe700c0,0x78ffe0,0xc0c7c0ff,
     0xff008080fc,0xc78080ff,0xe7ff3f7f000103,0x80fce0e000e0e0,
@@ -26,6 +29,7 @@ static const Z masks[]={
     0xc7fe00,0xfe80e70f80,0x7f1f001f000000e0,0x3880,0xfcff,0xfee70080,
     0xc0c7f8,0x3fe,0xc701,0xff80c707,0xc0ff,0xff010000,0x1000000,0x3c
 };
+#endif
 typedef union {float f; int i;} Bits;
 #else
 static B counts[1<<21][2];

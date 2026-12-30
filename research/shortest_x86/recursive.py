@@ -196,11 +196,13 @@ def build(w, src, mode, packet, adapter=None):
     return blob, dict(mode=mode, **shape, build=elapsed(t))
 
 
-def wrap(w, blob, n, depth, normalize=None, *, mixed=False, extra=0):
+def wrap(w, blob, n, depth, normalize=None, *, mixed=False, extra=0, custom_masks=False):
     t = clock()
     tool = s.backend().tool
     front = blob[:-n]
     defs = ['-DLENGTH=' + str(len(front)), '-DDEPTH=' + str(depth)]
+    if custom_masks:
+        defs.extend(['-DDISCOVERY_MASK', '-I', str(w)])
     if mixed:
         defs.extend(['-DMIX_PREFIX', '-ffp-contract=off'])
     if extra:
