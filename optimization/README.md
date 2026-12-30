@@ -1,5 +1,7 @@
 # Exact optimization with shared costs
 
+The [x86 semantic optimizer](../research/shortest_x86/UNIFIED.md) is available through `python -m optimization.x86`.
+
 Choose one alternative per site. Each alternative supplies its local cost and all required setup IDs, including transitive prerequisites. A setup costs its fee once across the plan. Use one unit throughout and include all framing, selectors and residual data. Use only alternatives that reconstruct the same target and whose interactions fit this additive model.
 
 Run from the repository root with Python 3.10+ and the pinned Lean toolchain.

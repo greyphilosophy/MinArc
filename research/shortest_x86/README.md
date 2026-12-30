@@ -1,5 +1,7 @@
 # Shortest x86 program
 
+See [the unified x86 optimizer](UNIFIED.md) for the round 17 search and its proof boundaries.
+
 This standalone MinArc experiment asks how few machine-code bytes can
 produce a given byte string and return within a specified work budget.
 It leaves all General encoders, readers and archive prices unchanged.
