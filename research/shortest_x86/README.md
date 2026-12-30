@@ -7,6 +7,71 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Compact prefix loader
+
+**573,115 bytes** is the smallest verified executable here. It saves 383
+bytes against the 573,498-byte depth-three reference and 499 against round
+10. The reference SHA-256 is
+`a4190bb874ee30d3dea15e45913ae72f226a5773058a73b960b9c0aeaa3b4e28`.
+Its 588,494-byte inner program is identical to the round 10 inner ELF.
+
+The [SSE2 reader](compact.S) reconstructs 32 masks from delimited integer
+digits, preserves the scalar order of the four weight-bank sums and
+updates four independent weights together. Its code, constants and ELF
+headers take 1,117 bytes. The fixed-layout control with 139 mask bytes
+and a 12,968-byte packed prefix cost 573,174 bytes.
+
+[The screen](boot.py) visits mask slots 31 through 1, testing replacements
+by 0, then 65535, then 16777215 in three passes. It keeps a substitution
+only if the packed bytes plus all mask digits shrink. Slot zero stays
+fixed. This greedy path measured 94 rows including its control. The best
+row (44, one-based) used 105 mask bytes and 12,943 prefix bytes. These
+include the packed decoder and seismic header information. The 558,950
+unchanged bytes comprise main 497,190, side 5,702, geo 37,783 and pic
+18,275. No selection tag or external model is required.
+
+[Lean](Boot.lean) checks the minimum over the previous 573,498-byte price
+and the [recorded path](boot.json). The Python checker reconstructs the
+sequence of proposed masks. Costs assume the fixed loader layout. Only
+the selected new layout needs a complete replay to witness the minimum.
+Native arithmetic, the assembler and the measured prices are empirical
+inputs. This does not exhaust other mask combinations, predictors or x86.
+
+The winner recovered the pinned inner ELF exactly in a check build.
+The actual executable independently reproduced the 3,141,622-byte
+manifest concatenation from an empty directory with an empty environment.
+The single-thread run used GCC 14.2, GNU ld 2.44 and Lean 4.19 on x86-64
+Linux (POPCNT required by the inner reader). The benchmark used 1,141.088
+CPU seconds including reference recovery 1.563, search 86.843, winner
+build 2.645, replay 1,047.570 and certificate 2.466. Replay took 1,049.948
+wall seconds with a process peak of 757,656 KiB. Development, independent
+tests and historical reference costs are excluded.
+
+```sh
+python3 boot.py
+python3 -m unittest test_boot
+python3 boot.py --run /tmp/new-boot reference.run /path/to/calgary
+```
+
+The third command requires a new directory and the pinned depth-three
+reference as data. It produces candidate.run and boot.json. Never run
+arbitrary supplied executables.
+
+### Separate storage comparison
+
+[boot_price.py](boot_price.py) accepts the extracted, digest-pinned
+December 19 and December 22 Szewczyk ELFs from the
+[Calgary list](https://mattmahoney.net/dc/calgary.html) in that order.
+The two external ZPAQ packages are 567,847 and 548,447 bytes. Their ELFs
+contain 23,000 and 35,776 prefix bytes respectively. The actual streams
+start after four little-endian 24-bit lengths at the end of each prefix.
+The [storage experiment](boot_prices.json) leaves these streams intact
+and repacks the prefixes without another call filter. The 1,195-byte
+loader brings the totals to 568,668 and 550,751 bytes. Verification
+recovered the supplied ELFs byte for byte. Neither external decoder was
+executed. These prices are excluded from the native Calgary certificate.
+The comparison used 4.416 additional CPU seconds.
+
 ## Integrated Calgary recipes
 
 [The integrated search](fusion.py) runs inside the Round 10 x86-64 reader.
@@ -93,7 +158,7 @@ Use the receipt's zero-based index to locate the winner.
 
 [recipes.py](recipes.py) adds a second search that can change the bytes fed
 to the predictor. It uses a separate, simpler model than round 10. The
-**573,614-byte incumbent still wins**. To check the saved measurements,
+**573,614-byte incumbent won this comparison**. To check the saved measurements,
 run the first command. The second rebuilds and replays the experimental
 ELF. Add `--incumbent PATH` to emit the smaller of the new ELF and the
 digest-pinned round 10 program. The output and its adjacent .json receipt
@@ -165,7 +230,7 @@ shared arithmetic state.
 
 ## Sequential Calgary search
 
-The current minimum is **573,614 bytes** over the previous discovery
+Through round 10 the minimum was **573,614 bytes** over the previous discovery
 family and 414 additional measured rows, including one repeated control
 in each of 10 rounds. Each round first reproduces the incumbent ELF by digest.
 A new minimum must pass Lean and a fresh byte comparison of the selected
