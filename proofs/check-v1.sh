@@ -53,6 +53,8 @@ lean -DwarningAsError=true proofs/VocabularyTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Functions.olean" proofs/Functions.lean
 lean -DwarningAsError=true proofs/FunctionRun.lean
 lean -DwarningAsError=true proofs/FunctionsTests.lean
+lean -DwarningAsError=true -o "$build/proofs/RecursiveFunctions.olean" proofs/RecursiveFunctions.lean
+lean -DwarningAsError=true proofs/RecursiveFunctionsTests.lean
 python3 -m unittest optimization.test_functions
 python3 -m unittest optimization.test_vocabulary
 python3 -m unittest optimization.test_abstraction

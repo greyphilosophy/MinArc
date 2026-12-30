@@ -9,6 +9,8 @@ from .abstraction import ROOT, require
 PREFIX = bytes([0, 1, 0, 23])
 PAGE = 16384
 LIMIT = 1 << 24
+MAX_DEPTH = 32
+DEFAULT_DEPTH = 8
 
 
 def online(raw, mode, work):
@@ -28,7 +30,7 @@ def inflate(body, work):
     require(size <= LIMIT and codec <= 2, "invalid function header")
     pos = 10
     for _ in range(count):
-        require(pos < len(body) and 1 <= body[pos] <= 2, "invalid function depth")
+        require(pos < len(body) and 1 <= body[pos] <= MAX_DEPTH, "invalid function depth")
         pos += 1+5*body[pos]
     if count:
         pos += (size+PAGE-1)//PAGE
@@ -90,16 +92,19 @@ def candidates(np, x):
                     yield struct.pack("<BHBB", 2*kind+xor, k, m, c), res
 
 
-def explore(np, raw):
+def explore(np, raw, depth_limit):
     # Numpy is only an encoder accelerator. Serialize five bytes per layer.
     src = np.frombuffer(raw, dtype=np.uint8)
     baseline = len(zlib.compress(raw, 1))
     best = (baseline, b"", raw)
     trials = 0
     frontier = [(b"", src)]
-    for depth in range(2):
+    history = []
+    expanded = set()
+    for depth in range(1, depth_limit+1):
         pool = []
         for parent, x in frontier:
+            expanded.add(x.tobytes())
             for op, residual in candidates(np, x):
                 trials += 1
                 wire = parent+op
@@ -108,18 +113,20 @@ def explore(np, raw):
                 if offer < best:
                     best = offer
                 pool.append(offer)
-        if depth == 0:
-            single = (baseline-best[0], best[1], best[2], trials)
-        # Search another layer on the best two distinct first-pass outputs.
+        history.append((baseline-best[0], best[1], best[2], trials))
+        # Search another layer on the best two distinct new residuals.
         frontier = []
         seen = set()
         for _, wire, data in sorted(pool):
-            if data not in seen:
+            if data not in seen and data not in expanded:
                 seen.add(data)
                 frontier.append((wire, np.frombuffer(data, dtype=np.uint8)))
             if len(frontier) == 2:
                 break
-    return (baseline-best[0], best[1], best[2], trials), single
+        if not frontier:
+            history.extend([history[-1]]*(depth_limit-depth))
+            break
+    return history
 
 
 def schedule(pages, fits, threshold):
@@ -139,7 +146,7 @@ def schedule(pages, fits, threshold):
     book = b"".join(bytes([len(w)//5])+w for w in defs)
     return bytes([len(defs)])+book+(bytes(ids) if defs else b""), b"".join(chunks), dict(
         definitions=len(defs), function_bytes=len(book), index_bytes=len(ids) if defs else 0,
-        changed=sum(bool(i) for i in ids), composed=sum(i > 0 and len(defs[i-1]) == 10 for i in ids),
+        changed=sum(bool(i) for i in ids), composed=sum(i > 0 and len(defs[i-1]) >= 10 for i in ids),
         programs=[dict(code=w.hex(), calls=ids.count(i+1)) for i,w in enumerate(defs)])
 
 
@@ -150,14 +157,21 @@ def fold_xor(wire, summary):
     composed = 0
     for item in summary["programs"]:
         code = bytes.fromhex(item["code"])
-        if len(code) == 10 and code[:5] == code[5:]:
-            tag, lag, slope, bias = struct.unpack("<BHBB", code[:5])
-            if tag == 1 and slope == 1 and bias == 0 and 0 < lag <= 256:
-                code = struct.pack("<BHBB", 1, 2*lag, 1, 0)
+        # Each rewrite removes one instruction. Recheck the newly
+        # exposed pair, including pairs inside longer compositions.
+        stack = []
+        for i in range(0, len(code), 5):
+            stack.append(code[i:i+5])
+            while len(stack) >= 2 and stack[-1] == stack[-2]:
+                tag, lag, slope, bias = struct.unpack("<BHBB", stack[-1])
+                if tag != 1 or slope != 1 or bias or not 0 < lag <= 256:
+                    break
+                stack[-2:] = [struct.pack("<BHBB", 1, 2*lag, 1, 0)]
+        code = b"".join(stack)
         book.append(len(code)//5)
         book.extend(code)
         programs.append(dict(code=code.hex(), calls=item["calls"]))
-        if len(code) == 10:
+        if len(code) >= 10:
             composed += item["calls"]
     if len(book) >= summary["function_bytes"]:
         return None
@@ -165,19 +179,33 @@ def fold_xor(wire, summary):
     return compact, dict(summary, programs=programs, composed=composed, function_bytes=len(book))
 
 
-def search(raw, work, keep=None):
+def search(raw, work, keep=None, depth=DEFAULT_DEPTH):
     import numpy as np
     require(0 < len(raw) <= LIMIT, "function search needs 1..16777216 bytes")
     pages = [raw[i:i+PAGE] for i in range(0, len(raw), PAGE)]
-    fits, singles = zip(*(explore(np, block) for block in pages))
+    require(type(depth) is int and 1 <= depth <= MAX_DEPTH, "depth must be 1..32")
+    checkpoints = sorted({min(depth, 2**i) for i in range(6)})
+    levels = {d: [] for d in checkpoints}
+    trials = [0]*depth
+    for page in pages:
+        trace = explore(np, page, depth)
+        for d in checkpoints:
+            levels[d].append(trace[d-1])
+        for i, step in enumerate(trace):
+            trials[i] += step[3]-(trace[i-1][3] if i else 0)
     rows = []
     best = b"\0\0\0"+raw
     winner = 0
     rows.append(dict(route="literal", total=36+len(best)))
     seen = set()
     summaries = {}
-    for route, cutoff in (("identity", PAGE*2), ("single", 0), ("best", 0), ("strong", 128)):
-        book, data, summary = schedule(pages, singles if route == "single" else fits, cutoff)
+    routes = [("identity", 1, PAGE*2)]
+    for d in checkpoints:
+        routes.append(("single" if d == 1 else f"depth{d}", d, 0))
+        if d == 2 or d == depth:
+            routes.append((f"strong{d}", d, 128))
+    for route, d, cutoff in routes:
+        book, data, summary = schedule(pages, levels[d], cutoff)
         if book in seen:
             continue
         seen.add(book)
@@ -206,7 +234,7 @@ def search(raw, work, keep=None):
                 if len(short) < len(best):
                     winner, best = len(rows)-1, short
     return best, dict(total=36+len(best), winner=winner, menu=rows, pages=len(pages),
-                      functions_searched=sum(t[3] for t in fits), schedules=summaries)
+                      functions_searched=sum(trials), by_depth=trials, depth=depth, schedules=summaries)
 
 
 def run(body, output, work, checks):
@@ -240,6 +268,6 @@ def verify(raw, data, report, work):
     return b"MAB1" + hashlib.sha256(raw).digest() + data, report
 
 
-def discover(raw, work):
-    data, report = search(raw, work)
+def discover(raw, work, depth=DEFAULT_DEPTH):
+    data, report = search(raw, work, depth=depth)
     return verify(raw, data, report, work)

@@ -45,6 +45,32 @@ def collect(work):
     result["audit_cpu_s"] = round(sum(r["decode"]["cpu_s"] for r in result["replays"].values())
                                   + sum(r["rebuild"]["cpu_s"]+r["decode"]["cpu_s"]
                                         for r in result["controls"]), 4)
+    if "by_depth" in result:
+        require(len(result["by_depth"]) == result["depth"] and
+                sum(result["by_depth"]) == result["functions_searched"], "depth counts")
+        depths, duplicates = {}, {}
+        packets = {}
+        for key, plan in result["schedules"].items():
+            counts = {0: result["pages"]-plan["changed"]}
+            size = 0
+            for entry in plan["programs"]:
+                op = bytes.fromhex(entry["code"])
+                require(len(op)%5 == 0 and 1 <= len(op)//5 <= result["depth"], "layer count")
+                size += 1+len(op)
+                d = len(op)//5
+                counts[d] = counts.get(d, 0)+entry["calls"]
+            require(size == plan["function_bytes"] and sum(counts.values()) == result["pages"],
+                    "inconsistent codebook")
+            depths[key] = counts
+            wire = (work/key).read_bytes()
+            start = 10+size+plan["index_bytes"]
+            payload = wire[start:]
+            require(payload.startswith(b"OCM1"), "wrong payload")
+            if payload in packets:
+                duplicates[key] = packets[payload]
+            else:
+                packets[payload] = key
+        result.update(page_depths=depths, identical_ocm1_payloads=duplicates)
     return result
 
 

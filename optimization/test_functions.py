@@ -64,3 +64,45 @@ class FunctionTests(unittest.TestCase):
         self.assertEqual(shortened, prefix + b"\1" + doubled + b"\1X")
         self.assertEqual(row["function_bytes"], 6)
         self.assertIsNone(fold_xor(shortened, row))
+
+    def test_recursive_folding(self):
+        from .functions import fold_xor
+        layer = struct.pack("<BHBB", 1, 3, 1, 0)
+        code = layer*8
+        summary = dict(programs=[dict(code=code.hex(), calls=9)], function_bytes=41)
+        wire = PREFIX + struct.pack("<BIB", 0, 1, 1) + bytes([8]) + code + b"\1X"
+        compact, row = fold_xor(wire, summary)
+        self.assertEqual(row["programs"][0]["code"], "0118000100")
+        self.assertEqual(len(wire)-len(compact), 35)
+        self.assertEqual(compact[-2:], b"\1X")
+
+    def test_depth_bounds(self):
+        for depth in (0, 33, 255):
+            wire = PREFIX + struct.pack("<BIBB", 0, 1, 1, depth) + bytes(5*depth+2)
+            with self.assertRaises(ValueError):
+                inflate(wire, None)
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "optional search dependency")
+    def test_beyond_two(self):
+        import numpy as np
+        from .functions import explore
+        rng = np.random.default_rng(21)
+        x = rng.choice([0]*9+[1,255], 3500).astype(np.uint8)
+        for _ in range(6):
+            x = x.cumsum(dtype=np.uint8)
+        trace = explore(np, x.tobytes(), 8)
+        self.assertGreater(trace[-1][0], trace[1][0])
+        self.assertGreater(len(trace[-1][1]), 10)
+        self.assertTrue(all(a[0] <= b[0] for a, b in zip(trace, trace[1:])))
+        with tempfile.TemporaryDirectory() as tmp:
+            raw, packet, out = [Path(tmp)/name for name in ("raw", "program", "restored")]
+            raw.write_bytes(x.tobytes())
+            cli = [sys.executable, ROOT/"minarc.py"]
+            result = json.loads(subprocess.check_output(
+                cli+["abstract", raw, packet, "--functions", "--function-depth", "8"]))
+            report = result["abstraction"]
+            shallow = min(r["total"] for r in report["menu"] if
+                          r["route"] in ("literal", "identity", "single", "depth2", "strong2"))
+            self.assertLess(report["total"], shallow)
+            subprocess.run(cli+["decompress", packet, out], check=True, stdout=subprocess.DEVNULL)
+            self.assertEqual(raw.read_bytes(), out.read_bytes())
