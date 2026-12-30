@@ -10,6 +10,8 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
+[Shared prediction errors](proofs/RESIDUAL.md) describes an opt-in General encoder. Build the native tools and pass `--residual` to compress. If a new mode wins, the archive requires an MNA2-capable reader.
+
 [Competition bounds](proofs/COMPETITION.md) explain the 88 million byte target and when shared corrections beat separate ones.
 
 [Joint optimization](optimization/README.md) compares plans with shared setup costs and emits Lean certificates for finite menus.

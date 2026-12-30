@@ -57,7 +57,8 @@ def member(data, temp):
         return b'\0'+data
     return out.read_bytes()
 
-def pack(src,out,temp,chunk,cache):
+def pack(src,out,temp,chunk,cache,residual=False):
+    magic=MAGIC
     size=src.stat().st_size
     if SLIM and size==10**9 and digest(src)==RAW:
         tree=CORE/"enwik9.asp"
@@ -75,12 +76,18 @@ def pack(src,out,temp,chunk,cache):
             total+=len(data)
             with tempfile.TemporaryDirectory(dir=temp) as td:
                 buf=member(data,Path(td))
+            if residual:
+                from template_codec import choose
+                selected=choose(data,buf)
+                if len(selected)<len(buf):
+                    magic=b"MNA2"
+                    buf=selected
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
         dst.seek(0)
-        dst.write(HEADER.pack(MAGIC,total,chunk,sha.digest()))
-    return "MNA1"
+        dst.write(HEADER.pack(magic,total,chunk,sha.digest()))
+    return magic.decode("ascii")
 
 def uncode(src,temp,out,cache=()):
     if SLIM:
@@ -93,7 +100,8 @@ def uncode(src,temp,out,cache=()):
 def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
-        if head[:4]!=MAGIC:
+        magic=head[:4]
+        if magic not in (MAGIC,b"MNA2"):
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -118,6 +126,10 @@ def recover(src,out,temp,cache):
                 elif data[:1]==b'R':
                     check(m==2,"invalid repeat")
                     restored=data[1:]*n
+                elif magic==b"MNA2" and data[:1] in (b'T',b'E'):
+                    from template_codec import decode, adaptive
+                    restored=(decode(data[1:],n) if data[:1]==b'T'
+                              else adaptive(data[1:],n,'decode'))
                 else:
                     check(m>=12 and int.from_bytes(data[4:8],"little")==n,"invalid model header")
                     packet,raw=temp/"packet",temp/"raw"
@@ -130,7 +142,7 @@ def recover(src,out,temp,cache):
                 remaining-=n
             check(not f.read(1),"trailing data")
             check(sha.digest()==expected,"output checksum failed")
-    return "MNA1"
+    return magic.decode("ascii")
 
 def main():
     start=time.monotonic()
@@ -146,6 +158,8 @@ def main():
         if SLIM:
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
+            p.add_argument("--residual",action="store_true",
+                           help="also test shared errors and midpoint splits (may emit MNA2)")
             p.add_argument("--chunk-mib",type=int,default=8,choices=range(1,65),metavar="1..64",
                            help="MNA1 member size, default 8 MiB")
     if SLIM:
@@ -186,7 +200,7 @@ def main():
             check(digest(out)==EXPANDED,"expanded cache checksum failed")
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
-            fmt=pack(src,out,temp,args.chunk_mib*MIB,cache)
+            fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual)
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,

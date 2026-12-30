@@ -16,6 +16,8 @@ lean -DwarningAsError=true -o "$build/proofs/Optimize.olean" proofs/Optimize.lea
 lean -DwarningAsError=true proofs/OptimizeTests.lean
 lean -DwarningAsError=true -o "$build/proofs/Competition.olean" proofs/Competition.lean
 lean -DwarningAsError=true proofs/CompetitionTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Template.olean" proofs/Template.lean
+lean -DwarningAsError=true proofs/TemplateTests.lean
 python3 -m optimization.competition > "$build/proofs/RegionData.lean"
 lean --root="$build" -DwarningAsError=true -o "$build/proofs/RegionData.olean" "$build/proofs/RegionData.lean"
 lean -DwarningAsError=true proofs/Recorded.lean
