@@ -7,6 +7,108 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Linked x86-64 instruction search
+
+This opt-in experiment extends the standalone builder. Keep the bounded
+tiny64 enumerator separate so its old certificates retain their meaning.
+
+```sh
+python3 -m pip install -r requirements-x86.txt
+python3 encoding.py --catalog > forms.jsonl
+python3 encoding.py --hex 55
+python3 standalone.py --x86 --lean --lift records original restore
+./restore > recovered
+cmp original recovered
+python3 bench_machine.py /path/to/calgary > prices.json
+python3 machine.py machine.json
+```
+
+### Coverage
+
+[Encoding](encoding.py) represents every string of 1 through 15 bytes.
+The key is the big-endian integer with an extra leading 01 byte, so
+leading zeros, redundant prefixes and alternate encodings survive.
+The key and instruction records exist only during analysis. The shipped
+program contains the original encoding bytes. Arbitrary byte queries
+are never executed. A supplied sequence can be truncated, contain
+trailing bytes or have an unrecognized form. Representation by itself
+makes no validity or CPU support claim.
+
+The pinned iced-x86 table exposes 4,690 long-mode forms across legacy,
+VEX, EVEX, XOP, 3DNow! and MVEX. The catalog describes forms, not every
+possible operand combination. Single-instruction queries support default,
+AMD, KNC and MPX decoder profiles. The optimizer uses the default profile.
+Extensions absent from this table can still be stored as raw bytes.
+A decoder may also interpret a newer encoding differently. This is
+not an exhaustive validity oracle for every processor.
+
+[Machine](machine.py) links trusted readers with code boundary symbols.
+It lifts the instruction region including alignment NOPs, preserving
+addresses, bytes, form, control-flow class, memory/register accesses
+and flag masks. The linker keeps constants and packet bytes outside
+that region. Each lift must serialize to the exact original code.
+The optional new directory receives the original and chosen instruction
+lists. Unknown instructions exclude a build from selection.
+
+The optimizer tests 13 GCC profiles, two section orders and a guarded
+assembly rewrite. AND with 255 on an eligible 32-bit register can become
+MOVZX from its low byte when arithmetic flags are overwritten before use.
+The scan stops at labels, branches, calls, flag reads and unfamiliar
+instructions. The assembler and linker recompute branch displacements
+and layout. Every model finalist must execute successfully and emit
+exactly the input. A mismatch aborts publication. No selector, IR or
+proof bytes are needed at runtime.
+
+[Machine.lean](Machine.lean) covers recoverability of the raw representation,
+lossless translation for any form classifier, a 16-register integer model,
+memory, stack writes, arithmetic flags and the local rewrite under a
+flag-independence hypothesis. IP is a logical label in this proof. It
+assumes normal execution without faults or asynchronous observation.
+The finite certificate requires a successful replay of a size minimum.
+The price checker verifies all components and the measured minimum.
+The formalization does not establish all instruction semantics, correctness
+of the decoder, compiler, linker, flag scan or ELF loader. No unrestricted
+x86 program optimality claim follows.
+
+### Full Calgary measurement
+
+[Receipt](machine.json) for the 3,141,622-byte manifest concatenation,
+GCC 14.2, Linux x86-64. The initial readers matched the existing linked
+executables byte for byte. All 76 layouts round-tripped with no opaque
+instructions. There were 42 distinct ELFs. Each price includes headers,
+code, constants, loaded alignment and all data. The stdout contract
+does not encode a file directory.
+
+| Reader | Instructions | Code | Other ELF | Payload | Total |
+|---|---:|---:|---:|---:|---:|
+| OCM1 original | 559 | 2,140 | 232 | 654,257 | 656,629 |
+| OCM1 selected | 573 | 2,073 | 232 | 654,257 | 656,562 |
+| CompactSwitch original | 2,446 | 9,006 | 262 | 623,068 | 632,336 |
+| CompactSwitch selected | 2,432 | 8,990 | 262 | 623,068 | 632,320 |
+
+OCM1 benefited from -Oz and -fno-tree-pre. CompactSwitch benefited
+from -fno-tree-ter. Neither winner needed the AND rewrite. The same
+payload can make a shorter program even with more instructions.
+
+This was a staged run. The OCM1 fit includes the previous baseline
+selection and original OCM1 replay. CompactSwitch used the previous
+647,360-byte payload allowance and completed without a cutoff. Both
+packets matched their prior versions. The CLI uses a looser bound for
+new layouts. CPU seconds include cold compiles and link searches.
+Stages ran concurrently, so their wall times are not additive.
+
+| Stage | Fit CPU | Search CPU | Finalist replay CPU |
+|---|---:|---:|---:|
+| OCM1 | 46.70 | 4.35 | 24.94 |
+| CompactSwitch | 105.71 | 11.78 | 132.28 |
+
+Total measured stage CPU was 325.76 seconds. A separate empty-directory
+replay verified the complete output again in 132.08 CPU seconds
+(132.85 wall). Peak process RSS was 704,896 KiB.
+These figures exclude development trials, proof checking and the test
+suite. They are measurements of the recorded stages, not a single timed
+invocation of the new command.
+
 ## Automatic OCM1 and CompactSwitch selection
 
 Run from this folder on Linux x86-64 with GCC, G++, binutils, zlib
