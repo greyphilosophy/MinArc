@@ -1,0 +1,38 @@
+name: Calgary 511909 verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned challenge archive
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y zpaq
+          mkdir replay
+          cd replay
+          for host in mattmahoney.net www.mattmahoney.net; do
+            curl -fsSL --max-time 60 --retry 2 -A "Mozilla/5.0" "https://$host/dc/calgary-511909.zpaq" -o champ.zpaq || continue
+            file champ.zpaq
+            wc -c champ.zpaq
+            sha256sum champ.zpaq
+            if test "$(stat -c %s champ.zpaq)" = 511909; then break; fi
+          done
+          echo '341b193bb986db06e0fdd78001362c09d5511cc7a1aee378f8907e9d937c7b02  champ.zpaq' | sha256sum -c -
+          zpaq x champ.zpaq -threads 1
+          wc -c champ.zpaq c.C d r
+      - name: Compile and restore with the submitted script
+        working-directory: replay
+        run: |
+          /usr/bin/time -v bash r
+      - name: Compare every reconstructed file
+        working-directory: replay
+        run: |
+          sha256sum -c ../research/calgary.sha256
+          cat $(awk '{print $2}' ../research/calgary.sha256) | sha256sum

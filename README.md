@@ -10,6 +10,8 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 ## Formal research
 
+[Witnesses and certificates](proofs/WITNESS.md) formalizes five bounds and compares complete Calgary packages.
+
 [Optimal local switching](proofs/SWITCH.md) adds a packet with an exact minimum over four forecasts on five fixed grids. New switched archives use MNA5.
 
 [OCM4 and Adaptive5](proofs/OUTCOME.md) join the bank as restart-local alternatives. New winning packets require an MNA4-capable reader.
