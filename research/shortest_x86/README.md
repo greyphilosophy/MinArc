@@ -7,6 +7,93 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Cross-file partition portfolio
+
+[Optimizer](partition.py) · [Direct reader](partition.cpp) · [Prefix search](partition_boot.py) · [Lean](Partition.lean) · [Evidence](partition.json)
+
+**572,820 bytes** is the least price in this 189-entry menu. It improves
+the dequantization reference by 29 bytes. The executable emits the
+3,141,622 Calgary bytes in alphabetical file order on Linux x86-64.
+A stdout program has a different contract from writing fourteen files.
+
+| Stage | Choices | Best complete ELF | Verification |
+|---|---:|---:|---|
+| Direct partition reader | 84 | 1,097,728 | Both reader winners executed and compared |
+| Round 10 prefix | 81 | 573,084 | Same inner ELF as the verified replay |
+| Dequantization prefix | 24 | 572,820 | Same inner ELF as the verified replay |
+
+The winner keeps the existing 1,086-byte loader including its 100-byte
+mask description. Its predictor uses prior 0.014, smoothing 0.1 and rate
+1e-10. The 12,915-byte packed prefix covers the normalized program and
+4,800 seismic header bytes. The remaining streams cost 497,061 main,
+37,781 seismic, 5,702 side and 18,275 picture bytes. No weights, plans,
+digests or competition metadata are required beyond the executable.
+The search report and proofs are host tools and do not ship.
+
+### What the five additions did
+
+1. Rank 13 candidate strides by equal byte pairs in geo. Search widths
+   1 and half the stride for the best two, plus the original layout
+   and the split observed in Parsons' decoder.
+2. Use stable two-way extraction and scatter, optionally coding a
+   modular difference against a prior extracted byte.
+3. Jointly price each cut with 8-bit or 16-bit byte history and both
+   page readers. All direct prices include 8 recipe bytes and three
+   24-bit stream lengths. Fixed components are measured once per reader.
+4. Either continue obj1's adaptive state into the extracted lane or
+   reset at the file boundary. For the winning cut, sharing cost 1,179
+   bytes. The winning split takes the first two of each four geo bytes,
+   differences at lag two and resets. It saves 5,014 bytes in this
+   simple reader compared with its best unsplit variant.
+5. Charge the actual linked reader. The bounded 8-row, 256-neighbor
+   vote from [PR 56](https://github.com/greyphilosophy/MinArc/pull/56)
+   uses a static ring here. It reduces pic from 20,359 to 19,673 bytes
+   and increases reader cost from 3,035 to 3,698. Net saving is 23 bytes.
+   The stronger dequantization decoder already stores pic in 18,275
+   bytes. The direct reader's gains cannot be added to the prefix gains.
+
+The direct track uses the existing lightweight SFX byte model for the
+other files. It is an independent comparison. Reordering a file inside
+the heavy predictor invalidates the earlier replay. The prefix tracks
+vary only the loader, including three header traversal orders on round
+10. All 105 freshly linked programs were stopped at execveat and their
+inner bytes compared. The dequantization control was rebuilt exactly
+from the pinned reference. [Prior execution record](partition_reference.json)
+and [round 10 control](boot.json) are trusted premises. Full output
+correctness for a repack assumes a successful equivalent launch. There
+was no fresh end-to-end execution of the winning repack. The measured
+minimum is a byte-price result, independent of that assumption.
+
+Lean checks stable inversion, cross-file recovery, general causal
+delta inversion, state continuity, joint minimization and machinery
+costs. The checker regenerates the measured lists and proves membership
+and lower bounds. These proofs rely on measurement and do not formalize
+native execution or establish a minimum outside the listed menu.
+
+### Reproduce
+
+Use the compact loader dependencies, GCC 14.2, POPCNT, Lean 4.19 and
+Linux x86-64 with seccomp user notifications and procfs. Supply the
+round 10 inner ELF with SHA-256 beginning e10c33b0 and the 572,849-byte
+dequantization executable matching partition_reference.json. Supplied
+executables are data. The linked programs use local source files.
+
+```sh
+python3 partition.py
+python3 -m unittest test_partition test_parsons test_boot test_carry
+python3 partition.py --run NEW_DIR CALGARY ROUND10_INNER MinArc-Calgary-572849.run
+```
+
+The recorded stages consumed 292.682 CPU seconds and 368.880 summed
+wall seconds. Stages overlapped. Direct search and both full replays used
+41.310 CPU seconds, round 10 used 159.623, dequantization used 80.799
+and final accounting with Lean used 10.950. The two direct decoders
+used 5.631 and 9.670 CPU seconds respectively. The historical
+dequantization replay consumed 3,442.077 CPU seconds, excluded from new
+costs along with previous training, development, tests, downloads and
+CLI staging. No fresh winning decoder time is claimed. Per-stage peak
+process RSS is a high-water mark, not aggregate memory.
+
 ## Parsons predictor search
 
 [Optimizer](parsons.py) · [Models](parsons.h) · [Lean](Parsons.lean) ·
