@@ -7,6 +7,91 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Residual indicators in the heavyweight reader
+
+[Search](indicators.py) · [Causal layer](indicators.h) · [Lean](Indicators.lean) · [Prices](indicators.json)
+
+These are compression experiments on forecast errors. At each main-stream
+decision the existing round 10 Expert supplies a probability p. After
+decoding the label y, the new layer observes e = y − p. State resets at each
+file. A five-bit subset selects the following computations.
+
+| Bit value | Correction |
+|---:|---|
+| 1 | Bollinger-style 32-error window. After a two-standard-deviation surprise tilt the next forecast toward 1/2. |
+| 2 | MACD histogram using exponential means with periods 12, 26 and 9. |
+| 4 | Centered RSI of positive and negative errors, Wilder smoothing over 14 decisions and a stabilizing denominator. |
+| 8 | Scalar Kalman estimate of residual bias, with process variance 0.000001 and observation variance 0.125. |
+| 16 | Kelly-style proportional allocation between the original and corrected predictions, with 1/1024 fixed sharing. On its own the alternative softens the original forecast. |
+
+The first four signals add a bounded correction scaled by p(1-p).
+The mixture settles wealth using each expert's likelihood on the decoded
+bit. The alternative stays in [1/8192,8191/8192]. No external training
+or serialized histories are needed.
+
+All 32 dynamic readers are linked, stripped and measured. Each includes
+one selector byte and the complete layer. The selector precedes the main
+stream. The specializations remove that byte and compile only the control
+or the first nonempty mask with minimum stream size. The 35th option is
+the replay-backed 572,820-byte reference. It uses a different inner ELF,
+so compare predictor effects against the round 10 control. The reference
+has no compatible frozen forecast trace here.
+
+The trace covers all 18,022,496 arithmetic decisions of the twelve main
+files. The original geo and pic streams and the 5,702 side bytes remain
+fixed. Every mask round-trips through a separate interval decoder that
+updates its own predictor from recovered bits. Mask zero matches the
+original arithmetic stream byte for byte. The harness also compares each
+actual loader's memfd with the intended inner ELF before launch. These
+checks do not establish end-to-end reconstruction for changed readers.
+Only a changed portfolio winner requires a new full replay. The retained
+reference is rebuilt exactly, then its observed handoff is checked against
+the prior replay identity under the equivalent-launch assumption.
+
+Lean uses exact rational indicator definitions and checks causal decoding
+under a correct interval premise, warmup, conservation of shared stakes and
+the finite price lists. The C++ floating-point implementation and native
+execution remain empirical. The measured minimum covers these exact
+programs and settings. Other gains, window sizes and predictors remain open.
+
+Run on Linux x86-64 with the compact loader dependencies and Lean 4.19.
+The first command checks sources and equations from saved receipts. The
+last command uses the fusion predictions, cc580.zip, 573,614-byte round
+10 ELF and the 572,820-byte reference.
+
+```sh
+python3 indicators.py
+python3 -m unittest test_indicators test_partition test_parsons test_carry test_boot
+python3 indicators.py --run NEW_DIR CALGARY cc580.zip ROUND10_ELF PREDICTIONS MinArc-Calgary-572820.run
+```
+
+| Variant | Main bytes | ELF bytes |
+|---|---:|---:|
+| Dynamic control | 497,190 | 573,492 |
+| Dynamic Bollinger or Bollinger with Kelly | 497,183 | 573,484 |
+| Dynamic all five | 497,200 | 573,501 |
+| Compiled control | 497,190 | 572,953 |
+| Compiled Bollinger | 497,183 | 573,178 |
+| Retained prior reference | 497,061 | 572,820 |
+
+Each linked trial charges 1,091 loader bytes including masks plus the
+packed program and geo header, 37,783 remaining geo bytes, the selector
+if present, main, 5,702 side bytes and 18,275 picture bytes. Compiling
+only the Bollinger layer increases the packed prefix from 12,912 to
+13,144 bytes. The reference instead charges 1,086 loader, 12,915 prefix,
+37,781 remaining geo, 497,061 main, 5,702 side and 18,275 picture.
+
+New work used 385.164 CPU seconds. Screening and independent arithmetic
+decoding used 211.471, initial reader preparation 9.906, linking, packing
+and observing the 32 dynamic readers 112.610, two specializations 32.551,
+reference verification 2.021 and final validation 16.605. Summed stage
+wall time was 516.376 seconds with overlap. The retained reference's
+prior inner replay used 3,442.077 CPU seconds. Cached teacher capture
+and forecast preparation used 1,721.868 and 456.666 CPU seconds in the
+earlier fusion experiment. Historical costs are separate. Timings exclude
+development, unit tests, interpreter startup and CLI file staging. No
+full decoding time is inferred from the forecast trace.
+
 ## Cross-file partition portfolio
 
 [Optimizer](partition.py) · [Direct reader](partition.cpp) · [Prefix search](partition_boot.py) · [Lean](Partition.lean) · [Evidence](partition.json)
