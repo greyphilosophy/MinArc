@@ -68,8 +68,10 @@ def adapt(archive,packed):
     return code,payload
 
 
-def build(archive,packed,work,*,transform=None,flags=(),trace=False):
+def build(archive,packed,work,*,transform=None,flags=(),trace=False,states=False,inspect=None):
     backend=s.backend()
+    if states and not trace:
+        raise ValueError("state observations need a diagnostic build")
     code,payload=adapt(archive,packed)
     if transform:
         code=transform(code)
@@ -88,6 +90,8 @@ def build(archive,packed,work,*,transform=None,flags=(),trace=False):
             raise ValueError('missing table initialization')
     if trace:
         run=run.replace('exit(0);','flushTrace(); exit(0);')
+        if states:
+            run=run.replace("flushTrace();", "flushTrace(); for(auto x:seen) observe(0,x); flushTrace();")
     (work/'run.h').write_text(run)
     (work/'decoder.cpp').write_text(code)
     (work/'payload').write_bytes(payload)
@@ -98,6 +102,8 @@ def build(archive,packed,work,*,transform=None,flags=(),trace=False):
         '-o','image')
     sym={a[2]:int(a[0],16)-s.BASE for line in backend.tool(work,'nm','image').splitlines()
          if len(a:=line.split())==3}
+    if inspect:
+        inspect(backend.tool(work,"nm","-S","image"))
     backend.strip_sections(work/'image')
     blob=(work/'image').read_bytes()
     start,end=sym[b'codeStart'],sym[b'codeEnd']

@@ -147,6 +147,84 @@ The source rewrite, compiler and instrumented builds remain empirical
 links. Equality applies to the observed corpus. This search gives no
 lower bound for other x86 programs.
 
+### Five bounded optimality certificates
+
+[five.py](five.py) searches the fixed-stream scheduled reader. Run in
+the same disposable environment as the historical experiment with GCC
+14.2, binutils, iced-x86, libarchive and Lean 4.19. The instruction
+audit uses the optional Rattle environment described below.
+
+```sh
+python3 five.py /path/to/pc.ha /path/to/calgary --output restore > receipt.json
+lean -DwarningAsError=true Five.lean
+python3 -m unittest -v test_five
+```
+
+[Five.lean](Five.lean) supplies the general proofs. The optimizer adds
+Lean examples for each linked price, priority function length, scale
+encoding, table prefix and observed state count. All builds use the
+same 592,292 bytes from the pinned archive. [The ledger](five.json)
+records each entire ELF and the exact search order. Its four key fields
+are scale (GCC, forced shift, forced multiply), zero test (product,
+disjunction), table (dense, one shared test, separate tests) and flags
+(default, disable inlining of functions called once). Ties keep the
+first key. The baseline key is (0,0,0,1) and the winner is (0,0,1,1).
+
+1. **Instruction.** For EAX with dead flags, shifting by 11 gives the
+   same 32-bit result as multiplying by 2048. The shift costs 3 bytes
+   against 6. Check the actual bytes at instruction boundaries within
+   the priority symbol. GCC also used the shift in the unforced form.
+2. **Expression.** A ten-bit count product fits signed 32 bits. Testing
+   the product for zero is equivalent to testing either count for zero.
+   The shortest priority function in the 36 builds costs 43 bytes,
+   using the product and shift. The other guard needs at least 44.
+3. **Shared computation.** Three columns have zero prefixes of 217,
+   214 and 214 entries. For a shared cutoff, the best possible storage
+   is 1,150 bytes. Independent cutoffs reach 1,147. Dense storage takes
+   1,792. The adapter reconstructs and checks all 1,792 cells before
+   linking sparse tables. The three extra saved bytes buy no further
+   reduction in the smallest linked size.
+4. **State.** The diagnostic records which counter IDs are queried for
+   priority. For zero-sided counts, the priority is a multiple of 256.
+   Dividing by 256 in that case and taking the low 11 bits recovers
+   the ID. State zero has zero counts. Thus a replacement returning
+   the same priority from its code alone needs at least 256 values
+   on Calgary, or 8 fixed-width bits. This does not constrain models
+   that use external history or preserve only the final probabilities.
+5. **Whole program.** All 3 × 2 × 3 × 2 keys occur in the checked
+   order. Ten complete images tie at 614,600 bytes. Only one such
+   image needs to qualify to establish the minimum for these builds,
+   because every other price is at least as large even before testing
+   validity. Only the selected and baseline plain images were replayed.
+
+| Standalone ELF | Code | Other | Stream | Total | CPU seconds to replay |
+|---|---:|---:|---:|---:|---:|
+| Previous | 19,026 | 3,890 | 592,292 | 615,208 | 262.21 |
+| Selected | 19,046 | 3,262 | 592,292 | 614,600 | 270.55 |
+
+All 14 manifest hashes and the full 3,141,622-byte concatenation
+were checked. Separate instrumented images compared all 23,215,864
+probability and bit pairs against the original packed reader. The
+selected diagnostic appends a 512-byte state bitmap encoded as 256
+16-bit words. Neither logs nor instrumentation ship. Both diagnostic
+executables also had to recover the same target.
+
+The staged run used 1,063.72 CPU seconds including 40.82 for the search,
+4.21 for Lean and 3.11 for Rattle dispatch of 5,389 instructions.
+The ledger separates the baseline rebuild, target loading, pinned data
+extraction, diagnostics, replays and trace check. Another 36.46 CPU
+seconds for a duplicate search reproduced all image hashes. CPU sums
+exclude tests, development and report writing. Phase wall times overlap.
+Peak RSS is a process high-water mark including prior children.
+No new encoding was performed. A single run with concurrent work is
+insufficient for a speed claim.
+
+The proofs take the extracted operands, prices and observations as
+inputs. Extraction, compilation, the x86 decoder and corpus execution
+remain empirical. The lower bound applies to these 36 linked builds
+only. The fixed stream alone gives a weaker bound of 592,292 bytes
+under the rule that every stream byte must be stored explicitly.
+
 ## Proof-checked address rewrites
 
 Use `--certified` to require a Lean check of each local change, price
