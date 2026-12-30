@@ -14,10 +14,40 @@ originals. The paired control measures 2,211,686 bytes, 412 below the
 earlier 2,212,098 result. The savings attributed to this change use
 the fresh control.
 
-With one reader shared across all 27 archives the new minimum is
-**2,379,583 bytes**, saving 20,388. With one full installation the
-control still wins at **3,010,706 bytes**. The trial adds 53,248
-installed bytes to save 32,676 in archives.
+## Current default including automatic selection
+
+[PR 57](https://github.com/greyphilosophy/MinArc/pull/57) landed during
+the run. We replayed the additional automatic step on all 54 verified
+members using the CLI and selector at fea88cb. Every decision retained
+the prior member. Repacking produced **identical archives** on both sides.
+The decoder path for these packets is unchanged. This preserves the
+byte comparisons and finite archive minimum. See the additional
+[receipts](../evidence/image-routing.json) and [Lean proof](ImageRouting.lean).
+
+| All 27 with automatic selection | Control | Updated | Saved |
+|---|---:|---:|---:|
+| Archives alone | 2,211,686 | 2,179,010 | 32,676 |
+| Reader for these archives | 189,762 | 202,050 | −12,288 |
+| Archives and one reader | 2,401,448 | **2,381,060** | **20,388** |
+| Default installation | 836,667 | 889,915 | −53,248 |
+| Archives and one installation | **3,048,353** | 3,068,925 | −20,572 |
+
+The larger CLI adds 1,477 bytes on both sides. The default encoder
+also needs 36,170 bytes of source across eight Python modules for
+automatic selection, including optional packet readers it can select.
+These specific archives never call those modules on decode. The
+installation includes the reader. All software charges use on-disk
+file lengths on top of the same system prerequisites listed below.
+
+The selection step used 1.4693 and 1.2348 CPU seconds respectively.
+Adding this once gives **4,079.98 and 4,134.82** encode CPU seconds.
+Decode cost remains **870.89 and 830.39** CPU seconds. The separate
+replay took 4.61 CPU seconds overall, including the selection time,
+setup, digest checks and repeated framing. The second routing audit
+took 7.33 seconds, the additional Lean check 31.62 seconds and the
+combined 12-test image and automatic selection suite 22.33 seconds.
+The following sections isolate the image changes before that shared
+CLI and routing update.
 
 ## New choices
 
@@ -108,7 +138,7 @@ Every strict improvement below has 119 bytes of framing in addition to the side 
 | slide.bmp | 30 | 43 | 3,196 | 3,557 | 3,358 | 199 |
 | xfce-blue.jpg | 28 | 484 | 153,076 | 172,118 | 153,679 | 18,439 |
 
-## One-time software charges
+## One-time software charges before automatic selection
 
 | Bytes | Control | Trial | Saved |
 |---|---:|---:|---:|
@@ -123,7 +153,7 @@ Every strict improvement below has 119 bytes of framing in addition to the side 
 
 A negative saving is a cost. The full installation already includes the reader. Both use the same component list as the previous image ledger. The default reader includes joint_read, restore, the CLI and bank support. Linux x86-64, Python 3.12, the loader, zlib, the OpenMP runtime and the standard shared libraries are installed prerequisites. Build tools, research-only scripts and the corpus are outside the installed-program figures.
 
-## CPU seconds
+## CPU seconds before automatic selection
 
 | Stream set | Shared search | Control encode | Trial encode | Control decode | Trial decode |
 |---|---:|---:|---:|---:|---:|
@@ -198,10 +228,12 @@ build=$(mktemp -d)
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
 lean -DwarningAsError=true -o "$build/proofs/ImageModels.olean" proofs/ImageModels.lean
-lean -DwarningAsError=true proofs/ImageRefinement.lean
+lean -DwarningAsError=true -o "$build/proofs/ImageRefinement.olean" proofs/ImageRefinement.lean
+lean -DwarningAsError=true proofs/ImageRouting.lean
 python3 research/check_refinement.py
+python3 research/check_image_routing.py
 bash core/build.sh
-python3 -m unittest -v test_image_refinement test_image_models test_gradient test_joint_general test_general_weights test_arithmetic_fit
+python3 -m unittest -v test_image_refinement test_image_models test_gradient test_joint_general test_general_weights test_arithmetic_fit test_automatic
 python3 research/refinement_matrix.py
 ```
 
@@ -217,7 +249,8 @@ can compute the ordinary stage first and skip the concurrency shortcut.
 bash research/run_image_refinement.sh ../refinement-lab 2
 ```
 
-This checks the actual files, so compiler sizes and wire hashes must
+This also replays the automatic selector on every measured member.
+It checks the actual files, so compiler sizes and wire hashes must
 match the reference environment. In a separate working copy,
 `python3 -m research.collect_refinement ../refinement-lab` regenerates
 the ledger and the Lean suffix. Recheck both afterwards.

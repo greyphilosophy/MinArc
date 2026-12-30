@@ -8,6 +8,29 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## Automatic selection in General
+
+Run `python3 minarc.py compress input.bin archive.min` for automatic selection.
+After comparing the usual candidates, General screens each chunk using its
+contents. It tries prefix alphabet packing for small alphabets and indexed
+targets for sparse or dense bits in chunks up to 4096 bytes. Concentrated
+lag differences, XORs or a shared high bit can trigger the portable version
+of the x86 search below. It searches only the first page (at most 198
+evaluations) and reuses its program on later pages if the sample price
+looks competitive. Sampling can miss improvements, especially after a
+change in data type. Every new winner must replay exactly and strictly
+reduce the complete member size. Automatic wins can require MNA7–MNA9.
+
+The JSON `auto` section reports attempts, skips, winners, transform
+evaluations, selection CPU nanoseconds and both archive sizes including
+framing. Use top-level `cpu_s` for the complete job. See the
+[five synthetic comparisons](evidence/automatic-general.json).
+`--no-auto` restores the earlier selection policy. Explicit codec and
+model flags also bypass this screen. Thread and chunk settings still
+allow automatic selection. Full per-page emulation-backed search,
+persistent predictor banks and whole-file search remain opt-in. Slim
+is unchanged.
+
 ## Optional x86 search in General
 
 After building General, you can ask the encoder to search byte transforms
@@ -217,6 +240,6 @@ python3 minarc.py decompress research.min research.md
 cmp README.md research.md
 ```
 
-Use new destinations. This experiment writes MNP1 and a separate proof file. Ordinary `minarc.py compress` continues to produce MNA1. The proof concerns the recorded candidate sizes. It establishes neither the correctness of the native codec nor a minimum across all possible compressors.
+Use new destinations. This experiment writes MNP1 and a separate proof file. Ordinary `minarc.py compress` uses fixed chunk boundaries. The proof concerns the recorded candidate sizes. It establishes neither the correctness of the native codec nor a minimum across all possible compressors.
 
 General also supports [named computations and bounded iteration](proofs/ABSTRACTION.md) in the optional MAB1 format.

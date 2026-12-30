@@ -62,7 +62,7 @@ def collect(lab,src):
 def main(lab):
     files=inputs(lab)
     rows=[collect(lab,p) for p in files[:2]+sorted(files[2:])]
-    data=dict(revision=REV,base=parts(lab/'control'),trial=parts(ROOT),rows=rows,
+    data=dict(revision=REV,base=parts(lab/'control'),trial=parts(ROOT,lab/'control'),rows=rows,
               totals={key:totals(group) for key,group in groups(rows).items()})
     data['extra']={}
     for name in ('parent-enc','parent-dec','new-enc','new-dec','proofbase','tests',

@@ -14,8 +14,12 @@ MARK = '-- Recorded paired rerun'
 REV = '06c5a831d614c3829ef996c57f2a752e9b298e1f'
 
 
-def parts(root):
+def parts(root,cli=None):
     sizes={k:(root/k).stat().st_size for k in read(ROOT/'evidence/image-models.json')['current']['components']}
+    # Compare the image change under the same pre-PR57 CLI on both sides.
+    # The additional automatic selector is priced in check_image_routing.
+    if cli is not None:
+        sizes['minarc.py']=(cli/'minarc.py').stat().st_size
     reader=sum(sizes[f] for f in ('core/joint_read','core/restore','minarc.py','bank_codec.py'))
     return dict(components=sizes,reader=reader,install=sum(sizes.values()))
 
@@ -200,7 +204,7 @@ def check(d,lab=None):
         assert sum(sizes.values())==d[side]['install']
         assert sum(sizes[k] for k in ('core/restore','core/joint_read','minarc.py','bank_codec.py'))==d[side]['reader']
         if lab:
-            assert parts(lab/'control' if side=='base' else ROOT)==d[side]
+            assert parts(lab/'control' if side=='base' else ROOT,lab/'control')==d[side]
     assert PROOF.read_text().split(MARK)[1:]==[certificate(d).split(MARK)[1]]
     print('Verified 27 paired price sets, installation charges and Lean inputs.')
 

@@ -147,7 +147,12 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False):
+    if automatic:
+        from optimization import automatic as router
+        audit=router.ledger(HEADER.size)
+        if stats is not None:
+            stats['auto']=audit
     if x86_search:
         from optimization import x86_general
         x86_general.kernels()
@@ -205,6 +210,7 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
         while data:=f.read(chunk):
             sha.update(data)
             total+=len(data)
+            rows=len(ledger) if ledger is not None else 0
             with tempfile.TemporaryDirectory(dir=temp) as td:
                 if retain is not None or not experts or ledger is not None or not joint:
                     buf=member(data,Path(td),online,retain if size<=chunk else None,experts,ledger,joint)
@@ -267,6 +273,15 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 if len(selected)<len(buf):
                     transform_used=True
                     buf=selected
+            if automatic:
+                selected=router.choose(data,buf,audit,FRAME.size)
+                if len(selected)<len(buf):
+                    buf=selected
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1]['auto_'+chr(buf[0])]=len(buf)
+                    transform_used |= buf[:1]==b'V'
+                    target_used |= buf[:1]==b'Y'
+                    splice_used |= buf[:1]==b'A'
             if sets and buf[:1]==b'S':
                 set_used=True
             if targets and buf[:1]==b'Y':
@@ -437,6 +452,8 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--no-auto",action="store_true",
+                               help="skip automatic screening of optional member codecs")
                 p.add_argument("--x86-search",action="store_true",
                                help="search verified x86 kernels for portable V members (optional dependencies)")
                 p.add_argument("--no-joint",action="store_true",
@@ -556,11 +573,16 @@ def main():
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
             flex=not SLIM and (args.global_tree or args.feedback)
+            automatic=not SLIM and not (
+                args.no_auto or args.general_only or args.no_experts or args.no_joint or flex
+                or args.residual or args.bank or args.reconstruct or args.frontier is not None
+                or args.splice or args.targets or args.sets or args.x86_search or args.expand
+                or args.abstract or args.discover or args.functions)
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
-                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search)
+                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -606,6 +628,10 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if 'auto' in stats:
+            report['auto']=stats.pop('auto')
+            check(report['auto']['selected_bytes']==incumbent,"automatic price mismatch")
+            incumbent=report['auto']['prior_bytes']
         if 'x86_search' in stats:
             report['x86_search']=stats.pop('x86_search')
             check(report['x86_search']['selected_bytes']==incumbent,"x86 price mismatch")

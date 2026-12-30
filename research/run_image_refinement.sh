@@ -32,3 +32,4 @@ PY
     done
 done
 python3 research/check_refinement.py --lab "$lab"
+python3 research/check_image_routing.py --lab "$lab"
