@@ -29,7 +29,7 @@ def bench(source, folder, control=False):
     folder.mkdir()
     wire, restored = folder/'wire', folder/'restored'
     raw = source.read_bytes()
-    enc = run('compress',source,wire,'-j','1',*(['--no-experts'] if control else []))
+    enc = run('compress',source,wire,'-j','1',*(['--no-experts'] if control else ['--no-joint']))
     data = wire.read_bytes()
     if len(data)!=enc['output_bytes'] or data[:4]!=b'MNA1' or len(raw)>8<<20:
         raise ValueError('expected a single default chunk')

@@ -43,7 +43,7 @@ def run(exe, args, cwd, dest=None, stdin=None):
         sys.stderr.buffer.write(r.stderr)
     return r.returncode
 
-def member(data, temp, online=True, retain=None, experts=True, ledger=None):
+def member(data, temp, online=True, retain=None, experts=True, ledger=None, joint=True):
     if len(data) <= 80:
         return b'\0'+data
     if data.count(data[:1])==len(data):
@@ -77,6 +77,16 @@ def member(data, temp, online=True, retain=None, experts=True, ledger=None):
                     offers.append(challenger)
                 except (OSError, RuntimeError) as error:
                     print(f"Skipping OCM1 candidate: {error}",file=sys.stderr)
+            if joint and experts and len(data)>=32768:
+                candidate=temp/"joint"
+                try:
+                    run("joint",["c",src],temp,candidate)
+                    with candidate.open("rb") as f:
+                        check(f.read(4)==b"JX01" and int.from_bytes(f.read(4),"little")==len(data),
+                              "invalid joint candidate")
+                    offers.append(candidate)
+                except (OSError, ValueError, RuntimeError) as error:
+                    print(f"Skipping joint candidate: {error}",file=sys.stderr)
             out=min(offers,key=lambda f:f.stat().st_size)
             if ledger is not None:
                 sizes={f.name:f.stat().st_size for f in offers}
@@ -107,7 +117,7 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True):
     set_used=False
     if sets:
         from collections import Counter
@@ -160,8 +170,8 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             sha.update(data)
             total+=len(data)
             with tempfile.TemporaryDirectory(dir=temp) as td:
-                if retain is not None or not experts or ledger is not None:
-                    buf=member(data,Path(td),online,retain if size<=chunk else None,experts,ledger)
+                if retain is not None or not experts or ledger is not None or not joint:
+                    buf=member(data,Path(td),online,retain if size<=chunk else None,experts,ledger,joint)
                 else:
                     buf=member(data,Path(td)) if online else member(data,Path(td),online=False)
             if residual or bank:
@@ -246,9 +256,11 @@ def uncode(src,temp,out,cache=()):
         run("slim",["decode",src,*cache],temp,out)
     else:
         with src.open("rb") as f:
-            online=f.read(4) in (b"OCM1",b"OCX1")
-        if online:
-            run("online",["d",src],temp,out)
+            signature=f.read(4)
+        if signature==b"JX01":
+            run("joint_read",["d",src],temp,out)
+        elif signature in (b"OCM1",b"OCX1"):
+            run("online" if (CORE/"online").is_file() else "joint_read",["d",src],temp,out)
         else:
             run("restore",[src],temp,out)
 
@@ -382,10 +394,12 @@ def main():
         if SLIM:
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
-            p.add_argument("--general-only",action="store_true",help="disable both online candidates for compatibility")
+            p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--no-joint",action="store_true",
+                               help="retain OCX1 but skip the regional joint search")
                 p.add_argument("--no-experts",action="store_true",
-                               help="keep OCM1 but disable the OCX1 challenger")
+                               help="keep OCM1 but disable OCX1 and the joint search")
                 p.add_argument("--global-tree",action="store_true",
                                help="also fit one Joint 2 tree across chunks (up to 1 GiB)")
                 p.add_argument("--feedback",action="store_true",
@@ -502,7 +516,8 @@ def main():
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
                      retain=temp/"whole" if flex else None,
-                     experts=not SLIM and not args.no_experts,ledger=online_rows)
+                     experts=not SLIM and not args.no_experts,ledger=online_rows,
+                     joint=not SLIM and not args.no_joint)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
