@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import json
 from historical import build, cases, certified, clock, digest, elapsed, s
-from pasqda.joint import PROFILES, MIXES, adapt, extract, probe
+from pasqda.joint import PROFILES, MIXES, adapt, extract, probe, switches
 from predictor import replay
 from five import candidate
 
@@ -65,7 +65,7 @@ def collect(src, profile, folder, teacher, target):
 def link(folder, profile, mix, packet, small=True):
     t = clock()
     header = (s.ROOT / 'pasqda/joint.h').read_text()
-    if profile in ('history', 'joint'):
+    if switches(profile) & 2:
         header = header.replace('++fnu==2', '++fnu==1')
     with tempfile.TemporaryDirectory() as w:
         blob, row = build(
