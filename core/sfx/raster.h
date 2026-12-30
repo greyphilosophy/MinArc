@@ -47,7 +47,11 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
         Word a=up>>6,b=two>>6;
 #ifdef MINARC_MULTISCALE
         Word three=window(3*stride-8),four=window(4*stride-8);
+#ifdef DISCOVERY_ROW
+        Word eight=window(DISCOVERY_ROW*stride-DISCOVERY_SHIFT);
+#else
         Word eight=window(8*stride-8);
+#endif
 #endif
         Word keys[]={left,up,two, (left&7)+(a&31)*8,
             (left&31)+(a&127)*32, (left&127)+(a&511)*128,
@@ -62,6 +66,13 @@ static void run(Byte *data,Word n,Word width,const Byte *packet){
             (left&15)+((up>>8)<<4)+((two>>8)<<12)
 #endif
         };
+#ifdef DISCOVERY_ROW
+        // Change radius and relative diagonal offsets together.
+        keys[15]=(three>>DISCOVERY_SHIFT)^(up<<8);
+        keys[16]=(left&63)+((a&63)<<6)+((b&63)<<12)+(((three>>6)&63)<<18);
+        keys[18]=(left&15)+(((up>>DISCOVERY_SHIFT)&63)<<4)+((two&63)<<10);
+        keys[19]=(left&15)+((up&63)<<4)+(((two>>DISCOVERY_SHIFT)&63)<<10);
+#endif
         Byte *rows[Features];
         int x[Features],sum=0;
 #ifdef MINARC_WIDE_RASTER

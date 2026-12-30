@@ -7,6 +7,138 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Discovering Calgary program parameters
+
+[discovery.py](discovery.py) evaluates 72 full Linux x86-64 ELFs. The
+control must reproduce the 578,637-byte composition winner by SHA-256.
+Use the prior pinned 2010 archive, sorted Calgary manifest and the same
+compiler environment. Run in isolation because this builds third-party
+source and executes generated readers. Supply a fresh output filename.
+
+```sh
+python3 discovery.py bench /path/to/cc580.zip /path/to/calgary --output restore > run.json
+python3 discovery.py check run.json
+python3 discovery.py check discovery.json
+python3 -m unittest -v test_discovery
+```
+
+Without a trace the builder runs the pinned 2010 decoder to capture
+its decisions. To reuse a verified capture pass `--trace /path/to/bits`.
+The pinned trace and corpus checks, arithmetic recode and interval
+validation are inherited from the region experiment. The experiment
+keeps embedded numerical headers, the mixed reader and the same main
+and side streams as the preceding winner. No training data or search
+code is required at replay.
+
+### Four axes
+
+1. **Schedule.** For each probability law, compare the composition preset
+   with one [learned plan](discover_plan.cpp). Each record allows zero
+   or one cut at sample 64 + 128i, with at least 64 samples on each side.
+   For each run, fit all combinations of orders 6, 12, 20 and 28 and
+   inverse forgetting losses 16, 32, 64 and 128. The loss sums 28 minus
+   log2 of each quantized interval width in slots. Reject unstable fits.
+   A split pays 24 proxy bits. The planner starts a fresh scale on each
+   side while scoring. The real coder carries the scale across a cut
+   within a record. The final price replaces all estimates with measured
+   bytes including the compiled schedule. Plans use 25 record headers.
+2. **Distribution.** Enumerate three symmetric laws in
+   [composition.h](composition.h). For standardized error z, set
+   u = z / sqrt(a + z²), with a = 1, 2.56 or 4.84. The responses are
+   1/2 + u/2, 1/2 + u(3 − u²)/4 and 1/2 + u(15 − 10u² + 3u⁴)/16.
+   The latter two clamp the probability and use a scale update rate
+   of 1/8 with errors capped at five scales. The control uses 1/16
+   and six scales. Each choice includes both shape and scale adaptation.
+3. **Spatial neighborhood.** Compare the original 20-context raster
+   model to three new combinations. For i = 2, 3, 4, add a window
+   ending 2i bits to the right at a lag of 2^i rows and generate
+   cross-row and diagonal keys from the local windows. The first four
+   row lags stay in the model. Only the modified keys change.
+4. **Executable masks.** For each normalized reader including its 4,800
+   header bytes, score all 64 historical bits against each of eight
+   output bits by absolute covariance scaled by sample count squared.
+   For equal scores, prefer the lower bit index. Keep the first 24
+   masks fixed. Compare the original last eight with replacements
+   retaining the four or twelve highest scores per output bit. All
+   selected mask constants are in the bootstrap.
+
+The row number is 18 × neighborhood + 6 × law + 3 × learned + mask.
+Ten specialist streams were independently decoded. All 24 inner
+ELFs were wrapped three ways and checked against their original bytes.
+[Discovery.lean](Discovery.lean) proves finite score selection, split
+coverage, additive fit bounds, response symmetry, reserved-slot
+separation given monotone rounding, causal offsets and the mask exchange
+bound. The generated proof checks the three record layouts and covers
+every row, price sum, lower bound and attaining choice together with the
+previous certificate. The finite universe includes the generated plans
+and banks. It excludes arbitrary schedules, distributions, spatial
+expressions and masks beyond these candidates. Floating-point fitting,
+the compiler and measured lengths are trusted inputs. Offline checking
+rechecks the proof and receipt consistency without executing the ELF.
+
+### Results
+
+[discovery.json](discovery.json) contains the per-row prices, learned
+schedules, mask words, hashes and CPU timings. These are the complete
+file sizes with the seed masks. Both alternatives lost on every row
+by 96–132 and 268–297 bytes respectively.
+
+| Law and plan | Original raster | (4, 4) | (8, 6) | (16, 8) |
+|---|---:|---:|---:|---:|
+| 0 preset | 578,637 | 578,498 | 578,638 | 578,716 |
+| 0 learned | 578,177 | 578,054 | 578,170 | 578,234 |
+| 1 preset | 578,605 | 578,441 | 578,577 | 578,638 |
+| 1 learned | 578,184 | 578,073 | 578,179 | 578,247 |
+| 2 preset | 578,560 | 578,403 | 578,540 | 578,624 |
+| 2 learned | 578,120 | **578,015** | 578,125 | 578,213 |
+
+The newly fitted 37-run plan for law 2 wins at index 33. Relative to
+the previous winner, numerical samples save 552 bytes and the picture
+saves 157. The packed reader grows by 87, leaving 622 bytes saved.
+The law 0 learned alternative is only 39 bytes larger. Replacing
+the winning plan with the preset at fixed law and neighborhood costs
+388 bytes. These conditional differences cannot be added together.
+
+| Winning component | Bytes |
+|---|---:|
+| Main arithmetic stream | 500,712 |
+| Side information | 5,702 |
+| Numerical samples | 38,077 |
+| Raster | 20,202 |
+| Packed reader with header data and learned schedule | 11,626 |
+| Bootstrap including masks and ELF overhead | 1,696 |
+| **Standalone executable** | **578,015** |
+
+### CPU accounting and replay
+
+The two searches agreed on all plans, masks, streams, inner images,
+executable sizes and hashes. The winning ELF ran with an empty environment
+and reproduced the 14 files in manifest order by direct comparison of all
+3,141,622 bytes. Its output SHA-256 was
+`3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124`.
+Only the winner underwent standalone corpus replay. Replay used
+351.464 wall seconds with a reported peak process RSS of
+594,104 KiB.
+
+| Phase | CPU seconds |
+|---|---:|
+| Inclusive search, compilation, checks and selection | 115.126569 |
+| Lean union certificate | 26.972509 |
+| Standalone replay and byte comparison | 351.169564 |
+| **Total with cached trace** | **493.268642** |
+| Prior capture from recursive.json | 518.638288 |
+| **Total charging the trace once** | **1011.906930** |
+
+The search includes 9.237 CPU seconds for learning schedules, 11.882
+for specialist round trips, 23.336 for inner builds and 63.979 for
+wrappers. The remainder covers preparation, mask fitting, selection
+and orchestration. CPU timers include child processes. The last
+total combines measurements across runs. The receipt uses earlier
+price tables as inputs and rechecks their proofs. An additional
+rebuild took 140.394001 CPU seconds and an earlier proof check
+took 25.415736 CPU seconds outside the benchmark. Exploratory
+development and regression tests are excluded.
+
 ## Joint numerical, spatial and reader search
 
 [composition.py](composition.py) adds 32 complete x86-64 programs to the
