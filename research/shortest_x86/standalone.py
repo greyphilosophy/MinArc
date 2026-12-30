@@ -1,5 +1,6 @@
 """Build Linux x86-64 stdout executables. Never run arbitrary candidate code."""
 import argparse
+import hashlib
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -64,14 +65,95 @@ def choose(data):
         deflate_elf=len(choices['deflate']),period_elf=len(choices['period']) if 'period' in choices else None,output_bytes=len(choices[winner]))
 
 
+def pick(prior, candidate):
+    return 'minarc' if candidate < prior else 'prior'
+
+
+def compare(prior, report, candidate, measured):
+    """Combine already verified standalone candidates without another selector byte."""
+    prices = [report[k] for k in ('literal_elf','deflate_elf','period_elf')
+              if report[k] is not None]
+    rows = measured['candidates']
+    best = min(rows,key=lambda r:r['bytes'])
+    if ('skipped_at_bytes' in best or min(prices)!=len(prior) or best['bytes']!=len(candidate)
+            or best['name']!=measured['winner']
+            or hashlib.sha256(candidate).hexdigest()!=best['sha256']):
+        raise ValueError('inconsistent candidate ledger')
+    selected = pick(len(prior),len(candidate))
+    winner = candidate if selected=='minarc' else prior
+    return winner,dict(baseline=report,minarc=measured,selected=selected,
+                       winner=best['name'] if selected=='minarc' else report['selected'],
+                       output_bytes=len(winner),output_sha256=hashlib.sha256(winner).hexdigest(),
+                       saved_vs_prior=len(prior)-len(winner),
+                       saved_vs_deflate=report['deflate_elf']-len(winner))
+
+
+def certificate(report):
+    """Check the real SFX menu and the joint measured minimum."""
+    base = report['baseline']
+    fresh = report['minarc']
+    old = [base[k] for k in ('literal_elf','deflate_elf','period_elf') if base[k] is not None]
+    costs = [row['bytes'] for row in fresh['candidates']]
+    a,b = base['output_bytes'],fresh['output_bytes']
+    return (fresh['claim']+'\nopen ShortestX86.Comparison\n'
+            f'example : select {a} {b} = {report["output_bytes"]} := by decide\n'
+            f'example : select {a} {b} ∈ ({old} : List Nat) ++ {costs} ∧ '
+            f'∀ x ∈ ({old} : List Nat) ++ {costs}, select {a} {b} ≤ x := by\n'
+            f'  apply joint (old := {old}) (fresh := {costs}) <;> decide\n')
+
+
+def prove(report):
+    source = ((ROOT.parents[1]/'proofs/SFX.lean').read_text()+'\n'
+              +(ROOT/'Compare.lean').read_text().replace('import Std','')+'\n'
+              +certificate(report))
+    subprocess.run(['lean','-DwarningAsError=true','--stdin'],input=source.encode(),
+                   stdout=subprocess.PIPE,check=True)
+
+
+def race(data,lean=False):
+    import sys
+    import time
+    sys.path.insert(0,str(ROOT.parents[1]))
+    try:
+        import minarc
+        from optimization import sfx
+    finally:
+        sys.path.pop(0)
+    start,cpu = time.monotonic(),sfx.cpu()
+    prior,stats = choose(data)
+    with tempfile.TemporaryDirectory() as d:
+        work = Path(d)
+        write(work/'baseline',prior)
+        if sfx.tool(work,'./baseline',data=b'')!=data:
+            raise ValueError('baseline failed exact recovery')
+        src = work/'input'
+        src.write_bytes(data)
+        dest = work/'minarc'
+        measured = sfx.build(src,dest,work,minarc.outcomes,prune=True)
+        blob,report = compare(prior,stats,dest.read_bytes(),measured)
+        if lean:
+            prove(report)
+        report.update(lean_checked=lean,wall_s=round(time.monotonic()-start,6),
+                      cpu_s=round(sfx.cpu()-cpu,6),
+                      peak_process_KiB=max(u.ru_maxrss for u in sfx.usage()))
+        return blob,report
+
+
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('source',type=Path)
     p.add_argument('output',type=Path)
-    p.add_argument('--raw',action='store_true',help='wrap one existing raw DEFLATE stream')
+    modes=p.add_mutually_exclusive_group()
+    modes.add_argument('--minarc',action='store_true',help='also fit and replay MinArc SFX')
+    p.add_argument('--lean',action='store_true',help='check measured prices with --minarc')
+    modes.add_argument('--raw',action='store_true',help='wrap one existing raw DEFLATE stream')
     args=p.parse_args()
+    if args.lean and not args.minarc:
+        p.error('--lean needs --minarc')
     data=args.source.read_bytes()
-    if args.raw:
+    if args.minarc:
+        blob,report=race(data,args.lean)
+    elif args.raw:
         blob=image(data)
         report=dict(selected='deflate',deflate_payload=len(data),output_bytes=len(blob))
     else:

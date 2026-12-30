@@ -134,7 +134,7 @@ def statement(n, rows, index):
             f'{rows[index]["bytes"]} = true := by decide')
 
 
-def build(src, target, work, outcomes, verify=False, lean=False):
+def build(src, target, work, outcomes, verify=False, lean=False, *, prune=False):
     if platform.system() != 'Linux' or platform.machine() != 'x86_64':
         raise ValueError('sfx requires Linux x86-64')
     if not verify and os.path.lexists(target):
@@ -154,6 +154,14 @@ def build(src, target, work, outcomes, verify=False, lean=False):
         else:
             tiny(work, len(data), flags)
         image.chmod(0o700)
+        # Optional for research callers. A measured image that cannot
+        # improve a replayed incumbent needs no execution to rule it out.
+        if prune and rows and image.stat().st_size >= best.stat().st_size:
+            size = image.stat().st_size
+            rows.append(dict(name=name, bytes=size, reader=size-len(payload),
+                             payload=len(payload), sha256=sha(image.read_bytes()),
+                             skipped_at_bytes=best.stat().st_size))
+            continue
         before, charged = time.monotonic(), cpu()
         if tool(work, './image', data=b'') != data:
             raise ValueError(f'{name} failed exact recovery')
