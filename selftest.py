@@ -45,4 +45,4 @@ if not (root/"core/slim").exists():
                     "optimization.test_bitpack", "optimization.test_frontier", "optimization.test_targets",
                     "optimization.test_sets", "optimization.test_insufficiency",
                     "optimization.test_layout", "test_x86_general", "test_automatic",
-                    "test_walsh.Walsh.test_archive"], cwd=root, check=True)
+                    "test_controller", "test_walsh.Walsh.test_archive"], cwd=root, check=True)

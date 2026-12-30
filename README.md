@@ -15,9 +15,11 @@ After comparing the usual candidates, General screens each chunk using its
 contents. It tries prefix alphabet packing for small alphabets and indexed
 targets for sparse or dense bits in chunks up to 4096 bytes. Concentrated
 lag differences, XORs or a shared high bit can trigger the portable version
-of the x86 search below. It searches only the first page (at most 198
-evaluations) and reuses its program on later pages if the sample price
-looks competitive. Sampling can miss improvements, especially after a
+of the x86 search below. It retains the first-page search (at most 198 evaluations) and
+can reuse its program on later pages. For chunks larger than one page,
+the [controller](proofs/CONTROLLER.md) samples up to eight positions and
+can automatically run deeper searches there. It also checks the cost of
+allowing each page to choose its own single instruction. Sampling can miss improvements, especially after a
 change in data type. Every new winner must replay exactly and strictly
 reduce the complete member size. Automatic wins can require MNA7–MNA9.
 
@@ -27,7 +29,7 @@ framing. Use top-level `cpu_s` for the complete job. See the
 [five synthetic comparisons](evidence/automatic-general.json).
 `--no-auto` restores the earlier selection policy. Explicit member codec and
 model flags also bypass this screen. Thread and chunk settings still
-allow automatic selection. Full per-page emulation-backed search,
+allow automatic selection. Running the emulation-backed beam on every page,
 persistent predictor banks and whole-file search remain opt-in. Slim
 is unchanged.
 

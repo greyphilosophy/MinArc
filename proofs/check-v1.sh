@@ -18,6 +18,7 @@ for unit in Frontier TransformBytes Expansion; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
   lean -DwarningAsError=true "proofs/${unit}Tests.lean"
 done
+lean -DwarningAsError=true proofs/Controller.lean
 for unit in TargetRank Targets; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
 done
