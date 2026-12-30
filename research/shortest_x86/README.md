@@ -84,6 +84,69 @@ stdout contract, subject to any separately imposed time and memory
 limits. It remains 16,240 bytes above the historical HA price, which
 allows an external unpacker and compiler.
 
+### Sharing predictor code
+
+[predictor.py](predictor.py) searches the same packed reader and 16
+scheduled GCC builds. Use the historical prerequisites and Lean 4.19.
+The command needs the two input paths only at build and verification time.
+
+```sh
+python3 predictor.py /path/to/pc.ha /path/to/calgary --output restore > receipt.json
+lean -DwarningAsError=true Predictor.lean
+python3 -m unittest -v test_predictor
+```
+
+[The lowering pass](pasqda/schedule.py) replaces 49 unrolled sparse
+and picture contexts with four-byte rows. Each byte selects a field,
+consumes the next serial byte (255), or terminates the row (0).
+A shared loop accumulates 32-bit hash contributions in slot order.
+The pass also groups repeated character, record, word and analog map
+operations, schedules twelve mixers separately for prediction and
+learning, and loops over five calibration tables. It targets only the
+hash-pinned source. No predictor parameters are trained.
+
+[Measured prices](predictor.json) include the entire standalone ELF.
+
+| Reader | Stream | Code | Remaining bytes | Total | Replay CPU (s) |
+|---|---:|---:|---:|---:|---:|
+| Packed baseline | 592,292 | 23,956 | 3,408 | 619,656 | 253.34 |
+| Scheduled, default flags | 592,292 | 19,138 | 3,906 | 615,336 | Build only |
+| Scheduled, selected | 592,292 | 19,026 | 3,890 | 615,208 | 228.39 |
+
+Sharing saved 4,320 bytes at default flags. Disabling inlining of
+functions called once saved another 128. The net saving is 16.25% of
+the original 27,364 non-stream bytes. The executable remains 11,792
+bytes above the historical HA package under different replay rules.
+
+Only the baseline and smallest build were replayed. Each reproduced
+all 3,141,622 bytes across all 14 files in an empty directory. Separate
+diagnostic builds recorded every scaled arithmetic probability and
+decoded bit before learning. The two 46,431,728-byte traces matched
+byte for byte across 23,215,864 decisions. These decisions refer to
+the transformed stream. Diagnostic code and logs are absent at replay.
+
+The 17 builds including instruction lifting took 19.50 CPU seconds.
+Rattle (optional `--rattle "$lib"`) resolved all 5,378 selected instructions
+in 3.26 CPU seconds. Diagnostic images measured 619,816 and 615,336
+bytes, used 2.09 CPU seconds combined to build and 230.61 and 241.89
+to replay. The measured phases including both plain replays, target
+preparation, Lean and trace comparison consumed 981.38 CPU seconds.
+The receipt combines staged runs. Rebuilds matched all 16 candidate
+images byte for byte. Wall times overlap and peak memory counters
+include previous child processes such as the audit. Single measurements
+under concurrent load provide limited evidence about speed. No encoding
+cost was measured because the archive supplies the stream.
+
+[Predictor.lean](Predictor.lean) proves the padded row interpreter
+preserves hash and serial, ordered bank traversal preserves abstract
+state transitions, both mixer schedules visit each slot exactly once,
+and equal diagnostic words imply equal decisions. The CLI checks
+measured size arithmetic and the finite minimum in Lean, retaining the
+baseline on ties. It fails on any selected replay or trace mismatch.
+The source rewrite, compiler and instrumented builds remain empirical
+links. Equality applies to the observed corpus. This search gives no
+lower bound for other x86 programs.
+
 ## Proof-checked address rewrites
 
 Use `--certified` to require a Lean check of each local change, price

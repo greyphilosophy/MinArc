@@ -68,9 +68,17 @@ def adapt(archive,packed):
     return code,payload
 
 
-def build(archive,packed,work):
+def build(archive,packed,work,*,transform=None,flags=(),trace=False):
     backend=s.backend()
     code,payload=adapt(archive,packed)
+    if transform:
+        code=transform(code)
+    if trace:
+        code=code.replace('#include "pre.h"', '#include "pre.h"\n#include "trace.h"')
+        if code.count('por.u(y);')!=1:
+            raise ValueError('missing arithmetic decision')
+        code=code.replace('por.u(y);','observe(p,y); por.u(y);')
+        shutil.copyfile(ROOT/'trace.h',work/'trace.h')
     for name in ('image.ld','pre.h'):
         shutil.copyfile(ROOT/name,work/name)
     run=(ROOT/'run.h').read_text()
@@ -78,10 +86,12 @@ def build(archive,packed,work):
         run=run.replace('for (Init', 'unpack();\n  for (Init')
         if 'unpack();' not in run:
             raise ValueError('missing table initialization')
+    if trace:
+        run=run.replace('exit(0);','flushTrace(); exit(0);')
     (work/'run.h').write_text(run)
     (work/'decoder.cpp').write_text(code)
     (work/'payload').write_bytes(payload)
-    backend.tool(work,'g++','-std=gnu++17','-Oz','-fpermissive','-fno-strict-aliasing',
+    backend.tool(work,'g++','-std=gnu++17','-Oz',*flags,'-fpermissive','-fno-strict-aliasing',
         '-fwrapv','-nostdlib','-ffreestanding','-static','-fno-stack-protector',
         '-fno-asynchronous-unwind-tables','-fno-exceptions','-fno-rtti','-fno-pie',
         '-no-pie','-Wl,--build-id=none,-T,image.ld','decoder.cpp',backend.BASE/'packet.S',
