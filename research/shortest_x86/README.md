@@ -7,6 +7,137 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Region-specific x86-64 readers
+
+[regions.py](regions.py) extends the recursive Calgary experiment with a
+bounded search over numerical records, packed images and branch targets.
+Use Linux x86-64, the pinned inputs and the build tools described below.
+Run in a disposable environment because the benchmark compiles third-party
+code and executes generated readers. Supply a new output path.
+
+```sh
+python3 regions.py bench /path/to/cc580.zip /path/to/calgary --output restore > run.json
+python3 regions.py check run.json
+python3 regions.py check regions.json
+python3 -m unittest -v test_regions test_recursive test_grammar test_joint
+```
+
+Without a cache the bench command captures the 2010 decisions. To reuse a
+previous capture add `--trace /path/to/bits`. The exact trace SHA-256 is
+pinned. The region splitter verifies all 22,947,440 labels against the
+reference arithmetic stream. It checks that the transformed geo and pic
+labels are their actual bytes preceded by a zero flag. It then recodes and
+independently interval-decodes each retained subsequence. A reader using
+separate geo with the original picture model advances the original model
+through the regenerated geo bytes. This preserves the history needed
+to decode pic. The decoder does not require the trace or input files.
+
+### Bounded choices
+
+* [Numerical representation](numeric.h) separates 48-word headers from
+  sample runs in repeating 1,394, 1,394 and 320-word records. The last
+  record is partial. Headers use XOR against the preceding header. The
+  signed sample grid has seven base-16 exponents. The builder checks the
+  entire numerical round trip. This specialized reader assumes the pinned
+  Calgary input.
+* The adaptive predictor uses recursive least squares with four or 16
+  past samples, reset per record. It learns either signed ranks or physical
+  sample values. Both routes code zigzag rank residuals. The forgetting
+  factor is 0.995 and the initial diagonal is 0.01.
+* [Spatial prediction](../../core/sfx/raster.h) offers the original 2010
+  stream, the existing 216-byte raster model or a wider raster model.
+  The wider model increases log-odds table radius from 2,048 to 3,840,
+  uses 1,024 local banks indexed by ten neighborhood bits and doubles
+  the weight update rate. Its switch is local to the experiment.
+* Each separate numerical stream can use binary arithmetic coding or
+  byte-renormalized rANS with 4,096 slots. Both use the same forward
+  adaptive counts. An rANS encoder stores events during construction
+  and emits them in reverse. The reader regenerates the counts forward.
+* The prefix filter accepts near call and jump byte patterns with targets
+  inside the prefix and stores big-endian targets. [The bootstrap](prefix.c)
+  recovers little-endian relative displacements. A complete inner-ELF
+  comparison rejects ambiguous rewrites before the candidate can win.
+
+The 2010 base uses its reference probabilities and one three-context
+bootstrap. Nine geo routes × three picture routes × two filter choices
+give 54 complete files. The older grammars remain eligible through their
+previous certificates. This is a union with an overlapping control.
+The new switches are not crossed with every historical reader or stack.
+
+[Regions.lean](Regions.lean) proves sample-grid identities, residual and
+predictor-update recovery, causal window bounds, the rANS state inverse,
+byte refill and branch displacement recovery. The generated checker
+rechecks the earlier certificates and proves coverage, component sums,
+attainment and a lower bound over the union. It assumes the measured
+lengths. It does not verify compiler behavior, floating-point training
+or Linux execution in Lean. The offline check uses the receipts. Only
+the benchmark executes the selected program.
+
+### Full Calgary results
+
+The [receipt](regions.json) records both filter choices. The following
+are complete executable sizes with normalization enabled.
+
+| Numerical route | Original pic | Raster | Wide raster |
+|---|---:|---:|---:|
+| Original stream | 584,508 | 588,067 | 584,515 |
+| Rank 4, arithmetic | 583,961 | 587,479 | 583,922 |
+| Rank 4, rANS | 583,939 | 587,462 | 583,892 |
+| Rank 16, arithmetic | 583,827 | 587,372 | 583,805 |
+| Rank 16, rANS | 583,803 | 587,347 | 583,788 |
+| Physical 4, arithmetic | 583,565 | 587,048 | 583,495 |
+| Physical 4, rANS | 583,520 | 587,058 | 583,494 |
+| Physical 16, arithmetic | 583,293 | 586,791 | 583,216 |
+| Physical 16, rANS | 583,238 | 586,756 | **583,189** |
+
+The wide raster costs seven extra bytes with the original geo stream.
+With physical order 16 and rANS the same change saves 49 bytes. That
+interaction is why the optimizer compares complete programs. The two
+leading entropy coders have identical geo lengths. The winner saves
+27 bytes on its packed reader.
+
+| Winning component | Bytes |
+|---|---:|
+| Main arithmetic stream | 500,712 |
+| Side information | 5,702 |
+| Numerical records | 41,471 |
+| Picture | 21,378 |
+| Compressed ELF prefix | 13,047 |
+| Bootstrap including ELF overhead | 879 |
+| **Total** | **583,189** |
+
+### Verification and CPU accounting
+
+Two builds matched on every executable size and SHA-256. The selected
+ELF ran in an empty working directory with an empty environment and
+recovered all 3,141,622 bytes, compared byte for byte. Output SHA-256
+was `3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124`.
+The runner reported 306.971 seconds elapsed and 593,740 KiB peak process
+RSS for that replay. Only the winner completed a standalone replay.
+
+| Successful measured phases | CPU seconds |
+|---|---:|
+| Search including recoding, compilers, links and checks | 51.038730 |
+| Selection | 0.002795 |
+| Lean certificate | 15.895039 |
+| Standalone replay | 304.123434 |
+| **Total with cached trace** | **371.059998** |
+| Prior trace preparation, build and capture from recursive.json | 518.638288 |
+| **Total charging trace once** | **889.698286** |
+
+The receipt's phase_cpu_s sums individual timers. The table uses the
+inclusive search timer to include orchestration between those timers.
+The second total combines measurements across runs. It assumes existing
+historical price receipts and rechecks their proofs. No trace, compiler
+or certificate is shipped with the program.
+
+Additional development costs outside this benchmark include the first
+build pass (51.566 CPU seconds across timed phases), exploratory trials
+(11.100 recorded child CPU seconds) and three memory-interrupted replays.
+One interrupted replay recorded 100.687 CPU seconds. The other two ran
+for about 232 and 162 wall seconds without CPU receipts. Complete session
+CPU including retries and regression tests is unknown.
+
 ## Recursive reader search
 
 [recursive.py](recursive.py) adds a family based on the

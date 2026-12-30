@@ -91,6 +91,18 @@ static void send(long fd,const B *p,Z n){
 }
 __attribute__((noreturn,force_align_arg_pointer)) void start(void){
     code();
+#ifdef NORMALIZE
+    // The builder checks that this reversible filter has no collisions.
+    for(U i=0;i<LENGTH-4;i++) {
+        B *p=recovered+i;
+        if((p[0]&254)==232 && !p[1] && !p[2] && p[3]){
+            U v; __builtin_memcpy(&v,p+1,4);
+            U k=__builtin_bswap32(v)-i-5;
+            __builtin_memcpy(p+1,&k,4);
+            i+=4;
+        }
+    }
+#endif
 #ifdef CHECK
     long fd=1;
 #else
