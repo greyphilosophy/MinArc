@@ -109,3 +109,15 @@ class SFX(unittest.TestCase):
             broken[at]=255
             with self.assertRaises(ValueError):
                 sfx.compact_switch(broken,len(data))
+
+    def test_regions(self):
+        src, exe, lengths = self.tmp/'in', self.tmp/'out', self.tmp/'sizes'
+        src.write_bytes(b'a'*64+b'xyz'*56)
+        lengths.write_text('[64,169]')
+        self.invoke(src, exe, '--regions', lengths, ok=False)
+        lengths.write_text('[64,168]')
+        r = self.invoke(src, exe, '--regions', lengths, '--lean')
+        self.assertEqual(len(r['candidates']), 16)
+        self.assertTrue(r['lean_checked'])
+        self.assertEqual(r['output_bytes'], min(c['bytes'] for c in r['candidates']))
+        self.assertEqual(subprocess.check_output([exe], cwd='/', env={}), src.read_bytes())
