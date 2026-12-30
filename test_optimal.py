@@ -1,4 +1,4 @@
-"""Integration and negative tests for the MNA2 partition certificates."""
+"""Integration and negative tests for the MNP1 partition certificates."""
 import itertools
 from pathlib import Path
 import subprocess
@@ -31,6 +31,17 @@ with tempfile.TemporaryDirectory() as tmp:
         target = d/(name+'.raw')
         result = run(sys.executable, 'optimal.py', src, archive, '--grid-bytes', str(grid))
         assert 'sorryAx' not in result and 'Lean.ofReduceBool' not in result
+        assert archive.read_bytes()[:4] == b'MNP1'
+        if name=='pair':
+            legacy=d/'legacy.min'
+            legacy.write_bytes(b'MNA2'+archive.read_bytes()[4:])
+            run(sys.executable, 'minarc.py', 'decompress', legacy, d/'legacy.raw')
+            assert (d/'legacy.raw').read_bytes() == data
+            # A fixed-chunk MNA2 must still reject a short nonfinal member.
+            bad=bytearray(legacy.read_bytes())
+            bad[12:16]=(1<<20).to_bytes(4,'little')
+            legacy.write_bytes(bad)
+            run(sys.executable, 'minarc.py', 'test', legacy, ok=False)
         if size is not None:
             assert archive.stat().st_size == size
         else:
@@ -66,4 +77,4 @@ with tempfile.TemporaryDirectory() as tmp:
         path = [0]+[i for i,use in enumerate(flags,1) if use]+[5]
         totals.append(48 + sum(costs[a,b] for a,b in itertools.pairwise(path)))
     assert min(totals) == prices[-1] == 48 + sum(c for _,_,c in route)
-print('PASS: MNA2 round trips, exhaustive partitions and rejected false certificates')
+print('PASS: MNP1 round trips, exhaustive partitions and rejected false certificates')

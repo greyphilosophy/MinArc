@@ -1,0 +1,113 @@
+"""Reference checks for independently restarted recurrence records."""
+import itertools
+import random
+import unittest
+import zlib
+
+from . import segments as s
+
+
+def _sequence(n, lag, order):
+    x = bytearray(random.Random(555).randbytes(order*lag))
+    while len(x) < n:
+        v = x[-lag]
+        if order == 2:
+            v += x[-2*lag]
+        if order == 3:
+            v += x[-3*lag] - x[-2*lag]
+        x.append(v & 255)
+    return bytes(x)
+
+
+class SegmentTests(unittest.TestCase):
+    def check_round_trip(self, data):
+        packet = s.encode(data)
+        self.assertLessEqual(len(packet), len(data) + s.HEADER.size)
+        self.assertEqual(s.decode(packet, len(data)), data)
+        return packet
+
+    def test_late_discovery_without_hints(self):
+        data = bytes(2730) + _sequence(1366, 27, 2)
+        packet = self.check_round_trip(data)
+        self.assertLess(len(packet), 110)
+        self.assertEqual(s.HEADER.unpack_from(packet), (2729, 0, 2))
+        self.assertEqual(s.HEADER.unpack_from(packet, 6)[2], 4)
+        self.assertEqual(packet[11], 27)
+
+    def test_independent_restarts(self):
+        data = _sequence(2048, 27, 2) + _sequence(2048, 33, 2)
+        packet = self.check_round_trip(data)
+        self.assertEqual(s.HEADER.unpack_from(packet)[0], 2047)
+        self.assertLess(len(packet), len(s._record(data, {(2, 27), (2, 33)})))
+
+    def test_direction_and_depth(self):
+        for raw, mode in ((_sequence(4096, 27, 3), 5),
+                          (_sequence(4096, 27, 2)[::-1], 7)):
+            packet = self.check_round_trip(raw)
+            self.assertEqual(s.HEADER.unpack_from(packet)[2], mode)
+            self.assertEqual(packet[5], 27)
+
+    def test_all_partitions(self):
+        # Independently enumerate each complete partition of the menu and
+        # charge all of its record headers, including the unsegmented case.
+        for raw in (random.Random(9).randbytes(513), _sequence(512, 7, 2),
+                    _sequence(500, 8, 3) + bytes(105) + _sequence(400, 3, 2)):
+            cuts = s._cuts(raw)
+            cells = [s._probe(raw[i:j]) for i, j in zip(cuts, cuts[1:])]
+            weights = {}
+            for i, j in itertools.combinations(range(len(cuts)), 2):
+                menu = set.union(*cells[i:j])
+                if i == 0 and j == len(cells):
+                    menu.update(s._probe(raw))
+                weights[i,j] = len(s._record(raw[cuts[i]:cuts[j]], menu))
+            best = len(raw) + 5
+            for mask in range(1 << (len(cuts)-2)):
+                path = [0] + [i+1 for i in range(len(cuts)-2) if mask >> i & 1]
+                path.append(len(cuts)-1)
+                best = min(best, sum(weights[i,j] for i, j in zip(path, path[1:])))
+            self.assertEqual(len(self.check_round_trip(raw)), best)
+
+    def test_lanes_and_modes(self):
+        for order, lag in itertools.product((1,2,3), (1,27,255)):
+            for raw in (random.Random(777).randbytes(1600), b"\xff\x00"*800):
+                diff = s._residual(raw, order, lag)
+                self.assertEqual(diff[:order*lag], raw[:order*lag])
+                self.assertEqual(s._restore(diff, order, lag), raw)
+            raw = _sequence(2048, lag, order)
+            body = bytes([lag]) + zlib.compress(s._residual(raw, order, lag), 6, -15)
+            for direction in (0,3):
+                mode = 2 + direction + order
+                packet = s.HEADER.pack(len(raw)-1, len(body)-1, mode) + body
+                expected = raw[::-1] if direction else raw
+                self.assertEqual(s.decode(packet, len(raw)), expected)
+
+    def test_boundaries(self):
+        for n in (1, 2, 7, 8, 31, 32, 255, 256, 65536):
+            self.check_round_trip(random.Random(908).randbytes(n))
+            self.check_round_trip(bytes(n))
+        for n in (0, 65537):
+            with self.assertRaises(ValueError):
+                s.encode(bytes(n))
+            with self.assertRaises(ValueError):
+                s.decode(b"", n)
+
+    def test_corruption(self):
+        data = _sequence(512, 19, 2)
+        packet = s.encode(data)
+        for i in range(len(packet)):
+            with self.assertRaises(ValueError):
+                s.decode(packet[:i], 512)
+        with self.assertRaises(ValueError):
+            s.decode(packet + b"x", 512)
+        good = zlib.compress(bytes(512), 6, -15)
+        for mode, body in ((9, b"x"), (0, b"x"), (2, b"xx"),
+                           (1, good + b"x"), (1, good[:-1]), (1, b"\xff"),
+                           (1, zlib.compress(bytes(10000), 6, -15)),
+                           (4, b"\x00" + good), (5, b"\xff" + good)):
+            frame = s.HEADER.pack(511, len(body)-1, mode) + body
+            with self.assertRaises(ValueError):
+                s.decode(frame, 512)
+
+
+if __name__ == "__main__":
+    unittest.main()

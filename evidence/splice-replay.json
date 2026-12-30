@@ -1,0 +1,38 @@
+{
+  "raw_sha256": "7e81007c3d144e4122049d0664aaeb49cc5bdb91b8e5d8bc4b86fa78a99a3531",
+  "raw_bytes": 498866,
+  "modified_sha256": "430781b705be6a5085ac8d752d2c4d488998281c82d365d84a05c81371dfebf5",
+  "modified_bytes": 498860,
+  "original_prefix": 2955,
+  "alternate_prefix": 2947,
+  "flag_bytes": 1,
+  "join_bytes": 1,
+  "suffix": 495911,
+  "restored_every_payload_byte": true,
+  "verified_text_bytes": 9216,
+  "normalized_sha256": "ede9c76e18020463da607fa26720deff5034b4a11c1d780bfcc5ff5a172833fe",
+  "continuation_checked": 1024,
+  "probability_trace_sha256": "494829ec315a70eb0f3540b9e55503c736b239c7182a873dfe9a343401ad019f",
+  "weight_sha256": "2acbcfa32835b7896de9147773874bbe5a6c2cd2d88d34939e22006819185070",
+  "identical_files": [
+    "bits.csv",
+    "weights0.bin",
+    "weights9216.bin",
+    "stage0.bin",
+    "stage1.bin",
+    "stage2.bin",
+    "stage3.bin",
+    "stage4.bin",
+    "stage5.bin",
+    "stage6.bin"
+  ],
+  "original_range": [
+    815800378,
+    847683408
+  ],
+  "original_code": 818211856,
+  "alphabet_size": 75,
+  "eligible_blocks": 7,
+  "blocks": 94,
+  "first_exception": 16610
+}

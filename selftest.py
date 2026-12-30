@@ -38,3 +38,8 @@ with tempfile.TemporaryDirectory() as work:
             raise RuntimeError("model file mismatch")
         execute("compress",source,d/"badcache.min","--cache",source,ok=False)
 print("PASS • six round trips, archive verification, overwrite and corruption checks")
+
+if not (root/"core/slim").exists():
+    subprocess.run([sys.executable, "-m", "unittest", "-v", "test_template", "test_bank", "test_outcomes",
+                    "optimization.test_segments", "optimization.test_reconstruction",
+                    "optimization.test_bitpack", "optimization.test_frontier", "optimization.test_targets"], cwd=root, check=True)
