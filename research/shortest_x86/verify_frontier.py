@@ -42,7 +42,12 @@ if __name__=='__main__':
     parser.add_argument('calgary',type=Path)
     args=parser.parse_args()
     data=f.receipt(args.stage)
-    if args.stage == 15:
+    if args.stage == 16:
+        import reach_certificate
+        row=reach_certificate.audit(data)['best']
+        print(json.dumps(verify(args.image.read_bytes(),args.calgary,dict(sha256=row['sha'],total=row['size'])),indent=2))
+        raise SystemExit
+    elif args.stage == 15:
         import inline_match
         inline_match.check(data)
     elif args.stage == 14:
