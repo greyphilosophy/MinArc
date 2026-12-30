@@ -1,4 +1,4 @@
-# Smallest standalone image in the v1 profile
+# Smallest standalone image in the v2 profile
 
 Use `python3 minarc.py sfx SOURCE EXECUTABLE --lean` from the repo after
 `bash core/build.sh`. The target must be new. Save stdout as JSON for the
@@ -6,7 +6,7 @@ measurements, hashes and Lean claim. The image writes one file's contents
 to stdout. It stores no path, permissions or timestamps. Old archive
 commands and formats remain available at their existing prices.
 
-Build on Linux x86-64 with Python 3.11+, GCC/G++, GNU binutils, static
+Build on Linux x86-64 with Python 3.11+, GCC/G++ 12 or newer, GNU binutils, static
 libstdc++, libc and zlib development libraries, and the pinned Lean for
 `--lean`. The working volume must permit execution. The builder reads
 the source into memory, supports up to 1 GiB and may require many times
@@ -60,6 +60,10 @@ alone cannot authenticate a file or validate an untrusted report.
   These embed the complete outcome packet and link the existing decoder
   statically. The lower threshold limits the cost of large native readers.
   The upper threshold is the existing member limit.
+* In that same range, v2 also builds a [freestanding local switching
+  reader](COMPACT_SWITCH.md) from the same packet. All v1 candidates
+  remain eligible. The Lean checker rejects a v1 table missing this row.
+  For a v1 audit use the original revision and toolchain.
 
 The list excludes other processors, executable layouts, compilers, predictor
 settings, arbitrary program synthesis and the other MinArc archive modes.

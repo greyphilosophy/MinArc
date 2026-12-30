@@ -5,14 +5,21 @@ namespace MinArc.SFX
 inductive Kind where
   | literal | period | lz
   | order0 | order1 | order2 | order4 | delta0 | delta1 | delta2 | delta4
-  | OCM1 | OCM4 | OC5A | OCSW
+  | OCM1 | OCM4 | OC5A | OCSW | compactSwitch
   deriving DecidableEq
 
-def routes (n : Nat) : List Kind :=
+def priorRoutes (n : Nat) : List Kind :=
   if n = 0 then [.literal] else
   [.literal,.period,.lz,.order0,.order1,.order2,.order4,.delta0,.delta1,.delta2,.delta4] ++
   (if 4096 ≤ n ∧ n ≤ 67108864 then [.OCM1] else []) ++
   if 1048576 ≤ n ∧ n ≤ 67108864 then [.OCM4,.OC5A,.OCSW] else []
+
+def routes (n : Nat) : List Kind :=
+  priorRoutes n ++
+    if 1048576 ≤ n ∧ n ≤ 67108864 then [.compactSwitch] else []
+
+theorem retain {n : Nat} {k : Kind} (old : k ∈ priorRoutes n) : k ∈ routes n :=
+  List.mem_append.mpr (.inl old)
 
 structure Row where
   kind : Kind
@@ -52,6 +59,13 @@ theorem optimal {n i bytes : Nat} {rows : List Row} (ok : check n rows i bytes =
   obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hk
   rw [measured s hs]
   exact least s hs
+
+-- The native OCSW route remains eligible, even if the compact one loses.
+theorem noRegression {n i bytes : Nat} {rows : List Row} (ok : check n rows i bytes = true)
+    (size : Kind → Nat) (measured : ∀ r ∈ rows, size r.kind = price r)
+    {k : Kind} (old : k ∈ priorRoutes n) : bytes ≤ size k := by
+  have h := optimal ok size (fun _ => True) measured (by simp)
+  exact h.2 k (retain old)
 
 -- A challenger pays for its complete reader. Keeping the previous image
 -- verbatim incurs no outer selector or shared wrapper.

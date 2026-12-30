@@ -1,6 +1,10 @@
 // All state is local to one native packet. Input is the previously decoded prefix.
 enum Feature { PERIOD=1, GROUPS=2, RECURRENT=4, NUMERIC=8, STORED=16 };
+#ifdef MINARC_SWITCH_ELF
+static constexpr int mask=NUMERIC;
+#else
 static int mask;
+#endif
 static int scaled(int x,int s){return (x+(1<<(s-1)))>>s;}
 static void moveWeight(int& w,int delta){ w=clamp(w+delta,-65536,65536); }
 

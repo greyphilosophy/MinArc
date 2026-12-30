@@ -63,10 +63,15 @@ def tiny(work, n, flags):
         script = script.replace('ram PT_LOAD FLAGS(6);', '').replace('.bss : { *(.bss*) } :ram','')
     (work/'image.ld').write_text(script)
     source = 'online.cpp' if '-DONLINE' in flags else 'reader.c'
+    libraries = []
+    if '-DMINARC_SWITCH_ELF' in flags:
+        source = 'switch.cpp'
+        libraries = ['-lgcc']  # static popcount helper on baseline x86-64
+        flags = [*flags, '-Oz', '-fno-inline-small-functions', '-fno-exceptions', '-fno-rtti']
     tool(work, 'gcc', '-Os', '-nostdlib', '-static', '-no-pie', '-fno-pie',
          '-fno-stack-protector', '-ffreestanding', '-fno-asynchronous-unwind-tables',
          '-Wl,--build-id=none,-T,image.ld', f'-DLENGTH={n}', *flags,
-         BASE/source, BASE/'packet.S', '-o', 'image')
+         BASE/source, BASE/'packet.S', *libraries, '-o', 'image')
     strip_sections(work/'image')
 
 
@@ -77,6 +82,17 @@ def native(work):
     tool(work, 'g++', '-static', '-s', '-Wl,--gc-sections,--build-id=none',
          'reader.o', BASE/'packet.S', '-lz', '-o', 'image')
     strip_sections(work/'image')
+
+
+def compact_switch(packet, n):
+    # Retain the ten fitted bytes, guidance, width ID and terminated stream.
+    end = 25 + (n+32767)//32768
+    if (not 0 < n <= 1 << 26 or not end+7 <= len(packet) < 1 << 29 or
+            packet[:4] != b'OCSW' or int.from_bytes(packet[4:8], 'little') != n or
+            packet[12:14] != bytes([8,7]) or packet[24] != 4 or
+            packet[end] != 31 or packet[end+1] >= 5):
+        raise ValueError('unsupported switch packet')
+    return packet[14:24]+packet[25:end]+packet[end+1:], ['-DMINARC_SWITCH_ELF']
 
 
 def candidates(data, work, outcomes):
@@ -108,6 +124,8 @@ def candidates(data, work, outcomes):
             if packet[:4] != name.encode():
                 raise ValueError('unexpected outcome packet')
             yield name, packet, None
+            if name == 'OCSW':
+                yield 'compactSwitch', *compact_switch(packet, n)
 
 
 def statement(n, rows, index):
@@ -122,7 +140,7 @@ def build(src, target, work, outcomes, verify=False, lean=False):
     if not verify and os.path.lexists(target):
         raise ValueError('destination exists')
     if src.stat().st_size > 1 << 30:
-        raise ValueError('sfx v1 accepts at most 1 GiB')
+        raise ValueError('sfx v2 accepts at most 1 GiB')
     start, initial = time.monotonic(), cpu()
     data = src.read_bytes()
     if verify and (not target.is_file() or not os.access(target, os.X_OK)):
@@ -157,7 +175,7 @@ def build(src, target, work, outcomes, verify=False, lean=False):
             raise ValueError('executable differs from rebuilt minimum')
     else:
         os.link(best, target)
-    return dict(profile='linux-x86_64-static-v1', input_bytes=len(data), input_sha256=sha(data),
+    return dict(profile='linux-x86_64-static-v2', input_bytes=len(data), input_sha256=sha(data),
                 output_bytes=winner['bytes'], output_sha256=winner['sha256'], winner=winner['name'],
                 candidates=rows, lean_checked=lean, claim=claim, verified_existing=verify,
                 wall_s=round(time.monotonic()-start,6), cpu_s=round(cpu()-initial,6),

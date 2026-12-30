@@ -91,3 +91,21 @@ class SFX(unittest.TestCase):
                 costs.append(best)
             encoded = sfx.tool(self.tmp,'./encode',str(len(x)),'lz','0',data=x)
             self.assertEqual(len(encoded), costs[-1])
+
+    def test_compact_switch(self):
+        from optimization import sfx
+        import minarc
+        data = bytes(range(256))*65+b'end'
+        packet = minarc.outcomes(data,self.tmp,True)[-1]
+        stream, flags = sfx.compact_switch(packet,len(data))
+        self.assertEqual(len(stream)+16,len(packet))
+        (self.tmp/'payload').write_bytes(stream)
+        sfx.tiny(self.tmp,len(data),flags)
+        exe = self.tmp/'image'
+        self.assertLess(exe.stat().st_size-len(stream), 32768)
+        self.assertEqual(subprocess.check_output([exe],env={},cwd='/'),data)
+        for at in (0,4,12,13,24,25+(len(data)+32767)//32768,26+(len(data)+32767)//32768):
+            broken = bytearray(packet)
+            broken[at]=255
+            with self.assertRaises(ValueError):
+                sfx.compact_switch(broken,len(data))

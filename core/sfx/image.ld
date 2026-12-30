@@ -7,6 +7,8 @@ PHDRS {
 SECTIONS {
   . = 0x400000 + SIZEOF_HEADERS;
   .text : { *(.text*) *(.rodata*) } :code
+  .unsupported : { *(.data .data.* .init_array .init_array.* .ctors .ctors.*) }
+  ASSERT(SIZEOF(.unsupported) == 0, "tiny reader requires zero-initialized storage")
   . = ALIGN(4096);
   .bss : { *(.bss*) } :ram
   /DISCARD/ : { *(.comment*) *(.note*) *(.eh_frame*) }

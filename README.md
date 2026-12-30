@@ -25,6 +25,10 @@ The [SFX certificate](proofs/SFX.md) covers the exact list of eligible
 builds for this input and toolchain. Extraction needs only the executable
 and a compatible Linux kernel. Run only executables you trust.
 
+The [compact local switching reader](proofs/COMPACT_SWITCH.md) recovers
+the full Calgary byte stream from a 632,336-byte executable on the measured
+build. The 9,268-byte reader cost includes the ELF headers.
+
 ## Formal research
 
 [Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental
