@@ -7,6 +7,122 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Bounded joint grammar and minimum certificate
+
+[grammar.py](grammar.py) expands the joint search below. The input is the
+pinned May 2006 archive and the output is one Linux x86-64 executable.
+The objective is complete file size. CPU time is measured separately.
+The grammar freezes the archive transform, probability arithmetic, compiler
+flags and two-segment linker. It does not range over arbitrary x86 programs,
+other payload encodings, permutations of files, or different linker scripts.
+
+A program chooses these settings at build time.
+
+* Apply zero through eight toggles to the original predictor. Bits 0–3
+  toggle token exchange, early history snapshot, sparse contexts and
+  picture contexts respectively. Only toggle parity survives. Eight is a
+  syntax bound, and even four suffice to reach all masks.
+* Select May, quarter April, half April, April or text-only April calibration.
+* Select compact loops or the original unrolled banks.
+* Place the packet at the end of read-only constants or after initialized
+  writable data. Both use a single copy of the main and side streams.
+
+There are 87,381 edit words and 1,747,620 spellings including the other
+choices. They reduce to 16 masks × 5 calibrations × 2 readers × 2 layouts.
+The compiler sees only the normalized settings. No edit log, selector,
+reference decoder, teacher trace or certificate is needed at runtime.
+
+[Grammar.lean](Grammar.lean) proves five claims.
+
+1. Every legal program maps to one of 160 template rows and a layout.
+   Each index is reachable, with distinct indices for distinct templates.
+2. Edits commute and duplicate edits cancel. Canonicalization preserves
+   any compiler output that depends only on the index and placement.
+3. Prefix, initialized data, main stream and 5,702 side bytes bound the
+   file size from below. Padding adds between zero and 31 bytes.
+4. When the floor strictly exceeds the incumbent, both layouts lose.
+   Equality remains in play.
+5. An ordered complete ledger, a checked witness and the branch checks
+   imply a minimum over the entire grammar. Given an exact witness this
+   also implies a minimum among the programs that reconstruct correctly.
+
+The checker generates a concrete Lean theorem from [grammar.json](grammar.json).
+Compiled section lengths and stream sizes are measured inputs. The optimizer
+separately relinks all 320 leaves and checks every size, the minimum and all
+ties. The earlier 32 prices in joint.json are checked separately in Lean.
+The compiler, the measurements and Linux execution remain outside the proof.
+
+The benchmark uses all 14 manifest-checked files. Seven pairs share the
+first 13 files by forking a capture process immediately before pic. The
+other two captures are the independent original and picture control.
+Both fork outputs must reproduce pic, including the final transformed
+decision group. Each stream gets an independent arithmetic decode using
+the recorded probabilities for all 22,947,440 decisions. Only the selected
+ELF needs to execute unaided. The receipt records that byte comparison,
+while an offline price check cannot repeat it.
+
+Use the prerequisites below in a disposable Linux environment. The bench
+command compiles and executes third-party code from the hash-pinned archive.
+The CLI runs sequentially. Use a new output path and allow at least 1 GiB
+of scratch space. Add the same optional Rattle arguments as for joint.py.
+
+```sh
+python3 grammar.py check grammar.json
+python3 -m unittest -v test_grammar
+python3 grammar.py bench /path/to/cc589.zip /path/to/calgary --output restore > new.json
+python3 grammar.py check new.json
+```
+
+### Measured minimum on full Calgary
+
+The only winning normalized choice was the original May probabilities,
+compact bank loops and packet after initialized data. The previous
+604,489-byte tie disappears. The same packet before alignment needs
+18 padding bytes. Moving it after the data leaves 16. All 3,141,622
+stdout bytes matched the concatenated corpus in manifest order.
+
+| Component | Bytes |
+|---|---:|
+| Main arithmetic stream | 576,440 |
+| Side stream | 5,702 |
+| Machine code | 19,594 |
+| ELF and program headers, initial gap | 256 |
+| Constants and remaining prefix padding | 1,318 |
+| Segment alignment | 16 |
+| Initialized data | 1,161 |
+| **Complete executable** | **604,487** |
+
+The virtual segment gap and zero-filled BSS use no file bytes. The search
+excluded 158 of 160 rows before final linking. Verification linked all
+320 configurations, found 320 distinct image hashes and agreed with every
+price. Rattle dispatched all 5,373 winner instructions. This checks dispatch
+coverage and does not establish end-to-end instruction semantics.
+
+| Successful benchmark phases | CPU seconds |
+|---|---:|
+| Corpus, archive, capture and recoding tool builds | 37.101 |
+| Predictor captures including both picture paths | 2,156.498 |
+| Trace assembly and encoding | 33.192 |
+| Independent interval decoding | 37.394 |
+| Compile and measure templates | 172.102 |
+| Search and link surviving layouts | 0.313 |
+| Full independent link check | 9.307 |
+| Lean ledger and proofs | 3.439 |
+| Instruction lift and dispatch | 2.981 |
+| Winner replay and byte comparison | 307.806 |
+| **Sum of timed phases** | **2,760.132** |
+
+GCC 14.2, GNU ld 2.44 and Lean 4.19. The measured run overlapped stages.
+It reused the provisional replay after matching the selected ELF hash
+and the expected output hash. Replay took 323.089 wall seconds.
+Phase measurements include user and system time of the process and
+reaped children. Wall times overlap and process high-water marks are
+not additive. The receipt lists extra provisional build and input work
+separately. The initial over-parallel capture was interrupted and its
+partial traces discarded. Its CPU time was unavailable. The phase sum
+excludes that attempt, test runs and orchestration outside timed sections.
+A fresh sequential CLI run also reports overall cost.
+
 ## Joint Skibiński and Rhatushnyak search
 
 [joint.py](joint.py) compares the two historical families under a single
