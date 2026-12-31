@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493745,
+      "packed": 14503,
+      "total": 569617,
+      "sha": "aba8ee0060e74bc3d68d1be462d6a9da4ee8c0f5824e8eb697db5f1ae522db12",
+      "name": "front",
+      "forecast": "2283fbfe67e450703e3ff7d7cebf0f5836c19cbc2ba5c461c31642605504bee0",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443747.86313,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49996.44931,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493745,
+      "packed": 14489,
+      "total": 569603,
+      "sha": "71c8b59a4b7e4e5327c1927d08738bc056cdb0efbf10287f925923baf70fdf62",
+      "name": "front",
+      "forecast": "2283fbfe67e450703e3ff7d7cebf0f5836c19cbc2ba5c461c31642605504bee0",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443747.86313,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49996.44931,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pair_cost": {
+        "wall": 14.558976291998988,
+        "parent": 0.264881071,
+        "child_user": 9.201513,
+        "child_system": 0.9513229999999999
+      }
+    }
+  ],
+  "cost": {
+    "wall": 14.559002060999774,
+    "parent": 0.264903644,
+    "child_user": 9.201513,
+    "child_system": 0.9513229999999999
+  },
+  "reused": "exact"
+}

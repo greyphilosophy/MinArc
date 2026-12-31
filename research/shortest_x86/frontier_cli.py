@@ -58,6 +58,9 @@ def main():
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     product=subs.add_parser('word-product',help='close vocabulary and class obligations')
     product.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    ca=subs.add_parser('classage',help='combine word classes with age and use counts')
+    ca.add_argument('mode',choices=('audit','bench','build','native'))
+    ca.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     sil=subs.add_parser('sil',help='test five causal extensions to followers.large')
     sil.add_argument('mode',choices=('audit','bench','build','native'))
     sil.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -232,11 +235,13 @@ def main():
             product.error('supply no paths or NEW_DIRECTORY SEED CALGARY SIGNALS')
         print(json.dumps(search.build(*(p.resolve() for p in args.paths)) if args.paths else search.audit()))
         return
-    if args.command in ('suffix','followers','vocabulary','sil'):
+    if args.command in ('suffix','followers','vocabulary','sil','classage'):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         if args.command=='vocabulary':
             from research.shortest_x86.vocabulary import audit, runner
+        elif args.command=='classage':
+            from research.shortest_x86.classage import audit, runner
         elif args.command=='sil':
             from research.shortest_x86.sil import audit, runner
         elif args.command=='followers':

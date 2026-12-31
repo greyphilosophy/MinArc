@@ -1,0 +1,34 @@
+{
+  "cross4096": [
+    "0d9b9b771cfeeb5204a1ec68d06c5b804da9e287377d634484c12f58242dad39",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "affinity": [
+    "dfefb9b24a2e942dd5a246975cdd957a9d9a380f80775c71bc5f9df1d8767f3f",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "shared": [
+    "daf39ad7195a2beb6eace4b0c01055f6f985befaad114fd8020044a0801acf7a",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "exact": [
+    "e289acf19f7500003df49b211243c8c021b70a80b096929f3536a73bcb06a284",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "first": [
+    "d577e50bb51c5c4177d3c68d2c225eb31d4bc751885f3499d77b690b20caa2d4",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "row": [
+    "29c56e112806396b621e8824a6ad72159b941afc10d41b6f5a10bc2e872d726d",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "front": [
+    "d51c38e463b27f807bbfc265b129d41c25eb2b050a4ccea2ba22ad54d31f04e3",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "split": [
+    "f77015864601de8b7fb8509f3b5f41789ee6bd15eb9ce6c90832af6fada2a8ad",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ]
+}
