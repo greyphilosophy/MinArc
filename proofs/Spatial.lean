@@ -200,3 +200,89 @@ theorem certificate :
   exact ⟨h.1.resolve_left (by decide), h.2⟩
 
 end Symbols
+
+namespace Distortion
+
+-- A changed bit costs one at an edge and two away from the edge.
+def penalty (different isolated : Nat) := different + isolated
+theorem costs (d i : Nat) (subset : i ≤ d) :
+    d ≤ penalty d i ∧ penalty d i ≤ 2*d := by
+  unfold penalty
+  omega
+
+-- Each pair holds the cost for a straight and an offset reference row.
+-- A path at offset either continues there or pays four to switch once.
+def straight (bias : Nat) (xs : List (Nat × Nat)) :=
+  bias + (xs.map Prod.fst).sum
+
+def aligned (bias : Nat) : List (Nat × Nat) → Nat
+  | [] => bias + 4
+  | (_,b)::rest => min (aligned bias rest) (straight bias rest + 4) + b
+
+-- Lists run newest first. Enumerate every legal switch boundary, including
+-- the initial offset, and certify that the recurrence finds a least cost.
+def paths (bias : Nat) : List (Nat × Nat) → List Nat
+  | [] => [bias + 4]
+  | (_,b)::rest =>
+    (straight bias rest + 4 + b) :: (paths bias rest).map (· + b)
+
+theorem optimal (bias : Nat) (xs : List (Nat × Nat)) :
+    aligned bias xs ∈ paths bias xs ∧
+    ∀ v ∈ paths bias xs, aligned bias xs ≤ v := by
+  induction xs with
+  | nil => simp [aligned, paths]
+  | cons p xs ih =>
+    rcases p with ⟨a,b⟩
+    simp only [aligned, paths, List.mem_cons, List.mem_map]
+    constructor
+    · by_cases h : aligned bias xs ≤ straight bias xs + 4
+      · exact Or.inr ⟨_, ih.1, by omega⟩
+      · left; omega
+    · intro v hv
+      rcases hv with e | ⟨w,hw,he⟩
+      · omega
+      · have := ih.2 w hw
+        omega
+
+theorem retention (prior : Nat) (new : List Nat) :
+    new.foldl Spatial.keep prior ≤ prior := (Spatial.minimum prior new).2.1
+
+-- The straight match remains available alongside both alignment paths.
+def best (same skip repeatCost : Nat) := min same (min skip repeatCost)
+theorem preserves (same skip repeatCost : Nat) :
+    best same skip repeatCost ≤ same := by unfold best; omega
+
+-- 64 candidates, one pseudocount, and no more than 2^18 per candidate.
+def voteWeight (distance : Nat) := 2^18 / (2^(min (distance/3) 19))
+theorem votes (ds : List Nat) (n : ds.length ≤ 64) :
+    1 + (ds.map voteWeight).sum < 2^32 := by
+  have bound : (ds.map voteWeight).sum ≤ ds.length * 2^18 := by
+    clear n
+    induction ds with
+    | nil => simp
+    | cons d ds ih =>
+      have h : voteWeight d ≤ 2^18 := Nat.div_le_self _ _
+      simp only [List.length_cons, List.map_cons, List.sum_cons]
+      omega
+  omega
+
+theorem bank (near a b : Nat) (hn : near < 32) (ha : a ≤ 2) (hb : b ≤ 2) :
+    33 ≤ 33 + near + 32*(3*a+b) ∧ 33 + near + 32*(3*a+b) < 321 := by omega
+
+theorem ranges :
+    (175 : Nat)*65536*4096 < 2^63 ∧ 3*65536*2304 < 2^31 ∧
+    12*3*65536*2304 < 2^63 := by decide
+
+-- Arithmetic bodies from evidence/distortion.json in encoder order.
+def offers : List Nat := Symbols.offers ++ [17472,17363].map Spatial.price
+
+theorem measured :
+    offers.foldl Spatial.keep (88+1+513216) = 17468 := by decide
+
+theorem certificate :
+    17468 ∈ offers ∧ 17468 ≤ 513305 ∧ ∀ x ∈ offers, 17468 ≤ x := by
+  have h := Spatial.minimum (88+1+513216) offers
+  rw [measured] at h
+  exact ⟨h.1.resolve_left (by decide), h.2⟩
+
+end Distortion

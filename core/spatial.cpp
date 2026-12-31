@@ -59,7 +59,7 @@ struct Spatial {
         vector<Pair> memory(K<<17);
         vector<array<int,K+2>> weights(pixel?0:4096);
         U n=raw.size()*8, stride=w*8;
-        auto symbols=mode>=40 && !(mode&4)?make_unique<Symbols>(stride):nullptr;
+        auto symbols=(mode>=48 || (mode>=40 && !(mode&4)))?make_unique<Symbols>(stride,mode):nullptr;
         vector<B> bits(n+9*stride+64);
         B *p=bits.data()+9*stride+32;
         U rows[9]{};
@@ -191,8 +191,8 @@ struct Spatial {
                 x[K+1]=clamp(gap*64,-2048,2048);
                 if constexpr(K==extendedContexts){
                     pixel->patch(rows,basic,x+2*K+2);
-                    x[Pixel::N-1]=pixel->net.forward(rows,length,height);
-                    if(symbols)symbols->features(i%stride,l,x+Pixel::N-5);
+                    if(symbols)symbols->features(i%stride,l,x+Pixel::N-9);
+                    x[Pixel::N-1]=pixel->net.forward(rows,length,height,x+Pixel::N-9,mode);
                     y=pixel->predict<dec>(x,input,ac,sigmoid,l,a,b,c,length,height,previous,near,fine,shape,mode);
                     pixel->remember(y);
                 }else{
@@ -227,7 +227,7 @@ struct Spatial {
             rows[0]=2*l+y;
             if(dec)raw[pos/8]|=y<<(7-pos%8);
         }
-        if(symbols)cerr<<"symbols "<<symbols->learned<<" votes "<<symbols->votes<<"\n";
+        if(symbols)cerr<<"symbols "<<symbols->learned<<" votes "<<symbols->votes<<" warped "<<symbols->warped<<"\n";
     }
 };
 
@@ -243,7 +243,7 @@ int main(int argc,char**argv)try{
         char sig[4];
         if(n<22||!in.read(sig,4)||memcmp(sig,"SPB1",4))return 2;
         U size=rd(in),w=rd(in),crc=rd(in),mode=in.get();
-        if(!size||size>8388608||w<2||w>8192||size%w||mode>47)return 2;
+        if(!size||size>8388608||w<2||w>8192||size%w||mode>55)return 2;
         raw.resize(size);
         ac.b.v.resize(n-17);
         if(!in.read((char*)ac.b.v.data(),n-17))return 2;
@@ -261,7 +261,7 @@ int main(int argc,char**argv)try{
         if(op=="detect"){cout<<w;return 0;}
         if(op!="c"||!w||argc!=4)return 2;
         U mode=stoul(argv[3]);
-        if(mode>47)return 2;
+        if(mode>55)return 2;
         if(mode>=32)Spatial().process<false,extendedContexts>(raw,w,mode,ac);
         else Spatial().process<false,48>(raw,w,mode,ac);
         ac.finish();

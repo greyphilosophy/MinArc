@@ -3,7 +3,7 @@ struct Pixel {
     // Categorical input embeddings and fixed alternating output signs.
     // The clipped hidden layer learns from its own one-step prediction.
     struct Network {
-        static constexpr int H=128, F=10;
+        static constexpr int H=128, F=26;
         int w[F][256][H],hidden[H];
         U features[F];
         Network(){
@@ -13,23 +13,42 @@ struct Pixel {
                 v=int(seed>>24)-128;
             }
         }
-        int forward(U *rows,U length,U height){
+        int used,shift;
+        int forward(U *rows,U length,U height,int *x,U mode){
             features[0]=rows[0]&255;
             for(int j=1;j<=6;j++)features[j]=(rows[j]>>8)&255;
             features[7]=length+32*(rows[0]&7);
             features[8]=height+32*((rows[1]>>11)&7);
             features[9]=(rows[0]&15)+16*((rows[1]>>10)&15);
+            auto band=[](int v){return U(clamp(8+v/128,0,15));};
+            features[10]=band(x[0])+16*band(x[4]);
+            features[11]=band(x[1])+16*band(x[5]);
+            features[12]=((rows[1]^rows[2])>>8)&255;
+            features[13]=(rows[0]&7)+8*((rows[1]>>11)&7)+64*((rows[2]>>12)&3);
+            features[14]=(rows[0]&7)+8*length;
+            features[15]=0;
+            for(int j=1;j<=8;j++)features[15]=2*features[15]+((rows[j]>>12)&1);
+            features[16]=(rows[1]>>5)&255;
+            features[17]=(rows[1]>>11)&255;
+            // Multi-scale, overlapping views of nearby strokes.
+            for(int i=0;i<4;i++){
+                features[18+i]=((rows[i+1]>>10)&15)+16*((rows[i+2]>>10)&15);
+                features[22+i]=((rows[i+1]>>11)&3)+4*((rows[i+2]>>11)&3)
+                               +16*((rows[i+3]>>11)&3)+64*((rows[i+4]>>11)&3);
+            }
+            used=mode>=48?F:10;
+            shift=mode>=48?11:9;
             fill_n(hidden,H,0);
-            for(int j=0;j<F;j++)for(int i=0;i<H;i++)hidden[i]+=w[j][features[j]][i];
+            for(int j=0;j<used;j++)for(int i=0;i<H;i++)hidden[i]+=w[j][features[j]][i];
             int sum=0;
             for(int i=0;i<H;i++)sum+=(i&1?1:-1)*clamp(hidden[i],0,8192);
             return clamp(sum/128,-2048,2048);
         }
         void update(int error){
-            int step=rounded(error,9);
+            int step=rounded(error,shift);
             for(int i=0;i<H;i++)
                 hidden[i]=(hidden[i]>0&&hidden[i]<8192)?(i&1?step:-step):0;
-            for(int j=0;j<F;j++)for(int i=0;i<H;i++){
+            for(int j=0;j<used;j++)for(int i=0;i<H;i++){
                 int &v=w[j][features[j]][i];
                 v=clamp(v+hidden[i],-8192,8192);
             }
@@ -78,10 +97,10 @@ struct Pixel {
         current->items[current->pos++%256]=pending;
         current->count=min(256u,current->count+1);
     }
-    static constexpr int N=2*extendedContexts+11, M=12;
+    static constexpr int N=2*extendedContexts+15, M=12;
     using Row=array<int,N>;
     vector<Row> experts=vector<Row>(4096);
-    int combine[33][M]{};
+    int combine[321][M]{};
     // Higher-precision modes keep four extra fractional weight bits.
     const int precision,limit;
     explicit Pixel(bool precise):precision(precise?16:12),limit(1<<precision){
@@ -106,6 +125,12 @@ struct Pixel {
             1300+shape,1900+ink,2000+triple,2100+(l&63)+64*((a>>11)&3),
             2400+min(length,15u)+16*min(previous,15u),2700+((a>>9)&127),
             2900+(l&1)+2*((a>>11)&7)+16*((b>>11)&7)};
+        // Condition the final weights on agreement, disagreement and abstention.
+        U context=0;
+        if(mode>=48){
+            auto sign=[](int v){return v>0?1u:v<0?2u:0u;};
+            context=33+near+32*(3*sign(x[N-5])+sign(x[N-9]));
+        }
         int out[M];
         int64_t sum=0;
         for(int j=0;j<M;j++){
@@ -113,7 +138,7 @@ struct Pixel {
             int64_t s=0;
             for(int k=0;k<N;k++)s+=int64_t(w[k])*x[k];
             out[j]=clamp(rounded(s,precision),-2304,2304);
-            sum+=(combine[0][j]+combine[near+1][j])*out[j];
+            sum+=(combine[0][j]+combine[near+1][j]+(context?combine[context][j]:0))*out[j];
         }
         int q=sigmoid[4096+clamp(rounded(sum,precision),-4096,4096)];
         U y=ac.code<dec>(U(q)<<14,input);
@@ -127,6 +152,7 @@ struct Pixel {
                 w[k]=clamp(w[k]+step,-limit,limit);
             }
             int e=(int(y)*65536-q)*out[j];
+            if(context)combine[context][j]=clamp(combine[context][j]+rounded(e,17),-limit,limit);
             for(U z:{0u,near+1})combine[z][j]=clamp(combine[z][j]+rounded(e,mode>=40?17:22),-limit,limit);
         }
         return y;

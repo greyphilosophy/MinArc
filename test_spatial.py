@@ -52,14 +52,14 @@ class Spatial(unittest.TestCase):
 
     def test_prices(self):
         import json
-        prior = json.loads((minarc.ROOT/'evidence/pixel.json').read_text())
-        receipt = json.loads((minarc.ROOT/'evidence/symbols.json').read_text())
+        prior = json.loads((minarc.ROOT/'evidence/symbols.json').read_text())
+        receipt = json.loads((minarc.ROOT/'evidence/distortion.json').read_text())
         self.assertEqual(prior['sha'],receipt['sha'])
         self.assertEqual([r['sha'] for r in prior['rows']],
-                         [r['sha'] for r in receipt['rows'] if r['mode']<40])
+                         [r['sha'] for r in receipt['rows'] if r['mode']<48])
         rows = receipt['rows']
-        self.assertEqual([r["payload"] for r in rows[-2:]], [18046,17629])
-        self.assertEqual(receipt["minimum"],17734)
+        self.assertEqual([r["payload"] for r in rows[-4:]], [18046,17629,17472,17363])
+        self.assertEqual(receipt["minimum"],17468)
         self.assertEqual(tuple(r['mode'] for r in rows), minarc.SPATIAL_MODES)
         overhead = minarc.HEADER.size + minarc.FRAME.size
         for r in rows:
@@ -82,7 +82,7 @@ class Spatial(unittest.TestCase):
                     self.assertEqual(wire[16],mode)
                     packet.write_bytes(wire)
                     self.assertEqual(subprocess.check_output([exe,'d',packet]),raw)
-                    packet.write_bytes(wire[:16]+bytes([48])+wire[17:])
+                    packet.write_bytes(wire[:16]+bytes([56])+wire[17:])
                     self.assertNotEqual(subprocess.run([exe,'d',packet],capture_output=True).returncode,0)
 
     def test_symbols(self):
@@ -103,3 +103,22 @@ class Spatial(unittest.TestCase):
         self.assertTrue(minarc.spatial_improves(b'a', b'bc'))
         self.assertFalse(minarc.spatial_improves(b'a', b'b'))
         self.assertFalse(minarc.spatial_improves(b'ab', b'c'))
+
+    def test_distorted_symbols(self):
+        self.assertIn(49, minarc.SPATIAL_MODES)
+        shapes = ([60,66,66,126,66,66], [60,66,66,66,126,66,66],
+                  [60,99,99,126,99,99], [60,66,70,126,66,66])
+        rows = []
+        for i in range(35):
+            glyph = shapes[i%4]
+            rows.extend(glyph)
+            rows.extend([0]*(9-len(glyph)))
+        raw = b''.join(bytes([r,0])*6+bytes(1) for r in rows)+bytes(26)
+        with tempfile.TemporaryDirectory() as td:
+            src,packet = Path(td)/'input',Path(td)/'packet'
+            src.write_bytes(raw)
+            exe = minarc.CORE/'spatial'
+            result = subprocess.run([exe,'c',src,'49'],capture_output=True,check=True)
+            self.assertRegex(result.stderr,rb'warped [1-9]')
+            packet.write_bytes(result.stdout)
+            self.assertEqual(subprocess.check_output([exe,'d',packet]),raw)
