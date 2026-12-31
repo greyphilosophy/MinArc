@@ -2,6 +2,7 @@
 #include <stdint.h>
 #ifdef ENCODE
 #include <stdio.h>
+#include <stdlib.h>
 #define WRITE(x) putchar((x)&255)
 #else
 extern const unsigned char packet[];
@@ -11,6 +12,9 @@ static const unsigned char *cursor;
 typedef uint32_t U;
 typedef unsigned char B;
 static B data[SIZE];
+#ifdef RESIDUAL
+#include "residual.h"
+#endif
 static U lo, hi;
 #ifndef ENCODE
 static U code;
@@ -39,7 +43,12 @@ static unsigned bit(unsigned p, unsigned y) {
 typedef struct { B n[2]; } Counts;
 static Counts table[1<<BITS];
 static U last[1<<20];
-static int weights[512][24];
+#if defined(HISTORY) && AUGMENT
+#define DIM 27
+#else
+#define DIM 24
+#endif
+static int weights[512][DIM];
 static int logit[256], prob[1025];
 
 static int clip(int x, int lim) {
@@ -70,12 +79,17 @@ static void init(void) {
 }
 
 static void adapt(Counts *s, int y) {
+#ifdef CAP
+    if (s->n[y]<CAP) ++s->n[y];
+    if (s->n[1-y]>LIMIT) s->n[1-y]=FLOOR+(s->n[1-y]>>DECAY);
+#else
     if (s->n[y]<255) ++s->n[y];
     if (s->n[1-y]>5) s->n[1-y] = 4+(s->n[1-y]>>2);
+#endif
 }
 
 // Reuse online functions globally and by decoded context. Inputs and
-// weights are bounded, so even 24 terms fit in a signed 32-bit dot product.
+// weights are bounded, so even 27 terms fit in a signed 32-bit dot product.
 static int score(int *w, int *x, int n) {
     int z=0;
     for (int j=0; j<n; ++j) z += w[j]*x[j];
@@ -96,12 +110,35 @@ static void learn(int *w, int *x, int n, int error) {
 
 #endif
 
+#ifdef BOUNDARY
+#ifdef COMPACT_GRAMMAR
+#if WIDTH != 2 || BOUNDARY != 1 || FEATURES != 3 || \
+    (defined(HISTORY) && (!AUGMENT || HISTORY != 16 || RELATION != 1)) || \
+    (!defined(HISTORY) && AUGMENT)
+#error Unsupported compact grammar
+#endif
+extern void compact_grammar(U *, U, U, U);
+#else
+#if !defined(HISTORY) || AUGMENT
+#include "sequence.h"
+#endif
+#ifdef HISTORY
+#include "learned.h"
+#endif
+#endif
+#define SLOTS (DIM-1)
+#else
+#define SLOTS 20
+#endif
+#ifdef FORUM
+#include "forum.h"
+#endif
 static void transform(void) {
     U word=0, previous=0, cls=0, match=0, distance=0;
     init();
     hi = UINT32_MAX;
     for (U i=0; i<SIZE; ++i) {
-        U h[20], hist=0, key=0;
+        U h[SLOTS], hist=0, key=0;
         int n=0;
         h[n++]=0;
         for (U j=1; j<=16; ++j) {
@@ -118,6 +155,58 @@ static void transform(void) {
             h[n++]=a*257+(i>=3 ? data[i-3] : 0);
             h[n++]=a*257+(i>=4 ? data[i-4] : 0);
         }
+#ifdef LAG
+        U lag=i>=LAG ? data[i-LAG] : 0;
+        U pair=(a<<8)|lag;
+        U shared=hash(pair);
+        h[n++]=shared;
+        h[n++]=shared^(word*257);
+#endif
+#ifdef OBJECT
+        U active=(i-START)<SPAN;
+        if (active) {
+            // Positions are relative to the detected segment, never absolute.
+            U pos=i-START, phase=pos&(WIDTH-1);
+            U at=i-phase;
+            U op=pos>=WIDTH ? data[at-WIDTH] : 0;
+            U arg=pos>=WIDTH ? data[at-WIDTH+1] : 0;
+            U prev=pos>=2*WIDTH ? data[at-2*WIDTH] : 0;
+            U field=(op<<8)|arg;
+            U lane=pos>=WIDTH ? data[i-WIDTH] : 0;
+            U older=pos>=2*WIDTH ? data[i-2*WIDTH] : 0;
+            U tag=phase<<24;
+            h[9]=tag|lane;
+            h[10]=tag|(older<<8)|lane;
+            h[16]=tag|(a<<8)|op;
+            h[n++]=tag|field;
+#if OBJECT & 1
+            h[n++]=tag|(field&0xf1f8)|(prev<<16);
+#else
+            h[n++]=tag|(prev<<8)|op;
+#endif
+#if OBJECT & 2
+            h[n++]=tag|((field+pos-phase)&65535);
+#else
+            h[n++]=tag|(a<<16)|(b<<8)|lane;
+#endif
+#ifdef BOUNDARY
+#ifdef COMPACT_GRAMMAR
+            compact_grammar(h+n,pos,field,a);
+            n+=(DIM == 27 ? 6 : 3);
+#else
+#if !defined(HISTORY) || AUGMENT
+            n=sequence(h,n,pos,field,phase,a);
+#endif
+#ifdef HISTORY
+            n=grammar(h,n,pos,field,phase,a);
+#endif
+#endif
+#endif
+        }
+#endif
+#ifdef RESIDUAL
+        enrich(h,i,a);
+#endif
         if (!match && last[key]) {
             distance=i+1-last[key];
             match=4;
@@ -125,9 +214,12 @@ static void transform(void) {
         last[key]=i+1;
         U candidate=match ? data[i-distance] : 0;
         U prefix=1;
+#ifdef FORUM
+        prepare(i);
+#endif
         for (int k=7; k>=0; --k) {
-            int x[24], p=2048;
-            Counts *s[20];
+            int x[DIM], p=2048;
+            Counts *s[SLOTS];
             for (int j=0;j<n;++j) {
                 U idx=hash(h[j]*977+prefix+0x9e3779b9u*j)>>(32-BITS);
                 s[j]=&table[idx];
@@ -141,13 +233,48 @@ static void transform(void) {
 #if POLICY == 7 || POLICY == 8
             p=choose(prefix,256+a,x,m);
 #else
+#ifdef OBJECT
+            // The original match coefficient stays at index 17.
+            if (active) {
+#ifdef BOUNDARY
+                int tmp=x[17]; x[17]=x[n]; x[n]=tmp;
+#else
+                int tmp=x[17]; x[17]=x[20]; x[20]=tmp;
+#endif
+            }
+#endif
             int *local=weights[prefix], *context=weights[256+a];
+#ifdef ROUTE
+            static int bank[256][DIM];
+            int *extra=bank[(shared^(ROUTE ? prefix : cls))&255];
+#endif
             if (MIX) {
                 int z=score(weights[0],x,m);
                 if (MIX>=2) z+=score(local,x,m);
                 if (MIX>=3) z+=score(context,x,m);
+#ifdef ROUTE
+                z+=score(extra,x,m);
+#endif
                 p=prob[512+clip(z/4096,512)];
+#ifdef FORUM
+                p=refine(z, prefix, k, local, context, x, m);
+#endif
             }
+#endif
+#ifdef OVERLAP
+            // Full binary support plus two possible singleton continuations.
+            // Redistribute missing slots to the base. Round once, ties to one.
+            int mass=16*p;
+            if ((OVERLAP&1) && match)
+                mass+=4096*(int)((candidate>>k)&1)-p;
+            if ((OVERLAP&2) && i && (256+a)>>(k+1)==prefix)
+                mass+=4096*(int)((a>>k)&1)-p;
+            p=(mass+8)/16;
+#endif
+#ifdef TRACE
+            static FILE *trace;
+            if (!trace) trace=fopen("trace","wb");
+            if (!trace || putc(p&255,trace)==EOF || putc(p>>8,trace)==EOF) exit(2);
 #endif
             unsigned y=bit(p,(data[i]>>k)&1);
             if (MIX) {
@@ -160,6 +287,12 @@ static void transform(void) {
                 adaptive_learn(prefix,x,m,err);
                 adaptive_learn(256+a,x,m,err);
 #else
+#ifdef FORUM
+                feedback(prefix, err);
+#endif
+#ifdef ROUTE
+                learn(extra,x,m,err);
+#endif
                 learn(weights[0],x,m,err);
                 if (MIX>=2) learn(local,x,m,err);
                 if (MIX>=3) learn(context,x,m,err);
@@ -201,6 +334,9 @@ void decode(void) {
     cursor=packet;
     for (int i=0;i<4;++i) code=code*256+*cursor++;
     transform();
+#ifdef RESIDUAL
+    restore();
+#endif
     emit(data);
 }
 #endif

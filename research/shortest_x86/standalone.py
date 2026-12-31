@@ -18,7 +18,7 @@ HEADER = 176
 def compile_reader(mode):
     with tempfile.TemporaryDirectory() as d:
         p = Path(d)/'reader'
-        flags = {'literal':['-DLITERAL'],'period':['-DPERIOD'],'deflate':[]}[mode]
+        flags = {'literal':['-DLITERAL'],'period':['-DPERIOD'],'deflate':[],'grouped':['-DGROUPED'],'applicable':['-DAPPLICABLE'],'primitive':['-DPRIMITIVE'],'derived':['-DDERIVED']}[mode]
         subprocess.run(['gcc','-Oz','-ffreestanding','-fno-pie','-no-pie','-nostdlib',
                         '-fno-stack-protector','-fno-asynchronous-unwind-tables',
                         '-Wl,--build-id=none','-Wl,-T,'+str(ROOT/'code.ld'),*flags,
@@ -300,6 +300,7 @@ if __name__=='__main__':
     modes.add_argument('--x86',action='store_true',help='search and verify linked x86 reader variants')
     p.add_argument('--lift',type=Path,help='new directory for --x86 instruction records')
     modes.add_argument('--ocm1',action='store_true',help='skip CompactSwitch')
+    modes.add_argument('--predictor-groups',action='store_true',help='compare fast ELF and grouped DEFLATE readers')
     modes.add_argument('--fast',action='store_true',help='skip OCM1 and keep the previous fast menu')
     modes.add_argument('--minarc',action='store_true',help='also fit and replay MinArc SFX')
     p.add_argument('--lean',action='store_true',help='check measured prices with --minarc or --x86')
@@ -327,6 +328,11 @@ if __name__=='__main__':
         report=dict(selected='deflate',deflate_payload=len(data),output_bytes=len(blob))
     elif args.ocm1:
         blob,report=online(data)
+    elif args.predictor_groups:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.predictor_groups import optimize
+        blob,report=optimize(data)
     elif args.fast:
         blob,report=choose(data)
     else:

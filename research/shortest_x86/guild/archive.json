@@ -1,0 +1,146 @@
+{
+  "prices": {
+    "": 1027515,
+    "d": 1261420,
+    "s": 1745050,
+    "x": 1232760,
+    "g": 1027984,
+    "G": 1027835,
+    "f": 1027844,
+    "F": 1027636,
+    "FF": 1027526,
+    "2": 1347670,
+    "4": 1563636,
+    "8": 1678377,
+    "882": 1856181,
+    "4g": 1563699,
+    "4G": 1563925,
+    "px": 1240558,
+    "tx": 1246888,
+    "8d": 2151788,
+    "8x": 2016874,
+    "84s4dd": 2697354,
+    "882ddqd": 2703538,
+    "882ddd": 2697261,
+    "2d": 1735083,
+    "2x": 1662515,
+    "2s": 2077315,
+    "2dd": 2085584,
+    "2g": 1347676,
+    "2f": 1347902,
+    "4d": 2007604,
+    "4x": 1892077,
+    "4s": 2195667,
+    "4dd": 2326088,
+    "4f": 1563905,
+    "8s": 2285779,
+    "8dd": 2452200,
+    "8g": 1678421,
+    "8f": 1678622
+  },
+  "frame": 88,
+  "encode": {
+    "edition": "General",
+    "operation": "compress",
+    "format": "MNA1",
+    "input_bytes": 3141622,
+    "output_bytes": 621806,
+    "output_sha256": "c964f4f18847598d0c9413f1b884f069d92f4f1fdd65f4acdc17e66a370e2eee",
+    "member_offers": [
+      {
+        "packet": 811327,
+        "online": 654269,
+        "expert": 635160,
+        "joint": 622216,
+        "images": 621718,
+        "literal": 3141623
+      }
+    ],
+    "guild_saved": 0,
+    "auto": {
+      "prior_bytes": 621806,
+      "selected_bytes": 621806,
+      "cpu_ns": 213790232,
+      "attempts": {
+        "splice": 1,
+        "transform": 1,
+        "controller": 1
+      },
+      "winners": {
+        "prior": 1
+      },
+      "skips": {
+        "weak_sample": 1
+      },
+      "evaluated": 198,
+      "controller": [
+        {
+          "estimate": 2498112,
+          "predicted_gain": -1876394,
+          "signatures": [
+            [
+              656,
+              912,
+              ""
+            ],
+            [
+              0,
+              3592,
+              ""
+            ],
+            [
+              109,
+              3592,
+              ""
+            ],
+            [
+              218,
+              3592,
+              ""
+            ],
+            [
+              328,
+              3592,
+              ""
+            ],
+            [
+              437,
+              3592,
+              ""
+            ],
+            [
+              547,
+              3592,
+              ""
+            ],
+            [
+              766,
+              3592,
+              ""
+            ]
+          ],
+          "heavy_pages": 0,
+          "reused": 0,
+          "aliases": 0,
+          "page_aliases": 0,
+          "evaluated": 0,
+          "deeper_skipped": true,
+          "lower": 622015,
+          "priced_pages": 0,
+          "cut": "shallow_floor"
+        }
+      ]
+    },
+    "wall_s": 572.6548,
+    "cpu_s": 516.5393,
+    "peak_process_KiB": 274688
+  },
+  "zlib": "1.4",
+  "extra_reprice": {
+    "wall": 8.90983331499956,
+    "parent": 8.891492324,
+    "child_user": 0.0,
+    "child_system": 0.0
+  },
+  "peak_kib": 35168
+}

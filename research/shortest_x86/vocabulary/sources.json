@@ -1,0 +1,66 @@
+{
+  "fifo8192": [
+    "c87971cb8f3c959f597dc2f2ee798fefd5f21ad3450e9a7a4a1bf91a22f88ee4",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "fifo16384": [
+    "2c2a727b7b37f6f76563440ec87c9f1c759170d72ca78e6895d7597fda3015b0",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "fifo32768": [
+    "002cd29670d9470c23ce8a205549c51c2e1a42ed94ad31fc0ff22ce2e9d87a1e",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "hot4096": [
+    "da50cd1060c2ab64d4f13ac09717263efe3189acf4af7fbf710280236b5b61a3",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "hot8192": [
+    "e4ca2b4e516878efddbe3d80ce25eb9bdf2df12432534ba7f3402426140a761d",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "rank4096": [
+    "088b84493a237968e3e4b2da2634fe29d1c76b382b450926c985e7711982e75e",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "promote4096": [
+    "ef0c0215f9420f917f8f4a1b4b2191247e54b112ff4f3aa71696b8e6c0f96825",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "fifo3072": [
+    "b113351d3058554158f2b3456c18673b214e08895cbf94b5ac7c18f86f34f182",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "fifo5120": [
+    "2938da4647ab1bbdae1935ddfa0c7bf6b1bcdb42b72d4172f86756f5f6bc56ae",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "fifo6144": [
+    "b0c019dc11e841ae2d2ef02fab51c9327d5f29921af68f03e613ef20c3212543",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "count4096": [
+    "5cd9caf01f1eb6a6f200bbedc93345ac6d3cbb2ae2a257a42fac536de326783c",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "count8192": [
+    "0b15d9600603724e4d88ae280c8e1c8db2e8f8b7b37cbebf05e747e25a3a0550",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "cross4096": [
+    "0d9b9b771cfeeb5204a1ec68d06c5b804da9e287377d634484c12f58242dad39",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "cross8192": [
+    "819dd59435bc0f8235ab6156fe55a0ba92fceb4bc6ae8adbdb2b02609e653bcc",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "wrap5120": [
+    "b23416a7e6e39246352f840c6979c3f8b44c69c41c13c80027cf7365bf99d2d2",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "reset5120": [
+    "6b927169b8035e6057182fddbc031fbd66afa1b2b7b257a4331e0d3192e66c8d",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ]
+}

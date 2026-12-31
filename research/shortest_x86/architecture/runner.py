@@ -32,8 +32,7 @@ def run(d, *args, data=None):
     return sp.check_output(args, cwd=d, input=data, timeout=900)
 
 
-def screen(cache, seed):
-    start = clock()
+def prefix_scores(cache, seed, plans, emit):
     src = (seed / "adaptive_expert.h").read_text()
     need(
         sha(src.encode())
@@ -52,10 +51,10 @@ a.add(s[0]+256*s[1],s[3]);printf("%zu",8*a.data.size()+a.pending+a.count);}
     def evaluate(d, n):
         return run(d, "./predict", cache / "signals", cache / "levels", str(n))
 
-    for i, plan in enumerate(graphs()):
+    for i, plan in enumerate(plans):
         d = P(str(i))
         d.mkdir()
-        (d / "adaptive_expert.h").write_text(compile_graph(src, plan))
+        (d / "adaptive_expert.h").write_text(emit(src, plan))
         run(
             d,
             "g++",
@@ -69,6 +68,12 @@ a.add(s[0]+256*s[1],s[3]);printf("%zu",8*a.data.size()+a.pending+a.count);}
         tape = evaluate(d, 262144)
         need(len(tape) == 1048576, "short screen")
         rows.append(dict(id=i, plan=plan, bits=int(run(".", "./score", data=tape))))
+    return rows
+
+
+def screen(cache, seed):
+    start = clock()
+    rows = prefix_scores(cache, seed, graphs(), compile_graph)
     print(rows, flush=True)
     selected = [
         min((r for r in rows if r["plan"][0] == m), key=lambda r: r["bits"])["id"]

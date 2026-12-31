@@ -1,0 +1,30 @@
+{
+  "bytes": 623218,
+  "regions": 192,
+  "counts": {
+    "soft_regions": 99,
+    "hard_regions": 28,
+    "pass_leaves": 178,
+    "support_01": 27,
+    "splits": 15,
+    "support_11": 1,
+    "support_00": 1
+  },
+  "history_forced": 551874,
+  "adjusted_before_static_rules": 4533354,
+  "implied_total": 864715,
+  "bits": {
+    "folder": 1144,
+    "header": 384,
+    "frame": 320,
+    "native_header": 984,
+    "selectors": 267,
+    "soft_flags": 192,
+    "history_rules": 324,
+    "recursive_rules": 826,
+    "arithmetic": 4980882,
+    "termination": 384,
+    "guard": 32,
+    "padding": 5
+  }
+}

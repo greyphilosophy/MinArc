@@ -2,7 +2,7 @@
 
 from graph import once
 from runner import SEED, RS, link, need, sha, run, P, clock, elapsed
-import struct, json, shutil
+import struct, json, shutil, subprocess
 
 CONTROL = "3c884a51b8c2975df7ae4877b38f8524ca3b1f0bfc3652eac42f5a650d7ee393"
 
@@ -35,7 +35,7 @@ def layout(seed, front, packed, tail):
     return bytes(h) + packed + tail[:-4]
 
 
-def build(seed, work, main, pic, unit):
+def build(seed, work, main, pic, unit, *, trace_digest="auto", limit=None):
     t = clock()
     base = (seed / "packed.run").read_bytes()
     template = (seed / "template").read_text()
@@ -100,6 +100,7 @@ def build(seed, work, main, pic, unit):
         "-O3",
         "-ffp-contract=off",
         "-DHOST",
+        *([] if limit is None else [f"-DPACK_LIMIT={limit}"]),
         "-DMIX_PREFIX",
         "-DDISCOVERY_MASK",
         f"-DLENGTH={front+4800}",
@@ -119,7 +120,12 @@ def build(seed, work, main, pic, unit):
     params = struct.pack(
         "<8f32Q4B", 0.014, 0.11, 1.15e-10, 0.6, 2, 1.25, 1.24, 0.04, *masks, 0, 0, 3, 42
     )
-    packed = run(d, "./pack", data=params + norm + packet[:4800])
+    try:
+        packed = run(d, "./pack", data=params + norm + packet[:4800])
+    except subprocess.CalledProcessError as error:
+        if limit is not None and error.returncode == 73 and len(error.output) == limit:
+            return None
+        raise
     elf = layout(base, front, packed, packet[4800:])
     (d / "winner").write_bytes(elf)
     row = dict(
@@ -131,7 +137,7 @@ def build(seed, work, main, pic, unit):
         total=len(elf),
         sha=sha(elf),
         inner=sha(inner),
-        trace=sha((work / "trace").read_bytes()),
+        trace=sha((work / "trace").read_bytes()) if trace_digest == "auto" else trace_digest,
         cost=elapsed(t),
     )
     need(

@@ -4,6 +4,7 @@ A packet is a sequence of nonempty records. Each header gives decoded and
 stored lengths (minus one) and the mode. The caller provides the total decoded
 length and integrity protection. All modes are self-contained per record.
 """
+from collections import Counter
 import re
 import struct
 import zlib
@@ -111,10 +112,49 @@ def _record(data, laws):
 
 
 def encode(data: bytes) -> bytes:
-    """Exact shortest path over every interval in the discovered menu."""
+    """Compare two separately optimized menus, preserving legacy ties."""
     if not 1 <= len(data) <= LIMIT:
         raise ValueError("segment input length")
-    cuts = _cuts(data)
+    old = _plan(data, _cuts(data))
+    cuts = _changes(data)
+    if len(cuts) == 2:
+        return old
+    return min(old, _plan(data, cuts), key=len)
+
+
+def _changes(data):
+    """Propose at most two cuts. Scores rank positions, never price records."""
+    n = len(data)
+    cuts = [0, n]
+    if n < 256 or data.count(data[:1]) == n:
+        return cuts
+    # Byte and modular difference distributions distinguish, for example,
+    # ascending from descending ramps with identical symbol histograms.
+    delta = bytes((b-a) & 255 for a, b in zip(data, data[1:]))
+    for w in (64, 256):
+        if n < 2*w:
+            continue
+
+        def score(i):
+            total = 0
+            for seq, offset in ((data, 0), (delta, 1)):
+                left = Counter(seq[i-w:i-offset])
+                right = Counter(seq[i:i+w-offset])
+                total += sum((left[x]-right[x])**2 for x in left.keys() | right.keys())
+            return total
+
+        step = max(w//4, n//256)
+        peak = max(range(w, n-w+1, step), key=score)
+        if score(peak) < 8*w:
+            continue
+        fine = range(max(w, peak-step), min(n-w, peak+step)+1)
+        cut = max(fine, key=score)
+        if all(abs(cut-c) >= 32 for c in cuts):
+            cuts.append(cut)
+    return sorted(cuts)
+
+
+def _plan(data, cuts):
     cells = [_probe(data[i:j]) for i, j in zip(cuts, cuts[1:])]
     whole = _probe(data) if len(cells) > 1 else set()
     plans = [b""]
@@ -162,6 +202,8 @@ def decode(packet: bytes, expected: int) -> bytes:
             raw = _inflate(body, n)
         elif mode == 2 and m == 1:
             raw = body * n
+        elif mode == 10:
+            raw = _ungroup(body, n)
         elif 3 <= mode <= 8:
             raw = _restore(_inflate(body[1:], n), (mode-3)%3 + 1, body[0])
             if mode >= 6:
@@ -172,3 +214,88 @@ def decode(packet: bytes, expected: int) -> bytes:
     if len(out) != expected:
         raise ValueError("incomplete segment packet")
     return bytes(out)
+
+
+def _recursive(data, depth=2):
+    """Descend into intervals, comparing split and unsplit record costs."""
+    leaf = _record(data, _probe(data))
+    if depth == 0 or len(data) < 512:
+        return leaf
+    cuts = _changes(data)
+    if len(cuts) == 2:
+        cuts.insert(1, len(data)//2)
+    parts = b''.join(_recursive(data[i:j], depth-1)
+                     for i, j in zip(cuts, cuts[1:]))
+    return min(leaf, parts, key=len)
+
+
+def _signature(block):
+    """Byte costs of DEFLATE on raw and lag-prediction errors."""
+    return (len(zlib.compress(block, 1, -15)),) + tuple(
+        len(zlib.compress(_residual(block, 1, lag), 1, -15))
+        for lag in (1, 2, 4, 8, 16, 32))
+
+
+def _orders(blocks, predictors):
+    if not predictors:
+        for key in (lambda b: b, lambda b: tuple(Counter(b).most_common(3))):
+            yield sorted(range(16), key=lambda i: key(blocks[i]))
+        return
+    scores = list(map(_signature, blocks))
+    # Absolute cost groups blocks of similar difficulty. Centering removes
+    # that component to expose relative strengths of different predictors.
+    for vectors in (scores, [tuple(x-v[0] for x in v) for v in scores]):
+        yield sorted(range(16), key=lambda i: (vectors[i].index(min(vectors[i])), vectors[i]))
+        left = set(range(16))
+        order = [min(left, key=lambda i: (vectors[i], i))]
+        left.remove(order[0])
+        while left:
+            last = vectors[order[-1]]
+            def distance(i):
+                return sum(abs(x-y) for x, y in zip(last, vectors[i])), i
+            order.append(min(left, key=distance))
+            left.remove(order[-1])
+        yield order
+
+
+def arrangements(data, predictors):
+    """Yield complete schedule and reordered bytes, leaving the tail last."""
+    if len(data) < 512:
+        return
+    width = len(data)//16
+    blocks = [data[i*width:(i+1)*width] for i in range(16)]
+    seen = set()
+    for order in _orders(blocks, predictors):
+        schedule = bytes(a*16+b for a,b in zip(order[::2], order[1::2]))
+        if schedule not in seen:
+            seen.add(schedule)
+            yield schedule, b''.join(blocks[i] for i in order) + data[16*width:]
+
+
+def _group(data, predictors=False):
+    best = None
+    for schedule, stream in arrangements(data, predictors):
+        body = schedule + zlib.compress(stream, 6, -15)
+        if len(body) < len(data) and (best is None or len(body) < len(best)):
+            best = body
+    if best is not None:
+        return HEADER.pack(len(data)-1, len(best)-1, 10) + best
+
+
+def _ungroup(body, n):
+    order = [v for b in body[:8] for v in divmod(b, 16)]
+    if n < 512 or sorted(order) != list(range(16)):
+        raise ValueError("invalid block permutation")
+    raw = _inflate(body[8:], n)
+    width = n//16
+    blocks = [None]*16
+    for i, target in enumerate(order):
+        blocks[target] = raw[i*width:(i+1)*width]
+    return b''.join(blocks) + raw[16*width:]
+
+
+def discover(data):
+    """Opt-in extended packet. Mode 10 requires an upgraded reader."""
+    old = encode(data)
+    return min(old, _recursive(data), _group(data) or old,
+               _group(data, True) or old, key=len)

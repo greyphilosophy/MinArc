@@ -21,7 +21,15 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
       - run: lean proofs/Optimal.lean
-      - run: python3 -m unittest -v test_sfx test_structured test_archive_dispatch
+      - run: lean -DwarningAsError=true proofs/PartitionGain.lean
+      - run: python3 -m unittest optimization.test_segments research.shortest_x86.test_predictor_groups
+      - run: python3 -m unittest research.shortest_x86.followers.test_obligations
+      - run: python3 research/shortest_x86/frontier_cli.py followers obligations
+      - run: lean -DwarningAsError=true research/shortest_x86/quant/Quant.lean
+      - run: lean -DwarningAsError=true research/shortest_x86/quant/Prices.lean
+      - run: python3 -m unittest research.shortest_x86.quant.test_quant
+      - run: lean -DwarningAsError=true proofs/Spatial.lean
+      - run: python3 -m unittest -v test_sfx test_structured test_archive_dispatch test_spatial test_partial
       - run: python3 test_optimal.py
       - run: python3 test_online.py
       - run: lean -DwarningAsError=true proofs/OCM1Selection.lean
@@ -30,3 +38,9 @@ jobs:
       - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_gradient
       - run: lean -DwarningAsError=true proofs/LearningDynamics.lean
       - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_dynamics
+      - name: Verify overlapping sets and measured prices
+        working-directory: research/shortest_x86/output_search
+        run: |
+          lean -DwarningAsError=true Overlap.lean
+          lean -DwarningAsError=true OverlapPrice.lean
+          python3 -m unittest test_overlap

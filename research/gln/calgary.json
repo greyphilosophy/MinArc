@@ -1,0 +1,96 @@
+{
+  "size": 3141622,
+  "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "rows": [
+    {
+      "name": "OCM1",
+      "payload": 654257,
+      "overhead": 2372,
+      "total": 656629,
+      "image_sha256": "fcd1d61a2ba04be6b145e7381aa601095810aa72a06625015850705549433a90",
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "transform": 0.4715530000000001,
+      "encode": 20.715417000000002,
+      "build": 0.2876189999999994,
+      "decode": 27.939961999999994
+    },
+    {
+      "name": "nibble",
+      "payload": 691967,
+      "overhead": 2394,
+      "total": 694361,
+      "image_sha256": "707796a9fbbf14b17b1a09515a69c221816ac047e7fb8ee19d293fb270cdb610",
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "transform": 0.5157669999999968,
+      "encode": 21.288651,
+      "build": 0.3452560000000062,
+      "decode": 27.762655999999993
+    },
+    {
+      "name": "delta",
+      "payload": 809696,
+      "overhead": 2402,
+      "total": 812098,
+      "image_sha256": "863a7d3d637130c716fcef50015148104025bdcb5daea8aec631bf75e8894061",
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "transform": 0.24336100000000727,
+      "encode": 26.957804999999993,
+      "build": 0.21819200000001615,
+      "decode": 25.499071999999984
+    },
+    {
+      "name": "transport",
+      "payload": 804972,
+      "overhead": 2414,
+      "total": 807386,
+      "image_sha256": "f7609e3d24fc14db3b25f7cd33f7f52782a5dba9883382aabe43a8d73a9b5d0a",
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "transform": 0.2545829999999967,
+      "encode": 20.206908000000027,
+      "build": 0.30110699999997337,
+      "decode": 26.182934000000017
+    },
+    {
+      "name": "d2",
+      "payload": 746461,
+      "overhead": 2720,
+      "total": 749181,
+      "image_sha256": "243e7fde65f52de7787cf3a23ba2551a6272999d4fc2cccc25aded7071bbef9b",
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "transform": 0.4317090000000121,
+      "encode": 19.77466899999999,
+      "build": 0.3486289999999883,
+      "decode": 28.753017999999997
+    },
+    {
+      "name": "E4",
+      "payload": 747654,
+      "overhead": 2720,
+      "total": 750374,
+      "image_sha256": "810ce8b7a2fad1f36fa98f32e1fc3aceefc5620a9dde8a10e1fcbc5cb67d84be",
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "transform": 0.2899439999999913,
+      "encode": 20.926368999999966,
+      "build": 0.3536730000000148,
+      "decode": 23.47089500000004
+    },
+    {
+      "name": "Frob3",
+      "payload": 689192,
+      "overhead": 2406,
+      "total": 691598,
+      "image_sha256": "91c7d30008dff03ff57e3292fed26f0bf0da547c8f2ffccd9ba9f04aa04db11f",
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "transform": 0.5061129999999707,
+      "encode": 19.24300999999997,
+      "build": 0.24773400000003676,
+      "decode": 27.121446999999932
+    }
+  ],
+  "winner": "OCM1",
+  "setup_lean_cpu": 7.8905590000000005,
+  "compiler_cpu": 3.0897619999999995,
+  "total_cpu": 351.718553,
+  "wall": 352.01906763199804,
+  "max_child_rss_kib": 460280
+}

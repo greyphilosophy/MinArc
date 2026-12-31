@@ -1,0 +1,302 @@
+{
+  "raw": 513216,
+  "sha": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+  "rows": [
+    {
+      "mode": 4,
+      "width": 216,
+      "expanded": false,
+      "payload": 19634,
+      "total": 19739,
+      "sha": "c7286e1e1450ec7c4fb384497035fad84b58492f73cbde3834ec9aeb95441e02",
+      "encode": [
+        8.907362,
+        8.407693
+      ],
+      "decode": [
+        8.875666,
+        8.801502
+      ]
+    },
+    {
+      "mode": 5,
+      "width": 216,
+      "expanded": false,
+      "payload": 19363,
+      "total": 19468,
+      "sha": "5b564a6483347792dba588074baf85fe777adbc5db5f551ee4a0ba4a31cc9cc4",
+      "encode": [
+        9.22434,
+        8.230601
+      ],
+      "decode": [
+        9.039918,
+        8.15524
+      ]
+    },
+    {
+      "mode": 6,
+      "width": 216,
+      "expanded": false,
+      "payload": 19597,
+      "total": 19702,
+      "sha": "230f8bb6fb2d530ea585891b991f5c20af7994b854e53f2ced763119c560a2c8",
+      "encode": [
+        21.852617,
+        19.934335
+      ],
+      "decode": [
+        9.875227,
+        8.852925
+      ]
+    },
+    {
+      "mode": 7,
+      "width": 216,
+      "expanded": false,
+      "payload": 19579,
+      "total": 19684,
+      "sha": "491c8a6f20f6f5b741c2e303bf6f55ef96a8d433a8d523d35f1e2a0584132ff1",
+      "encode": [
+        22.507142,
+        19.709969
+      ],
+      "decode": [
+        29.226304,
+        25.619889
+      ]
+    },
+    {
+      "mode": 9,
+      "width": 216,
+      "expanded": false,
+      "payload": 19513,
+      "total": 19618,
+      "sha": "a8735a2e6e2d9a966bc381fe60750c156ffbc928cc7df85b05f6ddcfd8eceb73",
+      "encode": [
+        11.361415,
+        10.132321
+      ],
+      "decode": [
+        28.270491,
+        24.001612
+      ]
+    },
+    {
+      "mode": 21,
+      "width": 216,
+      "expanded": false,
+      "payload": 19363,
+      "total": 19468,
+      "sha": "066ccea3fa8e4efcedc99749b64a50f5dc3fb302fcb176d761a23b6e203e6dda",
+      "encode": [
+        16.461668,
+        14.749177
+      ],
+      "decode": [
+        8.982231,
+        7.950024
+      ]
+    },
+    {
+      "mode": 33,
+      "width": 216,
+      "expanded": false,
+      "payload": 18461,
+      "total": 18566,
+      "sha": "9e990c0966a919f927c61ecf8f39a434107ddbb761c5735e6beb138b6a5d136d",
+      "encode": [
+        68.013432,
+        59.040596
+      ],
+      "decode": [
+        73.37134,
+        64.27783
+      ]
+    },
+    {
+      "mode": 37,
+      "width": 216,
+      "expanded": false,
+      "payload": 18671,
+      "total": 18776,
+      "sha": "14071eb6ac4a694c7851193451e829f9aeea4e63946cac67c13006a539fc104d",
+      "encode": [
+        50.167819,
+        43.515367
+      ],
+      "decode": [
+        61.085555,
+        52.553287
+      ]
+    },
+    {
+      "mode": 45,
+      "width": 216,
+      "expanded": false,
+      "payload": 18046,
+      "total": 18151,
+      "sha": "cdd00a6aca6da4799a3c7971734ba7c5cc50cc366dcfe0a788ca8fe43b94f9be",
+      "encode": [
+        65.223605,
+        46.354841
+      ],
+      "decode": [
+        63.699364,
+        56.860211
+      ]
+    },
+    {
+      "mode": 41,
+      "width": 216,
+      "expanded": false,
+      "payload": 17629,
+      "total": 17734,
+      "sha": "a216c5c06cda7933f06c6837586949a1e106b7722879e86f7e2687b59eb5a309",
+      "encode": [
+        105.643726,
+        57.123584
+      ],
+      "decode": [
+        47.736347,
+        42.088655
+      ]
+    },
+    {
+      "mode": 53,
+      "width": 216,
+      "expanded": false,
+      "payload": 17472,
+      "total": 17577,
+      "sha": "136c8f27a243ed1c58b49b5194b1baa399e907a280b43174b4ed0443cc94cd7b",
+      "encode": [
+        106.950223,
+        58.010876
+      ],
+      "decode": [
+        74.768764,
+        55.116011
+      ]
+    },
+    {
+      "mode": 49,
+      "width": 216,
+      "expanded": false,
+      "payload": 17363,
+      "total": 17468,
+      "sha": "d28ca82184f4fa3dace75fb29156e052ccf053efec59b36ff8894720c0283435",
+      "encode": [
+        79.800242,
+        55.264637
+      ],
+      "decode": [
+        108.866734,
+        68.604794
+      ]
+    },
+    {
+      "mode": 65,
+      "width": 216,
+      "expanded": false,
+      "payload": 17250,
+      "total": 17355,
+      "sha": "810f1e782713fb70d1697e01f5d2e446910262fa5a6ab445cafc9a832c44d31f",
+      "encode": [
+        115.628896,
+        77.790541
+      ],
+      "decode": [
+        101.120332,
+        67.309086
+      ]
+    },
+    {
+      "mode": 66,
+      "width": 216,
+      "expanded": false,
+      "payload": 17312,
+      "total": 17417,
+      "sha": "7ea2589eae91441937cd784c0230c90d385c2df73e8bca5cd8f945c5b9fd70aa",
+      "encode": [
+        59.428234,
+        49.359153
+      ],
+      "decode": [
+        99.817929,
+        61.266955
+      ]
+    },
+    {
+      "mode": 68,
+      "width": 216,
+      "expanded": false,
+      "payload": 17353,
+      "total": 17458,
+      "sha": "9eb0a1890c70730409da0da8b656c691c011106539f50e396130db9ded6e14c0",
+      "encode": [
+        95.15983,
+        61.425896
+      ],
+      "decode": [
+        79.049317,
+        64.890405
+      ]
+    },
+    {
+      "mode": 72,
+      "width": 216,
+      "expanded": false,
+      "payload": 17281,
+      "total": 17386,
+      "sha": "73074fe2835817852a30e36162d811658e37084e875b6d1d4245c63ff4e9ff5d",
+      "encode": [
+        111.746287,
+        70.645087
+      ],
+      "decode": [
+        63.854824,
+        46.90283
+      ]
+    },
+    {
+      "mode": 80,
+      "width": 216,
+      "expanded": false,
+      "payload": 17338,
+      "total": 17443,
+      "sha": "bd526c03f5e9731cbe1f6c1995da66dc36f73d17886f361e8cf76a3955aa88a5",
+      "encode": [
+        93.521009,
+        73.445933
+      ],
+      "decode": [
+        89.061112,
+        52.891037
+      ]
+    },
+    {
+      "mode": 95,
+      "width": 216,
+      "expanded": false,
+      "payload": 17139,
+      "total": 17244,
+      "sha": "deb71c58db2a491a745a97f7ec557a6d55faf4adacf4eed1fcf8f9a7e65bb2f5",
+      "encode": [
+        121.921249,
+        67.37282
+      ],
+      "decode": [
+        102.781797,
+        51.623471
+      ]
+    }
+  ],
+  "workers": 3,
+  "minimum": 17244,
+  "reader": 113280,
+  "peak_kib": 60116,
+  "total": [
+    748.871819,
+    1568.741699
+  ]
+}
