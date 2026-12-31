@@ -195,6 +195,8 @@ def main():
     weighted.add_argument('control',type=Path)
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
+    online=subs.add_parser("online-asym",help="learn independent tail corrections from decoded bits")
+    online.add_argument("paths",type=Path,nargs=4,metavar="PATH")
     asym=subs.add_parser("asymmetric",help="audit folding and price asymmetric readers")
     asym.add_argument("paths",type=Path,nargs=3,metavar="PATH")
     asym.add_argument("--also",type=Path,action="append",default=[])
@@ -211,6 +213,12 @@ def main():
     if args.command=='weighted-joint':
         from synthesis.runner import run
         print(json.dumps(run(args),indent=2))
+        return
+    if args.command=="online-asym":
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.online_asym.search import run
+        run(*(p.resolve() for p in args.paths))
         return
     if args.command=="asymmetric":
         import sys

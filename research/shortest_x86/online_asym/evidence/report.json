@@ -1,0 +1,114 @@
+{
+  "winner": {
+    "geo": 42267,
+    "columns": true,
+    "main": 495559,
+    "packed": 13270,
+    "total": 570198,
+    "sha": "038d1a108946fe6ed9404bb79bf9789b2aad0a8deac9b56decdfd564a27b6f1b",
+    "plan": null,
+    "link": {
+      "wall": 3.362975813997764,
+      "parent": 0.05966600199999972,
+      "child_user": 2.9369879999999995,
+      "child_system": 0.39671499999999993
+    },
+    "stream": {
+      "wall": 0.9644083210005192,
+      "parent": 0.10183375999999988,
+      "child_user": 0.7840929999999986,
+      "child_system": 0.07300800000000018
+    },
+    "groups": [
+      {
+        "coded": 15875936,
+        "ideal_bytes": 445511.73328,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "coded": 2138496,
+        "ideal_bytes": 50046.88615,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "plan": 15,
+      "prefix": "5093dde928655f754c68707ae65d1d023db919439234af97f20789a0f2f63c25",
+      "trace": "1ff7b1bfa960028641c466ae0b68f8baadc0c73ef811c206e04f07f0318dc7b2"
+    },
+    {
+      "plan": 13,
+      "prefix": "73497e1d308bc54076a1039e34ee6244301d8b7f5dcaa0932114f5849ca37bd8",
+      "trace": "a26cd775c353cc39c9ce3a008dce8a45f0ae1e35c3d8f8eaabed308c968e07dc"
+    },
+    {
+      "plan": 79,
+      "prefix": "b50b14bc43db4444bfcd032ae4f3b8368c890bf854853f6c390ce929ffb06247",
+      "trace": "36d55766ed0a7bae114ea7d76baecb9ee78c5f616ae5e1e0a063beed75f32a61"
+    },
+    {
+      "plan": 77,
+      "prefix": "a62a25577fe9b5f41702af29ace6f1e3e49c96908fa2aaa21bd3f39783a192d7",
+      "trace": "e7cde89a9efae7361471d7fc6cdbf011563ac756dbc73978cf9c8cb2db14cf78"
+    },
+    {
+      "plan": 127,
+      "prefix": "27bba47cc6104f0c0380b9c93f48cf705e1e0c74d365fb0cd8b7852771ee5b57",
+      "trace": "5c4d3269ff27246662f4d2a67f73c99ee7721bea5b5a4b7491409c68987c8253"
+    },
+    {
+      "plan": 125,
+      "prefix": "ea6eae623e46463babf61a30d6d59178fee1ae4b4ba8778c227b484a0471370f",
+      "trace": "d6646bf9305e454c1c3b0f4fb086ae025848e30e98264653c5ecf319b323ae23"
+    },
+    {
+      "plan": 175,
+      "prefix": "a47521e40d35b6d9130bc4e5c3061c7f6ff550b17adc61289a0f3d02102e0198",
+      "trace": "d20479e98c32f55df59ef6db317ddc386edbccaec514b955b2d65bb070cbb56b"
+    },
+    {
+      "plan": 173,
+      "prefix": "f4deabce35c3b9a0c92913109eb1d587b5735988bb48c387e5509f1b089b7785",
+      "trace": "28a83ffd8bc1049cbe51b6ffe6cbab7b02f7023965733a77bbbbe051e90c54ca"
+    },
+    {
+      "plan": 207,
+      "prefix": "99e87849167afd48019c0f17c903a2a43acfe01c50f758ab877d6cae56946bef",
+      "trace": "f7a79a93de12a5aec384028e2b1ebf8b0b4f035e2c24f16165bfd90bb9a337ec"
+    },
+    {
+      "plan": 205,
+      "prefix": "cad08034b341c7fa28abd3ea789cdd811c884cbf18f52466a70f311f7c7cd94d",
+      "trace": "0e4b67b092c25595e3f0df4e3698c31b5ccd78c81b77bbcb69c1197da955afc3"
+    }
+  ],
+  "prefix_events": 524288,
+  "cost": {
+    "wall": 197.10673993800083,
+    "parent": 9.890214454,
+    "child_user": 171.658063,
+    "child_system": 19.089772
+  },
+  "parent_peak_kib": 116436,
+  "child_peak_kib": 239624
+}
