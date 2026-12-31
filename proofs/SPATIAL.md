@@ -141,3 +141,112 @@ tests used another 101.54 CPU seconds and peaked at 73,740 KiB in an
 edge-case decoder. The receipt test ran separately. The final Lean check
 used 7.99 CPU seconds. These measurements exclude the rest of the General
 portfolio, CI and environment setup. They are specific to this shared host.
+
+## Online symbol discovery in General
+
+Use `python3 minarc.py compress INPUT OUTPUT --spatial` after rebuilding.
+The current competition retains all eight earlier packets and adds modes
+45 and 41. The earlier measurements above are historical. Both new modes
+use the existing 17-byte SPB1 prefix, including its one-byte selector.
+Versions before this change reject modes above 39. The reader still
+supports the old 0–39 range. New mode bytes 40–47 use the existing scan
+reflection bits and 16 fractional bits for the expert and mixer weights.
+Bit 2 disables symbol evidence so the two offers differ only in that
+evidence. Expert and combiner update shifts are 16 and 17 respectively.
+
+Inspired by symbol dictionaries in [ITU-T T.88](https://www.itu.int/rec/T-REC-T.88),
+this independent implementation uses its own arithmetic stream and
+requires no JBIG2 library. It does not emit JBIG2 files.
+
+1. At a row boundary, join ink pixels to their left and three upper
+   neighbours. Keep partial 8-connected components for the next row.
+   When a component leaves the active row, normalize its bounding box
+   and insert it into a cyclic dictionary of at most 2,048 examples.
+   Shapes need at least six ink pixels and three rows. Bounds are
+   48 columns and 40 rows. Oversized shapes keep only connectivity.
+2. Compare the visible rows of a partial shape with the tops of stored
+   symbols, aligning their first ink and testing nearby horizontal shifts.
+   Discard distant matches using Hamming cost. Cap dictionary visits per
+   row at 64 times the row width and retain up to 32 matches per shape.
+3. Use the current row's already decoded left prefix to rescore candidates.
+   Four signed features describe the vote and distance gap between classes.
+   They enter the existing twelve predictors. The original pixel is always
+   entropy coded. A false match can cost bits but cannot substitute a glyph.
+   No dictionary, symbol IDs, dimensions unique to the corpus, file names
+   or trained weights are built into the codec. Only the inferred width
+   already in SPB1 is sent. The dictionary resets per member.
+
+[Lean](Spatial.lean) models component union, shifts, prefix causality,
+vote bounds, accumulator ranges and the finite minimum. It assumes measured
+lengths. It does not verify the compiled codec. The executable checks
+compare bytes after public decompression and pin earlier archive hashes.
+
+### Reproduction and costs
+
+Run `python3 research/bench_spatial.py /path/to/pic /tmp/fresh-directory`
+for the [new receipt](../evidence/symbols.json). The [baseline](../evidence/symbols-before.json)
+used commit 60588ba on this same host. Both runs used GCC 14.2.0,
+`-std=c++17 -O3 -fopenmp -s`, zlib, one thread per codec and a single
+8 MiB General chunk. The scope is the spatial competition plus literal.
+Other General encoders and installation costs are separate. Receipt times
+are [wall, CPU] seconds including subprocesses. Peak KiB is the largest
+individual process high-water mark. Host load varied.
+
+The helper grew from 64,120 to 88,704 bytes (+24,584 installed bytes).
+The Python driver grew by 166 source bytes. Neither is charged per archive.
+The original and updated helper builds consumed 8.09 and 17.55 CPU seconds.
+Twelve exploratory encodes used another 438.96 CPU seconds plus 36.57
+for their builds. These explored direction, learning rates and fixed-point
+precision on pic itself, so this is a development result. Best packet
+sizes in the three rounds were 18,085, 17,818 and 17,646 bytes before
+the 88-byte outer overhead. Pilot results do not enter the certificate.
+
+### Controls and review
+
+`python3 research/check_symbols.py` produces the [controls](../evidence/symbol-controls.json).
+They compare modes 33 and 41 with literal storage on 4,096-byte synthetic
+inputs. These controls were separate from the pic tuning runs. For
+expansion, the native packet is replayed directly because General refuses
+oversize frames. Its listed total is the hypothetical framed size.
+Both encoders restored every input exactly. These controls compare two
+modes, not the entire portfolio.
+
+| Input | Earlier 33 | New 41 | Minimum with literal |
+| --- | ---: | ---: | ---: |
+| Text | 162 | 161 | 161 |
+| Binary | 335 | 336 | 335 |
+| Mixed | 472 | 464 | 464 |
+| Repetitive | 116 | 116 | 116 |
+| Noise | 4214 | 4210 | 4185 |
+
+Controls took 24.93 CPU seconds. Eleven local dispatch and spatial tests
+excluding the receipt check took 60.22 CPU seconds. For a separate
+randomized stress test use `g++ -Icore -O1 -fopenmp -fsanitize=address,undefined -fno-sanitize-recover=all research/symbol_check.cpp -o /tmp/symbol-check`.
+Address and undefined-behaviour checks passed (10.50 CPU seconds for
+replay, 11.48 for compilation). Leak detection was disabled on rerun
+because LeakSanitizer could not run under the host tracer.
+
+### Measured minimum on pic
+
+| Configuration | Full bytes | Saving from previous row |
+| --- | ---: | ---: |
+| Earlier eight-mode minimum | 18,566 | |
+| Higher precision and adjusted updates, no symbols | 18,151 | 415 |
+| Same settings with online symbols | 17,734 | 417 |
+
+The winner has 17,629 arithmetic bytes + 17 packet + 88 framing. The
+dictionary learned 1,353 completed examples and contributed at 358,694
+pixel positions. All ten archives restored 513,216 original bytes.
+The earlier eight archives were byte-identical across builds. Lean checks
+these ten prices and the 513,305-byte literal. The archive is 826 bytes
+above the supplied 16,908 PAQ8PX target, which was not rerun.
+
+| Same host | Encode CPU s | Decode CPU s | Full CPU s | Elapsed s | Peak KiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prior spatial search | 89.85 | 107.16 | 197.15 | 198.29 | 45,312 |
+| Extended spatial search | 193.07 | 172.03 | 365.23 | 368.54 | 47,264 |
+| Mode 41 alone | 35.94 | 31.33 | 67.27 | 67.83 | 47,264 |
+
+Search totals include Python startup and exit, unlike the inner receipt.
+All candidates are replayed here. Normal compression only replays strict
+improvements. The two new offers consumed 118.79 CPU seconds combined.
