@@ -7,6 +7,7 @@ if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
     tools={
+        'output-residual': 'output_search/residual_search.py',
         'output-predict': 'output_search/predict.py',
         'output-discover': 'output_search/discover.py',
         'output-object': 'output_search/object_search.py',

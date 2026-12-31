@@ -12,6 +12,9 @@ static const unsigned char *cursor;
 typedef uint32_t U;
 typedef unsigned char B;
 static B data[SIZE];
+#ifdef RESIDUAL
+#include "residual.h"
+#endif
 static U lo, hi;
 #ifndef ENCODE
 static U code;
@@ -177,6 +180,9 @@ static void transform(void) {
 #endif
         }
 #endif
+#ifdef RESIDUAL
+        enrich(h,i,a);
+#endif
         if (!match && last[key]) {
             distance=i+1-last[key];
             match=4;
@@ -262,6 +268,9 @@ void decode(void) {
     cursor=packet;
     for (int i=0;i<4;++i) code=code*256+*cursor++;
     transform();
+#ifdef RESIDUAL
+    restore();
+#endif
     emit(data);
 }
 #endif
