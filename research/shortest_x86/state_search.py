@@ -253,7 +253,11 @@ def discover(data, fuel=None):
     if not n+2<=fuel<2**64:
         raise ValueError("require n+2 <= fuel < 2^64")
     best, family, detail = COPY+data,"literal",{}
-    conflict = obstruction(data)
+    # Any collision among the first 65537 emitted states forces a second
+    # occurrence of this entire suffix, even beyond the short-window scan.
+    conflict = ({"unique_suffix":65536}
+                if len(data)>65536 and data.find(data[65536:])==65536
+                else obstruction(data))
     low = n+3 if conflict else min(n+3,4)
     cover = orbit_cover()
     if (not conflict and n>=2 and data[0]!=data[1]
@@ -307,7 +311,12 @@ def certificate(data, code, report, name="bound"):
     prefix,args = "",""
     body = "  have h := floor xs code _ run\n  omega"
     hit = report["conflict"]
-    if hit:
+    if hit and "unique_suffix" in hit:
+        if hit != {"unique_suffix":65536} or n<=65536 or data.find(data[65536:])!=65536:
+            raise ValueError("invalid suffix observation")
+        args = "(fresh : Fresh xs 65536)"
+        body = "  have h := suffixFloor xs code _ run fresh\n  omega"
+    elif hit:
         a,k = hit["byte"],hit["width"]
         prefix,args = window_evidence(data,hit,name)
         body = f"""  have h := exclude xs code _ run {a} {k} _ {name}Distinct seen (by decide)
@@ -367,5 +376,9 @@ def source(proofs, *, embedded=False, shared=False):
     for item in (*models, "Stateful", "StateCuts"):
         body.extend(line for line in (root/(item+".lean")).read_text().splitlines()
                     if not line.startswith("import "))
+    if not embedded:
+        for item in ("Futures","State"):
+            body.extend(line for line in (root.parent/'futures'/(item+".lean")).read_text().splitlines()
+                        if not line.startswith("import "))
     header = "" if embedded else "import Std\n"
     return header+"\n".join(body)+"\nnamespace Stateful\n"+proofs+"\nend Stateful\n"

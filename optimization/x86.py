@@ -29,6 +29,9 @@ if __name__=='__main__':
     if args and args[0]=="universe-mass":
         from research.shortest_x86.recipe_proof.mass import main
         raise SystemExit(main(args[1:]))
+    if args and args[0]=='futures':
+        from research.shortest_x86.futures.profile import main
+        raise SystemExit(main(args[1:]))
     tools={
         'output-overlap': 'output_search/overlap.py',
         'output-learned': 'output_search/learned.py',
@@ -58,7 +61,7 @@ if __name__=='__main__':
         sys.argv.pop(1)
         main()
         raise SystemExit(0)
-    if args and args[0] in ('recurrence','calibration','guild','forum-port'):
+    if args and args[0] in ('recurrence','calibration','guild','forum-port','shtuka'):
         driver=root/'frontier_cli.py'
     elif args and args[0] in tools:
         driver=root/tools[args.pop(0)]
@@ -67,5 +70,5 @@ if __name__=='__main__':
     else:
         driver=root/'unified.py'
         if args and args[0] in ('-h','--help'):
-            print('Additional search commands:',', '.join([*tools,*discover,'primitive','derived','applicability','recurrence','calibration','quant','neural-routes','universe-mass','guild','successors','forum-port']),flush=True)
+            print('Additional search commands:',', '.join([*tools,*discover,'primitive','derived','applicability','recurrence','calibration','quant','neural-routes','universe-mass','guild','successors','forum-port','shtuka','futures']),flush=True)
     raise SystemExit(subprocess.call([sys.executable,driver,*args]))
