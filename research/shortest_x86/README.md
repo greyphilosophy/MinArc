@@ -7,6 +7,69 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Direct main, object and line-break stream search
+
+[Optimizer](stream_attack.py) · [Line contexts](line_screen.cpp) ·
+[Probability calibration](stream_calibrate.cpp) · [Lean](StreamAttack.lean) ·
+[Evidence](stream_attack.json)
+
+The new 572,220-byte x86-64 candidate saves 402 bytes over 572,622.
+The control's 497,026-byte main stream, 37,781 seismic bytes, 18,275
+picture bytes and 1,102-byte loader stay fixed. The line-break stream
+shrinks from 5,702 to 5,242. The packed reader including seismic
+headers grows from 12,736 to 12,794.
+
+The five files with wrapping use seven-bit characters and LF. The main
+decoder emits a high-bit marker at each eligible space. Once the file
+is expanded, the separate range decoder can see the length of the next
+word without knowing which markers represent line breaks. It knows
+the current column from earlier decisions. Resolving a marker leaves
+the word boundary in place. The file-specific rules and context tables
+are charged through the linked executable. This specialization requires
+the pinned files, marker alphabet and line endings.
+
+The line screen measured 600 parameter settings per wrapped file,
+using renormalization byte counts with a fresh range per file as a
+ranking proxy. The actual joint stream uses a continuous range with
+one termination. Eight text/object probability calibration settings
+were encoded and independently interval-decoded over all 18,022,496
+decisions. The best raw main stream saved nine bytes. The linked
+text adjustment costs 572,270 and the text plus object adjustment
+572,296. The side-only result wins across those three and the control.
+Lean proves marker separation, the local boundary property, context
+bounds and the 402-byte arithmetic identity. The finite comparison
+is a measured result, not a proof of global optimality.
+
+At byte emission boundaries the control spends 446,502 bytes on the
+ten text/code files, 7,304 on obj1 and 43,220 on obj2 including the
+flush. This is one continuous stream. Against Parsons, text plus new
+line breaks cost 7,420 extra and obj2 costs 2,777 extra. The apparent
+163-byte advantage on obj1 includes different routing of 4,928 geo
+bytes. These differences cannot be attributed to one algorithm.
+
+For reproduction use the unchanged policy-zero directory b0 from
+adaptive.py (image, decoder.cpp, c, learned.inc and packet.S), the same
+verified signals and levels cache, and the 14-file Calgary directory.
+Use the Linux x86-64 setup below with GCC 14 and Lean 4.19.
+
+```sh
+python3 stream_attack.py NEW_DIR PATH_TO_b0 CACHE CALGARY
+lean -DwarningAsError=true StreamAttack.lean
+python3 -m unittest test_stream_attack test_shared test_adaptive
+```
+
+The full cached replay emitted exactly the reference 3,141,622 bytes
+in 285.489 CPU seconds and 490.277 wall seconds including its build.
+It replaced main prediction and model updates with recorded forecasts,
+checked each decoded label and file number, and decoded the side,
+seismic and picture streams. The shipped loader recovered its expected
+inner ELF byte for byte. The new standalone executable has not been
+run end to end. Its measured stages consumed 425.202 CPU seconds,
+including replay and independent text/object checks. A separate
+progress-instrumented diagnostic used 113.307 CPU seconds before its
+180-second timeout. Development, prior trace capture, analysis, some
+preparation and test CPU are excluded.
+
 ## Can the optimizer represent Parsons at 561,481 bytes?
 
 [Importer and optimizer](inclusion.py) · [Arithmetic repacker](inclusion_pack.cpp) ·
