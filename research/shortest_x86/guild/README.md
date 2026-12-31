@@ -130,3 +130,15 @@ before the combined ledger was written, so its CPU time is unknown and no
 combined standard SFX minimum is claimed. Subsequent errors identify the
 reader and return code. The standalone specialist and archive runs above
 were separate and completed successfully.
+
+The [direct run](direct.json) priced 27 complete ELFs. Each of the nine
+family finalists reproduced all 3,141,622 bytes with no input and an empty
+environment. [Direct.lean](Direct.lean) checks the nine nested minima.
+Inverse Gray followed by LZ won at 1,269,960 bytes including 466 reader
+bytes. The numerical minimum was 1,640,943 bytes. The run used 890.019
+CPU seconds including 7.366 seconds for replay,
+with 1,071.347 wall seconds and 458,588 KiB peak child
+RSS. This separate measurement does not establish a minimum over all
+standard SFX readers.
+
+Use `python3 -m optimization.x86 guild audit` for the specialist audit.

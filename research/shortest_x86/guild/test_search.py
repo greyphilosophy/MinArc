@@ -94,3 +94,12 @@ class GuildSearch(unittest.TestCase):
         self.assertEqual(check.standalone(row,guild_only=True),8995)
         with self.assertRaises(ValueError):
             check.standalone(row)
+
+    def test_direct_calgary(self):
+        from ..champions.universe import TARGET
+        row=json.loads((HERE/'direct.json').read_text())
+        self.assertEqual((row['input_bytes'],row['input_sha256']),(3141622,TARGET))
+        self.assertEqual(len(row['candidates']),9)
+        self.assertTrue(all(r['replay']['wall']>0 for r in row['candidates']))
+        self.assertLessEqual(row['output_bytes'],check.standalone(row,guild_only=True))
+        self.assertEqual((HERE/'Direct.lean').read_text(),'import proofs.SFX\n'+row['claim']+'\n')

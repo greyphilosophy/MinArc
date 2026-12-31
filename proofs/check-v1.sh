@@ -115,6 +115,7 @@ python3 proofs/search_costs.py
 lean -DwarningAsError=true -o "$build/proofs/Mixer.olean" proofs/Mixer.lean
 lean -DwarningAsError=true proofs/MixerTests.lean
 lean -DwarningAsError=true -o "$build/proofs/SFX.olean" proofs/SFX.lean
+lean -DwarningAsError=true research/shortest_x86/guild/Direct.lean
 lean -DwarningAsError=true proofs/SFXTests.lean
 lean -DwarningAsError=true proofs/Structured.lean
 (
@@ -200,6 +201,10 @@ lean -DwarningAsError=true research/shortest_x86/recurrence/calibration/Screenin
 lean -DwarningAsError=true research/shortest_x86/recurrence/calibration/Prices.lean
 python3 -m unittest research.shortest_x86.recurrence.calibration.test_calibration
 python3 -m optimization.x86 calibration audit
+lean -DwarningAsError=true research/shortest_x86/applicability/Applicability.lean
+lean -DwarningAsError=true research/shortest_x86/applicability/Prices.lean
+python3 -m unittest research.shortest_x86.applicability.test_policy
+python3 -m optimization.x86 applicability audit
 (
   cd research/shortest_x86/rowbank/compact
   lean -DwarningAsError=true -o "$build/Layout.olean" Layout.lean
@@ -252,4 +257,4 @@ python3 research/shortest_x86/frontier_cli.py suffix audit
   LEAN_PATH="$build" lean -DwarningAsError=true Minimum.lean
 )
 python3 -m unittest research.shortest_x86.guild.test_search
-python3 research/shortest_x86/frontier_cli.py guild audit
+python3 -m optimization.x86 guild audit

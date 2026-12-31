@@ -18,7 +18,7 @@ HEADER = 176
 def compile_reader(mode):
     with tempfile.TemporaryDirectory() as d:
         p = Path(d)/'reader'
-        flags = {'literal':['-DLITERAL'],'period':['-DPERIOD'],'deflate':[]}[mode]
+        flags = {'literal':['-DLITERAL'],'period':['-DPERIOD'],'deflate':[],'applicable':['-DAPPLICABLE']}[mode]
         subprocess.run(['gcc','-Oz','-ffreestanding','-fno-pie','-no-pie','-nostdlib',
                         '-fno-stack-protector','-fno-asynchronous-unwind-tables',
                         '-Wl,--build-id=none','-Wl,-T,'+str(ROOT/'code.ld'),*flags,
