@@ -22,6 +22,7 @@ if __name__=='__main__':
         'f23aad02ef4ae1211453a3f315be8a83f05a48ab4a0c5393fc95eb77a6583e32',
         'f779da06709b976cfaa068b9f84e912fc7c622319e11b6ac6f212c3ce68ead03',
         'ab7d5d9c859dccf906bbea8feffc439a6ec2524353cefdabc7d8ffd41200e193',
+        '369d7d0e55f46a625263dc86ee96acfc5370ddbd4b0822c4dfcf30586a5209c1',
     })
     start=time.monotonic()
     run=subprocess.run([image.resolve()],stdout=subprocess.PIPE)
