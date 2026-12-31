@@ -71,7 +71,7 @@ def selected_model(report, case):
     return generate(*report["rows"][case["index"]]["plan"][1:])
 
 
-def verify(w, corpus, native=False, *, audit=audit, here=HERE, model_for=selected_model):
+def verify(w, corpus, native=False, *, audit=audit, here=HERE, model_for=selected_model, adjust=None):
     started = clock()
     sys.path.insert(0, str(X / "classes"))
     from verify_native import corpus as reference
@@ -113,6 +113,8 @@ def verify(w, corpus, native=False, *, audit=audit, here=HERE, model_for=selecte
             model = model_for(report, case)
             (root / "adaptive_expert.h").write_text(model)
             src = decoder(root, best["main"], best["transpose"])
+            if adjust is not None:
+                src = adjust(best, src)
             packet = inner[-(42581 + best["main"] + 4573 + 18253) :]
             check(image(root, src, packet) == inner)
             image(root, src, packet, True)

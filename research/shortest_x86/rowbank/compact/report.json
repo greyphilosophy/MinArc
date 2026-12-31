@@ -1,0 +1,281 @@
+{
+  "setup": {
+    "wall": 4.085123247999945,
+    "parent": 1.448433505,
+    "child_user": 1.9791349999999999,
+    "child_system": 0.517643
+  },
+  "images": [
+    {
+      "packed": 13305,
+      "main": 496256,
+      "total": 571244,
+      "transpose": true,
+      "sha": "0f330929a7f8c26ca7de48278a090c74352aadc3b23d017039a7fc7d9efd6e00",
+      "inner": "7d8c4029e2bf5304365264c5690fad17f38781b34708efb001f99eccf63334b0",
+      "mask": 0,
+      "directive": "",
+      "cost": {
+        "wall": 2.309922108000137,
+        "parent": 0.06570422399999987,
+        "child_user": 1.8631710000000012,
+        "child_system": 0.39275300000000013
+      }
+    },
+    {
+      "packed": 13224,
+      "main": 496256,
+      "total": 571163,
+      "transpose": true,
+      "sha": "71c8c4294ea69052ab8ce75cbc923971220779adfc076f753e989d40c8c21752",
+      "inner": "d3af8b170edbd1ad6e55ad24df7ec8fe2c98e04a3a795a1f50f102dd5c4fe81e",
+      "mask": 1,
+      "directive": "#pragma GCC optimize (\"no-expensive-optimizations\")\n",
+      "cost": {
+        "wall": 5.94461570500016,
+        "parent": 0.08671893799999975,
+        "child_user": 5.056114999999998,
+        "child_system": 0.7501079999999996
+      }
+    },
+    {
+      "packed": 13256,
+      "main": 496256,
+      "total": 571195,
+      "transpose": true,
+      "sha": "a05c6a2e7e63e6f3672d72fe23a72a1dd88b1dbb30ea0fb6983a05382f873a30",
+      "inner": "daf1ceb1901c7f1d6f9b0fdb0b717fe03c60b7de68a8175741c37b746bbcc874",
+      "mask": 2,
+      "directive": "#pragma GCC optimize (\"no-move-loop-invariants\")\n",
+      "cost": {
+        "wall": 3.189081571000088,
+        "parent": 0.053800992000000214,
+        "child_user": 2.729579000000001,
+        "child_system": 0.3508770000000001
+      }
+    },
+    {
+      "packed": 13194,
+      "main": 496256,
+      "total": 571133,
+      "transpose": true,
+      "sha": "aaa2d01ac8aec4f17a786e4a4ad34841305e422d76279e3df7728b9f7adbc81e",
+      "inner": "632119e72d643762e71c573c256a06929c06793acbe03897f0ce5363ff9ae529",
+      "mask": 3,
+      "directive": "#pragma GCC optimize (\"no-expensive-optimizations,no-move-loop-invariants\")\n",
+      "cost": {
+        "wall": 3.649704767000003,
+        "parent": 0.10482297800000007,
+        "child_user": 3.1645869999999974,
+        "child_system": 0.465859
+      }
+    },
+    {
+      "packed": 13290,
+      "main": 496256,
+      "total": 571229,
+      "transpose": true,
+      "sha": "de36d6030bd4b222eaf263d3fe3b956dce928acbd4198aeb869335bb9893f30c",
+      "inner": "13c39f829357f81f245471a2e96f6aeba4a794e0c39f9a0f4ff4d5fe3e539441",
+      "mask": 4,
+      "directive": "#pragma GCC optimize (\"no-caller-saves\")\n",
+      "cost": {
+        "wall": 6.926382154999828,
+        "parent": 0.21467521300000003,
+        "child_user": 6.010908000000001,
+        "child_system": 0.7427370000000004
+      }
+    },
+    {
+      "packed": 13207,
+      "main": 496256,
+      "total": 571146,
+      "transpose": true,
+      "sha": "6cdfbddba766922f90e7f03733ee1909d872e8732809980716abfc73f283dcfb",
+      "inner": "e18902e73f3fc2784b4f25f5e3229c7484787cedf400017f9e4a9411ddcf637e",
+      "mask": 5,
+      "directive": "#pragma GCC optimize (\"no-expensive-optimizations,no-caller-saves\")\n",
+      "cost": {
+        "wall": 3.6503777409998293,
+        "parent": 0.10665811199999986,
+        "child_user": 3.1408890000000014,
+        "child_system": 0.41114599999999957
+      }
+    },
+    {
+      "packed": 13232,
+      "main": 496256,
+      "total": 571171,
+      "transpose": true,
+      "sha": "ba72578527ef77187dc9ea7c4a7c5ccf395691df1f2feb90f5b41228773932cb",
+      "inner": "bf0f898a8b1f74410d3c4f074aad4176d099708b2f658d7f2cfdd2dc376a42d4",
+      "mask": 6,
+      "directive": "#pragma GCC optimize (\"no-move-loop-invariants,no-caller-saves\")\n",
+      "cost": {
+        "wall": 3.471831231000124,
+        "parent": 0.04556266900000017,
+        "child_user": 3.228818000000004,
+        "child_system": 0.24980899999999995
+      }
+    },
+    {
+      "packed": 13177,
+      "main": 496256,
+      "total": 571116,
+      "transpose": true,
+      "sha": "3484f9c0b86ad45500b915d9048e2cb4dfcf51327fef0c9de34e559097cb38a3",
+      "inner": "45d1438abb489f73ade2e7a28e562dc0772ecd4c067ba73025191b48a8ab50b5",
+      "mask": 7,
+      "directive": "#pragma GCC optimize (\"no-expensive-optimizations,no-move-loop-invariants,no-caller-saves\")\n",
+      "cost": {
+        "wall": 2.345996133999961,
+        "parent": 0.07925615099999961,
+        "child_user": 1.9815869999999975,
+        "child_system": 0.3436510000000004
+      }
+    },
+    {
+      "packed": 13290,
+      "main": 496256,
+      "total": 571229,
+      "transpose": true,
+      "sha": "b7d0c667c0c57ae9e56df8704642a58d239dd7eddb6ad9a02edcd90fcc1c29c4",
+      "inner": "6c5f388ed0151b4685981d4a5541c947056ed1a08fb338975ae5ceb9bc981e59",
+      "mask": 8,
+      "directive": "#pragma GCC optimize (\"no-ipa-modref\")\n",
+      "cost": {
+        "wall": 6.022772388000021,
+        "parent": 0.10333609399999988,
+        "child_user": 5.131239000000001,
+        "child_system": 0.8250139999999995
+      }
+    },
+    {
+      "packed": 13200,
+      "main": 496256,
+      "total": 571139,
+      "transpose": true,
+      "sha": "1c5f4f2004859e5fdaca5386f3c2071d7deb8665e392b1f38df339b945e66384",
+      "inner": "cee4dd3f278399f947ab76cdece67d289c2d56c4b8f7d977b45ef09d8f3ce8f8",
+      "mask": 9,
+      "directive": "#pragma GCC optimize (\"no-expensive-optimizations,no-ipa-modref\")\n",
+      "cost": {
+        "wall": 3.1670079300001817,
+        "parent": 0.05224200000000012,
+        "child_user": 2.691318999999993,
+        "child_system": 0.42108400000000046
+      }
+    },
+    {
+      "packed": 13238,
+      "main": 496256,
+      "total": 571177,
+      "transpose": true,
+      "sha": "d0a37655537ec04841f46c2d88f0cce1a115d88b610254cc4867d697ad1a783c",
+      "inner": "61d4e112daba39d2e26b2529c26cb03e0959a6981d1ddea9d22352b37f4bd71c",
+      "mask": 10,
+      "directive": "#pragma GCC optimize (\"no-move-loop-invariants,no-ipa-modref\")\n",
+      "cost": {
+        "wall": 3.6321842009999727,
+        "parent": 0.047605716000000076,
+        "child_user": 3.218623000000008,
+        "child_system": 0.38437699999999975
+      }
+    },
+    {
+      "packed": 13162,
+      "main": 496256,
+      "total": 571101,
+      "transpose": true,
+      "sha": "78caf3ddf1cc6ce1d642d61affcc5afc421657a0e014a80ebabe47ec84d22ab1",
+      "inner": "2c00cbbf1827305f3060e210a2a44c7f7eee5bd09cab2a3ceace691c880fd209",
+      "mask": 11,
+      "directive": "#pragma GCC optimize (\"no-expensive-optimizations,no-move-loop-invariants,no-ipa-modref\")\n",
+      "cost": {
+        "wall": 3.3240356799999518,
+        "parent": 0.058999020999999985,
+        "child_user": 3.037452000000002,
+        "child_system": 0.2528790000000001
+      }
+    },
+    {
+      "packed": 13288,
+      "main": 496256,
+      "total": 571227,
+      "transpose": true,
+      "sha": "93354452570fc42ef05172d50370ac3b88420bde8b071271c808d0903f4619c4",
+      "inner": "d9a06afd17ca660125d6d01c8be2ae1f0527dcc70620c40a0fc700063533c3a7",
+      "mask": 12,
+      "directive": "#pragma GCC optimize (\"no-caller-saves,no-ipa-modref\")\n",
+      "cost": {
+        "wall": 3.3461521149999953,
+        "parent": 0.03760424699999998,
+        "child_user": 3.111288000000002,
+        "child_system": 0.21713300000000046
+      }
+    },
+    {
+      "packed": 13222,
+      "main": 496256,
+      "total": 571161,
+      "transpose": true,
+      "sha": "fefd69b57cbd40ff152a7ce116c033c44188a23222d5e82d423d7f722a663cc1",
+      "inner": "7a63e6e9499833fbbf5c47a5ce3ee2ae49f8eb41ebdcd6591caa2ad82b83d293",
+      "mask": 13,
+      "directive": "#pragma GCC optimize (\"no-expensive-optimizations,no-caller-saves,no-ipa-modref\")\n",
+      "cost": {
+        "wall": 2.4916646610001862,
+        "parent": 0.04268062199999978,
+        "child_user": 2.2778689999999955,
+        "child_system": 0.2063739999999994
+      }
+    },
+    {
+      "packed": 13224,
+      "main": 496256,
+      "total": 571163,
+      "transpose": true,
+      "sha": "b1b90922d35980e810dfe586e928172b3d7a238ecb64f432f731796ce23b5293",
+      "inner": "eae9e3295baf1814858897627cea349640c749c44ddcdb2b5244c045209c1d67",
+      "mask": 14,
+      "directive": "#pragma GCC optimize (\"no-move-loop-invariants,no-caller-saves,no-ipa-modref\")\n",
+      "cost": {
+        "wall": 4.072656961999883,
+        "parent": 0.04580190800000006,
+        "child_user": 3.5510670000000033,
+        "child_system": 0.39341500000000007
+      }
+    },
+    {
+      "packed": 13139,
+      "main": 496256,
+      "total": 571078,
+      "transpose": true,
+      "sha": "922659527fb2d1d33d9ee1e6024493429216b66f246a4fda60cbe82bf5b3d110",
+      "inner": "3a158306ed466f382c8bc9d0d51029966d5fde56ac8b07e94dc77575b0eff1f3",
+      "mask": 15,
+      "directive": "#pragma GCC optimize (\"no-expensive-optimizations,no-move-loop-invariants,no-caller-saves,no-ipa-modref\")\n",
+      "cost": {
+        "wall": 4.271343094999793,
+        "parent": 0.09509366400000019,
+        "child_user": 3.5081749999999943,
+        "child_system": 0.6859889999999993
+      }
+    }
+  ],
+  "training": {
+    "wall": 36.76363070399998,
+    "parent": 0.35425365499999995,
+    "child_user": 34.433065,
+    "child_system": 1.2821090000000002
+  },
+  "trace": "a46b51b539f41f5b1d855b4006a101b6141026f40fb20072274d61900aae74aa",
+  "source": "6381cc625d9752c973b5bb111588890ea73626d143ce542f503b62c4e58429aa",
+  "winner": 15,
+  "total": {
+    "wall": 102.70620962199996,
+    "parent": 3.084345815,
+    "child_user": 90.114886,
+    "child_system": 8.892957
+  }
+}
