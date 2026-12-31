@@ -52,7 +52,9 @@ using Cell = std::array<U,16>;
 static Cell cells[B];
 static unsigned loss[32768];
 static unsigned prices[32768][17];
-static unsigned key(unsigned h, unsigned p) { return (h ^ (p>>11)) & (B-1); }
+static unsigned key(unsigned h, unsigned p, unsigned tap=0) {
+    return (h ^ (tap ? h>>tap : 0u) ^ (p>>11)) & (B-1);
+}
 
 // Optional cross-check with the existing exact arithmetic coder and reader.
 // All predictions here are recomputed from the chosen weights.
@@ -105,7 +107,7 @@ static void singles(unsigned n, int grid, U base, unsigned target) {
     }
 }
 
-static void scan(int grid, bool audit, unsigned target) {
+static void collect(int grid, unsigned tap=0, unsigned length=N) {
     // q is confidence assigned to the observed bit. Reverse the sign
     // for zeros by reversing the direction inside the lookup.
     for (int q=0;q<32768;++q) {
@@ -114,9 +116,9 @@ static void scan(int grid, bool audit, unsigned target) {
     }
     std::fill_n(cells,B,Cell{});
     unsigned h=0;
-    for (unsigned i=0;i<N;++i) {
+    for (unsigned i=0;i<length;++i) {
         auto t=trace[i];
-        auto &c=cells[key(h,t.p)];
+        auto &c=cells[key(h,t.p,tap)];
         h=2*h+t.y;
         if (i>=first && implied[(i-first)/8]) continue;
         if (t.y) {
@@ -125,6 +127,11 @@ static void scan(int grid, bool audit, unsigned target) {
             for (int j=0;j<16;++j) c[j]+=prices[32767-t.p][16-j];
         }
     }
+}
+
+#ifndef MINARC_COLLECT_ONLY
+static void scan(int grid, bool audit, unsigned target) {
+    collect(grid);
     for (unsigned n=B;n;n/=2) {
         U base=0, best=0;
         std::vector<U> gains;
@@ -157,3 +164,4 @@ int main(int argc, char **argv) {
     for (int grid:{1,4,16}) scan(grid,audit,one ? std::stoul(argv[2]) : 0);
     return 0;
 }
+#endif

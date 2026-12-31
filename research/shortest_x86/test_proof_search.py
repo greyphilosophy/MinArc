@@ -249,3 +249,39 @@ class StatefulTests(unittest.TestCase):
             path = Path(tmp)/"State.lean"
             path.write_text(state.source(proofs))
             check(os.environ["PROOF_LEAN"],path)
+
+
+@unittest.skipUnless(__package__, "run from repository root")
+class NeuralAbstractSearch(unittest.TestCase):
+    def test_complete(self):
+        from .abstraction.cli import snapshot
+        from .abstraction.proof import validate_book
+        report,*_ = snapshot()
+        self.assertEqual(len(validate_book(report)),54)
+        self.assertEqual(sum(len(x["bands"]) for x in report["readers"]),151)
+
+    def test_reject(self):
+        from .abstraction.cli import snapshot
+        from .abstraction.proof import validate_book, bands, WIN
+        for mutate in (
+            lambda d: d["readers"].pop(),
+            lambda d: d["readers"][0]["bands"].pop(),
+            lambda d: d["readers"][1]["rows"].pop(),
+            lambda d: d["readers"][0]["samples"][1].update(weights=0),
+            lambda d: d["readers"][0]["reader"].update(header=0),
+            lambda d: d["gains"].reverse(),
+        ):
+            report,*_ = snapshot()
+            mutate(report)
+            with self.assertRaises(ValueError):
+                validate_book(report)
+        rows = snapshot()[0]["readers"][0]["rows"]
+        self.assertIsNone(bands(rows,0,WIN))
+        self.assertEqual(len(bands(rows,WIN,WIN)),6)
+
+    @unittest.skipUnless(os.getenv("PROOF_LEAN"), "set PROOF_LEAN and put lean on PATH")
+    def test_minimum(self):
+        from .abstraction.cli import snapshot
+        from .abstraction.proof import audit
+        result = audit(*snapshot())
+        self.assertEqual((result["total"],result["floor"]),(569445,569688))

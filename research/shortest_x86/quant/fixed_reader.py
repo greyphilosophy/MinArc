@@ -60,7 +60,8 @@ def encode(weights, grid, dense, length):
     return HEADER.pack(length, count, n.bit_length()-1, grid) + data
 
 
-def build(work, incumbent, teacher=BASE):
+def build(work, incumbent, teacher=BASE, *, render=generate, tap=0):
+    r.check(type(tap) is int and 0 <= tap <= 8)
     start = r.clock()
     work.mkdir()
     raw = incumbent.read_bytes()
@@ -69,7 +70,7 @@ def build(work, incumbent, teacher=BASE):
     header = configure(work, audit.read("descent")["winner"],
                        audit.read("pool")["params"], 64)
     (work / "composition.h").write_text(header)
-    expert, trie = generate(teacher["name"])
+    expert, trie = render(teacher["name"])
     (work / "backoff.h").write_text(trie)
     for old, new in [
         ("return v>32767?32767:v;", "return corrected(v>32767?32767:v);"),
@@ -77,7 +78,12 @@ def build(work, incumbent, teacher=BASE):
     ]:
         r.check(expert.count(old) == 1)
         expert = expert.replace(old, new)
-    (work / "adaptive_expert.h").write_text(FILTER + expert)
+    correction = FILTER
+    if tap:
+        correction = correction.replace("correctionHistory^(p>>11)",
+            f"correctionHistory^(correctionHistory>>{tap})^(p>>11)")
+        r.check(correction != FILTER)
+    (work / "adaptive_expert.h").write_text(correction + expert)
     src = r.decoder(work, teacher["main"], True)
     old = f"auto bbStart=packet+{42581+teacher['main']};"
     r.check(src.count(old) == 1 and src.count("cursor=42581;") == 1)
