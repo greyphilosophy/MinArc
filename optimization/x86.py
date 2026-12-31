@@ -7,6 +7,7 @@ if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
     tools={
+        'output-invent': 'output_search/invent.py',
         'output-residual': 'output_search/residual_search.py',
         'output-predict': 'output_search/predict.py',
         'output-discover': 'output_search/discover.py',
@@ -17,12 +18,14 @@ if __name__=='__main__':
         'output-search': 'output_search/search.py',
         'raw':'general_x86.py','fallthrough':'fallthrough.py','elf-frontier':'elf_frontier.py'}
     discover=('prepare-discovery','discover','audit-discovery','replay-discovery','bound-calgary','bound-file')
-    if args and args[0] in tools:
+    if args and args[0]=='recurrence':
+        driver=root/'frontier_cli.py'
+    elif args and args[0] in tools:
         driver=root/tools[args.pop(0)]
     elif args and args[0] in discover:
         driver=root/'discovery_engine.py'
     else:
         driver=root/'unified.py'
         if args and args[0] in ('-h','--help'):
-            print('Additional search commands:',', '.join([*tools,*discover]),flush=True)
+            print('Additional search commands:',', '.join([*tools,*discover,'recurrence']),flush=True)
     raise SystemExit(subprocess.call([sys.executable,driver,*args]))
