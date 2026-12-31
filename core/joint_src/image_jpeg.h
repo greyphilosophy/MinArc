@@ -26,6 +26,34 @@ struct Scan {
     Scan(Bytes &raw,Bytes &stream,U variant,bool dec):
         mode(variant),file(raw),reading(dec),model(dec,stream,false){}
 
+    void frame(const Bytes &h,U j,U e){
+        auto be=[&](U i){return U(h[i])*256+h[i+1];};
+        require(!channels && j+6<=e && h[j]==8);
+        height=be(j+1);width=be(j+3);channels=h[j+5];j+=6;
+        require(height&&width&&(channels==1||channels==3)&&e==j+3*channels);
+        for(U c=0;c<channels;c++,j+=3){
+            auto &a=comp[c];a.id=h[j];a.h=h[j+1]/16;a.v=h[j+1]%16;
+            require(a.h&&a.v&&a.h<=4&&a.v<=4);
+            if(channels==1)require(a.h==1&&a.v==1);
+            for(U t=0;t<c;t++)require(comp[t].id!=a.id);
+            maxH=max(maxH,a.h);maxV=max(maxV,a.v);
+        }
+    }
+    void tablesFrom(const Bytes &h,U j,U e){
+        while(j<e){
+            U t=h[j++];require(!(t&0xec)&&j+16<=e);
+            auto &a=ht[t%16+4*(t/16)];
+            U start=0,base=0;
+            for(int d=1;d<=16;d++){
+                a.start[d]=start;a.base[d]=base;a.count[d]=h[j++];
+                require(start+a.count[d]<(1u<<d));
+                start=2*(start+a.count[d]);base+=a.count[d];
+            }
+            require(base && base<=256 && j+base<=e);
+            copy_n(h.begin()+j,base,a.symbol);j+=base;
+        }
+    }
+
     // One baseline scan in frame-component order. Unknown coding modes
     // decline the offer. APP and COM data stay opaque, even invalid ICC.
     U header(const Bytes &h){
@@ -36,29 +64,9 @@ struct Scan {
             U m=h[i+1],j=i+4,e=i+2+be(i+2);
             require(j<=e && e<=h.size());
             if(m==0xc0){
-                require(!channels && j+6<=e && h[j]==8);
-                height=be(j+1);width=be(j+3);channels=h[j+5];j+=6;
-                require(height&&width&&(channels==1||channels==3)&&e==j+3*channels);
-                for(U c=0;c<channels;c++,j+=3){
-                    auto &a=comp[c];a.id=h[j];a.h=h[j+1]/16;a.v=h[j+1]%16;
-                    require(a.h&&a.v&&a.h<=4&&a.v<=4);
-                    if(channels==1)require(a.h==1&&a.v==1);
-                    for(U t=0;t<c;t++)require(comp[t].id!=a.id);
-                    maxH=max(maxH,a.h);maxV=max(maxV,a.v);
-                }
+                frame(h,j,e);
             }else if(m==0xc4){
-                while(j<e){
-                    U t=h[j++];require(!(t&0xec)&&j+16<=e);
-                    auto &a=ht[t%16+4*(t/16)];
-                    U start=0,base=0;
-                    for(int d=1;d<=16;d++){
-                        a.start[d]=start;a.base[d]=base;a.count[d]=h[j++];
-                        require(start+a.count[d]<(1u<<d));
-                        start=2*(start+a.count[d]);base+=a.count[d];
-                    }
-                    require(base && base<=256 && j+base<=e);
-                    copy_n(h.begin()+j,base,a.symbol);j+=base;
-                }
+                tablesFrom(h,j,e);
             }else if(m==0xdd){
                 require(e==j+2);interval=be(j);
             }else if(m==0xda){
@@ -108,7 +116,7 @@ struct Scan {
             auto ids=keys;
             for(auto &id:ids)id=((id*0x9e3779b9u+(1u<<(d-1))+path)*0x85ebca6bu)>>16;
             U bank=g*4+min(3u,d-1);
-            path=2*path+accept(model.mix(next(),bank,ids,mode==lastMode?10:7,mode!=jpegMode));
+            path=2*path+accept(model.mix(next(),bank,ids,mode==coefficientMode?10:7,mode!=jpegMode));
             U r=path-tree.start[d];
             if(r<tree.count[d])return tree.symbol[tree.base[d]+r];
         }
@@ -118,7 +126,7 @@ struct Scan {
         if(!size)return 0;
         U value=0;
         for(U j=0;j<size;j++){
-            if(mode!=lastMode){value=value*2+direct();continue;}
+            if(mode!=coefficientMode){value=value*2+direct();continue;}
             U prefix=(1u<<j)+value;
             U base=((c*64+k)*16+size),signs=(l>0)+2*(t>0)+4*(l!=0)+8*(t!=0);
             U band=magnitude(k),mag=magnitude(abs(l)+abs(t));

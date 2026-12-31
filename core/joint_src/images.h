@@ -1,8 +1,29 @@
 #pragma once
 #include "image_bitmap.h"
-#include "image_jpeg.h"
+#include "image_progressive.h"
 
 namespace image {
+// Walk segment lengths so that a frame signature inside an APP payload
+// cannot select the scan process.
+inline bool progressive(const Bytes &raw){
+    for(size_t i=2;i+4<=raw.size();){
+        require(raw[i]==255);
+        U marker=raw[i+1];
+        if(marker==194 || marker==192)return marker==194;
+        require(marker!=218 && marker!=217);
+        U len=256*raw[i+2]+raw[i+3];
+        require(len>=2);
+        i+=len+2;
+    }
+    throw runtime_error("missing JPEG frame");
+}
+
+inline void transcode(Bytes &file,Bytes &side,Bytes &stream,U mode,bool dec){
+    if(mode<jpegMode || mode>=screenMode)bitmap(file,side,stream,mode,dec);
+    else if(mode==progressiveMode)Progressive(file,stream,mode,dec).run(side,stream);
+    else Scan(file,stream,mode,dec).run(side,stream);
+}
+
 inline Bytes restore(Bytes packet,U n,U w,U mode){
     require(n && n<=limit && mode>=patchMode && mode<=lastMode);
     Bytes out(n);
@@ -13,8 +34,7 @@ inline Bytes restore(Bytes packet,U n,U w,U mode){
     }else{
         require(!w);
         auto side=split(packet,n);
-        if(mode<jpegMode)bitmap(out,side,packet,mode,true);
-        else Scan(out,packet,mode,true).run(side,packet);
+        transcode(out,side,packet,mode,true);
     }
     return out;
 }
@@ -38,8 +58,7 @@ struct Search {
     }
     void whole(U mode){
         Bytes file=raw,side,stream;
-        if(mode<jpegMode)bitmap(file,side,stream,mode,false);
-        else Scan(file,stream,mode,false).run(side,stream);
+        transcode(file,side,stream,mode,false);
         auto payload=join(side,stream);
         verify(raw,payload,0,mode);
         cerr<<"image "<<mode<<" "<<payload.size()+31<<" "<<le(payload,0)+4
@@ -98,10 +117,18 @@ struct Search {
             if(raw[0]=='B'&&raw[1]=='M'){
                 Bitmap b(raw,raw.size());
                 if(b.depth==1)whole(binaryMode);
-                else for(U j=0;j<(b.depth==8?3u:6u);j++)whole(bmpMode+j);
+                else {
+                    for(U j=0;j<(b.depth==8?3u:6u);j++)whole(bmpMode+j);
+                    if(b.depth==8 || repeated(raw,b)){
+                        whole(screenMode);
+                        if(b.depth>=24)whole(screenMode+1);
+                    }
+                }
             }
-            if(raw[0]==255&&raw[1]==216)
-                for(U j=jpegMode;j<=lastMode;j++)whole(j);
+            if(raw[0]==255&&raw[1]==216){
+                if(progressive(raw))whole(progressiveMode);
+                else for(U j=jpegMode;j<=coefficientMode;j++)whole(j);
+            }
         }catch(const runtime_error &){
             // Incomplete chunks, unsupported JPEG coding processes and
             // non-BI_RGB files stay eligible for all ordinary models.

@@ -107,7 +107,11 @@ lean -DwarningAsError=true proofs/Causal.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
 lean -DwarningAsError=true proofs/DecodedGradient.lean
 python3 -m unittest test_gradient.GradientTests.test_prices
-lean -DwarningAsError=true proofs/ImageModels.lean
+lean -DwarningAsError=true -o "$build/proofs/ImageModels.olean" proofs/ImageModels.lean
+lean -DwarningAsError=true -o "$build/proofs/ImageRefinement.olean" proofs/ImageRefinement.lean
+lean -DwarningAsError=true proofs/ImageRouting.lean
+python3 research/check_image_routing.py
+python3 research/check_refinement.py
 python3 research/check_images.py
 python3 -m unittest test_arithmetic_fit.FitTests.test_receipts
 if [ "$#" -eq 2 ]; then

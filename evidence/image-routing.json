@@ -1,0 +1,1228 @@
+{
+  "revision": "fea88cb60974643caadd2d91faaab724677c097c",
+  "cli": 34889,
+  "modules": {
+    "__init__": 53,
+    "automatic": 3213,
+    "bitpack": 5893,
+    "targets": 13815,
+    "transforms": 4304,
+    "splice": 2639,
+    "x86_general": 4934,
+    "semantic": 1319
+  },
+  "cpu": {
+    "base": 1.469262378,
+    "trial": 1.234768118
+  },
+  "run": {
+    "cpu": 4.608582999999999,
+    "wall": 4.64709677999781,
+    "peak_kib": 40368,
+    "code": 0
+  },
+  "base": {
+    "1593K3B.jpg": {
+      "auto": {
+        "prior_bytes": 71408,
+        "selected_bytes": 71408,
+        "cpu_ns": 4414659,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.005516882000000001,
+      "wall": 0.005516042998351622,
+      "peak_kib": 37168,
+      "archive": "ac20e4b552328d82ff565f143bb660adca5f4f6f83e7d30c78b896c59f1cf8fd",
+      "same": true
+    },
+    "Calgary": {
+      "auto": {
+        "prior_bytes": 622288,
+        "selected_bytes": 622288,
+        "cpu_ns": 182087957,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.26034190700000004,
+      "wall": 0.26068321100319736,
+      "peak_kib": 27112,
+      "archive": "93fea64496504964fa600efbe660eb83f4b91acac330c6d9f6e1baf400232b69",
+      "same": true
+    },
+    "Canterbury": {
+      "auto": {
+        "prior_bytes": 328858,
+        "selected_bytes": 328858,
+        "cpu_ns": 159120870,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.43317164500000005,
+      "wall": 0.436114310999983,
+      "peak_kib": 33712,
+      "archive": "60b7f2559cd56179dfe9eb1228b3cda75974ce33799403cd8ecaf1fa1ffaa80e",
+      "same": true
+    },
+    "beamer2thesis.jpg": {
+      "auto": {
+        "prior_bytes": 16362,
+        "selected_bytes": 16362,
+        "cpu_ns": 35439113,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.04232198300000012,
+      "wall": 0.04232273300294764,
+      "peak_kib": 37168,
+      "archive": "3211a7ae481f8946955fc21dfff6d8c8e40c29509676b9ce04f3edc0873450d6",
+      "same": true
+    },
+    "chart.bmp": {
+      "auto": {
+        "prior_bytes": 19116,
+        "selected_bytes": 19116,
+        "cpu_ns": 33604298,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.035025375000000025,
+      "wall": 0.03502459100127453,
+      "peak_kib": 37168,
+      "archive": "77f2f362ae599c059b7bd8133b316a82080c952ed6909c00105f401b39fb97be",
+      "same": true
+    },
+    "chart1.bmp": {
+      "auto": {
+        "prior_bytes": 3328,
+        "selected_bytes": 3328,
+        "cpu_ns": 19764913,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.025015028999999966,
+      "wall": 0.025015116996655706,
+      "peak_kib": 37168,
+      "archive": "8738390699ae6420468d1bfe8b400ba7b53d02ba3f9a9fe6c7e35e36d7a94505",
+      "same": true
+    },
+    "china.jpg": {
+      "auto": {
+        "prior_bytes": 168496,
+        "selected_bytes": 168496,
+        "cpu_ns": 56957676,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.06150630899999987,
+      "wall": 0.06150535099732224,
+      "peak_kib": 37168,
+      "archive": "7a3340da2bb6f5ea1eb49356627614ad36ed8688550e11b78e8a188b353f2ab1",
+      "same": true
+    },
+    "d12.jpg": {
+      "auto": {
+        "prior_bytes": 19279,
+        "selected_bytes": 19279,
+        "cpu_ns": 33458195,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.036056493999999883,
+      "wall": 0.036056322998774704,
+      "peak_kib": 37168,
+      "archive": "99e4b9ab82f22f4e3a5bb8e73079e1906cbfdd36e2f1846ea4d8be2120de442f",
+      "same": true
+    },
+    "flower.jpg": {
+      "auto": {
+        "prior_bytes": 116090,
+        "selected_bytes": 116090,
+        "cpu_ns": 58367023,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.06545424399999966,
+      "wall": 0.06545427100354573,
+      "peak_kib": 37168,
+      "archive": "474b1d07771a5c133d3a6fa2b9ff7b8f6a8e2452ca836c44949e33b18e600a5c",
+      "same": true
+    },
+    "grace_hopper.jpg": {
+      "auto": {
+        "prior_bytes": 52914,
+        "selected_bytes": 52914,
+        "cpu_ns": 3858289,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.011694222000000032,
+      "wall": 0.012026090997096617,
+      "peak_kib": 37168,
+      "archive": "72b120f74d2a19ed9f23cc6e5f766122e5a4dd72d9178e26415a5be625bccab9",
+      "same": true
+    },
+    "impexp.bmp": {
+      "auto": {
+        "prior_bytes": 54282,
+        "selected_bytes": 54282,
+        "cpu_ns": 34427716,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.047002417000000296,
+      "wall": 0.047002084997075144,
+      "peak_kib": 37168,
+      "archive": "7cdb97028a3d970a0fe525502e195e26cb55a8739183f19b29f13fe7664fdae3",
+      "same": true
+    },
+    "logo1.bmp": {
+      "auto": {
+        "prior_bytes": 5014,
+        "selected_bytes": 5014,
+        "cpu_ns": 35475931,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.04494192699999999,
+      "wall": 0.044940528001461644,
+      "peak_kib": 38448,
+      "archive": "b2c1219e2a607bdc2640c39b973de8cc1967a12b9cc6d147d7cf0b732e82de06",
+      "same": true
+    },
+    "logopolito.jpg": {
+      "auto": {
+        "prior_bytes": 210468,
+        "selected_bytes": 210468,
+        "cpu_ns": 74615439,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.08912067099999987,
+      "wall": 0.08912053299718536,
+      "peak_kib": 38704,
+      "archive": "33d68189d18fd4b383340690a0175e1e72b33c02993bdb3a78a878d5a1446320",
+      "same": true
+    },
+    "nut.bmp": {
+      "auto": {
+        "prior_bytes": 68328,
+        "selected_bytes": 68328,
+        "cpu_ns": 49657516,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.05395830199999985,
+      "wall": 0.053957664997142274,
+      "peak_kib": 39216,
+      "archive": "51c72b3181980e29a58b0151cb84f86f635d8930c717d3b6db6cad54321bf678",
+      "same": true
+    },
+    "padded.bmp": {
+      "auto": {
+        "prior_bytes": 348,
+        "selected_bytes": 348,
+        "cpu_ns": 43316478,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.04465521199999989,
+      "wall": 0.04465508699649945,
+      "peak_kib": 39344,
+      "archive": "c212f9aa1574ed325772a9228194b60275d527a62972d704442bdb3cf1dce176",
+      "same": true
+    },
+    "palette.bmp": {
+      "auto": {
+        "prior_bytes": 7224,
+        "selected_bytes": 7224,
+        "cpu_ns": 43856689,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.0477848350000003,
+      "wall": 0.04778474200429628,
+      "peak_kib": 39472,
+      "archive": "9ea419eb48d3922982a963c3c6c64d4558edd6165a2d94804c4cd49e231f0c12",
+      "same": true
+    },
+    "salome_interface04.jpg": {
+      "auto": {
+        "prior_bytes": 108658,
+        "selected_bytes": 108658,
+        "cpu_ns": 54414085,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.05981962399999974,
+      "wall": 0.05993240300449543,
+      "peak_kib": 39600,
+      "archive": "cb8a4ea18fe4e0dcb8922fc54774a27a4c0f3378ac93610a031505a45b3f9531",
+      "same": true
+    },
+    "slide.bmp": {
+      "auto": {
+        "prior_bytes": 3557,
+        "selected_bytes": 3557,
+        "cpu_ns": 57014951,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.06517534299999994,
+      "wall": 0.0669200619959156,
+      "peak_kib": 39728,
+      "archive": "ebee048b1c91b0033b9f24f1908688d78671f4d755d357ea286795dd41e8639a",
+      "same": true
+    },
+    "texture.bmp": {
+      "auto": {
+        "prior_bytes": 79976,
+        "selected_bytes": 79976,
+        "cpu_ns": 3083449,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.01631312100000004,
+      "wall": 0.016313765998347662,
+      "peak_kib": 40112,
+      "archive": "d63bce3558e40cef6009570206a3f8597c25852d207c4d73774e99a64b30b275",
+      "same": true
+    },
+    "texture.jpg": {
+      "auto": {
+        "prior_bytes": 18823,
+        "selected_bytes": 18823,
+        "cpu_ns": 364052068,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.373274318,
+      "wall": 0.38700894900102867,
+      "peak_kib": 40368,
+      "archive": "7321c18a6f5bf2f74e34030f5bb963dbdcdb87958c1de6babdd40972a10647d0",
+      "same": true
+    },
+    "texture1.bmp": {
+      "auto": {
+        "prior_bytes": 22882,
+        "selected_bytes": 22882,
+        "cpu_ns": 4736355,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.008546375999999967,
+      "wall": 0.00854684100340819,
+      "peak_kib": 40368,
+      "archive": "4594731173b5806ff77e7e8b2b68a57d948349420417fc97afdc369101966b5e",
+      "same": true
+    },
+    "texture1.jpg": {
+      "auto": {
+        "prior_bytes": 3824,
+        "selected_bytes": 3824,
+        "cpu_ns": 34201940,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.03513692000000024,
+      "wall": 0.03513678000308573,
+      "peak_kib": 40368,
+      "archive": "40a72a74a2fb229544f4da9f6ec9898974cdd721fdc6046a8338764664258d46",
+      "same": true
+    },
+    "texture2.jpg": {
+      "auto": {
+        "prior_bytes": 4183,
+        "selected_bytes": 4183,
+        "cpu_ns": 22821220,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.023742595000000755,
+      "wall": 0.02374330200109398,
+      "peak_kib": 40368,
+      "archive": "c38fc4cc775e7a5324e4915ee6173dce00a28d36f7e53a7cf3186325940ea7fb",
+      "same": true
+    },
+    "texture3.bmp": {
+      "auto": {
+        "prior_bytes": 12999,
+        "selected_bytes": 12999,
+        "cpu_ns": 10003691,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.020541434999999275,
+      "wall": 0.020543186998111196,
+      "peak_kib": 40368,
+      "archive": "f9a9461662b52d13639d58683f2391ca300fc4e740c3ba81fcf6b31162be58b8",
+      "same": true
+    },
+    "texture3.jpg": {
+      "auto": {
+        "prior_bytes": 2878,
+        "selected_bytes": 2878,
+        "cpu_ns": 46545179,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.04776895400000036,
+      "wall": 0.047768555996299256,
+      "peak_kib": 40368,
+      "archive": "83e8db105eca518fe70a659c3f4bcb683b3c4b9e2e8bdb63bdae22b5991adee8",
+      "same": true
+    },
+    "tiny.bmp": {
+      "auto": {
+        "prior_bytes": 17985,
+        "selected_bytes": 17985,
+        "cpu_ns": 1000138,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.0021298340000006633,
+      "wall": 0.002129529995727353,
+      "peak_kib": 40368,
+      "archive": "881b6a0aa5104a6f91c5b50a9ec4a8d3deb3c17c78a9949946d448c5f24565e3",
+      "same": true
+    },
+    "xfce-blue.jpg": {
+      "auto": {
+        "prior_bytes": 172118,
+        "selected_bytes": 172118,
+        "cpu_ns": 2966540,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.009441203999999814,
+      "wall": 0.0094396969943773,
+      "peak_kib": 40368,
+      "archive": "f19661abfd375f5dae54bca05f43ab4dc1b789c48dc90a2eae58bac2e00ab339",
+      "same": true
+    }
+  },
+  "trial": {
+    "1593K3B.jpg": {
+      "auto": {
+        "prior_bytes": 63012,
+        "selected_bytes": 63012,
+        "cpu_ns": 2580642,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.008717825000000179,
+      "wall": 0.008717955999600235,
+      "peak_kib": 37168,
+      "archive": "be60cf160863be40308480cc53d93d38528ffebac87eaf3c0b17c5d045a8a7fc",
+      "same": true
+    },
+    "Calgary": {
+      "auto": {
+        "prior_bytes": 622288,
+        "selected_bytes": 622288,
+        "cpu_ns": 291544132,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.33450977299999995,
+      "wall": 0.3377335600016522,
+      "peak_kib": 30640,
+      "archive": "93fea64496504964fa600efbe660eb83f4b91acac330c6d9f6e1baf400232b69",
+      "same": true
+    },
+    "Canterbury": {
+      "auto": {
+        "prior_bytes": 328858,
+        "selected_bytes": 328858,
+        "cpu_ns": 80560681,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.10792075400000001,
+      "wall": 0.10823860699747456,
+      "peak_kib": 36784,
+      "archive": "60b7f2559cd56179dfe9eb1228b3cda75974ce33799403cd8ecaf1fa1ffaa80e",
+      "same": true
+    },
+    "beamer2thesis.jpg": {
+      "auto": {
+        "prior_bytes": 16362,
+        "selected_bytes": 16362,
+        "cpu_ns": 38709770,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.044615249000000023,
+      "wall": 0.04461452700343216,
+      "peak_kib": 37168,
+      "archive": "3211a7ae481f8946955fc21dfff6d8c8e40c29509676b9ce04f3edc0873450d6",
+      "same": true
+    },
+    "chart.bmp": {
+      "auto": {
+        "prior_bytes": 18798,
+        "selected_bytes": 18798,
+        "cpu_ns": 36214075,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.04375083999999996,
+      "wall": 0.044096508994698524,
+      "peak_kib": 37168,
+      "archive": "55d0168d34f7dc0f00f25d7cd004b6df0ea5b0d398b11c47de4fafb5f4b9b7be",
+      "same": true
+    },
+    "chart1.bmp": {
+      "auto": {
+        "prior_bytes": 3328,
+        "selected_bytes": 3328,
+        "cpu_ns": 63964352,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.06491771000000002,
+      "wall": 0.06491696299781324,
+      "peak_kib": 37168,
+      "archive": "8738390699ae6420468d1bfe8b400ba7b53d02ba3f9a9fe6c7e35e36d7a94505",
+      "same": true
+    },
+    "china.jpg": {
+      "auto": {
+        "prior_bytes": 168496,
+        "selected_bytes": 168496,
+        "cpu_ns": 59559459,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.06402735300000018,
+      "wall": 0.06489303800481139,
+      "peak_kib": 37168,
+      "archive": "7a3340da2bb6f5ea1eb49356627614ad36ed8688550e11b78e8a188b353f2ab1",
+      "same": true
+    },
+    "d12.jpg": {
+      "auto": {
+        "prior_bytes": 19279,
+        "selected_bytes": 19279,
+        "cpu_ns": 31770272,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.035312412000000126,
+      "wall": 0.035312765001435764,
+      "peak_kib": 37168,
+      "archive": "99e4b9ab82f22f4e3a5bb8e73079e1906cbfdd36e2f1846ea4d8be2120de442f",
+      "same": true
+    },
+    "flower.jpg": {
+      "auto": {
+        "prior_bytes": 116090,
+        "selected_bytes": 116090,
+        "cpu_ns": 57924658,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.06305808400000013,
+      "wall": 0.06305729199812049,
+      "peak_kib": 37168,
+      "archive": "474b1d07771a5c133d3a6fa2b9ff7b8f6a8e2452ca836c44949e33b18e600a5c",
+      "same": true
+    },
+    "grace_hopper.jpg": {
+      "auto": {
+        "prior_bytes": 52914,
+        "selected_bytes": 52914,
+        "cpu_ns": 660447,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.0038456149999999134,
+      "wall": 0.0038448740015155636,
+      "peak_kib": 37168,
+      "archive": "72b120f74d2a19ed9f23cc6e5f766122e5a4dd72d9178e26415a5be625bccab9",
+      "same": true
+    },
+    "impexp.bmp": {
+      "auto": {
+        "prior_bytes": 53213,
+        "selected_bytes": 53213,
+        "cpu_ns": 36240620,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.046535844000000104,
+      "wall": 0.04655310400266899,
+      "peak_kib": 38320,
+      "archive": "8498800832aa9f612def6aa5df8209ac1030cd81181e9fe0f2898db260f47000",
+      "same": true
+    },
+    "logo1.bmp": {
+      "auto": {
+        "prior_bytes": 5014,
+        "selected_bytes": 5014,
+        "cpu_ns": 37607713,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.044435577000000226,
+      "wall": 0.04631426400010241,
+      "peak_kib": 38448,
+      "archive": "b2c1219e2a607bdc2640c39b973de8cc1967a12b9cc6d147d7cf0b732e82de06",
+      "same": true
+    },
+    "logopolito.jpg": {
+      "auto": {
+        "prior_bytes": 210468,
+        "selected_bytes": 210468,
+        "cpu_ns": 56332226,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.0646523349999999,
+      "wall": 0.06472469999425812,
+      "peak_kib": 39088,
+      "archive": "33d68189d18fd4b383340690a0175e1e72b33c02993bdb3a78a878d5a1446320",
+      "same": true
+    },
+    "nut.bmp": {
+      "auto": {
+        "prior_bytes": 64150,
+        "selected_bytes": 64150,
+        "cpu_ns": 44719622,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.05392137400000019,
+      "wall": 0.05424829099501949,
+      "peak_kib": 39344,
+      "archive": "e02f582e9b7e878ad4a62040d13beb7c9638ba0007f51742dbf94ae902ab1347",
+      "same": true
+    },
+    "padded.bmp": {
+      "auto": {
+        "prior_bytes": 348,
+        "selected_bytes": 348,
+        "cpu_ns": 52919750,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.06560135000000011,
+      "wall": 0.06560135600011563,
+      "peak_kib": 39472,
+      "archive": "c212f9aa1574ed325772a9228194b60275d527a62972d704442bdb3cf1dce176",
+      "same": true
+    },
+    "palette.bmp": {
+      "auto": {
+        "prior_bytes": 7147,
+        "selected_bytes": 7147,
+        "cpu_ns": 40125385,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.04384444300000023,
+      "wall": 0.045677836998947896,
+      "peak_kib": 39472,
+      "archive": "33599436dcf6b6fcf37c35ba77560f6868cea4106bb6aea0d30f22cc612dcc1d",
+      "same": true
+    },
+    "salome_interface04.jpg": {
+      "auto": {
+        "prior_bytes": 108658,
+        "selected_bytes": 108658,
+        "cpu_ns": 59645477,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.0633510639999999,
+      "wall": 0.06338754400348989,
+      "peak_kib": 39728,
+      "archive": "cb8a4ea18fe4e0dcb8922fc54774a27a4c0f3378ac93610a031505a45b3f9531",
+      "same": true
+    },
+    "slide.bmp": {
+      "auto": {
+        "prior_bytes": 3358,
+        "selected_bytes": 3358,
+        "cpu_ns": 60493334,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.06374370800000007,
+      "wall": 0.06561834100284614,
+      "peak_kib": 39856,
+      "archive": "ff6e762a32aa2e3d1bd8029a289db8ed05f670536d71a919b75872e37cd2c653",
+      "same": true
+    },
+    "texture.bmp": {
+      "auto": {
+        "prior_bytes": 79976,
+        "selected_bytes": 79976,
+        "cpu_ns": 7595397,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.03746194000000003,
+      "wall": 0.03746158300054958,
+      "peak_kib": 40240,
+      "archive": "d63bce3558e40cef6009570206a3f8597c25852d207c4d73774e99a64b30b275",
+      "same": true
+    },
+    "texture.jpg": {
+      "auto": {
+        "prior_bytes": 18823,
+        "selected_bytes": 18823,
+        "cpu_ns": 22869732,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.026564197000000345,
+      "wall": 0.026563883002381772,
+      "peak_kib": 40368,
+      "archive": "7321c18a6f5bf2f74e34030f5bb963dbdcdb87958c1de6babdd40972a10647d0",
+      "same": true
+    },
+    "texture1.bmp": {
+      "auto": {
+        "prior_bytes": 22882,
+        "selected_bytes": 22882,
+        "cpu_ns": 642504,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.0015366930000002554,
+      "wall": 0.0015205939998850226,
+      "peak_kib": 40368,
+      "archive": "4594731173b5806ff77e7e8b2b68a57d948349420417fc97afdc369101966b5e",
+      "same": true
+    },
+    "texture1.jpg": {
+      "auto": {
+        "prior_bytes": 3824,
+        "selected_bytes": 3824,
+        "cpu_ns": 27227433,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.02827975299999963,
+      "wall": 0.02827938099653693,
+      "peak_kib": 40368,
+      "archive": "40a72a74a2fb229544f4da9f6ec9898974cdd721fdc6046a8338764664258d46",
+      "same": true
+    },
+    "texture2.jpg": {
+      "auto": {
+        "prior_bytes": 4183,
+        "selected_bytes": 4183,
+        "cpu_ns": 42307008,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198
+      },
+      "cpu": 0.0550626189999992,
+      "wall": 0.055064039006538223,
+      "peak_kib": 40368,
+      "archive": "c38fc4cc775e7a5324e4915ee6173dce00a28d36f7e53a7cf3186325940ea7fb",
+      "same": true
+    },
+    "texture3.bmp": {
+      "auto": {
+        "prior_bytes": 12999,
+        "selected_bytes": 12999,
+        "cpu_ns": 7311074,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.008519351000000341,
+      "wall": 0.008519353003066499,
+      "peak_kib": 40368,
+      "archive": "f9a9461662b52d13639d58683f2391ca300fc4e740c3ba81fcf6b31162be58b8",
+      "same": true
+    },
+    "texture3.jpg": {
+      "auto": {
+        "prior_bytes": 2878,
+        "selected_bytes": 2878,
+        "cpu_ns": 43427547,
+        "attempts": {
+          "splice": 1,
+          "transform": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {},
+        "evaluated": 198
+      },
+      "cpu": 0.049060890999999884,
+      "wall": 0.04906026199751068,
+      "peak_kib": 40368,
+      "archive": "83e8db105eca518fe70a659c3f4bcb683b3c4b9e2e8bdb63bdae22b5991adee8",
+      "same": true
+    },
+    "tiny.bmp": {
+      "auto": {
+        "prior_bytes": 17985,
+        "selected_bytes": 17985,
+        "cpu_ns": 7933568,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.012697685000000014,
+      "wall": 0.012698393999016844,
+      "peak_kib": 40368,
+      "archive": "881b6a0aa5104a6f91c5b50a9ec4a8d3deb3c17c78a9949946d448c5f24565e3",
+      "same": true
+    },
+    "xfce-blue.jpg": {
+      "auto": {
+        "prior_bytes": 153679,
+        "selected_bytes": 153679,
+        "cpu_ns": 23881240,
+        "attempts": {
+          "splice": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "no_transform_signal_or_room": 1
+        },
+        "evaluated": 0
+      },
+      "cpu": 0.026152979999999992,
+      "wall": 0.026153143000556156,
+      "peak_kib": 40368,
+      "archive": "49687c1e1a189d4287c97f228b7ea908c09bd5c00e009110a5480a2bb0bf6348",
+      "same": true
+    }
+  }
+}

@@ -192,6 +192,11 @@ Use `--global-tree` or `--feedback` to compare [whole-file Joint 2 and adaptive 
 
 Standard compression tries OCM1 and [OCX1](proofs/GENERAL_EXPERTS.md) together for each nonconstant chunk of at least 4,096 bytes. The encoder compares complete packets against the ordinary Joint 2 result and the literal fallback. At 32 KiB and above, [JX01](proofs/JOINT_GENERAL.md) also searches reversible representations and predictors by region. The [adaptive search](proofs/ADAPTIVE_GENERAL.md) refines image boundaries, screens predictors, and tests a move-to-front word dictionary. The [weight search](proofs/GENERAL_WEIGHTS.md) prices ten causal weight recipes against OCX1 on ordinary groups of at least 32 KiB. General also [searches weight programs](proofs/WEIGHT_DISCOVERY.md) and prices two finalists including their descriptors. The [arithmetic optimizer](proofs/ARITHMETIC_FIT.md) adds residual-guided calibration and sensitivity-based model pricing. [Mode 17](proofs/DECODED_GRADIENT.md) learns six tables from decoded bits and uses derivatives to tune their update rates. Route 7 and prediction modes 5–17 require an updated reader. This adds substantial CPU time. Use `--no-joint` to retain OCX1 without this search, `--no-experts` for OCM1 compatibility or `--general-only` to disable all online candidates. Rebuild with `bash core/build.sh` before decoding new archives.
 
+[Progressive JPEG and screen prediction](proofs/IMAGE_REFINEMENT.md) extends
+the default image search with progressive scans, reversible palette ranks
+and pixel copies for CAD and other graphics. Rebuild both native helpers
+to decode JX01 modes 28–30.
+
 The [image competition](proofs/IMAGE_MODELS.md) adds JX01 modes 17–27.
 General can use causal patch matches for one-bit regions, spatial and color
 models for BMPs, and coefficient contexts for baseline JPEGs. Each new

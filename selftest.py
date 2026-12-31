@@ -41,6 +41,7 @@ print("PASS • six round trips, archive verification, overwrite and corruption 
 
 if not (root/"core/slim").exists():
     subprocess.run([sys.executable, "-m", "unittest", "-v", "test_template", "test_bank", "test_outcomes",
+                    "test_image_models", "test_image_refinement",
                     "optimization.test_segments", "optimization.test_reconstruction",
                     "optimization.test_bitpack", "optimization.test_frontier", "optimization.test_targets",
                     "optimization.test_sets", "optimization.test_insufficiency",
