@@ -187,6 +187,14 @@ python3 research/shortest_x86/frontier_cli.py rowbank audit
 python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
 
 (
+  cd research/shortest_x86/champions
+  lean -DwarningAsError=true -o "$build/Champions.olean" Champions.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
+)
+python3 -m unittest research.shortest_x86.champions.test_universe
+python3 -m research.shortest_x86.champions.audit
+
+(
   cd research/shortest_x86/sharing
   lean -DwarningAsError=true -o "$build/Experts.olean" Experts.lean
   LEAN_PATH="$build" lean -DwarningAsError=true ExpertLedger.lean

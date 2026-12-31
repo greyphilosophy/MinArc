@@ -1,0 +1,640 @@
+{
+  "setup": {
+    "wall": 72.87506728599692,
+    "parent": 6.8579637490000005,
+    "child_user": 60.711544,
+    "child_system": 4.6539909999999995
+  },
+  "rows": [
+    {
+      "schedule": "annealed",
+      "index": 0,
+      "cost": {
+        "wall": 12.686568914999953,
+        "parent": 0.15768186500000003,
+        "child_user": 10.398969,
+        "child_system": 2.171314
+      },
+      "packed": 13247,
+      "total": 571253,
+      "main": 496323,
+      "geo": 42581,
+      "sha": "f0cdf0e3df0769500c5c45d0737335efa5009b0088e84b61ba1c5ed5ece2bc73",
+      "transpose": true
+    },
+    {
+      "schedule": "annealed",
+      "index": 0,
+      "cost": {
+        "wall": 9.353851357998792,
+        "parent": 0.08617033600000001,
+        "child_user": 7.951423,
+        "child_system": 1.3187539999999998
+      },
+      "packed": 13251,
+      "total": 571245,
+      "main": 496311,
+      "geo": 42581,
+      "sha": "bde5fb3a9aa5e18f0bb8697e322543e982d90065e9dbbfe866109d8eac011824",
+      "transpose": false
+    },
+    {
+      "schedule": "annealed",
+      "index": 0,
+      "cost": {
+        "wall": 6.889712263997353,
+        "parent": 0.11059539799999996,
+        "child_user": 5.987555,
+        "child_system": 0.8490149999999996
+      },
+      "packed": 13236,
+      "total": 571230,
+      "main": 496311,
+      "geo": 42581,
+      "sha": "b28f2b71e5eac64f3e3f952445975c7f3a698871a1aac0ca5d826852c1fbb998",
+      "transpose": true
+    },
+    {
+      "schedule": "annealed",
+      "index": 1,
+      "cost": {
+        "wall": 12.233100691999425,
+        "parent": 0.12218694599999991,
+        "child_user": 10.330202999999997,
+        "child_system": 1.7811430000000001
+      },
+      "packed": 13242,
+      "total": 571199,
+      "main": 496323,
+      "geo": 42532,
+      "sha": "feba16d24913d02cce52b2589ce82f1786b43a9e9d3dd49545ca687cff847ecd",
+      "transpose": true
+    },
+    {
+      "schedule": "annealed",
+      "index": 1,
+      "cost": {
+        "wall": 15.166005216997291,
+        "parent": 0.22539975499999998,
+        "child_user": 12.969379000000004,
+        "child_system": 2.056832000000001
+      },
+      "packed": 13274,
+      "total": 571219,
+      "main": 496311,
+      "geo": 42532,
+      "sha": "b202582d487242913b4ef5ab18829a09ca49b2ff9a81a2f7f944061d6741d10b",
+      "transpose": false
+    },
+    {
+      "schedule": "annealed",
+      "index": 1,
+      "cost": {
+        "wall": 13.49739827799931,
+        "parent": 0.19138730799999992,
+        "child_user": 11.607160999999998,
+        "child_system": 1.660900999999999
+      },
+      "packed": 13269,
+      "total": 571214,
+      "main": 496311,
+      "geo": 42532,
+      "sha": "a1946ba7044b58bfc57582238c716b385496816cfeae5b7e5a33c90a66ea62e4",
+      "transpose": true
+    },
+    {
+      "schedule": "annealed",
+      "index": 2,
+      "cost": {
+        "wall": 7.5454292180002085,
+        "parent": 0.13838580100000009,
+        "child_user": 6.588848000000006,
+        "child_system": 0.8470500000000012
+      },
+      "packed": 13268,
+      "total": 571214,
+      "main": 496323,
+      "geo": 42521,
+      "sha": "3044e3671363fb4bb6f5400760a35ef291342fff8e07e17e329ec5fc16793b9e",
+      "transpose": true
+    },
+    {
+      "schedule": "annealed",
+      "index": 2,
+      "cost": {
+        "wall": 9.200226330998703,
+        "parent": 0.11616564499999993,
+        "child_user": 7.740945999999994,
+        "child_system": 1.3546609999999983
+      },
+      "packed": 13299,
+      "total": 571233,
+      "main": 496311,
+      "geo": 42521,
+      "sha": "3cc2bfca71363d4250124f81cf5f2698a62043279920a0752fe9fabf02f8b31a",
+      "transpose": false
+    },
+    {
+      "schedule": "annealed",
+      "index": 2,
+      "cost": {
+        "wall": 12.782505821000086,
+        "parent": 0.145565862,
+        "child_user": 11.337109999999996,
+        "child_system": 1.3752310000000012
+      },
+      "packed": 13294,
+      "total": 571228,
+      "main": 496311,
+      "geo": 42521,
+      "sha": "732580548e17f11483fbb9df487173e9f7caad0a55efdbc294cab99b2ab453f6",
+      "transpose": true
+    },
+    {
+      "schedule": "annealed",
+      "index": 3,
+      "cost": {
+        "wall": 6.7085053700066055,
+        "parent": 0.180997485,
+        "child_user": 5.448826000000011,
+        "child_system": 1.2082509999999989
+      },
+      "packed": 13285,
+      "total": 571202,
+      "main": 496323,
+      "geo": 42492,
+      "sha": "3772c651edfbca84708eafa40d24b0552e93cce54f783bb89a447641211d9f4b",
+      "transpose": true
+    },
+    {
+      "schedule": "annealed",
+      "index": 3,
+      "cost": {
+        "wall": 8.81466004599497,
+        "parent": 0.17491025700000007,
+        "child_user": 7.5049259999999975,
+        "child_system": 1.2457090000000015
+      },
+      "packed": 13308,
+      "total": 571213,
+      "main": 496311,
+      "geo": 42492,
+      "sha": "c823760a2698c4a08c0fac0ce8d63562a4ee1696916f58ef0aa16a4f41666c67",
+      "transpose": false
+    },
+    {
+      "schedule": "annealed",
+      "index": 3,
+      "cost": {
+        "wall": 13.115564018997247,
+        "parent": 0.14078476800000006,
+        "child_user": 11.437248999999994,
+        "child_system": 1.579330999999998
+      },
+      "packed": 13306,
+      "total": 571211,
+      "main": 496311,
+      "geo": 42492,
+      "sha": "b64ae964221ae5d1829683f2407f30e8a2a1d3bbbc816a719ab3de20c5da5fcb",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 0,
+      "cost": {
+        "wall": 11.397658435002086,
+        "parent": 0.22356765000000012,
+        "child_user": 10.006787000000003,
+        "child_system": 1.2257570000000015
+      },
+      "packed": 13245,
+      "total": 571192,
+      "main": 496323,
+      "geo": 42522,
+      "sha": "483a792abdf72fd3b1151232a5ba090da9166cc609c44abe95e8cec5768c0a49",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 0,
+      "cost": {
+        "wall": 7.963059354995494,
+        "parent": 0.22260075400000012,
+        "child_user": 6.707206999999997,
+        "child_system": 1.1098579999999991
+      },
+      "packed": 13275,
+      "total": 571210,
+      "main": 496311,
+      "geo": 42522,
+      "sha": "cb4c7bd9f6bbc22df33661e4afe25fd46738eb5c8ae7dd4319bde185d8f02d16",
+      "transpose": false
+    },
+    {
+      "schedule": "compact",
+      "index": 0,
+      "cost": {
+        "wall": 9.775067982998735,
+        "parent": 0.1853975130000003,
+        "child_user": 8.640301000000008,
+        "child_system": 1.0010730000000017
+      },
+      "packed": 13272,
+      "total": 571207,
+      "main": 496311,
+      "geo": 42522,
+      "sha": "9df5b0543a2f8ea151dbdcd71a18a45215e72682a58ba289f6289425ed27b3aa",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 1,
+      "cost": {
+        "wall": 3.8336741590028396,
+        "parent": 0.21856178300000018,
+        "child_user": 2.911833999999999,
+        "child_system": 0.7571109999999983
+      },
+      "packed": 13261,
+      "total": 571179,
+      "main": 496323,
+      "geo": 42493,
+      "sha": "c92f4aeeb4c19c06f59bc779d9bdd502d4a3642615d50d0691e14f5918bd63a4",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 1,
+      "cost": {
+        "wall": 9.104765591000614,
+        "parent": 0.15540093899999974,
+        "child_user": 7.793420999999995,
+        "child_system": 1.2117129999999996
+      },
+      "packed": 13285,
+      "total": 571191,
+      "main": 496311,
+      "geo": 42493,
+      "sha": "b0f8a216eb15779fb20962b50fd7288ba33d9be1a548af8ab1344857c5d6e3a2",
+      "transpose": false
+    },
+    {
+      "schedule": "compact",
+      "index": 1,
+      "cost": {
+        "wall": 9.066795662001823,
+        "parent": 0.17933941900000017,
+        "child_user": 7.728838999999994,
+        "child_system": 1.209151000000002
+      },
+      "packed": 13284,
+      "total": 571190,
+      "main": 496311,
+      "geo": 42493,
+      "sha": "aa9e79e984d3a9a7096a8e0d7540f591f78590f711850d38f57de9a7fe003072",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 2,
+      "cost": {
+        "wall": 7.898710220004432,
+        "parent": 0.16666793200000019,
+        "child_user": 6.866137000000009,
+        "child_system": 0.8526569999999971
+      },
+      "packed": 13263,
+      "total": 571178,
+      "main": 496323,
+      "geo": 42490,
+      "sha": "425acd804be92690c1b635e1bf080fb16bbc20e6e8e847f7a93355fa3f59938e",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 2,
+      "cost": {
+        "wall": 16.842309548999765,
+        "parent": 0.26749018300000005,
+        "child_user": 15.043561000000011,
+        "child_system": 1.689192000000002
+      },
+      "packed": 13283,
+      "total": 571186,
+      "main": 496311,
+      "geo": 42490,
+      "sha": "cb2c161087ea2969d2db9f941141a3065e7b24bf7921439ea005bf370caa9e7b",
+      "transpose": false
+    },
+    {
+      "schedule": "compact",
+      "index": 2,
+      "cost": {
+        "wall": 8.591086660002475,
+        "parent": 0.21820998199999986,
+        "child_user": 7.331536,
+        "child_system": 1.133965
+      },
+      "packed": 13283,
+      "total": 571186,
+      "main": 496311,
+      "geo": 42490,
+      "sha": "6a27f626982a63eea6aa82d7f0efce6824c93d00475c2036115953816ef13b3f",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 3,
+      "cost": {
+        "wall": 9.393821609999577,
+        "parent": 0.1921064620000008,
+        "child_user": 8.369607000000002,
+        "child_system": 0.9141039999999983
+      },
+      "packed": 13249,
+      "total": 571193,
+      "main": 496323,
+      "geo": 42519,
+      "sha": "355e5db76588a00a2982a64e5f45eac6cb77d5df2ea183d8ee40e39c3da269dd",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 3,
+      "cost": {
+        "wall": 10.967377868997573,
+        "parent": 0.22824494400000006,
+        "child_user": 9.202473999999995,
+        "child_system": 1.5123880000000014
+      },
+      "packed": 13270,
+      "total": 571202,
+      "main": 496311,
+      "geo": 42519,
+      "sha": "818015d990eda42b448eb793b50d4858513a1a58dd496ead3a79baf7a7645929",
+      "transpose": false
+    },
+    {
+      "schedule": "compact",
+      "index": 3,
+      "cost": {
+        "wall": 15.221286214000429,
+        "parent": 0.19935763600000023,
+        "child_user": 12.990758,
+        "child_system": 2.031274
+      },
+      "packed": 13267,
+      "total": 571199,
+      "main": 496311,
+      "geo": 42519,
+      "sha": "b517fcaa71957611f1337216f0d6b1ed3d6c8951cf6546cbdfbd430186abdd6b",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 4,
+      "cost": {
+        "wall": 8.977122564996534,
+        "parent": 0.14801926799999965,
+        "child_user": 7.575277999999997,
+        "child_system": 1.2286840000000012
+      },
+      "packed": 13262,
+      "total": 571198,
+      "main": 496323,
+      "geo": 42511,
+      "sha": "2c997d0c41dcc608dc079048026c4b3b40d817a51e081dcc38ad5d45be5e3dd7",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 4,
+      "cost": {
+        "wall": 9.509116787005041,
+        "parent": 0.3451190949999994,
+        "child_user": 7.251609000000002,
+        "child_system": 2.013584999999999
+      },
+      "packed": 13282,
+      "total": 571206,
+      "main": 496311,
+      "geo": 42511,
+      "sha": "c4f38a0f2b0bea4ff2785956a37281adb5b1e7b58c1507b1755cb2a620a0b10b",
+      "transpose": false
+    },
+    {
+      "schedule": "compact",
+      "index": 4,
+      "cost": {
+        "wall": 10.589789158999338,
+        "parent": 0.27720127599999955,
+        "child_user": 8.609707999999983,
+        "child_system": 1.748350000000002
+      },
+      "packed": 13279,
+      "total": 571203,
+      "main": 496311,
+      "geo": 42511,
+      "sha": "4d1c73ee2ba0db2c250fc747e1ed61a20fa315ec4187dd2720d1bc8cabf84f81",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 5,
+      "cost": {
+        "wall": 10.048839836003026,
+        "parent": 0.546305265,
+        "child_user": 7.980889000000019,
+        "child_system": 1.6715119999999999
+      },
+      "packed": 13263,
+      "total": 571196,
+      "main": 496323,
+      "geo": 42508,
+      "sha": "6c4e5684190114e66b5dcf10dabc6b0416f12255261da548d3f76a6d99339443",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 5,
+      "cost": {
+        "wall": 13.709845790996042,
+        "parent": 0.34590721399999946,
+        "child_user": 10.683572999999996,
+        "child_system": 2.7041660000000007
+      },
+      "packed": 13283,
+      "total": 571204,
+      "main": 496311,
+      "geo": 42508,
+      "sha": "ca9c287651484c1e104b1c4c7512c20b4c783e9fd616c33180c27f524cffe4d8",
+      "transpose": false
+    },
+    {
+      "schedule": "compact",
+      "index": 5,
+      "cost": {
+        "wall": 13.204335336005897,
+        "parent": 0.29123689399999986,
+        "child_user": 10.662581000000017,
+        "child_system": 2.244232999999994
+      },
+      "packed": 13282,
+      "total": 571203,
+      "main": 496311,
+      "geo": 42508,
+      "sha": "f49a552cad4736346a9eaf9c8a5d870f2f575d17c5189e739672d4874017b9d0",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 6,
+      "cost": {
+        "wall": 11.427526845000102,
+        "parent": 0.2320549509999994,
+        "child_user": 9.835679999999968,
+        "child_system": 1.3842350000000039
+      },
+      "packed": 13246,
+      "total": 571192,
+      "main": 496323,
+      "geo": 42521,
+      "sha": "42bd8d93516806c92409d03945afd28cb953266c0570645a27d91aa8c94aaace",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 6,
+      "cost": {
+        "wall": 15.867852536997816,
+        "parent": 0.21560688799999994,
+        "child_user": 12.240046000000007,
+        "child_system": 3.388224000000001
+      },
+      "packed": 13279,
+      "total": 571213,
+      "main": 496311,
+      "geo": 42521,
+      "sha": "7f6dcec4c580e0a2ca246a37854444800ded17ced20a7e230da961780cfdc8a3",
+      "transpose": false
+    },
+    {
+      "schedule": "compact",
+      "index": 6,
+      "cost": {
+        "wall": 11.15376665799704,
+        "parent": 0.28674099399999964,
+        "child_user": 9.099212000000023,
+        "child_system": 1.8267260000000007
+      },
+      "packed": 13275,
+      "total": 571209,
+      "main": 496311,
+      "geo": 42521,
+      "sha": "009f9225697663fbedda67dad49c095e872fa8ceacbb399a6e6e826f415120b4",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 7,
+      "cost": {
+        "wall": 18.40236867799831,
+        "parent": 0.646827913000001,
+        "child_user": 14.5659,
+        "child_system": 3.3213389999999947
+      },
+      "packed": 13254,
+      "total": 571172,
+      "main": 496323,
+      "geo": 42493,
+      "sha": "a8c956bf8e8621392a88bf82918962b8a0d8e7ce6032d5893e048aaa1cf948b5",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 7,
+      "cost": {
+        "wall": 18.65723661299853,
+        "parent": 0.9344176509999986,
+        "child_user": 14.476545999999985,
+        "child_system": 3.9173000000000044
+      },
+      "packed": 13279,
+      "total": 571185,
+      "main": 496311,
+      "geo": 42493,
+      "sha": "61652495e395c7a55f58b329f0c16a1fae31b101f62ee9dba42863b878ef011d",
+      "transpose": false
+    },
+    {
+      "schedule": "compact",
+      "index": 7,
+      "cost": {
+        "wall": 12.397006715000316,
+        "parent": 0.7656571450000005,
+        "child_user": 9.716560000000015,
+        "child_system": 2.2637749999999954
+      },
+      "packed": 13276,
+      "total": 571182,
+      "main": 496311,
+      "geo": 42493,
+      "sha": "1e3cfd6c76ba2d4281269bb8a88511f76eacf25bf992dd9df05708a1965595a4",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 8,
+      "cost": {
+        "wall": 9.60737722900376,
+        "parent": 0.2800937300000008,
+        "child_user": 7.908913999999982,
+        "child_system": 1.5196750000000065
+      },
+      "packed": 13258,
+      "total": 571176,
+      "main": 496323,
+      "geo": 42493,
+      "sha": "f12c395d0c6491d79a643eae6396cf4b2b27789e6f439244f62a1e2d9f321999",
+      "transpose": true
+    },
+    {
+      "schedule": "compact",
+      "index": 8,
+      "cost": {
+        "wall": 19.393204929001513,
+        "parent": 0.7113460019999991,
+        "child_user": 16.30451099999999,
+        "child_system": 2.476824999999998
+      },
+      "packed": 13283,
+      "total": 571189,
+      "main": 496311,
+      "geo": 42493,
+      "sha": "f2cf7e8b9b81303446d366d35db25dbeb60db69dcf7d90ba176793c811424b1f",
+      "transpose": false
+    },
+    {
+      "schedule": "compact",
+      "index": 8,
+      "cost": {
+        "wall": 21.745466070002294,
+        "parent": 0.691114154000001,
+        "child_user": 16.912140000000022,
+        "child_system": 4.454770999999994
+      },
+      "packed": 13281,
+      "total": 571187,
+      "main": 496311,
+      "geo": 42493,
+      "sha": "7689182379f7344c694fef6ac5d49776271bf239f0cb3975f84da3906db005b1",
+      "transpose": true
+    }
+  ],
+  "cost": {
+    "wall": 453.2014473119998,
+    "parent": 11.417630569,
+    "child_user": 376.718204,
+    "child_system": 68.259835
+  }
+}
