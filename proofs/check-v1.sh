@@ -107,6 +107,11 @@ lean -DwarningAsError=true proofs/MixerTests.lean
 lean -DwarningAsError=true -o "$build/proofs/SFX.olean" proofs/SFX.lean
 lean -DwarningAsError=true proofs/SFXTests.lean
 lean -DwarningAsError=true proofs/Structured.lean
+(
+  cd research/shortest_x86/classes
+  lean -DwarningAsError=true TransformClasses.lean
+  python3 -m unittest test_classes
+)
 lean -DwarningAsError=true proofs/Causal.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
 lean -DwarningAsError=true proofs/DecodedGradient.lean
