@@ -1,0 +1,266 @@
+{
+  "Calgary": {
+    "default_winner": "online",
+    "split_winner": "chunks",
+    "joint_one_mib": {
+      "edition": "General",
+      "operation": "compress",
+      "format": "MNA1",
+      "input_bytes": 3141622,
+      "output_bytes": 840347,
+      "output_sha256": "6613306404bc4202af1e0e98cd67b558526cb8e9d5d7c65cbf2ce65ee20425a5",
+      "wall_s": 312.3136,
+      "cpu_s": 293.9251,
+      "peak_process_KiB": 274176
+    },
+    "joint_one_mib_check": {
+      "edition": "General",
+      "operation": "decompress",
+      "format": "MNA1",
+      "input_bytes": 840347,
+      "output_bytes": 3141622,
+      "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "wall_s": 57.2893,
+      "cpu_s": 57.4995,
+      "peak_process_KiB": 273280
+    },
+    "input_bytes": 3141622,
+    "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "offers": {
+      "base": {
+        "total": 811415,
+        "archive_sha256": "608ce081eff2ad8b14a169a686bbc00e6aa379c8724564027c8872cad1268067",
+        "decode_child_cpu_s": 105.27046,
+        "exact": true,
+        "tree": 129606,
+        "framing": 137,
+        "payload": 681672
+      },
+      "proposal": {
+        "total": 805681,
+        "archive_sha256": "2676504ab1701af5e796aadab4996f4d9eec0fd4904199dce77bc542f721178d",
+        "decode_child_cpu_s": 32.65831,
+        "exact": true,
+        "tree": 122767,
+        "framing": 137,
+        "payload": 682777
+      },
+      "selected": {
+        "total": 803440,
+        "archive_sha256": "c1e9d7a8af37c11fbbdc7b884ba19fbd0e10d1deada7d3f3effb6358fee6c937",
+        "decode_child_cpu_s": 28.10967,
+        "exact": true,
+        "tree": 122028,
+        "framing": 137,
+        "payload": 681275
+      },
+      "online": {
+        "total": 654357,
+        "archive_sha256": "25bb4c860414ebe22b026de238b350509115de877dbb41717b95983dbdb0a42c",
+        "decode_child_cpu_s": 86.1709,
+        "exact": true
+      }
+    },
+    "one_mib": {
+      "edition": "General",
+      "operation": "compress",
+      "format": "MNA1",
+      "input_bytes": 3141622,
+      "output_bytes": 669375,
+      "output_sha256": "10892942ad75a9e6f3cee17f0e5a15b5b99dd1112d64be1ffa831b13ef8f087e",
+      "wall_s": 165.8776,
+      "cpu_s": 165.6286,
+      "peak_process_KiB": 274304
+    },
+    "one_mib_check": {
+      "edition": "General",
+      "operation": "decompress",
+      "format": "MNA1",
+      "input_bytes": 669375,
+      "output_bytes": 3141622,
+      "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "wall_s": 37.996,
+      "cpu_s": 37.9884,
+      "peak_process_KiB": 142208
+    },
+    "costs": {
+      "joint_cpu_s": 283.957737,
+      "ocm1_cpu_s": 139.248,
+      "feedback_child_cpu_s": 238.24343
+    },
+    "stages": [
+      {
+        "tool": "measure",
+        "cpu_s": 114.79921,
+        "wall_s": 116.75751
+      },
+      {
+        "tool": "charge",
+        "cpu_s": 13.49825,
+        "wall_s": 13.5505
+      },
+      {
+        "tool": "propose",
+        "cpu_s": 0.18089,
+        "wall_s": 0.18131
+      },
+      {
+        "tool": "charge",
+        "cpu_s": 12.34774,
+        "wall_s": 12.4039
+      },
+      {
+        "tool": "replay",
+        "cpu_s": 51.93062,
+        "wall_s": 52.08497
+      },
+      {
+        "tool": "select",
+        "cpu_s": 0.36798,
+        "wall_s": 0.39571
+      },
+      {
+        "tool": "charge",
+        "cpu_s": 9.65697,
+        "wall_s": 9.71651
+      },
+      {
+        "tool": "replay",
+        "cpu_s": 35.46177,
+        "wall_s": 35.50309
+      }
+    ]
+  },
+  "Canterbury": {
+    "default_winner": "online",
+    "split_winner": "chunks",
+    "joint_one_mib": {
+      "edition": "General",
+      "operation": "compress",
+      "format": "MNA1",
+      "input_bytes": 2810784,
+      "output_bytes": 449580,
+      "output_sha256": "a2dcf401c8cb3f7812231980d014fc6b680b7689f9cf0b439512fdb7db49c982",
+      "wall_s": 241.2338,
+      "cpu_s": 223.5748,
+      "peak_process_KiB": 274048
+    },
+    "joint_one_mib_check": {
+      "edition": "General",
+      "operation": "decompress",
+      "format": "MNA1",
+      "input_bytes": 449580,
+      "output_bytes": 2810784,
+      "output_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "wall_s": 64.5076,
+      "cpu_s": 64.3136,
+      "peak_process_KiB": 273152
+    },
+    "input_bytes": 2810784,
+    "sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+    "offers": {
+      "base": {
+        "total": 440016,
+        "archive_sha256": "545f981e1b9f9ace28c42e0827b8f88c15b98aa3034ddeaa2d9632eb556210a2",
+        "decode_child_cpu_s": 70.71862,
+        "exact": true,
+        "tree": 61479,
+        "framing": 137,
+        "payload": 378400
+      },
+      "proposal": {
+        "total": 437567,
+        "archive_sha256": "8ad05e36ef3284f047ced1598e18b4bc3149d205ad39f14550213c95b81950b7",
+        "decode_child_cpu_s": 54.8317,
+        "exact": true,
+        "tree": 56314,
+        "framing": 137,
+        "payload": 381116
+      },
+      "selected": {
+        "total": 435137,
+        "archive_sha256": "4f3d4d6fc83b9d5fbb8344b1452c23c0292714375c936cb42573fcf7743ebe3e",
+        "decode_child_cpu_s": 39.22739,
+        "exact": true,
+        "tree": 57126,
+        "framing": 137,
+        "payload": 377874
+      },
+      "online": {
+        "total": 362468,
+        "archive_sha256": "a71f33d73ad4a4c10373c2249be5b1e506ca72a65131b952f6aa091fc933f1fd",
+        "decode_child_cpu_s": 117.67799,
+        "exact": true
+      }
+    },
+    "one_mib": {
+      "edition": "General",
+      "operation": "compress",
+      "format": "MNA1",
+      "input_bytes": 2810784,
+      "output_bytes": 370204,
+      "output_sha256": "2783413ec7021ef51c8767bc7101046876d5c755020b9683b769933e27ce20ec",
+      "wall_s": 367.8499,
+      "cpu_s": 346.3448,
+      "peak_process_KiB": 274048
+    },
+    "one_mib_check": {
+      "edition": "General",
+      "operation": "decompress",
+      "format": "MNA1",
+      "input_bytes": 370204,
+      "output_bytes": 2810784,
+      "output_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "wall_s": 103.8327,
+      "cpu_s": 103.1477,
+      "peak_process_KiB": 142080
+    },
+    "costs": {
+      "joint_cpu_s": 205.241669,
+      "ocm1_cpu_s": 104.804,
+      "feedback_child_cpu_s": 212.50396
+    },
+    "stages": [
+      {
+        "tool": "measure",
+        "cpu_s": 84.2348,
+        "wall_s": 95.30645
+      },
+      {
+        "tool": "charge",
+        "cpu_s": 5.89576,
+        "wall_s": 5.90595
+      },
+      {
+        "tool": "propose",
+        "cpu_s": 0.06945,
+        "wall_s": 0.0742
+      },
+      {
+        "tool": "charge",
+        "cpu_s": 5.22167,
+        "wall_s": 5.27707
+      },
+      {
+        "tool": "replay",
+        "cpu_s": 57.6579,
+        "wall_s": 59.0118
+      },
+      {
+        "tool": "select",
+        "cpu_s": 0.24703,
+        "wall_s": 0.26553
+      },
+      {
+        "tool": "charge",
+        "cpu_s": 10.53746,
+        "wall_s": 10.5854
+      },
+      {
+        "tool": "replay",
+        "cpu_s": 48.63989,
+        "wall_s": 49.65581
+      }
+    ]
+  }
+}

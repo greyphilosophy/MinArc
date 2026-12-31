@@ -1,0 +1,196 @@
+{
+  "fresh": {
+    "certificate": {
+      "binding": {
+        "outer": "d5f48e1c4bd7cd9b4ceceacfe39361cf8d29ac174eec9f94e16808616f7b8902",
+        "inner": "631ff067fce97fb1e1fc47934a8b627b845fe403d60dffe50ccbb86dec128aba",
+        "interface": "files",
+        "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "manifest": "d43489f46927be191f12ca3259b04b4f4fd871e549d4f3abf2de734c2014fc54",
+        "context": "linux-x86_64/minarc-memfd/empty-env/empty-cwd/no-input/adequate-resources/v1",
+        "reference": "9fecfa6aeecf241ced596eadc1d0979f8929d57c5c68ff246e887b6af733a678",
+        "verifier": {
+          "compact.S": "8531b100d721f56a2f3da148b2000bb02d9e9cbba8206997e2e1728bc6a26958",
+          "handoff.c": "4e56fd4659a03f03e762e607817c70537ac7197159cbfc613d7f2805e58e6cf3",
+          "Carry.lean": "a3a272f3890c2ab937ac5f559c541623e557a9470668ed46b01532910acccea2",
+          "carry.py": "86e2c595f69ddf35bd5a4a1e8c182bb225d12af9f251548c756e7e63a5f3a3eb",
+          "boot.py": "25fe679f40d5a4eded9904a213f96098e5f17dd2a87badf44da30889d41cefb7"
+        }
+      },
+      "source": null,
+      "action": "conditional",
+      "outer_bytes": 568668,
+      "inner_bytes": 578044,
+      "handoff": "byte-identical",
+      "full_replay": false
+    },
+    "cache_hit": false,
+    "pin": "3dd2efaeb79a7b1791e5826bf4368d82a585733f7e19043b28102c20a85e1914",
+    "certificate_bytes": 1038,
+    "phases": {
+      "rebuild": {
+        "wall_s": 10.060537,
+        "cpu_s": 4.178353,
+        "peak_process_KiB": 34048
+      },
+      "handoff": {
+        "wall_s": 5.086283,
+        "cpu_s": 2.232968,
+        "peak_process_KiB": 34048
+      },
+      "lean": {
+        "wall_s": 7.898637,
+        "cpu_s": 4.376915,
+        "peak_process_KiB": 443760
+      }
+    },
+    "timing": {
+      "wall_s": 23.082231,
+      "cpu_s": 10.807449,
+      "peak_process_KiB": 443760
+    },
+    "charged": {
+      "loader": 1195,
+      "packed": 12429,
+      "streams": 555044,
+      "total": 568668
+    },
+    "end_to_end": {
+      "wall_s": 23.116002,
+      "cpu_s": 10.82387,
+      "peak_process_KiB": 443760
+    }
+  },
+  "cached": {
+    "certificate": {
+      "binding": {
+        "outer": "d5f48e1c4bd7cd9b4ceceacfe39361cf8d29ac174eec9f94e16808616f7b8902",
+        "inner": "631ff067fce97fb1e1fc47934a8b627b845fe403d60dffe50ccbb86dec128aba",
+        "interface": "files",
+        "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "manifest": "d43489f46927be191f12ca3259b04b4f4fd871e549d4f3abf2de734c2014fc54",
+        "context": "linux-x86_64/minarc-memfd/empty-env/empty-cwd/no-input/adequate-resources/v1",
+        "reference": "9fecfa6aeecf241ced596eadc1d0979f8929d57c5c68ff246e887b6af733a678",
+        "verifier": {
+          "compact.S": "8531b100d721f56a2f3da148b2000bb02d9e9cbba8206997e2e1728bc6a26958",
+          "handoff.c": "4e56fd4659a03f03e762e607817c70537ac7197159cbfc613d7f2805e58e6cf3",
+          "Carry.lean": "a3a272f3890c2ab937ac5f559c541623e557a9470668ed46b01532910acccea2",
+          "carry.py": "86e2c595f69ddf35bd5a4a1e8c182bb225d12af9f251548c756e7e63a5f3a3eb",
+          "boot.py": "25fe679f40d5a4eded9904a213f96098e5f17dd2a87badf44da30889d41cefb7"
+        }
+      },
+      "source": null,
+      "action": "conditional",
+      "outer_bytes": 568668,
+      "inner_bytes": 578044,
+      "handoff": "byte-identical",
+      "full_replay": false
+    },
+    "cache_hit": true,
+    "pin": "3dd2efaeb79a7b1791e5826bf4368d82a585733f7e19043b28102c20a85e1914",
+    "certificate_bytes": 1038,
+    "phases": {},
+    "timing": {
+      "wall_s": 0.012857,
+      "cpu_s": 0.009215,
+      "peak_process_KiB": 443760
+    },
+    "charged": {
+      "loader": 1195,
+      "packed": 12429,
+      "streams": 555044,
+      "total": 568668
+    },
+    "end_to_end": {
+      "wall_s": 0.032486,
+      "cpu_s": 0.01781,
+      "peak_process_KiB": 443760
+    }
+  },
+  "native_fresh": {
+    "certificate": {
+      "binding": {
+        "outer": "3a58dfa25800beb704095e4a045bfa97efdc386b7e5ef62ea10efeb82da3e60e",
+        "inner": "e10c33b0c76207eeb1ef005b0b38680d6444b2a9a33d0f90cd8a04f3670acc03",
+        "interface": "stdout",
+        "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "manifest": "d43489f46927be191f12ca3259b04b4f4fd871e549d4f3abf2de734c2014fc54",
+        "context": "linux-x86_64/minarc-memfd/empty-env/empty-cwd/no-input/adequate-resources/v1",
+        "reference": "9fecfa6aeecf241ced596eadc1d0979f8929d57c5c68ff246e887b6af733a678",
+        "verifier": {
+          "compact.S": "8531b100d721f56a2f3da148b2000bb02d9e9cbba8206997e2e1728bc6a26958",
+          "handoff.c": "4e56fd4659a03f03e762e607817c70537ac7197159cbfc613d7f2805e58e6cf3",
+          "Carry.lean": "a3a272f3890c2ab937ac5f559c541623e557a9470668ed46b01532910acccea2",
+          "carry.py": "86e2c595f69ddf35bd5a4a1e8c182bb225d12af9f251548c756e7e63a5f3a3eb",
+          "boot.py": "25fe679f40d5a4eded9904a213f96098e5f17dd2a87badf44da30889d41cefb7"
+        }
+      },
+      "source": "round10-replay-under-equivalent-launch",
+      "action": "carry",
+      "outer_bytes": 573115,
+      "inner_bytes": 588494,
+      "handoff": "byte-identical",
+      "full_replay": false
+    },
+    "cache_hit": false,
+    "pin": "2d3bbd5e19cc7c7dd131c5e56ee26581b6d850e02f30261ae9b3823d8725df98",
+    "certificate_bytes": 1069,
+    "phases": {
+      "rebuild": {
+        "wall_s": 9.181016,
+        "cpu_s": 4.090167,
+        "peak_process_KiB": 443760
+      },
+      "handoff": {
+        "wall_s": 4.900823,
+        "cpu_s": 2.136581,
+        "peak_process_KiB": 443760
+      },
+      "lean": {
+        "wall_s": 6.386232,
+        "cpu_s": 3.801581,
+        "peak_process_KiB": 449228
+      }
+    },
+    "timing": {
+      "wall_s": 20.528666,
+      "cpu_s": 10.055385,
+      "peak_process_KiB": 449228
+    }
+  },
+  "native_cached": {
+    "certificate": {
+      "binding": {
+        "outer": "3a58dfa25800beb704095e4a045bfa97efdc386b7e5ef62ea10efeb82da3e60e",
+        "inner": "e10c33b0c76207eeb1ef005b0b38680d6444b2a9a33d0f90cd8a04f3670acc03",
+        "interface": "stdout",
+        "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "manifest": "d43489f46927be191f12ca3259b04b4f4fd871e549d4f3abf2de734c2014fc54",
+        "context": "linux-x86_64/minarc-memfd/empty-env/empty-cwd/no-input/adequate-resources/v1",
+        "reference": "9fecfa6aeecf241ced596eadc1d0979f8929d57c5c68ff246e887b6af733a678",
+        "verifier": {
+          "compact.S": "8531b100d721f56a2f3da148b2000bb02d9e9cbba8206997e2e1728bc6a26958",
+          "handoff.c": "4e56fd4659a03f03e762e607817c70537ac7197159cbfc613d7f2805e58e6cf3",
+          "Carry.lean": "a3a272f3890c2ab937ac5f559c541623e557a9470668ed46b01532910acccea2",
+          "carry.py": "86e2c595f69ddf35bd5a4a1e8c182bb225d12af9f251548c756e7e63a5f3a3eb",
+          "boot.py": "25fe679f40d5a4eded9904a213f96098e5f17dd2a87badf44da30889d41cefb7"
+        }
+      },
+      "source": "round10-replay-under-equivalent-launch",
+      "action": "carry",
+      "outer_bytes": 573115,
+      "inner_bytes": 588494,
+      "handoff": "byte-identical",
+      "full_replay": false
+    },
+    "cache_hit": true,
+    "pin": "2d3bbd5e19cc7c7dd131c5e56ee26581b6d850e02f30261ae9b3823d8725df98",
+    "certificate_bytes": 1069,
+    "phases": {},
+    "timing": {
+      "wall_s": 0.002117,
+      "cpu_s": 0.002118,
+      "peak_process_KiB": 449228
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "initial_search": {
+    "wall": 11.269929,
+    "user": 2.089289,
+    "system": 2.373081,
+    "cpu": 4.46237,
+    "max_process_KiB": 19416
+  },
+  "initial_proof": {
+    "wall": 122.551682,
+    "user": 97.430528,
+    "system": 11.261199,
+    "cpu": 108.691727,
+    "max_process_KiB": 660388
+  },
+  "interrupted_winner": {
+    "wall": 1869.51249,
+    "user": 1334.954551,
+    "system": 22.326399,
+    "cpu": 1357.28095,
+    "max_process_KiB": 698688
+  },
+  "interrupted_control_cpu_lower_bounds": {
+    "0": 680.78,
+    "4": 374.85
+  },
+  "packing_smoke_cpu": 2.561192,
+  "overlong_displacement_attempt": {
+    "wall_s_approx": 287,
+    "cpu": null
+  },
+  "first_core_checks": {
+    "wall": 572.556973,
+    "user": 406.106787,
+    "system": 157.169638,
+    "cpu": 563.276425,
+    "max_process_KiB": 716576,
+    "checks": {
+      "core": {
+        "wall": 227.899363,
+        "user": 195.044483,
+        "system": 30.286942,
+        "cpu": 225.331425,
+        "max_process_KiB": 350592
+      },
+      "selftest": {
+        "wall": 344.648633,
+        "user": 211.052609,
+        "system": 126.882275,
+        "cpu": 337.934884,
+        "max_process_KiB": 716576
+      }
+    }
+  },
+  "second_slot100": {
+    "wall": 1197.674855,
+    "user": 1005.493747,
+    "system": 15.923142,
+    "cpu": 1021.416889,
+    "max_process_KiB": 688152
+  },
+  "b164": {
+    "wall": 1240.285198,
+    "user": 795.572501,
+    "system": 15.244165,
+    "cpu": 810.816666,
+    "max_process_KiB": 650944
+  },
+  "b192": {
+    "wall": 1176.149901,
+    "user": 806.46088,
+    "system": 13.037774,
+    "cpu": 819.498654,
+    "max_process_KiB": 660248
+  }
+}

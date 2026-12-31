@@ -1,0 +1,11 @@
+{
+ "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)\n",
+ "certificate": "999582a6cbfef42052985960740e3635f217854d2ef6a9f065a3c1eebace26e3",
+ "log": "'smallest' depends on axioms: [propext, Quot.sound]\n'Rates.solve_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mixer.matrix_adjoint' depends on axioms: [propext, Quot.sound]\n'besttiematrix2' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]\n",
+ "timing": {
+  "wall": 166.337764,
+  "user": 90.72221,
+  "system": 6.349091,
+  "maxrss_KiB": 487636
+ }
+}

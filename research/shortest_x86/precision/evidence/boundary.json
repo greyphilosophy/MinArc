@@ -1,0 +1,271 @@
+{
+  "rows": [
+    {
+      "mask": 1,
+      "n": 0,
+      "lag": 0,
+      "size": 571677,
+      "hash": "c2410d6a44673bd04dd52fac60c12e5b4d9a77d8ac45a26c384e7ec3f953ec08",
+      "inner": "134a0e4ad64aad858273eb07d09f6cbf77185c88c5b7a5b276a642b66857097a",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13197,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": []
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": []
+        }
+      ],
+      "encode_check": {
+        "wall": 8.218274,
+        "user": 4.180707,
+        "system": 1.860155,
+        "cpu": 6.040862,
+        "max_process_KiB": 106500
+      }
+    },
+    {
+      "mask": 1,
+      "n": 0,
+      "lag": 15,
+      "size": 571668,
+      "hash": "351629666b42c8593ab3f57279c9c8253794bc76ef46bd195ca40e7123b0ebb6",
+      "inner": "134a0e4ad64aad858273eb07d09f6cbf77185c88c5b7a5b276a642b66857097a",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13186,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "pair_cost": {
+        "wall": 31.265871,
+        "user": 16.231167,
+        "system": 3.533846,
+        "cpu": 19.765013,
+        "max_process_KiB": 106500
+      }
+    },
+    {
+      "mask": 2,
+      "n": 0,
+      "lag": 0,
+      "size": 571676,
+      "hash": "696ed36d09dd0cf10ae0633c81c38b7007bc024b640b8cee8fa03aaddb8e5e26",
+      "inner": "6f7c4618b477c7ba7dd1deb20bbd4255865f03add0f8e1cc8d9a751c93b59a42",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13196,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": []
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": []
+        }
+      ],
+      "encode_check": {
+        "wall": 7.558189,
+        "user": 3.299532,
+        "system": 1.221171,
+        "cpu": 4.520703,
+        "max_process_KiB": 111660
+      }
+    },
+    {
+      "mask": 2,
+      "n": 0,
+      "lag": 15,
+      "size": 571667,
+      "hash": "1f84f3a05d7add8ddd00427a3126537e723ea6adbbe73a04e4a1a813000db42b",
+      "inner": "6f7c4618b477c7ba7dd1deb20bbd4255865f03add0f8e1cc8d9a751c93b59a42",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13185,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "pair_cost": {
+        "wall": 20.847872,
+        "user": 10.214164,
+        "system": 2.491122,
+        "cpu": 12.705286,
+        "max_process_KiB": 111660
+      }
+    },
+    {
+      "mask": 4,
+      "n": 0,
+      "lag": 0,
+      "size": 571671,
+      "hash": "67d449e0b2699ad3b3e1c9db5fa9217b43bbddf07fb23c5f14914c2581a37110",
+      "inner": "db4a7354c2db9a3b2b79c72ac2edc6db10499961a75f901f86876c0b43322236",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13191,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": []
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": []
+        }
+      ],
+      "encode_check": {
+        "wall": 16.464329,
+        "user": 5.429623,
+        "system": 2.774002,
+        "cpu": 8.203625,
+        "max_process_KiB": 111660
+      }
+    },
+    {
+      "mask": 4,
+      "n": 0,
+      "lag": 15,
+      "size": 571663,
+      "hash": "a61c115024a94576540d055cb0bf518cc1309b706c9c73a3d13b8854aa93a673",
+      "inner": "db4a7354c2db9a3b2b79c72ac2edc6db10499961a75f901f86876c0b43322236",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13181,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "pair_cost": {
+        "wall": 43.023823,
+        "user": 21.777989,
+        "system": 4.745603,
+        "cpu": 26.523592,
+        "max_process_KiB": 111788
+      }
+    },
+    {
+      "mask": 7,
+      "n": 0,
+      "lag": 0,
+      "size": 571688,
+      "hash": "09fbfccb98bfab5a5ac038adda8a3af6b6637d4e244d78b38d372c1a4e0cda27",
+      "inner": "ca2ec6ce7c874b4e8dde9b6850abdf69d4c101d2e8b9c4d3a472a82bcbdc8d56",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13208,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": []
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": []
+        }
+      ],
+      "encode_check": {
+        "wall": 5.71361,
+        "user": 4.376069,
+        "system": 0.698374,
+        "cpu": 5.074443,
+        "max_process_KiB": 112428
+      }
+    },
+    {
+      "mask": 7,
+      "n": 0,
+      "lag": 15,
+      "size": 571680,
+      "hash": "a66ed1fba4dd7e16ac4f9fa1d29c265e33b1e523b492f7acf75d0b08217e7c8b",
+      "inner": "ca2ec6ce7c874b4e8dde9b6850abdf69d4c101d2e8b9c4d3a472a82bcbdc8d56",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13198,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "pair_cost": {
+        "wall": 22.08632,
+        "user": 15.829955,
+        "system": 2.44599,
+        "cpu": 18.275945,
+        "max_process_KiB": 112428
+      }
+    }
+  ],
+  "stats": [
+    {
+      "bits": 15875936,
+      "runs": 7636125,
+      "measurements": 3818063,
+      "orientation": 0,
+      "oriented_ones": 6979790,
+      "total_grid": 1864,
+      "sum_grids": 6076154
+    },
+    {
+      "bits": 2146560,
+      "runs": 796488,
+      "measurements": 398245,
+      "orientation": 0,
+      "oriented_ones": 880245,
+      "total_grid": 3981,
+      "sum_grids": 700710
+    },
+    {
+      "bits": 248986,
+      "runs": 39113,
+      "measurements": 19557,
+      "orientation": 0,
+      "oriented_ones": 20376,
+      "total_grid": 446,
+      "sum_grids": 20624
+    }
+  ],
+  "total": {
+    "wall": 131.39449,
+    "user": 72.416776,
+    "system": 15.118179,
+    "cpu": 87.534955,
+    "max_process_KiB": 112428
+  },
+  "setup": {
+    "wall": 14.158273,
+    "user": 8.359761,
+    "system": 1.897353,
+    "cpu": 10.257114,
+    "max_process_KiB": 94596
+  }
+}

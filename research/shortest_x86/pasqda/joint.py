@@ -20,18 +20,22 @@ def once(src, old, new):
     return src.replace(old, new)
 
 
+def switches(profile):
+    if type(profile) is int and 0 <= profile < 16:
+        return profile
+    return (0, 1, 2, 4, 8, 15)[PROFILES.index(profile)]
+
+
 def change(src, profile):
-    if profile not in PROFILES:
-        raise ValueError(profile)
-    if profile in ('tokens', 'joint'):
+    if switches(profile) & 1:
         src = once(src, MARK, SWAP + '\n' + MARK)
-    if profile in ('history', 'joint'):
+    if switches(profile) & 2:
         src = once(src, 'if(++fnu==2)', 'if(++fnu==1)')
-    if profile in ('sparse', 'joint'):
+    if switches(profile) & 4:
         # Skibinski's serial rather than Rhatushnyak's fixed field.
         src = once(src, 'ch(1),ch(5),4', 'ch(1),ch(5),++k')
         src = once(src, 't0.m(3);\nt1.m(3);\nt2.m(3);', 't0.m(2);\nt1.m(3);\nt2.m(3);')
-    if profile in ('picture', 'joint'):
+    if switches(profile) & 8:
         # Retain the rolling four-row state maps. Change two byte contexts.
         src = once(src, 'ch(1),ch(2),ch(217),i++', 'ch(1),ch(2),ch(216),i++')
         src = once(src, 'ch(216),ch(432),ch(215),i++', 'ch(216),ch(217),ch(215),i++')
@@ -71,7 +75,7 @@ if(!i){
     '''
             + (
                 SWAP.replace('c==', 'next==').replace('c^=', 'next^=')
-                if profile in ('tokens', 'joint')
+                if switches(profile) & 1
                 else ''
             )
             + '''

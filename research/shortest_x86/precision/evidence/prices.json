@@ -1,0 +1,1429 @@
+{
+  "manifest": [
+    [
+      "bib",
+      111261,
+      "0f1a13936e358191533aca4a32ff42906d1b7f641f3afb0a90458b2410419fcf"
+    ],
+    [
+      "book1",
+      768771,
+      "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951"
+    ],
+    [
+      "book2",
+      610856,
+      "c8538730cf2ce6a243acf3eb299c43d619b5c695d892f4884df796c13081fdf8"
+    ],
+    [
+      "geo",
+      102400,
+      "913ff6f45610599020c02f543a0d5a1f46cf772412e25a568b683d23db8c447d"
+    ],
+    [
+      "news",
+      377109,
+      "7f0482f9774681429eb7021050c17966f6acf19450e170de6611e1ed953d42e8"
+    ],
+    [
+      "obj1",
+      21504,
+      "8c06109caffd7e794516e4ed10095b0238ea8df63ed66840907cd4dd23e2cf72"
+    ],
+    [
+      "obj2",
+      246814,
+      "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984"
+    ],
+    [
+      "paper1",
+      53161,
+      "8d9c42d9fa58b5bce1a8b5fae3cc27c9eb7cc7a032bc12a633d44e816497e143"
+    ],
+    [
+      "paper2",
+      82199,
+      "dc4b9cf68094c632a920f4e76d0a0a8b9617b624c36928ca46a5d29798c5bbbe"
+    ],
+    [
+      "pic",
+      513216,
+      "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650"
+    ],
+    [
+      "progc",
+      39611,
+      "151377a9d6aa9b7e872000269707a15e2b038c826340628e6f4d8b4db9ec3c19"
+    ],
+    [
+      "progl",
+      71646,
+      "9388db0cfb71ffbe5687d381819a5ff69cdd992d6931e0cf81a310a1caed0ba0"
+    ],
+    [
+      "progp",
+      49379,
+      "d0cd70ab5f7381a8584b25fa73b3608571a17ee1042cc5c546f63b904614d1bc"
+    ],
+    [
+      "trans",
+      93695,
+      "117a00c6af3e1c57f20013a8f1b468158f70634f685a348bedb7e4069cdd576a"
+    ]
+  ],
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "setup": {
+    "wall": 7.794547,
+    "user": 5.25876,
+    "system": 2.503918,
+    "cpu": 7.762678,
+    "max_process_KiB": 96256
+  },
+  "rows": [
+    {
+      "mask": 0,
+      "n": 0,
+      "lag": 0,
+      "size": 571618,
+      "hash": "ad03beefedbb661becec0d3d16af58605354877339428773baea361bfd5b2d62",
+      "inner": "7e2ccbf455df3bd763fd88d780fa95091a2518595105903b87614cc1327f57ff",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13138,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271
+    },
+    {
+      "mask": 0,
+      "n": 0,
+      "lag": 0,
+      "size": 571618,
+      "hash": "25c45322a8337d3c3b1abe30d498af50702e484a0434885a98cf3a3b23ed9a9a",
+      "inner": "7e2ccbf455df3bd763fd88d780fa95091a2518595105903b87614cc1327f57ff",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13138,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 5.972041,
+        "user": 4.767688,
+        "system": 1.05315,
+        "cpu": 5.820838,
+        "max_process_KiB": 106624
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 4.675263,
+        "user": 2.921241,
+        "system": 1.883839,
+        "cpu": 4.80508,
+        "max_process_KiB": 106624
+      }
+    },
+    {
+      "mask": 0,
+      "n": 0,
+      "lag": 15,
+      "size": 571610,
+      "hash": "d730bf399b08cf97e5e3f866e3d736bfb21d91b86423e69332dbbd9eafd217a3",
+      "inner": "7e2ccbf455df3bd763fd88d780fa95091a2518595105903b87614cc1327f57ff",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13128,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 3.24264,
+        "user": 2.837226,
+        "system": 0.394153,
+        "cpu": 3.231379,
+        "max_process_KiB": 106624
+      },
+      "pair_cost": {
+        "wall": 15.975281,
+        "user": 12.271641,
+        "system": 3.642566,
+        "cpu": 15.914207,
+        "max_process_KiB": 106624
+      }
+    },
+    {
+      "mask": 1,
+      "n": 4,
+      "lag": 0,
+      "size": 571799,
+      "hash": "f0ddc211ccdf5fde6362a2b4f5b77a03f9a3f30f6b31eac06bcded611f15f8d5",
+      "inner": "41e120be9ec699a0b31306d244ea0a872be011be562597a6274693f683cd0824",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13288,
+      "main": 496788,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 3.007459,
+        "user": 2.409402,
+        "system": 0.636414,
+        "cpu": 3.045816,
+        "max_process_KiB": 111780
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446533.30147,
+          "grid_counts": [
+            6236517,
+            8430068,
+            1209351,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 5.121157,
+        "user": 4.301013,
+        "system": 1.081736,
+        "cpu": 5.382749,
+        "max_process_KiB": 111780
+      }
+    },
+    {
+      "mask": 1,
+      "n": 4,
+      "lag": 15,
+      "size": 571793,
+      "hash": "4b7df49a987cba33de2854cb1faee6c8cf40594344a1d48d3b8b99bfcb9916b0",
+      "inner": "41e120be9ec699a0b31306d244ea0a872be011be562597a6274693f683cd0824",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13280,
+      "main": 496788,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 3.368755,
+        "user": 2.361714,
+        "system": 0.975447,
+        "cpu": 3.337161,
+        "max_process_KiB": 111780
+      },
+      "pair_cost": {
+        "wall": 13.695638,
+        "user": 11.029416,
+        "system": 2.897135,
+        "cpu": 13.926551,
+        "max_process_KiB": 111780
+      }
+    },
+    {
+      "mask": 2,
+      "n": 4,
+      "lag": 0,
+      "size": 571775,
+      "hash": "58f0d7aee65100ca320ea50acdbfdd4e2b2c8442db077de39624d195a25a03a9",
+      "inner": "f0aa0fc362386c8eb7cf5cb4bef564f53774825e0b80e80e340d6abe9340c98f",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13286,
+      "main": 496766,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 2.019604,
+        "user": 1.613011,
+        "system": 0.437105,
+        "cpu": 2.050116,
+        "max_process_KiB": 112932
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50262.60486,
+          "grid_counts": [
+            651334,
+            1196379,
+            298847,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 3.396354,
+        "user": 2.115924,
+        "system": 1.480612,
+        "cpu": 3.596536,
+        "max_process_KiB": 112932
+      }
+    },
+    {
+      "mask": 2,
+      "n": 4,
+      "lag": 15,
+      "size": 571768,
+      "hash": "b70f530e4aadda387edb61dfb32f893a5d1e1334ac5765c81ef3d042658fb4b6",
+      "inner": "f0aa0fc362386c8eb7cf5cb4bef564f53774825e0b80e80e340d6abe9340c98f",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13277,
+      "main": 496766,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 2.305057,
+        "user": 1.992445,
+        "system": 0.365261,
+        "cpu": 2.357706,
+        "max_process_KiB": 112932
+      },
+      "pair_cost": {
+        "wall": 10.528874,
+        "user": 8.348596,
+        "system": 2.435206,
+        "cpu": 10.783802,
+        "max_process_KiB": 112932
+      }
+    },
+    {
+      "mask": 4,
+      "n": 4,
+      "lag": 0,
+      "size": 571699,
+      "hash": "efab9df6cdbad6d32da847ac6918be85e998dc931b7b59f1ac91b4eabb6898f2",
+      "inner": "fdd592c9058af3e18196b8e0f2a217a2cf53146dbfcf4bb06e83ef0194c19a84",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13187,
+      "main": 496757,
+      "side": 4605,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 2.744,
+        "user": 2.359878,
+        "system": 0.383744,
+        "cpu": 2.743622,
+        "max_process_KiB": 112932
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        57692,
+        190959,
+        335,
+        0
+      ],
+      "encode_check": {
+        "wall": 2.627038,
+        "user": 1.847842,
+        "system": 0.974098,
+        "cpu": 2.82194,
+        "max_process_KiB": 112932
+      }
+    },
+    {
+      "mask": 4,
+      "n": 4,
+      "lag": 15,
+      "size": 571691,
+      "hash": "5120f65d051e92f112a2d91584c65a47f074bacb68759f293f40c9fad41b638d",
+      "inner": "fdd592c9058af3e18196b8e0f2a217a2cf53146dbfcf4bb06e83ef0194c19a84",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13177,
+      "main": 496757,
+      "side": 4605,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 2.387594,
+        "user": 2.000328,
+        "system": 0.387069,
+        "cpu": 2.387397,
+        "max_process_KiB": 112932
+      },
+      "pair_cost": {
+        "wall": 10.478247,
+        "user": 8.761223,
+        "system": 1.907983,
+        "cpu": 10.669206,
+        "max_process_KiB": 112932
+      }
+    },
+    {
+      "mask": 7,
+      "n": 4,
+      "lag": 0,
+      "size": 571902,
+      "hash": "afc3586e81b7bbe0c597d4f6d10daf0e6a54a0b99c34d85d3e88be9ecb742a5b",
+      "inner": "e7a5ceec7705df8bd396ee2a8333b5f89e2f9658d84aee744083d9d447a586ed",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13350,
+      "main": 496797,
+      "side": 4605,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 2.75979,
+        "user": 2.247443,
+        "system": 0.503689,
+        "cpu": 2.751132,
+        "max_process_KiB": 112932
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446533.30147,
+          "grid_counts": [
+            6236517,
+            8430068,
+            1209351,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50262.60486,
+          "grid_counts": [
+            651334,
+            1196379,
+            298847,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        57692,
+        190959,
+        335,
+        0
+      ],
+      "encode_check": {
+        "wall": 3.269192,
+        "user": 2.688729,
+        "system": 0.895702,
+        "cpu": 3.584431,
+        "max_process_KiB": 112932
+      }
+    },
+    {
+      "mask": 7,
+      "n": 4,
+      "lag": 15,
+      "size": 571894,
+      "hash": "da940e9c506ed2a308ad4a53a3b64bdb6db4db42b9d94d0443cbbe3749600e20",
+      "inner": "e7a5ceec7705df8bd396ee2a8333b5f89e2f9658d84aee744083d9d447a586ed",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13340,
+      "main": 496797,
+      "side": 4605,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 3.176687,
+        "user": 2.692725,
+        "system": 0.563601,
+        "cpu": 3.256326,
+        "max_process_KiB": 112932
+      },
+      "pair_cost": {
+        "wall": 11.981687,
+        "user": 10.174999,
+        "system": 2.165659,
+        "cpu": 12.340658,
+        "max_process_KiB": 112932
+      }
+    },
+    {
+      "mask": 1,
+      "n": 8,
+      "lag": 0,
+      "size": 571996,
+      "hash": "c6d55c28ed449ca30e2f7a9a04f0c213ee93c670325399c7fe02e3adccbb27b2",
+      "inner": "94264cde2403cc471857d2fa90aebcded3fb74f62f4374d08dfa86a7b7189c2e",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13286,
+      "main": 496987,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 2.052503,
+        "user": 1.63147,
+        "system": 0.424328,
+        "cpu": 2.055798,
+        "max_process_KiB": 113444
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446732.11634,
+          "grid_counts": [
+            4359373,
+            3913483,
+            454413,
+            7046121,
+            102546,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 4.835271,
+        "user": 4.050069,
+        "system": 0.995931,
+        "cpu": 5.046,
+        "max_process_KiB": 113444
+      }
+    },
+    {
+      "mask": 1,
+      "n": 8,
+      "lag": 15,
+      "size": 571989,
+      "hash": "00355e87f25317be5ef7e098a8c6ba13483170823caa379caf41f7dd3f83db73",
+      "inner": "94264cde2403cc471857d2fa90aebcded3fb74f62f4374d08dfa86a7b7189c2e",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13277,
+      "main": 496987,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 3.079598,
+        "user": 2.543824,
+        "system": 0.491034,
+        "cpu": 3.034858,
+        "max_process_KiB": 113444
+      },
+      "pair_cost": {
+        "wall": 13.067375,
+        "user": 11.11879,
+        "system": 2.109508,
+        "cpu": 13.228298,
+        "max_process_KiB": 113444
+      }
+    },
+    {
+      "mask": 2,
+      "n": 8,
+      "lag": 0,
+      "size": 571777,
+      "hash": "bf3d9088b5fae62e9721732a13adac6fc6d227a4e75500bcb6ea3099eaf95e88",
+      "inner": "c513f40f0b7a2b3108fb2f03a9a76445478f56875c2435e1dd52e3272dca33b7",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13286,
+      "main": 496768,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 3.041543,
+        "user": 1.975363,
+        "system": 1.05555,
+        "cpu": 3.030913,
+        "max_process_KiB": 113956
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50264.8465,
+          "grid_counts": [
+            372934,
+            499667,
+            141105,
+            1059519,
+            73335,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 2.986405,
+        "user": 2.511848,
+        "system": 0.748936,
+        "cpu": 3.260784,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 2,
+      "n": 8,
+      "lag": 15,
+      "size": 571770,
+      "hash": "4385e1940ebdaff5e0751ae602e1abb3041b0b89cd2a2c73af918e8283956b9d",
+      "inner": "c513f40f0b7a2b3108fb2f03a9a76445478f56875c2435e1dd52e3272dca33b7",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13277,
+      "main": 496768,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 1.223903,
+        "user": 0.897672,
+        "system": 0.283869,
+        "cpu": 1.181541,
+        "max_process_KiB": 113956
+      },
+      "pair_cost": {
+        "wall": 13.388795,
+        "user": 10.7901,
+        "system": 2.80018,
+        "cpu": 13.59028,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 4,
+      "n": 8,
+      "lag": 0,
+      "size": 571670,
+      "hash": "adecaba9d80d30880fc78f2cc1b8e3e649de3f8db09ed137fe081def4f4d5d90",
+      "inner": "34b0e838d5bacd6946bcd315e7009880caf7b4c54df0e28d5f5f60974b145674",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13192,
+      "main": 496757,
+      "side": 4571,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 1.781753,
+        "user": 1.484602,
+        "system": 0.266367,
+        "cpu": 1.750969,
+        "max_process_KiB": 113956
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        543,
+        128326,
+        85,
+        119899,
+        133,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 4.787055,
+        "user": 3.557086,
+        "system": 1.655173,
+        "cpu": 5.212259,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 4,
+      "n": 8,
+      "lag": 15,
+      "size": 571663,
+      "hash": "342f415c2edc7e01eb2bb9d66e73dc1b0f76ced97dcaddd0eff2b19eda54176a",
+      "inner": "34b0e838d5bacd6946bcd315e7009880caf7b4c54df0e28d5f5f60974b145674",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13183,
+      "main": 496757,
+      "side": 4571,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 1.699494,
+        "user": 1.331723,
+        "system": 0.3723,
+        "cpu": 1.704023,
+        "max_process_KiB": 113956
+      },
+      "pair_cost": {
+        "wall": 13.441026,
+        "user": 11.349157,
+        "system": 2.47087,
+        "cpu": 13.820027,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 7,
+      "n": 8,
+      "lag": 0,
+      "size": 572060,
+      "hash": "a89ea76a2426e687594ee6444d2fc65f0ae3714b65fe153f24603cd4540d82bb",
+      "inner": "6aee0c9cb219b81d8dd41647e8213ce8f39cd8138276b1b021dfe92a406e63e3",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13341,
+      "main": 496998,
+      "side": 4571,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 4.941566,
+        "user": 3.960111,
+        "system": 0.919148,
+        "cpu": 4.879259,
+        "max_process_KiB": 113956
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446732.11634,
+          "grid_counts": [
+            4359373,
+            3913483,
+            454413,
+            7046121,
+            102546,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50264.8465,
+          "grid_counts": [
+            372934,
+            499667,
+            141105,
+            1059519,
+            73335,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        543,
+        128326,
+        85,
+        119899,
+        133,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 9.439069,
+        "user": 8.106399,
+        "system": 1.299145,
+        "cpu": 9.405544,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 7,
+      "n": 8,
+      "lag": 15,
+      "size": 572051,
+      "hash": "4e91bbc76dd6c05c82b824e870688b40cdc6cf49393cbecc995ca3bbfe77e8ac",
+      "inner": "6aee0c9cb219b81d8dd41647e8213ce8f39cd8138276b1b021dfe92a406e63e3",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13330,
+      "main": 496998,
+      "side": 4571,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 6.385281,
+        "user": 3.630242,
+        "system": 1.068399,
+        "cpu": 4.698641,
+        "max_process_KiB": 113956
+      },
+      "pair_cost": {
+        "wall": 22.290269,
+        "user": 17.00472,
+        "system": 3.479522,
+        "cpu": 20.484242,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 1,
+      "n": 16,
+      "lag": 0,
+      "size": 571901,
+      "hash": "c4565dbe7b1309f81db32c965c27721fc72d913da040d4f09bf280a2b5fbcd3c",
+      "inner": "beb444ce367f58106463c15572e996dbb8fd6619d74bfba7460b0b48f67101f2",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13283,
+      "main": 496895,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 5.861067,
+        "user": 3.630832,
+        "system": 1.429374,
+        "cpu": 5.060206,
+        "max_process_KiB": 113956
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446640.61252,
+          "grid_counts": [
+            2796126,
+            1198454,
+            423892,
+            3908629,
+            1514127,
+            2440610,
+            861460,
+            2732638,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 10.999906,
+        "user": 8.833781,
+        "system": 0.895733,
+        "cpu": 9.729514,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 1,
+      "n": 16,
+      "lag": 15,
+      "size": 571893,
+      "hash": "c51ecf05ca6e3738d40191caf2ccb89217cd1ccf2822a73e3985203ee4f4045e",
+      "inner": "beb444ce367f58106463c15572e996dbb8fd6619d74bfba7460b0b48f67101f2",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13273,
+      "main": 496895,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 15.913883,
+        "user": 5.634888,
+        "system": 1.631715,
+        "cpu": 7.266603,
+        "max_process_KiB": 113956
+      },
+      "pair_cost": {
+        "wall": 40.878689,
+        "user": 24.507454,
+        "system": 4.490918,
+        "cpu": 28.998372,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 2,
+      "n": 16,
+      "lag": 0,
+      "size": 571764,
+      "hash": "c5f730683edba447b68a46cd801f5ec9876c4f133150104390544898391aa35b",
+      "inner": "f52aadc9e23a56d06d38abbdfd4f37a923e79ce78a8a2117ea337fbab490473a",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13284,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 5.358183,
+        "user": 2.212914,
+        "system": 0.796202,
+        "cpu": 3.009116,
+        "max_process_KiB": 113956
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.2483,
+          "grid_counts": [
+            261786,
+            221589,
+            155430,
+            500586,
+            215065,
+            272975,
+            168404,
+            343187,
+            7538,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 9.617161,
+        "user": 3.146074,
+        "system": 1.801122,
+        "cpu": 4.947196,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 2,
+      "n": 16,
+      "lag": 15,
+      "size": 571757,
+      "hash": "d851b5b14f32c695506162c2b05d5591c7d8e9f2ea4daebb01cd0db33e28bc31",
+      "inner": "f52aadc9e23a56d06d38abbdfd4f37a923e79ce78a8a2117ea337fbab490473a",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13275,
+      "main": 496757,
+      "side": 4573,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 5.789418,
+        "user": 4.105903,
+        "system": 0.803512,
+        "cpu": 4.909415,
+        "max_process_KiB": 113956
+      },
+      "pair_cost": {
+        "wall": 24.416982,
+        "user": 10.957184,
+        "system": 3.531836,
+        "cpu": 14.48902,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 4,
+      "n": 16,
+      "lag": 0,
+      "size": 571677,
+      "hash": "510b6a264a101f8bf785bcac027ba5bcd4ddd41a482377b6ae1fcc2779f510ed",
+      "inner": "d9bcc524b053e4e07b06513450e61d36e344e5ba8953f981fedeec3bc6085c1b",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13198,
+      "main": 496757,
+      "side": 4572,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 2.607474,
+        "user": 1.221723,
+        "system": 0.227407,
+        "cpu": 1.44913,
+        "max_process_KiB": 113956
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446502.48645,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.17524,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        104,
+        5437,
+        76961,
+        125048,
+        732,
+        176,
+        98,
+        40391,
+        39,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 13.362983,
+        "user": 4.197729,
+        "system": 1.617727,
+        "cpu": 5.815456,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 4,
+      "n": 16,
+      "lag": 15,
+      "size": 571668,
+      "hash": "307dfdc225c1db821815487a34e073538be8422632643b036cbebae7adb706c2",
+      "inner": "d9bcc524b053e4e07b06513450e61d36e344e5ba8953f981fedeec3bc6085c1b",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13187,
+      "main": 496757,
+      "side": 4572,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 2.83238,
+        "user": 1.048454,
+        "system": 0.262655,
+        "cpu": 1.311109,
+        "max_process_KiB": 113956
+      },
+      "pair_cost": {
+        "wall": 29.886164,
+        "user": 10.949592,
+        "system": 2.389449,
+        "cpu": 13.339041,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 7,
+      "n": 16,
+      "lag": 0,
+      "size": 571956,
+      "hash": "829f049dba1535693058a6895664148074db336e638d0faabcb15334eda70ff4",
+      "inner": "c4101e3e490db7c572379e0e26e65208ec9ddcfab44e481cd7b2fcaa8a44a291",
+      "loader": 994,
+      "digits": 104,
+      "packed": 13339,
+      "main": 496895,
+      "side": 4572,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 7.623363,
+        "user": 3.748727,
+        "system": 0.770233,
+        "cpu": 4.51896,
+        "max_process_KiB": 114084
+      },
+      "trace": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 446640.61252,
+          "grid_counts": [
+            2796126,
+            1198454,
+            423892,
+            3908629,
+            1514127,
+            2440610,
+            861460,
+            2732638,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 50254.2483,
+          "grid_counts": [
+            261786,
+            221589,
+            155430,
+            500586,
+            215065,
+            272975,
+            168404,
+            343187,
+            7538,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sidehist": [
+        104,
+        5437,
+        76961,
+        125048,
+        732,
+        176,
+        98,
+        40391,
+        39,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "encode_check": {
+        "wall": 9.352218,
+        "user": 3.049965,
+        "system": 1.355323,
+        "cpu": 4.405288,
+        "max_process_KiB": 113956
+      }
+    },
+    {
+      "mask": 7,
+      "n": 16,
+      "lag": 15,
+      "size": 571947,
+      "hash": "7d8e228426f99f5eb87e46bd5fa1b48433c545fce6eb72ce6802110a95ccfa0e",
+      "inner": "c4101e3e490db7c572379e0e26e65208ec9ddcfab44e481cd7b2fcaa8a44a291",
+      "loader": 994,
+      "digits": 106,
+      "packed": 13328,
+      "main": 496895,
+      "side": 4572,
+      "geo": 37781,
+      "pic": 18271,
+      "outer_cost": {
+        "wall": 7.222171,
+        "user": 5.17566,
+        "system": 0.842149,
+        "cpu": 6.017809,
+        "max_process_KiB": 114084
+      },
+      "pair_cost": {
+        "wall": 26.606783,
+        "user": 13.228105,
+        "system": 3.117382,
+        "cpu": 16.345487,
+        "max_process_KiB": 114084
+      }
+    }
+  ],
+  "total": {
+    "wall": 254.684593,
+    "user": 165.837207,
+    "system": 40.007359,
+    "cpu": 205.844566,
+    "max_process_KiB": 114084
+  },
+  "winner": 2
+}

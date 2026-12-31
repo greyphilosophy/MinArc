@@ -1,0 +1,186 @@
+{
+  "rows": [
+    {
+      "form": "min(100,col+w*(fnu==1?2:4)/4)/(fnu==1?5:3)",
+      "side": 4573,
+      "packed": 13128,
+      "size": 571610,
+      "hash": "d730bf399b08cf97e5e3f866e3d736bfb21d91b86423e69332dbbd9eafd217a3",
+      "inner": "7e2ccbf455df3bd763fd88d780fa95091a2518595105903b87614cc1327f57ff",
+      "cost": {
+        "wall": 3.336878,
+        "user": 2.369775,
+        "system": 0.235641,
+        "cpu": 2.605416,
+        "max_process_KiB": 106648
+      }
+    },
+    {
+      "form": "min(100,col+(fnu==1?2:w))/(fnu==1?6:3)",
+      "side": 4555,
+      "packed": 13123,
+      "size": 571587,
+      "hash": "10c2750ddb50f5cb377e297cd77bbb8163ec90b061b9f7725584da24b1c2c8fd",
+      "inner": "7725ff38b93ac36eea8311e5e86f19552b113e52315c1166c57eba9ebccdbf41",
+      "cost": {
+        "wall": 3.239778,
+        "user": 2.471587,
+        "system": 0.355294,
+        "cpu": 2.826881,
+        "max_process_KiB": 106648
+      }
+    },
+    {
+      "form": "(fnu==1?min(100,col+2)/6:min(100,col+w)/3)",
+      "side": 4555,
+      "packed": 13126,
+      "size": 571590,
+      "hash": "94d052121b31503334d546b228ab126881339900d2dd0f8f6d5c4fc77224662c",
+      "inner": "183b7a6c6a22f7678d87fd2f1afb24466801e36c981d4bfc78aba97473cba98e",
+      "cost": {
+        "wall": 3.341955,
+        "user": 2.679177,
+        "system": 0.324192,
+        "cpu": 3.003369,
+        "max_process_KiB": 106648
+      }
+    },
+    {
+      "form": "min(100,col+(fnu==1?2:w))/3/(fnu==1?2:1)",
+      "side": 4555,
+      "packed": 13121,
+      "size": 571585,
+      "hash": "02f4ca7017ebc873cfcca3c49fb51fd8b8f69c35131ae95cd029b97e7ad86c72",
+      "inner": "694ad145f473f0d6fca0627d2f952d07a7239ffd920175db0f8e21731e5fedf3",
+      "cost": {
+        "wall": 7.479823,
+        "user": 4.083651,
+        "system": 1.01004,
+        "cpu": 5.093691,
+        "max_process_KiB": 106648
+      }
+    }
+  ],
+  "winner": 3,
+  "manifest": [
+    [
+      "bib",
+      111261,
+      "0f1a13936e358191533aca4a32ff42906d1b7f641f3afb0a90458b2410419fcf"
+    ],
+    [
+      "book1",
+      768771,
+      "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951"
+    ],
+    [
+      "book2",
+      610856,
+      "c8538730cf2ce6a243acf3eb299c43d619b5c695d892f4884df796c13081fdf8"
+    ],
+    [
+      "geo",
+      102400,
+      "913ff6f45610599020c02f543a0d5a1f46cf772412e25a568b683d23db8c447d"
+    ],
+    [
+      "news",
+      377109,
+      "7f0482f9774681429eb7021050c17966f6acf19450e170de6611e1ed953d42e8"
+    ],
+    [
+      "obj1",
+      21504,
+      "8c06109caffd7e794516e4ed10095b0238ea8df63ed66840907cd4dd23e2cf72"
+    ],
+    [
+      "obj2",
+      246814,
+      "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984"
+    ],
+    [
+      "paper1",
+      53161,
+      "8d9c42d9fa58b5bce1a8b5fae3cc27c9eb7cc7a032bc12a633d44e816497e143"
+    ],
+    [
+      "paper2",
+      82199,
+      "dc4b9cf68094c632a920f4e76d0a0a8b9617b624c36928ca46a5d29798c5bbbe"
+    ],
+    [
+      "pic",
+      513216,
+      "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650"
+    ],
+    [
+      "progc",
+      39611,
+      "151377a9d6aa9b7e872000269707a15e2b038c826340628e6f4d8b4db9ec3c19"
+    ],
+    [
+      "progl",
+      71646,
+      "9388db0cfb71ffbe5687d381819a5ff69cdd992d6931e0cf81a310a1caed0ba0"
+    ],
+    [
+      "progp",
+      49379,
+      "d0cd70ab5f7381a8584b25fa73b3608571a17ee1042cc5c546f63b904614d1bc"
+    ],
+    [
+      "trans",
+      93695,
+      "117a00c6af3e1c57f20013a8f1b468158f70634f685a348bedb7e4069cdd576a"
+    ]
+  ],
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "rules": [
+    [
+      0,
+      10,
+      5,
+      13,
+      63,
+      4573
+    ],
+    [
+      1,
+      0,
+      2,
+      6,
+      16,
+      4555
+    ],
+    [
+      2,
+      16,
+      0,
+      3,
+      33,
+      4555
+    ]
+  ],
+  "trials": 1547,
+  "screen": {
+    "wall": 11.902967,
+    "user": 8.793187,
+    "system": 1.298456,
+    "cpu": 10.091643,
+    "max_process_KiB": 106648
+  },
+  "replay": {
+    "wall": 271.880386,
+    "user": 228.952544,
+    "system": 9.298755,
+    "cpu": 238.251299,
+    "max_process_KiB": 312696
+  },
+  "total": {
+    "wall": 301.238978,
+    "user": 249.350533,
+    "system": 12.576856,
+    "cpu": 261.927389,
+    "max_process_KiB": 312696
+  }
+}

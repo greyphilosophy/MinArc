@@ -30,8 +30,8 @@ static unsigned unrank(int v){
 
 // Eight-tap recursive least squares. Encoder and decoder both update from
 // the original word. Periodic resets bound history and numerical drift.
-template<bool undo> static void numeric(unsigned char *x,unsigned n){
-    constexpr int K=8;
+template<bool undo,int K=8,int memory=200> static void numeric(unsigned char *x,unsigned n){
+    constexpr double decay=1.-1./memory;
     const int limit=rankOf(0x45ffff00);
     double w[K],h[K],P[K][K];
     int age=0;
@@ -62,7 +62,7 @@ template<bool undo> static void numeric(unsigned char *x,unsigned n){
         unsigned stored=__builtin_bswap32(result);
         __builtin_memcpy(x+i,&stored,4);
         if(!value || ++age==2048){age=0;continue;}
-        double q[K]={},den=.995;
+        double q[K]={},den=decay;
         for(int a=0;a<K;a++){
             for(int b=0;b<K;b++)q[a]+=P[a][b]*h[b];
             den+=q[a]*h[a];
@@ -70,7 +70,7 @@ template<bool undo> static void numeric(unsigned char *x,unsigned n){
         for(int a=0;a<K;a++){
             double g=q[a]/den;
             w[a]+=g*(value-y);
-            for(int b=0;b<K;b++)P[a][b]=(P[a][b]-g*q[b])/.995;
+            for(int b=0;b<K;b++)P[a][b]=(P[a][b]-g*q[b])/decay;
         }
         for(int a=K-1;a;a--)h[a]=h[a-1];
         h[0]=value;

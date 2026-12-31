@@ -1,0 +1,104 @@
+{
+  "best": {
+    "id": 128,
+    "key": 8,
+    "law": 2,
+    "main": 497026,
+    "stream": "f532345d8038e2c8f9375c9586c19fe4eab0a869de5d12b76dd5f0d76be44d9c",
+    "packed": 12901,
+    "front": 24680,
+    "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+    "total": 572771,
+    "sha": "65df374b44e096adeef5de080cd5f7e80ffd280674f15429f01a448c3e672b71"
+  },
+  "phases": {
+    "setup": {
+      "wall": 8.28716,
+      "user": 3.65332,
+      "system": 1.437077,
+      "cpu": 5.090397,
+      "max_process_KiB": 34048
+    },
+    "first": {
+      "wall": 188.889492,
+      "user": 395.027014,
+      "system": 28.336193,
+      "cpu": 423.363207,
+      "max_process_KiB": 129768
+    },
+    "spectrum": {
+      "wall": 2.04358,
+      "user": 0.60055,
+      "system": 1.345016,
+      "cpu": 1.945566,
+      "max_process_KiB": 18176
+    },
+    "second": {
+      "wall": 246.237924,
+      "user": 547.059961,
+      "system": 40.333652,
+      "cpu": 587.393613,
+      "max_process_KiB": 129772
+    },
+    "pack1": {
+      "wall": 149.22011,
+      "user": 387.706614,
+      "system": 64.461501,
+      "cpu": 452.168115,
+      "max_process_KiB": 39672
+    },
+    "pack2": {
+      "wall": 215.356371,
+      "user": 580.233018,
+      "system": 93.475816,
+      "cpu": 673.708834,
+      "max_process_KiB": 39676
+    },
+    "wide": {
+      "wall": 123.161381,
+      "user": 165.504627,
+      "system": 27.268657,
+      "cpu": 192.773284,
+      "max_process_KiB": 39644
+    },
+    "proof": {
+      "wall": 25.551595,
+      "user": 28.839423,
+      "system": 3.731936,
+      "cpu": 32.571359,
+      "max_process_KiB": 506188
+    },
+    "selection": {
+      "wall": 4.253898,
+      "user": 1.840915,
+      "system": 2.266403,
+      "cpu": 4.107318,
+      "max_process_KiB": 34048
+    },
+    "replay_and_compare": {
+      "wall": 2135.864334,
+      "user": 1661.425965,
+      "system": 21.076635,
+      "cpu": 1682.5026,
+      "max_process_KiB": 757400
+    }
+  },
+  "cached_cpu": 4055.624293,
+  "distinct_streams": 114,
+  "distinct_executables": 140,
+  "native": {
+    "wall": 2135.560894,
+    "user": 1661.293729,
+    "system": 21.04701,
+    "cpu": 1682.340739,
+    "max_process_KiB": 757400
+  },
+  "regeneration": {
+    "wall": 2152.040684,
+    "user": 1682.821832,
+    "system": 53.514727,
+    "cpu": 1736.336559,
+    "max_process_KiB": 758008
+  },
+  "cold_cpu": 5791.960852
+}

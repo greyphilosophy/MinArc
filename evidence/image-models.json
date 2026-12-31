@@ -1,0 +1,2729 @@
+{
+  "base": "25254e510192a2562d74224b60ddfdd1a876f583",
+  "parent": {
+    "components": {
+      "core/online": 51776,
+      "core/restore": 76512,
+      "core/fit": 55992,
+      "core/mix": 27312,
+      "core/payload": 64336,
+      "core/tree": 31400,
+      "core/run": 64280,
+      "core/costs": 8399,
+      "core/pack.py": 5448,
+      "minarc.py": 31287,
+      "bank_codec.py": 1937,
+      "core/joint": 240304,
+      "core/joint_read": 60024
+    },
+    "online_reader": 93248,
+    "default_reader": 169760,
+    "default_install": 719007
+  },
+  "current": {
+    "components": {
+      "core/online": 51776,
+      "core/restore": 76512,
+      "core/fit": 55992,
+      "core/mix": 27312,
+      "core/payload": 64336,
+      "core/tree": 31400,
+      "core/run": 64280,
+      "core/costs": 8399,
+      "core/pack.py": 5448,
+      "minarc.py": 32492,
+      "bank_codec.py": 1937,
+      "core/joint": 297688,
+      "core/joint_read": 76424
+    },
+    "online_reader": 110853,
+    "default_reader": 187365,
+    "default_install": 793996
+  },
+  "rows": [
+    {
+      "source": "Calgary",
+      "n": 3141622,
+      "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "parent": "52d38a8fe22732e24b3572ff19af57663cee798154815d22e3c0b464a3bc1a67",
+      "archive": "d042ddff8cfebeef6ce7946d45505b0bd01026050d4aac135caa0be45e58bd4e",
+      "old": 622922,
+      "new": 622424,
+      "image_member": 622336,
+      "exact": true,
+      "encode_cpu": 32.654185,
+      "encode_wall": 51.738,
+      "decode_cpu": 305.8155,
+      "decode_wall": 433.520664,
+      "compare_cpu": 0.098638,
+      "subprocess_peak_kib": 168788,
+      "decode_peak_kib": 168788,
+      "parent_members": {
+        "packet": 811327,
+        "online": 654269,
+        "expert": 635160,
+        "literal": 3141623,
+        "joint": 622834
+      },
+      "parent_encode_cpu": 997.743085,
+      "parent_decode_cpu": 173.6547,
+      "parent_encode_peak_kib": 274432,
+      "parent_decode_peak_kib": 168748,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            1490944,
+            0
+          ],
+          [
+            102400,
+            1
+          ],
+          [
+            780288,
+            0
+          ],
+          [
+            513864,
+            216
+          ],
+          [
+            254126,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            2,
+            0,
+            102400,
+            42086
+          ],
+          [
+            0,
+            4,
+            513864,
+            20009
+          ],
+          [
+            0,
+            16,
+            2525358,
+            560656
+          ]
+        ],
+        "overhead": 83
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            1490944,
+            0
+          ],
+          [
+            102400,
+            1
+          ],
+          [
+            780288,
+            0
+          ],
+          [
+            513864,
+            216
+          ],
+          [
+            254126,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            2,
+            0,
+            102400,
+            42086
+          ],
+          [
+            0,
+            17,
+            513864,
+            19511
+          ],
+          [
+            0,
+            16,
+            2525358,
+            560656
+          ]
+        ],
+        "overhead": 83
+      },
+      "whole": [],
+      "patches": [
+        [
+          2373632,
+          513864,
+          216,
+          20009,
+          19511
+        ]
+      ],
+      "declined": false,
+      "patched_member": 622336,
+      "inverse_cpu": 14.3588
+    },
+    {
+      "source": "Canterbury",
+      "n": 2810784,
+      "sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "parent": "b0092285f554acde59769866466964e8275f8c9a84853b0b6cb1aec478c86340",
+      "archive": "90e997fd1fc2aa7bce5bf6ef9f904399214700497d3f70251e6bb9f945d2e464",
+      "old": 329470,
+      "new": 328971,
+      "image_member": 328883,
+      "exact": true,
+      "encode_cpu": 33.30019,
+      "encode_wall": 39.366699,
+      "decode_cpu": 295.6901,
+      "decode_wall": 386.205191,
+      "compare_cpu": 0.035289,
+      "subprocess_peak_kib": 167796,
+      "decode_peak_kib": 167796,
+      "parent_members": {
+        "packet": 439928,
+        "online": 362380,
+        "expert": 336792,
+        "literal": 2810785,
+        "joint": 329382
+      },
+      "parent_encode_cpu": 847.519102,
+      "parent_decode_cpu": 206.33783,
+      "parent_encode_peak_kib": 274304,
+      "parent_decode_peak_kib": 168032,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            2254848,
+            0
+          ],
+          [
+            514944,
+            216
+          ],
+          [
+            40992,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            4,
+            514944,
+            20213
+          ],
+          [
+            0,
+            16,
+            2295840,
+            309112
+          ]
+        ],
+        "overhead": 57
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            2254848,
+            0
+          ],
+          [
+            514944,
+            216
+          ],
+          [
+            40992,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            514944,
+            19714
+          ],
+          [
+            0,
+            16,
+            2295840,
+            309112
+          ]
+        ],
+        "overhead": 57
+      },
+      "whole": [],
+      "patches": [
+        [
+          2254848,
+          514944,
+          216,
+          20213,
+          19714
+        ]
+      ],
+      "declined": false,
+      "patched_member": 328883,
+      "inverse_cpu": 18.9576
+    },
+    {
+      "source": "1593K3B.jpg",
+      "n": 72440,
+      "sha256": "c5350ca82f16c6faed6dd61687deb6c3ffbecbf3b7295f702c99fa81282558c6",
+      "parent": "809042bd8fac4ec1f35d45ffa693b5902b031ff35394ecfb862ef35ea5d4a8c5",
+      "archive": "809042bd8fac4ec1f35d45ffa693b5902b031ff35394ecfb862ef35ea5d4a8c5",
+      "old": 71418,
+      "new": 71418,
+      "image_member": null,
+      "exact": true,
+      "encode_cpu": 0.070939,
+      "encode_wall": 0.144614,
+      "decode_cpu": 11.6011,
+      "decode_wall": 15.434948,
+      "compare_cpu": 0.008136,
+      "subprocess_peak_kib": 158736,
+      "decode_peak_kib": 158736,
+      "parent_members": {
+        "packet": 71791,
+        "online": 71508,
+        "expert": 71364,
+        "joint": 71330,
+        "literal": 72441
+      },
+      "parent_encode_cpu": 27.3441,
+      "parent_decode_cpu": 6.0892,
+      "parent_encode_wall": 27.2991,
+      "parent_decode_wall": 5.8581,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158724,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            72440,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            16,
+            72440,
+            71299
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            72440,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            16,
+            72440,
+            71299
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [],
+      "patches": [],
+      "declined": true,
+      "patched_member": null,
+      "inverse_cpu": 0.0
+    },
+    {
+      "source": "beamer2thesis.jpg",
+      "n": 18029,
+      "sha256": "fb078fc9ba60c11655995df4d413213b6828863c32f09d35de8e00d1457224df",
+      "parent": "f9f068c90c2048b5d06c124e403a0e218d8c379e9f683dd7e048867e0be88f07",
+      "archive": "3211a7ae481f8946955fc21dfff6d8c8e40c29509676b9ce04f3edc0873450d6",
+      "old": 17514,
+      "new": 16362,
+      "image_member": 16274,
+      "exact": true,
+      "encode_cpu": 1.024978,
+      "encode_wall": 1.338903,
+      "decode_cpu": 0.7305,
+      "decode_wall": 0.910603,
+      "compare_cpu": 0.000422,
+      "subprocess_peak_kib": 22480,
+      "decode_peak_kib": 22480,
+      "parent_members": {
+        "packet": 17557,
+        "online": 17436,
+        "expert": 17426,
+        "literal": 18030
+      },
+      "parent_encode_cpu": 11.638,
+      "parent_decode_cpu": 2.8186,
+      "parent_encode_wall": 13.8457,
+      "parent_decode_wall": 3.098,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158464,
+      "parent_layout": {
+        "tag": "OCX1",
+        "member": 17426
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            18029,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            18029,
+            16243
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          16554,
+          242,
+          16281
+        ],
+        [
+          26,
+          16389,
+          242,
+          16116
+        ],
+        [
+          27,
+          16274,
+          242,
+          16001
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.440571
+    },
+    {
+      "source": "chart.bmp",
+      "n": 90294,
+      "sha256": "1a6da7168618a5f9446f00f67490097fcc6d4f5ddeed06e7f85907b5d75449df",
+      "parent": "77f2f362ae599c059b7bd8133b316a82080c952ed6909c00105f401b39fb97be",
+      "archive": "77f2f362ae599c059b7bd8133b316a82080c952ed6909c00105f401b39fb97be",
+      "old": 19116,
+      "new": 19116,
+      "image_member": 19842,
+      "exact": true,
+      "encode_cpu": 1.807834,
+      "encode_wall": 4.095999,
+      "decode_cpu": 7.8513,
+      "decode_wall": 12.974375,
+      "compare_cpu": 0.003196,
+      "subprocess_peak_kib": 158736,
+      "decode_peak_kib": 158736,
+      "parent_members": {
+        "packet": 25354,
+        "online": 20668,
+        "expert": 19131,
+        "joint": 19028,
+        "literal": 90295
+      },
+      "parent_encode_cpu": 23.2627,
+      "parent_decode_cpu": 6.2535,
+      "parent_encode_wall": 23.1971,
+      "parent_decode_wall": 5.8579,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158724,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            90294,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            6,
+            90294,
+            18997
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            90294,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            6,
+            90294,
+            18997
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          18,
+          29052,
+          39,
+          28982
+        ],
+        [
+          19,
+          26948,
+          39,
+          26878
+        ],
+        [
+          20,
+          24455,
+          39,
+          24385
+        ],
+        [
+          21,
+          21041,
+          39,
+          20971
+        ],
+        [
+          22,
+          20401,
+          39,
+          20331
+        ],
+        [
+          23,
+          19842,
+          39,
+          19772
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.918207
+    },
+    {
+      "source": "chart1.bmp",
+      "n": 44150,
+      "sha256": "cb315d4429148a1c1edad439f48eba0940d38359490ca48807f9845e0a65050f",
+      "parent": "2fda2f4c7666ca67633ecc2a2caa64b1e2b22fc0fbd3de8743e5eab0dd407016",
+      "archive": "8738390699ae6420468d1bfe8b400ba7b53d02ba3f9a9fe6c7e35e36d7a94505",
+      "old": 4869,
+      "new": 3328,
+      "image_member": 3240,
+      "exact": true,
+      "encode_cpu": 2.31169,
+      "encode_wall": 5.193968,
+      "decode_cpu": 2.0422,
+      "decode_wall": 3.550158,
+      "compare_cpu": 0.005916,
+      "subprocess_peak_kib": 25108,
+      "decode_peak_kib": 22476,
+      "parent_members": {
+        "packet": 7169,
+        "online": 6372,
+        "expert": 4806,
+        "joint": 4781,
+        "literal": 44151
+      },
+      "parent_encode_cpu": 27.9562,
+      "parent_decode_cpu": 5.1206,
+      "parent_encode_wall": 30.6407,
+      "parent_decode_wall": 5.3663,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158596,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            44150,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            10,
+            44150,
+            4750
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            44150,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            24,
+            44150,
+            3209
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          24,
+          3240,
+          48,
+          3161
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.967322
+    },
+    {
+      "source": "china.jpg",
+      "n": 196653,
+      "sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29",
+      "parent": "7820f580f955bad378c865b74b5b514dc2b8cc3d4859c4247b4b2c85521e16ef",
+      "archive": "7a3340da2bb6f5ea1eb49356627614ad36ed8688550e11b78e8a188b353f2ab1",
+      "old": 193405,
+      "new": 168496,
+      "image_member": 168408,
+      "exact": true,
+      "encode_cpu": 4.784413,
+      "encode_wall": 8.24311,
+      "decode_cpu": 3.119,
+      "decode_wall": 6.382644,
+      "compare_cpu": 0.004385,
+      "subprocess_peak_kib": 22592,
+      "decode_peak_kib": 22592,
+      "parent_members": {
+        "packet": 193987,
+        "online": 194063,
+        "expert": 193398,
+        "joint": 193317,
+        "literal": 196654
+      },
+      "parent_encode_cpu": 59.7177,
+      "parent_decode_cpu": 15.1324,
+      "parent_encode_wall": 59.0982,
+      "parent_decode_wall": 14.9061,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158980,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            196653,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            7,
+            196653,
+            193286
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            196653,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            196653,
+            168377
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          175903,
+          3241,
+          172631
+        ],
+        [
+          26,
+          171713,
+          3241,
+          168441
+        ],
+        [
+          27,
+          168408,
+          3241,
+          165136
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 2.4294
+    },
+    {
+      "source": "d12.jpg",
+      "n": 42173,
+      "sha256": "80d50f9dec1b55b463872ec3206b08c9679a595ec0dba6cc2524ea1ee7524fe1",
+      "parent": "3ab9e6c4e8460ea789e1521bd23f16ab87cd2fb9d9130857cd0e90529250e370",
+      "archive": "99e4b9ab82f22f4e3a5bb8e73079e1906cbfdd36e2f1846ea4d8be2120de442f",
+      "old": 26368,
+      "new": 19279,
+      "image_member": 19191,
+      "exact": true,
+      "encode_cpu": 1.064969,
+      "encode_wall": 1.271208,
+      "decode_cpu": 0.6898,
+      "decode_wall": 0.874673,
+      "compare_cpu": 0.000556,
+      "subprocess_peak_kib": 22480,
+      "decode_peak_kib": 22480,
+      "parent_members": {
+        "packet": 26280,
+        "online": 27005,
+        "expert": 26937,
+        "joint": 26910,
+        "literal": 42174
+      },
+      "parent_encode_cpu": 42.4714,
+      "parent_decode_cpu": 5.0684,
+      "parent_encode_wall": 47.7108,
+      "parent_decode_wall": 5.3318,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 273024,
+      "parent_layout": {
+        "tag": "FJX2",
+        "member": 26280
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            42173,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            42173,
+            19160
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          31224,
+          314,
+          30879
+        ],
+        [
+          26,
+          28218,
+          314,
+          27873
+        ],
+        [
+          27,
+          19191,
+          314,
+          18846
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.465644
+    },
+    {
+      "source": "flower.jpg",
+      "n": 142987,
+      "sha256": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638",
+      "parent": "aa45d667107c468cfa87e70ebdffdf2dfc81372f7129fd5eae47295d90ba6e11",
+      "archive": "474b1d07771a5c133d3a6fa2b9ff7b8f6a8e2452ca836c44949e33b18e600a5c",
+      "old": 133722,
+      "new": 116090,
+      "image_member": 116002,
+      "exact": true,
+      "encode_cpu": 2.904542,
+      "encode_wall": 4.823569,
+      "decode_cpu": 1.3016,
+      "decode_wall": 1.553676,
+      "compare_cpu": 0.000658,
+      "subprocess_peak_kib": 22592,
+      "decode_peak_kib": 22592,
+      "parent_members": {
+        "packet": 135430,
+        "online": 134058,
+        "expert": 133695,
+        "joint": 133634,
+        "literal": 142988
+      },
+      "parent_encode_cpu": 48.5744,
+      "parent_decode_cpu": 12.8253,
+      "parent_encode_wall": 48.4828,
+      "parent_decode_wall": 12.6088,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158980,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            142987,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            16,
+            142987,
+            133603
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            142987,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            142987,
+            115971
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          122887,
+          15518,
+          107338
+        ],
+        [
+          26,
+          118932,
+          15518,
+          103383
+        ],
+        [
+          27,
+          116002,
+          15518,
+          100453
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 1.44224
+    },
+    {
+      "source": "grace_hopper.jpg",
+      "n": 61306,
+      "sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+      "parent": "6771e3eb90b5563f1df4c54166085d925d67ff4650fa551537cbd5466982f9ab",
+      "archive": "72b120f74d2a19ed9f23cc6e5f766122e5a4dd72d9178e26415a5be625bccab9",
+      "old": 60197,
+      "new": 52914,
+      "image_member": 52826,
+      "exact": true,
+      "encode_cpu": 2.237645,
+      "encode_wall": 2.547971,
+      "decode_cpu": 1.2914,
+      "decode_wall": 3.402918,
+      "compare_cpu": 0.000844,
+      "subprocess_peak_kib": 22484,
+      "decode_peak_kib": 22484,
+      "parent_members": {
+        "packet": 60109,
+        "online": 60795,
+        "expert": 60584,
+        "joint": 60577,
+        "literal": 61307
+      },
+      "parent_encode_cpu": 29.1515,
+      "parent_decode_cpu": 1.6131,
+      "parent_encode_wall": 28.8871,
+      "parent_decode_wall": 1.4453,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 273024,
+      "parent_layout": {
+        "tag": "FJ20",
+        "member": 60109
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            61306,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            61306,
+            52795
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          55928,
+          373,
+          55524
+        ],
+        [
+          26,
+          54231,
+          373,
+          53827
+        ],
+        [
+          27,
+          52826,
+          373,
+          52422
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 1.07045
+    },
+    {
+      "source": "impexp.bmp",
+      "n": 1370214,
+      "sha256": "d8256c9131b99df954fc1272bfe2e78f775c4520f5fca7365f2ff018b1160f3c",
+      "parent": "a2993c0fc0650cd557ed8cb8d7d26712e219c5cf65beb3b8c32ac78c161d721e",
+      "archive": "a2993c0fc0650cd557ed8cb8d7d26712e219c5cf65beb3b8c32ac78c161d721e",
+      "old": 54340,
+      "new": 54340,
+      "image_member": 75694,
+      "exact": true,
+      "encode_cpu": 21.027721,
+      "encode_wall": 27.971385,
+      "decode_cpu": 123.5769,
+      "decode_wall": 166.533258,
+      "compare_cpu": 0.016311,
+      "subprocess_peak_kib": 161296,
+      "decode_peak_kib": 161296,
+      "parent_members": {
+        "packet": 82343,
+        "online": 56346,
+        "expert": 54446,
+        "joint": 54252,
+        "literal": 1370215
+      },
+      "parent_encode_cpu": 378.2615,
+      "parent_decode_cpu": 89.4185,
+      "parent_encode_wall": 400.7858,
+      "parent_decode_wall": 124.9983,
+      "parent_encode_peak_kib": 274048,
+      "parent_decode_peak_kib": 161284,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            1370214,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            16,
+            1370214,
+            54221
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            1370214,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            16,
+            1370214,
+            54221
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          18,
+          122058,
+          45,
+          121982
+        ],
+        [
+          19,
+          102195,
+          45,
+          102119
+        ],
+        [
+          20,
+          75694,
+          45,
+          75618
+        ],
+        [
+          21,
+          147768,
+          45,
+          147692
+        ],
+        [
+          22,
+          121871,
+          45,
+          121795
+        ],
+        [
+          23,
+          88701,
+          45,
+          88625
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 10.7253
+    },
+    {
+      "source": "logo1.bmp",
+      "n": 48822,
+      "sha256": "74315e2daa36f16464bc9596d3a9afc720a9c55ece6f45d496511f803e7db951",
+      "parent": "8a5187ee5ee975f11461e181d1cef522dd868af4352affb6f2cdb74575726921",
+      "archive": "b2c1219e2a607bdc2640c39b973de8cc1967a12b9cc6d147d7cf0b732e82de06",
+      "old": 5202,
+      "new": 5014,
+      "image_member": 4926,
+      "exact": true,
+      "encode_cpu": 12.203821,
+      "encode_wall": 14.087698,
+      "decode_cpu": 3.6468,
+      "decode_wall": 4.254524,
+      "compare_cpu": 0.001072,
+      "subprocess_peak_kib": 22476,
+      "decode_peak_kib": 22476,
+      "parent_members": {
+        "packet": 11372,
+        "online": 11324,
+        "expert": 6922,
+        "joint": 5114,
+        "literal": 48823
+      },
+      "parent_encode_cpu": 17.2155,
+      "parent_decode_cpu": 2.1048,
+      "parent_encode_wall": 18.2967,
+      "parent_decode_wall": 1.89,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 162948,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            48024,
+            92
+          ],
+          [
+            798,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            4,
+            48024,
+            5000
+          ],
+          [
+            0,
+            2,
+            798,
+            65
+          ]
+        ],
+        "overhead": 49
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            48822,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            24,
+            48822,
+            4895
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          24,
+          4926,
+          50,
+          4845
+        ]
+      ],
+      "patches": [
+        [
+          0,
+          48024,
+          92,
+          5000,
+          4937
+        ]
+      ],
+      "declined": false,
+      "patched_member": 5051,
+      "inverse_cpu": 5.89817
+    },
+    {
+      "source": "logopolito.jpg",
+      "n": 292349,
+      "sha256": "00426a687dd531429a929a13412c8a452d47698f688c89b8b4d15c988eefb0be",
+      "parent": "5dc70876206261d5327bb428d8865b7d7c484b611cf69905621ef8b95216bd0a",
+      "archive": "33d68189d18fd4b383340690a0175e1e72b33c02993bdb3a78a878d5a1446320",
+      "old": 257688,
+      "new": 210468,
+      "image_member": 210380,
+      "exact": true,
+      "encode_cpu": 7.555136,
+      "encode_wall": 16.879305,
+      "decode_cpu": 3.692,
+      "decode_wall": 8.496037,
+      "compare_cpu": 0.004556,
+      "subprocess_peak_kib": 22856,
+      "decode_peak_kib": 22856,
+      "parent_members": {
+        "packet": 257600,
+        "online": 261708,
+        "expert": 260188,
+        "joint": 260130,
+        "literal": 292350
+      },
+      "parent_encode_cpu": 93.1882,
+      "parent_decode_cpu": 6.3651,
+      "parent_encode_wall": 93.1378,
+      "parent_decode_wall": 6.1693,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 273024,
+      "parent_layout": {
+        "tag": "FJX2",
+        "member": 257600
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            292349,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            292349,
+            210349
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          227838,
+          4256,
+          223551
+        ],
+        [
+          26,
+          218227,
+          4256,
+          213940
+        ],
+        [
+          27,
+          210380,
+          4256,
+          206093
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 3.5966
+    },
+    {
+      "source": "nut.bmp",
+      "n": 133974,
+      "sha256": "24c58949c0d9a087f6475a125eb08dcbb3395b67e8e45ad1025b294873ecffd3",
+      "parent": "f38623f9f2fccad8cc63955c392896b2f3a117f9be4796ae34eb94a593105536",
+      "archive": "f38623f9f2fccad8cc63955c392896b2f3a117f9be4796ae34eb94a593105536",
+      "old": 68420,
+      "new": 68420,
+      "image_member": 74636,
+      "exact": true,
+      "encode_cpu": 3.968667,
+      "encode_wall": 5.252314,
+      "decode_cpu": 16.104,
+      "decode_wall": 19.178512,
+      "compare_cpu": 0.002381,
+      "subprocess_peak_kib": 158864,
+      "decode_peak_kib": 158864,
+      "parent_members": {
+        "packet": 83134,
+        "online": 69382,
+        "expert": 68411,
+        "joint": 68332,
+        "literal": 133975
+      },
+      "parent_encode_cpu": 44.3539,
+      "parent_decode_cpu": 12.8356,
+      "parent_encode_wall": 44.1968,
+      "parent_decode_wall": 12.5414,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158852,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            133974,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            16,
+            133974,
+            68301
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            133974,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            16,
+            133974,
+            68301
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          18,
+          90941,
+          39,
+          90871
+        ],
+        [
+          19,
+          82812,
+          39,
+          82742
+        ],
+        [
+          20,
+          75560,
+          39,
+          75490
+        ],
+        [
+          21,
+          83845,
+          39,
+          83775
+        ],
+        [
+          22,
+          78854,
+          39,
+          78784
+        ],
+        [
+          23,
+          74636,
+          39,
+          74566
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 1.88367
+    },
+    {
+      "source": "padded.bmp",
+      "n": 56142,
+      "sha256": "0cfc298ba8d4a1f627f354f0f193f5ba5f975d6ec0ad3a14524857137a09d8b3",
+      "parent": "c212f9aa1574ed325772a9228194b60275d527a62972d704442bdb3cf1dce176",
+      "archive": "c212f9aa1574ed325772a9228194b60275d527a62972d704442bdb3cf1dce176",
+      "old": 348,
+      "new": 348,
+      "image_member": 468,
+      "exact": true,
+      "encode_cpu": 1.52268,
+      "encode_wall": 2.019647,
+      "decode_cpu": 4.7917,
+      "decode_wall": 5.530661,
+      "compare_cpu": 0.000598,
+      "subprocess_peak_kib": 158592,
+      "decode_peak_kib": 158592,
+      "parent_members": {
+        "packet": 689,
+        "online": 268,
+        "expert": 260,
+        "joint": 272,
+        "literal": 56143
+      },
+      "parent_encode_cpu": 27.0611,
+      "parent_decode_cpu": 2.9055,
+      "parent_encode_wall": 27.5629,
+      "parent_decode_wall": 2.7543,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158592,
+      "parent_layout": {
+        "tag": "OCX1",
+        "member": 260
+      },
+      "archive_layout": {
+        "tag": "OCX1",
+        "member": 260
+      },
+      "whole": [
+        [
+          18,
+          933,
+          43,
+          859
+        ],
+        [
+          19,
+          774,
+          43,
+          700
+        ],
+        [
+          20,
+          512,
+          43,
+          438
+        ],
+        [
+          21,
+          830,
+          43,
+          756
+        ],
+        [
+          22,
+          709,
+          43,
+          635
+        ],
+        [
+          23,
+          468,
+          43,
+          394
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.721737
+    },
+    {
+      "source": "palette.bmp",
+      "n": 48694,
+      "sha256": "685a422ae2850f3351cf8895b62cb8cb237fd8ab3d56f2d5450188570ab1fc20",
+      "parent": "8085ca5184ff2ffa548d1583579c3fe435e039750b5bcae8e411e8052034a9d0",
+      "archive": "8085ca5184ff2ffa548d1583579c3fe435e039750b5bcae8e411e8052034a9d0",
+      "old": 7227,
+      "new": 7227,
+      "image_member": 10487,
+      "exact": true,
+      "encode_cpu": 0.610732,
+      "encode_wall": 0.707916,
+      "decode_cpu": 4.6831,
+      "decode_wall": 5.421838,
+      "compare_cpu": 0.004591,
+      "subprocess_peak_kib": 158608,
+      "decode_peak_kib": 158608,
+      "parent_members": {
+        "packet": 10298,
+        "online": 7946,
+        "expert": 7155,
+        "joint": 7139,
+        "literal": 48695
+      },
+      "parent_encode_cpu": 33.1726,
+      "parent_decode_cpu": 6.3728,
+      "parent_encode_wall": 38.4468,
+      "parent_decode_wall": 7.8812,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158596,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            48694,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            6,
+            48694,
+            7108
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            48694,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            6,
+            48694,
+            7108
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          18,
+          11570,
+          511,
+          11028
+        ],
+        [
+          19,
+          11042,
+          511,
+          10500
+        ],
+        [
+          20,
+          10487,
+          511,
+          9945
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.243094
+    },
+    {
+      "source": "salome_interface04.jpg",
+      "n": 153149,
+      "sha256": "13170f31a52ee2f5db398109e791cfee2cf9aebfe924e293dd13532a2ac5b3cf",
+      "parent": "a70fd69692c2d6dedc633e2fccbb02f0e72586c3e7a01acf1ae7335a82847865",
+      "archive": "cb8a4ea18fe4e0dcb8922fc54774a27a4c0f3378ac93610a031505a45b3f9531",
+      "old": 118259,
+      "new": 108658,
+      "image_member": 108570,
+      "exact": true,
+      "encode_cpu": 3.018739,
+      "encode_wall": 3.584874,
+      "decode_cpu": 1.5029,
+      "decode_wall": 2.242737,
+      "compare_cpu": 0.006171,
+      "subprocess_peak_kib": 22604,
+      "decode_peak_kib": 22604,
+      "parent_members": {
+        "packet": 122779,
+        "online": 118835,
+        "expert": 118278,
+        "joint": 118171,
+        "literal": 153150
+      },
+      "parent_encode_cpu": 53.4585,
+      "parent_decode_cpu": 11.1975,
+      "parent_encode_wall": 53.3752,
+      "parent_decode_wall": 11.0038,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158980,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            153149,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            6,
+            153149,
+            118140
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            153149,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            153149,
+            108539
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          120703,
+          7427,
+          113245
+        ],
+        [
+          26,
+          115974,
+          7427,
+          108516
+        ],
+        [
+          27,
+          108570,
+          7427,
+          101112
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 1.41244
+    },
+    {
+      "source": "slide.bmp",
+      "n": 50622,
+      "sha256": "0cd44df994e924ce85187b4050779b917de5be36fd8ab632bb2ba49a31dec215",
+      "parent": "ebee048b1c91b0033b9f24f1908688d78671f4d755d357ea286795dd41e8639a",
+      "archive": "ebee048b1c91b0033b9f24f1908688d78671f4d755d357ea286795dd41e8639a",
+      "old": 3557,
+      "new": 3557,
+      "image_member": 4128,
+      "exact": true,
+      "encode_cpu": 1.396855,
+      "encode_wall": 1.668627,
+      "decode_cpu": 7.8496,
+      "decode_wall": 9.13113,
+      "compare_cpu": 0.001863,
+      "subprocess_peak_kib": 158736,
+      "decode_peak_kib": 158736,
+      "parent_members": {
+        "packet": 7114,
+        "online": 3549,
+        "expert": 3482,
+        "joint": 3469,
+        "literal": 50623
+      },
+      "parent_encode_cpu": 21.8141,
+      "parent_decode_cpu": 3.8462,
+      "parent_encode_wall": 22.0599,
+      "parent_decode_wall": 3.9518,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158724,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            50622,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            15,
+            50622,
+            3438
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            50622,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            15,
+            50622,
+            3438
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          18,
+          5659,
+          43,
+          5585
+        ],
+        [
+          19,
+          5104,
+          43,
+          5030
+        ],
+        [
+          20,
+          4128,
+          43,
+          4054
+        ],
+        [
+          21,
+          7687,
+          43,
+          7613
+        ],
+        [
+          22,
+          6345,
+          43,
+          6271
+        ],
+        [
+          23,
+          4833,
+          43,
+          4759
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.670799
+    },
+    {
+      "source": "texture.bmp",
+      "n": 248886,
+      "sha256": "da5ea6591b912c0c5c09a7501a95356cd432cb663c4adc16babe3533156cb9dd",
+      "parent": "0d8d64451c291f9c9be0ee790337165fecd01cd008463ac2903d52051de7fe23",
+      "archive": "d63bce3558e40cef6009570206a3f8597c25852d207c4d73774e99a64b30b275",
+      "old": 101905,
+      "new": 79976,
+      "image_member": 79888,
+      "exact": true,
+      "encode_cpu": 5.672466,
+      "encode_wall": 12.997512,
+      "decode_cpu": 1.5763,
+      "decode_wall": 3.692888,
+      "compare_cpu": 0.003092,
+      "subprocess_peak_kib": 22712,
+      "decode_peak_kib": 22712,
+      "parent_members": {
+        "packet": 145854,
+        "online": 120718,
+        "expert": 103615,
+        "joint": 101817,
+        "literal": 248887
+      },
+      "parent_encode_cpu": 102.7472,
+      "parent_decode_cpu": 17.767,
+      "parent_encode_wall": 103.0464,
+      "parent_decode_wall": 17.6488,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 159104,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            248886,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            15,
+            248886,
+            101786
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            248886,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            23,
+            248886,
+            79857
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          18,
+          188392,
+          37,
+          188324
+        ],
+        [
+          19,
+          155907,
+          37,
+          155839
+        ],
+        [
+          20,
+          127358,
+          37,
+          127290
+        ],
+        [
+          21,
+          83436,
+          37,
+          83368
+        ],
+        [
+          22,
+          82149,
+          37,
+          82081
+        ],
+        [
+          23,
+          79888,
+          37,
+          79820
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 2.77292
+    },
+    {
+      "source": "texture.jpg",
+      "n": 22622,
+      "sha256": "5b03781a76ea06124df840a4cb4737b57a2bf459e50d6eb434f3ac829e37b183",
+      "parent": "5b9cfd34db98e9b7e8d16aafe63e361f88a120e2b66fabde3b65de4422fcd9b3",
+      "archive": "7321c18a6f5bf2f74e34030f5bb963dbdcdb87958c1de6babdd40972a10647d0",
+      "old": 22228,
+      "new": 18823,
+      "image_member": 18735,
+      "exact": true,
+      "encode_cpu": 0.684047,
+      "encode_wall": 0.765956,
+      "decode_cpu": 0.8524,
+      "decode_wall": 1.201101,
+      "compare_cpu": 0.000431,
+      "subprocess_peak_kib": 22480,
+      "decode_peak_kib": 22480,
+      "parent_members": {
+        "packet": 22140,
+        "online": 22184,
+        "expert": 22158,
+        "literal": 22623
+      },
+      "parent_encode_cpu": 17.1499,
+      "parent_decode_cpu": 3.2612,
+      "parent_encode_wall": 17.8155,
+      "parent_decode_wall": 3.1189,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 273024,
+      "parent_layout": {
+        "tag": "FJ22",
+        "member": 22140
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            22622,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            22622,
+            18704
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          19215,
+          446,
+          18738
+        ],
+        [
+          26,
+          18957,
+          446,
+          18480
+        ],
+        [
+          27,
+          18735,
+          446,
+          18258
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.371687
+    },
+    {
+      "source": "texture1.bmp",
+      "n": 49206,
+      "sha256": "09b82153ec19b14aa42a714401fb97612c4768fed3eeb6eff404410960589f6d",
+      "parent": "19373e7e73699c67acbfdb61050de5ef05190794c38d335dfa6dc80f12b44a28",
+      "archive": "4594731173b5806ff77e7e8b2b68a57d948349420417fc97afdc369101966b5e",
+      "old": 26676,
+      "new": 22882,
+      "image_member": 22794,
+      "exact": true,
+      "encode_cpu": 1.804994,
+      "encode_wall": 2.036746,
+      "decode_cpu": 1.0454,
+      "decode_wall": 1.28199,
+      "compare_cpu": 0.000462,
+      "subprocess_peak_kib": 22476,
+      "decode_peak_kib": 22476,
+      "parent_members": {
+        "packet": 36598,
+        "online": 28957,
+        "expert": 26765,
+        "joint": 26588,
+        "literal": 49207
+      },
+      "parent_encode_cpu": 34.0825,
+      "parent_decode_cpu": 12.5006,
+      "parent_encode_wall": 35.7514,
+      "parent_decode_wall": 12.2014,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158596,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            49206,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            6,
+            49206,
+            26557
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            49206,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            23,
+            49206,
+            22763
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          18,
+          30348,
+          34,
+          30283
+        ],
+        [
+          19,
+          28327,
+          34,
+          28262
+        ],
+        [
+          20,
+          26183,
+          34,
+          26118
+        ],
+        [
+          21,
+          23365,
+          34,
+          23300
+        ],
+        [
+          22,
+          22994,
+          34,
+          22929
+        ],
+        [
+          23,
+          22794,
+          34,
+          22729
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.86494
+    },
+    {
+      "source": "texture1.jpg",
+      "n": 4256,
+      "sha256": "6a5d4870cf23f109d3f946e1f136e06570914e631d258efabd4c3c3de87adc97",
+      "parent": "9d8cd9c4d2197cc66137d11edd5f855de2cae6a385a477233c177f7476853dd4",
+      "archive": "40a72a74a2fb229544f4da9f6ec9898974cdd721fdc6046a8338764664258d46",
+      "old": 4102,
+      "new": 3824,
+      "image_member": 3736,
+      "exact": true,
+      "encode_cpu": 0.206326,
+      "encode_wall": 0.470801,
+      "decode_cpu": 0.5261,
+      "decode_wall": 1.428329,
+      "compare_cpu": 0.003599,
+      "subprocess_peak_kib": 22468,
+      "decode_peak_kib": 22468,
+      "parent_members": {
+        "packet": 4238,
+        "online": 4020,
+        "expert": 4014,
+        "literal": 4257
+      },
+      "parent_encode_cpu": 8.5768,
+      "parent_decode_cpu": 1.4803,
+      "parent_encode_wall": 10.3428,
+      "parent_decode_wall": 0.8799,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158464,
+      "parent_layout": {
+        "tag": "OCX1",
+        "member": 4014
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            4256,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            4256,
+            3705
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          3774,
+          446,
+          3297
+        ],
+        [
+          26,
+          3761,
+          446,
+          3284
+        ],
+        [
+          27,
+          3736,
+          446,
+          3259
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.069338
+    },
+    {
+      "source": "texture2.jpg",
+      "n": 4983,
+      "sha256": "9954ce47af1bdd2101452a30288f360ffb134a1c256765495abbced669b70fe3",
+      "parent": "0997ceb1d02861e6bdbea7406b45d0fe4cec9731725b8442d7cf82725a9b20f1",
+      "archive": "c38fc4cc775e7a5324e4915ee6173dce00a28d36f7e53a7cf3186325940ea7fb",
+      "old": 4735,
+      "new": 4183,
+      "image_member": 4095,
+      "exact": true,
+      "encode_cpu": 0.425832,
+      "encode_wall": 0.65239,
+      "decode_cpu": 0.4009,
+      "decode_wall": 0.575707,
+      "compare_cpu": 0.001768,
+      "subprocess_peak_kib": 22468,
+      "decode_peak_kib": 22468,
+      "parent_members": {
+        "packet": 4867,
+        "online": 4652,
+        "expert": 4647,
+        "literal": 4984
+      },
+      "parent_encode_cpu": 10.6486,
+      "parent_decode_cpu": 2.1809,
+      "parent_encode_wall": 14.1344,
+      "parent_decode_wall": 1.7977,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158464,
+      "parent_layout": {
+        "tag": "OCX1",
+        "member": 4647
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            4983,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            4983,
+            4064
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          4173,
+          490,
+          3652
+        ],
+        [
+          26,
+          4163,
+          490,
+          3642
+        ],
+        [
+          27,
+          4095,
+          490,
+          3574
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.114125
+    },
+    {
+      "source": "texture3.bmp",
+      "n": 49206,
+      "sha256": "824797e702fee64db9f6877c095053e02a1b31a471b51452ddbe09b348ede180",
+      "parent": "b120cf9727499fc0c45c34c16aa1e68e9e22972d8915ba35bede1bd7c04b66aa",
+      "archive": "f9a9461662b52d13639d58683f2391ca300fc4e740c3ba81fcf6b31162be58b8",
+      "old": 19515,
+      "new": 12999,
+      "image_member": 12911,
+      "exact": true,
+      "encode_cpu": 1.504372,
+      "encode_wall": 1.680062,
+      "decode_cpu": 1.2052,
+      "decode_wall": 1.70581,
+      "compare_cpu": 0.000444,
+      "subprocess_peak_kib": 22476,
+      "decode_peak_kib": 22476,
+      "parent_members": {
+        "packet": 30615,
+        "online": 23756,
+        "expert": 19766,
+        "joint": 19427,
+        "literal": 49207
+      },
+      "parent_encode_cpu": 39.3919,
+      "parent_decode_cpu": 7.1621,
+      "parent_encode_wall": 41.283,
+      "parent_decode_wall": 8.0653,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158724,
+      "parent_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            49206,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            15,
+            49206,
+            19396
+          ]
+        ],
+        "overhead": 31
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            49206,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            23,
+            49206,
+            12880
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          18,
+          25823,
+          34,
+          25758
+        ],
+        [
+          19,
+          22236,
+          34,
+          22171
+        ],
+        [
+          20,
+          18365,
+          34,
+          18300
+        ],
+        [
+          21,
+          13488,
+          34,
+          13423
+        ],
+        [
+          22,
+          13209,
+          34,
+          13144
+        ],
+        [
+          23,
+          12911,
+          34,
+          12846
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.80006
+    },
+    {
+      "source": "texture3.jpg",
+      "n": 3245,
+      "sha256": "54b9a57e24ae6ef49b2e5ffd4cf0511e793346b7309bcf5915e50d9097c85323",
+      "parent": "ff7615089a76af1e94fca1c1611bbe645ea0f6bc85381733e342d519947d34b3",
+      "archive": "83e8db105eca518fe70a659c3f4bcb683b3c4b9e2e8bdb63bdae22b5991adee8",
+      "old": 3315,
+      "new": 2878,
+      "image_member": 2790,
+      "exact": true,
+      "encode_cpu": 0.181724,
+      "encode_wall": 0.209428,
+      "decode_cpu": 0.7116,
+      "decode_wall": 0.954564,
+      "compare_cpu": 0.000267,
+      "subprocess_peak_kib": 22480,
+      "decode_peak_kib": 22480,
+      "parent_members": {
+        "packet": 3227,
+        "literal": 3246
+      },
+      "parent_encode_cpu": 5.5342,
+      "parent_decode_cpu": 1.7612,
+      "parent_encode_wall": 8.2516,
+      "parent_decode_wall": 1.5404,
+      "parent_encode_peak_kib": 273792,
+      "parent_decode_peak_kib": 273024,
+      "parent_layout": {
+        "tag": "FJX1",
+        "member": 3227
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            3245,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            27,
+            3245,
+            2759
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          25,
+          2805,
+          446,
+          2328
+        ],
+        [
+          26,
+          2814,
+          446,
+          2337
+        ],
+        [
+          27,
+          2790,
+          446,
+          2313
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.073458
+    },
+    {
+      "source": "tiny.bmp",
+      "n": 27702,
+      "sha256": "6ab2f9e8a78598a173330dc821097bd6b4601b72e4eb761181fb55b78b1a6390",
+      "parent": "252610e5251fa86adfa539e52627b4f972a0d9f061c07340167cb01b6a19d77e",
+      "archive": "881b6a0aa5104a6f91c5b50a9ec4a8d3deb3c17c78a9949946d448c5f24565e3",
+      "old": 21263,
+      "new": 17985,
+      "image_member": 17897,
+      "exact": true,
+      "encode_cpu": 0.814772,
+      "encode_wall": 1.791282,
+      "decode_cpu": 0.6141,
+      "decode_wall": 1.612974,
+      "compare_cpu": 0.008488,
+      "subprocess_peak_kib": 22284,
+      "decode_peak_kib": 22284,
+      "parent_members": {
+        "packet": 23176,
+        "online": 21213,
+        "expert": 21175,
+        "literal": 27703
+      },
+      "parent_encode_cpu": 13.4123,
+      "parent_decode_cpu": 3.0471,
+      "parent_encode_wall": 14.9201,
+      "parent_decode_wall": 3.7231,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 158592,
+      "parent_layout": {
+        "tag": "OCX1",
+        "member": 21175
+      },
+      "archive_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            27702,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            23,
+            27702,
+            17866
+          ]
+        ],
+        "overhead": 31
+      },
+      "whole": [
+        [
+          18,
+          22561,
+          38,
+          22492
+        ],
+        [
+          19,
+          21155,
+          38,
+          21086
+        ],
+        [
+          20,
+          19831,
+          38,
+          19762
+        ],
+        [
+          21,
+          18141,
+          38,
+          18072
+        ],
+        [
+          22,
+          17965,
+          38,
+          17896
+        ],
+        [
+          23,
+          17897,
+          38,
+          17828
+        ]
+      ],
+      "patches": [],
+      "declined": false,
+      "patched_member": null,
+      "inverse_cpu": 0.36593
+    },
+    {
+      "source": "xfce-blue.jpg",
+      "n": 197011,
+      "sha256": "12ef92faa671ad1677d9669810e2382d46f66392ae91bfb9d212bfc9030efbb8",
+      "parent": "f19661abfd375f5dae54bca05f43ab4dc1b789c48dc90a2eae58bac2e00ab339",
+      "archive": "f19661abfd375f5dae54bca05f43ab4dc1b789c48dc90a2eae58bac2e00ab339",
+      "old": 172118,
+      "new": 172118,
+      "image_member": null,
+      "exact": true,
+      "encode_cpu": 0.053234,
+      "encode_wall": 0.133464,
+      "decode_cpu": 6.7903,
+      "decode_wall": 10.657003,
+      "compare_cpu": 0.001843,
+      "subprocess_peak_kib": 273024,
+      "decode_peak_kib": 273024,
+      "parent_members": {
+        "packet": 172030,
+        "online": 174525,
+        "expert": 173460,
+        "joint": 173197,
+        "literal": 197012
+      },
+      "parent_encode_cpu": 71.9964,
+      "parent_decode_cpu": 5.6632,
+      "parent_encode_wall": 71.7434,
+      "parent_decode_wall": 5.4079,
+      "parent_encode_peak_kib": 273920,
+      "parent_decode_peak_kib": 273024,
+      "parent_layout": {
+        "tag": "FJX2",
+        "member": 172030
+      },
+      "archive_layout": {
+        "tag": "FJX2",
+        "member": 172030
+      },
+      "whole": [],
+      "patches": [],
+      "declined": true,
+      "patched_member": null,
+      "inverse_cpu": 0.0
+    }
+  ],
+  "totals": {
+    "calgary": {
+      "inputs": 1,
+      "wins": 1,
+      "raw": 3141622,
+      "old": 622922,
+      "new": 622424,
+      "saved": 498,
+      "framing": 88,
+      "parent_encode_cpu": 997.743085,
+      "added_cpu": 32.654185,
+      "staged_encode_cpu": 1030.39727,
+      "within_added_verify_cpu": 14.3588,
+      "parent_decode_cpu": 173.6547,
+      "decode_cpu": 305.8155,
+      "compare_cpu": 0.098638
+    },
+    "canterbury": {
+      "inputs": 1,
+      "wins": 1,
+      "raw": 2810784,
+      "old": 329470,
+      "new": 328971,
+      "saved": 499,
+      "framing": 88,
+      "parent_encode_cpu": 847.519102,
+      "added_cpu": 33.30019,
+      "staged_encode_cpu": 880.819292,
+      "within_added_verify_cpu": 18.9576,
+      "parent_decode_cpu": 206.33783,
+      "decode_cpu": 295.6901,
+      "compare_cpu": 0.035289
+    },
+    "images": {
+      "inputs": 25,
+      "wins": 17,
+      "raw": 3429115,
+      "old": 1417507,
+      "new": 1260703,
+      "saved": 156804,
+      "framing": 2200,
+      "parent_encode_cpu": 1242.1812,
+      "added_cpu": 78.859128,
+      "staged_encode_cpu": 1321.040328,
+      "within_added_verify_cpu": 38.318102,
+      "parent_decode_cpu": 244.7907,
+      "decode_cpu": 208.1962,
+      "compare_cpu": 0.08205
+    },
+    "bmp": {
+      "inputs": 12,
+      "wins": 6,
+      "raw": 2217912,
+      "old": 332438,
+      "new": 295192,
+      "saved": 37246,
+      "framing": 1056,
+      "parent_encode_cpu": 762.7315,
+      "added_cpu": 54.646604,
+      "staged_encode_cpu": 817.378104,
+      "within_added_verify_cpu": 26.832149,
+      "parent_decode_cpu": 169.3343,
+      "decode_cpu": 174.9866,
+      "compare_cpu": 0.048414
+    },
+    "jpeg": {
+      "inputs": 13,
+      "wins": 11,
+      "raw": 1211203,
+      "old": 1085069,
+      "new": 965511,
+      "saved": 119558,
+      "framing": 1144,
+      "parent_encode_cpu": 479.4497,
+      "added_cpu": 24.212524,
+      "staged_encode_cpu": 503.662224,
+      "within_added_verify_cpu": 11.485953,
+      "parent_decode_cpu": 75.4564,
+      "decode_cpu": 33.2096,
+      "compare_cpu": 0.033636
+    },
+    "all": {
+      "inputs": 27,
+      "wins": 19,
+      "raw": 9381521,
+      "old": 2369899,
+      "new": 2212098,
+      "saved": 157801,
+      "framing": 2376,
+      "parent_encode_cpu": 3087.443387,
+      "added_cpu": 144.813503,
+      "staged_encode_cpu": 3232.25689,
+      "within_added_verify_cpu": 71.634502,
+      "parent_decode_cpu": 624.78323,
+      "decode_cpu": 809.7018,
+      "compare_cpu": 0.215977
+    }
+  },
+  "auxiliary": {
+    "build-joint": {
+      "cpu": 97.37464,
+      "wall": 103.3616979569997,
+      "rss": 348564
+    },
+    "build-joint_read": {
+      "cpu": 32.663148,
+      "wall": 36.94726311099657,
+      "rss": 288540
+    },
+    "image_tests4": {
+      "cpu": 14.029703000000001,
+      "wall": 25.902467936000903,
+      "peak_kib": 273920,
+      "code": 0
+    },
+    "regression": {
+      "cpu": 221.458531,
+      "wall": 313.01013698599854,
+      "peak_kib": 308804,
+      "code": 0
+    },
+    "fresh": {
+      "cpu": 49.166805,
+      "wall": 75.38254289399993,
+      "peak_kib": 273920,
+      "code": 0
+    },
+    "fixtures": {
+      "cpu": 6.689254,
+      "wall": 9.038206310000533,
+      "peak_kib": 144284,
+      "code": 0
+    },
+    "proofchecked": {
+      "cpu": 38.552955999999995,
+      "wall": 46.64414829100133,
+      "peak_kib": 494540,
+      "code": 0
+    },
+    "fresh_texture1.bmp": {
+      "encode": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 49206,
+        "output_bytes": 22882,
+        "output_sha256": "4594731173b5806ff77e7e8b2b68a57d948349420417fc97afdc369101966b5e",
+        "member_offers": [
+          {
+            "packet": 36598,
+            "online": 28957,
+            "expert": 26765,
+            "joint": 26588,
+            "images": 22794,
+            "literal": 49207
+          }
+        ],
+        "wall_s": 57.7775,
+        "cpu_s": 41.4915,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 22882,
+        "output_bytes": 49206,
+        "output_sha256": "09b82153ec19b14aa42a714401fb97612c4768fed3eeb6eff404410960589f6d",
+        "wall_s": 0.4828,
+        "cpu_s": 0.5422,
+        "peak_process_KiB": 14848
+      }
+    },
+    "fresh_texture3.jpg": {
+      "encode": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 3245,
+        "output_bytes": 2878,
+        "output_sha256": "83e8db105eca518fe70a659c3f4bcb683b3c4b9e2e8bdb63bdae22b5991adee8",
+        "member_offers": [
+          {
+            "images": 2790,
+            "packet": 3227,
+            "literal": 3246
+          }
+        ],
+        "wall_s": 11.203,
+        "cpu_s": 5.8231,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 2878,
+        "output_bytes": 3245,
+        "output_sha256": "54b9a57e24ae6ef49b2e5ffd4cf0511e793346b7309bcf5915e50d9097c85323",
+        "wall_s": 0.175,
+        "cpu_s": 0.9038,
+        "peak_process_KiB": 14720
+      }
+    },
+    "prior_replay_Calgary": {
+      "source": "Calgary",
+      "n": 3141622,
+      "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "parent": "52d38a8fe22732e24b3572ff19af57663cee798154815d22e3c0b464a3bc1a67",
+      "archive": "52d38a8fe22732e24b3572ff19af57663cee798154815d22e3c0b464a3bc1a67",
+      "old": 622922,
+      "new": 622922,
+      "image_member": null,
+      "exact": true,
+      "encode_cpu": 0.072556,
+      "encode_wall": 0.080911,
+      "decode_cpu": 319.467,
+      "decode_wall": 408.767241,
+      "compare_cpu": 0.035735,
+      "subprocess_peak_kib": 168740,
+      "decode_peak_kib": 168740
+    },
+    "prior_replay_Canterbury": {
+      "source": "Canterbury",
+      "n": 2810784,
+      "sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "parent": "b0092285f554acde59769866466964e8275f8c9a84853b0b6cb1aec478c86340",
+      "archive": "b0092285f554acde59769866466964e8275f8c9a84853b0b6cb1aec478c86340",
+      "old": 329470,
+      "new": 329470,
+      "image_member": null,
+      "exact": true,
+      "encode_cpu": 0.063291,
+      "encode_wall": 0.065956,
+      "decode_cpu": 242.1837,
+      "decode_wall": 308.992766,
+      "compare_cpu": 0.036644,
+      "subprocess_peak_kib": 168060,
+      "decode_peak_kib": 168060
+    }
+  }
+}

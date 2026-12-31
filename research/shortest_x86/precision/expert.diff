@@ -1,0 +1,59 @@
+--- adaptive_expert.h
++++ adaptive_expert.h
+@@ -24 +24 @@
+-    static float weights[16384][D];
++    static float weights[24064][D];
+@@ -46 +46 @@
+-        U idx[]={0,1+order,321u+f[7],577+(hist&255),833+((order&15)*64)+(fails&63),2048+prefix*8+(order&7),4096+prefix*16+(file&15),8192+prefix*8+(fails&7),10240+(hist&1023),15872+(((hist>>8)&15)<<5)+(hist&31),11520+confidence*8+(order&7),11776+confidence*32+(fails&31),13056+(hist&31)*16+(order&15),13568+(fails&1023),14592+((hist>>8)&255),14848+(hist&127)*8+(fails&7)};
++        U idx[]={0,1+order,321u+f[7],577+(hist&255),833+((order&15)*64)+(fails&63),2048+prefix*8+(order&7),4096+prefix*16+(file&15),8192+prefix*8+(fails&7),10240+(hist&1023),15872+(((hist>>8)&232)<<5)+(hist&31),11520+confidence*8+(order&7),11776+confidence*32+(fails&31),13056+(hist&31)*16+(order&15),13568+(fails&1023),14592+((hist>>8)&255),14848+(hist&127)*8+(fails&7)};
+@@ -81,7 +81,2 @@
+-        U v=U(prob*4096);
+-        v=v>4095?4095:v;
+-        U mask=-(v>>11)&4095,low=v^mask;
+-        bool active=low<8;
+-
+-        if(active)low+=0+(low>>2);
+-        return low^mask;
++        U v=U(prob*32768);
++        return v>32767?32767:v;
+@@ -90,8 +85,17 @@
+-        float e=(float(y)-prob)*(1.f/(1<<RATE));
+-#if CONDITION
+-        // Divide by an estimate of the curvature of the current loss.
+-        // An additional discount applies only to heavily shared banks.
+-#if CONDITION > 1
+-        float norm=0;
+-        for(int k=0;k<Channels;k++)norm+=features[k]*features[k];
+-        e/=1+norm*prob*(1-prob)/CONDITION;
++        float e=(float(y)-prob)*(18.f/(16*(1<<RATE)));
++// Reuse the error history and current probability. No flag bits
++        // are transmitted, since the reader also knows y at this point.
++#if POLICY & 1
++        if((fails&7)==7)e*=1.5f;
++#endif
++#if POLICY & 2
++        if((fails&31)==31)
++            for(int k=0;k<Channels;k++)rows[0][k]*=.9375f;
++#endif
++#if POLICY & 4
++        if((fails&255)==255)
++            for(int k=0;k<Channels;k++)rows[0][k]=0;
++#endif
++#if POLICY & 8
++        // Confidence-sensitive step from the Bernoulli variance.
++        e*=1.125f-prob*(1-prob);
+@@ -100 +104,5 @@
+-            float step=j<SHARED?e*.25f:e;
++            float step=e;
++#if POLICY & 16
++            // Discount the global expert when the last three predictions missed.
++            if(!j && (fails&7)==7)step*=.25f;
++#endif
+@@ -103,4 +110,0 @@
+-#else
+-        for(int j=0;j<LAYERS;j++)
+-            for(int k=0;k<Channels;k++)rows[j][k]+=e*features[k];
+-#endif
+@@ -115 +119 @@
+-float Expert::weights[16384][Expert::D];
++float Expert::weights[24064][Expert::D];

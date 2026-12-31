@@ -13,7 +13,7 @@ from .reconstruction import Action, arborescence, bounded
 
 PAGE = struct.Struct("<BH")  # page mode, stored bytes minus one
 RECORD = struct.Struct("<BBBH")  # target index, parent mask, mode, stored bytes
-RAW, SEGMENTS, GRAPH = range(3)
+RAW, SEGMENTS, GRAPH, STEINER = range(4)
 LITERAL, DEFLATE, LOCAL, COPY, REVERSE, PATCH, BACKPATCH = range(7)
 
 
@@ -129,7 +129,7 @@ def _read_graph(body, n):
     return b''.join(blocks)
 
 
-def encode(data, stats=None):
+def encode(data, stats=None, *, shared=False):
     if not data:
         raise ValueError("empty reconstruction member")
     out = bytearray(b'G')
@@ -153,6 +153,16 @@ def encode(data, stats=None):
                 body = b''.join(records_[i] for i in plan.order)
                 if stats is not None:
                     stats['graph_seeds'] += sum(not menu[i].needs for i in plan.order)
+        if shared:
+            from . import steiner
+            packet, row = steiner.solve(page)
+            if steiner.read(packet,len(page))!=page:
+                raise ValueError('Steiner page replay')
+            row.update(legacy=len(body),legacy_mode=mode)
+            if len(packet)<len(body):
+                mode, body = STEINER, packet
+            if stats is not None:
+                stats['plans'].append(row)
         if stats is not None:
             stats['pages'][mode] += 1
         out.extend(PAGE.pack(mode, len(body)-1))
@@ -180,6 +190,9 @@ def decode(packet, expected):
             out.extend(body)
         elif mode == SEGMENTS:
             out.extend(segments.decode(body, n))
+        elif mode == STEINER:
+            from .steiner import read
+            out.extend(read(body,n))
         elif mode == GRAPH:
             out.extend(_read_graph(body, n))
         else:

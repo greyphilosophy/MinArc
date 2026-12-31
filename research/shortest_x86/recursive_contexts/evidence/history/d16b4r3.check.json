@@ -1,0 +1,24 @@
+{
+  "elf": "db58c99a151eb27f3665b66cf14ba4bf75878f040b8f2b9d59aee66ab6a063c4",
+  "stream": "1906dfa52d0009a2e3b12e9602259a85412417ced1fd36d5fe47f86648179230",
+  "bytes": 3141622,
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "build": {
+    "wall": 15.518148,
+    "user": 14.004021,
+    "system": 1.423275,
+    "maxrss_KiB": 67068
+  },
+  "replay": {
+    "wall": 320.828118,
+    "user": 269.066737,
+    "system": 6.645652,
+    "maxrss_KiB": 109216
+  },
+  "time": {
+    "wall": 336.348778,
+    "user": 283.070972,
+    "system": 8.06902,
+    "maxrss_KiB": 109216
+  }
+}

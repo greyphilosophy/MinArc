@@ -1,0 +1,397 @@
+{
+  "rows": [
+    {
+      "mode": 0,
+      "fix": 0,
+      "size": 1429508,
+      "packet": 1428746,
+      "reader": 762,
+      "hash": "11bd9c7b1914f196fd3abb885966d80e802a8a21a59b4c3da99775faf510248e",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 0,
+      "corrections": 0,
+      "host": {
+        "wall": 0.451698,
+        "user": 0.132012,
+        "system": 0.085474,
+        "cpu": 0.217486,
+        "max_process_KiB": 20812
+      },
+      "encode": {
+        "wall": 1.642193,
+        "user": 1.058156,
+        "system": 0.091127,
+        "cpu": 1.149283,
+        "max_process_KiB": 20812
+      },
+      "link": {
+        "wall": 0.47581,
+        "user": 0.276313,
+        "system": 0.126957,
+        "cpu": 0.40327,
+        "max_process_KiB": 20812
+      },
+      "decode": {
+        "wall": 2.541311,
+        "user": 1.850607,
+        "system": 0.196398,
+        "cpu": 2.047005,
+        "max_process_KiB": 26128
+      }
+    },
+    {
+      "mode": 1,
+      "fix": 0,
+      "size": 1317406,
+      "packet": 1316557,
+      "reader": 849,
+      "hash": "9cd0f82b7e5943735a825ebb2440149a8911e12eacdeca85de81c27d33d80098",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 0,
+      "corrections": 0,
+      "host": {
+        "wall": 1.230585,
+        "user": 0.32862,
+        "system": 0.215447,
+        "cpu": 0.544067,
+        "max_process_KiB": 26128
+      },
+      "encode": {
+        "wall": 3.950707,
+        "user": 1.64074,
+        "system": 0.199516,
+        "cpu": 1.840256,
+        "max_process_KiB": 26128
+      },
+      "link": {
+        "wall": 1.337433,
+        "user": 0.426432,
+        "system": 0.162827,
+        "cpu": 0.589259,
+        "max_process_KiB": 26128
+      },
+      "decode": {
+        "wall": 6.854309,
+        "user": 2.828819,
+        "system": 0.229302,
+        "cpu": 3.058121,
+        "max_process_KiB": 26128
+      }
+    },
+    {
+      "mode": 2,
+      "fix": 0,
+      "size": 1321013,
+      "packet": 1320165,
+      "reader": 848,
+      "hash": "547d471e08f92c7ae1ab303f507bf776531fb2e5e005dd363e342cc1adb58f3b",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 0,
+      "corrections": 0,
+      "host": {
+        "wall": 0.832782,
+        "user": 0.262288,
+        "system": 0.118364,
+        "cpu": 0.380652,
+        "max_process_KiB": 26128
+      },
+      "encode": {
+        "wall": 1.435944,
+        "user": 0.699089,
+        "system": 0.107878,
+        "cpu": 0.806967,
+        "max_process_KiB": 26128
+      },
+      "link": {
+        "wall": 0.322788,
+        "user": 0.102329,
+        "system": 0.044837,
+        "cpu": 0.147166,
+        "max_process_KiB": 26128
+      },
+      "decode": {
+        "wall": 6.508245,
+        "user": 2.443822,
+        "system": 0.251956,
+        "cpu": 2.695778,
+        "max_process_KiB": 26128
+      }
+    },
+    {
+      "mode": 3,
+      "fix": 0,
+      "size": 1591852,
+      "packet": 1590975,
+      "reader": 877,
+      "hash": "fc15cce0bd364d0ce9bda6b89c26e8997c641f21c6f8631c2df6f2f730868912",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 0,
+      "corrections": 0,
+      "host": {
+        "wall": 0.593949,
+        "user": 0.144897,
+        "system": 0.102478,
+        "cpu": 0.247375,
+        "max_process_KiB": 26128
+      },
+      "encode": {
+        "wall": 5.399131,
+        "user": 2.130839,
+        "system": 0.260388,
+        "cpu": 2.391227,
+        "max_process_KiB": 26128
+      },
+      "link": {
+        "wall": 0.953254,
+        "user": 0.36378,
+        "system": 0.075203,
+        "cpu": 0.438983,
+        "max_process_KiB": 26128
+      },
+      "decode": {
+        "wall": 1.691543,
+        "user": 0.67217,
+        "system": 0.094793,
+        "cpu": 0.766963,
+        "max_process_KiB": 26608
+      }
+    },
+    {
+      "mode": 4,
+      "fix": 0,
+      "size": 2452580,
+      "packet": 2451651,
+      "reader": 929,
+      "hash": "ea7b2788f8b52285e52beac3cfb554197247662ac19af31aadf88a0be9be6563",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 0,
+      "corrections": 0,
+      "host": {
+        "wall": 1.216473,
+        "user": 0.434611,
+        "system": 0.098901,
+        "cpu": 0.533512,
+        "max_process_KiB": 26608
+      },
+      "encode": {
+        "wall": 52.809777,
+        "user": 34.471307,
+        "system": 0.857996,
+        "cpu": 35.329303,
+        "max_process_KiB": 26608
+      },
+      "link": {
+        "wall": 1.670369,
+        "user": 0.595641,
+        "system": 0.144679,
+        "cpu": 0.74032,
+        "max_process_KiB": 26608
+      },
+      "decode": {
+        "wall": 14.433384,
+        "user": 8.746414,
+        "system": 0.087639,
+        "cpu": 8.834053,
+        "max_process_KiB": 28132
+      }
+    },
+    {
+      "mode": 5,
+      "fix": 0,
+      "size": 1326913,
+      "packet": 1325925,
+      "reader": 988,
+      "hash": "3ee157dcb780679f46a2b31b9c1084dbc8d08b8cea7a4194832ead2b099d1d20",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 0,
+      "corrections": 0,
+      "host": {
+        "wall": 0.14062,
+        "user": 0.094222,
+        "system": 0.038156,
+        "cpu": 0.132378,
+        "max_process_KiB": 28132
+      },
+      "encode": {
+        "wall": 15.257109,
+        "user": 11.940629,
+        "system": 0.039128,
+        "cpu": 11.979757,
+        "max_process_KiB": 28132
+      },
+      "link": {
+        "wall": 0.260711,
+        "user": 0.13561,
+        "system": 0.081971,
+        "cpu": 0.217581,
+        "max_process_KiB": 28132
+      },
+      "decode": {
+        "wall": 10.609695,
+        "user": 8.88532,
+        "system": 0.057603,
+        "cpu": 8.942923,
+        "max_process_KiB": 28132
+      }
+    },
+    {
+      "mode": 5,
+      "fix": 1,
+      "size": 1366197,
+      "packet": 1364978,
+      "reader": 1219,
+      "hash": "ba3cae2cf8eee9026216dd64e97e48f45fb609fd7973d4db9c886626d50e1ec5",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 19510,
+      "corrections": 2551,
+      "host": {
+        "wall": 0.208898,
+        "user": 0.130684,
+        "system": 0.053743,
+        "cpu": 0.184427,
+        "max_process_KiB": 28132
+      },
+      "encode": {
+        "wall": 9.282511,
+        "user": 7.891355,
+        "system": 0.058382,
+        "cpu": 7.949737,
+        "max_process_KiB": 28132
+      },
+      "link": {
+        "wall": 0.164041,
+        "user": 0.106497,
+        "system": 0.030507,
+        "cpu": 0.137004,
+        "max_process_KiB": 28132
+      },
+      "decode": {
+        "wall": 11.716369,
+        "user": 8.720297,
+        "system": 0.079205,
+        "cpu": 8.799502,
+        "max_process_KiB": 28132
+      }
+    },
+    {
+      "mode": 5,
+      "fix": 2,
+      "size": 1356319,
+      "packet": 1355223,
+      "reader": 1096,
+      "hash": "b024633a045cd56e682aa6e7a801cbd960db054d0ca8ac6c6edfbc0089a200fd",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 19510,
+      "corrections": 2551,
+      "host": {
+        "wall": 0.294961,
+        "user": 0.133195,
+        "system": 0.03348,
+        "cpu": 0.166675,
+        "max_process_KiB": 28132
+      },
+      "encode": {
+        "wall": 11.030934,
+        "user": 9.757603,
+        "system": 0.053781,
+        "cpu": 9.811384,
+        "max_process_KiB": 28132
+      },
+      "link": {
+        "wall": 0.191272,
+        "user": 0.116449,
+        "system": 0.024709,
+        "cpu": 0.141158,
+        "max_process_KiB": 28132
+      },
+      "decode": {
+        "wall": 9.88928,
+        "user": 8.569885,
+        "system": 0.060608,
+        "cpu": 8.630493,
+        "max_process_KiB": 28132
+      }
+    }
+  ],
+  "total": {
+    "wall": 177.121844,
+    "user": 116.459533,
+    "system": 4.555093,
+    "cpu": 121.014626,
+    "max_process_KiB": 28132
+  },
+  "manifest": [
+    [
+      "bib",
+      111261,
+      "0f1a13936e358191533aca4a32ff42906d1b7f641f3afb0a90458b2410419fcf"
+    ],
+    [
+      "book1",
+      768771,
+      "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951"
+    ],
+    [
+      "book2",
+      610856,
+      "c8538730cf2ce6a243acf3eb299c43d619b5c695d892f4884df796c13081fdf8"
+    ],
+    [
+      "geo",
+      102400,
+      "913ff6f45610599020c02f543a0d5a1f46cf772412e25a568b683d23db8c447d"
+    ],
+    [
+      "news",
+      377109,
+      "7f0482f9774681429eb7021050c17966f6acf19450e170de6611e1ed953d42e8"
+    ],
+    [
+      "obj1",
+      21504,
+      "8c06109caffd7e794516e4ed10095b0238ea8df63ed66840907cd4dd23e2cf72"
+    ],
+    [
+      "obj2",
+      246814,
+      "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984"
+    ],
+    [
+      "paper1",
+      53161,
+      "8d9c42d9fa58b5bce1a8b5fae3cc27c9eb7cc7a032bc12a633d44e816497e143"
+    ],
+    [
+      "paper2",
+      82199,
+      "dc4b9cf68094c632a920f4e76d0a0a8b9617b624c36928ca46a5d29798c5bbbe"
+    ],
+    [
+      "pic",
+      513216,
+      "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650"
+    ],
+    [
+      "progc",
+      39611,
+      "151377a9d6aa9b7e872000269707a15e2b038c826340628e6f4d8b4db9ec3c19"
+    ],
+    [
+      "progl",
+      71646,
+      "9388db0cfb71ffbe5687d381819a5ff69cdd992d6931e0cf81a310a1caed0ba0"
+    ],
+    [
+      "progp",
+      49379,
+      "d0cd70ab5f7381a8584b25fa73b3608571a17ee1042cc5c546f63b904614d1bc"
+    ],
+    [
+      "trans",
+      93695,
+      "117a00c6af3e1c57f20013a8f1b468158f70634f685a348bedb7e4069cdd576a"
+    ]
+  ],
+  "cpu": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0"
+}

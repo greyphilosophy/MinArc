@@ -1,0 +1,62 @@
+[
+  {
+    "name": "width",
+    "wall": 44.72181093099789,
+    "user": 43.40784199999999,
+    "system": 1.2421509999999998,
+    "peak_so_far": 143460,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "reader": "daf1caac04fd35621b4ef4e477777f2a2d9d5940dca46ebc5bb963c670bc717b",
+    "parent_cpu_so_far": 1.971875897,
+    "inner": "9cb1cbed982e939bbaab7419570c9f3811223decad078f346c655399b9cbb777",
+    "trace": "27c5abe94d560253e68dff5ee5fb05c9417c68e643a57085fc272de797ff4da1"
+  },
+  {
+    "name": "control",
+    "wall": 45.50497241699486,
+    "user": 43.83380600000001,
+    "system": 1.493557,
+    "peak_so_far": 143460,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "reader": "206aacd9103443ada56765d69d17a32108fd5ef9d4b80453c4799e8ea1244648",
+    "parent_cpu_so_far": 0.948778124,
+    "inner": "4a6cbca5373fb847474f5f7a698e89f5cc10c49a307cf2f6318ee9dc63126430",
+    "trace": "27c5abe94d560253e68dff5ee5fb05c9417c68e643a57085fc272de797ff4da1"
+  },
+  {
+    "name": "joint",
+    "wall": 45.55064644700178,
+    "user": 43.404925,
+    "system": 1.90947,
+    "peak_so_far": 143460,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "reader": "6e4eeac3d5928f22b5eed219fa9d9d377ef7b3c0d3885bcca8ca592824ee8889",
+    "parent_cpu_so_far": 0.556869469,
+    "inner": "d6d613c8fd818512f4a9546631753cf1d762930e258a1f8a9a252927cd45217b",
+    "trace": "dbffca3eb80be72e0670a22bf9fa3cb844f4c0a0dd1e7756440de382120e10ae"
+  },
+  {
+    "name": "switching",
+    "wall": 58.91424669499975,
+    "user": 57.97309999999999,
+    "system": 0.6874190000000002,
+    "peak_so_far": 143460,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "reader": "acfcc6473a80100701a42fdecdf7102630181e5320bc3405ca4cde553fb83931",
+    "parent_cpu_so_far": 1.748558737,
+    "inner": "e7efd4be8066a55fa6ab8c37279a0071182cbbc575d3b68488aefdcb41f07dc4",
+    "trace": "eca6754b4f29ec9d6a7172d14325fe6547c26ece55910291387894972c196592"
+  },
+  {
+    "name": "teacher",
+    "wall": 46.02846598499309,
+    "user": 45.121328000000005,
+    "system": 0.722372,
+    "peak_so_far": 143460,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "reader": "1afb2a52ddf14b86c8acbb1f3c011b63d0c50ed3dec3afde7d146b6c5a238dfa",
+    "parent_cpu_so_far": 1.322745856,
+    "inner": "ccf2a821d0654b3fcd5089df818aee6ac2a10d9a6c13362db8fdeeb8dc513d36",
+    "trace": "c93140997ff5d35bca5f024c4f2d7783ad64289c9b0bf257b2b0b78c1508d58c"
+  }
+]

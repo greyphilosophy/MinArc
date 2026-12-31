@@ -1,0 +1,32 @@
+{
+  "prior": {
+    "image": "369d7d0e55f46a625263dc86ee96acfc5370ddbd4b0822c4dfcf30586a5209c1",
+    "exit": 0,
+    "wall": 1683.5380342169956,
+    "user": 1647.667223,
+    "system": 24.455777,
+    "peak_KiB": 757528,
+    "size": 3141622,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "exact": true
+  },
+  "winner": "369d7d0e55f46a625263dc86ee96acfc5370ddbd4b0822c4dfcf30586a5209c1",
+  "bytes": 571259,
+  "files": 14,
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "raw_bytes": 3141622,
+  "interrupted": {
+    "wall": 577.140089,
+    "user": 440.975431,
+    "system": 10.901932,
+    "cpu": 451.877363,
+    "max_process_KiB": 620752
+  },
+  "identity_check": {
+    "wall": 0.483449,
+    "user": 0.097609,
+    "system": 0.084355,
+    "cpu": 0.181964,
+    "max_process_KiB": 21932
+  }
+}

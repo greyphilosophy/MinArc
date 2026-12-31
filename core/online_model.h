@@ -1,3 +1,4 @@
+#include <type_traits>
 #pragma once
 // OCM1: all context state and mixer weights restart at the member boundary.
 struct Cell {
@@ -35,8 +36,8 @@ static void tables(){
         logs[n]=16*k+int(((x<<4)>>k)-16);
     }
 }
-template<bool decode, class Data, class Coder, class Cells, class Last>
-void online_model(Data& data, Coder& ac, Cells& cells, Last& last){
+template<bool decode, class Data, class Coder, class Cells, class Last, class Extra=void>
+void online_model(Data& data, Coder& ac, Cells& cells, Last& last, Extra *expert=nullptr, Coder *trial=nullptr){
 #ifdef GLN_CONTEXT
     GlnHistory history;
 #endif
@@ -51,6 +52,7 @@ void online_model(Data& data, Coder& ac, Cells& cells, Last& last){
         fold=fold*32+(u&31);
         col=a==10?0:col+1;
         U h=a+256*b+65536*c+16777216*d;
+        if constexpr(!is_void_v<Extra>) if(expert)expert->start(p,i,h,word,prev,classes);
         U &slot=last[hash32(h)&(last.size()-1)];
         if(len&&data[match]==a){++match;len=min(255u,len+1);}
         else{
@@ -93,7 +95,14 @@ void online_model(Data& data, Coder& ac, Cells& cells, Last& last){
             #ifdef MINARC_TRACE
             cerr<<q<<"\n";
             #endif
-            int bit=ac.template code<decode>(U(q)<<14,(data[i]>>(7-k))&1);
+            int alt=q;
+            if constexpr(!is_void_v<Extra>)
+                if(expert)alt=expert->forecast(sum>>12,q,x,pre,depth,k,active);
+            int bit=ac.template code<decode>(U(decode?alt:q)<<14,(data[i]>>(7-k))&1);
+            if constexpr(!is_void_v<Extra>){
+                if(trial)trial->template code<false>(U(alt)<<14,bit);
+                if(expert)expert->update(bit,alt,q);
+            }
             if(decode)data[i]|=bit<<(7-k);
             int err=bit*65536-q;
             for(int j=0;j<N;j++){

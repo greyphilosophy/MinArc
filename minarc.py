@@ -18,7 +18,32 @@ FRAME = struct.Struct("<II32s")
 MAGIC = b"MNA1"
 VARIABLE = b"MNP1"
 MIB = 1<<20
-BANK_FLAG = 1<<31  # MNA6 through MNA9, any stored member needs persistent history
+BANK_FLAG = 1 << 31
+
+# Each revision inherits the preceding member types. MNP1 and MNX1 are
+# independent formats, so neither participates in this ordering.
+REVISIONS = (
+    MAGIC, b"MNA2", b"MNA3", b"MNA4", b"MNA5",
+    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1",
+)
+FRAMED_FORMATS = {*REVISIONS, VARIABLE, b"MNX1"}
+IMPLICIT_BANK = {b"MNA3", b"MNA4", b"MNA5"}
+FLAGGED_BANK = {*REVISIONS[5:], b"MNX1"}
+
+# The encoder selects the newest required revision. The reader uses the
+# same introduction points to reject newer tags in older archives.
+MEMBER_REVISION = {
+    b"T": b"MNA2", b"E": b"MNA2",
+    b"OCM4": b"MNA4", b"OC5A": b"MNA4", b"OCSW": b"MNA5",
+    b"G": b"MNA6", b"V": b"MNA7", b"A": b"MNA8",
+    b"Y": b"MNA9", b"S": b"MNS1",
+}
+MEMBERS = {
+    magic: frozenset(tag for tag, first in MEMBER_REVISION.items()
+                     if first in REVISIONS[:i + 1])
+    for i, magic in enumerate(REVISIONS)
+}
+
 
 def digest(path):
     with path.open("rb") as f:
@@ -43,11 +68,43 @@ def run(exe, args, cwd, dest=None, stdin=None):
         sys.stderr.buffer.write(r.stderr)
     return r.returncode
 
-def member(data, temp, online=True):
+def image_upgrade(data, src, prior, temp, sizes):
+    """Only the winning prior packet can supply a patchable regional plan."""
+    if len(data)>8*MIB:
+        return prior
+    regional=prior[:4]==b"JX01"
+    if not data.startswith((b"BM", b"\xff\xd8")):
+        if not regional or not any(int.from_bytes(prior[i:i+4],"little")>=8
+                                   for i in range(17,17+8*prior[12],8)):
+            return prior
+    seed=None
+    if regional:
+        seed=temp/"prior"
+        seed.write_bytes(prior)
+    trial=temp/"images"
+    try:
+        run("joint",["i",src],temp,trial,stdin=seed)
+        packet=trial.read_bytes()
+        if not packet:
+            return prior
+        check(packet[:4]==b"JX01" and int.from_bytes(packet[4:8],"little")==len(data),
+              "invalid image candidate")
+    except (OSError, ValueError, RuntimeError) as error:
+        print(f"Skipping image candidate: {error}",file=sys.stderr)
+        return prior
+    sizes["images"]=len(packet)
+    return packet if len(packet)<len(prior) else prior
+
+def paq_choice(old, new):
+    return new if len(new) < len(old) else old
+
+
+def member(data, temp, online=True, retain=None, experts=True, ledger=None, joint=True):
     if len(data) <= 80:
         return b'\0'+data
     if data.count(data[:1])==len(data):
         return b'R'+data[:1]
+    sizes={}
     src, out = temp/"raw", temp/"packet"
     src.write_bytes(data)
     if SLIM:
@@ -57,17 +114,46 @@ def member(data, temp, online=True):
         run("slim",["fit",src,tree],temp,out)
     else:
         run("pack.py",[src,out],temp)
+        if retain is not None:
+            os.link(out, retain)
         if online and len(data)>=4096:
             challenger=temp/"online"
-            try:
-                run("online",["c",src],temp,challenger)
-                if challenger.stat().st_size < out.stat().st_size:
-                    out=challenger
-            except (OSError, RuntimeError) as error:
-                print(f"Skipping OCM1 candidate: {error}",file=sys.stderr)
-    if out.stat().st_size >= len(data)+1:
-        return b'\0'+data
-    return out.read_bytes()
+            trial=temp/"expert"
+            offers=[out]
+            if experts:
+                try:
+                    run("online",["pair",src,trial],temp,challenger)
+                    if not trial.is_file() or not trial.stat().st_size:
+                        raise RuntimeError("missing OCX1 packet")
+                    offers.extend([challenger,trial])
+                except (OSError, RuntimeError) as error:
+                    print(f"Skipping OCX1 candidate: {error}",file=sys.stderr)
+            if len(offers)==1:
+                try:
+                    run("online",["c",src],temp,challenger)
+                    offers.append(challenger)
+                except (OSError, RuntimeError) as error:
+                    print(f"Skipping OCM1 candidate: {error}",file=sys.stderr)
+            if joint and experts and len(data)>=32768:
+                candidate=temp/"joint"
+                try:
+                    run("joint",["c",src],temp,candidate)
+                    with candidate.open("rb") as f:
+                        check(f.read(4)==b"JX01" and int.from_bytes(f.read(4),"little")==len(data),
+                              "invalid joint candidate")
+                    offers.append(candidate)
+                except (OSError, ValueError, RuntimeError) as error:
+                    print(f"Skipping joint candidate: {error}",file=sys.stderr)
+            out=min(offers,key=lambda f:f.stat().st_size)
+            sizes={f.name:f.stat().st_size for f in offers}
+    winner=b'\0'+data if out.stat().st_size>=len(data)+1 else out.read_bytes()
+    if not SLIM and online and experts and joint:
+        winner=image_upgrade(data,src,winner,temp,sizes)
+    if ledger is not None and sizes:
+        sizes.setdefault("packet",out.stat().st_size)
+        sizes["literal"]=len(data)+1
+        ledger.append(sizes)
+    return winner
 
 def outcomes(data, temp, switching=False):
     """Complete packets from one causal OCM4 fit."""
@@ -90,8 +176,18 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True):
-    set_used=False
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False):
+    if automatic:
+        from optimization import automatic as router
+        audit=router.ledger(HEADER.size)
+        if stats is not None:
+            stats['auto']=audit
+    if x86_search:
+        from optimization import x86_general
+        x86_general.kernels()
+        search_stats=x86_general.ledger(HEADER.size)
+        if stats is not None:
+            stats['x86_search']=search_stats
     if sets:
         from collections import Counter
         set_stats=Counter(prior_bytes=HEADER.size,selected_bytes=HEADER.size)
@@ -102,23 +198,21 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
         target_stats=families.ledger(HEADER.size)
         if stats is not None:
             stats['targets']=target_stats
-    target_used=False
-    magic=MAGIC
-    splice_used=False
-    transform_used=False
+    required = {MAGIC}
     if frontier_depth is not None:
         from optimization import frontier
         bounds=frontier.ledger(frontier_depth,frontier_limit,HEADER.size)
         if stats is not None:
             stats['frontier']=bounds
-    graph_used=False
     bank_used=False
     metrics=None
-    if reconstruct:
+    if reconstruct or steiner:
         from optimization import graph_codec
         metrics=dict(prior_bytes=HEADER.size, candidate_bytes=HEADER.size,
                      wins=0, pages=[0,0,0], trees=0, subset_dp=0,
                      graph_seeds=0, pair_savings_in_graph=0)
+        if steiner:
+            metrics.update(pages=[0]*4,plans=[],cpu_ns=0)
         if stats is not None:
             stats['reconstruction']=metrics
     size=src.stat().st_size
@@ -142,14 +236,17 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
         while data:=f.read(chunk):
             sha.update(data)
             total+=len(data)
+            rows=len(ledger) if ledger is not None else 0
             with tempfile.TemporaryDirectory(dir=temp) as td:
-                buf=member(data,Path(td)) if online else member(data,Path(td),online=False)
+                if retain is not None or not experts or ledger is not None or not joint:
+                    buf=member(data,Path(td),online,retain if size<=chunk else None,experts,ledger,joint)
+                else:
+                    buf=member(data,Path(td)) if online else member(data,Path(td),online=False)
             if residual or bank:
                 from template_codec import choose
                 selected=choose(data,buf)
                 if len(selected)<len(buf):
-                    if magic==MAGIC:
-                        magic=b"MNA2"
+                    required.add(MEMBER_REVISION[b"T"])
                     buf=selected
             if bank:
                 candidate,sizes=bank.encode(data)
@@ -167,20 +264,19 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                         stats['path_bytes'][j]+=FRAME.size+cost
                     winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1,len(TAGS)+2)[choice]
                     stats['wins'][winner]+=1
-                if choice==4:
-                    magic=b"MNA5"
-                elif choice>=2 and magic!=b"MNA5":
-                    magic=b"MNA4"
-                elif choice==1 and magic not in (b"MNA4",b"MNA5"):
-                    magic=b"MNA3"
+                if choice == 1:
+                    required.add(b"MNA3")
+                elif choice >= 2:
+                    signature = (b"OCM4", b"OC5A", b"OCSW")[choice - 2]
+                    required.add(MEMBER_REVISION[signature])
                 buf=choices[choice]
-            if reconstruct:
+            if reconstruct and not steiner:
                 graph=graph_codec.encode(data,metrics)
                 metrics['prior_bytes']+=FRAME.size+len(buf)
                 metrics['candidate_bytes']+=FRAME.size+len(graph)
                 if len(graph)<len(buf):
                     check(graph_codec.decode(graph,len(data))==data,"reconstruction replay failed")
-                    graph_used=True
+                    required.add(MEMBER_REVISION[b"G"])
                     metrics['wins']+=1
                     buf=graph
             if splice:
@@ -194,28 +290,66 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             if frontier_depth is not None:
                 selected=frontier.choose(data,buf,bounds,FRAME.size)
                 if len(selected)<len(buf):
-                    transform_used=True
+                    required.add(MEMBER_REVISION[b"V"])
                     buf=selected
+            if x86_search:
+                selected=x86_general.choose(data,buf,search_stats,FRAME.size)
+                if len(selected)<len(buf):
+                    required.add(MEMBER_REVISION[b"V"])
+                    buf=selected
+            if automatic:
+                selected=router.choose(data,buf,audit,FRAME.size)
+                if len(selected)<len(buf):
+                    buf=selected
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1]['auto_'+chr(buf[0])]=len(buf)
+                    if buf[:1] in (b"V", b"Y", b"A"):
+                        required.add(MEMBER_REVISION[buf[:1]])
+            if steiner:
+                started=time.process_time_ns()
+                graph=graph_codec.encode(data,metrics,shared=True)
+                metrics['prior_bytes']+=FRAME.size+len(buf)
+                metrics['candidate_bytes']+=FRAME.size+len(graph)
+                check(graph_codec.decode(graph,len(data))==data,"Steiner member replay failed")
+                if len(graph)<len(buf):
+                    required.add(MEMBER_REVISION[b"G"])
+                    metrics['wins']+=1
+                    buf=graph
+                metrics['cpu_ns']+=time.process_time_ns()-started
             if sets and buf[:1]==b'S':
-                set_used=True
+                required.add(MEMBER_REVISION[b"S"])
             if targets and buf[:1]==b'Y':
-                target_used=True
+                required.add(MEMBER_REVISION[b"Y"])
             if splice and buf[:1]==b'A':
-                splice_used=True
+                required.add(MEMBER_REVISION[b"A"])
             if bank and buf[0] in TAGS:
                 bank_used=True
+            if paq and 4096 <= len(data) <= 64*MIB:
+                old_size = len(buf)
+                with tempfile.TemporaryDirectory(dir=temp) as td:
+                    source, trial = Path(td)/"source", Path(td)/"trial"
+                    source.write_bytes(data)
+                    run("online", ["paq", source], td, trial)
+                    packet = trial.read_bytes()
+                    check(len(packet)>=17 and packet[:4]==b"OCP1" and
+                          int.from_bytes(packet[4:8],"little")==len(data), "invalid OCP1")
+                    buf = paq_choice(buf, packet)
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1]["paq"]=len(packet)
+                from optimization import paq_filters
+                for packet in paq_filters.offers(data):
+                    buf = paq_choice(buf, packet)
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1]["filter_"+str(packet[4])]=len(packet)
+                if stats is not None:
+                    stats["paq_saved"] = stats.get("paq_saved", 0) + old_size - len(buf)
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
         dst.seek(0)
-        if graph_used or transform_used or splice_used or target_used or set_used:
-            magic=b"MNA8" if splice_used else b"MNA7" if transform_used else b"MNA6"
-            if target_used:
-                magic=b"MNA9"
-            if set_used:
-                magic=b"MNS1"
-            if bank_used:
-                chunk |= BANK_FLAG
+        magic = max(required, key=REVISIONS.index)
+        if magic in FLAGGED_BANK and bank_used:
+            chunk |= BANK_FLAG
         dst.write(HEADER.pack(magic,total,chunk,sha.digest()))
     return magic.decode("ascii")
 
@@ -226,20 +360,80 @@ def uncode(src,temp,out,cache=()):
         run("slim",["decode",src,*cache],temp,out)
     else:
         with src.open("rb") as f:
-            online=f.read(4)==b"OCM1"
-        if online:
-            run("online",["d",src],temp,out)
+            signature=f.read(4)
+        if signature==b"JX01":
+            run("joint_read",["d",src],temp,out)
+        elif signature in (b"OCM1",b"OCX1",b"OCP1"):
+            run("online" if (CORE/"online").is_file() else "joint_read",["d",src],temp,out)
         else:
             run("restore",[src],temp,out)
+
+def decode_member(data, n, size, magic, members, temp):
+    """Decode a checksummed frame that does not consume bank history."""
+    tag = data[:1]
+    if tag == b"\0":
+        return data[1:]
+    if magic == b"MNX1":
+        from optimization.layout import recover as restore_layout
+        check(n == size, "expected one layout member")
+        return restore_layout(data, n, lambda pkt: read_outcome(pkt, temp))
+    if magic in FLAGGED_BANK and data[0] in TAGS:
+        raise ValueError("missing bank flag")
+    if data[:4] == b"OCF1" and not SLIM:
+        from optimization import paq_filters
+        return paq_filters.restore(data, n)
+    if tag == b"R":
+        check(len(data) == 2, "invalid repeat")
+        return data[1:] * n
+    if tag in members:
+        if tag == b"S":
+            from optimization.sets import decode
+            result = decode(data, n)
+            return read_outcome(result, temp) if data[1] else result
+        if tag == b"Y":
+            from optimization.targets import decode
+            result = decode(data, n)
+            return read_outcome(result, temp) if data[1] & 2 else result
+        if tag == b"A":
+            from optimization.splice import decode
+            return decode(data, n)
+        if tag == b"V":
+            from optimization.transforms import decode
+            return decode(data, n)
+        if tag == b"G":
+            from optimization.graph_codec import decode
+            return decode(data, n)
+        if tag in (b"T", b"E"):
+            from template_codec import decode, adaptive
+            if tag == b"T":
+                return decode(data[1:], n)
+            return adaptive(data[1:], n, "decode")
+
+    declared = int.from_bytes(data[4:8], "little")
+    if len(data) >= 4 and data[:4] in members:
+        check(len(data) >= 31 and declared == n, "invalid outcome header")
+        return read_outcome(data, temp)
+
+    check(len(data) >= 12 and declared == n, "invalid model header")
+    packet, raw = temp / "packet", temp / "raw"
+    packet.write_bytes(data)
+    uncode(packet, temp, raw)
+    return raw.read_bytes()
+
 
 def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
+        if magic == b"MNW1" and not SLIM:
+            from optimization import walsh
+            check(len(head)==HEADER.size,"short Walsh header")
+            out.write_bytes(walsh.restore(head,f))
+            return "MNW1"
         if magic == b"MAB1" and not SLIM:
             from optimization import abstraction
             return abstraction.recover(src,out,temp)
-        if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNX1"):
+        if magic not in FRAMED_FORMATS:
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -248,8 +442,9 @@ def recover(src,out,temp,cache):
         check(not cache,"--cache requires the enwik9 reference archive")
         check(len(head)==HEADER.size,"short header")
         _,size,chunk,expected=HEADER.unpack(head)
-        needs_bank=magic in (b"MNA3",b"MNA4",b"MNA5")
-        if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNX1"):
+        members = MEMBERS.get(magic, ())
+        needs_bank = magic in IMPLICIT_BANK
+        if magic in FLAGGED_BANK:
             needs_bank=bool(chunk & BANK_FLAG)
             chunk &= ~BANK_FLAG
         # Only prototype MNA2 partitions used the 1 GiB span.
@@ -270,53 +465,11 @@ def recover(src,out,temp,cache):
                 check(valid and 1<=m<=n+1,"bad frame dimensions")
                 data=f.read(m)
                 check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
-                if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[0] in TAGS:
-                    check(needs_bank,"missing bank flag")
-                carried=bank is not None and data[0] in TAGS
+                carried = data[0] in TAGS and bank is not None
                 if carried:
-                    restored=bank.decode(data,n)
-                elif data[:1]==b'\0':
-                    restored=data[1:]
-                elif magic==b"MNX1":
-                    from optimization.layout import recover as restore_layout
-                    check(n==size,"expected one layout member")
-                    restored=restore_layout(data,n,lambda pkt: read_outcome(pkt,temp))
-                elif magic==b"MNS1" and data[:1]==b'S':
-                    from optimization.sets import decode as read_sets
-                    restored=read_sets(data,n)
-                    if data[1]:
-                        restored=read_outcome(restored,temp)
-                elif magic in (b"MNA9",b"MNS1") and data[:1]==b'Y':
-                    from optimization.targets import decode as read_target
-                    restored=read_target(data,n)
-                    if data[1]&2:
-                        restored=read_outcome(restored,temp)
-                elif magic in (b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'A':
-                    from optimization.splice import decode as read_splice
-                    restored=read_splice(data,n)
-                elif magic in (b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'V':
-                    from optimization.transforms import decode as read_transform
-                    restored=read_transform(data,n)
-                elif magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'G':
-                    from optimization.graph_codec import decode as read_graph
-                    restored=read_graph(data,n)
-                elif data[:1]==b'R':
-                    check(m==2,"invalid repeat")
-                    restored=data[1:]*n
-                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1] in (b'T',b'E'):
-                    from template_codec import decode, adaptive
-                    restored=(decode(data[1:],n) if data[:1]==b'T'
-                              else adaptive(data[1:],n,'decode'))
-                elif ((magic in (b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:4] in (b'OCM4',b'OC5A'))
-                      or (magic in (b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:4]==b'OCSW')):
-                    check(m>=31 and int.from_bytes(data[4:8],"little")==n,"invalid outcome header")
-                    restored=read_outcome(data,temp)
+                    restored = bank.decode(data, n)
                 else:
-                    check(m>=12 and int.from_bytes(data[4:8],"little")==n,"invalid model header")
-                    packet,raw=temp/"packet",temp/"raw"
-                    packet.write_bytes(data)
-                    uncode(packet,temp,raw)
-                    restored=raw.read_bytes()
+                    restored = decode_member(data, n, size, magic, members, temp)
                 check(len(restored)==n,"wrong member length")
                 if bank and not carried and remaining>n:
                     bank.observe(restored)
@@ -371,8 +524,26 @@ def main():
         if SLIM:
             p.add_argument("--cache",type=Path,help="verified expanded model for exact enwik9 only")
         if name=="compress":
-            p.add_argument("--general-only",action="store_true",help="disable the OCM1 challenger for compatibility")
+            p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--paq",action="store_true",
+                               help="offer structural models and filters (requires OCP1/OCF1 reader)")
+                p.add_argument("--steiner",action="store_true",
+                               help="compare shared-predictor and legacy reconstruction pages (MNA6)")
+                p.add_argument("--no-auto",action="store_true",
+                               help="skip automatic screening of optional member codecs")
+                p.add_argument("--walsh",action="store_true",
+                               help="compare a complete MNW1 arithmetic archive on inputs up to 8 MiB")
+                p.add_argument("--x86-search",action="store_true",
+                               help="search verified x86 kernels for portable V members (optional dependencies)")
+                p.add_argument("--no-joint",action="store_true",
+                               help="retain OCX1 but skip the regional joint search")
+                p.add_argument("--no-experts",action="store_true",
+                               help="keep OCM1 but disable OCX1 and the joint search")
+                p.add_argument("--global-tree",action="store_true",
+                               help="also fit one Joint 2 tree across chunks (up to 1 GiB)")
+                p.add_argument("--feedback",action="store_true",
+                               help="include global tree and reprice eligible adaptive predictions")
                 choices=p.add_mutually_exclusive_group()
                 p.add_argument("--function-depth",type=int,metavar="1..32",
                                help="maximum recursive function layers (default 8)")
@@ -410,6 +581,8 @@ def main():
         p.add_argument("--cache",type=Path)
         p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
     args=parser.parse_args()
+    if getattr(args,"paq",False) and (args.general_only or args.no_experts):
+        parser.error("--paq requires online experts")
     if getattr(args,"function_depth",None) is not None:
         check(args.functions and 1<=args.function_depth<=32,
               "--function-depth requires --functions and a depth of 1..32")
@@ -463,6 +636,7 @@ def main():
         check(entry.is_file() and entry.stat().st_size==21689868 and digest(entry)==EXPANDED,"wrong cache")
         cache=["--cache",entry]
     recipe=None
+    walsh_report=None
     if getattr(args,"expand",None):
         from optimization import layout
         check(0<src.stat().st_size<=args.chunk_mib*MIB,"layout needs a nonempty single chunk")
@@ -472,6 +646,8 @@ def main():
     if target:
         check(not os.path.lexists(target),"destination exists")
     stats={}
+    flex_report=None
+    online_rows=[]
     with tempfile.TemporaryDirectory(dir=target.parent if target else None) as td:
         temp=Path(td).resolve()
         out=temp/"result"
@@ -500,8 +676,17 @@ def main():
             check(digest(out)==EXPANDED,"expanded cache checksum failed")
             fmt="enwik9 expanded tree"
         elif args.mode=="compress":
+            flex=not SLIM and (args.global_tree or args.feedback)
+            automatic=not SLIM and not (
+                args.no_auto or args.general_only or args.no_experts or args.no_joint or flex
+                or args.residual or args.bank or args.reconstruct or args.frontier is not None
+                or args.splice or args.targets or args.sets or args.x86_search or args.expand
+                or args.abstract or args.discover or args.functions)
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
-                     args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only)
+                     args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
+                     retain=temp/"whole" if flex else None,
+                     experts=not SLIM and not args.no_experts,ledger=online_rows,
+                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,paq=not SLIM and args.paq)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -525,11 +710,32 @@ def main():
                 if len(blob)<prior:
                     out.write_bytes(blob)
                     fmt="MAB1"
+            if flex:
+                from optimization.flex_feedback import compete
+                flex_report=compete(src,out,temp,args.feedback,recover)
+                if flex_report["winner"]!="incumbent":
+                    fmt="MNP1"
+            if getattr(args,"walsh",False):
+                from optimization import walsh
+                if 0 < src.stat().st_size <= walsh.LIMIT:
+                    blob,walsh_report=walsh.offer(src.read_bytes(),out.stat().st_size)
+                    if blob is not None:
+                        out.write_bytes(blob)
+                        fmt="MNW1"
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
                     output_bytes=out.stat().st_size,output_sha256=digest(out))
+        if online_rows:
+            report["member_offers"]=online_rows
         incumbent=report['output_bytes']
+        if walsh_report is not None:
+            report['walsh']=walsh_report
+            check(walsh_report['selected_bytes']==incumbent,"Walsh price mismatch")
+            incumbent=walsh_report['prior_bytes']
+        if flex_report is not None:
+            report["flex"]=flex_report
+            incumbent=flex_report['prior_bytes']
         if abstraction_report is not None:
             report['abstraction']=abstraction_report
             incumbent=abstraction_report.get('prior',incumbent)
@@ -537,6 +743,20 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if "paq_saved" in stats:
+            report["paq_saved"] = stats.pop("paq_saved")
+            incumbent += report["paq_saved"]
+        if 'reconstruction' in stats and 'plans' in stats['reconstruction']:
+            stats['reconstruction']['selected_bytes']=incumbent
+            incumbent=stats['reconstruction']['prior_bytes']
+        if 'auto' in stats:
+            report['auto']=stats.pop('auto')
+            check(report['auto']['selected_bytes']==incumbent,"automatic price mismatch")
+            incumbent=report['auto']['prior_bytes']
+        if 'x86_search' in stats:
+            report['x86_search']=stats.pop('x86_search')
+            check(report['x86_search']['selected_bytes']==incumbent,"x86 price mismatch")
+            incumbent=report['x86_search']['prior_bytes']
         if 'sets' in stats:
             report['sets']=stats.pop('sets')
             expected=stats.get('frontier',{}).get('prior_bytes',incumbent)

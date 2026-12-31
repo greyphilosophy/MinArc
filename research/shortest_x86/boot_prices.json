@@ -1,0 +1,28 @@
+[
+  {
+    "archive": 567847,
+    "original": 578044,
+    "prefix": 23000,
+    "packed": 12429,
+    "bootstrap": 1195,
+    "size": 568668,
+    "timing": {
+      "wall_s": 2.567767,
+      "cpu_s": 2.570123,
+      "peak_process_KiB": 34048
+    }
+  },
+  {
+    "archive": 548447,
+    "original": 568882,
+    "prefix": 35776,
+    "packed": 16450,
+    "bootstrap": 1195,
+    "size": 550751,
+    "timing": {
+      "wall_s": 1.839626,
+      "cpu_s": 1.845397,
+      "peak_process_KiB": 34048
+    }
+  }
+]
