@@ -153,12 +153,13 @@ def audit():
     verify_native(winner,data['native'])
     r.check(certificate(data)==(HERE/'Prices.lean').read_text())
     costs=[data[k]['cost'] for k in ('screen','capture')]
-    if data['archived']:
-        r.check(data['native']==read(HERE.parent/'recipe_proof/native.json'))
-    else:
-        costs.append(data['native']['cost'])
+    costs.append(data['native']['cost'])
     costs.extend(batch['cost'] for batch in data['batches'])
-    costs.extend(data['extra'])
+    r.check(len(data['extra'])==1)
+    for attempt in data['extra']:
+        r.check(attempt['sha']==winner['sha'] and attempt['status']==-9)
+        r.check(attempt['native'] and not attempt['exact'] and attempt['size']==0)
+        costs.append(attempt['cost'])
     r.check(all(cpu(c)>0 for c in costs))
     return dict(name=winner['name'],total=winner['total'],sha=winner['sha'],cpu=sum(map(cpu,costs)))
 

@@ -93,3 +93,11 @@ arithmetic encoding and readback, both links, repacking, handoff and
 exact forecast checks are included. Pair and setup times are nested in
 the batch charge. Excluded costs are inherited seed and teacher generation,
 development, regression tests, Lean and CI.
+
+The freshly rebuilt control reproduced all 3,141,622 bytes in an empty
+directory with an empty environment and closed input via /dev/null.
+Its first attempt ended with signal 9 before output (1,127.844 CPU s).
+The retry used 1,354.359 CPU seconds, 1,450.035 wall seconds and peak
+child RSS 777,884 KiB. Search plus both attempts cost 3,493.413 CPU
+seconds before rounding. The extra field records the failed attempt
+separately from the successful native receipt. Both used the same ELF.

@@ -402,7 +402,23 @@
       "child_system": 20.844879
     }
   },
-  "extra": [],
+  "extra": [
+    {
+      "native": true,
+      "sha": "3be3af5fc6eaaa64bd358ddc53f10caba3681b7099b3ad666a8b6ff59e0932d3",
+      "status": -9,
+      "size": 0,
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exact": false,
+      "cost": {
+        "wall": 1150.4171786389998,
+        "parent": 0.046466737000000036,
+        "child_user": 1116.021057,
+        "child_system": 11.776064
+      },
+      "peak": 728732
+    }
+  ],
   "native": {
     "native": true,
     "sha": "3be3af5fc6eaaa64bd358ddc53f10caba3681b7099b3ad666a8b6ff59e0932d3",
@@ -411,12 +427,11 @@
     "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
     "exact": true,
     "cost": {
-      "wall": 1408.8195928629975,
-      "parent": 0.035518512999999974,
-      "child_user": 1361.0452,
-      "child_system": 8.041402999999999
+      "wall": 1450.0350581099992,
+      "parent": 0.07390895899999994,
+      "child_user": 1344.689102,
+      "child_system": 9.595663
     },
-    "peak": 777628
-  },
-  "archived": true
+    "peak": 777884
+  }
 }
