@@ -284,6 +284,31 @@ Use new destinations. This experiment writes MNP1 and a separate proof file. Ord
 
 General also supports [named computations and bounded iteration](proofs/ABSTRACTION.md) in the optional MAB1 format.
 
+## Alphabet and executable portfolio search
+
+Build with `bash core/build.sh`. On arbitrary input, `compress --alphabets`
+adds the [recursive alphabet](proofs/ALPHABET.md) to the predictor bank.
+`compress --derived-alphabets` also tests [causal supports](proofs/DERIVED.md).
+The MNAA wrapper identifies either winning extension. MNA9 keeps its existing
+target-family meaning. Old packets win ties. These options require the updated
+reader only when a new member wins.
+
+On Linux x86-64, the optional portfolio compares complete executable sizes.
+The unstructured search builds seven readers. Supplying region lengths adds
+five more readers using the existing record transforms. Every product has
+three layout choices. This profile is separate from the wider `--causal`
+search and accepts nonempty inputs up to 64 MiB.
+
+```sh
+python3 minarc.py sfx input.bin restore --portfolio --lean
+python3 minarc.py sfx input.bin restore --portfolio --lean --verify
+python3 minarc.py sfx input.bin structured --portfolio --regions lengths.json --lean
+python3 research/portfolio.py /path/to/calgary new-results-directory
+```
+
+See [the experiment and proof scope](proofs/PORTFOLIO.md) for price and
+replay details. The executable outputs concatenated bytes on standard output.
+The MFD1 archive benchmark additionally preserves filenames and lengths.
 ### Adaptive memory search
 
 General also tests [confidence-dependent learning and retention](proofs/LEARNING_DYNAMICS.md)

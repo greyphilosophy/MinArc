@@ -35,3 +35,22 @@ class Joint(unittest.TestCase):
             data["output"],
             "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
         )
+
+    def test_standalone(self):
+        def read(name):
+            return json.loads((H / (name + ".json")).read_text())
+
+        data = read("joint")
+        best = min(data["rows"], key=lambda r: r["total"])
+        native = read("joint_verified")
+        self.assertEqual(native["elf"], best["sha"])
+        self.assertEqual((native["exit"], native["stderr"]), (0, 0))
+        self.assertEqual(native["output"], data["output"])
+        self.assertEqual(native["size"], data["size"])
+        manifest = (H.parents[1] / "calgary.sha256").read_text().splitlines()
+        self.assertEqual(native["files"], {s.split()[1]: s.split()[0] for s in manifest})
+        failed = read("joint_attempts") + [read("joint_kill"), read("joint_kill2")]
+        self.assertEqual([r["exit"] for r in failed], [-9] * 6)
+        cpu = sum(r["user"] + r["system"] + r.get("monitor_cpu", 0)
+                  for r in failed + [native])
+        self.assertAlmostEqual(data["total"]["cpu"] + cpu, 2094.348071, places=6)

@@ -57,10 +57,10 @@ digest checked. Without it the picture encoder runs first.
 python3 frontier_cli.py joint-hidden OUT SEED CACHE CALGARY
 python3 -m unittest positional.test_joint positional.test_search
 lean -DwarningAsError=true positional/Joint.lean
-python3 positional/joint_native.py OUT/best.run 15183dcab0d77feb8cec43ce00fadae4ad1cb9433c587fbfd558e4312ec6d89c RAW
+python3 positional/monitor.py OUT/best.run CALGARY NEW_RECEIPT.json
 ```
 
-RAW is the manifest-order concatenation. [joint.json](joint.json)
+[joint.json](joint.json)
 includes per-stage timings. The warm search used 405.146585 CPU seconds.
 Cached reconstruction compared all 3141622 bytes and used 149.672720 CPU
 seconds. Including orchestration this took 554.864800 CPU seconds,
@@ -78,4 +78,39 @@ system seconds respectively. The three attempts consumed 468.210105
 CPU seconds in total. Including the warm benchmark this is 1023.074905
 CPU seconds. None of these interruptions verifies native reconstruction.
 
-A fourth standalone attempt also received signal 9. All four [attempts](joint_attempts.json) used 705.163901 CPU seconds, bringing the measured total to 1260.028701. Only cached reconstruction is verified.
+A fourth standalone attempt also received signal 9. All four [attempts](joint_attempts.json) used 705.163901 CPU seconds, bringing the measured total to 1260.028701. These attempts preceded the successful isolated replay below.
+
+## Standalone verification passed
+
+The [isolated job](https://github.com/greyphilosophy/MinArc/actions/runs/52917380774/job/163829071597)
+verified the exact ELF digest before launch. It ran with empty environment,
+closed input and no cached forecasts in the candidate directory. The
+[receipt](joint_verified.json) binds the successful output to all fourteen
+manifest hashes, the concatenation digest and the measured winner.
+The one-off workflow was removed before merge. The local monitor compares
+actual file contents and requires Linux /proc and a fresh receipt path.
+
+The two additional local replays terminated with SIGKILL. In the
+[first](joint_kill.json), at 648.86 seconds the host had 1136684 KiB
+available and 77 OOM kills. At 649.27 seconds the count was 78 and
+available memory had risen by 685712 KiB. Peak child RSS was 660120 KiB.
+The [second](joint_kill2.json) saw two more OOM kills over 50.25 seconds.
+The arrays record seconds, available KiB and host OOM kill count.
+There was no swap. This strongly suggests memory pressure. The counters
+are host-wide and kernel victim logs were inaccessible, so they cannot
+attribute each historical signal to a specific cause.
+
+| Measured stage | CPU seconds |
+|---|---:|
+| Search and cached replay | 554.864800 |
+| First four interrupted children | 705.163901 |
+| Two monitored interrupted children | 647.995567 |
+| Successful standalone child | 183.397941 |
+| Three measured verification wrappers | 2.925862 |
+| Total measured | 2094.348071 |
+
+The successful run took 183.412067 wall seconds with peak RSS 758168 KiB.
+The total excludes unmetered setup and historical preprocessing as noted
+above, earlier wrapper overhead, CI provisioning and unrelated tests.
+The proof is local to the priced menu. Other main-branch searches have
+reported smaller files.
