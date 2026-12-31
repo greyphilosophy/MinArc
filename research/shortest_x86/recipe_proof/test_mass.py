@@ -38,3 +38,27 @@ class MassTests(unittest.TestCase):
             m.proof(bounds, data['winner'], data['total']-1)
         with self.assertRaises(ValueError):
             m.ledger(data, settings, 125)
+
+    def test_unpriced_alternative(self):
+        from unittest.mock import patch
+        from . import alternative
+        inner = b'AAAB' + bytes(m.s.TAIL)
+        with self.assertRaises(ValueError):
+            alternative.discover(inner,100)
+        with patch.object(m.s, 'INNER', m.s.digest(inner)), \
+             patch.object(alternative.alu, 'discover', side_effect=AssertionError):
+            lower = m.s.TAIL-4+7
+            code, report = alternative.discover(inner, lower)
+            self.assertIn('theorem prefixCut', code)
+            self.assertNotIn('\nimport ', '\n'+code)
+            import shutil
+            if shutil.which('lean'):
+                m.s.lean(m.s.proof_text()+code)
+            self.assertEqual(report['status'], 'excluded')
+            self.assertEqual(report['priced_members'], 0)
+            _, report = alternative.discover(inner, lower+1)
+            self.assertEqual(report['status'], 'open')
+        inner = b'ABAB' + bytes(m.s.TAIL)
+        with patch.object(m.s, 'INNER', m.s.digest(inner)):
+            code, report = alternative.discover(inner, 1)
+            self.assertEqual((code,report['status']), ('','open'))

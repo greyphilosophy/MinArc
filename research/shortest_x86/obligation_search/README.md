@@ -214,3 +214,36 @@ enumeration. The remaining literal is 3,141,625 bytes and 3,141,624
 modeled steps. Unicorn reproduced all target bytes up to the RET sentinel.
 This measures the stateful grammar only. It does not benchmark the
 standalone neural compressor.
+
+### Semantic family exclusion (wide ALU)
+
+Run from the repository root with Lean on PATH.
+
+```sh
+printf '\000\001\002\004\010\020' > /tmp/changes.bin
+python3 -m optimization.x86 proof-search /tmp/changes.bin /tmp/cut --grammar alu --fuel 24
+```
+
+For a program strictly below literal cost, the output count forces one
+store per iteration and none outside the loop, except for a straight
+all-zero store block. The stored AL determines its successor. Conflicting
+successors therefore exclude every cheaper program, even if the first
+two outputs agree. This test runs before building the primitive orbit table.
+
+With at most one AL update per iteration the entire orbit obeys a
+single law. Immediate operands disappear from constant modular differences,
+period-two recurrences and idempotence. The other five laws describe the
+individual shift and rotate operations. A bit mask records the laws
+compatible with each observed triple. Dynamic programming finds a smallest
+subset whose intersection is empty, keeping the earliest witness for each
+mask. Lean checks exclusion from the observed bytes independent of the
+Python masks and search order. Minimality of the observation subset is
+not a premise of the proof.
+
+In the example, 0,1,2 preserves only constant differences. 1,2,4
+preserves only left shift and left rotate. Together they force at least
+two updates, a store and a loop instruction per iteration. At 24 steps
+the nine-byte literal wins. At 25 steps the proof allows an eight-byte
+loop and the optimizer reports an open gap. Budget is a model parameter.
+The result does not transfer to a loop with hidden register state,
+memory lookup or flag-dependent control flow.

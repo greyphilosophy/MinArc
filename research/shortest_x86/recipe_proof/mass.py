@@ -84,10 +84,15 @@ theorem minimum (prices : Key → Nat) (sound : ∀ k, lower k ≤ prices k)
     return source+'end Recursive\n', pending, units
 
 
-def audit(data, native, depth, cuts, save=None):
+def audit(data, native, depth, cuts, save=None, inner=None):
     bounds, sha = ledger(data, s.menu(), cuts)
     verify_native(dict(sha=sha), native)
     code, pending, units = proof(bounds, data['winner'], data['total'])
+    families = {}
+    if inner is not None:
+        from .alternative import discover
+        extra, families['direct_alu_prefix'] = discover(inner.read_bytes(), data['total'])
+        code += extra
     try:
         s.lean(code)
     except subprocess.CalledProcessError as exc:
@@ -103,9 +108,11 @@ def audit(data, native, depth, cuts, save=None):
     residual = Counter(8*(data['total']-s.FIXED-bounds[r['key']])
                        for r in data['rows'] if r['cut'])
     histogram = Counter(b+s.FIXED-data['total'] for b in bounds)
-    return dict(scope='Recursive.charge with archived Calgary evidence',
+    unresolved = pending or any(f['status'] == 'open' for f in families.values())
+    return dict(scope='Recursive.charge with archived Calgary evidence and listed alternatives',
+                alternatives=families,
                 incumbent=data['total'], winner=data['winner'], target=native['output'],
-                status='open' if pending else 'minimum conditional on native receipts',
+                status='open' if unresolved else 'minimum conditional on native receipts',
                 residual_upper_pow2=dict(sorted(residual.items())), bucket_units=units, threshold=256, floor_deltas=dict(sorted(histogram.items())),
                 syntax=dict(depth=depth, denominator=d, assigned=sum(weights),
                             unassigned=d-sum(weights), pending=sum(weights[k] for k in pending),
@@ -120,7 +127,8 @@ def main(argv=None):
     parser.add_argument('--depth', type=int, default=4)
     parser.add_argument('--cuts', type=int)
     parser.add_argument('--lean-out', type=Path)
+    parser.add_argument('--alu-prefix', type=Path, help='include direct regeneration of the pinned inner ELF prefix')
     args = parser.parse_args(argv)
     read = lambda name: json.loads((s.HERE/name).read_text())
     print(json.dumps(audit(read('results.json'), read('native.json'), args.depth,
-                           args.cuts, args.lean_out), indent=2))
+                           args.cuts, args.lean_out, args.alu_prefix), indent=2))
