@@ -52,7 +52,7 @@ near-equivalent offer repeated a previously priced vector.
 
 JX01 mode 64 is reserved for route zero and width zero. Rebuild the
 reader with `bash core/build.sh` to decode new winners. Existing mode 17
-packets are unchanged, including raster patches. The new format shares
+packets remain readable, including [legacy raster patches](JX_MODES.md). Mode 64 shares
 the existing group mode byte. The rate descriptor begins with one tag.
 
 | Tag | Remaining fields |

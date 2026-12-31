@@ -207,7 +207,10 @@ the default image search with progressive scans, reversible palette ranks
 and pixel copies for CAD and other graphics. Rebuild both native helpers
 to decode JX01 modes 28–30.
 
-The [image competition](proofs/IMAGE_MODELS.md) adds JX01 modes 17–27.
+The [image competition](proofs/IMAGE_MODELS.md) uses JX01 modes 18–40 for
+whole images and [41 for raster patches](proofs/JX_MODES.md). The reader
+also accepts legacy raster mode 17. Ordinary mode 17 still selects the
+six-rate learner. Rebuild before exchanging new mode 41 archives.
 General can use causal patch matches for one-bit regions, spatial and color
 models for BMPs, and coefficient contexts for baseline JPEGs. Each new
 candidate must beat the prior complete member. Rebuild the reader for these

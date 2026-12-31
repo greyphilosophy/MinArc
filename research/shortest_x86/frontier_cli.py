@@ -78,10 +78,17 @@ def main():
     modes=structures.add_mutually_exclusive_group()
     modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
     modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
+    ir=subs.add_parser('intermediate',help='compare complete Calgary paths through decoded events')
+    ir.add_argument('--audit',action='store_true')
+    for arg in ['inputs','calgary','directory']:
+        ir.add_argument(arg,type=Path,nargs='?')
     rank=subs.add_parser('context-rank',help='optimize 32 Calgary masks and replay the ELF')
     rank.add_argument('calgary',type=Path)
     rank.add_argument('control',type=Path)
     rank.add_argument('directory',type=Path,help='fresh result directory')
+    residual=subs.add_parser('conditional',help='check or replay the conditional Calgary frontier')
+    residual.add_argument('directory',type=Path,nargs='?',help='linked build directory or winning ELF')
+    residual.add_argument('--calgary',type=Path,help='replay selected ELF on full concatenation')
     weighted=subs.add_parser('weighted-masks',help='synthesize Calgary mask arithmetic')
     weighted.add_argument('control',type=Path)
     weighted.add_argument('output',type=Path)
@@ -91,9 +98,30 @@ def main():
         from synth.search import benchmark
         benchmark(args.control,args.output,args.replay)
         return
+    if args.command=='conditional':
+        from conditional import optimizer
+        if args.calgary and not args.directory:
+            parser.error('native replay needs a build directory or winning ELF')
+        print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
+                         else optimizer.check(),indent=2))
+        return
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)
+    if args.command=='intermediate':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import intermediate
+        if args.audit:
+            if args.inputs:ir.error('--audit takes no positional arguments')
+            report=json.loads((intermediate.HERE/'intermediate_results.json').read_text())
+        else:
+            if not args.directory:ir.error('expected INPUTS CALGARY NEW_DIRECTORY')
+            args.directory.mkdir()
+            report=intermediate.benchmark(args.inputs,args.calgary,args.directory/'winner.run')
+            (args.directory/'ledger.json').write_text(json.dumps(report,indent=2))
+        print(json.dumps(intermediate.audit(report)))
+        return
     if args.command=='structures':
         from dequant.structures.runner import run as structures_search
         if not args.audit and not all((args.calgary,args.control,args.directory,args.cache,args.checkpoint,args.line_control)):
