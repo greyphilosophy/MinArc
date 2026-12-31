@@ -7,7 +7,7 @@ mkdir "$out/proofs"
 export LEAN_PATH="$out"
 (
   cd "$root"
-  for name in Primitives GuildHistory GuildPlanes GuildBytes GuildPredictive GuildTables GuildRecipes; do
+  for name in Primitives GuildHistory GuildPlanes GuildBytes GuildPredictive GuildTables GuildRecipes GuildOptimization; do
     lean -DwarningAsError=true -o "$out/proofs/$name.olean" "proofs/$name.lean"
   done
 )

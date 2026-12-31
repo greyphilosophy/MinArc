@@ -8,6 +8,15 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## Optional Guild search
+
+Run `python3 minarc.py compress input.bin archive.min --guild` to compare
+the normal General result with an additional menu of reversible 8 KiB
+transforms and zlib. The optimizer simplifies recipes before compression
+and retains the existing member on ties. A win requires the new MNAB
+reader. Earlier archives retain their original interpretation. See
+[the rules, wire format and measured results](proofs/GUILD.md).
+
 ## Automatic selection in General
 
 Run `python3 minarc.py compress input.bin archive.min` for automatic selection.

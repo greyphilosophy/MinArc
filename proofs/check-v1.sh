@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 cd -- "$(dirname -- "$0")/.."
+bash optimization/check_guild.sh
 lean -DwarningAsError=true proofs/X86General.lean
 lean -DwarningAsError=true proofs/WalshOffer.lean
 python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
