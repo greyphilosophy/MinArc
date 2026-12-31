@@ -24,7 +24,7 @@ BANK_FLAG = 1 << 31
 # independent formats, so neither participates in this ordering.
 REVISIONS = (
     MAGIC, b"MNA2", b"MNA3", b"MNA4", b"MNA5",
-    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1",
+    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA",
 )
 FRAMED_FORMATS = {*REVISIONS, VARIABLE, b"MNX1"}
 IMPLICIT_BANK = {b"MNA3", b"MNA4", b"MNA5"}
@@ -36,7 +36,7 @@ MEMBER_REVISION = {
     b"T": b"MNA2", b"E": b"MNA2",
     b"OCM4": b"MNA4", b"OC5A": b"MNA4", b"OCSW": b"MNA5",
     b"G": b"MNA6", b"V": b"MNA7", b"A": b"MNA8",
-    b"Y": b"MNA9", b"S": b"MNS1",
+    b"Y": b"MNA9", b"S": b"MNS1", b"OCRA": b"MNAA", b"OCPD": b"MNAA",
 }
 MEMBERS = {
     magic: frozenset(tag for tag, first in MEMBER_REVISION.items()
@@ -155,7 +155,7 @@ def member(data, temp, online=True, retain=None, experts=True, ledger=None, join
         ledger.append(sizes)
     return winner
 
-def outcomes(data, temp, switching=False):
+def outcomes(data, temp, switching=False, alphabets=False, derived=False):
     """Complete packets from one causal OCM4 fit."""
     with tempfile.TemporaryDirectory(dir=temp) as td:
         root=Path(td)
@@ -164,6 +164,12 @@ def outcomes(data, temp, switching=False):
         paths = [ocm,adaptive]
         if switching:
             paths.append(root/"local")
+        if alphabets:
+            check(switching,"alphabet coding requires switching")
+            paths.append(root/"alphabet")
+        if derived:
+            check(alphabets,"derived coding requires recursive alphabets")
+            paths.append(root/"derived")
         run("outcomes",["encode",src,*paths],root)
         return tuple(path.read_bytes() for path in paths)
 
@@ -176,7 +182,7 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False):
     if causal:
         from collections import Counter
         from optimization import generators, graph_codec
@@ -195,6 +201,8 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
         search_stats=x86_general.ledger(HEADER.size)
         if stats is not None:
             stats['x86_search']=search_stats
+    alphabets = alphabets or derived
+    use_bank = use_bank or alphabets
     if sets:
         from collections import Counter
         set_stats=Counter(prior_bytes=HEADER.size,selected_bytes=HEADER.size)
@@ -239,6 +247,11 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                          paths=["carry","depth1","depth2","tally","recent","lifetime",
                                 "ocm4","adaptive5","switch"],
                          path_bytes=[HEADER.size]*(len(TAGS)+3), wins=[0]*(len(TAGS)+4))
+            if alphabets:
+                for path in (["recursive","derived"] if derived else ["recursive"]):
+                    stats["paths"].append(path)
+                    stats["path_bytes"].append(HEADER.size)
+                    stats["wins"].append(0)
         dst.write(bytes(HEADER.size))
         while data:=f.read(chunk):
             sha.update(data)
@@ -257,24 +270,24 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     buf=selected
             if bank:
                 candidate,sizes=bank.encode(data)
-                ocm,adaptive,local=outcomes(data,temp,switching=True)
+                ocm,adaptive,local,*extra=outcomes(data,temp,True,alphabets,derived)
                 # Old packets win ties. The native magic already identifies
                 # each new path. No separate selector or history is sent.
-                choices=(buf,candidate,ocm,adaptive,local)
+                choices=(buf,candidate,ocm,adaptive,local,*extra)
                 choice=min(range(len(choices)), key=lambda j:len(choices[j]))
                 if stats is not None:
                     stats['prior_bytes']+=FRAME.size+len(buf)
                     stats['previous_bank_bytes']+=FRAME.size+min(len(buf),len(candidate))
-                    stats['unswitched_bytes']+=FRAME.size+min(map(len,choices[:-1]))
-                    costs=(*sizes,len(ocm),len(adaptive),len(local))
+                    stats['unswitched_bytes']+=FRAME.size+min(map(len,choices[:4]))
+                    costs=(*sizes,len(ocm),len(adaptive),len(local),*map(len,extra))
                     for j,cost in enumerate(costs):
                         stats['path_bytes'][j]+=FRAME.size+cost
-                    winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1,len(TAGS)+2)[choice]
+                    winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1,len(TAGS)+2,len(TAGS)+3,len(TAGS)+4)[choice]
                     stats['wins'][winner]+=1
                 if choice == 1:
                     required.add(b"MNA3")
                 elif choice >= 2:
-                    signature = (b"OCM4", b"OC5A", b"OCSW")[choice - 2]
+                    signature = (b"OCM4", b"OC5A", b"OCSW", b"OCRA", b"OCPD")[choice - 2]
                     required.add(MEMBER_REVISION[signature])
                 buf=choices[choice]
             if reconstruct and not steiner:
@@ -521,6 +534,7 @@ def main():
         sfx.add_argument("source",type=Path)
         sfx.add_argument("destination",type=Path)
         sfx.add_argument("--verify",action="store_true",help="rebuild and compare an existing executable")
+        sfx.add_argument("--portfolio",action="store_true",help="compare seven single-member prediction and alphabet readers")
         sfx.add_argument("--causal",action="store_true",help="include all structured and causal predictor builds")
         sfx.add_argument("--regions",type=Path,help="JSON array of byte lengths for structured SFX search")
         sfx.add_argument("--lean",action="store_true",help="check the measured minimum in Lean")
@@ -581,6 +595,8 @@ def main():
                            help="certify indexed set partitions (may emit MNS1)")
             p.add_argument("--targets",action="store_true",
                            help="try indexed target families and shared transforms (may emit MNA9)")
+            p.add_argument("--alphabets",action="store_true",help="compare recursive supports with the bank")
+            p.add_argument("--derived-alphabets",action="store_true",help="also compare history-derived supports")
             p.add_argument("--splice",action="store_true",
                            help="compare a packed alphabet prefix and raw suffix (may emit MNA8)")
             p.add_argument("--frontier",type=int,choices=range(4),metavar="0..3",
@@ -642,7 +658,13 @@ def main():
         if not args.source.is_file():
             raise ValueError("expected a regular input file")
         with tempfile.TemporaryDirectory(dir=None if args.verify else target.parent) as td:
-            print(json.dumps(build(args.source,target,Path(td).resolve(),outcomes,args.verify,args.lean,regions,args.causal)))
+            if args.portfolio:
+                check(not args.causal,"use --regions with --portfolio, or use --causal separately")
+                from optimization.portfolio import build as compete
+                result=compete(args.source,target,Path(td).resolve(),outcomes,args.verify,args.lean,regions)
+            else:
+                result=build(args.source,target,Path(td).resolve(),outcomes,args.verify,args.lean,regions,args.causal)
+            print(json.dumps(result))
         return
     if args.mode=="insufficiency":
         from optimization.insufficiency import main as audit_main
@@ -703,11 +725,12 @@ def main():
             flex=not SLIM and (args.global_tree or args.feedback)
             automatic=not SLIM and not (
                 args.no_auto or args.general_only or args.no_experts or args.no_joint or flex
-                or args.residual or args.bank or args.generators or args.reconstruct or args.frontier is not None
+                or args.residual or args.bank or args.generators or args.alphabets or args.derived_alphabets or args.reconstruct or args.frontier is not None
                 or args.splice or args.targets or args.sets or args.x86_search or args.expand
                 or args.abstract or args.discover or args.functions)
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
+                     alphabets=not SLIM and args.alphabets,derived=not SLIM and args.derived_alphabets,
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
                      joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,

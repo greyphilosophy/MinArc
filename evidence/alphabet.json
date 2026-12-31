@@ -1,0 +1,32 @@
+{
+  "archive_bytes": 623278,
+  "cost_bits": {
+    "directory": 1144,
+    "archive_header": 384,
+    "frame": 320,
+    "native_header": 984,
+    "predictor_selectors": 259,
+    "alphabet_rules": 839,
+    "arithmetic": 4981875,
+    "termination": 384,
+    "guard": 32,
+    "padding": 3
+  },
+  "counts": {
+    "custom_leaves": 17,
+    "unary_nodes": 80,
+    "fork_nodes": 45,
+    "preset_001": 12,
+    "preset_101": 7,
+    "free_leaves": 212,
+    "time_splits": 57,
+    "preset_110": 1
+  },
+  "implied": 479510,
+  "regions": 192,
+  "active": 26,
+  "rules": 839,
+  "end": 4983357,
+  "padding": 3,
+  "header": 123
+}
