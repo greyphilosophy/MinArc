@@ -27,3 +27,8 @@ jobs:
           python3 -m unittest research.shortest_x86.futures.test_profile
           python3 -c 'open("/tmp/long-future","wb").write(bytes(65536)+b"Z")'
           python3 -m optimization.x86 proof-search /tmp/long-future /tmp/future-proof --grammar state
+      - name: Check standalone predictor synthesis
+        run: |
+          lean -DwarningAsError=true research/shortest_x86/generator/Generator.lean
+          lean -DwarningAsError=true research/shortest_x86/generator/Prices.lean
+          python3 -m unittest research.shortest_x86.generator.test_search

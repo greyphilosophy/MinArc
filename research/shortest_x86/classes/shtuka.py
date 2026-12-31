@@ -188,6 +188,10 @@ def audit(report):
 
 
 def run(args):
+    if getattr(args,'generator',False):
+        from research.shortest_x86.generator.search import generate
+        require(len({signature(plan) for plan in PLANS}) == 1)
+        return generate(args.inputs,args.directory)
     if getattr(args,'futures',False):
         from research.shortest_x86.futures.profile import run as analyze
         # Verify the suffix projection before sharing the machine across

@@ -146,6 +146,7 @@ def main():
     state=subs.add_parser('shtuka',help='screen equivalent states and price three mask readers')
     modes=state.add_mutually_exclusive_group()
     modes.add_argument('--audit',action='store_true')
+    modes.add_argument('--generator',action='store_true',help='synthesize an exact standalone predictor generator')
     modes.add_argument('--futures',action='store_true',help='synthesize a recursive byte-history predictor and measure all futures')
     state.add_argument('inputs',type=Path,nargs='?')
     state.add_argument('directory',type=Path,nargs='?')
