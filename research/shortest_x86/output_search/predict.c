@@ -250,6 +250,16 @@ static void transform(void) {
                 p=refine(z, prefix, k, local, context, x, m);
 #endif
             }
+#ifdef OVERLAP
+            // Full binary support plus two possible singleton continuations.
+            // Redistribute missing slots to the base. Round once, ties to one.
+            int mass=16*p;
+            if ((OVERLAP&1) && match)
+                mass+=4096*(int)((candidate>>k)&1)-p;
+            if ((OVERLAP&2) && i && (256+a)>>(k+1)==prefix)
+                mass+=4096*(int)((a>>k)&1)-p;
+            p=(mass+8)/16;
+#endif
 #ifdef TRACE
             static FILE *trace;
             if (!trace) trace=fopen("trace","wb");
