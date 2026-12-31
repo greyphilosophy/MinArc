@@ -20,6 +20,7 @@ if __name__=='__main__':
         sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.quant.search', *args[1:]]))
     tools={
         'output-overlap': 'output_search/overlap.py',
+        'output-learned': 'output_search/learned.py',
         'output-forum': 'output_search/forum.py',
         'output-schema': 'output_search/schema_search.py',
         'output-distant': 'output_search/distant.py',

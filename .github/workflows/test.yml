@@ -46,4 +46,6 @@ jobs:
         run: |
           lean -DwarningAsError=true Overlap.lean
           lean -DwarningAsError=true OverlapPrice.lean
-          python3 -m unittest test_overlap
+          lean -DwarningAsError=true Learned.lean
+          lean -DwarningAsError=true LearnedPrice.lean
+          python3 -m unittest test_overlap test_learned
