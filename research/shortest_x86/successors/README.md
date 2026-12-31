@@ -88,3 +88,15 @@ The byte-identical winner has the PR 135 standalone receipt (native.json).
 A fresh baseline attempt (interrupted.json) received SIGKILL before output
 after 1,345.728 CPU seconds. The cause is unknown. This failed attempt is
 additional cost and supplies no reconstruction evidence.
+
+The best addition adaptive-quarter reconstructed all 3,141,622 bytes
+with cached forecasts (cached.json). The replay first rebuilt the inner
+reader byte for byte, then substituted the forecasts and checked decoded
+bits, file lanes and the manifest originals. It used 179.433 CPU seconds.
+The native command repeats that check on the last plan and runs the
+overall minimum standalone. The adaptive, quarter and retry receipts
+record SIGKILL with no output on adaptive and two adaptive-quarter attempts.
+No standalone success is claimed for these additions.
+
+Measured CPU including captures and interrupted attempts was 5219.400 seconds.
+The historical native receipt is excluded from this total.

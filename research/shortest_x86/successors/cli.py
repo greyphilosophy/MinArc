@@ -4,6 +4,7 @@ from ..champions.native import verify_pinned
 from .bench import run, check
 from .audit import audit, read, validate
 from .screen import screen
+from .replay import replay
 import json
 
 
@@ -33,5 +34,6 @@ def main(args):
     screen(w,path,w/'levels')
     check(json.loads((w/'screen.json').read_text())['rows']==read('screen.json')['rows'])
     if opts.command=='native':
+        replay(w,opts.corpus)
         exe=w/(best['name']+'-'+str(int(best['columns']))+'.run')
         verify_pinned(exe,opts.corpus,w/'native.json',best['total'],best['sha'])
