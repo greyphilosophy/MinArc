@@ -93,6 +93,10 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    sharing=subs.add_parser('shared-corrections', help='discover grouped second-stage updates')
+    sharing.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        sharing.add_argument(arg,type=Path,nargs='?')
     pos=subs.add_parser("positional",help="discover Calgary mask bases and verify cached traces")
     for arg in ("control","cache","directory"):
         pos.add_argument(arg,type=Path)
@@ -119,6 +123,23 @@ def main():
         print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
                          else optimizer.check(),indent=2))
         return
+    if args.command=='shared-corrections':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.sharing import run, verify
+        if args.mode=='audit':
+            data=json.loads((run.HERE/'report.json').read_text())
+            run.check(verify.certificate(data)==(run.HERE/'Ledger.lean').read_text())
+            print(verify.audit(data)[0])
+            return
+        if not args.directory or not args.corpus:
+            sharing.error('provide DIRECTORY CALGARY')
+        if args.mode=='bench':
+            if not args.cache or not args.control:
+                sharing.error('provide NEW_DIRECTORY CALGARY CONTROL CACHE')
+            return run.benchmark(args.directory.resolve(),args.cache.resolve(),
+                                 args.control.resolve(),args.corpus.resolve())
+        return verify.verify(args.directory.resolve(),args.corpus.resolve(),args.mode=='native')
     if args.command=="positional":
         from positional.bench import bench as positional_bench
         return positional_bench(args.control,args.cache,args.directory)
