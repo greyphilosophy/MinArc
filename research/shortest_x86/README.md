@@ -1,5 +1,7 @@
 # Shortest x86 program
 
+See the [recursive Calgary context search](recursive_contexts/README.md) for the 63-build certificate and 572,801-byte standalone replay.
+
 See [predictor discovery and raw x86 search](DISCOVERY_ENGINE.md) for the round 18 optimizer, machine contracts and measured limits.
 
 See [the unified x86 optimizer](UNIFIED.md) for the round 17 search and its proof boundaries.

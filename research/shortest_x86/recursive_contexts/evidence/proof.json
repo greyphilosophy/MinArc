@@ -1,0 +1,64 @@
+{
+  "transitions": [
+    [
+      0,
+      [
+        8,
+        5,
+        0
+      ],
+      [
+        16,
+        5,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        16,
+        5,
+        0
+      ],
+      [
+        16,
+        4,
+        0
+      ]
+    ],
+    [
+      2,
+      [
+        16,
+        4,
+        0
+      ],
+      [
+        16,
+        4,
+        3
+      ]
+    ],
+    [
+      3,
+      [
+        16,
+        4,
+        3
+      ],
+      [
+        16,
+        4,
+        3
+      ]
+    ]
+  ],
+  "sha": "0a3ea8fdf7798f9414e2ffffd02265882cfc0b792c442f8a527ff83b2a92f3e0",
+  "output": "'Stream.minimum' depends on axioms: [propext, Quot.sound]\n'Stream.checked' depends on axioms: [propext]\n'Stream.inBank' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stream.rangeScale' depends on axioms: [propext]\n'Stream.depth' depends on axioms: [propext]\n'Stream.switchPolicy' depends on axioms: [propext]\n",
+  "time": {
+    "wall": 8.312656,
+    "user": 8.710108,
+    "system": 1.326291,
+    "maxrss_KiB": 459408
+  }
+}
