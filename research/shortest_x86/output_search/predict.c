@@ -10,6 +10,11 @@ static const unsigned char *cursor;
 #endif
 
 typedef uint32_t U;
+#ifdef DEPTH
+#include "levin.h"
+#elif defined(CYCLE)
+#include "cycle.h"
+#endif
 typedef unsigned char B;
 static B data[SIZE];
 #ifdef RESIDUAL
@@ -291,12 +296,34 @@ static void transform(void) {
                 mass+=4096*(int)((a>>k)&1)-p;
             p=(mass+8)/16;
 #endif
+#ifdef DEPTH
+            U original=p;
+            p=aggregate(original,0,0);
+#elif defined(CYCLE)
+            U original=p;
+            p=cycle_step(original,0,0);
+#endif
 #ifdef TRACE
             static FILE *trace;
             if (!trace) trace=fopen("trace","wb");
             if (!trace || putc(p&255,trace)==EOF || putc(p>>8,trace)==EOF) exit(2);
 #endif
+#ifdef EDGE_XOR
+            // Four-byte ring: one literal anchor and three XOR edges.
+            // The final edge is determined by closure. Mirror the forecast
+            // so the base predictor still sees the original byte stream.
+            U edge = (i&3) ? ((data[i-1]>>k)&1) : 0;
+            unsigned y=bit(edge ? 4096-p : p, ((data[i]>>k)&1)^edge)^edge;
+#else
             unsigned y=bit(p,(data[i]>>k)&1);
+#endif
+#ifdef DEPTH
+            aggregate(original,y,1);
+            p=original;
+#elif defined(CYCLE)
+            cycle_step(original,y,1);
+            p=original;
+#endif
 #if defined(OVERLAP) && OVERLAP >= 4
             // Bayesian update after observing y. Reserve one unit per route.
             U hit=w*(y ? member : 4096-member);

@@ -128,7 +128,68 @@ are ideal text bytes saved over the control.
 | posterior | -45.51 | -147.52 | -69.25 | 203.33 | 217.86 | 1.06 | -120.83 |
 | adaptive | -7.00 | -111.35 | -186.85 | 14.43 | -43.01 | 16.05 | -116.47 |
 
-## Verification status
+The best complete build loses about 121 ideal bytes on the rare repeat
+subset. Its gains are concentrated on words occurring more than 20 times.
+This result does not close the rare-word problem.
 
-Standalone replay of the measured winner is pending. The audit requires
-an exact native receipt. The interrupted runs produced no bytes.
+## Standalone verification and scope
+
+The [winning ELF](native.json) is **569,445 bytes**, saving 134 relative
+to the PR 149 control. It ties the size independently reported in
+[PR 164](https://github.com/greyphilosophy/MinArc/pull/164). The searches
+were separate. No claim of a new repository-wide record is implied.
+
+The fourth execution of this digest returned zero, empty stderr and
+all 3,141,622 bytes in manifest order in a fresh directory, with an
+empty environment and input from /dev/null. Byte comparison passed.
+ELF SHA-256 is
+`0d72f4026c87c51882679145947c9535ca1a2ef82acf39600f367af0310e0918`.
+Output SHA-256 is
+`3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124`.
+
+The successful run used 1,465.921 CPU seconds, 1,503.301 wall seconds and
+778,140 KiB peak child RSS. Three earlier winner attempts and one joint
+attempt ended with signal 9 before output. Host OOM counts increased,
+which does not identify the victim. Joint has no successful standalone
+receipt. Other new alternatives have build and inner handoff checks only.
+
+Metered cost was **8,993.406 CPU seconds** including nine full builds,
+six relinks, two instrumented full passes, frequency attribution,
+interrupted attempts and the successful replay. CPU sums parent process
+time and waited child user and system times. Shared job wall times overlap.
+The total excludes the inherited seed, control and signals, exploratory
+diagnostics, four initial probe compilation failures before any forecast,
+waiting for memory, ordinary tests, Lean and CI.
+
+Lean checks the smoothed admission inequality, replacement comparisons,
+capacity steps, index bounds and the attained minimum of **32 measured
+layouts**. These statements depend on the ledger and stated bounds.
+They do not validate the compiled binary, prove the forecasts calibrated
+or exclude untested programs. Only the standalone test verifies actual
+output of the selected executable.
+
+## Reproduction
+
+Use the PR 99 seed, manifest-verified originals and pinned teacher
+signals from [suffix](../suffix/README.md). Use fresh private paths.
+The standalone image alone suffices for decoding. Measurements used
+Debian GCC 14.2.0 on x86-64 with the inherited -O3 trace probe and
+-Oz freestanding link. Hashes can depend on the toolchain.
+
+```sh
+cli=research/shortest_x86/frontier_cli.py
+python3 "$cli" admission audit
+python3 "$cli" admission bench SEARCH SEED CALGARY SIGNALS
+python3 "$cli" admission build BUILD SEED CALGARY SIGNALS
+python3 "$cli" admission native NATIVE SEED CALGARY SIGNALS
+python3 "$cli" admission adaptive MOVING SEED CALGARY SIGNALS
+python3 "$cli" admission joint FIXED SEED CALGARY SIGNALS
+python3 -m research.shortest_x86.admission.relabel LINKS SEARCH/length
+python3 -m unittest research.shortest_x86.admission.test_admission
+```
+
+Audit checks the receipts offline. Bench reruns all forecasts including
+the control and alternate indices, both layouts, frequency attribution and
+activity counters. Build regenerates both layouts of the winner. Native
+also executes it. Joint and adaptive request native verification for those
+specific policies. The relabel command reuses a completed length trace.

@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493696,
+      "packed": 14558,
+      "total": 569623,
+      "sha": "c6d607c4a4ba33f9a62275ee994c5c78a6fbc177f2bf310c4a43b9651f6f2963",
+      "name": "first",
+      "forecast": "426e586f6a82bf05fac9d1537311db7dc4d5553a3cc00f917207db19d9490164",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443698.96828,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49996.19144,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493696,
+      "packed": 14567,
+      "total": 569632,
+      "sha": "3c604df62995050321112cefc6a722b482ba66142a284748be6e7a12c56c1259",
+      "name": "first",
+      "forecast": "426e586f6a82bf05fac9d1537311db7dc4d5553a3cc00f917207db19d9490164",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443698.96828,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49996.19144,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pair_cost": {
+        "wall": 24.015845295001782,
+        "parent": 0.299742874,
+        "child_user": 10.460509,
+        "child_system": 1.644277
+      }
+    }
+  ],
+  "cost": {
+    "wall": 24.015885615001025,
+    "parent": 0.29978026,
+    "child_user": 10.460509,
+    "child_system": 1.644277
+  },
+  "reused": "affinity"
+}

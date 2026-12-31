@@ -46,6 +46,9 @@ def main():
     experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
     for arg in ('directory', 'corpus', 'control', 'cache'):
         experts.add_argument(arg, type=Path, nargs='?')
+    learning=subs.add_parser('learning',help='measure eight online word learning variants')
+    learning.add_argument('mode',choices=('audit','screen','bench','native'))
+    learning.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     calibration=subs.add_parser('calibration',help='compare stratified, uncertainty and packed reader screens')
     calibration.add_argument('mode', choices=('audit','prescreen','screen','bench'))
     calibration.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -53,14 +56,31 @@ def main():
     recurrence=subs.add_parser('recurrence',help='synthesize periodic residual filters and mixer routes')
     recurrence.add_argument('mode',choices=('audit','bench'))
     recurrence.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    predictive=subs.add_parser('predictive-partitions',help='learn causal probability corrections on cross4096')
+    predictive.add_argument('mode',choices=('audit','bench','replay','native','native-rule'))
+    predictive.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    group=subs.add_parser('neural-groups',help='bound and group the cross4096 neural stream')
+    group.add_argument('mode',choices=('audit','bench','screen','native'))
+    group.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    admission=subs.add_parser('admission',help='price word admission, replacement and resizing on Calgary')
+    admission.add_argument('mode',choices=('audit','bench','build','native','joint','adaptive'))
+    admission.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
     vocab.add_argument('mode',choices=('audit','bench','build','native'))
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    recipes=subs.add_parser('recipe-proof',help='search recursive prefix edits or certify the archived Calgary run')
+    recipes.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     product=subs.add_parser('word-product',help='close vocabulary and class obligations')
     product.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    ca=subs.add_parser('classage',help='combine word classes with age and use counts')
+    ca.add_argument('mode',choices=('audit','bench','build','native'))
+    ca.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     sil=subs.add_parser('sil',help='test five causal extensions to followers.large')
     sil.add_argument('mode',choices=('audit','bench','build','native'))
     sil.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    contours=subs.add_parser('contours',help='price compact stroke and neural raster readers in full Calgary ELFs')
+    contours.add_argument('mode',choices=('audit','bench'))
+    contours.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     followers=subs.add_parser('followers',help='benchmark neural retrieval and word prediction')
     followers.add_argument('mode',choices=('audit','obligations','bench','build','native','joint'))
     followers.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -178,6 +198,14 @@ def main():
     weighted.add_argument('control',type=Path)
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
+    asym=subs.add_parser("asymmetric",help="audit folding and price asymmetric readers")
+    asym.add_argument("paths",type=Path,nargs=3,metavar="PATH")
+    asym.add_argument("--also",type=Path,action="append",default=[])
+    sh=subs.add_parser("shannon",help="discover profitable forecast changes using Lean")
+    sh.add_argument("paths",type=Path,nargs=3,metavar="PATH")
+    modes=sh.add_mutually_exclusive_group()
+    modes.add_argument("--stride",action="store_true",help="learn corrections on separated bands")
+    modes.add_argument("--shared",action="store_true",help="group adjacent proposals under one charge")
     db=subs.add_parser("double-base",help="price sparse integer forecast corrections")
     db.add_argument("paths",type=Path,nargs=3,metavar="PATH")
     db.add_argument("--fallback",type=Path,help="also offer the pinned 569579-byte standalone image")
@@ -186,6 +214,23 @@ def main():
     if args.command=='weighted-joint':
         from synthesis.runner import run
         print(json.dumps(run(args),indent=2))
+        return
+    if args.command=="asymmetric":
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.shannon_asym import run
+        run(*(p.resolve() for p in args.paths+args.also))
+        return
+    if args.command=="shannon":
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        if args.stride:
+            from research.shortest_x86.shannon_stride import run
+        elif args.shared:
+            from research.shortest_x86.shannon_shared import run
+        else:
+            from research.shortest_x86.shannon_search import run
+        run(*(p.resolve() for p in args.paths))
         return
     if args.command=="double-base":
         import sys
@@ -198,6 +243,14 @@ def main():
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         from research.shortest_x86.forum_port.portfolio import run
         run(*(p.resolve() for p in args.paths))
+        return
+    if args.command=='learning':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.learning.runner import run
+        if len(args.paths)!={'audit':0,'screen':2,'bench':4,'native':4}[args.mode]:
+            learning.error('audit takes no paths, screen needs NEW_DIRECTORY SIGNALS, bench/native need NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(run(args.mode, *(p.resolve() for p in args.paths))))
         return
     if args.command=='calibration':
         import sys
@@ -213,6 +266,39 @@ def main():
         else:
             calibration.error('audit takes no paths, prescreen needs NEW_DIRECTORY INCUMBENT SIGNALS, screen and bench also need CALGARY')
         return
+    if args.command=='predictive-partitions':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.predictive import audit
+        paths=[p.resolve() for p in args.paths]
+        if args.mode=='audit' and len(paths)<=1:
+            result=audit.verify(*paths)
+        elif args.mode=='bench' and len(paths)==2:
+            from research.shortest_x86.predictive import search
+            result=search.run(*paths)
+        elif args.mode=='replay' and len(paths)==3:
+            from research.shortest_x86.predictive import replay
+            result=replay.run(*paths)
+        elif args.mode in ('native','native-rule') and len(paths)==2:
+            result=audit.native(*paths,rule=args.mode=='native-rule')
+        else:
+            predictive.error('audit [BENCH], bench NEW_DIR CROSS4096, replay NEW_DIR BENCH CALGARY, native/native-rule BENCH CALGARY')
+        print(json.dumps(result))
+        return
+    if args.command=='neural-groups':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.neural_groups import audit, search
+        if args.mode=='audit' and not args.paths:
+            result=audit.verify()
+        elif args.mode in ('bench','screen') and len(args.paths)==2:
+            result=search.run(*(p.resolve() for p in args.paths),audit=args.mode=='bench')
+        elif args.mode=='native' and len(args.paths)==2:
+            result=audit.native(*(p.resolve() for p in args.paths))
+        else:
+            group.error('audit takes no paths, bench/screen need NEW_DIR CROSS4096, native needs BENCH_DIR CALGARY')
+        print(json.dumps(result))
+        return
     if args.command=='recurrence':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -224,6 +310,14 @@ def main():
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
         return
+    if args.command=='recipe-proof':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.recipe_proof import search
+        if len(args.paths) not in (0,3):
+            recipes.error('supply no paths or NEW_DIRECTORY PRIVATE_SEED CALGARY')
+        print(json.dumps(search.run(*(p.resolve() for p in args.paths)) if args.paths else search.audit()))
+        return
     if args.command=='word-product':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -232,11 +326,26 @@ def main():
             product.error('supply no paths or NEW_DIRECTORY SEED CALGARY SIGNALS')
         print(json.dumps(search.build(*(p.resolve() for p in args.paths)) if args.paths else search.audit()))
         return
-    if args.command in ('suffix','followers','vocabulary','sil'):
+    if args.command=='contours':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-        if args.command=='vocabulary':
+        from research.shortest_x86.contours import run
+        if args.mode=='audit' and not args.paths:
+            print(json.dumps(run.audit_results()))
+        elif args.mode=='bench' and len(args.paths)==3:
+            run.bench(*(p.resolve() for p in args.paths))
+        else:
+            contours.error('audit takes no paths, bench needs NEW_DIRECTORY PINNED_ELF CALGARY')
+        return
+    if args.command in ('admission','suffix','followers','vocabulary','sil','classage'):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        if args.command=='admission':
+            from research.shortest_x86.admission import audit, runner
+        elif args.command=='vocabulary':
             from research.shortest_x86.vocabulary import audit, runner
+        elif args.command=='classage':
+            from research.shortest_x86.classage import audit, runner
         elif args.command=='sil':
             from research.shortest_x86.sil import audit, runner
         elif args.command=='followers':

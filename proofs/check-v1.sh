@@ -23,6 +23,16 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
+lean -DwarningAsError=true -o "$build/Shannon.olean" proofs/Shannon.lean
+lean -DwarningAsError=true proofs/ShannonTests.lean
+lean -DwarningAsError=true proofs/ShannonShared.lean
+lean -DwarningAsError=true proofs/ShannonAsymmetric.lean
+printf '0 1 0 3 1 0 0 1\n' | lean -DwarningAsError=true --run proofs/ShannonStride.lean > "$build/stride"
+printf '3\n' | diff -u - "$build/stride"
+printf '0 0\n1 0\n0 1\n' | lean -DwarningAsError=true --run proofs/ShannonDiscovery.lean > "$build/decisions"
+printf '0 0 0\n1 0 0\n2 32767 13\n' | diff -u - "$build/decisions"
+python3 research/shortest_x86/shannon_evidence/check.py
+lean -DwarningAsError=true research/shortest_x86/shannon_evidence/Prices.lean
 lean -DwarningAsError=true proofs/Portfolio.lean
 (
   cd research/shortest_x86/recursive_contexts
@@ -293,3 +303,14 @@ python3 -m optimization.x86 successors audit
 )
 python3 -m unittest research.shortest_x86.vocabulary.test_vocabulary
 python3 research/shortest_x86/frontier_cli.py vocabulary audit
+lean -DwarningAsError=true research/shortest_x86/learning/Learning.lean
+lean -DwarningAsError=true research/shortest_x86/learning/Prices.lean
+python3 -m unittest research.shortest_x86.learning.test_learning
+python3 research/shortest_x86/frontier_cli.py learning audit
+(
+  cd research/shortest_x86/admission
+  lean -DwarningAsError=true -o "$build/Admission.olean" Admission.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.admission.test_admission
+python3 research/shortest_x86/frontier_cli.py admission audit

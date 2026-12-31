@@ -6,6 +6,8 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args and args[0]=='neural-routes':
+        sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.neural_routes.search',*args[1:]]))
     if args and args[0]=='primitive':
         sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.applicability.primitive',*args[1:]]))
     if args and args[0]=='derived':
@@ -21,6 +23,7 @@ if __name__=='__main__':
     tools={
         'output-overlap': 'output_search/overlap.py',
         'output-learned': 'output_search/learned.py',
+        'output-levin': 'output_search/levin.py',
         'output-forum': 'output_search/forum.py',
         'output-schema': 'output_search/schema_search.py',
         'output-distant': 'output_search/distant.py',
@@ -38,6 +41,7 @@ if __name__=='__main__':
         'output-compact-grammar': 'output_search/compact_search.py',
         'output-mutate': 'output_search/mutate.py',
         'output-search': 'output_search/search.py',
+        'proof-search': 'proof_search.py',
         'raw':'general_x86.py','fallthrough':'fallthrough.py','elf-frontier':'elf_frontier.py'}
     discover=('prepare-discovery','discover','audit-discovery','replay-discovery','bound-calgary','bound-file')
     if args and args[0]=='applicability':
@@ -54,5 +58,5 @@ if __name__=='__main__':
     else:
         driver=root/'unified.py'
         if args and args[0] in ('-h','--help'):
-            print('Additional search commands:',', '.join([*tools,*discover,'primitive','derived','applicability','recurrence','calibration','quant','guild','successors','forum-port']),flush=True)
+            print('Additional search commands:',', '.join([*tools,*discover,'primitive','derived','applicability','recurrence','calibration','quant','neural-routes','guild','successors','forum-port']),flush=True)
     raise SystemExit(subprocess.call([sys.executable,driver,*args]))
