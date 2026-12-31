@@ -54,6 +54,11 @@ jobs:
       - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_gradient
       - run: lean -DwarningAsError=true proofs/LearningDynamics.lean
       - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_dynamics
+      - name: Check neural probability routes
+        run: |
+          lean -DwarningAsError=true research/shortest_x86/neural_routes/Routes.lean
+          lean -DwarningAsError=true research/shortest_x86/neural_routes/Prices.lean
+          python3 -m unittest research.shortest_x86.neural_routes.test_routes
       - name: Verify overlapping sets and measured prices
         working-directory: research/shortest_x86/output_search
         run: |
