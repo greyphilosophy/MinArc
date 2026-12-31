@@ -1,0 +1,44 @@
+{
+  "n": 524288,
+  "rows": [
+    {
+      "name": "calibration",
+      "sha": "71c99321d482864fdbc549f510d100c1b3e28c6bd556c640037dd8bf459aae04"
+    },
+    {
+      "name": "decomposition",
+      "sha": "85701fd02175500639633a41fc232946dc58f9aafcb667f0895b385d94821ad0"
+    },
+    {
+      "name": "partitions",
+      "sha": "8fb9e9c67af49dc39e2d3d0420f3d70d966c8c3465bd9655e39ce6961c5c3ea3"
+    },
+    {
+      "name": "direction",
+      "sha": "6769be6eb3e82b9ff7c5d628679aa32f524900c79f2239dd2e61a873723c56bf"
+    },
+    {
+      "name": "precision",
+      "sha": "d991f96b954b14eec115fab63600912b7cc93c35491f7b5479b410a715c8387e"
+    },
+    {
+      "name": "joint",
+      "sha": "a461d76d80a006207b485c5131a81fcddd1b15db8ce12782840bf4019652d448"
+    },
+    {
+      "name": "multiply",
+      "sha": "71c99321d482864fdbc549f510d100c1b3e28c6bd556c640037dd8bf459aae04"
+    },
+    {
+      "name": "subtract",
+      "sha": "71c99321d482864fdbc549f510d100c1b3e28c6bd556c640037dd8bf459aae04"
+    }
+  ],
+  "cost": {
+    "wall": 24.279452648999722,
+    "parent": 3.7868575040000003,
+    "child_user": 19.455101,
+    "child_system": 2.176953
+  },
+  "peak_kib": 96836
+}

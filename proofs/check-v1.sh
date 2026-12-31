@@ -23,6 +23,16 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
+lean -DwarningAsError=true -o "$build/Shannon.olean" proofs/Shannon.lean
+lean -DwarningAsError=true proofs/ShannonTests.lean
+lean -DwarningAsError=true proofs/ShannonShared.lean
+lean -DwarningAsError=true proofs/ShannonAsymmetric.lean
+printf '0 1 0 3 1 0 0 1\n' | lean -DwarningAsError=true --run proofs/ShannonStride.lean > "$build/stride"
+printf '3\n' | diff -u - "$build/stride"
+printf '0 0\n1 0\n0 1\n' | lean -DwarningAsError=true --run proofs/ShannonDiscovery.lean > "$build/decisions"
+printf '0 0 0\n1 0 0\n2 32767 13\n' | diff -u - "$build/decisions"
+python3 research/shortest_x86/shannon_evidence/check.py
+lean -DwarningAsError=true research/shortest_x86/shannon_evidence/Prices.lean
 lean -DwarningAsError=true proofs/Portfolio.lean
 (
   cd research/shortest_x86/recursive_contexts
