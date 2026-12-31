@@ -88,10 +88,10 @@ class SchemaTest(unittest.TestCase):
         from schema_check import check
         from search import digest
         data = b'check'
-        row = dict(bytes=55, packet=50, overhead=6, plan='control',
+        row = dict(sha=digest(b'image'), bytes=55, packet=50, overhead=6, plan='control',
                    output=digest(data), source=len(data))
         report = dict(target=digest(data), specs={}, rows=[row], best='control')
-        with self.assertRaisesRegex(ValueError, 'invalid price'):
+        with self.assertRaisesRegex(ValueError, "invalid witness"):
             check(report, data, None)
         report['best'] = 'counts'
         with self.assertRaisesRegex(ValueError, 'selection'):

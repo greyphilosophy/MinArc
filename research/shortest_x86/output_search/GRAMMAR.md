@@ -55,7 +55,7 @@ regression tests, final report generation, Lean and CI are excluded.
 
 Lean checks the abstract vote rule, delay and grouping bounds, modular
 operands, table reuse and slot capacity. A separate theorem checks the
-two sample minima and the minimum of the three complete prices. Native
+the sample rankings and the best of the three complete prices. Native
 semantics and price extraction are external measurements. Six candidates
 did not advance beyond screening. No claim covers their full-corpus
 prices or other possible grammars.
@@ -66,3 +66,6 @@ loss estimate. The actual full packet shrank 283 bytes. Reader overhead
 rose 547 bytes, so the combined model lost 264 bytes. The extra trace
 cost 38.300 CPU seconds, bringing the measured total including input
 recovery to 328.391 CPU seconds.
+
+See [the smaller shared reader](COMPACT_GRAMMAR.md) for the matched
+sequence and augmented builds, exact trace comparison and full prices.

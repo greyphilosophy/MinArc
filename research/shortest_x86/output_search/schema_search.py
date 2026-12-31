@@ -171,6 +171,7 @@ def main():
     from multiprocessing import get_context
     from pathlib import Path
     import distant
+    from optimality import incumbent
     from predict import HERE, calgary, clock, digest, elapsed
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target', type=Path)
@@ -224,8 +225,11 @@ def main():
         pool.join()
     if args.inherited and results[0]['sha'] != distant.choose(prior['rows'])['sha']:
         raise ValueError('changed control')
-    report.update(rows=results, best=distant.choose(results)['plan'], total=elapsed(start),
+    winner = distant.choose(results)
+    report.update(rows=results, best=winner['plan'], winner=winner['sha'],
+                  bytes=winner['bytes'], total=elapsed(start),
                   parent_peak_kib=resource.getrusage(0).ru_maxrss)
+    report['optimality'] = incumbent(report)
     (args.out/'report.json').write_text(json.dumps(report, indent=2, default=list)+'\n')
 
 

@@ -752,5 +752,15 @@
       "user": 459.95987499999995,
       "system": 10.388808
     }
-  ]
+  ],
+  "optimality": {
+    "status": "incumbent",
+    "universe": "standalone-linux-x86_64-stdout-v1",
+    "target_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "image_sha256": "ac34d3b6a78ba7c8b8c5cf7bc913e1ccf131bd6b081d4c8c95237e99357ec9bd",
+    "measured_count": 21,
+    "upper_bound_bytes": 702488,
+    "lower_bound_bytes": null,
+    "optimality_gap_bytes": null
+  }
 }

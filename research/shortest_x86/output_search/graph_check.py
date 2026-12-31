@@ -2,11 +2,13 @@
 from discover import GRID, HERE, digest
 from audit import require
 import json
+from optimality import check_claim
 import sys
 from pathlib import Path
 
 
 def check(report):
+    check_claim(report)
     rows=report['rows']
     prices=report['prices']
     require(report['target']=='3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124'
@@ -20,7 +22,7 @@ def check(report):
     for k in ('user','system','wall'):
         require(report['total'][k]+1e-5>=report['screen'][k]+sum(r['total'][k] for r in rows),'meter')
     best=min(rows,key=lambda r:r['bytes'])
-    require((best['sha'],best['bytes'])==(report['winner'],report['bytes']),'minimum')
+    require((best['sha'],best['bytes'])==(report['winner'],report['bytes']),'incumbent')
     terms=', '.join(f"{r['packet']} + {r['overhead']}" for r in rows)
     n=best['bytes']
     out='import Init\n\nnamespace IndependentGraph\n'
@@ -34,7 +36,7 @@ theorem promoted{route} : {prices[i]} ∈ group{route} ∧
 '''
     return out+f'''
 def full : List Nat := [{terms}]
-theorem minimum : {n} ∈ full ∧ (∀ n ∈ full, {n} ≤ n) := by
+theorem bestMeasured : {n} ∈ full ∧ (∀ n ∈ full, {n} ≤ n) := by
   simp [full]
 
 end IndependentGraph

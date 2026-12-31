@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 
 from distant import choose
+from optimality import check_claim
 from search import calgary, digest, verify
 
 
@@ -16,11 +17,10 @@ def check(report, data, folder):
     expected = ['control']+[m for m in ('digits', 'headers', 'counts') if m in report['specs']]
     if names != expected or report['best'] != choose(rows)['plan']:
         raise ValueError('plans or selection')
+    check_claim(report)
     for row in rows:
-        if (row['source'] != len(data) or row['output'] != report['target']
-                or min(row['packet'], row['overhead']) < 0
-                or row['bytes'] != row['packet'] + row['overhead']):
-            raise ValueError('invalid price or output')
+        if row['source'] != len(data):
+            raise ValueError('invalid source size')
         image = (folder/(row['plan']+'.run')).read_bytes()
         if len(image) != row['bytes'] or digest(image) != row['sha']:
             raise ValueError('changed image')

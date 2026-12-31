@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import json
+from optimality import check_claim
 import struct
 
 from predict import HERE, MODELS, digest
@@ -11,6 +12,7 @@ TARGET = '3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124'
 
 
 def check(report, image=None):
+    check_claim(report)
     rows = report['rows']
     require(report['target']==TARGET and report['size']==3141622, 'Calgary')
     require(report['models']==json.loads(json.dumps(MODELS)), 'configuration')
@@ -50,7 +52,7 @@ namespace IndependentPrediction
 def prices : List Nat := [
   {terms}]
 
-theorem minimum :
+theorem bestMeasured :
     prices.length = 21 ∧ {size} ∈ prices ∧
     (∀ n ∈ prices, {size} ≤ n) ∧ {size} < 1473840 := by
   simp [prices]

@@ -2,6 +2,7 @@
 import argparse
 import itertools
 import json
+from optimality import incumbent
 import resource
 import tempfile
 from pathlib import Path
@@ -51,6 +52,7 @@ def main():
                 report.update(bytes=len(blob),winner=digest(blob))
                 (args.out/'winner.run').write_bytes(blob)
             report.update(total=elapsed(start),peak=[resource.getrusage(j).ru_maxrss for j in (0,-1)])
+            report['optimality'] = incumbent(report)
             (args.out/'discovery.json').write_text(json.dumps(report,indent=2)+'\n')
             print(key,len(blob),flush=True)
 

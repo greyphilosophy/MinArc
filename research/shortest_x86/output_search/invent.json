@@ -204,5 +204,15 @@
     "wall": 83.27062539100007,
     "user": 81.29226500000001,
     "system": 1.472389
+  },
+  "optimality": {
+    "status": "incumbent",
+    "universe": "standalone-linux-x86_64-stdout-v1",
+    "target_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "image_sha256": "16afc628c15541899651db923b4d8899b3da55656c452b123dd0bce40d860360",
+    "measured_count": 3,
+    "upper_bound_bytes": 679912,
+    "lower_bound_bytes": null,
+    "optimality_gap_bytes": null
   }
 }

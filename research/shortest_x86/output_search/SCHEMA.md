@@ -90,3 +90,8 @@ including setup, generation, compilation, linking and verification used
 under concurrent load. Encode includes host compilation. Row totals
 also include reader compilation and linking. Peak values are per process
 (worker then largest child), not simultaneous aggregate resident memory.
+
+Both receipts use the shared incumbent checker. The four-image comparison
+supplies an upper bound only. The unrestricted lower bound and gap are
+unknown. The incumbent fields were added to the original measurements
+during review, without rerunning the timed search.

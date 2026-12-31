@@ -1,6 +1,7 @@
 """Audit the bounded measurement ledger and optionally replay the local winner."""
 import argparse
 import json
+from optimality import check_claim
 import tempfile
 from pathlib import Path
 
@@ -8,6 +9,7 @@ from search import HERE, calgary, digest, verify
 
 
 def check(report):
+    check_claim(report)
     rows = report['rows']
     if [r['mode'] for r in rows] != ['control', 'failed', 'joint', 'layout']:
         raise ValueError('missing or duplicate plan')
@@ -40,7 +42,7 @@ def check(report):
             raise ValueError('cost or replay mismatch')
     best = min(rows, key=lambda r: r['bytes'])
     if (best['bytes'], best['sha']) != (report['bytes'], report['winner']):
-        raise ValueError('incorrect minimum')
+        raise ValueError('incorrect incumbent')
     return best
 
 
