@@ -196,6 +196,10 @@ lean -DwarningAsError=true research/shortest_x86/recurrence/Recurrence.lean
 lean -DwarningAsError=true research/shortest_x86/recurrence/Prices.lean
 python3 -m unittest research.shortest_x86.recurrence.test_search
 python3 -m optimization.x86 recurrence audit
+lean -DwarningAsError=true research/shortest_x86/recurrence/calibration/Screening.lean
+lean -DwarningAsError=true research/shortest_x86/recurrence/calibration/Prices.lean
+python3 -m unittest research.shortest_x86.recurrence.calibration.test_calibration
+python3 -m optimization.x86 calibration audit
 (
   cd research/shortest_x86/rowbank/compact
   lean -DwarningAsError=true -o "$build/Layout.olean" Layout.lean

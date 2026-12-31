@@ -112,3 +112,21 @@ route gives 8,995 and 12,664 bytes. Distributed proposals select 1,391
 (497 reader + 894 payload) and 2,289 (776 + 1,513). Both ran without
 source files. These diagnostic savings do not transfer to the Calgary
 specialist. The raw input and ELF remain private.
+
+For an independent full Calgary measurement of just the three transform
+and six numerical families, use the following command.
+
+```sh
+OMP_NUM_THREADS=1 python3 -m research.shortest_x86.guild.standalone --guild-only DIRECT_WORK CALGARY
+```
+
+This mode checks all nine finalists against the original bytes and records
+all compiled offers. It writes progress.json after each replay, then checks
+the nested price table with Lean and writes direct.json. It excludes the
+unrelated base readers. In our initial combined standard SFX run the image
+process failed while the compact switch reader was being tested. The old
+error message did not record a status or a signal. The process terminated
+before the combined ledger was written, so its CPU time is unknown and no
+combined standard SFX minimum is claimed. Subsequent errors identify the
+reader and return code. The standalone specialist and archive runs above
+were separate and completed successfully.

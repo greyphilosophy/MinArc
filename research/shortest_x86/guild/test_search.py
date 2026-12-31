@@ -82,3 +82,15 @@ class GuildSearch(unittest.TestCase):
         self.assertEqual(dec['input_bytes'],report['encode']['output_bytes'])
         self.assertEqual(dec['output_bytes'],3141622)
         self.assertEqual(dec['output_sha256'],TARGET)
+
+    def test_direct_menu(self):
+        from optimization import sfx
+        row=json.loads((HERE/'lanes.json').read_text())
+        rows=row['candidates'][-9:]
+        self.assertEqual([r['name'] for r in rows[:3]],['guildLz','guildOrder0','guildOrder1'])
+        row['candidates']=rows
+        row['claim']=sfx.statement(row['input_bytes'],rows,0,guild_only=True)
+        self.assertIn('checkNumerical (fun _ => [])',row['claim'])
+        self.assertEqual(check.standalone(row,guild_only=True),8995)
+        with self.assertRaises(ValueError):
+            check.standalone(row)

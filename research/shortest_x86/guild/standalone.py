@@ -37,7 +37,44 @@ def corpus(cal):
     return bytes(data)
 
 
+def direct(data,folder):
+    """Benchmark the nine Guild families independently of non-Guild readers."""
+    from optimization import sfx
+    t=r.clock()
+    rows=[]
+    with tempfile.TemporaryDirectory() as td:
+        w=Path(td)
+        sfx.tool(w,'gcc','-O3',sfx.BASE/'encode.c','-o','encode')
+        for search in (sfx.guild_candidates,sfx.numerical_candidates):
+            for name,info,offers in sfx.finalists(data,w,search):
+                image=w/'image'
+                image.chmod(0o700)
+                size=image.stat().st_size
+                print(name,size,flush=True)
+                begin=r.clock()
+                result=subprocess.run([image],cwd=w,env={},stdin=subprocess.DEVNULL,capture_output=True)
+                r.check(result.returncode==0 and not result.stderr and result.stdout==data)
+                row=dict(name=name,bytes=size,reader=size-info['payload'],offers=offers,
+                         sha256=sfx.sha(image.read_bytes()),replay=r.elapsed(begin),**info)
+                rows.append(row)
+                (folder/'progress.json').write_text(json.dumps(rows))
+    best=sfx.choose([item['bytes'] for item in rows])
+    claim=sfx.statement(len(data),rows,best,guild_only=True)
+    source=(sfx.ROOT/'proofs/SFX.lean').read_text()+'\n'+claim+'\n'
+    sfx.tool(sfx.ROOT,'lean','-DwarningAsError=true','--stdin',data=source.encode())
+    report=dict(input_bytes=len(data),input_sha256=sfx.sha(data),candidates=rows,
+                winner=rows[best]['name'],output_bytes=rows[best]['bytes'],
+                output_sha256=rows[best]['sha256'],claim=claim,lean_checked=True,
+                inclusive=r.elapsed(t),child_peak_kib=resource.getrusage(-1).ru_maxrss)
+    (folder/'direct.json').write_text(json.dumps(report,indent=2)+'\n')
+
+
 if __name__ == '__main__':
+    if sys.argv[1:2]==['--guild-only']:
+        folder,cal=map(Path,sys.argv[2:])
+        folder.mkdir()
+        direct(corpus(cal),folder)
+        sys.exit(0)
     folder,cal = map(Path,sys.argv[1:])
     folder.mkdir()
     for name,raw in [*[(key,bytes(8192)+val) for key,val in samples()

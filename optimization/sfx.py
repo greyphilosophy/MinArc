@@ -36,7 +36,7 @@ def tool(work, *args, data=None):
     result = subprocess.run(args, cwd=work, input=data, stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE)
     if result.returncode:
-        raise RuntimeError(f'{args[0]} failed: ' +
+        raise RuntimeError(f'{args[0]} failed (return code {result.returncode}): ' +
                            (result.stdout+result.stderr)[-700:].decode(errors='replace'))
     return result.stdout
 
@@ -223,11 +223,13 @@ def finalists(data, work, search):
         yield name, {k:v for k,v in winner.items() if k not in ('bytes','reader')}, offers[name]
 
 
-def statement(n, rows, index, structured=False, causal=False, guild=False):
+def statement(n, rows, index, structured=False, causal=False, guild=False, *, guild_only=False):
     check = 'checkCausal' if causal else 'checkStructured' if structured else 'check'
     if guild:
         base = 'causalRoutes' if causal else 'structuredRoutes' if structured else 'routes'
         check = 'checkNumerical MinArc.SFX.' + base
+    if guild_only:
+        check = 'checkNumerical (fun _ => [])'
     entries = ', '.join(f'⟨.{r["name"]}, {r["reader"]}, {r["payload"]}⟩' for r in rows)
     claims = []
     for row in rows:
@@ -272,7 +274,11 @@ def build(src, target, work, outcomes, verify=False, lean=False, regions=None, c
                              skipped_at_bytes=best.stat().st_size))
             return
         before, charged = time.monotonic(), cpu()
-        if tool(work, './image', data=b'') != data:
+        try:
+            restored = tool(work, './image', data=b'')
+        except RuntimeError as exc:
+            raise RuntimeError(f'{name} replay failed, {exc}') from exc
+        if restored != data:
             raise ValueError(f'{name} failed exact recovery')
         elapsed, decode_cpu = time.monotonic()-before, cpu()-charged
         size = image.stat().st_size

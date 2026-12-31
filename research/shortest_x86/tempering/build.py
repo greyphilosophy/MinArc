@@ -22,6 +22,17 @@ def setup(w, seed, cal):
 
 
 def link(w, packet, columns, src, *, old_main=496323):
+    elf, inner, row = _pack(w, packet, columns, src, old_main)
+    r.check(r.handoff(elf)==inner)
+    return elf, row
+
+
+def estimate_packed(w, packet, columns, src, old_main):
+    """Only price the reader. A frozen payload cannot run with a new predictor."""
+    return _pack(w, packet, columns, src, old_main)[2]['packed']
+
+
+def _pack(w, packet, columns, src, old_main):
     (w/'adaptive_expert.h').write_text(src)
     main = (w/'main').read_bytes()
     geo = len(packet) - old_main - 22826
@@ -36,9 +47,8 @@ def link(w, packet, columns, src, *, old_main=496323):
     masks = r.parse_masks(bytes.fromhex(best['digits']))
     elf,packed,count = r.outer(w,inner,payload[4800:],masks)
     elf = r.compact(elf,masks,count)
-    r.check(r.handoff(elf)==inner)
     r.check(len(elf)==len(main)+geo+packed+19102)
-    return elf,dict(geo=geo,columns=columns,main=len(main),packed=packed,total=len(elf),
+    return elf,inner,dict(geo=geo,columns=columns,main=len(main),packed=packed,total=len(elf),
                     sha=r.sha256(elf).hexdigest())
 
 

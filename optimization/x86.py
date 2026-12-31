@@ -18,7 +18,7 @@ if __name__=='__main__':
         'output-search': 'output_search/search.py',
         'raw':'general_x86.py','fallthrough':'fallthrough.py','elf-frontier':'elf_frontier.py'}
     discover=('prepare-discovery','discover','audit-discovery','replay-discovery','bound-calgary','bound-file')
-    if args and args[0]=='recurrence':
+    if args and args[0] in ('recurrence','calibration'):
         driver=root/'frontier_cli.py'
     elif args and args[0] in tools:
         driver=root/tools[args.pop(0)]
@@ -27,5 +27,5 @@ if __name__=='__main__':
     else:
         driver=root/'unified.py'
         if args and args[0] in ('-h','--help'):
-            print('Additional search commands:',', '.join([*tools,*discover,'recurrence']),flush=True)
+            print('Additional search commands:',', '.join([*tools,*discover,'recurrence','calibration']),flush=True)
     raise SystemExit(subprocess.call([sys.executable,driver,*args]))

@@ -61,13 +61,13 @@ def verify(folder=HERE):
                 +cpu(native['cost']))
 
 
-def standalone(row):
+def standalone(row, *, guild_only=False):
     from optimization.sfx import statement
     rows=row['candidates']
     i=min(range(len(rows)), key=lambda j:rows[j]['bytes'])
     r.check(row['lean_checked'] and row['output_sha256']==rows[i]['sha256'])
     r.check(row['winner']==rows[i]['name'] and row['output_bytes']==rows[i]['bytes'])
-    r.check(row['claim']==statement(row['input_bytes'],rows,i,guild=True))
+    r.check(row['claim']==statement(row['input_bytes'],rows,i,guild=True,guild_only=guild_only))
     for entry in rows:
         offers=entry.get('offers',[entry])
         r.check(entry['bytes']==min(o['reader']+o['payload'] for o in offers))
