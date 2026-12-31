@@ -69,3 +69,74 @@ class ForestTests(unittest.TestCase):
         for op in b'ACD':
             with self.assertRaises(ValueError):
                 tree.restore(b'OFT1'+bytes([op])+struct.pack('<I',888)+b'Lx',1)
+
+    def test_forced_filters(self):
+        import base64
+        import zlib
+        from optimization import format_tree as tree, paq_filters
+        noisy = random.Random(57).randbytes(40000)
+        for tag, encode in [(b'C', base64.b85encode), (b'D', base64.a85encode)]:
+            raw = encode(noisy)
+            packet = tree.encode(raw)
+            self.assertEqual(packet[4:5], tag)
+            self.assertEqual(tree.restore(packet, len(raw)), raw)
+        seen = set()
+        for raw in (b'line\r\n', b'MZ\xe8\x01\0\0\0', b'RIFF1234WAVE'+noisy):
+            for mode, filtered in paq_filters.transforms(raw):
+                packet = b'OFT1F'+bytes([mode])+zlib.compress(filtered)
+                self.assertEqual(tree.restore(packet, len(raw)), raw)
+                seen.add(mode)
+        self.assertEqual(seen, {0,4,5,6,7})
+
+    def test_wave_prefix(self):
+        from unittest.mock import patch
+        from optimization import format_tree as tree, paq_filters
+        raw = b'RIFF1234WAVE'+bytes(range(256))*1024
+        with patch.object(paq_filters, 'delta', wraps=paq_filters.delta) as delta:
+            packet = tree.encode(raw)
+            self.assertEqual(delta.call_count, 3)
+        self.assertEqual(tree.restore(packet, len(raw)), raw)
+
+    def test_replay_mismatch(self):
+        from unittest.mock import patch
+        from optimization import format_tree
+        raw = random.Random(72).randbytes(8192)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src = root/'src'
+            src.write_bytes(raw)
+            with patch.object(minarc, 'member', return_value=b'\0'+raw), \
+                 patch.object(format_tree, 'encode', return_value=format_tree.encode(bytes(len(raw)))):
+                with self.assertRaisesRegex(ValueError, 'replay'):
+                    minarc.pack(src, root/'out', root, minarc.MIB, (), forest=True)
+
+    def test_native_replay_mismatch(self):
+        from unittest.mock import patch
+        raw = random.Random(72).randbytes(8192)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src, wrong, packet = root/'src', root/'wrong', root/'packet'
+            src.write_bytes(raw)
+            wrong.write_bytes(bytes(len(raw)))
+            minarc.run('online', ['forest',wrong], root, packet)
+            run = minarc.run
+
+            def substitute(exe, args, cwd, dest):
+                if args[0] == 'forest':
+                    dest.write_bytes(packet.read_bytes())
+                else:
+                    run(exe, args, cwd, dest)
+
+            with patch.object(minarc, 'member', return_value=b'\0'+raw), \
+                 patch.object(minarc, 'run', side_effect=substitute):
+                with self.assertRaisesRegex(ValueError, 'replay'):
+                    minarc.pack(src, root/'out', root, minarc.MIB, (), forest=True)
+
+    def test_wave_cache_equivalence(self):
+        from unittest.mock import patch
+        from optimization import format_tree as tree, paq_filters
+        raw = b'RIFF1234WAVE'+random.Random(83).randbytes(70000)
+        transforms = paq_filters.transforms
+        with patch.object(paq_filters, 'transforms', lambda data, **kw: transforms(data)):
+            reference = tree.encode(raw)
+        self.assertEqual(tree.encode(raw), reference)

@@ -24,22 +24,31 @@ def boundary(data):
     return index*step if score(index)>=step//4 else len(data)//2
 
 
-def node(data, depth):
+def node(data, depth, wave=None):
     best = min(b'L'+data,b'Z'+zlib.compress(data,9),b'B'+bz2.compress(data),key=len)
-    if depth and len(data)>=32768:
-        k = boundary(data)
-        left = node(data[:k],depth-1)
-        right = node(data[k:],depth-1)
-        split = b'S'+SPLIT.pack(k,len(left))+left+right
-        best = min(best,split,key=len)
+    prefix = {}
+    filtered = None
     if depth:
-        for mode,raw in paq_filters.transforms(data):
+        for mode,raw in paq_filters.transforms(data, wave=wave):
+            # Forward differences depend only on earlier bytes. Share the
+            # left prefix, never a right child or an unarmored stream.
+            if 5 <= mode <= 7 and depth > 1 and len(data) >= 32768:
+                prefix[mode] = memoryview(raw)
             # Recurse only on strictly smaller canonical text decodings.
             if 1<=mode<=3 and 0<len(raw)<len(data):
                 wire = b"ACD"[mode-1:mode]+struct.pack('<I',len(raw))+node(raw,depth-1)
             else:
                 wire = b'F'+bytes([mode])+zlib.compress(raw,9)
-            best = min(best,wire,key=len)
+            filtered = wire if filtered is None else min(filtered,wire,key=len)
+    if depth and len(data)>=32768:
+        k = boundary(data)
+        left = node(data[:k],depth-1,prefix or None)
+        right = node(data[k:],depth-1)
+        split = b'S'+SPLIT.pack(k,len(left))+left+right
+        best = min(best,split,key=len)
+    # Preserve leaf, split, filter tie order.
+    if filtered is not None:
+        best = min(best,filtered,key=len)
     return best
 
 

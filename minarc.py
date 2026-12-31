@@ -354,7 +354,12 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 check(len(native)>=17 and native[:4]==b"OCF2" and
                       int.from_bytes(native[4:8],"little")==len(data), "invalid OCF2")
                 tree = format_tree.encode(data)
-                buf = min(buf, native, tree, key=len)
+                winner = min(buf, native, tree, key=len)
+                if winner is not buf:
+                    with tempfile.TemporaryDirectory(dir=temp) as td:
+                        replay = decode_member(winner, len(data), size, b"MNA1", (), Path(td))
+                    check(replay == data, "forest replay mismatch")
+                    buf = winner
                 if ledger is not None and len(ledger)>rows:
                     ledger[-1].update(forest=len(native),format_tree=len(tree))
                 if stats is not None:
