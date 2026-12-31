@@ -7,7 +7,7 @@ from .proof import HERE, audit
 
 def snapshot():
     return [json.loads((HERE/p).read_text()) for p in
-            ("ledger.json","../recipe_proof/native.json","prices/results.json","attempt.json","retry.json")]
+            ("ledger.json","../recipe_proof/native.json","prices/results.json","attempt.json","retry.json","last.json")]
 
 
 def main():

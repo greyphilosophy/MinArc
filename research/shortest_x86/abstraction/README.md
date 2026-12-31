@@ -80,5 +80,16 @@ The winning breakdown is 493,661 main + 37,467 seismic + 4,573 breaks +
 decoder, constants and shared data). Four trailing zeros are free.
 Corrections replace that prefix and add ten framing bytes and either
 ceil(width/2) bytes or three bytes per nonzero. No external model file.
-Two interrupted standalone attempts are reported separately.
+Three interrupted standalone attempts are reported separately.
 The audit verifies the prior standalone receipt against the identical binary hash and target digest.
+
+Fresh scan and sample CPU was 160.040 s and fresh prefix CPU was
+187.168 s. The three signal-9 runs used 907.271, 413.828 and 766.521
+CPU s, respectively, with no output. Total for those five measurements
+was 2,434.828 CPU s. Exclude the prior successful replay (1,369.122 CPU s,
+777,628 KiB peak RSS) from that total. The fresh verification of standalone
+behavior is by binary identity with that archived replay. The rebuilt file
+and the manifest-ordered originals were independently hashed and matched
+both ends of the receipt. There was no fresh successful execution.
+Proof audit time is reported by the command separately. These measurements
+exclude exploratory builds, CI and development time.
