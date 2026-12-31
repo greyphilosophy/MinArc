@@ -211,6 +211,11 @@ def check(lean, path):
 
 
 def main():
+    if sys.argv[1:2] == ["abstract"]:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.abstraction.cli import main as abstract_search
+        sys.argv.pop(1)
+        return abstract_search()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path)
     parser.add_argument("out", type=Path)
