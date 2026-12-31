@@ -7,6 +7,7 @@ if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
     tools={
+        'output-inherit': 'output_search/inherit.py',
         'output-invent': 'output_search/invent.py',
         'output-residual': 'output_search/residual_search.py',
         'output-predict': 'output_search/predict.py',
