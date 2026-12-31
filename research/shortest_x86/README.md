@@ -7,6 +7,78 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Can the optimizer represent Parsons at 561,481 bytes?
+
+[Importer and optimizer](inclusion.py) · [Arithmetic repacker](inclusion_pack.cpp) ·
+[Graph contracts](Inclusion.lean) · [Transport proofs](ParsonsTransport.lean) ·
+[Evidence](inclusion.json)
+
+**Linux compiler profile.** Yes, given the original five coded streams
+and foreign model implementations. The importer checks the
+[official transport](https://mattmahoney.net/dc/calgary_561481.zip)
+against the recorded SHA-256 and validates all 14 Calgary input files.
+It reconstructs the 131-byte header from the file order, lengths and
+stream sizes. The resulting payload is byte-identical to the original.
+The geo split moves 4,928 bytes, applying delta distances 200 and 328
+with a switch at index 4,728. Its inverse is checked on the actual geo
+file. Stream lengths after routing are in the evidence.
+
+The importer retains source fragments, lifts five configuration rows
+and regenerates their C++ initializer. It re-encodes all 48,036 source
+bytes with the imported 325-byte ZPAQL model using libzpaq 7.15.
+This produces the original compressed member, checksum included.
+The model is already charged inside that member. The three packages
+all extract the same d.cpp with zpaq. Prices follow the
+[competition's two-file convention](https://mattmahoney.net/dc/calgary.html).
+
+| Segment comment | a | d.zpaq | Names + fees | Total |
+|---|---:|---:|---:|---:|
+| Size and timestamp | 547,670 | 13,796 | 15 | 561,481 |
+| Size only | 547,670 | 13,781 | 15 | 561,466 |
+| Empty | 547,670 | 13,776 | 15 | 561,461 |
+
+**Boundary of the result.** Only the comment changed. The 20-byte
+saving is metadata, below the contest's improvement threshold. All
+program behavior claims require deterministic extraction, compilation
+and execution with the same inputs and environment as the reference.
+No new full decoder replay or contest eligibility claim is made.
+Source fragments retain C++ bodies. This import does not synthesize
+the original neural weights, learn the five streams from raw data or
+translate every operation into the native predictor grammar.
+The compiler profile has no automatic promotion to standalone.
+
+Lean covers parameterized graph composition, per-lane state isolation,
+minimum-distance retrieval over past states, joint plan pricing and
+conditional inclusion. The transport proofs add causal delta indexing,
+byte inversion, actual member lengths, and minimality for a fixed
+13,776-byte non-comment part and a variable-length comment. Python
+checks concrete lengths and bytes. The generic graph and retrieval
+theorems do not prove the C++ implements those abstractions.
+
+**Native probe.** Holding a fixed, 13,811 bytes remain at 561,481.
+The GCC -Oz stripped x86-64 build is 80,352 bytes. Even xz compression
+of this particular binary costs 37,200 bytes, which exceeds the budget
+by 23,389 before any decompressor, file interface or dependency charge.
+This rules out these two representations only. The binary uses an
+external input file and system libraries and is not a standalone result.
+
+Measured CPU seconds were 13.652 for import and round trips, 11.304
+for re-encoding with an already compiled helper and 78.004 for the
+native build and xz probe. Excludes toolchain setup, exploratory work,
+tests and Lean checks. Reproduction builds the helper inside pack_cost.
+Use GNU g++ on Linux x86-64, Lean 4.19, the existing Python dependencies,
+and [ZPAQ 7.15](https://mattmahoney.net/dc/zpaq715.zip) with its unmodified
+libzpaq sources. Run from this directory in a fresh work directory.
+The original decoder and model are not redistributed.
+
+```sh
+lean -DwarningAsError=true Inclusion.lean
+lean -DwarningAsError=true ParsonsTransport.lean
+python3 inclusion.py
+python3 -m unittest test_inclusion test_parsons
+python3 inclusion.py NEW_DIR calgary_561481.zip CALGARY /path/to/zpaq /path/to/zpaq715
+```
+
 ## Sharing the mask predictor across x86 and seismic data
 
 [Optimizer](shared.py) · [Lean](Shared.lean) · [Measurements](shared.json)
