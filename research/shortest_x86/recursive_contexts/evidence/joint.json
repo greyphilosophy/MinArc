@@ -1,0 +1,908 @@
+{
+  "rows": [
+    {
+      "name": "d06b5r0",
+      "loader": 1094,
+      "main": 497093,
+      "packed": 12935,
+      "total": 572880,
+      "sha": "e2f6b5c0f7d0d20d9a16ac47b0c297265dc69914305a078eb477ab9f21d05048",
+      "plan": [
+        6,
+        5,
+        0
+      ],
+      "file": "runs/d06b5r0/out.run"
+    },
+    {
+      "name": "d08b5r0",
+      "loader": 1094,
+      "main": 497061,
+      "packed": 12951,
+      "total": 572864,
+      "sha": "d54df57ec446c2dd59f9fcd9e530528326b1360ed108ca4544175169a067c36d",
+      "plan": [
+        8,
+        5,
+        0
+      ],
+      "file": "runs/d08b5r0/out.run"
+    },
+    {
+      "name": "d12b5r0",
+      "loader": 1094,
+      "main": 497071,
+      "packed": 12933,
+      "total": 572856,
+      "sha": "fcfdee9675c67ab65fec4ce8f15586d623a9a87f886b83114c6e1b6aa8ddc0c5",
+      "plan": [
+        12,
+        5,
+        0
+      ],
+      "file": "runs/d12b5r0/out.run"
+    },
+    {
+      "name": "d16b5r0",
+      "loader": 1094,
+      "main": 497056,
+      "packed": 12933,
+      "total": 572841,
+      "sha": "36b61a749980dd1d305ee21d9900ba58d8742a786d9237db55ff06cd90406480",
+      "plan": [
+        16,
+        5,
+        0
+      ],
+      "file": "runs/d16b5r0/out.run"
+    },
+    {
+      "name": "d24b5r0",
+      "loader": 1094,
+      "main": 497077,
+      "packed": 12933,
+      "total": 572862,
+      "sha": "b78720c42bda54ded41d52a9b0f622d252ae11caa5be0dd2828a36f93f592bfe",
+      "plan": [
+        24,
+        5,
+        0
+      ],
+      "file": "runs/d24b5r0/out.run"
+    },
+    {
+      "name": "d16b2r0",
+      "loader": 1094,
+      "main": 497061,
+      "packed": 12936,
+      "total": 572849,
+      "sha": "637223408c957f1d4dc6bb48682f80f0114cc20ac320bb034815851823709741",
+      "plan": [
+        16,
+        2,
+        0
+      ],
+      "file": "runs/d16b2r0/out.run"
+    },
+    {
+      "name": "d16b3r0",
+      "loader": 1094,
+      "main": 497056,
+      "packed": 12933,
+      "total": 572841,
+      "sha": "e9b26dda8aa3cd788242e2ff26a577b08f42332585f05046d64c6bc5652742cf",
+      "plan": [
+        16,
+        3,
+        0
+      ],
+      "file": "runs/d16b3r0/out.run"
+    },
+    {
+      "name": "d16b4r0",
+      "loader": 1094,
+      "main": 497051,
+      "packed": 12934,
+      "total": 572837,
+      "sha": "dceeaed16128cf9171df88cb9d6d85fd1341dc82c6930aa2aa9fa75c06d64147",
+      "plan": [
+        16,
+        4,
+        0
+      ],
+      "file": "runs/d16b4r0/out.run"
+    },
+    {
+      "name": "d16b6r0",
+      "loader": 1094,
+      "main": 497075,
+      "packed": 12932,
+      "total": 572859,
+      "sha": "c1d6c513b5cec8321f18fefeca7cf3c6a53c1adeec99b229e6f4d7839afe0310",
+      "plan": [
+        16,
+        6,
+        0
+      ],
+      "file": "runs/d16b6r0/out.run"
+    },
+    {
+      "name": "d16b4r1",
+      "loader": 1094,
+      "main": 497124,
+      "packed": 12927,
+      "total": 572903,
+      "sha": "397a873d1129be546976a56df0e04b2c84850402433f662ab7f7f0b5cbc62755",
+      "plan": [
+        16,
+        4,
+        1
+      ],
+      "file": "runs/d16b4r1/out.run"
+    },
+    {
+      "name": "d16b4r2",
+      "loader": 1094,
+      "main": 497079,
+      "packed": 12934,
+      "total": 572865,
+      "sha": "0050fd91e82f2c5362f7e098b97a2e4355c41039d58e69ed532c17c6a0f995dd",
+      "plan": [
+        16,
+        4,
+        2
+      ],
+      "file": "runs/d16b4r2/out.run"
+    },
+    {
+      "name": "d16b4r3",
+      "loader": 1094,
+      "main": 497040,
+      "packed": 12930,
+      "total": 572822,
+      "sha": "db58c99a151eb27f3665b66cf14ba4bf75878f040b8f2b9d59aee66ab6a063c4",
+      "plan": [
+        16,
+        4,
+        3
+      ],
+      "file": "runs/d16b4r3/out.run"
+    },
+    {
+      "name": "d16b4r4",
+      "loader": 1094,
+      "main": 497041,
+      "packed": 12929,
+      "total": 572822,
+      "sha": "b554bcfaf2fbc7547d9ba8b9bcb10db3f2713fd7644d0ee7334fb2f226595df0",
+      "plan": [
+        16,
+        4,
+        4
+      ],
+      "file": "runs/d16b4r4/out.run"
+    },
+    {
+      "name": "d16b4r5",
+      "loader": 1094,
+      "main": 503688,
+      "packed": 12945,
+      "total": 579485,
+      "sha": "0c999a7d141afadcfd273f8fdedfbdce207885be60a269649a0493a41ad8df32",
+      "plan": [
+        16,
+        4,
+        5
+      ],
+      "file": "runs/d16b4r5/out.run"
+    },
+    {
+      "name": "d16b4r6",
+      "loader": 1094,
+      "main": 503225,
+      "packed": 12945,
+      "total": 579022,
+      "sha": "5837935e99ddd355399d258f45b918351ee817dc5f6115bdd56b95c7347a8e01",
+      "plan": [
+        16,
+        4,
+        6
+      ],
+      "file": "runs/d16b4r6/out.run"
+    },
+    {
+      "name": "d04b4r3",
+      "loader": 1094,
+      "main": 497096,
+      "packed": 12928,
+      "total": 572876,
+      "sha": "7548cd5b1636fdc1decd74e9e365ad1951c2488ddd06d788e381880bb78ecf1d",
+      "plan": [
+        4,
+        4,
+        3
+      ],
+      "file": "runs/d04b4r3/out.run"
+    },
+    {
+      "name": "d07b4r3",
+      "loader": 1094,
+      "main": 497049,
+      "packed": 12931,
+      "total": 572832,
+      "sha": "0398f5eb5d17a09343dae8e133f2ca14c2a013933aca39f430fb6d69c731e803",
+      "plan": [
+        7,
+        4,
+        3
+      ],
+      "file": "runs/d07b4r3/out.run"
+    },
+    {
+      "name": "d09b4r3",
+      "loader": 1094,
+      "main": 497055,
+      "packed": 12933,
+      "total": 572840,
+      "sha": "5ca8f22e971800f9ee3c7a0e821d2b6041fce97887f6a44a9ed871631858b18b",
+      "plan": [
+        9,
+        4,
+        3
+      ],
+      "file": "runs/d09b4r3/out.run"
+    },
+    {
+      "name": "d10b4r3",
+      "loader": 1094,
+      "main": 497056,
+      "packed": 12934,
+      "total": 572842,
+      "sha": "d98e0811a227cafd58d28671cc2a35e19978ad9a28e47211395936b69f1d94ec",
+      "plan": [
+        10,
+        4,
+        3
+      ],
+      "file": "runs/d10b4r3/out.run"
+    },
+    {
+      "name": "d14b4r3",
+      "loader": 1094,
+      "main": 497045,
+      "packed": 12929,
+      "total": 572826,
+      "sha": "0c5cd8667474f438df709d62efcc7f75507793406293f7705b8415c782e42e28",
+      "plan": [
+        14,
+        4,
+        3
+      ],
+      "file": "runs/d14b4r3/out.run"
+    },
+    {
+      "name": "d20b4r3",
+      "loader": 1094,
+      "main": 497064,
+      "packed": 12935,
+      "total": 572851,
+      "sha": "dac24d223a5d48158dea234756f3974a6e1801fdaea105f18553819ed587f25f",
+      "plan": [
+        20,
+        4,
+        3
+      ],
+      "file": "runs/d20b4r3/out.run"
+    },
+    {
+      "name": "d16b4r3",
+      "main": 497040,
+      "packed": 12930,
+      "loader": 1091,
+      "total": 572819,
+      "sha": "3889ead69d1e0fc67ee617b523defd91e0172411ba858fd3e9a033e4c6952469",
+      "plan": [
+        16,
+        4,
+        3
+      ],
+      "file": "runs/d16b4r3/outer105.run"
+    },
+    {
+      "name": "d16b4r3",
+      "main": 497040,
+      "packed": 12917,
+      "loader": 1086,
+      "total": 572801,
+      "sha": "68fcdbfbb2383e93c0b53037543c5cc92a288c0df163b0606d5a2ec036da6244",
+      "plan": [
+        16,
+        4,
+        3
+      ],
+      "file": "runs/d16b4r3/outer100.run"
+    },
+    {
+      "name": "d16b4r4",
+      "main": 497041,
+      "packed": 12929,
+      "loader": 1091,
+      "total": 572819,
+      "sha": "7971443a65c77989bb49c3183750162309230cc2f7e066daf4469841e1506ad9",
+      "plan": [
+        16,
+        4,
+        4
+      ],
+      "file": "runs/d16b4r4/outer105.run"
+    },
+    {
+      "name": "d16b4r4",
+      "main": 497041,
+      "packed": 12917,
+      "loader": 1086,
+      "total": 572802,
+      "sha": "9a3b9053d4665c5e1f488df25771498334b66244cfcc75532f733ab2ee87dfdb",
+      "plan": [
+        16,
+        4,
+        4
+      ],
+      "file": "runs/d16b4r4/outer100.run"
+    },
+    {
+      "name": "d14b4r3",
+      "main": 497045,
+      "packed": 12929,
+      "loader": 1091,
+      "total": 572823,
+      "sha": "09d5b922ec319b3d7665071ad2d98c26d7100a00091a554755950ab73bd3174d",
+      "plan": [
+        14,
+        4,
+        3
+      ],
+      "file": "runs/d14b4r3/outer105.run"
+    },
+    {
+      "name": "d14b4r3",
+      "main": 497045,
+      "packed": 12916,
+      "loader": 1086,
+      "total": 572805,
+      "sha": "661f928650e4f4a4e33772cce3a8aea497197a3bcfa83fbba18474b1622d70e6",
+      "plan": [
+        14,
+        4,
+        3
+      ],
+      "file": "runs/d14b4r3/outer100.run"
+    },
+    {
+      "name": "d07b4r3",
+      "main": 497049,
+      "packed": 12931,
+      "loader": 1091,
+      "total": 572829,
+      "sha": "c49d31622b04fd991be1c9d82b0f555e5ad1bdade07c22662c396a0b997509f5",
+      "plan": [
+        7,
+        4,
+        3
+      ],
+      "file": "runs/d07b4r3/outer105.run"
+    },
+    {
+      "name": "d07b4r3",
+      "main": 497049,
+      "packed": 12919,
+      "loader": 1086,
+      "total": 572812,
+      "sha": "b5e2406613ff530805d7b44f6c14f690bacacbe574790d647b47af6a6d43770c",
+      "plan": [
+        7,
+        4,
+        3
+      ],
+      "file": "runs/d07b4r3/outer100.run"
+    },
+    {
+      "name": "d16b4r0",
+      "main": 497051,
+      "packed": 12934,
+      "loader": 1091,
+      "total": 572834,
+      "sha": "bdf36314f05ebfadcee953ccc581a5b0fafe49cf86a8715b40945ed3606b6628",
+      "plan": [
+        16,
+        4,
+        0
+      ],
+      "file": "runs/d16b4r0/outer105.run"
+    },
+    {
+      "name": "d16b4r0",
+      "main": 497051,
+      "packed": 12924,
+      "loader": 1086,
+      "total": 572819,
+      "sha": "31b75e6c7655abe3caf99b7212cd876530f031e3a39bd8f94472d6dd3ab0f1b0",
+      "plan": [
+        16,
+        4,
+        0
+      ],
+      "file": "runs/d16b4r0/outer100.run"
+    },
+    {
+      "name": "d09b4r3",
+      "main": 497055,
+      "packed": 12933,
+      "loader": 1091,
+      "total": 572837,
+      "sha": "c80330be09942fdf7fb25903e7918a8e42dfbafb6cc9690f079a6f4ea85756cc",
+      "plan": [
+        9,
+        4,
+        3
+      ],
+      "file": "runs/d09b4r3/outer105.run"
+    },
+    {
+      "name": "d09b4r3",
+      "main": 497055,
+      "packed": 12922,
+      "loader": 1086,
+      "total": 572821,
+      "sha": "0af89278918ced139cf8245ddbca147c0575201887a3cf5fc920cc9e5c6de07c",
+      "plan": [
+        9,
+        4,
+        3
+      ],
+      "file": "runs/d09b4r3/outer100.run"
+    },
+    {
+      "name": "d16b5r0",
+      "main": 497056,
+      "packed": 12933,
+      "loader": 1091,
+      "total": 572838,
+      "sha": "057e1c5c930e83efa4202810d321d987f55839f23bd7b0e0d1b65a297472ac48",
+      "plan": [
+        16,
+        5,
+        0
+      ],
+      "file": "runs/d16b5r0/outer105.run"
+    },
+    {
+      "name": "d16b5r0",
+      "main": 497056,
+      "packed": 12925,
+      "loader": 1086,
+      "total": 572825,
+      "sha": "13fda26cf2bc530c4bf272dc0b24dd16cc244b97be7d4b0edcd62833422b206d",
+      "plan": [
+        16,
+        5,
+        0
+      ],
+      "file": "runs/d16b5r0/outer100.run"
+    },
+    {
+      "name": "d16b3r0",
+      "main": 497056,
+      "packed": 12933,
+      "loader": 1091,
+      "total": 572838,
+      "sha": "82b483148eedde5a2c65b5bff6c9dfd3cbf510144898a9e80564744c1eafa398",
+      "plan": [
+        16,
+        3,
+        0
+      ],
+      "file": "runs/d16b3r0/outer105.run"
+    },
+    {
+      "name": "d16b3r0",
+      "main": 497056,
+      "packed": 12923,
+      "loader": 1086,
+      "total": 572823,
+      "sha": "56bd9dc067054082e92deca3282ab1aedeb2c5337eaddedd13bb4a4737dea009",
+      "plan": [
+        16,
+        3,
+        0
+      ],
+      "file": "runs/d16b3r0/outer100.run"
+    },
+    {
+      "name": "d10b4r3",
+      "main": 497056,
+      "packed": 12934,
+      "loader": 1091,
+      "total": 572839,
+      "sha": "d82baa0719328e5cf7525945286a4a4f633258606ffebd411f8edb0116b2c2ad",
+      "plan": [
+        10,
+        4,
+        3
+      ],
+      "file": "runs/d10b4r3/outer105.run"
+    },
+    {
+      "name": "d10b4r3",
+      "main": 497056,
+      "packed": 12924,
+      "loader": 1086,
+      "total": 572824,
+      "sha": "7f708212038d7aba0e7e38819f0526c08575002750e67794c975b32005a582c5",
+      "plan": [
+        10,
+        4,
+        3
+      ],
+      "file": "runs/d10b4r3/outer100.run"
+    },
+    {
+      "name": "d16b2r0",
+      "main": 497061,
+      "packed": 12936,
+      "loader": 1091,
+      "total": 572846,
+      "sha": "6bdca625046e9bf8e1a584813fd7c2ff6cf9ce68870608d62a9660a8072ffdf2",
+      "plan": [
+        16,
+        2,
+        0
+      ],
+      "file": "runs/d16b2r0/outer105.run"
+    },
+    {
+      "name": "d16b2r0",
+      "main": 497061,
+      "packed": 12925,
+      "loader": 1086,
+      "total": 572830,
+      "sha": "19926de0de02193a0e0717033aed896c39e23193b4aebe5bce6de3dd1cba5e90",
+      "plan": [
+        16,
+        2,
+        0
+      ],
+      "file": "runs/d16b2r0/outer100.run"
+    },
+    {
+      "name": "d20b4r3",
+      "main": 497064,
+      "packed": 12935,
+      "loader": 1091,
+      "total": 572848,
+      "sha": "4628e59249ec4b3e6a342cbbc900b9b3ab210ef5a56946c9cf215f9d62d601b2",
+      "plan": [
+        20,
+        4,
+        3
+      ],
+      "file": "runs/d20b4r3/outer105.run"
+    },
+    {
+      "name": "d20b4r3",
+      "main": 497064,
+      "packed": 12925,
+      "loader": 1086,
+      "total": 572833,
+      "sha": "07031c1c8fd013217b941f08c38e833aaa774ba7a2e29f44dcbccfd3224ad287",
+      "plan": [
+        20,
+        4,
+        3
+      ],
+      "file": "runs/d20b4r3/outer100.run"
+    },
+    {
+      "name": "d12b5r0",
+      "main": 497071,
+      "packed": 12933,
+      "loader": 1091,
+      "total": 572853,
+      "sha": "aa448d50c2777215318f5f4c09739e80ef70e216110f96223c9008641d069a7b",
+      "plan": [
+        12,
+        5,
+        0
+      ],
+      "file": "runs/d12b5r0/outer105.run"
+    },
+    {
+      "name": "d12b5r0",
+      "main": 497071,
+      "packed": 12924,
+      "loader": 1086,
+      "total": 572839,
+      "sha": "315528e62c2f4ab32de7dd62c7b4a5b76cb82425f9a8630dea826612d8798ec8",
+      "plan": [
+        12,
+        5,
+        0
+      ],
+      "file": "runs/d12b5r0/outer100.run"
+    },
+    {
+      "name": "d16b6r0",
+      "main": 497075,
+      "packed": 12932,
+      "loader": 1091,
+      "total": 572856,
+      "sha": "43542cdbb90ab53d5772a2e8d90c8acc93331e0e8fff3e8bcd333ab7ab7a9650",
+      "plan": [
+        16,
+        6,
+        0
+      ],
+      "file": "runs/d16b6r0/outer105.run"
+    },
+    {
+      "name": "d16b6r0",
+      "main": 497075,
+      "packed": 12922,
+      "loader": 1086,
+      "total": 572841,
+      "sha": "2381463b54b051a5fe8f2e9bb3a2e0d5de9232aa7b4ee1be56508bc48286721e",
+      "plan": [
+        16,
+        6,
+        0
+      ],
+      "file": "runs/d16b6r0/outer100.run"
+    },
+    {
+      "name": "d24b5r0",
+      "main": 497077,
+      "packed": 12933,
+      "loader": 1091,
+      "total": 572859,
+      "sha": "3f24c95b9e492d72c277822e2125a877bada14d7f51a7a531ed91dcf94c76eb6",
+      "plan": [
+        24,
+        5,
+        0
+      ],
+      "file": "runs/d24b5r0/outer105.run"
+    },
+    {
+      "name": "d24b5r0",
+      "main": 497077,
+      "packed": 12925,
+      "loader": 1086,
+      "total": 572846,
+      "sha": "aa902cd81057df6e29014099f3d468ef84ae1b89280232e936ad06e591fce781",
+      "plan": [
+        24,
+        5,
+        0
+      ],
+      "file": "runs/d24b5r0/outer100.run"
+    },
+    {
+      "name": "d08b5r0",
+      "main": 497061,
+      "packed": 12951,
+      "loader": 1091,
+      "total": 572861,
+      "sha": "d9ea9699febd40662c36f984bab876c0b74950b14205566524b6cafb45abd015",
+      "plan": [
+        8,
+        5,
+        0
+      ],
+      "file": "runs/d08b5r0/outer105.run"
+    },
+    {
+      "name": "d08b5r0",
+      "main": 497061,
+      "packed": 12946,
+      "loader": 1086,
+      "total": 572851,
+      "sha": "4b816c07b2877aa63485503a8364c42a9112e13002e244752d6957203c9921b7",
+      "plan": [
+        8,
+        5,
+        0
+      ],
+      "file": "runs/d08b5r0/outer100.run"
+    },
+    {
+      "name": "d16b4r2",
+      "main": 497079,
+      "packed": 12934,
+      "loader": 1091,
+      "total": 572862,
+      "sha": "906c31afefa4621b7099090750fc14dd0b13613316df908d279deb10b1f7f7e9",
+      "plan": [
+        16,
+        4,
+        2
+      ],
+      "file": "runs/d16b4r2/outer105.run"
+    },
+    {
+      "name": "d16b4r2",
+      "main": 497079,
+      "packed": 12923,
+      "loader": 1086,
+      "total": 572846,
+      "sha": "ae729bdf763254761770f77dad3368b201fe5d50154257e170381170959c24da",
+      "plan": [
+        16,
+        4,
+        2
+      ],
+      "file": "runs/d16b4r2/outer100.run"
+    },
+    {
+      "name": "d04b4r3",
+      "main": 497096,
+      "packed": 12928,
+      "loader": 1091,
+      "total": 572873,
+      "sha": "f4a7fd8bca9c7b89b7b67baf86b4e4113423b58e42147cf25065e6e6dce98da8",
+      "plan": [
+        4,
+        4,
+        3
+      ],
+      "file": "runs/d04b4r3/outer105.run"
+    },
+    {
+      "name": "d04b4r3",
+      "main": 497096,
+      "packed": 12924,
+      "loader": 1086,
+      "total": 572864,
+      "sha": "bddc5d20969c9e8ab3b2ba2e91123eba65eb372966087ea7758cfcce388739eb",
+      "plan": [
+        4,
+        4,
+        3
+      ],
+      "file": "runs/d04b4r3/outer100.run"
+    },
+    {
+      "name": "d06b5r0",
+      "main": 497093,
+      "packed": 12935,
+      "loader": 1091,
+      "total": 572877,
+      "sha": "8b028471ebc09c6350b17a129e14bcb3c9492288a2fa67e7c1dbecaaea3cbede",
+      "plan": [
+        6,
+        5,
+        0
+      ],
+      "file": "runs/d06b5r0/outer105.run"
+    },
+    {
+      "name": "d06b5r0",
+      "main": 497093,
+      "packed": 12930,
+      "loader": 1086,
+      "total": 572867,
+      "sha": "98846e315dc42aebbc3bdf36d8bbe11cdaa97478edfe734c47847786baf58afc",
+      "plan": [
+        6,
+        5,
+        0
+      ],
+      "file": "runs/d06b5r0/outer100.run"
+    },
+    {
+      "name": "d16b4r1",
+      "main": 497124,
+      "packed": 12927,
+      "loader": 1091,
+      "total": 572900,
+      "sha": "b521019e370ae5efd50f9e200c44024529c83496d6b401578f6d28526df4b418",
+      "plan": [
+        16,
+        4,
+        1
+      ],
+      "file": "runs/d16b4r1/outer105.run"
+    },
+    {
+      "name": "d16b4r1",
+      "main": 497124,
+      "packed": 12923,
+      "loader": 1086,
+      "total": 572891,
+      "sha": "2c40b7f45326e056d5c67f3da5242916e570d6b49c160ca53920e6555b419339",
+      "plan": [
+        16,
+        4,
+        1
+      ],
+      "file": "runs/d16b4r1/outer100.run"
+    },
+    {
+      "name": "d16b4r6",
+      "main": 503225,
+      "packed": 12945,
+      "loader": 1091,
+      "total": 579019,
+      "sha": "99c8a5cd426a9a34cd19ac3fb428783b8ee1b63813affff0b49fdfe2028fde3b",
+      "plan": [
+        16,
+        4,
+        6
+      ],
+      "file": "runs/d16b4r6/outer105.run"
+    },
+    {
+      "name": "d16b4r6",
+      "main": 503225,
+      "packed": 12939,
+      "loader": 1086,
+      "total": 579008,
+      "sha": "a3bbf69d656edad3954fcb7e857d1d4a1b3afd33c23018e9fba737a4e24de408",
+      "plan": [
+        16,
+        4,
+        6
+      ],
+      "file": "runs/d16b4r6/outer100.run"
+    },
+    {
+      "name": "d16b4r5",
+      "main": 503688,
+      "packed": 12945,
+      "loader": 1091,
+      "total": 579482,
+      "sha": "7260206b2f4fca07fcb237a0eea9792e964612e319dbe0e0dbb2e3e3dd08534f",
+      "plan": [
+        16,
+        4,
+        5
+      ],
+      "file": "runs/d16b4r5/outer105.run"
+    },
+    {
+      "name": "d16b4r5",
+      "main": 503688,
+      "packed": 12938,
+      "loader": 1086,
+      "total": 579470,
+      "sha": "142b5b31dbfcc8ac79866510522c34191cd86aa3577956ca0c69af8e2ff7a280",
+      "plan": [
+        16,
+        4,
+        5
+      ],
+      "file": "runs/d16b4r5/outer100.run"
+    }
+  ],
+  "minimum": {
+    "name": "d16b4r3",
+    "main": 497040,
+    "packed": 12917,
+    "loader": 1086,
+    "total": 572801,
+    "sha": "68fcdbfbb2383e93c0b53037543c5cc92a288c0df163b0606d5a2ec036da6244",
+    "plan": [
+      16,
+      4,
+      3
+    ],
+    "file": "runs/d16b4r3/outer100.run"
+  },
+  "source": "d68df59e8e9beae21abe03756e03703ad4d2adb165fc7088b5d38d3a1a11392b",
+  "axioms": "'Stream.minimum' depends on axioms: [propext, Quot.sound]\n'Stream.checked' depends on axioms: [propext]\n'Stream.inBank' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stream.rangeScale' depends on axioms: [propext]\n'Stream.depth' depends on axioms: [propext]\n'Stream.switchPolicy' depends on axioms: [propext]\n'Stream.membership' depends on axioms: [propext]\n'Stream.bestBuild' depends on axioms: [propext, Quot.sound]\n",
+  "time": {
+    "wall": 18.080818,
+    "user": 15.108075,
+    "system": 1.559824,
+    "maxrss_KiB": 461656
+  }
+}
