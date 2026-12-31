@@ -370,3 +370,137 @@ theorem improvements :
   decide
 
 end SpatialExperts
+
+namespace SpatialRoutes
+
+-- One Gray step. The byte table is periodic, so checking the exponent
+-- modulo eight suffices even for mixed forward and inverse powers.
+def gray (x : Nat) := x ^^^ (x / 2)
+def power : Nat → Nat → Nat
+  | 0, x => x
+  | n+1, x => gray (power n x)
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
+theorem byteCycle : ∀ x : Fin 256, power 8 x.val = x.val ∧
+    power 2 x.val = (x.val ^^^ (x.val / 4)) := by decide
+
+theorem add (m n x : Nat) : power (m+n) x = power m (power n x) := by
+  induction m with
+  | zero => simp [power]
+  | succ m ih => rw [Nat.succ_add, power, ih, power]
+
+theorem reduce (x : Fin 256) (n : Nat) : power n x.val = power (n%8) x.val := by
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    by_cases h : n < 8
+    · rw [Nat.mod_eq_of_lt h]
+    have e := add (n-8) 8 x.val
+    rw [Nat.sub_add_cancel (by omega), (byteCycle x).1, ih (n-8) (by omega)] at e
+    rw [e, show (n-8)%8 = n%8 by omega]
+
+-- Each digit moves one, two or three low address bits to the top.
+-- View the block as a function of its address bits.
+def rotate (k s : Nat) (addr : Nat → Bool) (i : Nat) := addr ((i+s)%k)
+theorem compose (k a b : Nat) (addr : Nat → Bool) :
+    rotate k a (rotate k b addr) = rotate k ((a+b)%k) addr := by
+  funext i
+  simp [rotate, Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
+
+theorem canonical (k s : Nat) :
+    (3*((s%k)/3) + (s%k)%3) % k = s%k ∧
+    (s%k)/3 + (if (s%k)%3 = 0 then 0 else 1) ≤ (s+2)/3 := by
+  have := Nat.mod_le s k
+  rw [Nat.div_add_mod, Nat.mod_mod]
+  split <;> omega
+
+theorem commute {A B : Type} (f : B → B) (p : A → A) (data : A → B) :
+    (f ∘ data) ∘ p = f ∘ (data ∘ p) := rfl
+
+theorem paired (run low : Nat) (hr : run < 32) (hl : low < 8) :
+    (8*(run+32*low))%256 + (run+32*low)/32 = low+8*run ∧
+    (low+8*run)/8 = run ∧ (low+8*run)%8 = low := by omega
+
+def clip (x : Int) := max (-8192) (min 8192 x)
+theorem update (a b delta : Int) :
+    clip (a+delta) + clip ((a+b)-a+delta) = clip (a+delta) + clip (b+delta) := by
+  rw [show a+b-a = b by omega]
+
+def path (slope : Int) (row : Nat → Nat → Nat) :=
+  (List.range 8).foldl (fun col i =>
+    col*2 + row (i+1) (12 + (slope * (i+1) / 2).toNat)) 0
+theorem column (row : Nat → Nat → Nat) :
+    path 0 row = (List.range 8).foldl (fun col i => col*2 + row (i+1) 12) 0 := by
+  simp [path]
+
+-- Sign-magnitude truncation models C++ division, including negative votes.
+def vote (agree : Bool) (v : Int) :=
+  if agree then v else if v < 0 then -((-v)/8) else v/8
+theorem confidence (v : Int) :
+    vote true v = v ∧ -7 ≤ v-8*vote false v ∧ v-8*vote false v ≤ 7 := by
+  simp [vote]
+  split <;> omega
+
+end SpatialRoutes
+
+namespace SpatialRoutes
+-- Cost in the Gray subgroup. Every generator changes the distance
+-- from the identity by at most one. The eight words realize the bound.
+def cost (n : Nat) := if n%8 = 0 then 0 else
+  if n%8 = 1 ∨ n%8 = 2 ∨ n%8 = 6 ∨ n%8 = 7 then 1 else 2
+def codes : List (List Nat) := [[],[1],[2],[1,2],[2,2],[7,6],[6],[7]]
+theorem realize : codes.map (fun p => (p.sum%8,p.length)) =
+    (List.range 8).map (fun n => (n,cost n)) := by decide
+
+theorem shortest (p : List Nat) (good : ∀ x ∈ p, x ∈ [1,2,6,7]) :
+    cost p.sum ≤ p.length := by
+  cases p with
+  | nil => decide
+  | cons a t =>
+    have h := good a (by simp)
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+    cases t with
+    | nil => rcases h with rfl|rfl|rfl|rfl <;> decide
+    | cons b t => simp only [List.length_cons]; unfold cost; split <;> first | omega | split <;> omega
+
+theorem inverse (x : Fin 256) (n : Nat) (h : n ≤ 8) :
+    power (8-n) (power n x.val) = x.val := by
+  rw [← add, Nat.sub_add_cancel h, (byteCycle x).1]
+
+theorem addressInverse (k s : Nat) (h : s ≤ k) (addr : Nat → Bool)
+    (i : Nat) (hi : i < k) : rotate k (k-s) (rotate k s addr) i = addr i := by
+  rw [compose, Nat.sub_add_cancel h, Nat.mod_self]
+  simp [rotate, Nat.mod_eq_of_lt hi]
+
+-- Normalize disagreement for the two primary votes or all eight
+-- coordinates. The third variant feeds consensus and contrast.
+def signal (mode i : Nat) (a b v : Int) : Int :=
+  let same := decide ((a > 0) ↔ (b > 0))
+  if a = 0 ∨ b = 0 then v
+  else if mode = 99 then
+    if i = 3 then (vote same (a+b)).tdiv 2
+    else if i = 7 then (a-b).tdiv 2 else v
+  else if mode = 98 ∨ i%4 = 0 then vote same v else v
+theorem abstain (m i : Nat) (v a : Int) :
+    signal m i a 0 v = v ∧ signal m i 0 a v = v := by simp [signal]
+theorem disagree (i : Nat) (v a b : Int) (ha : a < 0) (hb : 0 < b) :
+    signal 98 i a b v = vote false v := by
+  simp [signal, show a ≠ 0 by omega, show b ≠ 0 by omega, show ¬ a > 0 by omega, hb]
+
+end SpatialRoutes
+
+namespace SpatialRoutes
+def routed : List Nat := [
+  56556,56521,56358,56104,56146,55859,56232,55850,61367,63061,64208,62877,72915,80990,
+  56556,56521,56358,56104,56146,55859,56232,55850,61090,62600,63455,62398,72236,72291,73791,
+  56556,56521,56358,56104,56146,55859,56232,55850,60864,62258,63073,62063,72006,87912]
+def candidates := SpatialExperts.offers ++ routed ++ [17127,17120,17145].map Spatial.price
+set_option maxRecDepth 8192 in
+theorem measured :
+    candidates.foldl Spatial.keep (88+1+513216) = 17225 := by decide
+theorem certificate :
+    17225 ∈ candidates ∧ 17225 ≤ 513305 ∧ ∀ x ∈ candidates, 17225 ≤ x := by
+  have h := Spatial.minimum (88+1+513216) candidates
+  rw [measured] at h
+  exact ⟨h.1.resolve_left (by decide), h.2⟩
+end SpatialRoutes

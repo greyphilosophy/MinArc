@@ -56,6 +56,8 @@ struct Spatial {
         }
     }
     template<bool dec,int K> void process(vector<B>& raw,U w,U mode,AC& ac){
+        U confidence=mode>=97?mode-96:0;
+        if(confidence)mode=95;
         auto extra=mode>=64?make_unique<SpatialExperts>(mode-64):nullptr;
         if(extra)mode=49; // Identical geometry, warp and network for all six trials.
         auto pixel=K==extendedContexts?make_unique<Pixel>(mode>=40):nullptr;
@@ -89,7 +91,7 @@ struct Spatial {
                 forecast=q;
                 flat[y]++;
             }else{
-                U keys[K]{};
+                U keys[K]{},column8=0;
                 int j=0;
                 // Synthesize rectangles with a variable number of previous
                 // rows, radius and horizontal displacement.
@@ -163,6 +165,7 @@ struct Spatial {
                         U changes=column^((column<<1)|(l&1));
                         keys[j++]=basic+2048*__builtin_clz((changes<<24)|1u);
                     }
+                    column8=paths[3];
                     for(int t=0;t<5;t++)
                         keys[j++]=(paths[t]<<16)+(paths[t+2]<<8)+paths[3]+(l&7)*16777216;
                     U dilate=a|b|c,erode=a&b&c;
@@ -199,7 +202,17 @@ struct Spatial {
                 if constexpr(K==extendedContexts){
                     pixel->patch(rows,basic,x+2*K+2);
                     if(symbols)symbols->features(i%stride,l,x+Pixel::N-9);
-                    x[Pixel::N-1]=pixel->net.forward(rows,length,height,x+Pixel::N-9,mode);
+                    int *v=x+Pixel::N-9;
+                    if(confidence&&v[0]&&v[4]){
+                        bool agree=(v[0]>0)==(v[4]>0);
+                        if(!agree&&confidence<=2)
+                            for(int t=0;t<8;t++)if(confidence==2||t%4==0)v[t]/=8;
+                        if(confidence==3){
+                            v[3]=(v[0]+v[4])/(agree?2:16);
+                            v[7]=(v[0]-v[4])/2;
+                        }
+                    }
+                    x[Pixel::N-1]=pixel->net.forward(rows,length,height,v,mode,column8);
                     if(extra)extra->prepare(origin,i,stride,rows,keys,basic,x+2*K+6);
                     y=pixel->predict<dec>(x,input,ac,sigmoid,l,a,b,c,length,height,previous,near,fine,shape,mode,extra.get(),forecast);
                     pixel->remember(y);
@@ -241,7 +254,7 @@ struct Spatial {
 };
 
 static bool validMode(U mode){
-    return mode<=55||mode==65||mode==66||mode==68||mode==72||mode==80||mode==95;
+    return mode<=55||mode==65||mode==66||mode==68||mode==72||mode==80||mode==95||(mode>=97&&mode<=99);
 }
 
 int main(int argc,char**argv)try{

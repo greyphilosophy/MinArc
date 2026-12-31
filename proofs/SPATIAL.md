@@ -522,3 +522,101 @@ two-run harness used 947.20 CPU seconds and 1,208.88 wall seconds.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | -8 | 16,907 | 98.67 | 121.40 | 1,029,112 | 337 |
 | -8L | 16,908 | 364.90 | 361.93 | 1,048,556 | 336 |
+
+## Guild route and confidence experiment
+
+Run the following with an empty output path after building General.
+
+```sh
+python3 research/bench_experts.py /path/to/pic /tmp/spatial-offers
+python3 research/bench_routes.py /path/to/pic
+PYTHONPATH=research python3 -c 'from check_symbols import controls; print(controls((95,97,98,99)))'
+python3 research/bench_reference.py /path/to/paq8px /path/to/pic
+lean -DwarningAsError=true proofs/Spatial.lean
+python3 -m unittest test_spatial test_archive_dispatch
+```
+
+The opt-in General spatial search also tries tag 0x02, a block exponent,
+a one-byte opcode count, ASCII operations and a zlib stream. The frame
+supplies the original length and both checksums. For exponents 12, 13,
+14 and 23 every complete block undergoes the same program. The remaining
+bytes pass through unchanged. The reader caps inflation at the announced
+length plus one and rejects extra data. Older readers need an upgrade for
+the new tag or SPB1 selectors. The Guild search in PR #127 is independent.
+
+Gray, inverse Gray, fold and inverse fold have exponents 1, 7, 2 and 6
+modulo eight. A plane gather with stride 2, 4 or 8 rotates the source
+address right by 1, 2 or 3 bits. Combining these rotations modulo the block
+exponent and commuting byte maps past them shortens the recipe. The
+independent checker evaluates all 256 byte images and every address basis
+bit, refusing unknown or history-dependent instructions. These reductions
+save opcode bytes only. The best of the 43 [routes](../evidence/routes.json)
+was 55,850 bytes. The eight-MiB block needed a larger input and is covered
+by the regression test.
+
+For the full neural input, features 7 and 14 have the same partition
+up to a three-bit rotation. Cache their sum in table 14, retaining the
+first component for independent saturation during training. The zero-slope
+path supplies feature 15. These substitutions preserve all old predictions
+and do not reduce the arithmetic body. They do not free a weight table.
+
+Selectors 97–99 use mode 95's five experts. Zero votes abstain. On
+disagreement mode 97 divides the two principal symbol logits by eight
+and mode 98 divides all eight inputs by eight, truncating toward zero.
+Mode 99 replaces two auxiliary coordinates with the half sum (attenuated
+on disagreement) and half difference. All use the existing selector byte.
+The encoder receives no dataset identity, hash, dimensions or model file.
+
+| Mode | Arithmetic body | Archive | Change from 95 |
+| --- | ---: | ---: | ---: |
+| 95 | 17,139 | 17,244 | 0 |
+| 97 | 17,127 | 17,232 | −12 |
+| 98 | 17,120 | 17,225 | −19 |
+| 99 | 17,145 | 17,250 | +6 |
+
+The winner includes 17 SPB1 bytes and 88 General bytes. Even removing
+both would leave a 213-byte gap to stock -8. Relative to the earlier
+[verified v218 results](../evidence/experts-paq.jsonl), the complete archive
+is 318 bytes larger than -8 and 317 larger than -8L. The v218 executable
+is 818,096 bytes. These are archive comparisons using installed readers,
+not standalone executables.
+
+SpatialRoutes.certificate proves the minimum over 21 SPB1 packets,
+43 route packets and the literal. The receipt test connects measured
+prices to the proof. Lean models byte cycles, address permutations,
+paired indices, independent clipping, the column path and vote rules.
+It does not verify compiled code, zlib or the benchmark measurements.
+The benchmark checks reconstruction separately. It excludes General's
+other portfolios and the extra improvement replays of the full CLI.
+
+The fresh [stock -7 run](../evidence/votes-paq.jsonl) extracted the
+identical 513,216 bytes at 16,906 archive bytes, 319 fewer than mode 98.
+It took 134.51 encode and 97.35 decode CPU seconds with 692,744 KiB peak.
+Total harness CPU was 232.41 seconds, wall 330.08 seconds. Two fresh -8
+attempts were killed during compression after a combined 101.20 CPU seconds
+(126.35 elapsed). No score is attributed to either incomplete attempt.
+
+The [20 control replays](../evidence/vote-controls.json) used 137.32 CPU
+seconds (254.32 elapsed). Modes 95, 97, 98 and 99 tied on text, binary,
+mixed and repeating inputs. Noise saved one byte with 98 or 99 but still
+lost to the 4,185-byte literal. These are synthetic checks, not evidence
+of general gains on unseen scanned pages.
+
+### Measured cost
+
+The [21 SPB1 offers](../evidence/votes.json) matched all 18 earlier
+archive SHA-256 values. The public reader recovered every input byte.
+The release harness used 2,012.01 CPU seconds (867.08 wall with three
+workers), including 1,036.97 encoding and 974.40 decoding. The three new
+modes account for 478.71 CPU seconds. Mode 98 used 77.72 encode and
+75.24 decode CPU seconds. Peak individual process RSS was 60,420 KiB.
+The installed native spatial executable grew from 113,280 to 117,376
+bytes. Python, zlib and the toolchain remain shared dependencies.
+The route harness used another 2.01 CPU seconds (2.42 wall, 19,896 KiB
+peak). Timing pairs in the receipts are elapsed and CPU seconds.
+
+Separate costs in CPU seconds were 46.30 for the release build, 25.75
+for the native pilot build and 295.14 for its four encodes. The final
+Lean check used 30.52, the local spatial and dispatch suite 405.31
+and the receipt linkage check 0.30. Development retries, host setup,
+repository operations and CI are outside these benchmark totals.
