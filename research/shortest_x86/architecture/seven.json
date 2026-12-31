@@ -1,0 +1,478 @@
+{
+  "rows": [
+    {
+      "name": "5/2",
+      "main": 496273,
+      "pic": 18253,
+      "packed": 13290,
+      "front": 25544,
+      "total": 571252,
+      "sha": "db6e92dcf9ef814e521845720d41d2bdf100a3e8be815f353b1eb48f1b2112b6",
+      "inner": "f286b6d491f1f4018c4687db0d072b3a2e9e93a76a9b41357c1ef1b9f34427bf",
+      "trace": "ed89d2f23a97cdb8608e200dadd20cc17bd081d549ea9989df30c211e749d077",
+      "cost": [
+        9.019952,
+        7.462351,
+        1.34768
+      ],
+      "plan": [
+        1,
+        1,
+        128
+      ],
+      "id": 5,
+      "observed": "f286b6d491f1f4018c4687db0d072b3a2e9e93a76a9b41357c1ef1b9f34427bf",
+      "forecast": [
+        35.455749,
+        31.821659,
+        2.953311
+      ],
+      "stage": [
+        47.149911,
+        41.538271,
+        4.742223
+      ],
+      "compact": "42c547b9808f1f9d161060cbf2f3ae8f96ed544db15e3e264a2f91e3780e12b6",
+      "size": 571246,
+      "expanded": "f286b6d491f1f4018c4687db0d072b3a2e9e93a76a9b41357c1ef1b9f34427bf"
+    },
+    {
+      "name": "2/2",
+      "main": 496260,
+      "pic": 18253,
+      "packed": 13320,
+      "front": 25608,
+      "total": 571269,
+      "sha": "58f7a6712a86d7e399e311579bed1d965088289c44cbc3908708d8b343ccd64a",
+      "inner": "d79e91d62d7ca773738c20170bdac22de69561780875c12a5cadbfa5b64fc776",
+      "trace": "39b3ce21208059f98a4864916dce0f4b06ca87af82238b773a9c37bb1a23c1fc",
+      "cost": [
+        5.105891,
+        2.937563,
+        0.80491
+      ],
+      "plan": [
+        1,
+        0,
+        128
+      ],
+      "id": 2,
+      "observed": "d79e91d62d7ca773738c20170bdac22de69561780875c12a5cadbfa5b64fc776",
+      "forecast": [
+        25.394899,
+        22.985002,
+        1.389758
+      ],
+      "stage": [
+        30.974081,
+        26.171469,
+        2.297915
+      ],
+      "compact": "75f10eb9631234d3169649ec422bf2773e0bd80c4d5337b5fdbe456af9014873",
+      "size": 571263,
+      "expanded": "d79e91d62d7ca773738c20170bdac22de69561780875c12a5cadbfa5b64fc776"
+    },
+    {
+      "name": "8/2",
+      "main": 496250,
+      "pic": 18253,
+      "packed": 13318,
+      "front": 25608,
+      "total": 571257,
+      "sha": "72a83e655c8a75f2012299fbafab8d6ae1406b9f38cb3b9a9e1e789151f2edc7",
+      "inner": "5c367b64e80daffac0c20e3f962bcc8b4b62b6e326ea5c16a21fb10b0221fd8a",
+      "trace": "be5330cbc5ae307fa6de7ed57b0769bc92d402cab76bfbd548e2c98a1c2c4b99",
+      "cost": [
+        4.152651,
+        2.617822,
+        1.418229
+      ],
+      "plan": [
+        2,
+        0,
+        128
+      ],
+      "id": 8,
+      "observed": "5c367b64e80daffac0c20e3f962bcc8b4b62b6e326ea5c16a21fb10b0221fd8a",
+      "forecast": [
+        85.145044,
+        70.804112,
+        5.160999
+      ],
+      "stage": [
+        89.633843,
+        73.654809,
+        6.66957
+      ],
+      "compact": "8db34b6db09e8efb6106ac848d810f6e758e2dfefbf4ac6c8222598b585895d2",
+      "size": 571251,
+      "expanded": "5c367b64e80daffac0c20e3f962bcc8b4b62b6e326ea5c16a21fb10b0221fd8a"
+    },
+    {
+      "name": "11/2",
+      "main": 496269,
+      "pic": 18253,
+      "packed": 13291,
+      "front": 25544,
+      "total": 571249,
+      "sha": "5c2b0ea8966e358d4122a55865d9f6677bffcdba5a3bb1aac57fe896d6c559be",
+      "inner": "816f487b7e9ec7b3a37aadc72c0a1697acbfcacfdb140fe87c20b7e8f3bbe045",
+      "trace": "9304d5fd7b95f224b3e516895cf1f684fc61cc711ad4c0c1aba8684b87ad1a53",
+      "cost": [
+        9.656868,
+        4.00166,
+        1.201887
+      ],
+      "plan": [
+        2,
+        1,
+        128
+      ],
+      "id": 11,
+      "observed": "816f487b7e9ec7b3a37aadc72c0a1697acbfcacfdb140fe87c20b7e8f3bbe045",
+      "forecast": [
+        32.332689,
+        23.534536,
+        1.734624
+      ],
+      "stage": [
+        48.938295,
+        30.296322,
+        3.519843
+      ],
+      "compact": "b2a43a5780d88dadf1ef00b4e3aa9a4c7e006f800f8f9cd5bbff32d17a745387",
+      "size": 571243,
+      "expanded": "816f487b7e9ec7b3a37aadc72c0a1697acbfcacfdb140fe87c20b7e8f3bbe045"
+    },
+    {
+      "name": "1/2",
+      "main": 496267,
+      "pic": 18253,
+      "packed": 13320,
+      "front": 25608,
+      "total": 571276,
+      "sha": "540757a11305779dc20a6b4f05ee4f1c861cc4f3ca8fac72917a19e02d70fa6b",
+      "inner": "fa5fd44b4af35e592c8e87e6038d62d791a6cb6d155e19f74ad93c420415a0b5",
+      "trace": "883c1cdd06167dc7d28d2d8ce38bf4f3a4f52a6a8e2549d80bc17496c498c463",
+      "cost": [
+        7.775963,
+        2.426324,
+        1.054106
+      ],
+      "plan": [
+        1,
+        0,
+        256
+      ],
+      "id": 1,
+      "observed": "fa5fd44b4af35e592c8e87e6038d62d791a6cb6d155e19f74ad93c420415a0b5",
+      "forecast": [
+        78.563163,
+        33.14715,
+        2.704641
+      ],
+      "stage": [
+        92.400381,
+        37.834186,
+        4.523248
+      ],
+      "compact": "e278315239cc87f78576039407452a339fb36a31c855a3911343a00db5731579",
+      "size": 571270,
+      "expanded": "fa5fd44b4af35e592c8e87e6038d62d791a6cb6d155e19f74ad93c420415a0b5"
+    },
+    {
+      "name": "4/2",
+      "main": 496287,
+      "pic": 18253,
+      "packed": 13275,
+      "front": 25544,
+      "total": 571251,
+      "sha": "77996feb946de8b6f8f7512ead44794c4f905bd6c5975dc4bfd58cf0c32889b4",
+      "inner": "38abac6f25e6564984b513e5d349b02d656058aa70be0c9e8027a9ca7bba5574",
+      "trace": "671a7b804aa1e9ab5caeeb254b3b2e11d3db8f5286d26996ac6a34d16ccbd98d",
+      "cost": [
+        11.90151,
+        4.222205,
+        1.835164
+      ],
+      "plan": [
+        1,
+        1,
+        256
+      ],
+      "id": 4,
+      "observed": "38abac6f25e6564984b513e5d349b02d656058aa70be0c9e8027a9ca7bba5574",
+      "forecast": [
+        61.227559,
+        40.605294,
+        3.608066
+      ],
+      "stage": [
+        73.468425,
+        45.046005,
+        5.522227
+      ],
+      "compact": "0894d71719b1e855cb47427e66e9b5dad075c8c7db1fad29bfa2662ae4026b8b",
+      "size": 571245,
+      "expanded": "38abac6f25e6564984b513e5d349b02d656058aa70be0c9e8027a9ca7bba5574"
+    },
+    {
+      "name": "7/2",
+      "main": 496268,
+      "pic": 18253,
+      "packed": 13320,
+      "front": 25608,
+      "total": 571277,
+      "sha": "ba0094bdba6cbb95a3542d5a2e40f7619411e02983de2d8e76593b7488d8db86",
+      "inner": "d50314c74a2a31d0bc57743a40367c556335f9881f0b5b123368621adfcac16d",
+      "trace": "27d5460947abdf5aa4349dffadef97582d56779052586f46af4b076dd4cd0ace",
+      "cost": [
+        9.650531,
+        6.418642,
+        2.467804
+      ],
+      "plan": [
+        2,
+        0,
+        256
+      ],
+      "id": 7,
+      "observed": "d50314c74a2a31d0bc57743a40367c556335f9881f0b5b123368621adfcac16d",
+      "forecast": [
+        118.559986,
+        89.532267,
+        8.901651
+      ],
+      "stage": [
+        129.851238,
+        97.291862,
+        11.639336
+      ],
+      "compact": "0f7bb7cbfcd094800e51f55ae5f1ac460959590ae0ff8d6cd11ae672b00fa730",
+      "size": 571271,
+      "expanded": "d50314c74a2a31d0bc57743a40367c556335f9881f0b5b123368621adfcac16d"
+    },
+    {
+      "name": "10/2",
+      "main": 496296,
+      "pic": 18253,
+      "packed": 13275,
+      "front": 25544,
+      "total": 571260,
+      "sha": "8365ebecd448f9e7e78614828ba4c928a9f6108a8d4410ca20cb5a234d020ec4",
+      "inner": "9cdb89e4fd622ee69b08f98b2b48324c6627a6518074a70834aa427018542e74",
+      "trace": "28b389f8174db2982f3c2c194d094ff8831ea1898d65d181fef6c007cb240358",
+      "cost": [
+        13.46677,
+        10.323624,
+        2.467355
+      ],
+      "plan": [
+        2,
+        1,
+        256
+      ],
+      "id": 10,
+      "observed": "9cdb89e4fd622ee69b08f98b2b48324c6627a6518074a70834aa427018542e74",
+      "forecast": [
+        30.558479,
+        25.84714,
+        3.489005
+      ],
+      "stage": [
+        44.377891,
+        36.408772,
+        6.020508
+      ],
+      "compact": "3b2ebf72b2fcaf81a2d248afe924e3f5c85173872a0af1f583ced6e116778cbf",
+      "size": 571254,
+      "expanded": "9cdb89e4fd622ee69b08f98b2b48324c6627a6518074a70834aa427018542e74"
+    },
+    {
+      "name": "0/2",
+      "main": 496287,
+      "pic": 18253,
+      "packed": 13313,
+      "front": 25608,
+      "total": 571289,
+      "sha": "66742667473ec28790b178147fade175ed4c7fa1e86f87aee13363b8d49ffd6a",
+      "inner": "aae7711d7abff69d70764c375c09b957e180e3278b83424fbc576cf17f2e82ec",
+      "trace": "7774c209b0f6f5495a5cc4f8524d12f9cb45c74c3e4a7c86dee716b43636acbb",
+      "cost": [
+        7.833748,
+        6.596171,
+        0.931058
+      ],
+      "plan": [
+        1,
+        0,
+        512
+      ],
+      "id": 0,
+      "observed": "aae7711d7abff69d70764c375c09b957e180e3278b83424fbc576cf17f2e82ec",
+      "forecast": [
+        28.529224,
+        24.098379,
+        2.845523
+      ],
+      "stage": [
+        36.688625,
+        30.950874,
+        3.841639
+      ],
+      "compact": "62b30a81f67c9d8a35972f9b6e2a38e5370d2a8afdc3c95815b8e52358f5dd53",
+      "size": 571283,
+      "expanded": "aae7711d7abff69d70764c375c09b957e180e3278b83424fbc576cf17f2e82ec"
+    },
+    {
+      "name": "3/2",
+      "main": 496315,
+      "pic": 18253,
+      "packed": 13281,
+      "front": 25544,
+      "total": 571285,
+      "sha": "ab5232d96a3da6a56198ab4bbdefa2f94e78ce419da3749ebc7cdf523fdea709",
+      "inner": "2198486ccaa3991d1a939c89055ceccee91bd73d10a4c394bc25f3ea78c7ec76",
+      "trace": "082e89ab0dbbfc8ada086a91deec2acd2763ae5aada96083e47e495dd6849511",
+      "cost": [
+        3.039895,
+        2.192846,
+        0.722847
+      ],
+      "plan": [
+        1,
+        1,
+        512
+      ],
+      "id": 3,
+      "observed": "2198486ccaa3991d1a939c89055ceccee91bd73d10a4c394bc25f3ea78c7ec76",
+      "forecast": [
+        18.369477,
+        17.099896,
+        1.049487
+      ],
+      "stage": [
+        22.180661,
+        19.813325,
+        1.975893
+      ],
+      "compact": "ba8ad812ed11d487b67a5920968037b3890772bf3fefde94f397e246ca9ebb2c",
+      "size": 571279,
+      "expanded": "2198486ccaa3991d1a939c89055ceccee91bd73d10a4c394bc25f3ea78c7ec76"
+    },
+    {
+      "name": "6/2",
+      "main": 496292,
+      "pic": 18253,
+      "packed": 13315,
+      "front": 25608,
+      "total": 571296,
+      "sha": "4148ea29ce0ceca4ad0cea9d8fa8ee64051c20c68bf420fba9f96c0e0fd49a16",
+      "inner": "efde295c5d4eed864acc9712dfde55a2cab27870cbf990c3252721ca6fea3b62",
+      "trace": "637cf082bfcad55c7a3e974c77aea9467b3ea8b936ba27d349516ff0956baf78",
+      "cost": [
+        9.240487,
+        6.978288,
+        1.951807
+      ],
+      "plan": [
+        2,
+        0,
+        512
+      ],
+      "id": 6,
+      "observed": "efde295c5d4eed864acc9712dfde55a2cab27870cbf990c3252721ca6fea3b62",
+      "forecast": [
+        65.454003,
+        59.000829,
+        4.943485
+      ],
+      "stage": [
+        76.059561,
+        67.044368,
+        7.139504
+      ],
+      "compact": "77077aa589d11876633154b652ff073f0160dc0c71f9da70e697af2e44e6ce77",
+      "size": 571290,
+      "expanded": "efde295c5d4eed864acc9712dfde55a2cab27870cbf990c3252721ca6fea3b62"
+    },
+    {
+      "name": "9/2",
+      "main": 496326,
+      "pic": 18253,
+      "packed": 13282,
+      "front": 25544,
+      "total": 571297,
+      "sha": "8dc7abe919d147706035c283b03fdc00fc2aab9d240afcc6b8aa984b371aedd1",
+      "inner": "7192641f2d2277d5444525f4083e3280a00e9b3db7f162ea69acf79833f464a4",
+      "trace": "4fe92283daea4e922202a571d38ff3c5260baf251c54e00529c29ca6a4851868",
+      "cost": [
+        8.157354,
+        6.408024,
+        1.490744
+      ],
+      "plan": [
+        2,
+        1,
+        512
+      ],
+      "id": 9,
+      "observed": "7192641f2d2277d5444525f4083e3280a00e9b3db7f162ea69acf79833f464a4",
+      "forecast": [
+        21.189211,
+        18.885068,
+        1.787096
+      ],
+      "stage": [
+        29.679443,
+        25.514641,
+        3.366837
+      ],
+      "compact": "7c57f0aa9faf36e1f36f2b736ce74649389144afa9de3ccff5d5d517b3c04dc1",
+      "size": 571291,
+      "expanded": "7192641f2d2277d5444525f4083e3280a00e9b3db7f162ea69acf79833f464a4"
+    }
+  ],
+  "scores": [
+    95716,
+    95711,
+    95701,
+    95717,
+    95711,
+    95700,
+    95718,
+    95713,
+    95705,
+    95718,
+    95713,
+    95706
+  ],
+  "cost": {
+    "setup": [
+      1.244301,
+      1.016369,
+      0.224777
+    ],
+    "screen": [
+      29.05008,
+      24.838931,
+      4.120698
+    ],
+    "picture": [
+      40.67726,
+      37.631687,
+      0.820718
+    ],
+    "build": [
+      721.402355,
+      531.564904,
+      61.258743
+    ],
+    "compact": [
+      5.618218,
+      4.342539,
+      0.983029
+    ]
+  },
+  "winner": 11
+}
