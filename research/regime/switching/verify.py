@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check=True,
     )
     for corpus in ("Calgary", "Canterbury"):
-        archive = Path(sys.argv[1]) / (corpus + ".mix")
+        archive = Path(sys.argv[1]).resolve() / (corpus + ".mix")
         raw = tmp / corpus
         subprocess.run([tmp / "unpack", archive, raw], cwd=tmp, check=True)
         if hashlib.sha256(raw.read_bytes()).hexdigest() != expected[corpus]["sha"]:
