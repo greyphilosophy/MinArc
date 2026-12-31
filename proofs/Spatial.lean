@@ -607,3 +607,88 @@ theorem certificate :
   exact ⟨h.1.resolve_left (by decide), h.2⟩
 
 end PartialShapes
+namespace SpatialCredit
+
+-- Inputs are counterfactual forecasts, before decoding the current bit.
+abbrev Experts := Fin 12 → Int
+def influence (base : Int) (removed : Experts) (j : Fin 12) :=
+  (removed j - base).tdiv 64
+def derivative (now prev : Experts) (j : Fin 12) := now j - prev j
+theorem telescope (a b c : Experts) (i : Fin 12) :
+    derivative a b i + derivative b c i = derivative a c i := by
+  unfold derivative; omega
+
+-- Per-neighborhood centered cross-error update.
+def cross (old a b : Int) := old + (a*b-old).tdiv 16
+theorem symmetric (old a b : Int) : cross old a b = cross old b a := by
+  unfold cross; rw [Int.mul_comm a b]
+theorem stable (a b : Int) : cross (a*b) a b = a*b := by simp [cross]
+
+-- Only immediately adjacent events have valid tags.
+def spatial (col row pos lastPos rowTag : Nat) (left up : Int) :=
+  ((if col > 0 ∧ lastPos+1 = pos then left else 0) +
+   (if rowTag = row then up else 0)).tdiv 2
+theorem boundary (row pos lastPos tag : Nat) (l u : Int) (h : tag ≠ row) :
+    spatial 0 row pos lastPos tag l u = 0 := by simp [spatial,h]
+
+def bound (v limit : Int) := max (-limit) (min limit v)
+def gradient (w q feature rate bit : Int) :=
+  bound (w + ((bit*65536-q)*feature*rate).tdiv 1048576) 4096
+theorem clipped (w q f rate bit : Int) :
+    -4096 ≤ gradient w q f rate bit ∧ gradient w q f rate bit ≤ 4096 := by
+  unfold gradient bound; omega
+
+-- Signed pair grammar and an exhaustive maximum-correlation selector.
+def pair (x : Experts) (i j : Fin 12) (sub : Bool) :=
+  x i + (if sub then -x j else x j)
+def prefer (a b : Int) := if b.natAbs > a.natAbs then b else a
+theorem strongest (xs : List Int) (start : Int) :
+    start.natAbs ≤ (xs.foldl prefer start).natAbs ∧
+    ∀ a ∈ xs, a.natAbs ≤ (xs.foldl prefer start).natAbs := by
+  induction xs generalizing start with
+  | nil => simp
+  | cons b xs ih =>
+    have h := ih (prefer start b)
+    simp only [List.foldl_cons, List.mem_cons]
+    have hs : start.natAbs ≤ (prefer start b).natAbs := by unfold prefer; split <;> omega
+    have hb : b.natAbs ≤ (prefer start b).natAbs := by unfold prefer; split <;> omega
+    refine ⟨Nat.le_trans hs h.1, ?_⟩
+    intro a ha
+    rcases ha with rfl | hmem
+    · exact Nat.le_trans hb h.1
+    · exact h.2 a hmem
+
+def correct (p z : Int) :=
+  let a := p*(4096+z)
+  let b := (65536-p)*(4096-z)
+  max 1 (min 65535 ((65536*a+(a+b)/2)/(a+b)))
+theorem valid (p z : Int) : 1 ≤ correct p z ∧ correct p z ≤ 65535 := by
+  simp only [correct]; omega
+theorem neutral (p : Int) (lo : 1 ≤ p) (hi : p ≤ 65535) : correct p 0 = p := by
+  simp only [correct, Int.add_zero, Int.sub_zero, Int.sub_mul]
+  rw [show p * 4096 + (65536 * 4096 - p * 4096) = 268435456 by omega]
+  omega
+
+-- Coupled training: both sides see the same prefix and recovered label.
+theorem replay {S : Type} (predict : S → Int) (update : S → Bool → S)
+    (s t : S) (h : s = t) (ys : List Bool) :
+    predict (ys.foldl update s) = predict (ys.foldl update t) := by rw [h]
+
+
+-- The integer grid is compared by total framed bytes and then rate.
+def grid : List (List Nat) :=
+  [[17043,17043,17042,17041],[17046,17044,17043,17044],
+   [17042,17041,17041,17042],[17042,17042,17042,17041],
+   [17043,17042,17042,17040],[17049,17043,17040,17041]]
+def bodies : List Nat := [16936,16938,16936,16936,16935,16935]
+theorem screened : grid.map (List.foldl Spatial.keep 513305) =
+    bodies.map Spatial.price := by decide
+def offers := PartialShapes.offers ++ bodies.map Spatial.price
+set_option maxRecDepth 8192 in
+theorem measured : offers.foldl Spatial.keep (88+1+513216) = 17040 := by decide
+theorem certificate :
+    17040 ∈ offers ∧ 17040 ≤ 513305 ∧ ∀ x ∈ offers, 17040 ≤ x := by
+  have h := Spatial.minimum (88+1+513216) offers
+  rw [measured] at h
+  exact ⟨h.1.resolve_left (by decide), h.2⟩
+end SpatialCredit

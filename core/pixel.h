@@ -125,7 +125,7 @@ struct Pixel {
         return (x+(x<0?-1:1)*(1LL<<(shift-1)))/(1LL<<shift);
     }
     template<bool dec> U predict(int *x, U input, AC &ac, int *sigmoid,
-            U l,U a,U b,U c,U length,U height,U previous,U near,U fine,U shape,U mode,SpatialExperts *extra,int &forecast,bool partial){
+            U l,U a,U b,U c,U length,U height,U previous,U near,U fine,U shape,U mode,SpatialExperts *extra,int &forecast,bool partial,Credit *credit,U pos){
         auto runs=[&](int offset){
             U count=0;
             for(U r:{b,c}){
@@ -160,7 +160,34 @@ struct Pixel {
         int q=sigmoid[4096+z];
         if(extra)z=extra->correct(z,near,fine,shape,ink,length,height,a,b);
         forecast=sigmoid[4096+z];
-        U y=ac.code<dec>(U(forecast)<<14,input);
+        // Re-evaluate only the final mixer. Restore its calibration knots
+        // before training, and keep the original forecast for error history.
+        int coded=forecast, without[M];
+        bool active=credit!=nullptr;
+#ifdef CREDIT_TRACE
+        active=true;
+        traceRecord.p[0]=forecast;
+        traceRecord.near=near;
+#endif
+        if(active){
+            auto bounds=minmax_element(out,out+M);
+            active=*bounds.first<0&&*bounds.second>0;
+            if(active){
+                for(int j=0;j<M;j++){
+                    int w=combine[0][j]+combine[near+1][j]+combine[context][j];
+                    int alt=clamp(rounded(sum-int64_t(w)*out[j],precision),-4096,4096);
+                    without[j]=sigmoid[4096+extra->correct(alt,near,fine,shape,ink,length,height,a,b)];
+                }
+                extra->correct(clamp(rounded(sum,precision),-4096,4096),near,fine,shape,ink,length,height,a,b);
+#ifdef CREDIT_TRACE
+                traceRecord.conflict=1;
+                copy_n(without,M,traceRecord.p+9);
+#endif
+                if(credit)coded=credit->predict(forecast,without,near,pos);
+            }
+        }
+        U y=ac.code<dec>(U(coded)<<14,input);
+        if(active&&credit)credit->learn(coded,without,near,pos,y);
         if(extra)extra->finish(y,forecast);
         net.update(int(y)*65536-sigmoid[4096+x[N-1]]);
         // Correlated votes enter the same gradient. Halve its step for

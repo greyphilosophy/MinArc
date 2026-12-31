@@ -39,6 +39,11 @@ struct Pair { B count[2]{}; };
 static constexpr int extendedContexts=80;
 #include "spatial_experts.h"
 #include "partial_shapes.h"
+#include "credit.h"
+#ifdef CREDIT_TRACE
+struct Record {int y,raw[8],near,run,ht,conflict,p[21];} traceRecord;
+static FILE *traceFile;
+#endif
 #include "pixel.h"
 #include "symbols.h"
 struct Spatial {
@@ -57,6 +62,12 @@ struct Spatial {
         }
     }
     template<bool dec,int K,class Fragments=PartialShapes> void process(vector<B>& raw,U w,U mode,AC& ac){
+        unique_ptr<Credit> credit;
+        if(mode>=110){
+            static constexpr int masks[]={1,2,4,8,16,31}, rates[]={64,16,4,64,64,16};
+            credit=make_unique<Credit>(masks[mode-110],rates[mode-110],8*w);
+            mode=101;
+        }
         auto partial=mode==101?make_unique<Fragments>():nullptr;
         if(partial)mode=95;
         U confidence=mode>=97?mode-96:0;
@@ -86,12 +97,18 @@ struct Spatial {
             if(mode&2)pos=pos/stride*stride+stride-1-pos%stride;
             U input=raw[pos/8]>>(7-pos%8)&1,y;
             int forecast=0;
+#ifdef CREDIT_TRACE
+            traceRecord={};
+#endif
             bool blank=!(l|a|b|c|d|rows[5]|rows[6]|rows[7]|rows[8]);
             if(blank){
 
                 U q=(W(flat[1])*65536+1)/(flat[0]+flat[1]+1);
                 y=ac.code<dec>(max(q,1u)<<14,input);
                 forecast=q;
+#ifdef CREDIT_TRACE
+                traceRecord.p[0]=max(q,1u);
+#endif
                 flat[y]++;
             }else{
                 U keys[K]{},column8=0;
@@ -219,7 +236,7 @@ struct Spatial {
                     if(extra)extra->prepare(origin,i,stride,rows,keys,basic,x+2*K+6);
                     if(partial)partial->prepare(rows,i%stride,stride,
                         x+Pixel::N-9-PartialShapes::features,symbols->owner[i%stride]>=0);
-                    y=pixel->predict<dec>(x,input,ac,sigmoid,l,a,b,c,length,height,previous,near,fine,shape,mode,extra.get(),forecast,partial!=nullptr);
+                    y=pixel->predict<dec>(x,input,ac,sigmoid,l,a,b,c,length,height,previous,near,fine,shape,mode,extra.get(),forecast,partial!=nullptr,credit.get(),i);
                     if(partial)partial->finish(y);
                     pixel->remember(y);
                 }else{
@@ -250,6 +267,10 @@ struct Spatial {
             run=y==(l&1)?run+1:1;
             auto &v=verticalRun[i%stride];
             v=y==((a>>12)&1)?v+1:1;
+#ifdef CREDIT_TRACE
+            traceRecord.y=y;
+            if(fwrite(&traceRecord,sizeof traceRecord,1,traceFile)!=1)throw runtime_error("trace write");
+#endif
             if(extra)extra->observe(origin,i,stride,y,forecast,blank);
             *p=y;
             rows[0]=2*l+y;
@@ -263,11 +284,14 @@ struct Spatial {
 };
 
 static bool validMode(U mode){
-    return mode<=55||mode==65||mode==66||mode==68||mode==72||mode==80||mode==95||(mode>=97&&mode<=99)||mode==101;
+    return mode<=55||mode==65||mode==66||mode==68||mode==72||mode==80||mode==95||(mode>=97&&mode<=99)||mode==101||(mode>=110&&mode<=115);
 }
 
 int main(int argc,char**argv)try{
     if(argc<3)return 2;
+#ifdef CREDIT_TRACE
+    if(string(argv[1])!="c")return 2;
+#endif
     string op=argv[1];
     ifstream in(argv[2],ios::binary|ios::ate);
     if(!in||in.tellg()<1||in.tellg()>16*1024*1024)return 2;
@@ -297,8 +321,15 @@ int main(int argc,char**argv)try{
         if(op!="c"||!w||argc!=4)return 2;
         U mode=stoul(argv[3]);
         if(!validMode(mode))return 2;
+#ifdef CREDIT_TRACE
+        const char *path=getenv("CREDIT_OUTPUT");
+        if((mode!=98&&mode!=101)||!path||!(traceFile=fopen(path,"wb")))return 2;
+#endif
         if(mode>=32)Spatial().process<false,extendedContexts>(raw,w,mode,ac);
         else Spatial().process<false,48>(raw,w,mode,ac);
+#ifdef CREDIT_TRACE
+        if(fclose(traceFile))return 2;
+#endif
         ac.finish();
         cout.write("SPB1",4);wr(cout,n);wr(cout,w);wr(cout,crc32(0,raw.data(),n));cout.put(mode);
         cout.write((char*)ac.b.v.data(),ac.b.v.size());
