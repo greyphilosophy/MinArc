@@ -23,6 +23,7 @@ if __name__=='__main__':
     tools={
         'output-overlap': 'output_search/overlap.py',
         'output-learned': 'output_search/learned.py',
+        'output-levin': 'output_search/levin.py',
         'output-forum': 'output_search/forum.py',
         'output-schema': 'output_search/schema_search.py',
         'output-distant': 'output_search/distant.py',
@@ -40,6 +41,7 @@ if __name__=='__main__':
         'output-compact-grammar': 'output_search/compact_search.py',
         'output-mutate': 'output_search/mutate.py',
         'output-search': 'output_search/search.py',
+        'proof-search': 'proof_search.py',
         'raw':'general_x86.py','fallthrough':'fallthrough.py','elf-frontier':'elf_frontier.py'}
     discover=('prepare-discovery','discover','audit-discovery','replay-discovery','bound-calgary','bound-file')
     if args and args[0]=='applicability':

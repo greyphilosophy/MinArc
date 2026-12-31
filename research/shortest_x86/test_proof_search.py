@@ -1,0 +1,113 @@
+import itertools
+import os
+from pathlib import Path
+import tempfile
+import unittest
+
+if __package__:
+    from .proof_search import certificate, check, discover, replay, source
+else:
+    from proof_search import certificate, check, discover, replay, source
+
+
+class ProofSearch(unittest.TestCase):
+    def test_refinement(self):
+        for data, fuel, low, high in [
+            (b"", 2, 1, 1), (bytes(10), 64, 4, 4), (b"a"*8, 64, 6, 6),
+            (b"\0"+b"y"*8, 64, 6, 6), (b"abcde!", 64, 9, 9),
+            (bytes(range(0, 60, 3)), 101, 10, 10),
+            (bytes(range(0, 60, 3)), 100, 23, 23),
+            (bytes(range(42, 74)), 100, 8, 8),
+            (bytes([0, 255, 254, 253, 252]), 64, 6, 6),
+            (bytes(8), 10, 4, 9),
+            (bytes(range(100)), 301, 6, 6),
+            (bytes(range(99))+b"x", 301, 103, 103),
+        ]:
+            code, r = discover(data, fuel)
+            self.assertEqual((r["lower"], r["upper"]), (low, high))
+            self.assertEqual(bool(r["open"]), low != high)
+            self.assertEqual(replay(code, len(data), fuel), data)
+        for f in (5, 2**64):
+            with self.assertRaises(ValueError):
+                discover(b"abcd", f)
+
+    def test_conjectures(self):
+        for stride in (1, 2, -3, 5):
+            data = bytes((42 + stride*i) % 256 for i in range(40))
+            code, report = discover(data, 400)
+            event = report["events"][-1]
+            self.assertEqual(event["rule"], "conjecture")
+            proposal = event["synthesis"]
+            self.assertEqual(proposal["coefficients"], (2, 0, 6))
+            self.assertEqual(proposal["guard"], (1, 2))
+            self.assertEqual(len(code), 6 + 2*abs(stride))
+            self.assertTrue(proposal["counterexamples"])
+            for bad in proposal["counterexamples"]:
+                j,r,p,b = (bad[k] for k in ("j","r","pre","body"))
+                a,d,c = bad["coefficients"]
+                self.assertGreater(a*j+d*r+c, p+b+3)
+                self.assertGreaterEqual(b, 1+2*j)
+                self.assertTrue(p >= 2 or b >= 1+2*r)
+        # Same distance, opposite directions.
+        _, report = discover(bytes(range(255, 223, -1)), 120)
+        self.assertEqual(report["upper"], 6)
+        _, report = discover(bytes((255+i)%256 for i in range(32)), 120)
+        self.assertFalse(report["open"])
+        self.assertEqual(report["lower"], 8)
+        self.assertEqual(report["events"][-1]["rule"], "signed")
+
+    def test_extensions(self):
+        for step in (-3, -1, 1, 3, 5):
+            n = 32
+            data = bytes(((i-1)*step)%256 for i in range(n))
+            threshold = n*(2+abs(step))+2
+            for f in (threshold-1, threshold):
+                code,r = discover(data, f)
+                self.assertFalse(r["open"])
+                self.assertEqual(len(code), n+3 if f < threshold else 6+2*abs(step))
+                last = r["events"][-1]
+                self.assertEqual(last["rule"], "nonlinear" if f < threshold else "signed")
+                if f < threshold:
+                    self.assertEqual(last["synthesis"]["required"], threshold)
+        # Reflection alone aliases 128 with zero. Large radii must also
+        # challenge affine guesses that fit only the small sample grid.
+        for start in (128, 236):
+            seq = bytes((start+7*i)%256 for i in range(32))
+            for f,expected in ((289,35),(290,20)):
+                _,r = discover(seq,f)
+                self.assertEqual((r["lower"],r["upper"]), (expected,expected))
+        _,r = discover(bytes([7])+bytes(range(31)), 100)
+        self.assertEqual(r["events"][-1]["rule"], "recurrence")
+        self.assertEqual(r["lower"], 35)
+        # A reset may break the first triple if the tail is constant.
+        _,r = discover(bytes([0])+bytes([9])*31)
+        self.assertEqual(r["upper"], 6)
+        self.assertNotEqual(r["events"][-1]["rule"], "recurrence")
+
+    def test_short(self):
+        for n in range(7):
+            for xs in itertools.product([0, 1, 255], repeat=n):
+                code, r = discover(bytes(xs))
+                self.assertEqual(replay(code, n, r["fuel"]), bytes(xs))
+                self.assertLessEqual(r["lower"], len(code))
+
+    @unittest.skipUnless(os.getenv("PROOF_LEAN"), "set PROOF_LEAN to Lean executable")
+    def test_generated(self):
+        cases = [b"", bytes(2), bytes(7), b"a"*8, b"abcde!", bytes(range(0, 60, 3)),
+                 bytes(range(42, 74)), b"%A AAAAA", bytes([0, 255, 254, 253, 252])]
+        proofs = ""
+        for i, data in enumerate(cases):
+            code, report = discover(data, 102)
+            proofs += certificate(data, code, report, f"test{i}")
+        for i,(z,f) in enumerate([(255,98),(255,97),(7,100)]):
+            data = bytes([z])+bytes(range(31))
+            code, report = discover(data, f)
+            proofs += certificate(data, code, report, f"extra{i}")
+        for f in (289,290):
+            data = bytes((128+7*i)%256 for i in range(32))
+            code, report = discover(data, f)
+            proofs += certificate(data, code, report, f"alias{f}")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"Example.lean"
+            path.write_text(source(proofs))
+            check(os.environ["PROOF_LEAN"], path)

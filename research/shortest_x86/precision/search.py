@@ -67,7 +67,8 @@ def image(w,src,payload,fast=False,*, extra_flags=()):
     require(b[:end].endswith(payload),'payload layout')
     return bytes(b[:end])
 
-def outer(w,inner,tail,masks,limit=None):
+def outer(w,inner,tail,masks,limit=None,*,speed_pm=115):
+    require(type(speed_pm) is int and 1 <= speed_pm <= 1000, "rate in trillionths")
     n=len(inner)-len(tail)
     require(inner[n:]==tail and tail.endswith(bytes(4)),'fixed tail')
     front=n-4800
@@ -78,7 +79,7 @@ def outer(w,inner,tail,masks,limit=None):
         host = f'#define PACK_LIMIT {limit}\n' + host
     (w/'host.c').write_text(host)
     run(w,'gcc','-O3','-mpopcnt','-ffp-contract=off','-I',X/'counts','host.c','-o','host')
-    packed=pack(w,data,masks,1.15e-10,32,0)
+    packed=pack(w,data,masks,float(f'{speed_pm}e-12'),32,0)
     digits=encode_masks(masks)
     (w/'digits').write_bytes(digits)
     (w/'payload').write_bytes(packed+tail)
@@ -93,7 +94,7 @@ def outer(w,inner,tail,masks,limit=None):
     run(w,'gcc','-nostdlib','-static','-no-pie','-Wl,--build-id=none','-Wl,-T,'+str(X/'dequant/loader.ld'),
         '-DMOVING','-DSMALL',f'-DLENGTH={n}',f'-DFILTER_SIZE={front}',f'-DALIAS={alias}',
         f'-DTAIL_BYTES={len(tail)}',f'-DNDIGITS={len(digits)}',f'-DPACKED={len(packed)}',
-        '-DSPEED=1.15e-10','code.S','-o','emit')
+        f'-DSPEED={speed_pm}e-12','code.S','-o','emit')
     elf=bytearray((w/'emit').read_bytes())
     end=struct.unpack_from('<Q',elf,96)[0]
     require(elf[:end].endswith(digits+packed+tail),'ELF layout')

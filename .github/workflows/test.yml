@@ -21,15 +21,26 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
       - run: lean proofs/Optimal.lean
+      - run: bash research/shortest_x86/neural_groups/check.sh
+      - run: python3 -m unittest research.shortest_x86.neural_groups.test_groups
       - run: lean -DwarningAsError=true proofs/PartitionGain.lean
       - run: python3 -m unittest optimization.test_segments research.shortest_x86.test_predictor_groups
+      - run: python3 -m unittest research.shortest_x86.contours.test_port
+      - name: Check stroke port and complete executable prices
+        working-directory: research/shortest_x86/contours
+        run: |
+          lean -DwarningAsError=true -o "$RUNNER_TEMP/Port.olean" Port.lean
+          LEAN_PATH="$RUNNER_TEMP" lean -DwarningAsError=true Prices.lean
       - run: python3 -m unittest research.shortest_x86.followers.test_obligations
       - run: python3 research/shortest_x86/frontier_cli.py followers obligations
       - run: python3 -m unittest research.shortest_x86.word_product.test_search
       - run: python3 research/shortest_x86/frontier_cli.py word-product
+      - run: python3 -m unittest research.shortest_x86.recipe_proof.test_search
+      - run: python3 research/shortest_x86/frontier_cli.py recipe-proof
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Quant.lean
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Prices.lean
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Region.lean
+      - run: PROOF_LEAN=lean python3 -m unittest research.shortest_x86.test_proof_search
       - run: python3 -m research.shortest_x86.quant.evidence suffix-envelope.json followers-envelope.json
       - run: python3 -m unittest research.shortest_x86.quant.test_region research.shortest_x86.quant.test_envelope
       - run: python3 -m unittest research.shortest_x86.quant.test_quant
@@ -43,6 +54,11 @@ jobs:
       - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_gradient
       - run: lean -DwarningAsError=true proofs/LearningDynamics.lean
       - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_dynamics
+      - name: Check neural probability routes
+        run: |
+          lean -DwarningAsError=true research/shortest_x86/neural_routes/Routes.lean
+          lean -DwarningAsError=true research/shortest_x86/neural_routes/Prices.lean
+          python3 -m unittest research.shortest_x86.neural_routes.test_routes
       - name: Verify overlapping sets and measured prices
         working-directory: research/shortest_x86/output_search
         run: |
@@ -51,8 +67,6 @@ jobs:
           lean -DwarningAsError=true Learned.lean
           lean -DwarningAsError=true LearnedPrice.lean
           python3 -m unittest test_overlap test_learned
-      - name: Check neural probability routes
-        run: |
-          lean -DwarningAsError=true research/shortest_x86/neural_routes/Routes.lean
-          lean -DwarningAsError=true research/shortest_x86/neural_routes/Prices.lean
-          python3 -m unittest research.shortest_x86.neural_routes.test_routes
+          lean -DwarningAsError=true Levin.lean
+          lean -DwarningAsError=true LevinPrice.lean
+          python3 -m unittest test_levin
