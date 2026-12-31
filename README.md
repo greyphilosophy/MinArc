@@ -95,8 +95,12 @@ machine profiles.
 
 ## Smallest standalone executable
 
-On Linux x86-64, ask General to compare complete, statically linked
-self-extractors. Each prints the original file to standard output.
+General compares complete, statically linked Linux x86-64 self-extractors.
+Each prints the original file to standard output. For inputs from 8 KiB
+through 64 MiB the standard SFX search automatically tries three additional
+[Guild builds](proofs/SFX.md#automatic-guild-search), including all inverse
+code in the price. No Guild flag, database or installed reader is needed.
+ARM64 Linux builders can use the x86-64 cross toolchain and QEMU.
 
 ```sh
 bash core/build.sh

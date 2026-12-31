@@ -1,4 +1,4 @@
-# Smallest standalone image in the v2 profile
+# Smallest standalone image in the tested profile
 
 Use `python3 minarc.py sfx SOURCE EXECUTABLE --lean` from the repo after
 `bash core/build.sh`. The target must be new. Save stdout as JSON for the
@@ -14,6 +14,58 @@ the input size in memory and temporary storage. The native models have
 large fixed memory costs. No installed MinArc, compiler, interpreter,
 shared library or certificate is needed to extract. Only run trusted images.
 The compact decoders assume an unmodified packet.
+
+ARM64 Linux cross-builds need host GCC and G++ for the encoders, the
+`x86_64-linux-gnu-gcc` and `x86_64-linux-gnu-g++` toolchains and working
+x86-64 execution through binfmt_misc (tested with QEMU). The native outcome
+candidates for 1–64 MiB inputs also require the target's static libstdc++,
+libc and zlib development files. The builder never skips a required reader
+when dependencies are missing. Output is always Linux x86-64.
+
+## Automatic Guild search
+
+For 8,192 through 67,108,864 bytes, standard, structured and causal searches
+append three builds after their existing candidates. Smaller and larger
+inputs retain the previous profile. The separate fixed `--portfolio` contest
+is unchanged. The archive command's `--guild` switch does not apply to SFX.
+
+For each of LZ, order zero and order one, score the distinct nonempty
+[normalized programs](GUILD.md) on the first 8 KiB. Minimize sample payload,
+then program length, then program string. This heuristic may miss better
+programs later in the file. Re-encode the entire input for each nominee,
+resetting transforms at every 8 KiB boundary and leaving the final fragment
+untransformed. The terminal encodes the resulting stream continuously.
+
+Compile each inverse into its own reader, combining consecutive gathers into
+one inverse index calculation per byte. `MinArc.Guild.Planes.inverseIndex` in
+[GuildPlanes.lean](GuildPlanes.lean) establishes the rotation formula for
+all 13 residues. There is no transform interpreter or external dictionary
+in the image. The measured reader includes any code for this particular
+inverse. A prior winner on a tie incurs no added bytes. The `-guild`
+profile suffix identifies the expanded search. `--verify` compares against
+the current minimum, which may have changed since a previous release.
+
+Run `python3 -m research.bench_guild_sfx` after the core build. It uses the
+same inputs as the archive comparison, checks Lean, deletes the input and
+runs the chosen image from an unrelated directory with an empty environment.
+The [recorded run](../evidence/guild-sfx.jsonl) used ARM64 Ubuntu, GCC
+13.3.0 targeting x86-64, QEMU 8.2.2 and Lean 4.19.0. Timings include
+emulation. Each row contains the tested image prices, input and output
+hashes, encoder search times, replay times, peak process KiB and claim.
+
+| Input | Previous ELF | Best Guild reader | Guild payload | Selected ELF |
+|---|---:|---:|---:|---:|
+| Text | 6,841 | 483 | 8,790 | 6,841 |
+| Binary | 6,607 | 458 | 6,460 | 6,607 |
+| Mixed | 18,843 | 467 | 18,424 | 18,843 |
+| Repetition | 338 | 612 | 257 | 338 |
+| Noise | 16,619 | 501 | 16,512 | 16,619 |
+| Interleaved columns | 8,512 | 501 | 702 | 1,203 |
+| Float32 waves | 13,534 | 789 | 9,335 | 10,124 |
+
+The two structured diagnostics account for all 10,719 bytes saved. The
+mixed case illustrates the effect of charging the reader. Its 18,424-byte
+payload looked competitive, but its 18,891-byte image lost by 48 bytes.
 
 ## Claim and trust boundary
 

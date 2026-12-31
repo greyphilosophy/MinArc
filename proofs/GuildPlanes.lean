@@ -111,4 +111,13 @@ theorem around (a b c d : List Op) (f : UInt8 → UInt8)
 example (x : Block) : run [.eight,.eight,.four,.eight,.eight] x = run [.two] x :=
   rewrite _ _ (by decide) x
 
+-- SFX emits one inverse gather for a maximal run of plane operations.
+-- The gather reads from the index obtained by rotating right by k bits.
+theorem inverseIndex (k : Nat) (hk : k < 13) (i : Index) :
+    (power (13-k) i).val = i.val % (2^k) * (8192 / 2^k) + i.val / (2^k) := by
+  have cases13 : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 ∨
+      k = 7 ∨ k = 8 ∨ k = 9 ∨ k = 10 ∨ k = 11 ∨ k = 12 := by omega
+  rcases cases13 with h|h|h|h|h|h|h|h|h|h|h|h|h <;> subst k <;>
+    simp only [Nat.reduceSub, Nat.reducePow, Nat.reduceDiv, power, p2] <;> omega
+
 end MinArc.Guild.Planes

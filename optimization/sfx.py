@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import platform
 import resource
+import shutil
 import struct
 import subprocess
 import time
@@ -57,6 +58,15 @@ def strip_sections(image):
     image.write_bytes(buf[:end])
 
 
+def image_compiler(driver):
+    # Encoders run on the host. Only the final ELF targets x86-64.
+    if platform.machine() == 'aarch64':
+        driver = 'x86_64-linux-gnu-' + driver
+        if not shutil.which(driver):
+            raise ValueError(f'sfx cross-build requires {driver}')
+    return driver
+
+
 def tiny(work, n, flags):
     script = (BASE/'image.ld').read_text()
     if '-DLITERAL' in flags:
@@ -68,18 +78,18 @@ def tiny(work, n, flags):
         source = 'switch.cpp'
         libraries = ['-lgcc']  # static popcount helper on baseline x86-64
         flags = [*flags, '-Oz', '-fno-inline-small-functions', '-fno-exceptions', '-fno-rtti']
-    tool(work, 'gcc', '-Os', '-nostdlib', '-static', '-no-pie', '-fno-pie',
+    tool(work, image_compiler('gcc'), '-Os', '-nostdlib', '-static', '-no-pie', '-fno-pie',
          '-fno-stack-protector', '-ffreestanding', '-fno-asynchronous-unwind-tables',
          '-Wl,--build-id=none,-T,image.ld', f'-DLENGTH={n}', *flags,
          BASE/source, BASE/'packet.S', *libraries, '-o', 'image')
     strip_sections(work/'image')
 
 
-def native(work):
+def native(work, compiler='g++'):
     if not (work/'reader.o').exists():
-        tool(work, 'g++', '-std=c++17', '-Os', '-DMINARC_SFX', '-ffunction-sections',
+        tool(work, compiler, '-std=c++17', '-Os', '-DMINARC_SFX', '-ffunction-sections',
              '-fdata-sections', '-c', CORE/'outcome/main.cpp', '-o', 'reader.o')
-    tool(work, 'g++', '-static', '-s', '-Wl,--gc-sections,--build-id=none',
+    tool(work, compiler, '-static', '-s', '-Wl,--gc-sections,--build-id=none',
          'reader.o', BASE/'packet.S', '-lz', '-o', 'image')
     strip_sections(work/'image')
 
@@ -128,16 +138,61 @@ def candidates(data, work, outcomes):
                 yield 'compactSwitch', *compact_switch(packet, n)
 
 
-def statement(n, rows, index, structured=False, causal=False):
+def guild_flags(program):
+    # Only internally selected, normalized programs reach the compiler.
+    if not program or any(op not in '248sdxptqgGfF' for op in program):
+        raise ValueError('invalid Guild inverse')
+    from itertools import groupby
+    code = []
+    for planes, group in groupby(reversed(program), key=lambda op: op in '248'):
+        if planes:
+            # One gather with the summed rotation instead of multiple passes.
+            bits = sum({'2': 1, '4': 2, '8': 3}[op] for op in group) % 13
+            if bits:
+                code.append(f'ungather(output+pos,{1 << bits});')
+        else:
+            code.extend(f'undo_guild(output+pos,{ord(op)});' for op in group)
+    return ['-DGUILD=' + ''.join(code)]
+
+
+def guild_candidates(data, work):
+    """Nominate one normalized recipe per standalone terminal."""
+    from . import guild_codec as guild
+    from .optimizer import simplify_guild
+
+    terminals = [('guildLz', 'lz', '-DLZ'), ('guildOrder0', '0', '-DMASK=0u'),
+                 ('guildOrder1', '255', '-DMASK=255u')]
+    programs = dict.fromkeys(simplify_guild(p) for p in guild.PROGRAMS if p)
+    sample = data[:guild.WIDTH]
+    winners = {}
+    for program in programs:
+        transformed = guild.block(sample, program)
+        for name, mode, _ in terminals:
+            payload = tool(work, './encode', str(len(sample)), mode, '0', data=transformed)
+            score = (len(payload), len(program), program)
+            if name not in winners or score < winners[name]:
+                winners[name] = score
+    for name, mode, flag in terminals:
+        sample_bytes, _, program = winners[name]
+        payload = tool(work, './encode', str(len(data)), mode, '0',
+                       data=guild.run(data, program))
+        flags = [flag, '-DDELTA=0', *guild_flags(program)]
+        yield name, payload, flags, dict(program=program, sample_payload=sample_bytes)
+
+
+def statement(n, rows, index, structured=False, causal=False, guild=False):
     check = 'checkCausal' if causal else 'checkStructured' if structured else 'check'
+    if guild:
+        base = 'causalRoutes' if causal else 'structuredRoutes' if structured else 'routes'
+        check = 'checkGuild MinArc.SFX.' + base
     entries = ', '.join(f'⟨.{r["name"]}, {r["reader"]}, {r["payload"]}⟩' for r in rows)
     return (f'example : MinArc.SFX.{check} {n} [{entries}] {index} '
             f'{rows[index]["bytes"]} = true := by decide')
 
 
 def build(src, target, work, outcomes, verify=False, lean=False, regions=None, causal=False, *, prune=False):
-    if platform.system() != 'Linux' or platform.machine() != 'x86_64':
-        raise ValueError('sfx requires Linux x86-64')
+    if platform.system() != 'Linux' or platform.machine() not in ('x86_64', 'aarch64'):
+        raise ValueError('sfx requires Linux x86-64 or an ARM64 Linux cross-build host')
     if not verify and os.path.lexists(target):
         raise ValueError('destination exists')
     if src.stat().st_size > 1 << 30:
@@ -180,16 +235,23 @@ def build(src, target, work, outcomes, verify=False, lean=False, regions=None, c
     for name, payload, flags in candidates(data, work, outcomes):
         (work/'payload').write_bytes(payload)
         if flags is None:
-            native(work)
+            native(work, image_compiler('g++'))
         else:
             tiny(work, len(data), flags)
         trial(name, dict(payload=len(payload)))
     if regions is not None:
         for name, costs in structured.variants(data, regions, work, outcomes, causal):
             trial(name, costs)
+    guild = 8192 <= len(data) <= 1 << 26
+    if guild:
+        profile += '-guild'
+        for name, payload, flags, audit in guild_candidates(data, work):
+            (work/'payload').write_bytes(payload)
+            tiny(work, len(data), flags)
+            trial(name, dict(payload=len(payload), **audit))
     i = choose([r['bytes'] for r in rows])
     winner = rows[i]
-    claim = statement(len(data), rows, i, regions is not None, causal)
+    claim = statement(len(data), rows, i, regions is not None, causal, guild)
     if lean:
         source = (ROOT/'proofs/SFX.lean').read_text()+'\n'+claim+'\n'
         tool(ROOT, 'lean', '-DwarningAsError=true', '--stdin', data=source.encode())

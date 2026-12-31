@@ -1,5 +1,8 @@
 #include "write.h"
 #include "model.h"
+#ifdef GUILD
+#include "guild.h"
+#endif
 extern const byte packet[];
 static byte output[LENGTH];
 
@@ -23,6 +26,11 @@ __attribute__((noreturn)) void start(void) {
     }
 #else
     model(output,LENGTH,packet,MASK,DELTA);
+#endif
+#ifdef GUILD
+    for (word pos=0;pos+8192<=LENGTH;pos+=8192) {
+        GUILD
+    }
 #endif
     emit_bytes(data);
 }

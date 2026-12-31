@@ -131,3 +131,45 @@ class SFX(unittest.TestCase):
         self.assertTrue(r['lean_checked'])
         self.assertGreater(r['candidates'][-1]['side_bytes'], 4)
         self.assertEqual(subprocess.check_output([exe], cwd='/', env={}), src.read_bytes())
+
+    def test_guild_default(self):
+        import random
+        rng = random.Random(73021)
+        columns = [(rng.randbytes(p)*64)[:1024] for p in (17,23,31,37,43,47,53,59)]
+        raw = bytes(x for row in zip(*columns) for x in row) + b'tail'
+        src, exe = self.tmp/'in', self.tmp/'out'
+        src.write_bytes(raw)
+        report = self.invoke(src, exe, '--lean')
+        rows = report['candidates']
+        self.assertEqual([r['name'] for r in rows[-3:]],
+                         ['guildLz', 'guildOrder0', 'guildOrder1'])
+        self.assertLess(exe.stat().st_size, min(r['bytes'] for r in rows[:-3]))
+        self.assertTrue(all(r['bytes'] == r['reader']+r['payload'] for r in rows))
+        self.assertEqual(self.invoke(src, exe, '--verify')['output_sha256'],
+                         report['output_sha256'])
+        src.unlink()
+        self.assertEqual(subprocess.check_output([exe], cwd='/', env={}), raw)
+
+    def test_guild_inverse_programs(self):
+        from optimization import guild_codec as guild, sfx
+        from optimization.optimizer import simplify_guild
+        raw = hashlib.shake_256(b'Guild replay').digest(2*8192 + 33)
+        sfx.tool(self.tmp, 'gcc', '-O3', sfx.BASE/'encode.c', '-o', 'encode')
+        programs = {simplify_guild(p) for p in guild.PROGRAMS if p}
+        programs.update('2'*n for n in range(1, 14))
+        for program in sorted(programs):
+            with self.subTest(program=program):
+                encoded = guild.run(raw, program)
+                packet = sfx.tool(self.tmp, './encode', str(len(raw)), '0', '0', data=encoded)
+                (self.tmp/'payload').write_bytes(packet)
+                sfx.tiny(self.tmp, len(raw), ['-DMASK=0', '-DDELTA=0', *sfx.guild_flags(program)])
+                self.assertEqual(sfx.tool(self.tmp, './image'), raw)
+        with self.assertRaises(ValueError):
+            sfx.guild_flags('!')
+
+    def test_guild_retains_old_winner(self):
+        src, exe = self.tmp/'input', self.tmp/'out'
+        src.write_bytes(b'xy'*4096)
+        report = self.invoke(src, exe)
+        self.assertEqual(report['winner'], 'period')
+        self.assertEqual(report['output_sha256'], report['candidates'][1]['sha256'])
