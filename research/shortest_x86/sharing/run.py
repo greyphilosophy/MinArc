@@ -101,13 +101,13 @@ def decoder(w, length, transpose):
     return src
 
 
-def link(w, packet, transpose, adjust=None, limit=None):
+def link(w, packet, transpose, adjust=None, limit=None, *, extra_flags=()):
     main = (w / "main").read_bytes()
     payload = packet[:42581] + main + packet[-22826:]
     src = decoder(w, len(main), transpose)
     if adjust is not None:
         src = adjust(src)
-    inner = image(w, src, payload)
+    inner = image(w, src, payload, extra_flags=extra_flags)
     digits = min(
         json.loads((X / "shared.json").read_text())["rows"], key=lambda r: r["total"]
     )

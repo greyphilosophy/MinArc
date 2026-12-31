@@ -1,22 +1,22 @@
 import json
 import unittest
-from .compact import ROOT, audit, certificate, prefix
+from .compact import ROOT, audit, certificate, flags
 
 
 class LayoutTests(unittest.TestCase):
     def test_switches(self):
-        self.assertEqual(prefix(0), "")
-        self.assertEqual(len({prefix(m) for m in range(16)}), 16)
+        self.assertEqual(flags(0), [])
+        self.assertEqual(len({tuple(flags(m)) for m in range(16)}), 16)
         for bad in (-1, 16, True):
             with self.assertRaises(ValueError):
-                prefix(bad)
+                flags(bad)
 
     def test_ledger(self):
         data = json.loads((ROOT / "report.json").read_text())
         self.assertEqual(certificate(data), (ROOT / "Ledger.lean").read_text())
         best, _ = audit(data)
         self.assertLessEqual(best["packed"], 13290)
-        for mode in ("cached",):
+        for mode in ("cached", "native"):
             receipt = json.loads((ROOT / (mode + ".json")).read_text())
             self.assertEqual(receipt["image"], best["sha"])
             self.assertEqual(receipt["native"], mode == "native")
@@ -27,7 +27,7 @@ class LayoutTests(unittest.TestCase):
                 self.assertEqual((receipt["status"], receipt["stderr"]), (0, 0))
 
     def test_reject(self):
-        for key in ("mask", "directive", "main", "packed", "total"):
+        for key in ("mask", "flags", "main", "packed", "total"):
             data = json.loads((ROOT / "report.json").read_text())
             data["images"][1][key] = 0
             with self.assertRaises(ValueError):

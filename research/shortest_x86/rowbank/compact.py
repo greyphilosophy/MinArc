@@ -13,14 +13,9 @@ REFERENCE = next(c for c in json.loads((HERE / "report.json").read_text())["full
                  if c["index"] == 5)
 
 
-def prefix(mask):
+def flags(mask):
     check(type(mask) is int and 0 <= mask < 16)
-    flags = ",".join(f for i, f in enumerate(OPTIONS) if mask >> i & 1)
-    return f'#pragma GCC optimize ("{flags}")\n' if mask else ""
-
-
-def adjust(row, src):
-    return prefix(row["mask"]) + src
+    return ["-f" + f for i, f in enumerate(OPTIONS) if mask >> i & 1]
 
 
 def benchmark(w, cache, seed, cal):
@@ -38,10 +33,10 @@ def benchmark(w, cache, seed, cal):
     best = None
     for mask in range(16):
         t = clock()
-        elf, row = shared.link(w, packet, True, lambda s: prefix(mask) + s)
+        elf, row = shared.link(w, packet, True, extra_flags=flags(mask))
         if not mask:
             check(row["sha"] == REFERENCE["images"][1]["sha"])
-        row.update(mask=mask, directive=prefix(mask), cost=elapsed(t))
+        row.update(mask=mask, flags=flags(mask), cost=elapsed(t))
         report["images"].append(row)
         if best is None or row["total"] < best:
             best = row["total"]
@@ -59,7 +54,7 @@ def audit(data):
     rows = data["images"]
     check(rows[0]["sha"] == REFERENCE["images"][1]["sha"])
     for mask, row in zip(range(16), rows, strict=True):
-        check(row["mask"] == mask and row["directive"] == prefix(mask))
+        check(row["mask"] == mask and row["flags"] == flags(mask))
         check(row["transpose"] is True and row["main"] == 496256)
         check(len(row["sha"]) == len(row["inner"]) == 64)
         check(row["packed"] > 0 and row["total"] == 61683 + 496256 + row["packed"])
@@ -94,4 +89,4 @@ def main(args):
         check(args.cache and args.control)
         return benchmark(w, args.cache.resolve(), args.control.resolve(), cal)
     return verify(w, cal, args.mode == "native", audit=audit, here=ROOT,
-                  model_for=lambda *_: SOURCE, adjust=adjust)
+                  model_for=lambda *_: SOURCE, compile_flags=lambda r: flags(r["mask"]))
