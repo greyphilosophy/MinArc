@@ -2,6 +2,7 @@
 set -eu
 cd -- "$(dirname -- "$0")/.."
 bash optimization/check_guild.sh
+python3 -m unittest optimization.test_guild_search
 lean -DwarningAsError=true proofs/X86General.lean
 lean -DwarningAsError=true proofs/WalshOffer.lean
 python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
@@ -191,6 +192,13 @@ python3 -m unittest research.shortest_x86.champions.test_universe
 python3 -m research.shortest_x86.champions.audit
 
 python3 -m unittest research.shortest_x86.derivative.test_search
+(
+  cd research/shortest_x86/rowbank/compact
+  lean -DwarningAsError=true -o "$build/Layout.olean" Layout.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
+)
+python3 -m unittest research.shortest_x86.rowbank.test_compact
+python3 research/shortest_x86/frontier_cli.py row-layout audit
 python3 -m unittest research.shortest_x86.rowbank.test_search
 python3 research/shortest_x86/frontier_cli.py rowbank audit
 python3 research/shortest_x86/frontier_cli.py derivative-mixer audit

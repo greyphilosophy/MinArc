@@ -156,46 +156,71 @@ def guild_flags(program):
 
 
 def guild_candidates(data, work):
-    """Nominate one normalized recipe per standalone terminal."""
+    """Retain the old nomination plus distributed and synthesized proposals."""
     from . import guild_codec as guild
+    from .guild_search import windows, rank
     from .optimizer import simplify_guild
 
     terminals = [('guildLz', 'lz', '-DLZ'), ('guildOrder0', '0', '-DMASK=0u'),
                  ('guildOrder1', '255', '-DMASK=255u')]
-    programs = dict.fromkeys(simplify_guild(p) for p in guild.PROGRAMS if p)
-    sample = data[:guild.WIDTH]
-    winners = {}
-    for program in programs:
-        transformed = guild.block(sample, program)
-        for name, mode, _ in terminals:
-            payload = tool(work, './encode', str(len(sample)), mode, '0', data=transformed)
-            score = (len(payload), len(program), program)
-            if name not in winners or score < winners[name]:
-                winners[name] = score
+    prior = list(dict.fromkeys(simplify_guild(p) for p in guild.PROGRAMS if p))
+    offsets = windows(len(data), guild.WIDTH)
+    samples = [data[i:i+guild.WIDTH] for i in offsets]
+    transformed = {p: [guild.block(x,p) for x in samples] for p in guild.menu() if p}
     for name, mode, flag in terminals:
-        sample_bytes, _, program = winners[name]
-        payload = tool(work, './encode', str(len(data)), mode, '0',
-                       data=guild.run(data, program))
-        flags = [flag, '-DDELTA=0', *guild_flags(program)]
-        yield name, payload, flags, dict(program=program, sample_payload=sample_bytes)
+        def price(x):
+            return len(tool(work, './encode', str(len(x)), mode, '0', data=x))
+        losses = {p:[8*price(x) for x in blocks] for p,blocks in transformed.items()}
+        scores = rank(losses, {p:len(p) for p in losses})
+        original = min(prior, key=lambda p:(losses[p][0],len(p),p))
+        for program in dict.fromkeys([original,*sorted(scores,key=scores.get)[:2]]):
+            payload = tool(work, './encode', str(len(data)), mode, '0',
+                           data=guild.run(data, program))
+            flags = [flag, '-DDELTA=0', *guild_flags(program)]
+            yield name, payload, flags, dict(program=program, sample_payload=losses[program][0]//8,
+                offsets=offsets, sample_bits=losses[program], score=scores[program])
 
 
 def numerical_candidates(data, work):
     from . import numerical as num
+    from .guild_search import windows
 
-    layout, weights, refined = num.nominate(data)
-    side = b''.join(struct.pack('<ii', *pair) for pair in weights)
-    for fold in (False, True):
-        errors, compact = num.residual(data, layout, weights, check_compact=True, fold=fold)
-        stream = side + errors
-        prefix = 'numericalFold' if fold else 'numerical'
-        for suffix, mode, flag in [('Lz', 'lz', '-DLZ'), ('Order0', '0', '-DMASK=0u'),
-                                   ('Order1', '255', '-DMASK=255u')]:
-            coded = tool(work, './encode', str(len(stream)), mode, '0', data=stream)
-            flags = [flag, '-DDELTA=0', *num.flags(layout, compact, fold)]
-            audit = dict(layout=vars(layout), refined=refined, coefficient_bytes_raw=len(side),
-                         compact=compact, folded=fold)
-            yield prefix + suffix, coded, flags, audit
+    models = {}
+    for i in windows(len(data), num.SAMPLE):
+        # SAMPLE is divisible by all word sizes, preserving byte alignment.
+        layout, weights, refined = num.nominate(data[i:i+num.SAMPLE])
+        models.setdefault((layout,weights), (i,refined))
+    for (layout,weights),(offset,refined) in models.items():
+        side = b''.join(struct.pack('<ii', *pair) for pair in weights)
+        for fold in (False, True):
+            errors, compact = num.residual(data, layout, weights, check_compact=True, fold=fold)
+            stream = side + errors
+            prefix = 'numericalFold' if fold else 'numerical'
+            for suffix, mode, flag in [('Lz', 'lz', '-DLZ'), ('Order0', '0', '-DMASK=0u'),
+                                       ('Order1', '255', '-DMASK=255u')]:
+                coded = tool(work, './encode', str(len(stream)), mode, '0', data=stream)
+                flags = [flag, '-DDELTA=0', *num.flags(layout, compact, fold)]
+                audit = dict(layout=vars(layout), refined=refined, coefficient_bytes_raw=len(side),
+                             compact=compact, folded=fold, fit_offset=offset)
+                yield prefix + suffix, coded, flags, audit
+
+
+def finalists(data, work, search):
+    """Stream provisional builds to disk. Keep the first smallest per route."""
+    offers, winners = {}, {}
+    for name, payload, flags, audit in search(data, work):
+        (work/'payload').write_bytes(payload)
+        tiny(work, len(data), flags)
+        image = work/'image'
+        size = image.stat().st_size
+        row = dict(bytes=size, reader=size-len(payload), payload=len(payload), **audit)
+        offers.setdefault(name, []).append(row)
+        if name not in winners or size < winners[name]['bytes']:
+            winners[name] = row
+            image.replace(work/name)
+    for name, winner in winners.items():
+        (work/name).replace(work/'image')
+        yield name, {k:v for k,v in winner.items() if k not in ('bytes','reader')}, offers[name]
 
 
 def statement(n, rows, index, structured=False, causal=False, guild=False):
@@ -204,8 +229,15 @@ def statement(n, rows, index, structured=False, causal=False, guild=False):
         base = 'causalRoutes' if causal else 'structuredRoutes' if structured else 'routes'
         check = 'checkNumerical MinArc.SFX.' + base
     entries = ', '.join(f'⟨.{r["name"]}, {r["reader"]}, {r["payload"]}⟩' for r in rows)
-    return (f'example : MinArc.SFX.{check} {n} [{entries}] {index} '
-            f'{rows[index]["bytes"]} = true := by decide')
+    claims = []
+    for row in rows:
+        if 'offers' in row:
+            totals = ', '.join(f"{o['reader']} + {o['payload']}" for o in row['offers'])
+            nbytes = row['bytes']
+            claims.append(f'example : {nbytes} ∈ ([{totals}] : List Nat) ∧ '
+                          f'([{totals}] : List Nat).all (fun x => decide ({nbytes} ≤ x)) = true := by decide')
+    return '\n'.join([*claims, (f'example : MinArc.SFX.{check} {n} [{entries}] {index} '
+            f'{rows[index]["bytes"]} = true := by decide')])
 
 
 def build(src, target, work, outcomes, verify=False, lean=False, regions=None, causal=False, *, prune=False):
@@ -264,10 +296,8 @@ def build(src, target, work, outcomes, verify=False, lean=False, regions=None, c
     if guild:
         profile += '-guild-numerical'
         for search in (guild_candidates, numerical_candidates):
-            for name, payload, flags, audit in search(data, work):
-                (work/'payload').write_bytes(payload)
-                tiny(work, len(data), flags)
-                trial(name, dict(payload=len(payload), **audit))
+            for name, costs, offers in finalists(data, work, search):
+                trial(name, dict(offers=offers, **costs))
     i = choose([r['bytes'] for r in rows])
     winner = rows[i]
     claim = statement(len(data), rows, i, regions is not None, causal, guild)

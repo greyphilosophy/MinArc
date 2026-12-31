@@ -25,16 +25,23 @@ when dependencies are missing. Output is always Linux x86-64.
 ## Automatic Guild search
 
 For 8,192 through 67,108,864 bytes, standard, structured and causal searches
-append three transform builds and then six numerical builds. Smaller and larger
+retain three transform finalists and six numerical finalists. Smaller and larger
 inputs retain the previous profile. The separate fixed `--portfolio` contest
 is unchanged. The archive command's `--guild` switch does not apply to SFX.
 
-For each of LZ, order zero and order one, score the distinct nonempty
-[normalized programs](GUILD.md) on the first 8 KiB. Minimize sample payload,
-then program length, then program string. This heuristic may miss better
-programs later in the file. Re-encode the entire input for each nominee,
-resetting transforms at every 8 KiB boundary and leaving the final fragment
-untransformed. The terminal encodes the resulting stream continuously.
+For each of LZ, order zero and order one, preserve the first-block nominee
+from the original [menu](GUILD.md) using payload, program length and lexical
+order. Add the two best distinct programs from the expanded menu with
+gather, history and pointwise compositions. Screen the first, middle and last
+complete aligned 8 KiB blocks, removing duplicate offsets. Score mean excess
+payload bits over the per-block minimum plus one bit per operation. Keep
+overlapping nominees only once. Re-encode the whole input, resetting at
+each block boundary and leaving the short tail untransformed.
+
+Each finalist records every full-image offer in its group. Lean checks the
+minimum over the offers and then over all finalists. The ordinary builder
+replays each finalist. An image that loses within its group has only a
+measured price. A bad finalist aborts the build.
 
 Compile each inverse into its own reader, combining consecutive gathers into
 one inverse index calculation per byte. `MinArc.Guild.Planes.inverseIndex` in
@@ -70,16 +77,16 @@ payload looked competitive, but its 18,891-byte image lost by 48 bytes.
 ## Numerical inference
 
 This is a standalone implementation of the Guild two-tap predictor.
-The encoder searches on the first 8192 bytes, then uses one fitted model
-continuously over the full input. It tests signed 8-, 16- and 32-bit words
+Fit separately on the same distributed blocks. Deduplicate identical
+layouts and coefficient sets and test each continuously over the full input. It tests signed 8-, 16- and 32-bit words
 and binary32 with both byte orders where applicable. For each alignment,
 a correlation screen nominates three row widths up to 128. Each column is
 predicted from its previous value and either the same column two rows back
 or an adjacent column in the preceding row. Least squares fits two signed
 Q28 coefficients per column. The encoder also tests the Blacksmith
 refinement that clears twelve low bits of each coefficient. A zlib estimate
-on the sample ranks layouts. This is a heuristic for selecting a single
-model, and zlib is not needed to run the resulting executable.
+on the sample ranks layouts. This selects one model per window. The standalone reader needs no zlib
+for this route.
 
 The first two rows use prediction zero. Errors are differences between
 word bit patterns modulo the word width. Compare ordinary errors with a
@@ -96,7 +103,7 @@ at zero for future predictions. The original words survive in the errors.
 The smaller floating-point reader is eligible only if binary64 evaluation
 followed by binary32 rounding agrees bit for bit with every reference
 prediction in the file, without negative zero or exceptional inputs.
-Contraction is disabled. The ordinary SFX build executes each candidate
+Contraction is disabled. The ordinary SFX build executes each finalist
 and compares its entire output with the source.
 
 [GuildPredictive.lean](GuildPredictive.lean) establishes modular recovery,

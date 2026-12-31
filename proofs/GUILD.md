@@ -72,6 +72,17 @@ identical byte map on both sides. It gives no permission to move a
 history-dependent predictor through a shuffle. An arbitrary shared suffix
 preserves equality. Repricing must include selector, tables and decoder cost.
 
+## Discovery extension
+
+[GuildDiscovery.lean](GuildDiscovery.lean) proves aligned endpoint coverage,
+nested price selection, composition through a shared suffix, Gray fusion,
+one-tap equivalence for invertible maps, causal state agreement, confidence
+scaling and cost updates. The models assume the indicated arithmetic and
+equal causal state. They do not verify C++ floating-point generation.
+The expanded archive search appends normalized combinations of gathers with
+deltas, XOR, Gray and fold. The tables below describe the original menu.
+The ordinary SFX search uses distributed nominations and full reader pricing.
+
 ## Findings from two local snapshots
 
 The snapshots end at seeds 4,525,976 and 4,533,601. Each contains 128 replay

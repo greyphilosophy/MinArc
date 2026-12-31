@@ -98,12 +98,20 @@ def decode(packet, expected):
     return run(data, program, True)
 
 
+def menu():
+    from .guild_search import synthesize
+    programs = dict.fromkeys(simplify_guild(p) for p in PROGRAMS)
+    # Preserve ablations which replace PROGRAMS with the literal-only menu.
+    if any(PROGRAMS):
+        programs.update(dict.fromkeys(synthesize(['2','22','4','222','8'], ['d','x','s','dd','g','gg'])))
+    return programs
+
+
 def choose(raw, incumbent):
     if len(raw) < WIDTH or len(incumbent) <= 2:
         return incumbent
     best = incumbent
-    programs = dict.fromkeys(simplify_guild(p) for p in PROGRAMS)
-    for program in programs:
+    for program in menu():
         packet = b'\x01' + bytes([len(program)]) + program.encode('ascii') + zlib.compress(run(raw, program))
         if len(packet) < len(best):
             best = packet
