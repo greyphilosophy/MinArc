@@ -88,3 +88,14 @@ class Raw(unittest.TestCase):
             opts=dict(max_bytes=2,fuel=8,trials=50,checkpoint=Path(d)/'layer')
             g.solve(b'\1',strict=True,**opts)
             with self.assertRaises(ValueError):g.solve(b'\1',strict=False,**opts)
+
+
+class UnaryALU(unittest.TestCase):
+    def test_unary_exhaustive(self):
+        from alu_search import MOV, STORE, RET, OPS, UNARY
+        for key in UNARY:
+            op = bytes.fromhex(key)
+            raw = b"".join(MOV[x]+op+STORE for x in range(256))+RET
+            expected = bytes(map(OPS[op],range(256)))
+            self.assertEqual(g.evaluate(raw,expected,769)[0], "yes")
+            self.assertEqual(g.evaluate(raw,expected,768)[0], "no")

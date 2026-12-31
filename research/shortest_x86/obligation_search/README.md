@@ -99,3 +99,49 @@ the concrete nonliteral witness for up to 64 bytes. Larger nonliteral
 upper bounds rely on replay alone. An open interval never certifies
 minimality. An empty open list in a checked report only applies to Produces.
 Other environments still require simulation and accounting proofs.
+
+## Expanded ALU profile
+
+    python3 -m optimization.x86 proof-search input.bin new-directory --grammar alu
+
+The default remains tiny. The opt-in WideALU.Produces semantics keep the
+same entry, store, LOOP, literal and RET contract. Blocks can interleave
+arbitrary stores with the following two-byte updates to AL.
+
+| Family | Encodings |
+| --- | --- |
+| MOV, ADD, SUB, XOR, AND, OR immediate | B0, 04, 2C, 34, 24, 0C followed by any byte |
+| INC, DEC, NEG, NOT | FE C0, FE C8, F6 D8, F6 D0 |
+| SHL, SHR, SAR, ROL, ROR by one | D0 E0, D0 E8, D0 F8, D0 C0, D0 C8 |
+
+This totals 1,545 update encodings. The formal state projects out flags
+because no supported operation reads them. Carry-dependent rotates,
+prefixes, other registers, general memory and unrestricted control flow
+remain outside this profile. The raw interpreter also handles these unary
+forms, but this certificate makes no claim about its larger search space.
+
+The optimizer learns the smallest union of functions y = c*x modulo 256
+for c in 0 through 4 covering (f(0),f(f(0))) across all update encodings.
+Lean checks the generated relation for every immediate and proves the
+short-program classification for arbitrary structured blocks. With distinct
+first outputs and at least three observations, a loop cheaper than eight
+bytes must have one store and one update, in either order. A zero-update
+loop cannot change its output. The inferred relation can therefore exclude
+all such short loops. A separate fuel bound charges every iteration.
+An open result retains the gap. No tiny-profile bound is transferred.
+
+Search tries both store phases, paid initialization and selected two-update
+compositions. For example, the 24-byte sequence starting at zero with
+x' = ROL8(x,1) XOR 129 has an eight-byte witness AA D0 C0 34 81 E2 F9 C3
+at 97 steps. The affine stride-three sequence from 0 through 57 costs
+six bytes at 61 steps using ADD AL,3. Older unit-step proofs do not apply.
+The same privacy and replay limits described above apply to this profile.
+
+Another automatically selected witness is a repeated output byte with two
+different successors. The proof factors an arbitrary one-store body at
+STOSB. The suffix and next prefix are functions of the stored AL, including
+when arithmetic is non-invertible. Therefore every occurrence with a successor
+must have the same successor. If the first two bytes differ, a conflict
+closes the entire loop branch, independently of the number of AL updates.
+This argument would require new hypotheses if other persistent state could
+affect AL. Do not apply it to the general raw interpreter.

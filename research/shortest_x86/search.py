@@ -28,7 +28,7 @@ def instructions(pc, starts, room):
         yield from MOV
 
 
-def replay(code, n, fuel):
+def replay(code, n, fuel, *, alu=None):
     """Return output only on exact-length RET within the step budget."""
     if code.startswith(COPY):
         return code[3:] if len(code)==n+3 and fuel>=n+2 else None
@@ -48,6 +48,9 @@ def replay(code, n, fuel):
         if op == 0xe2:
             if arg < 128 or pc+2+arg-256 not in starts:
                 return None
+        elif alu is not None:
+            if code[pc:pc+2] not in alu:
+                return None
         elif op != 0xb0 and not (op == 0xfe and arg in (192,200)):
             return None
         pc += 2
@@ -66,7 +69,9 @@ def replay(code, n, fuel):
         else:
             arg = code[pc+1]
             pc += 2
-            if op == 0xb0:
+            if alu is not None and op != 0xe2:
+                al = alu[code[pc-2:pc]](al)
+            elif op == 0xb0:
                 al = arg
             elif op == 0xfe:
                 al = (al + (1 if arg==192 else -1)) & 255
