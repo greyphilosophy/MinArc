@@ -16,15 +16,19 @@ def verify(w, corpus, native=False):
 def audit(report):
     groups = report["groups"]
     check(pack(groups["grad"]) == groups["word"] == 50283)
+    return audit_grid(report, PLANS, model_for, PIN, 571239, 0)
+
+
+def audit_grid(report, plans, model_for, pin, size, layout):
     rows = report["screen"]
-    for i, (row, plan) in enumerate(zip(rows, PLANS, strict=True)):
+    for i, (row, plan) in enumerate(zip(rows, plans, strict=True)):
         check(row["index"] == i and row["plan"] == list(plan))
         check(0 < row["bits"] < 1e8)
         check(row["sha"] == sha256(model_for(report, row).encode()).hexdigest())
     order = [0] + sorted(range(1, len(rows)), key=lambda i: rows[i]["bits"])
     check(order == report["order"] == [c["index"] for c in report["full"]])
-    control = report["full"][0]["images"][0]
-    check(control["sha"] == PIN and control["total"] == 571239)
+    control = report["full"][0]["images"][layout]
+    check(control["sha"] == pin and control["total"] == size)
     costs = []
     for case in report["full"]:
         check([r["transpose"] for r in case["images"]] == [False, True])
@@ -43,6 +47,10 @@ def audit(report):
 
 
 def certificate(report):
+    return ledger(report, audit, 571239)
+
+
+def ledger(report, audit, control):
     best, _ = audit(report)
     pairs = [(r["main"], r["packed"]) for c in report["full"] for r in c["images"]]
     return f"""import Learning
@@ -52,6 +60,6 @@ def measured : List (Nat × Nat) := {pairs}
 def price (p : Nat × Nat) := 1080 + 37781 + 4573 + 18249 + p.1 + p.2
 
 theorem minimum : measured.length = {len(pairs)} ∧
-    choose (measured.map price) 571239 = {best['total']} ∧
+    choose (measured.map price) {control} = {best['total']} ∧
     {best['total']} ∈ measured.map price := by native_decide
 """

@@ -1,0 +1,19 @@
+{
+  "image": "b28f2b71e5eac64f3e3f952445975c7f3a698871a1aac0ca5d826852c1fbb998",
+  "native": true,
+  "exact": false,
+  "length": 0,
+  "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cost": {
+    "wall": 9.367530266004906,
+    "parent": 0.023167442999999982,
+    "child_user": 8.08012,
+    "child_system": 1.135377
+  },
+  "status": -9,
+  "stderr": 0,
+  "wall": 9.345671998002217,
+  "user": 8.08012,
+  "system": 1.135377,
+  "peak_KiB": 548248
+}

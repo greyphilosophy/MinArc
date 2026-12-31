@@ -177,9 +177,13 @@ lean -DwarningAsError=true research/shortest_x86/positional/Joint.lean
 (
   cd research/shortest_x86/derivative
   lean -DwarningAsError=true -o "$build/Learning.olean" Learning.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true ../rowbank/Rows.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true ../rowbank/Ledger.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
 )
 python3 -m unittest research.shortest_x86.derivative.test_search
+python3 -m unittest research.shortest_x86.rowbank.test_search
+python3 research/shortest_x86/frontier_cli.py rowbank audit
 python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
 
 (
