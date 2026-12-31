@@ -1,5 +1,7 @@
 """Search learned word grammars in recognized resource forks."""
 from sequence_search import definitions as base, main as search
+
+
 def definitions(plan,start,size):
     cfg=base((1,3),start,size)
     if plan is None:
