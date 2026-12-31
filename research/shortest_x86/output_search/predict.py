@@ -19,6 +19,11 @@ MODELS = [
     (SHORT, 3, 1, 16, 24),
     (SHORT, 3, 1, 17, 25),
     (SHORT, 3, 1, 15, 25),
+    (SHORT, 3, 1, 14, 25),
+    (SHORT, 3, 1, 13, 25),
+    (SHORT, 3, 1, 12, 25),
+    (SHORT, 3, 1, 11, 25),
+    (SHORT, 3, 1, 10, 25),
 ]
 
 
@@ -74,10 +79,11 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         for tokenized in (False, True):
+            parse = clock()
             source = tokens(folder, target) if tokenized else target
             if tokenized:
                 report['parse_including_compile'] = elapsed(parse)
-            for i in range(len(MODELS)):
+            for i in range(8 if tokenized else len(MODELS)):
                 image, row = build(folder, target, source, i, tokenized)
                 rows.append(row)
                 if row['bytes'] < report.get('bytes', 1<<40):
@@ -87,7 +93,6 @@ def main():
                 report['peak_KiB_self_child'] = [resource.getrusage(j).ru_maxrss for j in (0,-1)]
                 (args.out/'prediction.json').write_text(json.dumps(report,indent=2)+'\n')
                 print(tokenized, i, len(image), row['total'], flush=True)
-            parse = clock()
 
 
 if __name__ == '__main__':
