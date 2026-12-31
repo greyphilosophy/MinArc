@@ -4,12 +4,23 @@
 .set COMPACT,0
 .endif
 .global _start
+.ifdef PREDICT
+.global emit,packet
+.endif
 .bss
 buffer: .skip SIZE
 .text
 _start:
+.ifdef PREDICT
+    call decode
+    ud2
+emit:
+    mov %rdi,%rsi
+.endif
     mov $buffer,%edi
+.ifndef PREDICT
     mov $stream,%esi
+.endif
 next:
     lodsb
     movzbl %al,%ecx
@@ -81,4 +92,5 @@ exit:
     mov $60,%eax
     syscall
 stream:
+packet:
     .incbin "packet"
