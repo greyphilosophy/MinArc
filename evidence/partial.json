@@ -1,0 +1,54 @@
+{
+  "raw": 513216,
+  "sha": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+  "rows": [
+    {
+      "mode": 98,
+      "width": 216,
+      "expanded": false,
+      "payload": 17120,
+      "total": 17225,
+      "sha": "2d0dc7b5f41ac895a534648a4d77e69ca63a3a722ba1819fdf9e2812fe04fde5",
+      "encode": [
+        84.012911,
+        82.795239
+      ],
+      "decode": [
+        75.098655,
+        74.612718
+      ]
+    },
+    {
+      "mode": 101,
+      "width": 216,
+      "expanded": false,
+      "payload": 16938,
+      "total": 17043,
+      "sha": "295d119fe3774fe949d7ed1322833d5db0003b25fbdaf448d26068d67427ec05",
+      "encode": [
+        103.852448,
+        102.488655
+      ],
+      "decode": [
+        80.578045,
+        80.194055
+      ]
+    }
+  ],
+  "workers": 2,
+  "prior": "evidence/votes.json",
+  "routes": "evidence/routes.json",
+  "minimum": 17043,
+  "reader": 125568,
+  "peak_kib": 66448,
+  "individual_totals": [
+    [
+      159.12175,
+      157.418156
+    ],
+    [
+      184.436302,
+      182.689033
+    ]
+  ]
+}

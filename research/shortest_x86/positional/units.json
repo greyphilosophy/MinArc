@@ -1,0 +1,7 @@
+{
+  "scale": "float projected[]={features[1]+(0.5f)*features[7],features[0]+(1.0f)*features[16],features[1]+(-0.5f)*features[2]};\nfor(int i=0;i<3;i++){float z=projected[i];features[17+i]=(i==0?(z>2?2:z< -2?-2:z):i==1?(__builtin_fabsf(z)*features[15]):(z/(1+__builtin_fabsf(z))))*.25f;}\n",
+  "fanout": "float projected[]={features[0]+(1.0f)*features[16],features[0]+(1.0f)*features[16],features[0]+(1.0f)*features[16]};\nfor(int i=0;i<3;i++){float z=projected[i];features[17+i]=(i==0?(z>2?2:z< -2?-2:z):i==1?(__builtin_fabsf(z)*features[15]):(z/(1+__builtin_fabsf(z))))*.25f;}\n",
+  "loop0": "float projected[]={features[1]+(0.5f)*features[7],features[7]+(-0.5f)*features[0],features[7]+(-1.0f)*features[9]};\nfor(int i=0;i<3;i++){float z=projected[i];features[17+i]=(z>2?2:z< -2?-2:z)*.25f;}\n",
+  "loop1": "float projected[]={features[0]+(1.0f)*features[16],features[16]+(0.5f)*features[0],features[0]+(-1.0f)*features[7]};\nfor(int i=0;i<3;i++){float z=projected[i];features[17+i]=(__builtin_fabsf(z)*features[15])*.25f;}\n",
+  "loop2": "float projected[]={features[1]+(-0.5f)*features[2],features[7]+(-0.5f)*features[0],features[1]+(-1.0f)*features[2]};\nfor(int i=0;i<3;i++){float z=projected[i];features[17+i]=(z/(1+__builtin_fabsf(z)))*.25f;}\n"
+}

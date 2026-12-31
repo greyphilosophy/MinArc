@@ -1,0 +1,84 @@
+{
+  "input_bytes": 3141622,
+  "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "rows": [
+    {
+      "name": "fast",
+      "total": 1022532,
+      "framing": 184,
+      "reader": 1603,
+      "encode_build": {
+        "wall_s": 3.694125,
+        "cpu_s": 1.482461,
+        "peak_process_KiB": 23740
+      },
+      "elf_sha256": "04485b9ec60fd43e42c258a891dcf1e5671af8a357531471e07e70acf3984770",
+      "schedule": 0,
+      "payload": 1020745,
+      "menu": {
+        "selected": "deflate",
+        "input_bytes": 3141622,
+        "deflate_payload": 1020745,
+        "literal_elf": 3141863,
+        "deflate_elf": 1022532,
+        "period_elf": null,
+        "output_bytes": 1022532
+      },
+      "decode": {
+        "wall_s": 0.124636,
+        "cpu_s": 0.055957,
+        "peak_process_KiB": 23740
+      }
+    },
+    {
+      "name": "byte",
+      "total": 1022498,
+      "framing": 184,
+      "reader": 1907,
+      "encode_build": {
+        "wall_s": 7.22211,
+        "cpu_s": 2.96077,
+        "peak_process_KiB": 23740
+      },
+      "elf_sha256": "42b3a25b1e2b4004cd63c27f8bb5009f826e73aa327587d5c004fe6f24ddc9cc",
+      "schedule": 388,
+      "payload": 1020019,
+      "orders_tried": 144,
+      "decode": {
+        "wall_s": 0.271415,
+        "cpu_s": 0.08532,
+        "peak_process_KiB": 24484
+      }
+    },
+    {
+      "name": "predictor",
+      "total": 1022077,
+      "framing": 184,
+      "reader": 1907,
+      "encode_build": {
+        "wall_s": 26.281467,
+        "cpu_s": 10.532767,
+        "peak_process_KiB": 24484
+      },
+      "elf_sha256": "012a19d20d1731ed1584626b4d088e368bbe89f87ebd0e6468c174d645c49ea7",
+      "schedule": 388,
+      "payload": 1019598,
+      "orders_tried": 336,
+      "decode": {
+        "wall_s": 0.324889,
+        "cpu_s": 0.123861,
+        "peak_process_KiB": 25124
+      }
+    }
+  ],
+  "minimum": 1022077,
+  "selected": "predictor",
+  "cost": {
+    "wall_s": 38.140325,
+    "cpu_s": 15.315605,
+    "peak_process_KiB": 25124
+  },
+  "zlib": "1.4",
+  "threads": 1,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0"
+}

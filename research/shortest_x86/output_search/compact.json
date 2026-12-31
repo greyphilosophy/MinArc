@@ -1,0 +1,259 @@
+{
+  "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "source": 3141622,
+  "start": 1991901,
+  "size": 246814,
+  "jobs": 4,
+  "tools": [
+    "gcc (Debian 14.2.0-19) 14.2.0",
+    "GNU assembler (GNU Binutils for Debian) 2.44",
+    "GNU ld (GNU Binutils for Debian) 2.44"
+  ],
+  "cases": [
+    {
+      "augment": false,
+      "compact": false,
+      "setup": {
+        "wall": 137.89022406600088,
+        "user": 69.525453,
+        "system": 3.689948
+      },
+      "rows": [
+        {
+          "name": "seq-reference",
+          "sha": "fd663d55a395690692a3fdad39e2277dfdb9548f861f54044172dfcdc8296511",
+          "bytes": 698904,
+          "packet": 695965,
+          "overhead": 2939,
+          "headers": 232,
+          "code": 2429,
+          "trailer": 278,
+          "bss": 74540160,
+          "native": {
+            "wall": 116.17647339299947,
+            "user": 73.80509199999999,
+            "system": 1.3409639999999996
+          },
+          "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "total": {
+            "wall": 119.13924904899977,
+            "user": 74.97621,
+            "system": 1.5198989999999997
+          }
+        }
+      ],
+      "packet_sha": "97eb29d908515708e43ae583bdcbeaad715e7c5021aab42e37b07fc2ca5d601f",
+      "trace_sha": "1fe5900aa0aa839986936311b62e29390d941c55eb073fac1cb83e5ffdbf29f5",
+      "predictions": 25132976,
+      "peak_KiB": [
+        74808,
+        73344
+      ],
+      "total": {
+        "wall": 257.34880901400174,
+        "user": 144.649561,
+        "system": 5.209898
+      }
+    },
+    {
+      "augment": false,
+      "compact": true,
+      "setup": {
+        "wall": 157.73166532100004,
+        "user": 84.091048,
+        "system": 3.394708
+      },
+      "rows": [
+        {
+          "name": "seq-shared",
+          "sha": "9131f3843a32ed6df98e880b480c167369c909a6f6a0a6e18e6001e42d67cc43",
+          "bytes": 698792,
+          "packet": 695965,
+          "overhead": 2827,
+          "headers": 232,
+          "code": 2314,
+          "trailer": 281,
+          "bss": 74540136,
+          "native": {
+            "wall": 108.20867863900094,
+            "user": 62.487064000000004,
+            "system": 0.604457
+          },
+          "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "total": {
+            "wall": 109.17819814900031,
+            "user": 63.015762000000024,
+            "system": 0.7274790000000002
+          }
+        },
+        {
+          "name": "seq-small",
+          "sha": "86dc2bf5c449408b16a6312bc470e7a511379bb26321b6d32a6958ae9faeb06f",
+          "bytes": 698477,
+          "packet": 695965,
+          "overhead": 2512,
+          "headers": 232,
+          "code": 2280,
+          "trailer": 0,
+          "bss": 74540136,
+          "native": {
+            "wall": 119.25754913000128,
+            "user": 79.31367299999997,
+            "system": 0.8879140000000003
+          },
+          "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "total": {
+            "wall": 120.73986212099953,
+            "user": 79.781342,
+            "system": 1.020103999999999
+          }
+        }
+      ],
+      "packet_sha": "97eb29d908515708e43ae583bdcbeaad715e7c5021aab42e37b07fc2ca5d601f",
+      "trace_sha": "1fe5900aa0aa839986936311b62e29390d941c55eb073fac1cb83e5ffdbf29f5",
+      "predictions": 25132976,
+      "peak_KiB": [
+        74708,
+        74708
+      ],
+      "total": {
+        "wall": 387.8188875140004,
+        "user": 226.973303,
+        "system": 5.142313
+      }
+    },
+    {
+      "augment": true,
+      "compact": false,
+      "setup": {
+        "wall": 125.70007729400095,
+        "user": 79.328138,
+        "system": 2.868863
+      },
+      "rows": [
+        {
+          "name": "aug-reference",
+          "sha": "6b5c22128f3ec086edd66187c2dcb214981fb4cde18aec9c085b98410c3b4319",
+          "bytes": 699168,
+          "packet": 695682,
+          "overhead": 3486,
+          "headers": 232,
+          "code": 2971,
+          "trailer": 283,
+          "bss": 76974272,
+          "native": {
+            "wall": 136.71421832299893,
+            "user": 84.268054,
+            "system": 2.130602
+          },
+          "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "total": {
+            "wall": 138.45221152200065,
+            "user": 84.829642,
+            "system": 2.2270410000000003
+          }
+        }
+      ],
+      "packet_sha": "1b40156e32d4fc71103147b66502bbfd4e96250fccaaeca8f40bd7e56a79b949",
+      "trace_sha": "bd4d24fd42820457bd3c9088f943d2c6fd64ef225a31bd367b51fbeadc874f90",
+      "predictions": 25132976,
+      "peak_KiB": [
+        74680,
+        75520
+      ],
+      "total": {
+        "wall": 264.694052584,
+        "user": 164.318015,
+        "system": 5.095925
+      }
+    },
+    {
+      "augment": true,
+      "compact": true,
+      "setup": {
+        "wall": 137.53124874599962,
+        "user": 83.600734,
+        "system": 5.697527
+      },
+      "rows": [
+        {
+          "name": "aug-shared",
+          "sha": "6a1a214de3a455bf970e4361e01b537ea21f492f8a243a9fe1a586f74467e822",
+          "bytes": 698784,
+          "packet": 695682,
+          "overhead": 3102,
+          "headers": 232,
+          "code": 2592,
+          "trailer": 278,
+          "bss": 76974224,
+          "native": {
+            "wall": 74.65519629899973,
+            "user": 62.01609999999998,
+            "system": 1.234858000000001
+          },
+          "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "total": {
+            "wall": 76.50863865000065,
+            "user": 63.04774599999999,
+            "system": 1.8161399999999999
+          }
+        },
+        {
+          "name": "aug-small",
+          "sha": "a88a8eee43522dd679fef91a38a56a55a7f8a07bf30d65900a6b21a16fc591e9",
+          "bytes": 698472,
+          "packet": 695682,
+          "overhead": 2790,
+          "headers": 232,
+          "code": 2558,
+          "trailer": 0,
+          "bss": 76974224,
+          "native": {
+            "wall": 190.74908648600103,
+            "user": 80.22298200000003,
+            "system": 0.7187760000000001
+          },
+          "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "total": {
+            "wall": 191.68769955099924,
+            "user": 80.56076900000002,
+            "system": 0.7986689999999994
+          }
+        }
+      ],
+      "packet_sha": "1b40156e32d4fc71103147b66502bbfd4e96250fccaaeca8f40bd7e56a79b949",
+      "trace_sha": "bd4d24fd42820457bd3c9088f943d2c6fd64ef225a31bd367b51fbeadc874f90",
+      "predictions": 25132976,
+      "peak_KiB": [
+        74836,
+        75648
+      ],
+      "total": {
+        "wall": 406.0541093920001,
+        "user": 227.36156,
+        "system": 8.312409
+      }
+    }
+  ],
+  "winner": "a88a8eee43522dd679fef91a38a56a55a7f8a07bf30d65900a6b21a16fc591e9",
+  "bytes": 698472,
+  "peak_KiB": [
+    121844,
+    121844
+  ],
+  "total": {
+    "wall": 409.39718705700034,
+    "user": 763.5336930000001,
+    "system": 25.375472
+  },
+  "optimality": {
+    "status": "incumbent",
+    "universe": "standalone-linux-x86_64-stdout-v1",
+    "target_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "image_sha256": "a88a8eee43522dd679fef91a38a56a55a7f8a07bf30d65900a6b21a16fc591e9",
+    "measured_count": 6,
+    "upper_bound_bytes": 698472,
+    "lower_bound_bytes": null,
+    "optimality_gap_bytes": null
+  }
+}

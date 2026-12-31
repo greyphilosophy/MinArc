@@ -1,0 +1,445 @@
+{
+  "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "seed": 17,
+  "steps": [
+    {
+      "proposal": [
+        128,
+        192,
+        0
+      ],
+      "accepted": true,
+      "delta": 0
+    },
+    {
+      "proposal": [
+        128,
+        224,
+        0
+      ],
+      "accepted": true,
+      "delta": 11704
+    },
+    {
+      "proposal": [
+        128,
+        208,
+        0
+      ],
+      "accepted": true,
+      "delta": -8984
+    },
+    {
+      "proposal": [
+        144,
+        208,
+        0
+      ],
+      "accepted": true,
+      "delta": 2856
+    },
+    {
+      "proposal": [
+        144,
+        240,
+        0
+      ],
+      "accepted": false,
+      "delta": 40568
+    },
+    {
+      "proposal": [
+        112,
+        208,
+        0
+      ],
+      "accepted": true,
+      "delta": -4344
+    },
+    {
+      "proposal": [
+        112,
+        208,
+        1
+      ],
+      "accepted": true,
+      "delta": -270176
+    },
+    {
+      "proposal": [
+        96,
+        208,
+        1
+      ],
+      "accepted": true,
+      "delta": -704
+    },
+    {
+      "proposal": [
+        96,
+        224,
+        1
+      ],
+      "accepted": false,
+      "delta": 7712
+    },
+    {
+      "proposal": [
+        96,
+        224,
+        1
+      ],
+      "accepted": true,
+      "delta": 7712
+    },
+    {
+      "proposal": [
+        112,
+        224,
+        1
+      ],
+      "accepted": true,
+      "delta": 776
+    },
+    {
+      "proposal": [
+        112,
+        240,
+        1
+      ],
+      "accepted": false,
+      "delta": 26232
+    },
+    {
+      "proposal": [
+        112,
+        224,
+        0
+      ],
+      "accepted": false,
+      "delta": 271712
+    },
+    {
+      "proposal": [
+        96,
+        224,
+        1
+      ],
+      "accepted": true,
+      "delta": -776
+    },
+    {
+      "proposal": [
+        96,
+        192,
+        1
+      ],
+      "accepted": true,
+      "delta": -11504
+    },
+    {
+      "proposal": [
+        96,
+        224,
+        1
+      ],
+      "accepted": false,
+      "delta": 11504
+    }
+  ],
+  "bytes": 1473840,
+  "winner": "387292186debc794d96f066a63074808670c6d7666f4a09537c4816294f870fd",
+  "rows": [
+    {
+      "state": [
+        128,
+        192,
+        0
+      ],
+      "bytes": 1747280,
+      "packet": 1742777,
+      "counts": [
+        95252,
+        7738,
+        321164
+      ],
+      "overhead": 4503,
+      "sha": "64b74038c1eb3fdee509fadf9e38fd61debbcb6a3fe119a95c2e944e641b2947",
+      "native": {
+        "wall": 0.1179968540018308,
+        "user": 0.03851400000000105,
+        "system": 0.0602870000000002
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        128,
+        224,
+        0
+      ],
+      "bytes": 1758984,
+      "packet": 1754485,
+      "counts": [
+        96015,
+        8077,
+        323117
+      ],
+      "overhead": 4499,
+      "sha": "c1778af0963d0d61822fddd3ea68386fc5a9bdfd57458a0515a8f805c7dc28be",
+      "native": {
+        "wall": 0.11061397199955536,
+        "user": 0.028003,
+        "system": 0.05175599999999969
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        128,
+        208,
+        0
+      ],
+      "bytes": 1750000,
+      "packet": 1745502,
+      "counts": [
+        95728,
+        7789,
+        321399
+      ],
+      "overhead": 4498,
+      "sha": "ea9dde84d7a1f51e551ebf8bcf585d9eb0be1f987025f369b2c1d27620fb9373",
+      "native": {
+        "wall": 0.17958442200324498,
+        "user": 0.026004999999997835,
+        "system": 0.06780900000000001
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        144,
+        208,
+        0
+      ],
+      "bytes": 1752856,
+      "packet": 1748351,
+      "counts": [
+        95495,
+        8652,
+        321626
+      ],
+      "overhead": 4505,
+      "sha": "62b66a9080e10fc47c63d05ea681b49993d9c4de09d536689d4b20c88c7c4abf",
+      "native": {
+        "wall": 0.14439029400091385,
+        "user": 0.036293000000000575,
+        "system": 0.07328200000000074
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        144,
+        240,
+        0
+      ],
+      "bytes": 1793424,
+      "packet": 1788925,
+      "counts": [
+        96543,
+        9384,
+        330224
+      ],
+      "overhead": 4499,
+      "sha": "9a1e5d2b537ea9f4d84ea9fd684bee623bf25c377ffc0776766e3bbaa73e3d7b",
+      "native": {
+        "wall": 0.11596775500220247,
+        "user": 0.020534000000001384,
+        "system": 0.04812799999999928
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        112,
+        208,
+        0
+      ],
+      "bytes": 1748512,
+      "packet": 1744009,
+      "counts": [
+        95748,
+        7321,
+        321395
+      ],
+      "overhead": 4503,
+      "sha": "cd1d8ce50f8c7805e03df4cad4438384d803c8526d4ca76437ef11017c83f255",
+      "native": {
+        "wall": 0.2696191880022525,
+        "user": 0.0444259999999943,
+        "system": 0.10476099999999988
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        112,
+        208,
+        1
+      ],
+      "bytes": 1478336,
+      "packet": 1473831,
+      "counts": [
+        74428,
+        6359,
+        364974
+      ],
+      "overhead": 4505,
+      "sha": "118324ed9b62369823a86e6dbdcd5fda6011fccc7653eb5840c75f5820383071",
+      "native": {
+        "wall": 0.04844684500130825,
+        "user": 0.0031640000000052737,
+        "system": 0.04019199999999934
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        96,
+        208,
+        1
+      ],
+      "bytes": 1477632,
+      "packet": 1473128,
+      "counts": [
+        74496,
+        6156,
+        364904
+      ],
+      "overhead": 4504,
+      "sha": "c08b5de8a0dca6c2b31b03c28270658d0cbfcb8e08bd2a7e357bf0983947c27e",
+      "native": {
+        "wall": 0.029179664998082444,
+        "user": 0.013387999999991962,
+        "system": 0.008290999999999826
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        96,
+        224,
+        1
+      ],
+      "bytes": 1485344,
+      "packet": 1480841,
+      "counts": [
+        74692,
+        6539,
+        366835
+      ],
+      "overhead": 4503,
+      "sha": "fc21e7a27819b2be82faf6edd8fa80be688e0afdec434d3f3da2f37f40e8f357",
+      "native": {
+        "wall": 0.13346380699658766,
+        "user": 0.028925000000000978,
+        "system": 0.05228599999999961
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        112,
+        224,
+        1
+      ],
+      "bytes": 1486120,
+      "packet": 1481610,
+      "counts": [
+        74613,
+        6727,
+        366967
+      ],
+      "overhead": 4510,
+      "sha": "4773f894e1555148d15bae7a0abb41f1c39b1fa111ecf8f6ea39d2e7a50fe033",
+      "native": {
+        "wall": 0.03455212900007609,
+        "user": 0.009781000000003814,
+        "system": 0.017109000000000485
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        112,
+        240,
+        1
+      ],
+      "bytes": 1512352,
+      "packet": 1507849,
+      "counts": [
+        74811,
+        7444,
+        374647
+      ],
+      "overhead": 4503,
+      "sha": "c49bde1210d94a1bc8322411bbbda2b1fa5b950470c500c87f01e13920784d09",
+      "native": {
+        "wall": 0.06242538499645889,
+        "user": 0.033268999999997106,
+        "system": 0.02379499999999979
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        112,
+        224,
+        0
+      ],
+      "bytes": 1757832,
+      "packet": 1753336,
+      "counts": [
+        96066,
+        7699,
+        323140
+      ],
+      "overhead": 4496,
+      "sha": "7fc917b21074df0fbf0d91b6c10c1fe1194ac27939057c727199b33c366032fc",
+      "native": {
+        "wall": 0.05942564999713795,
+        "user": 0.019458999999997673,
+        "system": 0.040097999999998635
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    {
+      "state": [
+        96,
+        192,
+        1
+      ],
+      "bytes": 1473840,
+      "packet": 1469330,
+      "counts": [
+        74339,
+        5601,
+        364378
+      ],
+      "overhead": 4510,
+      "sha": "387292186debc794d96f066a63074808670c6d7666f4a09537c4816294f870fd",
+      "native": {
+        "wall": 0.026030157001514453,
+        "user": 0.012143999999999266,
+        "system": 0.014165999999999457
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    }
+  ],
+  "total": {
+    "wall": 61.92029483100487,
+    "user": 52.534946,
+    "system": 8.699358000000002
+  }
+}

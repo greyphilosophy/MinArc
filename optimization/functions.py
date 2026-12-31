@@ -150,6 +150,22 @@ def schedule(pages, fits, threshold):
         programs=[dict(code=w.hex(), calls=ids.count(i+1)) for i,w in enumerate(defs)])
 
 
+def fold_chain(code):
+    """Return the canonical repeated-XOR reduction of a MAB1 chain."""
+    require(len(code) % 5 == 0, "expected five-byte function instructions")
+    # Each rewrite removes one instruction. Recheck the newly
+    # exposed pair, including pairs inside longer compositions.
+    stack = []
+    for i in range(0, len(code), 5):
+        stack.append(code[i:i+5])
+        while len(stack) >= 2 and stack[-1] == stack[-2]:
+            tag, lag, slope, bias = struct.unpack("<BHBB", stack[-1])
+            if tag != 1 or slope != 1 or bias or not 0 < lag <= 256:
+                break
+            stack[-2:] = [struct.pack("<BHBB", 1, 2*lag, 1, 0)]
+    return b"".join(stack)
+
+
 def fold_xor(wire, summary):
     """Cancel the middle history term without recoding any payload bytes."""
     book = bytearray()
@@ -157,17 +173,7 @@ def fold_xor(wire, summary):
     composed = 0
     for item in summary["programs"]:
         code = bytes.fromhex(item["code"])
-        # Each rewrite removes one instruction. Recheck the newly
-        # exposed pair, including pairs inside longer compositions.
-        stack = []
-        for i in range(0, len(code), 5):
-            stack.append(code[i:i+5])
-            while len(stack) >= 2 and stack[-1] == stack[-2]:
-                tag, lag, slope, bias = struct.unpack("<BHBB", stack[-1])
-                if tag != 1 or slope != 1 or bias or not 0 < lag <= 256:
-                    break
-                stack[-2:] = [struct.pack("<BHBB", 1, 2*lag, 1, 0)]
-        code = b"".join(stack)
+        code = fold_chain(code)
         book.append(len(code)//5)
         book.extend(code)
         programs.append(dict(code=code.hex(), calls=item["calls"]))

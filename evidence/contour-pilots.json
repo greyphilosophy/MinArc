@@ -1,0 +1,253 @@
+[
+  {
+    "stage": "adaptation",
+    "build_cpu": 33.634,
+    "build_wall": 59.354,
+    "encodes": [
+      {
+        "local_id": "shp-120",
+        "framed": 17075,
+        "cpu": 63.3136,
+        "rss_kib": 66788
+      },
+      {
+        "local_id": "shp-121",
+        "framed": 17093,
+        "cpu": 60.5232,
+        "rss_kib": 66804
+      },
+      {
+        "local_id": "shp-122",
+        "framed": 17097,
+        "cpu": 60.6153,
+        "rss_kib": 66912
+      },
+      {
+        "local_id": "shp-123",
+        "framed": 17119,
+        "cpu": 57.8579,
+        "rss_kib": 66856
+      },
+      {
+        "local_id": "shp-124",
+        "framed": 17222,
+        "cpu": 69.8597,
+        "rss_kib": 66720
+      },
+      {
+        "local_id": "shp-125",
+        "framed": 17054,
+        "cpu": 64.0169,
+        "rss_kib": 66636
+      },
+      {
+        "local_id": "shp-126",
+        "framed": 17045,
+        "cpu": 70.4015,
+        "rss_kib": 66728
+      },
+      {
+        "local_id": "shp-127",
+        "framed": 17066,
+        "cpu": 70.4182,
+        "rss_kib": 66976
+      }
+    ]
+  },
+  {
+    "stage": "contours",
+    "build_cpu": 36.845,
+    "build_wall": 105.283,
+    "encodes": [
+      {
+        "local_id": "shb-120",
+        "framed": 16991,
+        "cpu": 75.2189,
+        "rss_kib": 73448
+      },
+      {
+        "local_id": "shb-121",
+        "framed": 17025,
+        "cpu": 73.2072,
+        "rss_kib": 73280
+      },
+      {
+        "local_id": "shb-123",
+        "framed": 17041,
+        "cpu": 70.7244,
+        "rss_kib": 73468
+      },
+      {
+        "local_id": "shb-127",
+        "framed": 17020,
+        "cpu": 74.154,
+        "rss_kib": 73588
+      },
+      {
+        "local_id": "shb-134",
+        "framed": 16951,
+        "cpu": 80.5859,
+        "rss_kib": 73204
+      },
+      {
+        "local_id": "shb-150",
+        "framed": 16907,
+        "cpu": 86.104,
+        "rss_kib": 73288
+      }
+    ]
+  },
+  {
+    "stage": "network and direction",
+    "build_cpu": 35.384,
+    "build_wall": 64.151,
+    "encodes": [
+      {
+        "local_id": "shc-120",
+        "framed": 17268,
+        "cpu": 53.1698,
+        "rss_kib": 69384
+      },
+      {
+        "local_id": "shc-121",
+        "framed": 17057,
+        "cpu": 56.1174,
+        "rss_kib": 69696
+      },
+      {
+        "local_id": "shc-122",
+        "framed": 17134,
+        "cpu": 80.1746,
+        "rss_kib": 69936
+      },
+      {
+        "local_id": "shc-123",
+        "framed": 17236,
+        "cpu": 65.0319,
+        "rss_kib": 69288
+      },
+      {
+        "local_id": "shc-125",
+        "framed": 16874,
+        "cpu": 67.5565,
+        "rss_kib": 69580
+      },
+      {
+        "local_id": "shc-127",
+        "framed": 17042,
+        "cpu": 71.3745,
+        "rss_kib": 69200
+      }
+    ]
+  },
+  {
+    "stage": "trajectories",
+    "build_cpu": 36.877,
+    "build_wall": 71.646,
+    "encodes": [
+      {
+        "local_id": "shd-121",
+        "framed": 16905,
+        "cpu": 80.9532,
+        "rss_kib": 77280
+      },
+      {
+        "local_id": "shd-122",
+        "framed": 16915,
+        "cpu": 69.8449,
+        "rss_kib": 76944
+      },
+      {
+        "local_id": "shd-124",
+        "framed": 16913,
+        "cpu": 76.6212,
+        "rss_kib": 77200
+      },
+      {
+        "local_id": "shd-136",
+        "framed": 16972,
+        "cpu": 76.1268,
+        "rss_kib": 77100
+      },
+      {
+        "local_id": "shd-152",
+        "framed": 16733,
+        "cpu": 82.4288,
+        "rss_kib": 77048
+      },
+      {
+        "local_id": "shd-153",
+        "framed": 16732,
+        "cpu": 78.5288,
+        "rss_kib": 77280
+      },
+      {
+        "local_id": "shd-154",
+        "framed": 16739,
+        "cpu": 81.2472,
+        "rss_kib": 77180
+      },
+      {
+        "local_id": "shd-168",
+        "framed": 16797,
+        "cpu": 81.5528,
+        "rss_kib": 77156
+      }
+    ]
+  },
+  {
+    "stage": "joint",
+    "build_cpu": 33.051,
+    "build_wall": 59.989,
+    "encodes": [
+      {
+        "local_id": "she-120",
+        "framed": 16752,
+        "cpu": 80.8244,
+        "rss_kib": 80328
+      },
+      {
+        "local_id": "she-122",
+        "framed": 16763,
+        "cpu": 84.8232,
+        "rss_kib": 79968
+      },
+      {
+        "local_id": "she-123",
+        "framed": 16760,
+        "cpu": 75.3859,
+        "rss_kib": 80236
+      },
+      {
+        "local_id": "she-130",
+        "framed": 16780,
+        "cpu": 82.878,
+        "rss_kib": 80064
+      },
+      {
+        "local_id": "she-152",
+        "framed": 16604,
+        "cpu": 84.0594,
+        "rss_kib": 80248
+      },
+      {
+        "local_id": "she-154",
+        "framed": 16612,
+        "cpu": 86.9794,
+        "rss_kib": 80368
+      },
+      {
+        "local_id": "she-155",
+        "framed": 16610,
+        "cpu": 78.0871,
+        "rss_kib": 80404
+      },
+      {
+        "local_id": "she-186",
+        "framed": 16874,
+        "cpu": 65.0035,
+        "rss_kib": 80076
+      }
+    ]
+  }
+]

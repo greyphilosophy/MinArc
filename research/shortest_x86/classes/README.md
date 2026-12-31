@@ -56,3 +56,5 @@ Search and loader checks cost 320.580 CPU seconds (28.378 parent, 239.881 child 
 [Intermediate search and full byte ledger](INTERMEDIATE.md) extends exact framed grouping to different compressed streams that decode to the same file-tagged events. The earlier 248-image measurement remains reproducible with the original commands. The native verifier now accepts the pinned champions and the intermediate 571,347-byte teacher build.
 
 See [early branch pruning](PRUNING.md) for the 80-image comparison and reproduction commands.
+
+[Predictor and transform pruning](BRANCHES.md) extends the bounded search to 21 predictor plans and two picture transforms.

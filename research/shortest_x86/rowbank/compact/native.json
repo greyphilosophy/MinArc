@@ -1,0 +1,13 @@
+{
+  "native": true,
+  "image": "b72f0debdc9f0bc20663ec1f4bcf84f86acd1150bd43b0e8e642735c2de6f401",
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "status": 0,
+  "stderr": 0,
+  "length": 3141622,
+  "exact": true,
+  "user": 786.286586,
+  "system": 5.898474,
+  "peak_KiB": 758808,
+  "wall": 795.0327997950008
+}

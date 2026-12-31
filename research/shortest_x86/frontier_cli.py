@@ -40,6 +40,45 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    port=subs.add_parser('forum-port',help='cross three forum features on the followers reader')
+    port.add_argument('paths',type=Path,nargs=4,metavar='PATH')
+    experts = subs.add_parser('causal-experts', help='price online Calgary expert graphs and layouts')
+    experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
+    for arg in ('directory', 'corpus', 'control', 'cache'):
+        experts.add_argument(arg, type=Path, nargs='?')
+    calibration=subs.add_parser('calibration',help='compare stratified, uncertainty and packed reader screens')
+    calibration.add_argument('mode', choices=('audit','prescreen','screen','bench'))
+    calibration.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    calibration.add_argument('--cache',type=Path,help='reuse pinned forecast and levels from a previous run')
+    recurrence=subs.add_parser('recurrence',help='synthesize periodic residual filters and mixer routes')
+    recurrence.add_argument('mode',choices=('audit','bench'))
+    recurrence.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
+    vocab.add_argument('mode',choices=('audit','bench','build','native'))
+    vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    sil=subs.add_parser('sil',help='test five causal extensions to followers.large')
+    sil.add_argument('mode',choices=('audit','bench','build','native'))
+    sil.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    followers=subs.add_parser('followers',help='benchmark neural retrieval and word prediction')
+    followers.add_argument('mode',choices=('audit','obligations','bench','build','native','joint'))
+    followers.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    suffix=subs.add_parser('suffix',help='reprice overlapping PPM suffixes on the PR 121 decoder')
+    suffix.add_argument('mode',choices=('audit','bench','build','native'))
+    suffix.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    guild=subs.add_parser('guild',help='synthesize and price Guild forecasts in the Calgary mixer')
+    guild.add_argument('mode',choices=('audit','bench','native'))
+    guild.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    tempering=subs.add_parser('tempering',help='audit or reproduce the Calgary annealing search')
+    tempering.add_argument('mode',choices=('audit','bench','native','build'))
+    tempering.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    factor=subs.add_parser('factor99',help='price shared calculations on the PR 99 reader')
+    factor.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    plan_share=subs.add_parser('sharing',help='saturate Plan 26 sharing rewrites')
+    plan_share.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    architecture=subs.add_parser('architecture',help='synthesize and price Calgary predictive graphs')
+    architecture.add_argument('--seven',action='store_true',help='search compact seven-bank residuals')
+    architecture.add_argument('paths',type=Path,nargs='*',metavar='PATH',
+                              help='CONTROL CALGARY CACHE NEW_DIRECTORY (omit to audit)')
     check=subs.add_parser('check')
     check.add_argument('stage',type=int)
     check.add_argument('--receipt',type=Path)
@@ -78,12 +117,48 @@ def main():
     modes=structures.add_mutually_exclusive_group()
     modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
     modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
+    state=subs.add_parser('shtuka',help='screen equivalent states and price three mask readers')
+    state.add_argument('--audit',action='store_true')
+    state.add_argument('inputs',type=Path,nargs='?')
+    state.add_argument('directory',type=Path,nargs='?')
+    branches=subs.add_parser('branches',help='prune Calgary predictor and transform choices')
+    gain=subs.add_parser('gain',help='screen residual features and price Calgary branches')
+    gain.add_argument('--audit',action='store_true')
+    for arg in ['cache','calgary','image','directory']:
+        gain.add_argument(arg,type=Path,nargs='?')
+    mode=branches.add_mutually_exclusive_group()
+    mode.add_argument('--audit',action='store_true')
+    mode.add_argument('--compare',action='store_true',help='also replay the full grid')
+    for arg in ['inputs','calgary','directory']:
+        branches.add_argument(arg,type=Path,nargs='?')
     ir=subs.add_parser('intermediate',help='compare complete Calgary paths through decoded events')
     ir.add_argument('--prune',action='store_true',help='bound equivalent loader branches before emission')
     ir.add_argument('--compare',action='store_true',help='also rebuild all 80 images with --prune')
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    layout=subs.add_parser('row-layout',help='minimize the packed seven-bank decoder')
+    layout.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        layout.add_argument(arg,type=Path,nargs='?')
+    rowbank=subs.add_parser('rowbank',help='search seven shared rows on projected inputs')
+    rowbank.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        rowbank.add_argument(arg,type=Path,nargs='?')
+    derivative=subs.add_parser('derivative-mixer', help='price causal two-layer mixer designs')
+    derivative.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        derivative.add_argument(arg,type=Path,nargs='?')
+    joint=subs.add_parser('joint-hidden',help='cross shared projections and positional bases')
+    for arg in ('directory','seed','cache','calgary'):
+        joint.add_argument(arg,type=Path)
+    sharing=subs.add_parser('shared-corrections', help='discover grouped second-stage updates')
+    sharing.add_argument('mode',choices=['joint','joint-audit','audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        sharing.add_argument(arg,type=Path,nargs='?')
+    pos=subs.add_parser("positional",help="discover Calgary mask bases and verify cached traces")
+    for arg in ("control","cache","directory"):
+        pos.add_argument(arg,type=Path)
     rank=subs.add_parser('context-rank',help='optimize 32 Calgary masks and replay the ELF')
     rank.add_argument('calgary',type=Path)
     rank.add_argument('control',type=Path)
@@ -101,10 +176,134 @@ def main():
     weighted.add_argument('control',type=Path)
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
+    db=subs.add_parser("double-base",help="price sparse integer forecast corrections")
+    db.add_argument("paths",type=Path,nargs=3,metavar="PATH")
+    db.add_argument("--fallback",type=Path,help="also offer the pinned 569579-byte standalone image")
+    db.add_argument("--free",action="store_true",help="omit the second-term penalty during fitting")
     args=parser.parse_args()
     if args.command=='weighted-joint':
         from synthesis.runner import run
         print(json.dumps(run(args),indent=2))
+        return
+    if args.command=="double-base":
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.double_base import run, MENU, FREE
+        run(*(p.resolve() for p in args.paths),menu=FREE if args.free else MENU,fallback=args.fallback)
+        return
+    if args.command=='forum-port':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.forum_port.portfolio import run
+        run(*(p.resolve() for p in args.paths))
+        return
+    if args.command=='calibration':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.recurrence.calibration import audit, experiment
+        if args.mode=='audit' and not args.paths and not args.cache:
+            print(json.dumps(audit.verify()))
+        elif args.mode=='prescreen' and len(args.paths)==3:
+            print(json.dumps(experiment.prescreen(*(p.resolve() for p in args.paths),cache=args.cache)))
+        elif args.mode in ('screen','bench') and len(args.paths)==4:
+            print(json.dumps(experiment.run(*(p.resolve() for p in args.paths),
+                                            bench=args.mode=='bench',cache=args.cache)))
+        else:
+            calibration.error('audit takes no paths, prescreen needs NEW_DIRECTORY INCUMBENT SIGNALS, screen and bench also need CALGARY')
+        return
+    if args.command=='recurrence':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.recurrence import audit, runner
+        if args.mode=='audit' and not args.paths:
+            print(json.dumps(audit.verify()))
+        elif args.mode=='bench' and len(args.paths)==4:
+            print(json.dumps(runner.run(*(p.resolve() for p in args.paths))))
+        else:
+            recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
+        return
+    if args.command in ('suffix','followers','vocabulary','sil'):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        if args.command=='vocabulary':
+            from research.shortest_x86.vocabulary import audit, runner
+        elif args.command=='sil':
+            from research.shortest_x86.sil import audit, runner
+        elif args.command=='followers':
+            from research.shortest_x86.followers import audit, runner
+            if args.mode=='obligations' and not args.paths:
+                from research.shortest_x86.followers import obligations
+                result = obligations.run()
+                print(json.dumps(result))
+                obligations.require_closed(result)
+                return
+        else:
+            from research.shortest_x86.suffix import audit, runner
+        if args.mode=='audit' and not args.paths:
+            print(json.dumps(dict(winner=audit.verify(),cpu=runner.ledger())))
+        elif args.mode!='audit' and len(args.paths)==4:
+            print(json.dumps(runner.run(*(p.resolve() for p in args.paths),mode=args.mode)))
+        else:
+            parser.error('audit takes no paths, other modes need NEW_DIRECTORY SEED CALGARY SIGNALS')
+        return
+    if args.command=='guild':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.guild import search, feedback, check
+        from research.shortest_x86.champions.native import verify_pinned
+        if args.mode=='audit' and not args.paths:
+            print(json.dumps(check.verify()))
+            return
+        if args.mode=='audit' or len(args.paths)!=4:
+            guild.error('audit takes no paths, otherwise supply NEW_DIRECTORY SEED CALGARY SIGNALS')
+        args4=[p.resolve() for p in args.paths]
+        w,_,cal,_=args4
+        search.run(*args4)
+        winner=feedback.extend(*args4)
+        rows,_=check.validate(*(json.loads((w/name).read_text()) for name in ('report.json','feedback.json')))
+        (w/'Minimum.lean').write_text(check.certificate(rows))
+        if args.mode=='native':
+            pinned=check.verify()['winner']
+            search.r.check(winner['sha']==pinned['sha'])
+            verify_pinned(w/'winner.run',cal,w/'native.json',pinned['total'],pinned['sha'])
+        print(json.dumps(winner))
+        return
+    if args.command=='tempering':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.tempering import audit, bench, replay
+        paths=[p.resolve() for p in args.paths]
+        if args.mode=='audit' and not paths:
+            print(json.dumps(audit.verify()))
+        elif args.mode=='bench' and len(paths)==4:
+            print(json.dumps(bench.run(*paths)))
+        elif args.mode in ('build','native') and len(paths)==3:
+            replay.rebuild(*paths, execute=args.mode=='native')
+        else:
+            tempering.error('audit takes no paths, build/native need NEW_DIRECTORY SEED CALGARY, bench also needs CACHE')
+        return
+    if args.command=='row-layout':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.rowbank.compact import main as layout_main
+        return layout_main(args)
+    if args.command == 'causal-experts':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.sharing import experts as ex
+        if args.mode == 'bench':
+            inputs = (args.directory, args.corpus, args.control, args.cache)
+            if not all(inputs):
+                experts.error('provide NEW_DIRECTORY CALGARY CONTROL CACHE')
+            ex.bench(*(p.resolve() for p in inputs))
+        elif args.mode in ('native', 'cached'):
+            if not args.directory or not args.corpus:
+                experts.error('provide DIRECTORY CALGARY')
+            ex.replay(args.directory, args.corpus, args.mode == 'native')
+        else:
+            report = json.loads((ex.HERE / 'experts.json').read_text())
+            ex.check(ex.certificate(report) == (ex.HERE / 'ExpertLedger.lean').read_text())
+            print(ex.audit(report))
         return
     if args.command=='weighted-masks':
         from synth.search import benchmark
@@ -117,9 +316,73 @@ def main():
         print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
                          else optimizer.check(),indent=2))
         return
+    if args.command=='joint-hidden':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from shortest_x86.positional.joint import bench as joint_search
+        return joint_search(*(getattr(args,k).resolve() for k in ('directory','seed','cache','calgary')))
+    if args.command in ('shared-corrections','derivative-mixer','rowbank'):
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        if args.command=='rowbank':
+            from research.shortest_x86.rowbank import search as run, verify
+            sharing=rowbank
+        elif args.command=='derivative-mixer':
+            from research.shortest_x86.derivative import search as run, verify
+            sharing=derivative
+        else:
+            from research.shortest_x86.sharing import run, verify
+        if args.mode in ('joint','joint-audit'):
+            from research.shortest_x86.sharing import joint
+            if args.mode=='joint-audit':
+                return print(joint.published())
+            if not all([args.directory,args.corpus,args.control,args.cache]):
+                sharing.error('provide DIRECTORY CALGARY CONTROL CACHE')
+            return print(joint.bench(*(p.resolve() for p in
+                         [args.directory,args.cache,args.control,args.corpus])))
+        if args.mode=='audit':
+            data=json.loads((run.HERE/'report.json').read_text())
+            run.check(verify.certificate(data)==(run.HERE/'Ledger.lean').read_text())
+            print(verify.audit(data)[0])
+            return
+        if not args.directory or not args.corpus:
+            sharing.error('provide DIRECTORY CALGARY')
+        if args.mode=='bench':
+            if not args.cache or not args.control:
+                sharing.error('provide NEW_DIRECTORY CALGARY CONTROL CACHE')
+            return run.benchmark(args.directory.resolve(),args.cache.resolve(),
+                                 args.control.resolve(),args.corpus.resolve())
+        return verify.verify(args.directory.resolve(),args.corpus.resolve(),args.mode=='native')
+    if args.command=="positional":
+        from positional.bench import bench as positional_bench
+        return positional_bench(args.control,args.cache,args.directory)
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)
+    if args.command=='shtuka':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import shtuka
+        if (args.audit and args.inputs) or (not args.audit and not args.directory):
+            state.error('expected --audit or INPUTS NEW_DIRECTORY')
+        print(shtuka.run(args))
+        return
+    if args.command=='gain':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import gain_search
+        if not args.audit and not args.directory:
+            gain.error('expected --audit or CACHE CALGARY IMAGE DIRECTORY')
+        print(json.dumps(gain_search.run(args),indent=2))
+        return
+    if args.command=='branches':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import branch_search
+        if (args.audit and args.inputs) or (not args.audit and not args.directory):
+            branches.error('expected --audit or INPUTS CALGARY NEW_DIRECTORY')
+        print(json.dumps(branch_search.run(args)))
+        return
     if args.command=='intermediate':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
@@ -167,6 +430,36 @@ def main():
         replay(args.directory,args.calgary)
         from dequant.summary import summarize
         print(json.dumps(summarize(args.directory),indent=2))
+        return
+    if args.command=='factor99':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.sharing import factor as engine
+        if len(args.paths) not in (0,3):
+            factor.error('supply CONTROL CALGARY NEW_DIRECTORY or no arguments')
+        print(json.dumps(engine.benchmark(*args.paths) if args.paths else engine.published()))
+        return
+    if args.command=='sharing':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'architecture'))
+        import sharing as engine
+        if len(args.paths) not in (0,4):
+            plan_share.error('supply CONTROL CALGARY CACHE NEW_DIRECTORY or no arguments')
+        print(json.dumps(engine.benchmark(*args.paths) if args.paths else engine.audit()))
+        return
+    if args.command=='architecture':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'architecture'))
+        from audit import check_published
+        from runner import benchmark
+        if len(args.paths) not in (0,4):
+            architecture.error('supply CONTROL CALGARY CACHE NEW_DIRECTORY or no arguments')
+        if args.seven:
+            import seven
+            print(json.dumps(seven.benchmark(*args.paths) if args.paths else seven.published(),indent=2))
+            return
+        print(json.dumps(benchmark(args.paths[3],*args.paths[:3]) if args.paths
+                         else check_published(),indent=2))
         return
     import frontier as f
     if args.stage<1 or not hasattr(f,f'grid{args.stage}'):

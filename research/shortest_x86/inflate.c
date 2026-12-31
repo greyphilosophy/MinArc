@@ -21,7 +21,11 @@ static void send(const byte *p, size n) {
     }
 }
 
-#ifdef PERIOD
+#ifdef PRIMITIVE
+#include "applicability/primitive.h"
+#elif defined(DERIVED)
+#include "applicability/derived.h"
+#elif defined(PERIOD)
 static __attribute__((used)) void repeat(void) {
     size n;
     __builtin_memcpy(&n,packet,8);
@@ -133,11 +137,63 @@ static unsigned expand(Stream *s, unsigned i, unsigned group) {
     return ((group+i%group)<<extra)+take(s,extra);
 }
 
+#ifdef APPLICABLE
+static void restore(byte *out,const byte *src,size n,const byte *plan) {
+    for (size i=0;i<n;i++) out[i]=src[i];
+    for (unsigned j=2;j;--j) {
+        unsigned lag=plan[j-1];
+        if (lag) for (size i=lag;i<n;i++) out[i]+=out[i-lag];
+    }
+    send(out,n);
+}
+#endif
+
+#ifdef GROUPED
+static void ungroup(const byte *src, size n, const byte *plan) {
+    byte out[65536];
+    unsigned seen=0;
+    size width=n/16;
+    for (unsigned i=0;i<16;++i) {
+        unsigned j=(plan[i/2] >> ((i&1)?0:4)) & 15;
+        require(!(seen & (1u<<j)));
+        seen |= 1u<<j;
+        for (size k=0;k<width;k++) out[j*width+k]=src[i*width+k];
+    }
+    for (size k=16*width;k<n;k++) out[k]=src[k];
+    send(out,n);
+}
+#endif
+
 static __attribute__((used)) void inflate(void) {
     Stream s = {packet+8,0,0,0};
     __builtin_memcpy(&s.remaining,packet,8);
+#ifdef GROUPED
+    unsigned count;
+    require(s.remaining>=4);
+    __builtin_memcpy(&count,s.p,4);
+    const byte *plans=s.p+4;
+    size header=4+8ul*count;
+    require(s.remaining>=header);
+    s.p+=header;
+    s.remaining-=header;
+#elif defined(APPLICABLE)
+    // Keep the DEFLATE dictionary intact. Restore a private output copy.
+    unsigned count;
+    require(s.remaining>=4);
+    __builtin_memcpy(&count,s.p,4);
+    const byte *plans=s.p+4;
+    size header=4+2ul*count;
+    require(s.remaining>=header);
+    s.p+=header;
+    s.remaining-=header;
+    byte restored[32768];
+#endif
     Tree lit,dist;
+#ifdef GROUPED
+    byte window[65536];
+#else
     byte window[32768];
+#endif
     size pos=0;
     unsigned last;
     do {
@@ -167,14 +223,38 @@ static __attribute__((used)) void inflate(void) {
                 --stored;
             }
             while (length--) {
-                if (distance) value=window[(pos-distance)&32767];
-                window[pos++ & 32767]=value;
+                if (distance) value=window[(pos-distance)&(sizeof window-1)];
+                window[pos++ & (sizeof window-1)]=value;
+#ifdef GROUPED
+                if (!(pos&65535)) {
+                    require(count);
+                    ungroup(window,65536,plans);
+                    plans+=8;
+                    --count;
+                }
+#elif defined(APPLICABLE)
+                if (!(pos&32767)) {
+                    require(count);
+                    restore(restored,window,32768,plans);
+                    plans+=2;
+                    --count;
+                }
+#else
                 if (!(pos&32767)) send(window,32768);
+#endif
             }
         }
     } while (!last);
     require(!s.remaining);
+#ifdef GROUPED
+    require(count==!!(pos&65535));
+    if (count) ungroup(window,pos&65535,plans);
+#elif defined(APPLICABLE)
+    require(count==!!(pos&32767));
+    if (count) restore(restored,window,pos&32767,plans);
+#else
     send(window,pos&32767);
+#endif
     finish(0);
 }
 __asm__(".globl start\nstart: call inflate\n");

@@ -1,0 +1,47 @@
+{
+  "elf": "15183dcab0d77feb8cec43ce00fadae4ad1cb9433c587fbfd558e4312ec6d89c",
+  "size": 571248,
+  "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "bytes": 0,
+  "exit": -9,
+  "stderr": 0,
+  "clean": true,
+  "files": {
+    "bib": false,
+    "book1": false,
+    "book2": false,
+    "geo": false,
+    "news": false,
+    "obj1": false,
+    "obj2": false,
+    "paper1": false,
+    "paper2": false,
+    "pic": false,
+    "progc": false,
+    "progl": false,
+    "progp": false,
+    "trans": false
+  },
+  "exact": false,
+  "user": 11.547329,
+  "system": 10.92719,
+  "max_process_KiB": 424728,
+  "wall": 50.25001128099393,
+  "monitor_cpu": 1.499069637,
+  "initial": [
+    0,
+    1446352,
+    82
+  ],
+  "lowest": [
+    8.08,
+    1160820,
+    82
+  ],
+  "final": [
+    50.19,
+    1501156,
+    84
+  ],
+  "samples": 26
+}
