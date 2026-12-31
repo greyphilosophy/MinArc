@@ -72,8 +72,11 @@ static Offer choose(const Bytes &raw,U width){
                 best.consider(0,calibration::discoveryMode,n,t.packet());
 #ifndef FIT_CAPTURE
             if(fit){
-                calibration::gradient::optimize(events,[&](Bytes packet){
+                auto seed=calibration::gradient::optimize(events,[&](Bytes packet){
                     best.consider(0,calibration::gradient::mode,n,move(packet));
+                });
+                calibration::geometry::optimize(events,seed,[&](U mode,Bytes packet){
+                    best.consider(0,mode,n,move(packet));
                 });
                 optimizeStreams(best,events);
             }
@@ -119,10 +122,15 @@ static void encode(const Bytes &src){
 
 static Bytes getGroup(istream &in,U n,U w){
     U route=in.get(),mode=in.get(),length=rd(in),size=rd(in);
-    require(in && route<=7 && mode<=image::lastMode && size && size<=n);
+    require(in && route<=7 && (mode<=image::lastMode || mode==calibration::geometry::mode) && size && size<=n);
     require(length && length<=2*n && (route==7 || length>=n));
     if(route!=4 && route!=5 && route!=7)require(length==n);
     Bytes buf(size);require(bool(in.read((char*)buf.data(),size)));
+    static_assert(image::lastMode<calibration::geometry::mode);
+    if(mode==calibration::geometry::mode){
+        require(!route && !w);
+        return calibration::restore(move(buf),n,mode);
+    }
     // Mode 17 uses the existing span width to distinguish raster and ordinary groups.
     static_assert(image::patchMode==calibration::gradient::mode);
     if(mode>image::patchMode || (mode==image::patchMode && w)){
