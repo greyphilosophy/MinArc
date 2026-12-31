@@ -1,0 +1,106 @@
+{
+  "rows": [
+    {
+      "sha": "9c94370c9bdcd003667f5449d831d3a6e66e9500881199559b2674773b180dec",
+      "inner": "80abd28c8b29b8f5272f3b55506d1da22312b0169777e98c05c4f5e411702c58",
+      "total": 571716,
+      "loader": 1102,
+      "packed": 13217,
+      "main": 496713,
+      "side": 4628,
+      "geo": 37781,
+      "pic": 18275,
+      "cost": {
+        "wall_s": 10.499816,
+        "cpu_s": 8.489397,
+        "peak_process_KiB": 73440
+      },
+      "mask": 1,
+      "stage": {
+        "wall_s": 27.406912,
+        "cpu_s": 23.786226,
+        "peak_process_KiB": 73440
+      }
+    },
+    {
+      "sha": "64e26a64882b68831ae91d369d78bc197b424ba00b5404d2ba988741064aa016",
+      "inner": "d4d3e3a22adc9bb4d0e420ba7589e93996e8c42ccd4dcd22f04397ae08879e4a",
+      "total": 571697,
+      "loader": 1102,
+      "packed": 13188,
+      "main": 496723,
+      "side": 4628,
+      "geo": 37781,
+      "pic": 18275,
+      "cost": {
+        "wall_s": 10.333541,
+        "cpu_s": 6.904485,
+        "peak_process_KiB": 73440
+      },
+      "mask": 2,
+      "stage": {
+        "wall_s": 36.887323,
+        "cpu_s": 24.150342,
+        "peak_process_KiB": 73440
+      }
+    },
+    {
+      "sha": "866e84a4b668e508654df527315f17bdad72209833cdd3e65da2baa91fc4ab9c",
+      "inner": "59050eb7082577f6bedc8d8755c64f83a0b6226ee98c75903e70d3391096c5a4",
+      "total": 571733,
+      "loader": 1102,
+      "packed": 13268,
+      "main": 496679,
+      "side": 4628,
+      "geo": 37781,
+      "pic": 18275,
+      "cost": {
+        "wall_s": 9.249162,
+        "cpu_s": 8.041475,
+        "peak_process_KiB": 73472
+      },
+      "mask": 3,
+      "stage": {
+        "wall_s": 27.4526,
+        "cpu_s": 21.654509,
+        "peak_process_KiB": 73472
+      }
+    }
+  ],
+  "winner": {
+    "sha": "fc138ee18ab8029e550e33daad0ed94e3516fafa86c00f16be6dc6e098017eaa",
+    "inner": "4a6cbca5373fb847474f5f7a698e89f5cc10c49a307cf2f6318ee9dc63126430",
+    "total": 571670,
+    "loader": 1102,
+    "packed": 13127,
+    "main": 496757,
+    "side": 4628,
+    "geo": 37781,
+    "pic": 18275,
+    "cost": {
+      "wall_s": 9.590895,
+      "cpu_s": 5.133335,
+      "peak_process_KiB": 40360
+    },
+    "variant": 3,
+    "stage": {
+      "wall_s": 31.178355,
+      "cpu_s": 14.739083,
+      "peak_process_KiB": 40360
+    }
+  },
+  "run": {
+    "wall_s": 91.766991,
+    "cpu_s": 69.611342,
+    "peak_process_KiB": 73472
+  },
+  "cached": {
+    "stage": {
+      "wall_s": 320.589398,
+      "cpu_s": 276.239487,
+      "peak_process_KiB": 142180
+    },
+    "size": 3141622,
+    "sha": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+  }
+}

@@ -210,6 +210,10 @@ def prove(report):
     old = f.receipt(10)['winner']
     if report['size'] != old['output_bytes'] or report['output'] != old['output_sha256']:
         raise ValueError('replay receipt')
+    return prove_menu(report, start)
+
+
+def prove_menu(report, start):
     terms = ','.join(f"cost {row['digits']} {row['packed']}" for row in report['rows'])
     n = report['total']
     text = (HERE/'Boot.lean').read_text()+f"""
@@ -237,7 +241,7 @@ def finalize(w, report):
     print(report['total'], report['cpu_s'])
 
 
-def benchmark(w, reference, corpus):
+def benchmark(w, reference, corpus, cache=None, pin=None):
     w.mkdir()
     inner, prep = recover(w/'ref', reference)
     report = screen(w/'screen', inner)
@@ -249,6 +253,25 @@ def benchmark(w, reference, corpus):
         r.s.write(w/'candidate.run', reference.read_bytes())
         print('retained previous image')
         return
+    if cache is not None:
+        import carry
+        start = r.clock()
+        target = dict(r.cases(corpus))['calgary-solid']
+        row = report['rows'][report['selected']-1]
+        evidence = carry.native(cache, image, inner, row, pin)
+        cert = evidence['certificate']
+        if (cert['binding']['target'] == r.digest(target) and
+                carry.choose(573498, [(len(image), cert['action'])]) == 1):
+            verify_path(report)
+            report['proof'] = prove_menu(report, r.clock())
+            report['carried'] = evidence
+            report['verification'] = r.elapsed(start)
+            report['cpu_s'] = round(sum(report[k]['cpu_s'] for k in
+                ('prepare', 'timing', 'build', 'verification')), 6)
+            r.s.write(w/'candidate.run', image)
+            (w/'carried.json').write_text(json.dumps(report, separators=(',', ':'))+'\n')
+            print('carried round 10 evidence, no new replay', report['total'], report['cpu_s'])
+            return
     replay(w, image, corpus, report)
     finalize(w, report)
 
@@ -257,8 +280,12 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', nargs=3, type=Path, metavar=('NEW_DIR','REFERENCE','CALGARY'))
+    parser.add_argument('--carry', type=Path, help='use the receipt cache for an unchanged inner ELF')
+    parser.add_argument('--pin', help='trusted digest of a previous transformation receipt')
     args = parser.parse_args()
+    if (args.pin and not args.carry) or (args.carry and not args.run):
+        parser.error('--pin requires --carry and --carry requires --run')
     if args.run:
-        benchmark(*(p.resolve() for p in args.run))
+        benchmark(*(p.resolve() for p in args.run), cache=args.carry, pin=args.pin)
     else:
         print(prove(json.loads((HERE/'boot.json').read_text())))
