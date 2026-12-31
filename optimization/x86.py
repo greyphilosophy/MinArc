@@ -29,6 +29,9 @@ if __name__=='__main__':
     if args and args[0]=="universe-mass":
         from research.shortest_x86.recipe_proof.mass import main
         raise SystemExit(main(args[1:]))
+    if args and args[0]=='generate-predictor':
+        from research.shortest_x86.generator.search import main
+        raise SystemExit(main(args[1:]))
     if args and args[0]=='futures':
         from research.shortest_x86.futures.profile import main
         raise SystemExit(main(args[1:]))
@@ -70,5 +73,5 @@ if __name__=='__main__':
     else:
         driver=root/'unified.py'
         if args and args[0] in ('-h','--help'):
-            print('Additional search commands:',', '.join([*tools,*discover,'primitive','derived','applicability','recurrence','calibration','quant','neural-routes','universe-mass','guild','successors','forum-port','shtuka','futures']),flush=True)
+            print('Additional search commands:',', '.join([*tools,*discover,'primitive','derived','applicability','recurrence','calibration','quant','neural-routes','universe-mass','guild','successors','forum-port','shtuka','futures','generate-predictor']),flush=True)
     raise SystemExit(subprocess.call([sys.executable,driver,*args]))
