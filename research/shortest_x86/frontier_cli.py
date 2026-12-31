@@ -86,7 +86,28 @@ def main():
     rank.add_argument('calgary',type=Path)
     rank.add_argument('control',type=Path)
     rank.add_argument('directory',type=Path,help='fresh result directory')
+    nn=subs.add_parser('neural',help='fit and price quantized Calgary residuals')
+    for name in ('directory','cache','events','calgary','inner','digits'):
+        nn.add_argument(name,type=Path)
+    proj=subs.add_parser('projections',help='screen sparse hidden units and compare linked Calgary programs')
+    for name in ('directory','cache','seed','inner'):
+        proj.add_argument(name,type=Path)
     args=parser.parse_args()
+    if args.command=='projections':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from shortest_x86.projections.bench import bench as search_hidden
+        search_hidden(*(getattr(args,n).resolve() for n in ('directory','cache','seed','inner')))
+        print((args.directory/'result.json').read_text())
+        return
+    if args.command=='neural':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from shortest_x86.neural.bench import bench as neural_bench
+        neural_bench(*(getattr(args,n).resolve() for n in
+                       ('directory','cache','events','calgary','inner','digits')))
+        print((args.directory/'result.json').read_text())
+        return
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)

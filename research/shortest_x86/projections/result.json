@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "total": 571329,
+      "sha": "2d8e551b26c751d7d4a3db4f09178a7f1c1ac0ab0aaf2b474a7eb0f0e53148e4",
+      "inner": "bb401fc0512fd5e8737e8108a1edce4c87772617a9387cc04a224320c9e2c4bc",
+      "main": 496410,
+      "packed": 13208,
+      "plan": [],
+      "trace": "fa168df3329aa00afa18c006b8a45cf99bb41a546704ddff8ffc6d87dbacb55f",
+      "stage": {
+        "wall": 23.284488,
+        "user": 16.450905,
+        "system": 5.371407,
+        "cpu": 21.822312,
+        "max_process_KiB": 88524
+      }
+    },
+    {
+      "total": 571346,
+      "sha": "763ad31def3cca7ef355e5d219d086d0f44e32090735fef39819eb347e392833",
+      "inner": "b46154b522c228728a1fdc28f2fd6ee83321a384a2781eb7ab742eb9a87f9234",
+      "main": 496404,
+      "packed": 13231,
+      "plan": [
+        [
+          1,
+          7,
+          1,
+          0
+        ]
+      ],
+      "trace": "e64e8552b26640bd05fa02b93d7b537d8188c41457af8d9d569dcf17eb536efd",
+      "stage": {
+        "wall": 105.858607,
+        "user": 76.813753,
+        "system": 13.619546,
+        "cpu": 90.433299,
+        "max_process_KiB": 88952
+      }
+    },
+    {
+      "total": 571320,
+      "sha": "3c884a51b8c2975df7ae4877b38f8524ca3b1f0bfc3652eac42f5a650d7ee393",
+      "inner": "fb47b7cdea8c6fef2672c3fa62a8cf274dbc7f84dde1888dd713c4ee2f0bb5f7",
+      "main": 496391,
+      "packed": 13218,
+      "plan": [
+        [
+          0,
+          16,
+          2,
+          1
+        ]
+      ],
+      "trace": "5691f24a82653a94aed08f32110d08b763e798400e24ebabadfe36e44d82a18d",
+      "stage": {
+        "wall": 56.994133,
+        "user": 47.92228,
+        "system": 8.460622,
+        "cpu": 56.382902,
+        "max_process_KiB": 89064
+      }
+    },
+    {
+      "total": 571332,
+      "sha": "291ff6bf635e01a2addba31380628f0dbb8356d5f90cbae4c6ce14b17ceb34ec",
+      "inner": "30959125fc16ccabab0c005b97c0d1505840b6306821c8e46d43f320da0e33ea",
+      "main": 496405,
+      "packed": 13216,
+      "plan": [
+        [
+          1,
+          2,
+          -1,
+          2
+        ]
+      ],
+      "trace": "efdc255d7d728100709235bfc34bea5715f5ac3081b1657ca662016379591507",
+      "stage": {
+        "wall": 74.495328,
+        "user": 57.056273,
+        "system": 11.138501,
+        "cpu": 68.194774,
+        "max_process_KiB": 89064
+      }
+    },
+    {
+      "total": 571333,
+      "sha": "3d0a4567e2abae273a88297fbe6990623bbf4c755a33770ce858a1a543121c3e",
+      "inner": "53089099a3c142b84ba2c7be3fa6b2d020f7727b55c191fb04e9050078f7ca86",
+      "main": 496381,
+      "packed": 13241,
+      "plan": [
+        [
+          1,
+          7,
+          1,
+          0
+        ],
+        [
+          0,
+          16,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          -1,
+          2
+        ]
+      ],
+      "trace": "0676a8c2c2054c1c9d9212ee4b8cfd47118aef6abacd9a17ea05a9e7f2e810d4",
+      "stage": {
+        "wall": 81.493827,
+        "user": 58.8294,
+        "system": 11.045431,
+        "cpu": 69.874831,
+        "max_process_KiB": 89064
+      }
+    }
+  ],
+  "setup": {
+    "wall": 79.272311,
+    "user": 53.996483,
+    "system": 17.819895,
+    "cpu": 71.816378,
+    "max_process_KiB": 84736
+  },
+  "winner": 2,
+  "search": {
+    "wall": 421.510412,
+    "user": 311.091181,
+    "system": 67.538623,
+    "cpu": 378.629804,
+    "max_process_KiB": 89064
+  },
+  "cached": {
+    "sha": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "size": 3141622,
+    "timing": {
+      "wall": 106.464685,
+      "user": 79.457669,
+      "system": 15.054163,
+      "cpu": 94.511832,
+      "max_process_KiB": 228664
+    }
+  },
+  "total": {
+    "wall": 528.023324,
+    "user": 390.549774,
+    "system": 82.640108,
+    "cpu": 473.189882,
+    "max_process_KiB": 228664
+  }
+}

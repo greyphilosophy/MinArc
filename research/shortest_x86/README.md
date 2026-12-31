@@ -1,5 +1,9 @@
 # Shortest x86 program
 
+See the [hidden projection search](projections/README.md) for the 571,320-byte Calgary build and five-program certificate.
+
+See the [quantized residual experiment](neural/README.md) for the four-build Calgary comparison against the 571,341-byte control.
+
 See the [recursive Calgary context search](recursive_contexts/README.md) for the 63-build certificate and 572,801-byte standalone replay.
 
 See [predictor discovery and raw x86 search](DISCOVERY_ENGINE.md) for the round 18 optimizer, machine contracts and measured limits.
