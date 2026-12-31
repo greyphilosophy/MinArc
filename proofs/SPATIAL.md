@@ -377,3 +377,148 @@ accounted for 155.84 CPU seconds. The winning offer alone took 46.41 CPU
 seconds to encode and 50.04 to replay. Host load varied, so these times
 describe this run and are unsuitable for comparing CPU speed across builds.
 The final Lean check used 10.14 CPU seconds. CI and host setup are excluded.
+
+## Five pixel predictor experiments
+
+The control is SPB1 mode 49. Use `--spatial` to include all six new offers
+in General. The original twelve offers remain available, ordered before
+the additions so ties preserve the incumbent. Modes 65, 66, 68, 72, 80
+and 95 use the existing mode byte. Subtract 64 to get a five-bit mask.
+All six use mode 49 for scan direction, symbol matching and neural
+settings. The decoder rejects other new values. Older readers cannot
+decode new offers. No input signature, expected stride, dimensions, file
+name or training file is used to select the models.
+
+| Mode | Change from 49 |
+| --- | --- |
+| 65 | Eight secondary probability maps interpolate logit corrections from two adjacent knots per context. |
+| 66 | Four hashed neighbourhoods supply persistent matches. Each track stops on a mismatch, blank shortcut or row boundary. |
+| 68 | Choose nonlocal horizontal and vertical lags from decaying ink autocorrelation peaks. Predict from the lag and its three preceding pixels. |
+| 72 | Twelve context tables each provide a lifetime frequency and the deviation of a fast moving average from it. |
+| 80 | Four tables predict from prior classification mistakes and nearby decoded pixels. |
+| 95 | Enable all five. The last calibration map uses recent mistakes instead of neighbourhood ink. |
+
+Only the sample history advances on blank shortcuts, with active matches
+cleared. For nonblank pixels the mixer learns from its own uncalibrated
+error and secondary maps learn from the final coded probability.
+A first pilot with coarsely rounded feedback enlarged the combined
+packet. Keeping extra fractional bits in the maps and separating the
+updates improved it. No map contents or model weights are transmitted.
+The ideas are motivated by [PAQ8PX v218](https://github.com/hxim/paq8px/tree/v218/src).
+This is an independent implementation.
+
+### Scope and reproduction
+
+From the repository root after `bash core/build.sh`:
+
+```sh
+lean -DwarningAsError=true proofs/Spatial.lean
+python3 -m unittest test_spatial test_archive_dispatch
+g++ -std=c++17 -Icore -O1 -fopenmp -fsanitize=address,undefined -fno-sanitize-recover=all research/check_experts.cpp -o /tmp/check-experts
+ASAN_OPTIONS=detect_leaks=0 /tmp/check-experts
+python3 research/bench_experts.py /path/to/pic /tmp/new-experiment
+PYTHONPATH=research python3 -c 'from check_symbols import controls; import json; print(json.dumps(controls((49,65,66,68,72,80,95)),indent=2))'
+```
+
+[Lean](Spatial.lean) checks bounded logit interpolation and knot indices,
+match causality and reset, periodic lag access and decay, the slow/fast
+count invariants, error-history indexing, selectors and finite minimum.
+The proof uses measured arithmetic lengths. Native equivalence is checked
+by independent public decoder replay and direct comparison. There is no
+claim of optimality over all possible predictors or all 31 nonempty masks.
+
+[Measurements](../evidence/experts.json) use GCC 14.2.0, C++17, -O3,
+-fopenmp, -s and zlib. The benchmark uses three processes to run isolated
+single-threaded offers on one 8 MiB General chunk. It replays every
+candidate including losers. Timings are [elapsed, CPU] seconds including
+child processes. Peak KiB is the maximum per-process resident set and
+excludes simultaneous memory in other workers. The General CLI also runs
+the unrelated incumbent portfolio and only replays strict improvements.
+The costs reported here cover the spatial competition plus literal.
+Concurrent load varied. Times are measurements of this run, not a speed
+ranking. The installed encoder/reader grew from 96,896 to 113,280 bytes
+and the Python source grew by 24 bytes. Shared runtime and library
+dependencies remain necessary. No software distribution costs are
+included in the per-file archive comparison.
+
+The same pic served for development and measurement. Thirteen exploratory
+encodes with native CPU optimization used 648.84 CPU seconds. Pilot
+builds used 83.59 CPU seconds and the final helper build used 28.62.
+Initial pilot packet sizes (mode order above, before outer framing) were
+23738, 17329, 17370, 17298, 17471 and 23312. Revised calibration, error
+and combined trials gave 17307, 17355 and 17201. Four combined update
+rates gave 17474, 17178, 17156 and 17158. These trials are outside the
+certificate. The sanitizer state test took 5.33 CPU seconds to compile
+and 0.79 to run with leak checking disabled.
+
+### Individual and joint results on Calgary pic
+
+| Offer | Archive bytes | Saved vs 49 | Encode CPU s | Decode CPU s |
+| --- | ---: | ---: | ---: | ---: |
+| 65 calibration | 17,355 | 113 | 77.79 | 67.31 |
+| 66 persistent matches | 17,417 | 51 | 49.36 | 61.27 |
+| 68 periodic templates | 17,458 | 10 | 61.43 | 64.89 |
+| 72 dual estimation | 17,386 | 82 | 70.65 | 46.90 |
+| 80 error contexts | 17,443 | 25 | 73.45 | 52.89 |
+| 95 all five | 17,244 | 224 | 67.37 | 51.62 |
+
+The 281 bytes of individual savings exceed the joint gain by 57 bytes.
+These are one-at-a-time additions to the same baseline. They do not
+measure the marginal effect of removing each technique from mode 95.
+The coded body costs 17,139 bytes and the unchanged packet header and
+outer framing cost 17 and 88 bytes. Mode 95 requires no side files.
+
+### External reference
+
+The [reference measurements](../evidence/experts-paq.jsonl) used upstream
+[PAQ8PX v218](https://github.com/hxim/paq8px/tree/a6e1bf1e1dca7964573fdca1c8d41814b3237521)
+with no source changes. The stock filter recognizes this input by hash
+and size. MinArc independently inferred 216 bytes per row from sampled
+data. Matching archive sizes on this one input cannot establish
+performance on unknown page images. The 818,096-byte stripped PAQ
+executable was compiled with GCC 14.2, bundled zlib, -O2 -march=native
+-DNDEBUG -fno-fast-math -ffp-contract=off -fno-rtti -std=gnu++17.
+Reference build cost was 346.78 CPU seconds, 196.68 elapsed.
+Use `python3 research/bench_reference.py /path/to/paq8px /path/to/pic`
+to rerun. The input copy is removed before extraction. The reported peak
+is the maximum child RSS so far including prior runs. No CPU speed ranking
+is implied. These builds have different optimization flags and ran under
+variable load on the same machine. No local -12L run was attempted
+because its documented memory exceeds the host budget.
+
+### End-to-end costs and controls
+
+All 18 archives reconstructed all 513,216 bytes exactly. The twelve older
+offers matched their original archive bytes. The certificate covers the
+18 offers plus the 513,305-byte literal. Encoding the offers used
+800.51 CPU seconds and decoding used 767.77. Including startup, exit
+and orchestration the benchmark used 1,569.48 CPU seconds and 749.78
+elapsed, with 60,116 KiB peak per process. The six additions used 744.92
+CPU seconds in total. Mode 95 alone used 119.00 CPU seconds. The 13
+dispatch and spatial tests excluding the receipt assertion used 252.29
+CPU seconds. The receipt test took under 0.01 seconds in unittest and the
+final Lean check used 9.29 CPU seconds. CI and host setup are separate.
+
+[Controls](../evidence/expert-controls.json) were not used for tuning.
+The 35 packets all replayed exactly, costing 159.98 CPU seconds. Columns
+are framed byte prices, including hypothetical expansions for noise,
+which were checked directly with the packet reader. The minimum includes
+the literal. These controls compare only the named modes.
+
+| Synthetic input | 49 | 65 | 66 | 68 | 72 | 80 | 95 | Minimum |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Text | 161 | 160 | 161 | 161 | 160 | 161 | 160 | 160 |
+| Binary | 336 | 332 | 333 | 331 | 336 | 333 | 325 | 325 |
+| Mixed | 465 | 461 | 413 | 456 | 466 | 463 | 402 | 402 |
+| Repetitive | 116 | 116 | 116 | 116 | 116 | 116 | 116 | 116 |
+| Noise | 4211 | 4229 | 4211 | 4211 | 4211 | 4211 | 4229 | 4185 |
+
+### Stock PAQ8PX results
+
+Both reference archives extracted byte-identical copies. The complete
+two-run harness used 947.20 CPU seconds and 1,208.88 wall seconds.
+
+| Setting | Archive bytes | Encode CPU s | Decode CPU s | Peak KiB | MinArc excess bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| -8 | 16,907 | 98.67 | 121.40 | 1,029,112 | 337 |
+| -8L | 16,908 | 364.90 | 361.93 | 1,048,556 | 336 |

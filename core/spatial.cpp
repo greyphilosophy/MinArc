@@ -37,6 +37,7 @@ static U discover(const vector<B>& data) {
 
 struct Pair { B count[2]{}; };
 static constexpr int extendedContexts=80;
+#include "spatial_experts.h"
 #include "pixel.h"
 #include "symbols.h"
 struct Spatial {
@@ -55,6 +56,8 @@ struct Spatial {
         }
     }
     template<bool dec,int K> void process(vector<B>& raw,U w,U mode,AC& ac){
+        auto extra=mode>=64?make_unique<SpatialExperts>(mode-64):nullptr;
+        if(extra)mode=49; // Identical geometry, warp and network for all six trials.
         auto pixel=K==extendedContexts?make_unique<Pixel>(mode>=40):nullptr;
         vector<Pair> memory(K<<17);
         vector<array<int,K+2>> weights(pixel?0:4096);
@@ -62,6 +65,7 @@ struct Spatial {
         auto symbols=(mode>=48 || (mode>=40 && !(mode&4)))?make_unique<Symbols>(stride,mode):nullptr;
         vector<B> bits(n+9*stride+64);
         B *p=bits.data()+9*stride+32;
+        const B *origin=p;
         U rows[9]{};
         U flat[2]{},run=0;
         vector<U> verticalRun(stride);
@@ -76,10 +80,13 @@ struct Spatial {
             U pos=(mode&1)?n-1-i/stride*stride-(stride-1-i%stride):i;
             if(mode&2)pos=pos/stride*stride+stride-1-pos%stride;
             U input=raw[pos/8]>>(7-pos%8)&1,y;
-            if(!(l|a|b|c|d|rows[5]|rows[6]|rows[7]|rows[8])){
+            int forecast=0;
+            bool blank=!(l|a|b|c|d|rows[5]|rows[6]|rows[7]|rows[8]);
+            if(blank){
 
                 U q=(W(flat[1])*65536+1)/(flat[0]+flat[1]+1);
                 y=ac.code<dec>(max(q,1u)<<14,input);
+                forecast=q;
                 flat[y]++;
             }else{
                 U keys[K]{};
@@ -193,7 +200,8 @@ struct Spatial {
                     pixel->patch(rows,basic,x+2*K+2);
                     if(symbols)symbols->features(i%stride,l,x+Pixel::N-9);
                     x[Pixel::N-1]=pixel->net.forward(rows,length,height,x+Pixel::N-9,mode);
-                    y=pixel->predict<dec>(x,input,ac,sigmoid,l,a,b,c,length,height,previous,near,fine,shape,mode);
+                    if(extra)extra->prepare(origin,i,stride,rows,keys,basic,x+2*K+6);
+                    y=pixel->predict<dec>(x,input,ac,sigmoid,l,a,b,c,length,height,previous,near,fine,shape,mode,extra.get(),forecast);
                     pixel->remember(y);
                 }else{
                     for(auto bank:banks)sum+=x[K]*weights[bank][K]+x[K+1]*weights[bank][K+1];
@@ -223,6 +231,7 @@ struct Spatial {
             run=y==(l&1)?run+1:1;
             auto &v=verticalRun[i%stride];
             v=y==((a>>12)&1)?v+1:1;
+            if(extra)extra->observe(origin,i,stride,y,forecast,blank);
             *p=y;
             rows[0]=2*l+y;
             if(dec)raw[pos/8]|=y<<(7-pos%8);
@@ -230,6 +239,10 @@ struct Spatial {
         if(symbols)cerr<<"symbols "<<symbols->learned<<" votes "<<symbols->votes<<" warped "<<symbols->warped<<"\n";
     }
 };
+
+static bool validMode(U mode){
+    return mode<=55||mode==65||mode==66||mode==68||mode==72||mode==80||mode==95;
+}
 
 int main(int argc,char**argv)try{
     if(argc<3)return 2;
@@ -243,7 +256,7 @@ int main(int argc,char**argv)try{
         char sig[4];
         if(n<22||!in.read(sig,4)||memcmp(sig,"SPB1",4))return 2;
         U size=rd(in),w=rd(in),crc=rd(in),mode=in.get();
-        if(!size||size>8388608||w<2||w>8192||size%w||mode>55)return 2;
+        if(!size||size>8388608||w<2||w>8192||size%w||!validMode(mode))return 2;
         raw.resize(size);
         ac.b.v.resize(n-17);
         if(!in.read((char*)ac.b.v.data(),n-17))return 2;
@@ -261,7 +274,7 @@ int main(int argc,char**argv)try{
         if(op=="detect"){cout<<w;return 0;}
         if(op!="c"||!w||argc!=4)return 2;
         U mode=stoul(argv[3]);
-        if(mode>55)return 2;
+        if(!validMode(mode))return 2;
         if(mode>=32)Spatial().process<false,extendedContexts>(raw,w,mode,ac);
         else Spatial().process<false,48>(raw,w,mode,ac);
         ac.finish();

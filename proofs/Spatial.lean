@@ -286,3 +286,87 @@ theorem certificate :
   exact ⟨h.1.resolve_left (by decide), h.2⟩
 
 end Distortion
+
+namespace SpatialExperts
+
+-- Interpolation between neighbouring logit corrections, scaled by 256.
+def interpolate (a b t : Int) := (256-t)*a+t*b
+theorem between (a b t : Int) (h : a ≤ b) (l : 0 ≤ t) (u : t ≤ 256) :
+    256*a ≤ interpolate a b t ∧ interpolate a b t ≤ 256*b := by
+  have x := Int.mul_le_mul_of_nonneg_left h l
+  have y := Int.mul_le_mul_of_nonneg_left h (by omega : 0 ≤ 256-t)
+  unfold interpolate
+  rw [Int.sub_mul,Int.sub_mul] at y
+  rw [Int.sub_mul]
+  omega
+
+theorem knots (z : Nat) (h : z ≤ 8192) :
+    let k := min 31 (z / 256)
+    k + 1 < 33 ∧ z - k*256 ≤ 256 := by omega
+
+-- Persistent copying progresses by one on success, otherwise it expires.
+def advance (source : Nat) (hit : Bool) := if hit then some (source+1) else none
+theorem persistent (source i : Nat) (h : source < i) (hit : Bool) :
+    match advance source hit with
+    | none => hit = false
+    | some next => next < i + 1 := by
+  cases hit <;> simp [advance,h]
+
+-- A template may use a selected lag and the three preceding pixels.
+theorem period (i lag : Nat) (pos : 0 < lag) (room : lag+3 ≤ i) :
+    i-lag < i ∧ 3 ≤ i-lag := by omega
+
+-- The sum of stationary counts grows once per observation. The fast
+-- fixed-point estimator remains in the same range as its target.
+def update (a : Nat) (y : Bool) := (31*a + (if y then 32768 else 0) + 16)/32
+theorem dual (a n₀ n₁ : Nat) (y : Bool) (bound : a ≤ 32768) :
+    update a y ≤ 32768 ∧
+    (n₀ + (if y then 0 else 1)) + (n₁ + (if y then 1 else 0)) = n₀+n₁+1 := by
+  cases y <;> simp [update] <;> omega
+
+def history (old : Nat) (miss : Bool) := (2*old + (if miss then 1 else 0))%8
+theorem errorBank (old near : Nat) (miss : Bool) (bound : near < 32) :
+    near + 32*history old miss < 256 ∧
+    history old miss % 2 = (if miss then 1 else 0) := by
+  cases miss <;> simp [history] <;> omega
+
+theorem nonincrease (old : Nat) (new : List Nat) :
+    new.foldl Spatial.keep old ≤ old := (Spatial.minimum old new).2.1
+
+-- Error-conditioned tables use disjoint banks and up to twelve key bits.
+theorem errors (old basic : Nat) (h : basic < 2048) :
+    basic + 2048*(old % 2) < 4096 ∧
+    basic%128 + 128*(old%32) < 4096 := by omega
+
+-- At most 512 new hits between decays. A quarter is forgotten each time.
+theorem decay (score fresh : Nat) (h : score ≤ 1536) (f : fresh ≤ 512) :
+    (score + fresh)*3/4 ≤ 1536 := by omega
+
+-- Reserving the selector in the previous header leaves the old prices intact.
+def modes : List Nat := [65,66,68,72,80,95]
+theorem masks :
+    modes.map (fun m => m - 64) = [1,2,4,8,16,1+2+4+8+16] ∧
+    (∀ m ∈ modes, 55 < m ∧ m < 256) := by decide
+
+theorem bounds : (211 : Nat)*65536*4096 < 2^63 ∧
+    8*256*2097152 < 2^63 ∧ 65536*256 < 2^31 ∧
+    67108864*512 < 2^63 := by decide
+
+-- Measured arithmetic bodies, in the order of modes above.
+def bodies : List Nat := [17250,17312,17353,17281,17338,17139]
+def offers := Distortion.offers ++ bodies.map Spatial.price
+
+theorem measured :
+    offers.foldl Spatial.keep (88+1+513216) = 17244 := by decide
+
+theorem certificate :
+    17244 ∈ offers ∧ 17244 ≤ 513305 ∧ ∀ x ∈ offers, 17244 ≤ x := by
+  have h := Spatial.minimum (88+1+513216) offers
+  rw [measured] at h
+  exact ⟨h.1.resolve_left (by decide), h.2⟩
+
+theorem improvements :
+    (bodies.map (fun n => 17468 - Spatial.price n)) = [113,51,10,82,25,224] := by
+  decide
+
+end SpatialExperts
