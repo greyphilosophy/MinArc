@@ -71,6 +71,11 @@ def root():
     best,case=audit(report)
     return best,case,generate(*report['rows'][case['index']]['plan'][1:])
 
+def prefer(incumbent, candidate):
+    """Stable ties avoid changing an already verified image for no saving."""
+    return candidate if len(candidate) < len(incumbent) else incumbent
+
+
 def search(w, control, masks):
     start=clock()
     sys.path.insert(0,str(X/'classes'))
@@ -101,8 +106,9 @@ def search(w, control, masks):
         check(sha256(handoff(small)).hexdigest()==meta['inner'])
         rows.append(dict(mask=mask,small=len(small),digest=sha256(small).hexdigest(),cost=elapsed(t),**meta))
         print(mask,len(small),flush=True)
-        if len(small)<len(winner):
-            winner=small
+        selected = prefer(winner, small)
+        if selected is not winner:
+            winner = selected
             (w/'winner.run').write_bytes(winner)
         (w/'prices.json').write_text(json.dumps(dict(rows=rows,cost=elapsed(start)),indent=2))
 

@@ -33,3 +33,23 @@ class Packed(unittest.TestCase):
         blob[232] = 0
         with self.assertRaises(ValueError):
             filter_stride(blob)
+
+    def test_retention(self):
+        from .cheap import prefer
+        self.assertEqual(prefer(b'old', b'xx'), b'xx')
+        self.assertEqual(prefer(b'old', b'new'), b'old')
+        self.assertEqual(prefer(b'old', b'long'), b'old')
+
+    def test_interrupted_costs(self):
+        from .packed_audit import WIN, validate_native
+        records = read('interruptions')
+        self.assertAlmostEqual(sum(r['user'] + r['system'] for r in records), 428.941186)
+        for r in records:
+            self.assertEqual((r['image'],r['exit'],r['size']), (WIN,-9,0))
+            with self.assertRaises(ValueError):
+                validate_native(r)
+
+    def test_native_tampering(self):
+        from .packed_audit import validate_native
+        with self.assertRaises(ValueError):
+            validate_native({'image': 'not the winner'})

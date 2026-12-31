@@ -69,4 +69,13 @@ theorem lowerBound (r : Nat × Nat) (h : r ∈ measured) (loader : Nat)
   unfold price
   omega
 
+def retain (old new : Nat) := if new < old then new else old
+
+theorem nonRegression (old new : Nat) : retain old new ≤ old := by
+  unfold retain
+  split <;> omega
+
+theorem stableTie (old : Nat) : retain old old = old := by
+  simp [retain]
+
 end PackedState

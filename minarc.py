@@ -181,8 +181,11 @@ def read_outcome(data,temp):
         run("outcomes",["decode",packet],root,raw)
         return raw.read_bytes()
 
+SPATIAL_MODES = (4, 5, 6, 7, 9, 21)
+
+
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False):
     if causal:
         from collections import Counter
         from optimization import generators, graph_codec
@@ -378,6 +381,44 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                         ledger[-1]["filter_"+str(packet[4])]=len(packet)
                 if stats is not None:
                     stats["paq_saved"] = stats.get("paq_saved", 0) + old_size - len(buf)
+            if forest and 4096 <= len(data) <= 64*MIB:
+                from optimization import format_tree
+                old_size = len(buf)
+                with tempfile.TemporaryDirectory(dir=temp) as td:
+                    source, trial = Path(td)/"source", Path(td)/"trial"
+                    source.write_bytes(data)
+                    run("online", ["forest", source], td, trial)
+                    native = trial.read_bytes()
+                check(len(native)>=17 and native[:4]==b"OCF2" and
+                      int.from_bytes(native[4:8],"little")==len(data), "invalid OCF2")
+                tree = format_tree.encode(data)
+                winner = min(buf, native, tree, key=len)
+                if winner is not buf:
+                    with tempfile.TemporaryDirectory(dir=temp) as td:
+                        replay = decode_member(winner, len(data), size, b"MNA1", (), Path(td))
+                    check(replay == data, "forest replay mismatch")
+                    buf = winner
+                if ledger is not None and len(ledger)>rows:
+                    ledger[-1].update(forest=len(native),format_tree=len(tree))
+                if stats is not None:
+                    stats["forest_saved"] = stats.get("forest_saved", 0) + old_size - len(buf)
+            if spatial and 4096 <= len(data) <= 8*MIB:
+                old_size = len(buf)
+                with tempfile.TemporaryDirectory(dir=temp) as td:
+                    root = Path(td)
+                    source, trial = root/"source", root/"trial"
+                    source.write_bytes(data)
+                    run("spatial", ["detect", source], root, trial)
+                    if int(trial.read_text()):
+                        for mode in SPATIAL_MODES:
+                            run("spatial", ["c", source, str(mode)], root, trial)
+                            candidate = trial.read_bytes()
+                            if len(candidate) < len(buf):
+                                check(decode_member(candidate,len(data),size,MAGIC,(),root)==data,
+                                      "spatial replay mismatch")
+                                buf = candidate
+                if stats is not None:
+                    stats["spatial_saved"] = stats.get("spatial_saved",0)+old_size-len(buf)
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
@@ -398,7 +439,7 @@ def uncode(src,temp,out,cache=()):
             signature=f.read(4)
         if signature==b"JX01":
             run("joint_read",["d",src],temp,out)
-        elif signature in (b"OCM1",b"OCX1",b"OCP1"):
+        elif signature in (b"OCM1",b"OCX1",b"OCP1",b"OCF2"):
             run("online" if (CORE/"online").is_file() else "joint_read",["d",src],temp,out)
         else:
             run("restore",[src],temp,out)
@@ -408,12 +449,21 @@ def decode_member(data, n, size, magic, members, temp):
     tag = data[:1]
     if tag == b"\0":
         return data[1:]
+    if data[:4] == b"SPB1" and not SLIM:
+        check(len(data)>=22 and int.from_bytes(data[4:8],"little")==n, "invalid SPB1")
+        packet, restored = temp/"spatial.packet", temp/"spatial.raw"
+        packet.write_bytes(data)
+        run("spatial", ["d",packet],temp,restored)
+        return restored.read_bytes()
     if magic == b"MNX1":
         from optimization.layout import recover as restore_layout
         check(n == size, "expected one layout member")
         return restore_layout(data, n, lambda pkt: read_outcome(pkt, temp))
     if magic in FLAGGED_BANK and data[0] in TAGS:
         raise ValueError("missing bank flag")
+    if data[:4] == b"OFT1" and not SLIM:
+        from optimization import format_tree
+        return format_tree.restore(data, n)
     if data[:4] == b"OCF1" and not SLIM:
         from optimization import paq_filters
         return paq_filters.restore(data, n)
@@ -562,6 +612,10 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--spatial",action="store_true",
+                               help="compare inferred bilevel layouts (requires SPB1 reader)")
+                p.add_argument("--forest",action="store_true",
+                               help="try gated forest and recursive formats (OCF2/OFT1)")
                 p.add_argument("--generators",action="store_true",
                                help="compare causal shared predictors (G page mode 4)")
                 p.add_argument("--paq",action="store_true",
@@ -621,6 +675,8 @@ def main():
         p.add_argument("--cache",type=Path)
         p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
     args=parser.parse_args()
+    if getattr(args,"forest",False) and (args.general_only or args.no_experts):
+        parser.error("--forest requires online experts")
     if getattr(args,"paq",False) and (args.general_only or args.no_experts):
         parser.error("--paq requires online experts")
     if getattr(args,"function_depth",None) is not None:
@@ -734,7 +790,8 @@ def main():
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
                      joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,
-                     paq=not SLIM and args.paq,causal=not SLIM and args.generators)
+                     paq=not SLIM and args.paq,causal=not SLIM and args.generators,forest=not SLIM and args.forest,
+                     spatial=not SLIM and args.spatial)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -791,6 +848,12 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if "spatial_saved" in stats:
+            report["spatial_saved"] = stats.pop("spatial_saved")
+            incumbent += report["spatial_saved"]
+        if "forest_saved" in stats:
+            report["forest_saved"] = stats.pop("forest_saved")
+            incumbent += report["forest_saved"]
         if "paq_saved" in stats:
             report["paq_saved"] = stats.pop("paq_saved")
             incumbent += report["paq_saved"]

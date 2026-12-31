@@ -171,15 +171,32 @@ python3 research/shortest_x86/conditional/test_receipt.py
 python3 research/shortest_x86/frontier_cli.py conditional
 
 lean -DwarningAsError=true research/shortest_x86/positional/Positional.lean
-(cd research/shortest_x86 && python3 -m unittest positional.test_search)
+lean -DwarningAsError=true research/shortest_x86/positional/Joint.lean
+(cd research/shortest_x86 && python3 -m unittest positional.test_search positional.test_joint)
+
+(
+  cd research/shortest_x86/derivative
+  lean -DwarningAsError=true -o "$build/Learning.olean" Learning.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true ../rowbank/Rows.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true ../rowbank/Ledger.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
+)
+python3 -m unittest research.shortest_x86.derivative.test_search
+python3 -m unittest research.shortest_x86.rowbank.test_search
+python3 research/shortest_x86/frontier_cli.py rowbank audit
+python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
 
 (
   cd research/shortest_x86/sharing
+  lean -DwarningAsError=true -o "$build/Experts.olean" Experts.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true ExpertLedger.lean
   lean -DwarningAsError=true -o "$build/Shared.olean" Shared.lean
   lean -DwarningAsError=true Specialization.lean
   lean -DwarningAsError=true Packed.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
 )
+python3 -m unittest research.shortest_x86.sharing.test_experts
+python3 research/shortest_x86/frontier_cli.py causal-experts audit
 python3 -m unittest research.shortest_x86.sharing.test_shared
 python3 -m unittest research.shortest_x86.sharing.test_packed
 python3 research/shortest_x86/frontier_cli.py shared-corrections audit
