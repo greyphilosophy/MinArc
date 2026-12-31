@@ -39,6 +39,7 @@ struct Pair { B count[2]{}; };
 static constexpr int extendedContexts=80;
 #include "spatial_experts.h"
 #include "partial_shapes.h"
+#include "contour.h"
 #include "credit.h"
 #ifdef CREDIT_TRACE
 struct Record {int y,raw[8],near,run,ht,conflict,p[21];} traceRecord;
@@ -62,6 +63,10 @@ struct Spatial {
         }
     }
     template<bool dec,int K,class Fragments=PartialShapes> void process(vector<B>& raw,U w,U mode,AC& ac){
+        const bool wide=mode==120||mode==124;
+        const int features=mode==121?48:mode>=122?Contour::F:0;
+        auto contour=features?make_unique<Contour>(features):nullptr;
+        if(mode>=120)mode=mode==123?114:101;
         unique_ptr<Credit> credit;
         if(mode>=110){
             static constexpr int masks[]={1,2,4,8,16,31}, rates[]={64,16,4,64,64,16};
@@ -75,6 +80,11 @@ struct Spatial {
         auto extra=mode>=64?make_unique<SpatialExperts>(mode-64):nullptr;
         if(extra)mode=49; // Identical geometry, warp and network for all six trials.
         auto pixel=K==extendedContexts?make_unique<Pixel>(mode>=40):nullptr;
+        if(pixel){
+            pixel->inputs+=features;
+            pixel->net.wide=wide;
+            pixel->slowMixer=wide&&!features;
+        }
         vector<Pair> memory(K<<17);
         vector<array<int,K+2>> weights(pixel?0:4096);
         U n=raw.size()*8, stride=w*8;
@@ -202,7 +212,7 @@ struct Spatial {
                     keys[j++]=basic+2048*__builtin_popcount((a^c)&0x1fffff);
                 }
                 U banks[]={0,1+near,33+fine,1100+length+32*(near&15),1700+height+32*(near&15),2300+shape};
-                int x[Pixel::N]{},sum=0;
+                int x[Pixel::size]{},sum=0;
                 Pair *cells[K];
                 for(int k=0;k<K;k++){
                     U h=keys[k]*0x85ebca6bu;
@@ -234,9 +244,11 @@ struct Spatial {
                     }
                     x[Pixel::N-1]=pixel->net.forward(rows,length,height,v,mode,column8);
                     if(extra)extra->prepare(origin,i,stride,rows,keys,basic,x+2*K+6);
+                    if(contour)contour->prepare(rows,basic,near,length,height,previous,x+Pixel::N,logit);
                     if(partial)partial->prepare(rows,i%stride,stride,
                         x+Pixel::N-9-PartialShapes::features,symbols->owner[i%stride]>=0);
                     y=pixel->predict<dec>(x,input,ac,sigmoid,l,a,b,c,length,height,previous,near,fine,shape,mode,extra.get(),forecast,partial!=nullptr,credit.get(),i);
+                    if(contour)contour->finish(y);
                     if(partial)partial->finish(y);
                     pixel->remember(y);
                 }else{
@@ -284,7 +296,7 @@ struct Spatial {
 };
 
 static bool validMode(U mode){
-    return mode<=55||mode==65||mode==66||mode==68||mode==72||mode==80||mode==95||(mode>=97&&mode<=99)||mode==101||(mode>=110&&mode<=115);
+    return mode<=55||mode==65||mode==66||mode==68||mode==72||mode==80||mode==95||(mode>=97&&mode<=99)||mode==101||(mode>=110&&mode<=115)||(mode>=120&&mode<=124);
 }
 
 int main(int argc,char**argv)try{

@@ -968,3 +968,120 @@ CPU seconds and the final targeted regression and receipt checks 10.48.
 The measurements isolate spatial candidates. Earlier offers use the linked
 receipts. A complete General search includes other portfolios and extra
 improvement checks, whose cost is outside these figures.
+
+## Stroke contours and wider neural features
+
+General's opt-in `--spatial` search retains previous SPB1 packets and
+adds modes 120–124. The decoder receives the ordinary selector and
+inferred width. It needs no image identifier, trained weights, dictionary
+file or oracle choices. Older readers need an upgrade for the new modes.
+
+Each nonblank step reads only the existing rolling windows of completed
+pixels. At the minimum stride of 16 bits, even the 12-bit lookahead in
+the previous row is behind the current bit. As in the earlier contexts,
+near the margin a window can include the end or beginning of an adjacent
+row. The contour bank learns after the arithmetic decision.
+
+* Twelve contexts combine pairs of adjacent transition distances with
+  the local neighborhood, left prefix or horizontal run.
+* Twelve relate the nearest edge on either side to horizontal, vertical
+  and previous run lengths.
+* Twelve summarize overlapping 2 by 3 tiles by ink count. The rolling
+  hash allows collisions. Rearranging pixels inside a tile preserves its
+  count, so slightly different impressions can share evidence.
+* Twelve follow six left- and right-leaning paths over eight rows.
+* The full bank adds 24 contexts comparing three consecutive endpoints
+  and pairs separated by a row. Each context has its own 65,536-entry
+  table with two saturating counts per entry. The full bank uses
+  9,437,184 count bytes. Hash collisions within a table affect prediction
+  and never change how the decoder recovers the bit.
+
+The neural model adds eight vertical columns and two offset byte windows
+per row. It keeps the original 26 tables in their previous order and
+appends 24 new tables, all initialized by the existing generator. Mode
+120 uses a slower final mixer update. Modes 121–124 retain the partial
+shape update rate. Only 123 also uses mode 114's signed credit rules.
+
+### Reproduction
+
+Build with `bash core/build.sh`. Set SRC to the raw corpus member,
+PAQ to the stock v218 executable and OUT to a fresh output directory path.
+The six-offer experiment isolates the previous winner and new candidates.
+It runs the public decompressor separately on each framed archive.
+
+```sh
+PYTHONPATH=research python3 -c 'from bench_experts import *
+m.SPATIAL_MODES=(114,120,121,122,123,124)
+compare(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), 3)' "$SRC" "$OUT"
+PYTHONPATH=research python3 -c 'from bench_reference import *
+print(json.dumps(compare(Path(sys.argv[1]).resolve(),Path(sys.argv[2]),"-7")))' "$PAQ" "$SRC"
+PYTHONPATH=research python3 -c 'from check_symbols import controls
+print(controls((114,124)))'
+lean -DwarningAsError=true proofs/Spatial.lean
+python3 -m unittest test_spatial test_partial test_archive_dispatch
+```
+
+The [36 exploratory encodes](../evidence/contour-pilots.json) used native
+builds. Local IDs label trials only. The numbers include hypothetical
+framing. These trials tested count adaptation, geometry, scan direction,
+neural features and combinations. They used 2,635.77 CPU seconds for
+encoding plus 175.79 for compilation, with 80,404 KiB peak encoder RSS.
+Only the integrated release offers are eligible for the new certificate.
+The choices were developed on pic, so the comparison is in-sample.
+
+The Lean model covers endpoint packing, causal offsets, tile invariance,
+table separation, counter bounds, column embedding range, selector and
+feature counts and the measured minimum. The finite comparison appends
+five offers to the previous 72, which include the literal. Previous
+prices come from earlier receipts. The proof takes the prices as inputs.
+The regression test links them to the benchmark and checks the old
+winner's digest. Exact native reconstruction is checked by execution.
+
+### Full pic results
+
+| Installed reader and mode | Arithmetic bytes | Archive bytes | Difference vs PAQ8PX |
+| --- | ---: | ---: | ---: |
+| General 114, previous winner | 16,935 | 17,040 | +134 |
+| General 120, wider network with slower mixing | 16,769 | 16,874 | −32 |
+| General 121, first 48 contour contexts | 16,802 | 16,907 | +1 |
+| General 122, all 72 contour contexts | 16,628 | 16,733 | −173 |
+| General 123, full contours plus credit | 16,627 | 16,732 | −174 |
+| General 124, full contours plus wider network | 16,499 | 16,604 | −302 |
+| Stock PAQ8PX v218 -7 | — | 16,906 | 0 |
+
+All General prices include 17 SPB1 bytes, 48 General header bytes and
+40 frame bytes. The width discovery selected 216 bytes per row. Adding
+the last 24 contour contexts saved 174 bytes compared with mode 121.
+With these contexts, the wider network saved another 129 bytes versus
+mode 122 at the same mixer update rate. The total gain over mode 114
+is 436 bytes. No per-image side stream or stored model is required.
+
+The [stock run](../evidence/contours-paq.jsonl) and [General offers](../evidence/contours.json)
+use the same raw input. The winning encode and decode took 127.16
+and 110.49 CPU seconds, respectively, with 79,980 KiB peak process RSS.
+Stock took 113.16 and 82.46 CPU seconds, with 692,840 KiB peak. Its
+harness used 196.05 CPU seconds (292.60 elapsed). An earlier reference
+attempt was killed after another 21.10 CPU seconds (25.94 elapsed).
+
+General's installed spatial executable grew from 141,952 to 146,048
+bytes, versus 818,096 bytes for the installed PAQ8PX binary. Neither
+is included in archive prices. Charging just the incremental 4,096 bytes
+to a single file outweighs the 436-byte saving by 3,660 bytes. This is
+an installed-reader comparison, not a self-extracting record. General
+also uses Python and shared libraries. The release build used 25.47 CPU
+seconds (32.78 elapsed). The final Lean check used 32.03 CPU seconds.
+
+The ten [control replays](../evidence/contour-controls.json) used 63.28
+CPU seconds (143.83 elapsed). Mode 124 versus 114 saved one byte on
+text and repeated data, tied on binary, and lost six bytes on mixed
+data and one on noise. Both noise packets lost to the literal and were
+checked directly. General replaces a member only on strict improvement.
+
+The six-offer release experiment used 1,208.60 CPU seconds (830.46
+elapsed with three workers), peaking at 80,076 KiB per process. All six
+decoded files matched byte for byte, and mode 114 retained its archive
+hash. Targeted local checks used another 10.96 CPU seconds. Timings
+overlap. Receipt timing pairs are elapsed then CPU seconds. These costs
+exclude CI, setup, development retries, other General portfolios and the
+additional strict-improvement replays of the full CLI. The certificate
+covers the 77 recorded candidates and makes no claim beyond them.
