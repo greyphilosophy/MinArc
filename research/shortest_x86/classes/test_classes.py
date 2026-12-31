@@ -23,3 +23,15 @@ class Tests(unittest.TestCase):
     def test_whole_cost(self):
         self.assertEqual(t.minima([(1,7+8),(1,10+1),(2,10+2),(2,2+15)]),{1:1,2:2})
         self.assertEqual(t.minima([(0,2),(0,2)]),{0:0})
+
+    def test_certificate(self):
+        import json, audit
+        data=json.loads((t.HERE/'results.json').read_text())
+        self.assertEqual(len(audit.audit(data)),14)
+        for key in ['selected','rows']:
+            with self.assertRaises(ValueError):audit.audit(dict(data,**{key:data[key][:-1]}))
+        with self.assertRaises(ValueError):audit.audit(dict(data,winner=0))
+        for field in (1,2,3,4):
+            data['rows'][97][field]+=1
+            with self.assertRaises(ValueError):audit.audit(data)
+            data['rows'][97][field]-=1

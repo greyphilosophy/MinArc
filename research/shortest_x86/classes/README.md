@@ -23,3 +23,30 @@ python3 verify_native.py winner.run CALGARY native.json
 ```
 
 The native verifier accepts only the pinned winning ELF and checks all 14 input file hashes before execution. Cached replay uses the known predictor forecasts and checks full output. It does not measure standalone predictor runtime.
+
+## Measured minima
+
+The winning 571,534 bytes comprise a 1,095-byte loader including its ELF metadata and mask digits, a 13,154-byte packed reader, 37,781 seismic bytes, 496,660 main and object bytes, 4,573 side bytes and 18,271 stored picture bytes. Four final zero bytes are implicit in the load segment. The original compact input already used that convention. The incremental three-byte improvement comes entirely from narrowing the three comparisons. No extra stream or selector ships.
+
+| First input in class | Cheapest input | Before loader search | After |
+|---:|---:|---:|---:|
+| 0 | 0 | 571740 | 571733 |
+| 1 | 1 | 571752 | 571745 |
+| 2 | 2 | 571751 | 571744 |
+| 3 | 3 | 571801 | 571794 |
+| 4 | 4 | 571796 | 571789 |
+| 5 | 5 | 571777 | 571770 |
+| 7 | 7 | 571774 | 571767 |
+| 8 | 13 | 571707 | 571700 |
+| 9 | 9 | 571719 | 571712 |
+| 10 | 10 | 571741 | 571734 |
+| 11 | 11 | 571742 | 571735 |
+| 12 | 12 | 571734 | 571727 |
+| 14 | 14 | 571735 | 571728 |
+| 15 | 15 | 571537 | **571534** |
+
+Inputs 1 and 6 share one framed payload. Inputs 8 and 13 share another. Keeping the first reader for the latter would waste nine bytes. Every input retains its identity option. This finite family does not combine sorting and predictor switching. Input 15 corresponds to research/regime/switching/run3/compact.json from PR #72.
+
+Each results.json row contains input ID, first input in its class, comparison mask, trailing zeros removed, complete byte count and SHA-256. The ledger includes 248 successful loader handoffs. The selection was independently recomputed using the shared semantic frontier, matching every minimum from the original single-pass byte comparison. The audit checks prices, enumeration, identity hashes and representatives. Rechecking all emitted hashes and class identities requires the pinned inputs. No assertion of global optimality follows.
+
+Search and loader checks cost 320.580 CPU seconds (28.378 parent, 239.881 child user, 52.321 child system), 402.953 seconds elapsed. Peak parent and largest child were 23,356 and 34,048 KiB. Fresh full cached replay of input 15 cost 52.175 CPU seconds, with 143,524 KiB peak child. A second in-memory regeneration of prices and hashes used 1.108 CPU seconds. The search starts from already built inputs. Earlier build and cached replay stages recorded in inputs.json sum to 2,126.239 CPU seconds. They are separate, partial historical costs and exclude original forecast creation, earlier searches and interventions. Tests and development are outside benchmark timing.
