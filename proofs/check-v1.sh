@@ -15,6 +15,11 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
+(
+  cd research/shortest_x86/recursive_contexts
+  lean -o "$build/Joint.olean" Joint.lean
+  lean -DwarningAsError=true State.lean
+)
 for unit in Frontier TransformBytes Expansion; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
   lean -DwarningAsError=true "proofs/${unit}Tests.lean"
