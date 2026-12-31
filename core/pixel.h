@@ -3,7 +3,7 @@ struct Pixel {
     // Categorical input embeddings and fixed alternating output signs.
     // The clipped hidden layer learns from its own one-step prediction.
     struct Network {
-        static constexpr int H=128, F=26;
+        static constexpr int H=128, F=50;
         int w[F][256][H],hidden[H];
         U features[F];
         Network(){
@@ -14,7 +14,7 @@ struct Pixel {
             }
         }
         int used,shift;
-        bool paired=false;
+        bool paired=false, wide=false;
         static U rotate(U x){return ((x<<3)&255)|(x>>5);}
         // Store the combined contribution in table 14, retaining table 7
         // so each component can still saturate independently.
@@ -44,9 +44,18 @@ struct Pixel {
                 features[22+i]=((rows[i+1]>>11)&3)+4*((rows[i+2]>>11)&3)
                                +16*((rows[i+3]>>11)&3)+64*((rows[i+4]>>11)&3);
             }
-            used=mode>=48?F:10;
+            // Eight orthogonal columns plus overlapping flanks. Preserve
+            // the original 26 seed tables for all previous selectors.
+            if(wide)for(int j=0;j<8;j++){
+                U v=0;
+                for(int r=1;r<=8;r++)v=v*2+((rows[r]>>(8+j))&1);
+                features[26+j]=v;
+                features[34+j]=(rows[j+1]>>4)&255;
+                features[42+j]=(rows[j+1]>>12)&255;
+            }
+            used=wide?F:mode>=48?26:10;
             shift=mode>=48?11:9;
-            if(used==F&&!paired)pairTables();
+            if(used>=26&&!paired)pairTables();
             fill_n(hidden,H,0);
             for(int j=0;j<used;j++)if(!paired||j!=7)for(int i=0;i<H;i++)hidden[i]+=w[j][features[j]][i];
             int sum=0;
@@ -113,7 +122,10 @@ struct Pixel {
         current->count=min(256u,current->count+1);
     }
     static constexpr int N=2*extendedContexts+15+SpatialExperts::features+PartialShapes::features, M=12;
-    using Row=array<int,N>;
+    static constexpr int size=N+Contour::F;
+    int inputs=N;
+    bool slowMixer=false;
+    using Row=array<int,size>;
     vector<Row> experts=vector<Row>(4096);
     int combine[321][M]{};
     // Higher-precision modes keep four extra fractional weight bits.
@@ -151,7 +163,7 @@ struct Pixel {
         for(int j=0;j<M;j++){
             auto &w=experts[idx[j]];
             int64_t s=0;
-            for(int k=0;k<N;k++)s+=int64_t(w[k])*x[k];
+            for(int k=0;k<inputs;k++)s+=int64_t(w[k])*x[k];
             out[j]=clamp(rounded(s,precision),-2304,2304);
             sum+=(combine[0][j]+combine[near+1][j]+(context?combine[context][j]:0))*out[j];
         }
@@ -194,11 +206,11 @@ struct Pixel {
         // the larger bank, keeping existing packet arithmetic unchanged.
         const int shift=partial?17:mode>=40?16:(mode&4)?18:19;
         // The shared final mixer sees all twelve correlated outputs.
-        const int mixShift=partial?20:mode>=40?17:22;
+        const int mixShift=slowMixer?21:partial?20:mode>=40?17:22;
         for(int j=0;j<M;j++){
             int err=int(y)*65536-sigmoid[4096+out[j]];
             auto &w=experts[idx[j]];
-            for(int k=0;k<N;k++){
+            for(int k=0;k<inputs;k++){
                 int v=err*x[k];
                 int step=rounded(v,shift);
                 w[k]=clamp(w[k]+step,-limit,limit);

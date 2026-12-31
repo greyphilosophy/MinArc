@@ -127,7 +127,8 @@ class Spatial(unittest.TestCase):
     def test_five_offers(self):
         self.assertEqual(minarc.SPATIAL_MODES[12:18], (65,66,68,72,80,95))
         self.assertIn(97, minarc.SPATIAL_MODES)
-        self.assertEqual(minarc.SPATIAL_MODES[22:], tuple(range(110,116)))
+        self.assertIn(120, minarc.SPATIAL_MODES)
+        self.assertEqual(minarc.SPATIAL_MODES[22:28], tuple(range(110,116)))
         import random
         with tempfile.TemporaryDirectory() as td:
             src = Path(td)/'source'
@@ -141,7 +142,7 @@ class Spatial(unittest.TestCase):
                     self.assertEqual(wire[16],mode)
                     packet.write_bytes(wire)
                     self.assertEqual(subprocess.check_output([exe,'d',packet]),raw)
-                for mode in (56,64,67,94,96,109,116,255):
+                for mode in (56,64,67,94,96,109,116,119,125,255):
                     packet.write_bytes(wire[:16]+bytes([mode])+wire[17:])
                     self.assertNotEqual(subprocess.run([exe,'d',packet],capture_output=True).returncode,0)
 
@@ -216,7 +217,7 @@ class Routes(unittest.TestCase):
         self.assertEqual(old['sha'], bench['sha'])
         self.assertEqual(bench['rows'][0]['sha'], old["rows"][1]['sha'])
         rows = bench['rows'][1:]
-        self.assertEqual([r['mode'] for r in rows], list(minarc.SPATIAL_MODES[22:]))
+        self.assertEqual([r['mode'] for r in rows], list(minarc.SPATIAL_MODES[22:28]))
         screen = [tuple(map(int, line.split())) for line in
                   (root/'credit-screen.txt').read_text().splitlines()]
         self.assertEqual(screen[0], (0, 0, old['minimum']))
@@ -231,3 +232,26 @@ class Routes(unittest.TestCase):
             self.assertEqual(min((n,s) for m,s,n in screen if m==mask),(r['total'],rate))
             self.assertEqual(r['total'],105+r['payload'])
         self.assertEqual(min([old['minimum']]+[r['total'] for r in rows]),17040)
+
+    def test_contour_certificate(self):
+        import json
+        import re
+        def receipt(name):
+            return json.loads((minarc.ROOT/'evidence'/name).read_text())
+        bench = receipt('contours.json')
+        ref = receipt('contours-paq.jsonl')
+        old = receipt('credit.json')
+        self.assertEqual(bench['sha'],old['sha'])
+        self.assertEqual(bench['sha'],ref['sha'])
+        self.assertEqual(bench['rows'][0]['sha'],
+                         next(r['sha'] for r in old['rows'] if r['mode']==114))
+        rows = bench['rows'][1:]
+        self.assertEqual([r['mode'] for r in rows],list(minarc.SPATIAL_MODES[28:]))
+        self.assertTrue(all(r['width']==bench['rows'][0]['width'] and
+                            not r['expanded'] and r['total']==105+r['payload'] for r in rows))
+        proof = (minarc.ROOT/'proofs/Spatial.lean').read_text().split('namespace SpatialContour')[-1]
+        bodies = json.loads(re.search(r'def bodies : List Nat := (\[.*\])',proof)[1])
+        self.assertEqual(bodies,[r['payload'] for r in rows])
+        self.assertEqual(min([old['minimum']]+[r['total'] for r in rows]),bench['minimum'])
+        self.assertIn(f"offers.foldl Spatial.keep (88+1+513216) = {bench['minimum']} :=",proof)
+        self.assertEqual(ref['archive']-bench['minimum'],302)
