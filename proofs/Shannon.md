@@ -109,3 +109,28 @@ verification, CI and prior native replay. The result is scoped to this
 teacher and these eight rows. The selected ELF matched the control byte
 for byte. Its prior standalone receipt is recurrence/evidence/native.json
 under research/shortest_x86. This search did not repeat native execution.
+
+### Sharing one charge
+
+Add `--shared` to the shannon command to collect contiguous folded
+forecasts with the same replacement. Each maximal run is tested alone.
+Add the strict integer gain bounds of its disjoint events and require at
+least 32 bits in aggregate. A changed zero-score entry still improves
+likelihood because the selector preserves ties. ShannonShared.lean proves
+composition of strict gains and the shared charge implication. The sum
+can underestimate joint gain by discarding fractional bits. This screen
+does not rule out cheaper readers for runs it skips.
+
+On the same cached Calgary data, 2 and 3 both move to 1 and clear 28 and
+18 bits respectively. Neither alone clears 32. Range and switch generated
+identical images in both layouts. Direct mirrored comparisons cut the
+best packed reader for this pair from 13285 to 13282 bytes. Six saved
+payload bytes could not cover the twelve extra reader bytes. The best
+pair cost 570204 bytes, one byte above the earlier single correction.
+The combined certificate checks ten distinct executable hashes across
+both experiments using the same 570198-byte control. Python checks
+identity and accounting, Lean checks the corresponding finite price list.
+
+The additional command took 107.042 CPU seconds and 189.723 wall seconds,
+including a fresh discovery pass and both control layouts. It matched
+the previously verified control byte for byte. No fresh native replay.

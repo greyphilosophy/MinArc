@@ -23,3 +23,24 @@ class Discovery(unittest.TestCase):
     def test_reject_short_output(self):
         with self.assertRaises(ValueError):
             proposals(b"0 1 4\n")
+
+
+class Shared(unittest.TestCase):
+    def test_joint_charge(self):
+        from .shannon_shared import runs
+
+        rows = [f"{i} {i} 0" for i in range(16384)]
+        rows[2:4] = ["2 1 28", "3 1 18"]
+        rows[5:7] = ["5 1 25", "6 2 25"]
+        output = "\n".join(rows).encode()
+        self.assertEqual(runs(output), [[2, 3, 1, 46]])
+        self.assertEqual(runs(output, 46), [[2, 3, 1, 46]])
+        self.assertEqual(runs(output, 47), [])
+
+    def test_reader_forms(self):
+        from .shannon_shared import shared
+
+        for form in ("direct", "range", "switch"):
+            _, lut = shared([2, 3, 1, 46], form)
+            self.assertEqual(list(lut[:5]), [0, 1, 1, 1, 4])
+            self.assertTrue((lut + lut[::-1] == 32767).all())

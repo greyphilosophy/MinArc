@@ -34,6 +34,21 @@ def certificate():
         check(row["columns"] == (i % 2 == 0))
         check(row["main"] == rows[i - i % 2]["main"])
         check(row["geo"] == 42267 and row["main"] + row["packed"] + 61369 == row["total"])
+    joint = read("shared.json")
+    shared = read("shared_prices.json")["rows"]
+    check(len(shared) == 8 and joint["groups"] == [[2, 3, 1, 46]])
+    for key in ("forecast", "counts_sha", "decisions_sha"):
+        check(data[key] == joint[key])
+    check(joint["winner"] == min(shared, key=lambda r: r["total"]))
+    for i, row in enumerate(shared):
+        check(row["plan"] == [None, [0, "range"], [0, "direct"], [0, "switch"]][i // 2])
+        check(row["columns"] == (i % 2 == 0))
+        reference = rows[(4 if i >= 2 else 0) + i % 2]
+        check(row["main"] == reference["main"])
+        if i < 4 or i >= 6:
+            check(row["sha"] == reference["sha"])
+        check(row["geo"] == 42267 and row["main"] + row["packed"] + 61369 == row["total"])
+    rows = list({row["sha"]: row for row in rows + shared}.values())
     pairs = [(r["main"], r["packed"]) for r in rows]
     return f"""import Init
 
@@ -43,7 +58,7 @@ def rows : List (Nat × Nat) := {pairs}
 
 def cost (p : Nat × Nat) := p.1 + p.2 + 61369
 
-theorem measured : rows.length = 8 ∧ 570198 ∈ rows.map cost ∧
+theorem measured : rows.length = 10 ∧ 570198 ∈ rows.map cost ∧
     rows.all (fun p => decide (570198 ≤ cost p)) = true := by decide
 
 theorem minimum (p : Nat × Nat) (h : p ∈ rows) : 570198 ≤ cost p :=

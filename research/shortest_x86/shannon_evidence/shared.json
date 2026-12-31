@@ -1,0 +1,76 @@
+{
+  "forecast": "bf9057f68091efef3b9b8d42df7a2d88fed4ecf816944f684b44ed15f3205020",
+  "counts_sha": "e40d810b38bc3d4abe118ad8a52ff930c5fc18166e244af95a1be62c5fccf337",
+  "decisions_sha": "42025e12edf9a446e2685ffa9d91ff4608d4f1b23b1e25b6bed6f044eb72bfe6",
+  "groups": [
+    [
+      2,
+      3,
+      1,
+      46
+    ]
+  ],
+  "discovery": {
+    "wall": 46.93668658800016,
+    "parent": 1.8192137849999999,
+    "child_user": 26.197327,
+    "child_system": 2.165274
+  },
+  "winner": {
+    "geo": 42267,
+    "columns": true,
+    "main": 495559,
+    "packed": 13270,
+    "total": 570198,
+    "sha": "038d1a108946fe6ed9404bb79bf9789b2aad0a8deac9b56decdfd564a27b6f1b",
+    "plan": null,
+    "link": {
+      "wall": 12.564673990000301,
+      "parent": 0.22639197999999983,
+      "child_user": 4.8129710000000046,
+      "child_system": 0.895886
+    },
+    "stream": {
+      "wall": 5.953806703000737,
+      "parent": 1.95710257,
+      "child_user": 2.2784569999999995,
+      "child_system": 0.23029900000000003
+    },
+    "groups": [
+      {
+        "coded": 15875936,
+        "ideal_bytes": 445511.73328,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "coded": 2138496,
+        "ideal_bytes": 50046.88615,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "cost": {
+    "wall": 186.97262810499888,
+    "parent": 9.533293223,
+    "child_user": 84.744239,
+    "child_system": 11.315589
+  }
+}
