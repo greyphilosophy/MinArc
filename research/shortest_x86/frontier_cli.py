@@ -79,6 +79,8 @@ def main():
     modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
     modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
     ir=subs.add_parser('intermediate',help='compare complete Calgary paths through decoded events')
+    ir.add_argument('--prune',action='store_true',help='bound equivalent loader branches before emission')
+    ir.add_argument('--compare',action='store_true',help='also rebuild all 80 images with --prune')
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
@@ -111,16 +113,29 @@ def main():
     if args.command=='intermediate':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
-        import intermediate
+        if args.compare and (args.audit or not args.prune):
+            ir.error('--compare requires --prune and live inputs')
+        if args.prune:
+            import pruning as intermediate
+        else:
+            import intermediate
+        ledger='pruning_results.json' if args.prune else 'intermediate_results.json'
         if args.audit:
             if args.inputs:ir.error('--audit takes no positional arguments')
-            report=json.loads((intermediate.HERE/'intermediate_results.json').read_text())
+            report=json.loads((intermediate.HERE/ledger).read_text())
         else:
             if not args.directory:ir.error('expected INPUTS CALGARY NEW_DIRECTORY')
             args.directory.mkdir()
             report=intermediate.benchmark(args.inputs,args.calgary,args.directory/'winner.run')
             (args.directory/'ledger.json').write_text(json.dumps(report,indent=2))
-        print(json.dumps(intermediate.audit(report)))
+        if args.compare:
+            import subprocess
+            subprocess.run([sys.executable,intermediate.HERE/'pruning.py',args.inputs,
+                            args.calgary,args.directory],check=True)
+            full=json.loads((args.directory/'full.json').read_text())
+            print(json.dumps(intermediate.audit(report,full)))
+        else:
+            print(json.dumps(intermediate.audit(report)))
         return
     if args.command=='structures':
         from dequant.structures.runner import run as structures_search
