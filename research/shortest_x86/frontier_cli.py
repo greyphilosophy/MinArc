@@ -46,6 +46,9 @@ def main():
     experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
     for arg in ('directory', 'corpus', 'control', 'cache'):
         experts.add_argument(arg, type=Path, nargs='?')
+    learning=subs.add_parser('learning',help='measure eight online word learning variants')
+    learning.add_argument('mode',choices=('audit','screen','bench','native'))
+    learning.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     calibration=subs.add_parser('calibration',help='compare stratified, uncertainty and packed reader screens')
     calibration.add_argument('mode', choices=('audit','prescreen','screen','bench'))
     calibration.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -209,6 +212,14 @@ def main():
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         from research.shortest_x86.forum_port.portfolio import run
         run(*(p.resolve() for p in args.paths))
+        return
+    if args.command=='learning':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.learning.runner import run
+        if len(args.paths)!={'audit':0,'screen':2,'bench':4,'native':4}[args.mode]:
+            learning.error('audit takes no paths, screen needs NEW_DIRECTORY SIGNALS, bench/native need NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(run(args.mode, *(p.resolve() for p in args.paths))))
         return
     if args.command=='calibration':
         import sys

@@ -293,3 +293,7 @@ python3 -m optimization.x86 successors audit
 )
 python3 -m unittest research.shortest_x86.vocabulary.test_vocabulary
 python3 research/shortest_x86/frontier_cli.py vocabulary audit
+lean -DwarningAsError=true research/shortest_x86/learning/Learning.lean
+lean -DwarningAsError=true research/shortest_x86/learning/Prices.lean
+python3 -m unittest research.shortest_x86.learning.test_learning
+python3 research/shortest_x86/frontier_cli.py learning audit
