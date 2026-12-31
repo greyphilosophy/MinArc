@@ -142,6 +142,8 @@ lean -DwarningAsError=true proofs/Structured.lean
   python3 ../frontier_cli.py shtuka --audit
 )
 lean -DwarningAsError=true proofs/Causal.lean
+python3 -m unittest research.gap.test_ledger
+lean -DwarningAsError=true -o "$build/proofs/PayloadGap.olean" proofs/PayloadGap.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
 lean -DwarningAsError=true proofs/DecodedGradient.lean
 lean -DwarningAsError=true proofs/WeightGeometry.lean
