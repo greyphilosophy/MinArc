@@ -4,6 +4,7 @@ A packet is a sequence of nonempty records. Each header gives decoded and
 stored lengths (minus one) and the mode. The caller provides the total decoded
 length and integrity protection. All modes are self-contained per record.
 """
+from collections import Counter
 import re
 import struct
 import zlib
@@ -111,10 +112,49 @@ def _record(data, laws):
 
 
 def encode(data: bytes) -> bytes:
-    """Exact shortest path over every interval in the discovered menu."""
+    """Compare two separately optimized menus, preserving legacy ties."""
     if not 1 <= len(data) <= LIMIT:
         raise ValueError("segment input length")
-    cuts = _cuts(data)
+    old = _plan(data, _cuts(data))
+    cuts = _changes(data)
+    if len(cuts) == 2:
+        return old
+    return min(old, _plan(data, cuts), key=len)
+
+
+def _changes(data):
+    """Propose at most two cuts. Scores rank positions, never price records."""
+    n = len(data)
+    cuts = [0, n]
+    if n < 256 or data.count(data[:1]) == n:
+        return cuts
+    # Byte and modular difference distributions distinguish, for example,
+    # ascending from descending ramps with identical symbol histograms.
+    delta = bytes((b-a) & 255 for a, b in zip(data, data[1:]))
+    for w in (64, 256):
+        if n < 2*w:
+            continue
+
+        def score(i):
+            total = 0
+            for seq, offset in ((data, 0), (delta, 1)):
+                left = Counter(seq[i-w:i-offset])
+                right = Counter(seq[i:i+w-offset])
+                total += sum((left[x]-right[x])**2 for x in left.keys() | right.keys())
+            return total
+
+        step = max(w//4, n//256)
+        peak = max(range(w, n-w+1, step), key=score)
+        if score(peak) < 8*w:
+            continue
+        fine = range(max(w, peak-step), min(n-w, peak+step)+1)
+        cut = max(fine, key=score)
+        if all(abs(cut-c) >= 32 for c in cuts):
+            cuts.append(cut)
+    return sorted(cuts)
+
+
+def _plan(data, cuts):
     cells = [_probe(data[i:j]) for i, j in zip(cuts, cuts[1:])]
     whole = _probe(data) if len(cells) > 1 else set()
     plans = [b""]
