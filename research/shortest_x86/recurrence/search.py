@@ -105,7 +105,7 @@ def model(plan):
     return (HERE / "correction.h").read_text() + src, trie
 
 
-def build(w, incumbent, menu, *, routes=None):
+def build(w, incumbent, menu, *, routes=None, custom=None):
     from ..tempering import audit
     from ..tempering.global_fit import configure
     from ..tempering.build import link
@@ -126,17 +126,19 @@ def build(w, incumbent, menu, *, routes=None):
     )
     rows = []
     report = dict(setup=r.elapsed(t), rows=rows)
-    for plan in ([None, *menu] if routes is None else menu):
+    for plan in ([None, *menu] if routes is None and custom is None else menu):
         start = r.clock()
         forecast = w / "forecast"
-        if routes is not None:
+        if custom is not None:
+            src = custom(w, plan)
+        elif routes is not None:
             from .routing import probe
 
             src = probe(w, routes, plan["word"], plan["kind"], r.N)
         else:
             src, trie = model(plan)
             (w / "backoff.h").write_text(trie)
-        if routes is None and plan is not None:
+        if custom is None and routes is None and plan is not None:
             forecast = w / "corrected"
             with forecast.open("wb") as out:
                 run_filter(w, [plan], r.N, out)
