@@ -2,6 +2,7 @@
 #include <stdint.h>
 #ifdef ENCODE
 #include <stdio.h>
+#include <stdlib.h>
 #define WRITE(x) putchar((x)&255)
 #else
 extern const unsigned char packet[];
@@ -70,8 +71,13 @@ static void init(void) {
 }
 
 static void adapt(Counts *s, int y) {
+#ifdef CAP
+    if (s->n[y]<CAP) ++s->n[y];
+    if (s->n[1-y]>LIMIT) s->n[1-y]=FLOOR+(s->n[1-y]>>DECAY);
+#else
     if (s->n[y]<255) ++s->n[y];
     if (s->n[1-y]>5) s->n[1-y] = 4+(s->n[1-y]>>2);
+#endif
 }
 
 // Reuse online functions globally and by decoded context. Inputs and
@@ -111,6 +117,13 @@ static void transform(void) {
             h[n++]=a*257+(i>=3 ? data[i-3] : 0);
             h[n++]=a*257+(i>=4 ? data[i-4] : 0);
         }
+#ifdef LAG
+        U lag=i>=LAG ? data[i-LAG] : 0;
+        U pair=(a<<8)|lag;
+        U shared=hash(pair);
+        h[n++]=shared;
+        h[n++]=shared^(word*257);
+#endif
         if (!match && last[key]) {
             distance=i+1-last[key];
             match=4;
@@ -132,15 +145,30 @@ static void transform(void) {
             if (EXTRA) x[m++]=match ? (((candidate>>k)&1) ? 1 : -1)*
                 (64+logit[match>255 ? 255 : match]) : 0;
             int *local=weights[prefix], *context=weights[256+a];
+#ifdef ROUTE
+            static int bank[256][24];
+            int *extra=bank[(shared^(ROUTE ? prefix : cls))&255];
+#endif
             if (MIX) {
                 int z=score(weights[0],x,m);
                 if (MIX>=2) z+=score(local,x,m);
                 if (MIX>=3) z+=score(context,x,m);
+#ifdef ROUTE
+                z+=score(extra,x,m);
+#endif
                 p=prob[512+clip(z/4096,512)];
             }
+#ifdef TRACE
+            static FILE *trace;
+            if (!trace) trace=fopen("trace","wb");
+            if (!trace || putc(p&255,trace)==EOF || putc(p>>8,trace)==EOF) exit(2);
+#endif
             unsigned y=bit(p,(data[i]>>k)&1);
             if (MIX) {
                 int err=(int)y*4096-p;
+#ifdef ROUTE
+                learn(extra,x,m,err);
+#endif
                 learn(weights[0],x,m,err);
                 if (MIX>=2) learn(local,x,m,err);
                 if (MIX>=3) learn(context,x,m,err);
