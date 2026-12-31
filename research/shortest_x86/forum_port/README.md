@@ -64,3 +64,11 @@ raster checks took 2,665.960 CPU seconds. The [interrupted control](interrupted.
 used another 459.393 CPU seconds before signal 9. Wall times overlap.
 The accounting excludes historical teacher and seed generation, development,
 tests, proof checking and CI. Peak RSS is captured for native trials only.
+
+The [isolated replay](native.json) of the rebuilt 569,632-byte winner
+ran in an empty directory with an empty environment and stdin from
+/dev/null. It returned zero with empty stderr and exactly 3,141,622
+bytes matching the 14 manifest files in order. Peak child RSS was
+778,072 KiB. Replay took 1,385.135 CPU seconds and 1,389.160 wall
+seconds. Total metered CPU including the interrupted attempt was
+4,510.488 seconds. The other 15 images have handoff checks only.

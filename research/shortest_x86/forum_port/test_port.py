@@ -29,6 +29,10 @@ class PortTests(unittest.TestCase):
         report = json.loads((root/'prices.json').read_text())
         rows = report['rows']
         self.assertEqual(select(rows)['sha'],report['winner'])
+        receipt = json.loads((root/'native.json').read_text())
+        self.assertEqual(receipt['sha'],report['winner'])
+        self.assertTrue(receipt['exact'])
+        self.assertEqual((receipt['size'],receipt['status']),(3141622,0))
         self.assertTrue((root/'Port.lean').read_text().endswith(lean(rows)))
         rows[5]['packed'] += 1
         with self.assertRaises(ValueError):
