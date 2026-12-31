@@ -1,0 +1,23 @@
+{
+  "scope": "Stateful.Produces",
+  "status": "Lean lower meets replayed upper",
+  "n": 3141622,
+  "fuel": 50265954,
+  "target_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "code_sha256": "c67eba8d3680806e17d2115fed6e85eac938e344ce3dfb76cc953e3ab4820e83",
+  "family": "literal",
+  "cuts": {},
+  "cover": [
+    0,
+    1,
+    2
+  ],
+  "screened": {},
+  "conflict": {
+    "unique_suffix": 65536
+  },
+  "lower": 3141625,
+  "upper": 3141625,
+  "steps": 3141624,
+  "open": []
+}

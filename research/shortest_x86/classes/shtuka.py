@@ -188,6 +188,30 @@ def audit(report):
 
 
 def run(args):
+    if getattr(args,'futures',False):
+        from research.shortest_x86.futures.profile import run as analyze
+        # Verify the suffix projection before sharing the machine across
+        # equivalent representations. No raw byte counts price neural bits.
+        require(len({signature(plan) for plan in PLANS}) == 1)
+        result = analyze(args.inputs,args.directory)
+        model = json.loads((args.directory/'predictor.json').read_text())
+        def follow(q, x):
+            return model['banks'][model['states'][q][1]][x]
+        def classify(h):
+            return follow(follow(model['start'],h>>8),h&255)
+        # Every 16-bit history is reached by two bytes. Share by complete
+        # future behavior, not just by equality of the current forecast.
+        classes = [classify(h) for h in range(65536)]
+        require(len(set(classes)) == len(model['states']))
+        for plan in PLANS:
+            _,shift,turns = plan
+            for h,q in enumerate(classes):
+                decoded = canonical(*plan,h<<shift,0,turns%8)[0]
+                require(classes[decoded] == q)
+        result['shtuka'] = dict(plans=len(PLANS),checked=len(PLANS)*65536,
+                                shared_states=len(set(classes)))
+        (args.directory/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
+        return result
     if args.audit:
         return audit(json.loads((branch.HERE/'shtuka_results.json').read_text()))
     folder = args.inputs.resolve()
