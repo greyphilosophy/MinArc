@@ -44,6 +44,8 @@ def main():
     experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
     for arg in ('directory', 'corpus', 'control', 'cache'):
         experts.add_argument(arg, type=Path, nargs='?')
+    factor=subs.add_parser('factor99',help='price shared calculations on the PR 99 reader')
+    factor.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     plan_share=subs.add_parser('sharing',help='saturate Plan 26 sharing rewrites')
     plan_share.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     architecture=subs.add_parser('architecture',help='synthesize and price Calgary predictive graphs')
@@ -273,6 +275,14 @@ def main():
         replay(args.directory,args.calgary)
         from dequant.summary import summarize
         print(json.dumps(summarize(args.directory),indent=2))
+        return
+    if args.command=='factor99':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.sharing import factor as engine
+        if len(args.paths) not in (0,3):
+            factor.error('supply CONTROL CALGARY NEW_DIRECTORY or no arguments')
+        print(json.dumps(engine.benchmark(*args.paths) if args.paths else engine.published()))
         return
     if args.command=='sharing':
         import sys
