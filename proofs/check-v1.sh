@@ -176,6 +176,7 @@ lean -DwarningAsError=true research/shortest_x86/positional/Positional.lean
 (
   cd research/shortest_x86/sharing
   lean -DwarningAsError=true -o "$build/Shared.olean" Shared.lean
+  lean -DwarningAsError=true Specialization.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
 )
 python3 -m unittest research.shortest_x86.sharing.test_shared
