@@ -21,6 +21,7 @@ if __name__=='__main__':
     tools={
         'output-overlap': 'output_search/overlap.py',
         'output-learned': 'output_search/learned.py',
+        'output-levin': 'output_search/levin.py',
         'output-forum': 'output_search/forum.py',
         'output-schema': 'output_search/schema_search.py',
         'output-distant': 'output_search/distant.py',
