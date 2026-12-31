@@ -182,7 +182,7 @@ def read_outcome(data,temp):
         run("outcomes",["decode",packet],root,raw)
         return raw.read_bytes()
 
-SPATIAL_MODES = (4, 5, 6, 7, 9, 21, 33, 37, 45, 41, 53, 49, 65, 66, 68, 72, 80, 95)
+SPATIAL_MODES = (4, 5, 6, 7, 9, 21, 33, 37, 45, 41, 53, 49, 65, 66, 68, 72, 80, 95, 97, 98, 99)
 
 
 def spatial_improves(candidate, incumbent):
@@ -416,6 +416,12 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     source.write_bytes(data)
                     run("spatial", ["detect", source], root, trial)
                     if int(trial.read_text()):
+                        from optimization.spatial_routes import candidates
+                        for candidate in candidates(data):
+                            if spatial_improves(candidate, buf):
+                                check(decode_member(candidate,len(data),size,MAGIC,(),root)==data,
+                                      "spatial route replay mismatch")
+                                buf = candidate
                         for mode in SPATIAL_MODES:
                             run("spatial", ["c", source, str(mode)], root, trial)
                             candidate = trial.read_bytes()
@@ -463,6 +469,9 @@ def decode_member(data, n, size, magic, members, temp):
     tag = data[:1]
     if tag == b"\0":
         return data[1:]
+    if tag == b"\x02" and not SLIM and magic in REVISIONS:
+        from optimization.spatial_routes import decode
+        return decode(data, n)
     if data[:4] == b"SPB1" and not SLIM:
         check(len(data)>=22 and int.from_bytes(data[4:8],"little")==n, "invalid SPB1")
         packet, restored = temp/"spatial.packet", temp/"spatial.raw"
