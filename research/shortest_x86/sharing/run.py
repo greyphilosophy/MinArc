@@ -65,7 +65,7 @@ def setup(w, cache, control, corpus):
     return packet, target
 
 
-def measure(w, cache, model, n):
+def measure(w, cache, model, n, *, conditional=False):
     (w / "adaptive_expert.h").write_text(model)
     subprocess.run(
         [
@@ -81,6 +81,9 @@ def measure(w, cache, model, n):
         check=True,
     )
     cmd = [w / "measure", cache / "signals", cache / "levels", str(n)]
+    if conditional:
+        check(n != N)
+        cmd.append("by-misses")
     if n != N:
         scores = list(map(float, subprocess.check_output(cmd).split()))
         return scores[0], [scores[1 + j :: 16] for j in range(16)]
@@ -132,7 +135,7 @@ def cluster(grad):
         return [x / norm for x in row]
 
     vectors = list(map(unit, grad))
-    remaining = set(range(16))
+    remaining = set(range(len(vectors)))
     order = []
     while remaining:
         a, b = min(
