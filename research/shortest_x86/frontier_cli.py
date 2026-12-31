@@ -104,6 +104,10 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    derivative=subs.add_parser('derivative-mixer', help='price causal two-layer mixer designs')
+    derivative.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        derivative.add_argument(arg,type=Path,nargs='?')
     joint=subs.add_parser('joint-hidden',help='cross shared projections and positional bases')
     for arg in ('directory','seed','cache','calgary'):
         joint.add_argument(arg,type=Path)
@@ -142,10 +146,14 @@ def main():
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
         from shortest_x86.positional.joint import bench as joint_search
         return joint_search(*(getattr(args,k).resolve() for k in ('directory','seed','cache','calgary')))
-    if args.command=='shared-corrections':
+    if args.command in ('shared-corrections','derivative-mixer'):
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-        from research.shortest_x86.sharing import run, verify
+        if args.command=='derivative-mixer':
+            from research.shortest_x86.derivative import search as run, verify
+            sharing=derivative
+        else:
+            from research.shortest_x86.sharing import run, verify
         if args.mode=='audit':
             data=json.loads((run.HERE/'report.json').read_text())
             run.check(verify.certificate(data)==(run.HERE/'Ledger.lean').read_text())
