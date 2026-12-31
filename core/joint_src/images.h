@@ -18,10 +18,21 @@ inline bool progressive(const Bytes &raw){
     throw runtime_error("missing JPEG frame");
 }
 
-inline void transcode(Bytes &file,Bytes &side,Bytes &stream,U mode,bool dec){
-    if(mode<jpegMode || mode>=screenMode)bitmap(file,side,stream,mode,dec);
-    else if(mode==progressiveMode)Progressive(file,stream,mode,dec).run(side,stream);
-    else Scan(file,stream,mode,dec).run(side,stream);
+// The first JPEG pass also reports whether the frame can use the
+// additional cross-component contexts. Each decoder checks independently.
+inline bool transcode(Bytes &file,Bytes &side,Bytes &stream,U mode,bool dec){
+    if(mode==progressiveMode || mode==lumaMode || mode==sharedGridMode){
+        Progressive scan(file,stream,mode,dec);
+        scan.run(side,stream);
+        return scan.aligned();
+    }
+    if((mode>=jpegMode && mode<=coefficientMode) || (mode>=chromaMode && mode<=axialMode)){
+        Scan scan(file,stream,mode,dec);
+        scan.run(side,stream);
+        return scan.paired();
+    }
+    bitmap(file,side,stream,mode,dec);
+    return false;
 }
 
 inline Bytes restore(Bytes packet,U n,U w,U mode){
@@ -56,14 +67,14 @@ struct Search {
     void consider(Bytes candidate){
         if(best.empty() || candidate.size()<best.size())best=move(candidate);
     }
-    void whole(U mode){
+    bool whole(U mode){
         Bytes file=raw,side,stream;
-        transcode(file,side,stream,mode,false);
+        bool paired=transcode(file,side,stream,mode,false);
         auto payload=join(side,stream);
         verify(raw,payload,0,mode);
         cerr<<"image "<<mode<<" "<<payload.size()+31<<" "<<le(payload,0)+4
             <<" "<<stream.size()<<"\n";
-        if(payload.size()>raw.size())return;
+        if(payload.size()>raw.size())return paired;
         Bytes packet={'J','X','0','1'};
         put(packet,raw.size());put(packet,crc32(0,raw.data(),raw.size()));
         packet.push_back(1);put(packet,raw.size());put(packet,0);
@@ -71,6 +82,7 @@ struct Search {
         put(packet,raw.size());put(packet,payload.size());
         packet.insert(packet.end(),payload.begin(),payload.end());
         consider(move(packet));
+        return paired;
     }
     void patches(const Bytes &prior){
         require(prior.size()>=13 && le(prior,0)==0x3130584a && le(prior,4)==raw.size());
@@ -119,15 +131,29 @@ struct Search {
                 if(b.depth==1)whole(binaryMode);
                 else {
                     for(U j=0;j<(b.depth==8?3u:6u);j++)whole(bmpMode+j);
-                    if(b.depth==8 || repeated(raw,b)){
+                    if(b.depth==8){
                         whole(screenMode);
-                        if(b.depth>=24)whole(screenMode+1);
+                        if(b.offset>=14+le(raw,14)+1024)whole(paletteMode);
+                    }else if(repeated(raw,b)){
+                        whole(screenMode);
+                        whole(screenMode+1);
+                    }else if(b.depth==24){
+                        for(U j=planeMode;j<=blueMode;j++)whole(j);
                     }
                 }
             }
             if(raw[0]==255&&raw[1]==216){
-                if(progressive(raw))whole(progressiveMode);
-                else for(U j=jpegMode;j<=coefficientMode;j++)whole(j);
+                if(progressive(raw)){
+                    if(whole(progressiveMode)){
+                        whole(lumaMode);
+                        whole(sharedGridMode);
+                    }
+                }else{
+                    whole(jpegMode);
+                    whole(jpegMode+1);
+                    if(whole(coefficientMode))
+                        for(U j=chromaMode;j<=axialMode;j++)whole(j);
+                }
             }
         }catch(const runtime_error &){
             // Incomplete chunks, unsupported JPEG coding processes and

@@ -18,6 +18,14 @@ struct Scan {
         vector<Block> north;
         Block west[4]{};
     } comp[3];
+    // Only one block for each chroma component per MCU. The second
+    // component has completed its block before the third reads it.
+    bool paired() const {
+        return channels==3 && comp[1].h==1 && comp[1].v==1 &&
+               comp[2].h==1 && comp[2].v==1;
+    }
+    U activityY=0;
+    Block cb{};
     U width=0,height=0,channels=0,maxH=1,maxV=1,interval=0;
     U offset=0,used=0,buf=0,mode;
     Bytes &file;
@@ -111,12 +119,17 @@ struct Scan {
             g*8+activity,g*8+U(magnitude(nz)),(coarse*64+k)*8+activity,
             g*16+U(magnitude(left.nz+up.nz)),(c*64+k)*16+U(magnitude(left.q[k])),
             (c*64+k)*16+U(magnitude(up.q[k]))};
+        if(c && (mode==activityMode || mode==axialMode)){
+            U info=c==1?magnitude(activityY):magnitude(cb.nz);
+            keys[8]=g*16+info;
+            keys[9]=c==1?(g*8+activity)*16+info:(g*8+info)*16+U(magnitude(cb.q[k]));
+        }
         U path=0;
         for(U d=1;d<=16;d++){
             auto ids=keys;
             for(auto &id:ids)id=((id*0x9e3779b9u+(1u<<(d-1))+path)*0x85ebca6bu)>>16;
             U bank=g*4+min(3u,d-1);
-            path=2*path+accept(model.mix(next(),bank,ids,mode==coefficientMode?10:7,mode!=jpegMode));
+            path=2*path+accept(model.mix(next(),bank,ids,mode>=coefficientMode?10:7,mode!=jpegMode));
             U r=path-tree.start[d];
             if(r<tree.count[d])return tree.symbol[tree.base[d]+r];
         }
@@ -126,15 +139,27 @@ struct Scan {
         if(!size)return 0;
         U value=0;
         for(U j=0;j<size;j++){
-            if(mode!=coefficientMode){value=value*2+direct();continue;}
+            if(mode<coefficientMode){value=value*2+direct();continue;}
             U prefix=(1u<<j)+value;
             U base=((c*64+k)*16+size),signs=(l>0)+2*(t>0)+4*(l!=0)+8*(t!=0);
             U band=magnitude(k),mag=magnitude(abs(l)+abs(t));
             Model::Key keys={size,base,signs,size*16+signs,band*32+mag,
                              base*16+signs,base*32+mag};
+            bool cross=mode>=chromaMode && c==2 && k;
+            if(cross){
+                int ref=cb.q[k];
+                U state=2*magnitude(ref)+(ref<0);
+                keys[7]=size*32+state;
+                keys[8]=band*32+state;
+                keys[9]=base*4+U(ref!=0)+2*U(ref<0);
+            }
             for(auto &id:keys)id=hash32(id*2048+prefix);
             U bank=128+(c*8+band)*4+min(j,3u);
-            value=value*2+accept(model.mix(next(),bank,keys,7,true));
+            // The 14 non-DC positions on either axis of the 8x8 DCT
+            // have their own weights. k is the decoded zigzag position.
+            constexpr uint64_t axes=0x81830c66eULL;
+            if(mode==axialMode && ((axes>>k)&1))bank+=128;
+            value=value*2+accept(model.mix(next(),bank,keys,cross?10:7,true));
         }
         return value<(1u<<(size-1)) ? int(value)+1-int(1u<<size):int(value);
     }
@@ -159,11 +184,14 @@ struct Scan {
             }
             current.q[k++]=v;prev=s;
         }
+        if(!c)activityY+=current.nz;
+        if(c==1 && mode>=chromaMode)cb=current;
         a.previous=current.nz;a.west[row]=a.north[x]=current;
     }
     void run(Bytes &side,Bytes &stream){
         offset=header(reading?side:file);
         require(offset<=file.size());
+        if(mode>=chromaMode)require(paired());
         if(reading){
             require(offset==side.size());copy(side.begin(),side.end(),file.begin());
         }else side.assign(file.begin(),file.begin()+offset);
@@ -175,6 +203,7 @@ struct Scan {
         require(blocks<=10 && uint64_t(cols)*rows*blocks<=4*file.size());
         U restart=0;
         for(U u=0;u<rows*cols;u++){
+            activityY=0;
             if(interval && u && u%interval==0){
                 align();literal(255);literal(208+(restart++%8));
                 for(auto &a:comp)a.dcValue=0;
