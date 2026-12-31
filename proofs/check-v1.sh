@@ -2,6 +2,9 @@
 set -eu
 cd -- "$(dirname -- "$0")/.."
 bash optimization/check_guild.sh
+python3 research/shortest_x86/double_audit.py
+lean -DwarningAsError=true research/shortest_x86/DoubleBase.lean
+lean -DwarningAsError=true research/shortest_x86/DoublePrices.lean
 python3 -m unittest optimization.test_guild_search
 lean -DwarningAsError=true proofs/X86General.lean
 lean -DwarningAsError=true proofs/WalshOffer.lean
