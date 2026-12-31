@@ -101,6 +101,10 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    experts = subs.add_parser('causal-experts', help='price online Calgary expert graphs and layouts')
+    experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
+    for arg in ('directory', 'corpus', 'control', 'cache'):
+        experts.add_argument(arg, type=Path, nargs='?')
     sharing=subs.add_parser('shared-corrections', help='discover grouped second-stage updates')
     sharing.add_argument('mode',choices=['audit','bench','cached','native'])
     for arg in ('directory','corpus','control','cache'):
@@ -130,6 +134,24 @@ def main():
             parser.error('native replay needs a build directory or winning ELF')
         print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
                          else optimizer.check(),indent=2))
+        return
+    if args.command == 'causal-experts':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.sharing import experts as ex
+        if args.mode == 'bench':
+            inputs = (args.directory, args.corpus, args.control, args.cache)
+            if not all(inputs):
+                experts.error('provide NEW_DIRECTORY CALGARY CONTROL CACHE')
+            ex.bench(*(p.resolve() for p in inputs))
+        elif args.mode in ('''native''', '''cached'''):
+            if not args.directory or not args.corpus:
+                experts.error('''provide DIRECTORY CALGARY''')
+            ex.replay(args.directory, args.corpus, args.mode == '''native''')
+        else:
+            report = json.loads((ex.HERE / 'experts.json').read_text())
+            ex.check(ex.certificate(report) == (ex.HERE / 'ExpertLedger.lean').read_text())
+            print(ex.audit(report))
         return
     if args.command=='shared-corrections':
         import sys
