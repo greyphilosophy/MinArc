@@ -62,6 +62,8 @@ def main():
     vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
     vocab.add_argument('mode',choices=('audit','bench','build','native'))
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    loss=subs.add_parser('final-loss',help='audit or measure integer residual updates on final probabilities')
+    loss.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     recipes=subs.add_parser('recipe-proof',help='search recursive prefix edits or certify the archived Calgary run')
     recipes.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     product=subs.add_parser('word-product',help='close vocabulary and class obligations')
@@ -259,6 +261,14 @@ def main():
             print(json.dumps(runner.run(*(p.resolve() for p in args.paths))))
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
+        return
+    if args.command=='final-loss':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.final_loss import run
+        if len(args.paths) not in (0,4):
+            loss.error('supply no paths or NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(run.rebuild(*(p.resolve() for p in args.paths)) if args.paths else run.audit()))
         return
     if args.command=='recipe-proof':
         import sys
