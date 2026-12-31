@@ -40,6 +40,9 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    architecture=subs.add_parser('architecture',help='synthesize and price Calgary predictive graphs')
+    architecture.add_argument('paths',type=Path,nargs='*',metavar='PATH',
+                              help='CONTROL CALGARY CACHE NEW_DIRECTORY (omit to audit)')
     check=subs.add_parser('check')
     check.add_argument('stage',type=int)
     check.add_argument('--receipt',type=Path)
@@ -177,6 +180,16 @@ def main():
         replay(args.directory,args.calgary)
         from dequant.summary import summarize
         print(json.dumps(summarize(args.directory),indent=2))
+        return
+    if args.command=='architecture':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'architecture'))
+        from audit import check_published
+        from runner import benchmark
+        if len(args.paths) not in (0,4):
+            architecture.error('supply CONTROL CALGARY CACHE NEW_DIRECTORY or no arguments')
+        print(json.dumps(benchmark(args.paths[3],*args.paths[:3]) if args.paths
+                         else check_published(),indent=2))
         return
     import frontier as f
     if args.stage<1 or not hasattr(f,f'grid{args.stage}'):
