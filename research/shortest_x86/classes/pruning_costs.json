@@ -33,5 +33,27 @@
     "size": 0,
     "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "exact": false
+  },
+  "interrupted2": {
+    "image": "ab7d5d9c859dccf906bbea8feffc439a6ec2524353cefdabc7d8ffd41200e193",
+    "exit": -9,
+    "wall": 365.6794942380002,
+    "user": 357.651231,
+    "system": 5.550856,
+    "peak_KiB": 668440,
+    "size": 0,
+    "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exact": false
+  },
+  "native": {
+    "image": "ab7d5d9c859dccf906bbea8feffc439a6ec2524353cefdabc7d8ffd41200e193",
+    "exit": 0,
+    "wall": 1154.5424318520018,
+    "user": 1132.859062,
+    "system": 14.049006,
+    "peak_KiB": 757784,
+    "size": 3141622,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "exact": true
   }
 }

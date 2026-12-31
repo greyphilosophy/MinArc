@@ -85,3 +85,14 @@ outside this boundary. Native decoding is a separate expense. A first
 standalone attempt ended with signal 9 after 493.31 CPU seconds and
 536.94 elapsed, with no output. It is charged separately from successful
 work. See pruning_costs.json for the measurements.
+
+A second standalone attempt ended with the same signal and no output
+after 363.20 CPU seconds and 365.68 elapsed. The third ran the identical
+571,329-byte executable without traces, exited zero and matched all
+3,141,622 bytes of the 14 manifest files. It consumed 1,146.91 CPU seconds
+(1,132.86 user and 14.05 system), 1,154.54 elapsed and 757,784 KiB peak RSS.
+The two comparisons and all three standalone runs together consumed
+2,416.44 metered CPU seconds. Production of the winner from existing
+inputs plus one successful decode cost 1,177.75 CPU seconds using the
+sequential pair's pruned timing. Output comparison and hashing by the
+native verifier are outside its child CPU measurement.

@@ -50,3 +50,13 @@ class TestPruning(unittest.TestCase):
             edit(bad)
             with self.assertRaises(ValueError):
                 p.audit(bad)
+
+    def test_native_receipt(self):
+        costs = json.loads((p.HERE / 'pruning_costs.json').read_text())
+        replay = costs['native']
+        self.assertEqual(replay['image'], p.WINNER)
+        self.assertEqual((replay['exit'], replay['size'], replay['output'], replay['exact']),
+                         (0, 3141622, p.ir.TARGET, True))
+        for k in ('interrupted', 'interrupted2'):
+            self.assertEqual(costs[k]['image'], replay['image'])
+            self.assertFalse(costs[k]['exact'])
