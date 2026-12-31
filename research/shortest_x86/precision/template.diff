@@ -1,0 +1,97 @@
+--- decoder.cpp
++++ decoder.cpp
+@@ -905 +905 @@
+-int bc,le,sw,et,pf,ff,mt[256],mmt[256];
++int bc,le,sw,et,pf,ff,mt[2048],mmt[2048];
+@@ -907 +907 @@
+-U8 bb[5702];
++U8 bb[4573];
+@@ -917 +917 @@
+-#include "expert.h"
++#include "adaptive_expert.h"
+@@ -927,0 +928,36 @@
++// Compare absolute offsets using a countdown from the last entry.
++static inline unsigned word(const unsigned char *p){
++    unsigned short n; __builtin_memcpy(&n,p,2);return __builtin_bswap16(n);
++}
++static inline int entry(const unsigned char *obj,unsigned off){
++    if(off-39444>=245484-39444)return -1;
++    const unsigned char *p=obj+39444;
++    unsigned d=off-39444;
++    while(d>=8){
++        unsigned n=word(p+2)+4;
++        if(d<n){
++            auto base=obj+25874+word(p+4);
++            for(unsigned k=word(p+6);k;--k)
++                if(word(base+8*k-8)==((d-8)&~1u))
++                    return (d&1)?0x56:0x4e;
++            break;
++        }
++        p+=n;d-=n;
++    }
++    return -1;
++}
++// Calgary obj2 has 96 records stored contiguously from offset 256.
++// Return -1 if the original arithmetic coder must supply the byte.
++static inline int field(const unsigned char *obj,unsigned i){
++    if(i>=1152 || i%12>=3)return -1;
++    unsigned rank=i/12;
++    if(rank-27<40)
++        rank=rank<47 ? rank*2-27 : rank*2-66;
++    unsigned offset=0;
++    while(rank--){
++        const unsigned char *p=obj+256+offset;
++        unsigned len;__builtin_memcpy(&len,p,4);offset+=4+__builtin_bswap32(len);
++    }
++    return (offset>>(16-8*(i%12)))&255;
++}
++
+@@ -943,0 +980,2 @@
++int predicted=field(output+1991901,dst-2237540u);
++if(predicted<0)predicted=entry(output+1991901,dst-1991901u);
+@@ -948 +986,2 @@
+-if(x<=mid)++y,z=mid;
++if(predicted>=0)y=(predicted>>(7-i))&1;
++else if(x<=mid)++y,z=mid;
+@@ -980,5 +1018,0 @@
+-if(pf&1){
+-for(int i=0;i<256;i++)
+-mmt[i]=mt[i]=1;
+-pf--;
+-}
+@@ -991,9 +1025 @@
+-int i=min(ff-le,90)/5*12+(lc-97)/3;
+-if(k/(r/=(mt[i]+mmt[i]))<mt[i])
+-rd(0,mt[i]),mt[i]+=4,bc=32;
+-else{
+-rd(mt[i],mmt[i]),mmt[i]+=4,bc=10;
+-if(et==0)et=2-(k/(r/=2)<1),rd(et-1,1);
+-if(et==1)lc=13,++ff,putc(lc,wf);
+-le=ff;
+-}
++bc=128+((lc-97)/3)*2+(c<97);
+@@ -1032 +1058 @@
+-    auto bbStart=packet+539607;memcpy(bb,bbStart,5702);
++    auto bbStart=packet+539338;memcpy(bb,bbStart,4573);
+@@ -1039 +1065 @@
+-if(fnu==13){raster::run(output+dst,513216,216,bbStart+5702+0);++fnu;continue;}
++if(fnu==13){raster::run(output+dst,513216,216,bbStart+4573+0);++fnu;continue;}
+@@ -1118,0 +1145,18 @@
++if(fnu<5){
++ for(int j=0;j<2048;j++)mt[j]=mmt[j]=1;
++ static const U8 widths[]={10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,7,10,15,10,10,10,11,7,2,1,10,1,4,3,9,10,26,1,10,10,10,10,10,12,10,10,7,6,1,10,2,15,10,25,17,16,23,9,12,18,24,15,11,8,15,16,26,22,12,15,6,18,24,22,22,25,10,23,10,10,10,10,10,10,10,10,11,8,11,10,6,10,11,6,3,11,6,16,11,11,11,12,7,8,7,11,9,14,10,10,8,10,10,10,10,10};
++ int col=0;
++ for(int j=row[1];j<dst;j++){
++  U8 &b=output[j];
++  if(b>=128){
++   int w=0,actual=0;
++   while(j+w+1<dst && U8(output[j+w+1]-33)<95){actual+=widths[output[j+w+1]];w++;}
++   int i=(!fnu?min(63,(col+actual*10/16+5)/13):min(100,col+w*(fnu==1?2:4)/4)/(fnu==1?5:3))*32+(fnu<2?b-128:0);
++   int inc=fnu==1?2:5;
++   if(k/(r/=(mt[i]+mmt[i]))<mt[i])
++     rd(0,mt[i]),mt[i]+=inc,b=32;
++   else rd(mt[i],mmt[i]),mmt[i]+=inc,b=10;
++  }
++  col=b==10?0:col+(fnu?1:widths[b]);
++ }
++}
