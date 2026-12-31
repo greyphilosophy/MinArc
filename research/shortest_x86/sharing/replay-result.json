@@ -1,0 +1,15 @@
+{
+  "image": "0fd507cecf2ec2902b5c21814238b046a96fe334e8a1005fc216c463cfdded6c",
+  "native": false,
+  "exact": true,
+  "length": 3141622,
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "cost": {
+    "wall": 70.057226015997,
+    "parent": 6.309329648,
+    "child_user": 54.17375,
+    "child_system": 3.013371000000001
+  },
+  "trace": "020066765964a210a07a667b350a0733a27eac9a107efb09a465c1b79752c0d6",
+  "inner": "0d589e23fab66358ba609c6782a275249b6c57d1082e632fc6b9fd29bae2055b"
+}
