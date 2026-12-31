@@ -40,6 +40,8 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    port=subs.add_parser('forum-port',help='cross three forum features on the followers reader')
+    port.add_argument('paths',type=Path,nargs=4,metavar='PATH')
     experts = subs.add_parser('causal-experts', help='price online Calgary expert graphs and layouts')
     experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
     for arg in ('directory', 'corpus', 'control', 'cache'):
@@ -169,6 +171,12 @@ def main():
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
+    if args.command=='forum-port':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.forum_port.portfolio import run
+        run(*(p.resolve() for p in args.paths))
+        return
     if args.command=='calibration':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
