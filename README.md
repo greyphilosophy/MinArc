@@ -344,5 +344,5 @@ against a saved one-member incumbent and a separately installed PAQ8PX.
 ### Inferred bilevel images
 
 After rebuilding with `bash core/build.sh`, use `python3 minarc.py compress INPUT OUTPUT --spatial`
-to compare twelve spatial models, including distortion-tolerant symbol matching, against the incumbent for eligible General chunks.
+to compare eighteen spatial models, including five optional pixel predictors and their combination, against the incumbent for eligible General chunks.
 Older readers need an update for SPB1. See [geometry discovery, costs and proof scope](proofs/SPATIAL.md).

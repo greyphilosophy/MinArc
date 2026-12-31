@@ -1,0 +1,627 @@
+{
+  "text": {
+    "raw": 4096,
+    "sha": "401818f588f36c0a46916fa1b8ffac03f401b5784334a627a2586eac0e268333",
+    "rows": [
+      {
+        "mode": 49,
+        "width": 4,
+        "expanded": false,
+        "payload": 56,
+        "total": 161,
+        "sha": "6b4b2fd2db4fd6d1d5fd2762704a63aa88abcd6783469ec2169a4835c4d1e1cf",
+        "encode": [
+          2.219917,
+          1.971326
+        ],
+        "decode": [
+          3.311466,
+          2.911249
+        ]
+      },
+      {
+        "mode": 65,
+        "width": 4,
+        "expanded": false,
+        "payload": 55,
+        "total": 160,
+        "sha": "1cff9145e7d016d71d5c8362257a559baa454240d60bea5965c841755919a910",
+        "encode": [
+          2.77694,
+          2.44304
+        ],
+        "decode": [
+          1.474402,
+          1.315104
+        ]
+      },
+      {
+        "mode": 66,
+        "width": 4,
+        "expanded": false,
+        "payload": 56,
+        "total": 161,
+        "sha": "9cee9c9a40deacb3d1d2003ad0c125906c831e422f9a91308cbdad9149e59d22",
+        "encode": [
+          2.217435,
+          1.953055
+        ],
+        "decode": [
+          3.501357,
+          3.050934
+        ]
+      },
+      {
+        "mode": 68,
+        "width": 4,
+        "expanded": false,
+        "payload": 56,
+        "total": 161,
+        "sha": "67ae26f99d33155079a1b412ddd569d32391de91d7ae25775b7323254b7f00e5",
+        "encode": [
+          5.84859,
+          5.052099
+        ],
+        "decode": [
+          4.09964,
+          3.619033
+        ]
+      },
+      {
+        "mode": 72,
+        "width": 4,
+        "expanded": false,
+        "payload": 55,
+        "total": 160,
+        "sha": "972110c3bc2a81a7dc1d16e6ce75a59ec7c86832ff60e1abf110519c08274a41",
+        "encode": [
+          3.25286,
+          2.810926
+        ],
+        "decode": [
+          1.98152,
+          1.769038
+        ]
+      },
+      {
+        "mode": 80,
+        "width": 4,
+        "expanded": false,
+        "payload": 56,
+        "total": 161,
+        "sha": "204cd98c9781e5e3e2328d6f25011ff6f7fa6e464728f591d87227841b12177e",
+        "encode": [
+          1.672165,
+          1.481662
+        ],
+        "decode": [
+          2.851955,
+          2.587339
+        ]
+      },
+      {
+        "mode": 95,
+        "width": 4,
+        "expanded": false,
+        "payload": 55,
+        "total": 160,
+        "sha": "baa1f9cd85c2c4e5e0f033a2fa94cd4b1b8a2bf7773fb9b79c771a007bfb2612",
+        "encode": [
+          5.658197,
+          4.487187
+        ],
+        "decode": [
+          7.678255,
+          3.271381
+        ]
+      }
+    ],
+    "minimum": 160,
+    "reader": 113280,
+    "peak_kib": 42288,
+    "total": [
+      48.546268,
+      38.72504
+    ]
+  },
+  "binary": {
+    "raw": 4096,
+    "sha": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+    "rows": [
+      {
+        "mode": 49,
+        "width": 256,
+        "expanded": false,
+        "payload": 231,
+        "total": 336,
+        "sha": "81c1f0488c483098d299e6c9063c85f625ca8bb12cfee7af58d0ff6fe1390692",
+        "encode": [
+          7.30475,
+          3.453046
+        ],
+        "decode": [
+          7.942452,
+          3.632328
+        ]
+      },
+      {
+        "mode": 65,
+        "width": 256,
+        "expanded": false,
+        "payload": 227,
+        "total": 332,
+        "sha": "f2d0c45dd5e5e13c6581dba74dc058a2cc6068fd6fbbd82631c8604990085a38",
+        "encode": [
+          4.920802,
+          2.157329
+        ],
+        "decode": [
+          5.70227,
+          2.564077
+        ]
+      },
+      {
+        "mode": 66,
+        "width": 256,
+        "expanded": false,
+        "payload": 228,
+        "total": 333,
+        "sha": "3622f743233eef380a4cd2c6e371cb699a1cb4501dd7a4acd25d8170c04e445a",
+        "encode": [
+          4.766773,
+          2.102525
+        ],
+        "decode": [
+          1.864809,
+          0.822245
+        ]
+      },
+      {
+        "mode": 68,
+        "width": 256,
+        "expanded": false,
+        "payload": 226,
+        "total": 331,
+        "sha": "7c7a0c2484d3d88541eed4ac636219acb26480cd23c184a2fe416ed0cc9975fd",
+        "encode": [
+          3.873243,
+          1.752956
+        ],
+        "decode": [
+          5.042759,
+          2.231276
+        ]
+      },
+      {
+        "mode": 72,
+        "width": 256,
+        "expanded": false,
+        "payload": 231,
+        "total": 336,
+        "sha": "5eb3b76478ab9242d2c7f93a19517c6d494a84ebea9a19616e0122b7201e8655",
+        "encode": [
+          1.528063,
+          1.347635
+        ],
+        "decode": [
+          3.025933,
+          2.703191
+        ]
+      },
+      {
+        "mode": 80,
+        "width": 256,
+        "expanded": false,
+        "payload": 228,
+        "total": 333,
+        "sha": "2a79a5ec49c10cda71fc1ebc5569ca50c7f62d59d4a65afcd5b2d846bd917160",
+        "encode": [
+          4.612789,
+          4.042013
+        ],
+        "decode": [
+          7.727603,
+          5.495346
+        ]
+      },
+      {
+        "mode": 95,
+        "width": 256,
+        "expanded": false,
+        "payload": 220,
+        "total": 325,
+        "sha": "893c7d83efe1049f394a9ab561d040dffdfacfd9e6941dd2000753b682149823",
+        "encode": [
+          5.261718,
+          2.425021
+        ],
+        "decode": [
+          8.161057,
+          3.523741
+        ]
+      }
+    ],
+    "minimum": 325,
+    "reader": 113280,
+    "peak_kib": 42288,
+    "total": [
+      71.742209,
+      38.256486
+    ]
+  },
+  "mixed": {
+    "raw": 4096,
+    "sha": "a3cb38efa88e75f037ae02d528f61c7e4ef5e31c65edabb8c732c5e15ad4c7c5",
+    "rows": [
+      {
+        "mode": 49,
+        "width": 256,
+        "expanded": false,
+        "payload": 360,
+        "total": 465,
+        "sha": "ae19d2699184ae807f69ec3045045589613432de9d075f23667dc562acf708f8",
+        "encode": [
+          3.624887,
+          1.621751
+        ],
+        "decode": [
+          4.82867,
+          2.206916
+        ]
+      },
+      {
+        "mode": 65,
+        "width": 256,
+        "expanded": false,
+        "payload": 356,
+        "total": 461,
+        "sha": "4a55668161957e6d702972142b440ebc6c931a1f85c774160c0a3c23f27b5db0",
+        "encode": [
+          4.528604,
+          1.955762
+        ],
+        "decode": [
+          4.982715,
+          2.123263
+        ]
+      },
+      {
+        "mode": 66,
+        "width": 256,
+        "expanded": false,
+        "payload": 308,
+        "total": 413,
+        "sha": "b2bed568f5cd508a42b973a41c80f2e5dda97ba47bec887a59e08353b652a143",
+        "encode": [
+          3.335707,
+          1.491401
+        ],
+        "decode": [
+          5.185267,
+          2.205819
+        ]
+      },
+      {
+        "mode": 68,
+        "width": 256,
+        "expanded": false,
+        "payload": 351,
+        "total": 456,
+        "sha": "1cab903c5a0ced582975993bd96a61d681cfb10ce673609cedb167a01635e0f8",
+        "encode": [
+          4.614532,
+          2.359936
+        ],
+        "decode": [
+          3.674687,
+          2.237227
+        ]
+      },
+      {
+        "mode": 72,
+        "width": 256,
+        "expanded": false,
+        "payload": 361,
+        "total": 466,
+        "sha": "9facdb015a3e14d9f6b24eafcb44ee453f57e8f0cd7c8f89be7a4b0c441f518e",
+        "encode": [
+          4.089839,
+          3.450078
+        ],
+        "decode": [
+          3.046057,
+          1.633779
+        ]
+      },
+      {
+        "mode": 80,
+        "width": 256,
+        "expanded": false,
+        "payload": 358,
+        "total": 463,
+        "sha": "27da32fc23506a2400da6771113e3cfc4b1a41a47911e1844a0d7c8a0e90b1f4",
+        "encode": [
+          3.462347,
+          1.565265
+        ],
+        "decode": [
+          1.928542,
+          1.306038
+        ]
+      },
+      {
+        "mode": 95,
+        "width": 256,
+        "expanded": false,
+        "payload": 297,
+        "total": 402,
+        "sha": "a828a49046959ad94fbf6d2df1f04cba5c01f50a673ee71f0070cab8a6cbce4f",
+        "encode": [
+          0.991743,
+          0.899872
+        ],
+        "decode": [
+          2.173347,
+          1.920277
+        ]
+      }
+    ],
+    "minimum": 402,
+    "reader": 113280,
+    "peak_kib": 53768,
+    "total": [
+      50.469697,
+      26.980211
+    ]
+  },
+  "repeat": {
+    "raw": 4096,
+    "sha": "caef6174fb1bfe5ad1fb7626745a41377eea7ea5602b541feaf44f0fd8070db9",
+    "rows": [
+      {
+        "mode": 49,
+        "width": 2,
+        "expanded": false,
+        "payload": 11,
+        "total": 116,
+        "sha": "3221bfc63291d5477159363cbe2161e6df4a43398f32ab2933d2022bf299ebc1",
+        "encode": [
+          1.557269,
+          1.306747
+        ],
+        "decode": [
+          1.707256,
+          1.491314
+        ]
+      },
+      {
+        "mode": 65,
+        "width": 2,
+        "expanded": false,
+        "payload": 11,
+        "total": 116,
+        "sha": "f1e30047d5b7201b9c927af1f7f497e958cd206afda1e96cdd59ecc6319eca8b",
+        "encode": [
+          0.646085,
+          0.573139
+        ],
+        "decode": [
+          2.036257,
+          1.640697
+        ]
+      },
+      {
+        "mode": 66,
+        "width": 2,
+        "expanded": false,
+        "payload": 11,
+        "total": 116,
+        "sha": "763f5b97919e8802221cb160d81689e519560ac37752fba0a42e0c9d7b668a26",
+        "encode": [
+          1.117793,
+          0.973092
+        ],
+        "decode": [
+          0.980257,
+          0.861494
+        ]
+      },
+      {
+        "mode": 68,
+        "width": 2,
+        "expanded": false,
+        "payload": 11,
+        "total": 116,
+        "sha": "7ff570bc3b381f75d9c3e7bd90fa1b6e76217e7da83bd612d8bccfaf90a6510c",
+        "encode": [
+          1.848425,
+          1.489352
+        ],
+        "decode": [
+          1.532012,
+          1.316564
+        ]
+      },
+      {
+        "mode": 72,
+        "width": 2,
+        "expanded": false,
+        "payload": 11,
+        "total": 116,
+        "sha": "80f5e6d42623a2f946da34c7822bc568a5997960eaeeca35535f06c5877e4dde",
+        "encode": [
+          1.390953,
+          1.251495
+        ],
+        "decode": [
+          3.542276,
+          1.55466
+        ]
+      },
+      {
+        "mode": 80,
+        "width": 2,
+        "expanded": false,
+        "payload": 11,
+        "total": 116,
+        "sha": "435dc5bb60484c289efde9e4dff48cf2febb3f5898a995bd4ff00f8937af295b",
+        "encode": [
+          2.959384,
+          1.330913
+        ],
+        "decode": [
+          4.044265,
+          1.817522
+        ]
+      },
+      {
+        "mode": 95,
+        "width": 2,
+        "expanded": false,
+        "payload": 11,
+        "total": 116,
+        "sha": "02a5c21cdbb829a54c210bf431d66ad7ba54376cd349ae2929d1d2500172b2d9",
+        "encode": [
+          3.820621,
+          1.574892
+        ],
+        "decode": [
+          3.800292,
+          1.666217
+        ]
+      }
+    ],
+    "minimum": 116,
+    "reader": 113280,
+    "peak_kib": 53768,
+    "total": [
+      30.984568,
+      18.849615
+    ]
+  },
+  "noise": {
+    "raw": 4096,
+    "sha": "cae50e3a557ca9aa77f6cea2361d03723d2fa29a6df306d62d6f53936d49489d",
+    "rows": [
+      {
+        "mode": 49,
+        "width": 8,
+        "expanded": true,
+        "payload": 4106,
+        "total": 4211,
+        "sha": "67b2ca49194d4e8c3defa74f8b1906ea4e1196d556b020927a3746c076c1a19e",
+        "encode": [
+          7.021853,
+          3.046732
+        ],
+        "decode": [
+          5.291041,
+          2.28793
+        ]
+      },
+      {
+        "mode": 65,
+        "width": 8,
+        "expanded": true,
+        "payload": 4124,
+        "total": 4229,
+        "sha": "6ecbd525811eae176526ca6041fff86e53e2acfd38269a17a1d7b5bd94d72c39",
+        "encode": [
+          5.886788,
+          2.629267
+        ],
+        "decode": [
+          6.030075,
+          2.777072
+        ]
+      },
+      {
+        "mode": 66,
+        "width": 8,
+        "expanded": true,
+        "payload": 4106,
+        "total": 4211,
+        "sha": "252c4aea747ad995e16d8d5d4740bd1bf7b48f42bc8ab6d128f69fea09684458",
+        "encode": [
+          3.798611,
+          1.691172
+        ],
+        "decode": [
+          5.67106,
+          2.553135
+        ]
+      },
+      {
+        "mode": 68,
+        "width": 8,
+        "expanded": true,
+        "payload": 4106,
+        "total": 4211,
+        "sha": "486a464c57b567c0e72cd5e8aafcafacfa81758b65bc33e282422885b05cb34a",
+        "encode": [
+          6.533564,
+          3.067986
+        ],
+        "decode": [
+          6.307054,
+          4.137286
+        ]
+      },
+      {
+        "mode": 72,
+        "width": 8,
+        "expanded": true,
+        "payload": 4106,
+        "total": 4211,
+        "sha": "86599e061d004e0d391afd64f81d3082cb3d507f86e1fc6ce6890455db90016b",
+        "encode": [
+          1.513426,
+          1.346685
+        ],
+        "decode": [
+          3.927999,
+          3.518687
+        ]
+      },
+      {
+        "mode": 80,
+        "width": 8,
+        "expanded": true,
+        "payload": 4106,
+        "total": 4211,
+        "sha": "ef23b5055e54d0e0ad6aee1759e0363cc7b917d8cb59054baa90097684e7f96b",
+        "encode": [
+          3.316647,
+          2.958687
+        ],
+        "decode": [
+          2.899877,
+          2.584747
+        ]
+      },
+      {
+        "mode": 95,
+        "width": 8,
+        "expanded": true,
+        "payload": 4124,
+        "total": 4229,
+        "sha": "e4df9f7cf61542b58812ecb0f68dd9d74248cdd343b9387bfd922a4672d9cd8a",
+        "encode": [
+          2.319411,
+          2.069002
+        ],
+        "decode": [
+          2.493564,
+          2.199984
+        ]
+      }
+    ],
+    "minimum": 4185,
+    "reader": 113280,
+    "peak_kib": 85932,
+    "total": [
+      63.011815,
+      36.869297
+    ]
+  }
+}

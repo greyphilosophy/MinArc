@@ -97,7 +97,7 @@ struct Pixel {
         current->items[current->pos++%256]=pending;
         current->count=min(256u,current->count+1);
     }
-    static constexpr int N=2*extendedContexts+15, M=12;
+    static constexpr int N=2*extendedContexts+15+SpatialExperts::features, M=12;
     using Row=array<int,N>;
     vector<Row> experts=vector<Row>(4096);
     int combine[321][M]{};
@@ -110,7 +110,7 @@ struct Pixel {
         return (x+(x<0?-1:1)*(1LL<<(shift-1)))/(1LL<<shift);
     }
     template<bool dec> U predict(int *x, U input, AC &ac, int *sigmoid,
-            U l,U a,U b,U c,U length,U height,U previous,U near,U fine,U shape,U mode){
+            U l,U a,U b,U c,U length,U height,U previous,U near,U fine,U shape,U mode,SpatialExperts *extra,int &forecast){
         auto runs=[&](int offset){
             U count=0;
             for(U r:{b,c}){
@@ -140,8 +140,13 @@ struct Pixel {
             out[j]=clamp(rounded(s,precision),-2304,2304);
             sum+=(combine[0][j]+combine[near+1][j]+(context?combine[context][j]:0))*out[j];
         }
-        int q=sigmoid[4096+clamp(rounded(sum,precision),-4096,4096)];
-        U y=ac.code<dec>(U(q)<<14,input);
+        int z=clamp(rounded(sum,precision),-4096,4096);
+        // Keep the mixer gradient independent of secondary calibration.
+        int q=sigmoid[4096+z];
+        if(extra)z=extra->correct(z,near,fine,shape,ink,length,height,a,b);
+        forecast=sigmoid[4096+z];
+        U y=ac.code<dec>(U(forecast)<<14,input);
+        if(extra)extra->finish(y,forecast);
         net.update(int(y)*65536-sigmoid[4096+x[N-1]]);
         for(int j=0;j<M;j++){
             int err=int(y)*65536-sigmoid[4096+out[j]];

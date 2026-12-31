@@ -52,14 +52,15 @@ class Spatial(unittest.TestCase):
 
     def test_prices(self):
         import json
-        prior = json.loads((minarc.ROOT/'evidence/symbols.json').read_text())
-        receipt = json.loads((minarc.ROOT/'evidence/distortion.json').read_text())
+        prior = json.loads((minarc.ROOT/'evidence/distortion.json').read_text())
+        receipt = json.loads((minarc.ROOT/'evidence/experts.json').read_text())
         self.assertEqual(prior['sha'],receipt['sha'])
         self.assertEqual([r['sha'] for r in prior['rows']],
-                         [r['sha'] for r in receipt['rows'] if r['mode']<48])
+                         [r['sha'] for r in receipt['rows'] if r['mode']<64])
         rows = receipt['rows']
-        self.assertEqual([r["payload"] for r in rows[-4:]], [18046,17629,17472,17363])
-        self.assertEqual(receipt["minimum"],17468)
+        self.assertEqual([r["payload"] for r in rows[8:12]], [18046,17629,17472,17363])
+        self.assertEqual([r["payload"] for r in rows[12:]], [17250,17312,17353,17281,17338,17139])
+        self.assertEqual(receipt["minimum"],17244)
         self.assertEqual(tuple(r['mode'] for r in rows), minarc.SPATIAL_MODES)
         overhead = minarc.HEADER.size + minarc.FRAME.size
         for r in rows:
@@ -122,3 +123,22 @@ class Spatial(unittest.TestCase):
             self.assertRegex(result.stderr,rb'warped [1-9]')
             packet.write_bytes(result.stdout)
             self.assertEqual(subprocess.check_output([exe,'d',packet]),raw)
+
+    def test_five_offers(self):
+        self.assertEqual(minarc.SPATIAL_MODES[-6:], (65,66,68,72,80,95))
+        import random
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td)/'source'
+            packet = Path(td)/'packet'
+            exe = minarc.CORE/'spatial'
+            for raw in (bytes(4096), random.Random(31).randbytes(4106),
+                        bytes([0x88,0xf0,0x11,0x33])*1024):
+                src.write_bytes(raw)
+                for mode in (65,66,68,72,80,95):
+                    wire = subprocess.check_output([exe,'c',src,str(mode)])
+                    self.assertEqual(wire[16],mode)
+                    packet.write_bytes(wire)
+                    self.assertEqual(subprocess.check_output([exe,'d',packet]),raw)
+                for mode in (56,64,67,94,96,255):
+                    packet.write_bytes(wire[:16]+bytes([mode])+wire[17:])
+                    self.assertNotEqual(subprocess.run([exe,'d',packet],capture_output=True).returncode,0)

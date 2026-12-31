@@ -181,7 +181,7 @@ def read_outcome(data,temp):
         run("outcomes",["decode",packet],root,raw)
         return raw.read_bytes()
 
-SPATIAL_MODES = (4, 5, 6, 7, 9, 21, 33, 37, 45, 41, 53, 49)
+SPATIAL_MODES = (4, 5, 6, 7, 9, 21, 33, 37, 45, 41, 53, 49, 65, 66, 68, 72, 80, 95)
 
 
 def spatial_improves(candidate, incumbent):
