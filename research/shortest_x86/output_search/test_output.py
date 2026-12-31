@@ -1,3 +1,4 @@
+import json
 import random
 import subprocess as sp
 import tempfile
@@ -9,6 +10,28 @@ from mutate import evaluate
 
 
 class OutputTest(unittest.TestCase):
+    def test_certificate(self):
+        from certificate import check
+        rows = [json.loads((HERE/(name+'.json')).read_text())
+                for name in ('result','mutations','audit','replay')]
+        proof = (HERE/'Search.lean').read_text()
+        check(*rows,proof)
+        rows[0]['direct'][0]['overhead'] -= 1
+        with self.assertRaises(ValueError):
+            check(*rows,proof)
+        rows[0]['direct'][0]['overhead'] += 1
+        rows[-1]['status'] = -9
+        with self.assertRaises(ValueError):
+            check(*rows,proof)
+
+    def test_seam(self):
+        import seam
+        code = bytes.fromhex("fc be e3034000 bf f0485502 6a20 59")
+        for k in (0,1,6,11,13,14):
+            self.assertTrue(seam.compatible(code[:k],code[k:],0x4003e3))
+            self.assertFalse(seam.compatible(code[:k],code[k:],0x4003e4))
+        self.assertFalse(seam.compatible(code[:12]+b"!",code[13:],0x4003e3))
+
     def test_walk(self):
         for seed in range(32):
             for n in (4,6):

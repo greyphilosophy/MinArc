@@ -1,0 +1,37 @@
+{
+  "reference": "3c884a51b8c2975df7ae4877b38f8524ca3b1f0bfc3652eac42f5a650d7ee393",
+  "inner": "fb47b7cdea8c6fef2672c3fa62a8cf274dbc7f84dde1888dd713c4ee2f0bb5f7",
+  "size": 587236,
+  "rows": [
+    {
+      "cut": 0,
+      "sha": "6276048f2113d68554a544f7d98c96d5dbeac514644613365d21c3c12b74896f"
+    },
+    {
+      "cut": 1,
+      "sha": "d9a0d77be14c5a4d2f535d063d2a71a6caece4f545a861b16122b99ff7d1a0de"
+    },
+    {
+      "cut": 6,
+      "sha": "0e0742e818b5815f22ee8623758fce3eaf371789cf4b5e6304930291cfaaa5e9"
+    },
+    {
+      "cut": 11,
+      "sha": "6ffa309e1729be92efa3e5105c80212deea569b054b917413d1d985def599372"
+    },
+    {
+      "cut": 13,
+      "sha": "92b2628580100d62f26292e2a60b36889d0838ba6ae7efba1364ee2da5123083"
+    },
+    {
+      "cut": 14,
+      "sha": "1d6a307f00901b4407b217afe4e609aa2dbfbd824837aaa1c8297273afed4a5e"
+    }
+  ],
+  "total": {
+    "wall": 24.7629644500048,
+    "user": 18.454085000000003,
+    "system": 5.5304459999999995
+  },
+  "peak_child_KiB": 34048
+}

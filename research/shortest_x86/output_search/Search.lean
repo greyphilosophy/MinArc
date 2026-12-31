@@ -7,7 +7,7 @@ abbrev Bytes := List UInt8
 -- Copy one byte at a time, so distance < length permits overlap.
 def copy (s : Bytes) (dist : Nat) : Nat → Bytes
   | 0 => s
-  | n+1 => copy (s ++ [s[s.length - dist]!]) dist n
+  | n+1 => copy (s ++ [(s[s.length - dist]?).getD 0]) dist n
 
 inductive Op where
   | literal (xs : Bytes)
@@ -86,14 +86,50 @@ theorem extend {w bound : Nat} {old new : List Nat}
   · exact done n h
   · exact Nat.le_trans le (lower n h)
 
+-- A checked potential certifies an entire acyclic packet search without
+-- enumerating every path. The machine state here is the decoded prefix.
+inductive Path (edge : Nat → Nat → Nat → Prop) : Nat → Nat → Nat → Prop where
+  | stop (i) : Path edge i i 0
+  | step {i j n c k} : edge i j c → Path edge j n k → Path edge i n (c+k)
+
+-- A short copy may use the compact two-byte distance variant.
+def distanceBytes (compact : Bool) (distance : Nat) : Nat :=
+  if compact && distance < 32768 then 2 else 3
+
+theorem compactDistance (d : Nat) (h : d < 32768) :
+    distanceBytes true d + 1 = distanceBytes false d := by
+  simp [distanceBytes, h]
+
+theorem lowerBound {edge : Nat → Nat → Nat → Prop} (v : Nat → Nat)
+    (relax : ∀ i j c, edge i j c → v i ≤ c + v j)
+    {i n k} (p : Path edge i n k) : v i ≤ k + v n := by
+  induction p with
+  | stop => simp
+  | step e _ ih =>
+    have h := relax _ _ _ e
+    omega
+
+theorem optimalPath {edge : Nat → Nat → Nat → Prop} (v : Nat → Nat)
+    (relax : ∀ i j c, edge i j c → v i ≤ c + v j)
+    {n} (terminal : v n = 0) (witness : Path edge 0 n (v 0)) :
+    (∃ k, Path edge 0 n k ∧ k = v 0) ∧ ∀ k, Path edge 0 n k → v 0 ≤ k := by
+  refine ⟨⟨_, witness, rfl⟩, ?_⟩
+  intro k p
+  simpa [terminal] using lowerBound v relax p
+
 def direct : List Nat := [3166166+4450, 2742972+4468, 1751717+4483, 1742777+4503]
+def mutated : List Nat := [
+  1742777+4503, 1754485+4499, 1745502+4498, 1748351+4505, 1788925+4499,
+  1744009+4503, 1473831+4505, 1473128+4504, 1480841+4503, 1481610+4510,
+  1507849+4503, 1753336+4496, 1469330+4510]
 def cuts : List Nat := [0,1,6,11,13,14]
 def layouts := cuts.map (571314 - ·)
 
 theorem calgary :
     1747280 ∈ direct ∧ Closed 1747280 direct ∧
-    571300 ∈ layouts ∧ Closed 571300 (layouts ++ direct) := by
-  unfold Closed layouts cuts direct
+    1473840 ∈ mutated ∧ Closed 1473840 (direct ++ mutated) ∧
+    571300 ∈ layouts ∧ Closed 571300 (layouts ++ direct ++ mutated) := by
+  unfold Closed layouts cuts direct mutated
   simp
 
 end OutputSearch

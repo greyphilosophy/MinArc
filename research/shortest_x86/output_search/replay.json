@@ -1,0 +1,18 @@
+{
+  "winner": "1d6a307f00901b4407b217afe4e609aa2dbfbd824837aaa1c8297273afed4a5e",
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "bytes": 3141622,
+  "status": 0,
+  "exact": true,
+  "native": {
+    "wall": 1040.0297610400012,
+    "user": 1016.3124829999999,
+    "system": 7.695614999999999
+  },
+  "total": {
+    "wall": 1040.5741801440017,
+    "user": 1016.4110499999999,
+    "system": 8.068719999999999
+  },
+  "peak_KiB": 757952
+}

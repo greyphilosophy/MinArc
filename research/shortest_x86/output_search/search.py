@@ -9,6 +9,7 @@ import struct
 import subprocess as sp
 import tempfile
 import time
+import seam
 
 HERE = Path(__file__).resolve().parent
 CONTROL = '6276048f2113d68554a544f7d98c96d5dbeac514644613365d21c3c12b74896f'
@@ -23,6 +24,7 @@ def layout(control, cut):
     if digest(control) != CONTROL or cut not in CUTS:
         raise ValueError('unsupported ELF or instruction boundary')
     if not cut:
+        seam.check(control,cut)
         return control
     b = bytearray(control)
     # RX sizes, mask pointer, packed end comparison and environment pointer.
@@ -33,6 +35,7 @@ def layout(control, cut):
     b[24] = 184
     b[184:186+cut] = b[232:232+cut] + bytes([235, 46-cut])
     del b[232:232+cut]
+    seam.check(b,cut)
     return bytes(b)
 
 
