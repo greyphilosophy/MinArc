@@ -18,7 +18,32 @@ FRAME = struct.Struct("<II32s")
 MAGIC = b"MNA1"
 VARIABLE = b"MNP1"
 MIB = 1<<20
-BANK_FLAG = 1<<31  # MNA6 through MNA9, any stored member needs persistent history
+BANK_FLAG = 1 << 31
+
+# Each revision inherits the preceding member types. MNP1 and MNX1 are
+# independent formats, so neither participates in this ordering.
+REVISIONS = (
+    MAGIC, b"MNA2", b"MNA3", b"MNA4", b"MNA5",
+    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1",
+)
+FRAMED_FORMATS = {*REVISIONS, VARIABLE, b"MNX1"}
+IMPLICIT_BANK = {b"MNA3", b"MNA4", b"MNA5"}
+FLAGGED_BANK = {*REVISIONS[5:], b"MNX1"}
+
+# The encoder selects the newest required revision. The reader uses the
+# same introduction points to reject newer tags in older archives.
+MEMBER_REVISION = {
+    b"T": b"MNA2", b"E": b"MNA2",
+    b"OCM4": b"MNA4", b"OC5A": b"MNA4", b"OCSW": b"MNA5",
+    b"G": b"MNA6", b"V": b"MNA7", b"A": b"MNA8",
+    b"Y": b"MNA9", b"S": b"MNS1",
+}
+MEMBERS = {
+    magic: frozenset(tag for tag, first in MEMBER_REVISION.items()
+                     if first in REVISIONS[:i + 1])
+    for i, magic in enumerate(REVISIONS)
+}
+
 
 def digest(path):
     with path.open("rb") as f:
@@ -159,7 +184,6 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
         search_stats=x86_general.ledger(HEADER.size)
         if stats is not None:
             stats['x86_search']=search_stats
-    set_used=False
     if sets:
         from collections import Counter
         set_stats=Counter(prior_bytes=HEADER.size,selected_bytes=HEADER.size)
@@ -170,16 +194,12 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
         target_stats=families.ledger(HEADER.size)
         if stats is not None:
             stats['targets']=target_stats
-    target_used=False
-    magic=MAGIC
-    splice_used=False
-    transform_used=False
+    required = {MAGIC}
     if frontier_depth is not None:
         from optimization import frontier
         bounds=frontier.ledger(frontier_depth,frontier_limit,HEADER.size)
         if stats is not None:
             stats['frontier']=bounds
-    graph_used=False
     bank_used=False
     metrics=None
     if reconstruct or steiner:
@@ -222,8 +242,7 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 from template_codec import choose
                 selected=choose(data,buf)
                 if len(selected)<len(buf):
-                    if magic==MAGIC:
-                        magic=b"MNA2"
+                    required.add(MEMBER_REVISION[b"T"])
                     buf=selected
             if bank:
                 candidate,sizes=bank.encode(data)
@@ -241,12 +260,11 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                         stats['path_bytes'][j]+=FRAME.size+cost
                     winner=(-1,candidate[0]-128,len(TAGS),len(TAGS)+1,len(TAGS)+2)[choice]
                     stats['wins'][winner]+=1
-                if choice==4:
-                    magic=b"MNA5"
-                elif choice>=2 and magic!=b"MNA5":
-                    magic=b"MNA4"
-                elif choice==1 and magic not in (b"MNA4",b"MNA5"):
-                    magic=b"MNA3"
+                if choice == 1:
+                    required.add(b"MNA3")
+                elif choice >= 2:
+                    signature = (b"OCM4", b"OC5A", b"OCSW")[choice - 2]
+                    required.add(MEMBER_REVISION[signature])
                 buf=choices[choice]
             if reconstruct and not steiner:
                 graph=graph_codec.encode(data,metrics)
@@ -254,7 +272,7 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 metrics['candidate_bytes']+=FRAME.size+len(graph)
                 if len(graph)<len(buf):
                     check(graph_codec.decode(graph,len(data))==data,"reconstruction replay failed")
-                    graph_used=True
+                    required.add(MEMBER_REVISION[b"G"])
                     metrics['wins']+=1
                     buf=graph
             if splice:
@@ -268,12 +286,12 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
             if frontier_depth is not None:
                 selected=frontier.choose(data,buf,bounds,FRAME.size)
                 if len(selected)<len(buf):
-                    transform_used=True
+                    required.add(MEMBER_REVISION[b"V"])
                     buf=selected
             if x86_search:
                 selected=x86_general.choose(data,buf,search_stats,FRAME.size)
                 if len(selected)<len(buf):
-                    transform_used=True
+                    required.add(MEMBER_REVISION[b"V"])
                     buf=selected
             if automatic:
                 selected=router.choose(data,buf,audit,FRAME.size)
@@ -281,9 +299,8 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     buf=selected
                     if ledger is not None and len(ledger)>rows:
                         ledger[-1]['auto_'+chr(buf[0])]=len(buf)
-                    transform_used |= buf[:1]==b'V'
-                    target_used |= buf[:1]==b'Y'
-                    splice_used |= buf[:1]==b'A'
+                    if buf[:1] in (b"V", b"Y", b"A"):
+                        required.add(MEMBER_REVISION[buf[:1]])
             if steiner:
                 started=time.process_time_ns()
                 graph=graph_codec.encode(data,metrics,shared=True)
@@ -291,30 +308,25 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 metrics['candidate_bytes']+=FRAME.size+len(graph)
                 check(graph_codec.decode(graph,len(data))==data,"Steiner member replay failed")
                 if len(graph)<len(buf):
-                    graph_used=True
+                    required.add(MEMBER_REVISION[b"G"])
                     metrics['wins']+=1
                     buf=graph
                 metrics['cpu_ns']+=time.process_time_ns()-started
             if sets and buf[:1]==b'S':
-                set_used=True
+                required.add(MEMBER_REVISION[b"S"])
             if targets and buf[:1]==b'Y':
-                target_used=True
+                required.add(MEMBER_REVISION[b"Y"])
             if splice and buf[:1]==b'A':
-                splice_used=True
+                required.add(MEMBER_REVISION[b"A"])
             if bank and buf[0] in TAGS:
                 bank_used=True
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
         dst.seek(0)
-        if graph_used or transform_used or splice_used or target_used or set_used:
-            magic=b"MNA8" if splice_used else b"MNA7" if transform_used else b"MNA6"
-            if target_used:
-                magic=b"MNA9"
-            if set_used:
-                magic=b"MNS1"
-            if bank_used:
-                chunk |= BANK_FLAG
+        magic = max(required, key=REVISIONS.index)
+        if magic in FLAGGED_BANK and bank_used:
+            chunk |= BANK_FLAG
         dst.write(HEADER.pack(magic,total,chunk,sha.digest()))
     return magic.decode("ascii")
 
@@ -333,6 +345,56 @@ def uncode(src,temp,out,cache=()):
         else:
             run("restore",[src],temp,out)
 
+def decode_member(data, n, size, magic, members, temp):
+    """Decode a checksummed frame that does not consume bank history."""
+    tag = data[:1]
+    if tag == b"\0":
+        return data[1:]
+    if magic == b"MNX1":
+        from optimization.layout import recover as restore_layout
+        check(n == size, "expected one layout member")
+        return restore_layout(data, n, lambda pkt: read_outcome(pkt, temp))
+    if magic in FLAGGED_BANK and data[0] in TAGS:
+        raise ValueError("missing bank flag")
+    if tag == b"R":
+        check(len(data) == 2, "invalid repeat")
+        return data[1:] * n
+    if tag in members:
+        if tag == b"S":
+            from optimization.sets import decode
+            result = decode(data, n)
+            return read_outcome(result, temp) if data[1] else result
+        if tag == b"Y":
+            from optimization.targets import decode
+            result = decode(data, n)
+            return read_outcome(result, temp) if data[1] & 2 else result
+        if tag == b"A":
+            from optimization.splice import decode
+            return decode(data, n)
+        if tag == b"V":
+            from optimization.transforms import decode
+            return decode(data, n)
+        if tag == b"G":
+            from optimization.graph_codec import decode
+            return decode(data, n)
+        if tag in (b"T", b"E"):
+            from template_codec import decode, adaptive
+            if tag == b"T":
+                return decode(data[1:], n)
+            return adaptive(data[1:], n, "decode")
+
+    declared = int.from_bytes(data[4:8], "little")
+    if len(data) >= 4 and data[:4] in members:
+        check(len(data) >= 31 and declared == n, "invalid outcome header")
+        return read_outcome(data, temp)
+
+    check(len(data) >= 12 and declared == n, "invalid model header")
+    packet, raw = temp / "packet", temp / "raw"
+    packet.write_bytes(data)
+    uncode(packet, temp, raw)
+    return raw.read_bytes()
+
+
 def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
@@ -345,7 +407,7 @@ def recover(src,out,temp,cache):
         if magic == b"MAB1" and not SLIM:
             from optimization import abstraction
             return abstraction.recover(src,out,temp)
-        if magic not in (MAGIC,VARIABLE,b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNX1"):
+        if magic not in FRAMED_FORMATS:
             check(head[:4]==b"FJX2" and src.stat().st_size==167465290 and digest(src)==REFERENCE,
                   "expected MNA1 or the exact enwik9 reference archive")
             uncode(src,temp,out,cache)
@@ -354,8 +416,9 @@ def recover(src,out,temp,cache):
         check(not cache,"--cache requires the enwik9 reference archive")
         check(len(head)==HEADER.size,"short header")
         _,size,chunk,expected=HEADER.unpack(head)
-        needs_bank=magic in (b"MNA3",b"MNA4",b"MNA5")
-        if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1",b"MNX1"):
+        members = MEMBERS.get(magic, ())
+        needs_bank = magic in IMPLICIT_BANK
+        if magic in FLAGGED_BANK:
             needs_bank=bool(chunk & BANK_FLAG)
             chunk &= ~BANK_FLAG
         # Only prototype MNA2 partitions used the 1 GiB span.
@@ -376,53 +439,11 @@ def recover(src,out,temp,cache):
                 check(valid and 1<=m<=n+1,"bad frame dimensions")
                 data=f.read(m)
                 check(len(data)==m and hashlib.sha256(data).digest()==key,"member checksum failed")
-                if magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[0] in TAGS:
-                    check(needs_bank,"missing bank flag")
-                carried=bank is not None and data[0] in TAGS
+                carried = data[0] in TAGS and bank is not None
                 if carried:
-                    restored=bank.decode(data,n)
-                elif data[:1]==b'\0':
-                    restored=data[1:]
-                elif magic==b"MNX1":
-                    from optimization.layout import recover as restore_layout
-                    check(n==size,"expected one layout member")
-                    restored=restore_layout(data,n,lambda pkt: read_outcome(pkt,temp))
-                elif magic==b"MNS1" and data[:1]==b'S':
-                    from optimization.sets import decode as read_sets
-                    restored=read_sets(data,n)
-                    if data[1]:
-                        restored=read_outcome(restored,temp)
-                elif magic in (b"MNA9",b"MNS1") and data[:1]==b'Y':
-                    from optimization.targets import decode as read_target
-                    restored=read_target(data,n)
-                    if data[1]&2:
-                        restored=read_outcome(restored,temp)
-                elif magic in (b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'A':
-                    from optimization.splice import decode as read_splice
-                    restored=read_splice(data,n)
-                elif magic in (b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'V':
-                    from optimization.transforms import decode as read_transform
-                    restored=read_transform(data,n)
-                elif magic in (b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1]==b'G':
-                    from optimization.graph_codec import decode as read_graph
-                    restored=read_graph(data,n)
-                elif data[:1]==b'R':
-                    check(m==2,"invalid repeat")
-                    restored=data[1:]*n
-                elif magic in (b"MNA2",b"MNA3",b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:1] in (b'T',b'E'):
-                    from template_codec import decode, adaptive
-                    restored=(decode(data[1:],n) if data[:1]==b'T'
-                              else adaptive(data[1:],n,'decode'))
-                elif ((magic in (b"MNA4",b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:4] in (b'OCM4',b'OC5A'))
-                      or (magic in (b"MNA5",b"MNA6",b"MNA7",b"MNA8",b"MNA9",b"MNS1") and data[:4]==b'OCSW')):
-                    check(m>=31 and int.from_bytes(data[4:8],"little")==n,"invalid outcome header")
-                    restored=read_outcome(data,temp)
+                    restored = bank.decode(data, n)
                 else:
-                    check(m>=12 and int.from_bytes(data[4:8],"little")==n,"invalid model header")
-                    packet,raw=temp/"packet",temp/"raw"
-                    packet.write_bytes(data)
-                    uncode(packet,temp,raw)
-                    restored=raw.read_bytes()
+                    restored = decode_member(data, n, size, magic, members, temp)
                 check(len(restored)==n,"wrong member length")
                 if bank and not carried and remaining>n:
                     bank.observe(restored)
