@@ -60,6 +60,8 @@ check_schedule Alphabet Recursive "Verified 192 descriptors, 839 bits, 3141622 b
 check_schedule Derived Predictor "Verified 192 schedules, 1342 bits, 3141622 bytes"
 python3 -m unittest optimization.test_splice
 lean -DwarningAsError=true -o "$build/proofs/Primitives.olean" proofs/Primitives.lean
+lean -DwarningAsError=true proofs/Capacity.lean
+python3 -m unittest research.shortest_x86.applicability.test_primitive
 lean -DwarningAsError=true -o "$build/proofs/Length.olean" proofs/Length.lean
 lean -DwarningAsError=true proofs/LengthTests.lean
 lean -DwarningAsError=true -o "$build/proofs/ChampionBudget.olean" proofs/ChampionBudget.lean

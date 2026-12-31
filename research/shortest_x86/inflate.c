@@ -21,7 +21,9 @@ static void send(const byte *p, size n) {
     }
 }
 
-#ifdef DERIVED
+#ifdef PRIMITIVE
+#include "applicability/primitive.h"
+#elif defined(DERIVED)
 #include "applicability/derived.h"
 #elif defined(PERIOD)
 static __attribute__((used)) void repeat(void) {
