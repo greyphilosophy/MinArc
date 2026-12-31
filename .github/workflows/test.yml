@@ -12,6 +12,9 @@ jobs:
           persist-credentials: false
       - run: bash core/build.sh
       - run: python3 selftest.py
+      - name: Check archived decoder sources and optimizer batches
+        working-directory: research/shortest_x86/rate_synthesis
+        run: python3 -m unittest -v test_synthesis test_experiment
       - name: Install pinned Lean toolchain
         run: |
           sudo apt-get update

@@ -88,9 +88,12 @@ def test(args):
     (d/'row.json').write_text(json.dumps(info,indent=1))
     print(plan['name'],'total',info['total'],flush=True)
     return info
-def batch(name,plans,workers=3):
-    t=clock()
-    cache,cal=map(lambda s:P(s).resolve(),sys.argv[1:3])
+def batch(name, plans, workers=3, *, cache=None, corpus=None):
+    t = clock()
+    # Keep the original standalone control, fit and palette entry points.
+    if cache is None and corpus is None:
+        cache, corpus = sys.argv[1:3]
+    cache, cal = P(cache).resolve(), P(corpus).resolve()
     D.mkdir(exist_ok=True)
     with mp.get_context('fork').Pool(workers) as pool:
         rows=pool.map(test,[(p,cache,cal) for p in plans],chunksize=1)

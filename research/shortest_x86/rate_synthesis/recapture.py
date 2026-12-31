@@ -17,7 +17,8 @@ def capture(cache,corpus):
     t=clock()
     raw=(ROOT/'probe/inner').read_bytes()
     require(sha(raw)=='694dacf95043a26ab4634baf91342e31cbeab450f12def9e311b972ce2880a2a')
-    source=(ROOT/'probe/decoder.cpp').read_text()
+    from decoder_source import probe
+    source = probe()
     require(sha(source.encode())=='ecb3109540670b2eee7e8695176068227104cf01c70992a5e3446551c844a942')
     target=bytearray()
     for line in (ROOT/'calgary.sha256').read_text().splitlines():

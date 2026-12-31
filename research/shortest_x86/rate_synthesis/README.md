@@ -44,6 +44,30 @@ python3 -B -m unittest -v test_synthesis
 python3 -B verify_record.py
 ```
 
+The checkout keeps one control decoder in `newer/decoder.cpp`. The trace probe
+uses `decoder_source.probe()`. The linker binds the side-stream offset for
+each model with `link.for_stream()`. The verifier regenerates the probe and
+all eleven decoder sources and checks their exact bytes against the historical
+manifest. `DRIVERS.sha256` covers the revised local drivers separately.
+
+Run `python3 -m unittest test_synthesis test_experiment` from this directory
+for the offline checks. In a fresh rebuild with the archive inputs restored,
+`experiment.py CACHE CALGARY` runs control, learned and shared batches in order
+with one, three and two workers respectively. The individual scripts still work.
+Keep the original ZIP intact for historical reproduction.
+
+To rebuild all eleven native executables from their archived arithmetic streams,
+use the pinned Linux toolchain below and run the following in the checkout.
+
+```sh
+MINARC_RATE_ARCHIVE=/path/to/MinArc-Rate-Synthesis.zip python3 -m unittest test_rebuild
+```
+
+This checks the ZIP digest before extraction, compiles and runs the host prefix
+encoder in a temporary directory, and compares each source, inner image and
+final executable byte for byte. It does not refit the models or execute the
+generated decoders. Use the separate replay instructions for output checks.
+
 The original MinArc-Rate-Synthesis.zip is stored separately in the experiment owner’s Library. The repository omits compressed corpus data, binaries and redundant generated sources. To check the complete package before extracting it into a fresh directory, run `python3 -B verify_record.py /path/to/MinArc-Rate-Synthesis.zip`. The following instructions apply to that extracted package.
 
 ## Reproduction
