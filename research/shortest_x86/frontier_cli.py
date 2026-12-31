@@ -105,7 +105,7 @@ def main():
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
     sharing=subs.add_parser('shared-corrections', help='discover grouped second-stage updates')
-    sharing.add_argument('mode',choices=['audit','bench','cached','native'])
+    sharing.add_argument('mode',choices=['joint','joint-audit','audit','bench','cached','native'])
     for arg in ('directory','corpus','control','cache'):
         sharing.add_argument(arg,type=Path,nargs='?')
     pos=subs.add_parser("positional",help="discover Calgary mask bases and verify cached traces")
@@ -138,6 +138,14 @@ def main():
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
         from research.shortest_x86.sharing import run, verify
+        if args.mode in ('joint','joint-audit'):
+            from research.shortest_x86.sharing import joint
+            if args.mode=='joint-audit':
+                return print(joint.published())
+            if not all([args.directory,args.corpus,args.control,args.cache]):
+                sharing.error('provide DIRECTORY CALGARY CONTROL CACHE')
+            return print(joint.bench(*(p.resolve() for p in
+                         [args.directory,args.cache,args.control,args.corpus])))
         if args.mode=='audit':
             data=json.loads((run.HERE/'report.json').read_text())
             run.check(verify.certificate(data)==(run.HERE/'Ledger.lean').read_text())
