@@ -82,7 +82,17 @@ def main():
     rank.add_argument('calgary',type=Path)
     rank.add_argument('control',type=Path)
     rank.add_argument('directory',type=Path,help='fresh result directory')
+    residual=subs.add_parser('conditional',help='check or replay the conditional Calgary frontier')
+    residual.add_argument('directory',type=Path,nargs='?',help='linked build directory or winning ELF')
+    residual.add_argument('--calgary',type=Path,help='replay selected ELF on full concatenation')
     args=parser.parse_args()
+    if args.command=='conditional':
+        from conditional import optimizer
+        if args.calgary and not args.directory:
+            parser.error('native replay needs a build directory or winning ELF')
+        print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
+                         else optimizer.check(),indent=2))
+        return
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)
