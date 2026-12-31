@@ -13,6 +13,7 @@ if __name__=='__main__':
     if args and args[0]=='quant':
         sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.quant.search', *args[1:]]))
     tools={
+        'output-forum': 'output_search/forum.py',
         'output-schema': 'output_search/schema_search.py',
         'output-distant': 'output_search/distant.py',
         'output-inherit': 'output_search/inherit.py',
