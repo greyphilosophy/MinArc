@@ -40,6 +40,10 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    experts = subs.add_parser('causal-experts', help='price online Calgary expert graphs and layouts')
+    experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
+    for arg in ('directory', 'corpus', 'control', 'cache'):
+        experts.add_argument(arg, type=Path, nargs='?')
     plan_share=subs.add_parser('sharing',help='saturate Plan 26 sharing rewrites')
     plan_share.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     architecture=subs.add_parser('architecture',help='synthesize and price Calgary predictive graphs')
@@ -130,6 +134,24 @@ def main():
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
+    if args.command == 'causal-experts':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.sharing import experts as ex
+        if args.mode == 'bench':
+            inputs = (args.directory, args.corpus, args.control, args.cache)
+            if not all(inputs):
+                experts.error('provide NEW_DIRECTORY CALGARY CONTROL CACHE')
+            ex.bench(*(p.resolve() for p in inputs))
+        elif args.mode in ('native', 'cached'):
+            if not args.directory or not args.corpus:
+                experts.error('provide DIRECTORY CALGARY')
+            ex.replay(args.directory, args.corpus, args.mode == 'native')
+        else:
+            report = json.loads((ex.HERE / 'experts.json').read_text())
+            ex.check(ex.certificate(report) == (ex.HERE / 'ExpertLedger.lean').read_text())
+            print(ex.audit(report))
+        return
     if args.command=='weighted-masks':
         from synth.search import benchmark
         benchmark(args.control,args.output,args.replay)
