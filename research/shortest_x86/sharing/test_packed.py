@@ -43,7 +43,7 @@ class Packed(unittest.TestCase):
     def test_interrupted_costs(self):
         from .packed_audit import WIN, validate_native
         records = read('interruptions')
-        self.assertAlmostEqual(sum(r['user'] + r['system'] for r in records), 428.941186)
+        self.assertAlmostEqual(sum(r['user'] + r['system'] for r in records), 1047.235089)
         for r in records:
             self.assertEqual((r['image'],r['exit'],r['size']), (WIN,-9,0))
             with self.assertRaises(ValueError):

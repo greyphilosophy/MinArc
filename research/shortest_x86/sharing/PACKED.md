@@ -85,7 +85,7 @@ CI, and file packaging. The previous run did not record warm peak RSS.
 ## Standalone attempts
 
 The first two runs used an independently hash-checked solid reference.
-The third read the 14 original files and verified their hashes directly.
+The last two read the 14 original files and verified their hashes directly.
 Each used the same pinned ELF in an empty working directory with empty
 environment and no input. No trace or side files were passed to it.
 
@@ -94,9 +94,10 @@ environment and no input. No trace or side files were passed to it.
 | 1 | 97.040 | 98.259 | 571416 | −9 |
 | 2 | 267.676 | 268.447 | 606016 | −9 |
 | 3 | 64.225 | 78.000 | 536344 | −9 |
+| 4 | 618.294 | 618.931 | 663448 | −9 |
 
-All three processes were killed before output. Host OOM counts rose
-during the experiment without identifying the affected PIDs. The three
-attempts used 428.941 CPU seconds including user and system time.
-The subtotal including warm work is 1,314.587 CPU seconds. These failed
+All four processes were killed before output. Host OOM counts rose
+during the experiment without identifying the affected PIDs. The four
+attempts used 1,047.235 CPU seconds including user and system time.
+The subtotal including warm work is 1,932.881 CPU seconds. These failed
 attempts do not establish a standalone decode time or output.

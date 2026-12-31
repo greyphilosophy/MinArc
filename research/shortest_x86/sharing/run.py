@@ -101,7 +101,7 @@ def decoder(w, length, transpose):
     return src
 
 
-def link(w, packet, transpose, adjust=None):
+def link(w, packet, transpose, adjust=None, limit=None):
     main = (w / "main").read_bytes()
     payload = packet[:42581] + main + packet[-22826:]
     src = decoder(w, len(main), transpose)
@@ -112,7 +112,7 @@ def link(w, packet, transpose, adjust=None):
         json.loads((X / "shared.json").read_text())["rows"], key=lambda r: r["total"]
     )
     masks = parse_masks(bytes.fromhex(digits["digits"]))
-    elf, packed, count = outer(w, inner, payload[4800:], masks)
+    elf, packed, count = outer(w, inner, payload[4800:], masks, limit)
     final = compact(elf, masks, count)
     check(handoff(final) == inner)
     return final, dict(

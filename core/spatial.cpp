@@ -36,10 +36,11 @@ static U discover(const vector<B>& data) {
 }
 
 struct Pair { B count[2]{}; };
-static constexpr int K=48;
+static constexpr int extendedContexts=80;
+#include "pixel.h"
 struct Spatial {
-    vector<Pair> memory=vector<Pair>(K<<17);
-    int weights[4096][K+2]{},logit[256],sigmoid[8193];
+
+    int logit[256],sigmoid[8193];
     Spatial(){
         // Integer base-2 log and inverse. No libm dependency on replay.
         int index=0;
@@ -52,7 +53,10 @@ struct Spatial {
             if(value<(1ull<<44))value+=(value*5694+524288)>>20;
         }
     }
-    template<bool dec> void process(vector<B>& raw,U w,U mode,AC& ac){
+    template<bool dec,int K> void process(vector<B>& raw,U w,U mode,AC& ac){
+        auto pixel=K==extendedContexts?make_unique<Pixel>():nullptr;
+        vector<Pair> memory(K<<17);
+        vector<array<int,K+2>> weights(pixel?0:4096);
         U n=raw.size()*8, stride=w*8;
         vector<B> bits(n+9*stride+64);
         B *p=bits.data()+9*stride+32;
@@ -137,41 +141,78 @@ struct Spatial {
                 keys[17]=shape+512*near;
                 keys[19]=shape+512*height;
                 keys[28]=basic+2048*min(previous,31u);
-                int *banks[]={weights[0],weights[1+near],weights[33+fine],weights[1100+length+32*(near&15)],weights[1700+height+32*(near&15)],weights[2300+shape]};
-                int x[K+2],sum=0;
+                if constexpr(K==extendedContexts){
+                    // Track same-colour paths from the last decoded scan lines.
+                    U paths[7]{};
+                    for(int slope=-3;slope<=3;slope++){
+                        U column=0;
+                        for(int r=1;r<=8;r++)
+                            column=2*column+((rows[r]>>(12+(slope*r)/2))&1);
+                        paths[3+slope]=column;
+                        keys[j++]=column+256*(l&15)+4096*((a>>10)&31);
+                        U changes=column^((column<<1)|(l&1));
+                        keys[j++]=basic+2048*__builtin_clz((changes<<24)|1u);
+                    }
+                    for(int t=0;t<5;t++)
+                        keys[j++]=(paths[t]<<16)+(paths[t+2]<<8)+paths[3]+(l&7)*16777216;
+                    U dilate=a|b|c,erode=a&b&c;
+                    for(auto row:{dilate,erode,(a&b)|(b&c)|(a&c)}){
+                        keys[j++]=basic+2048*((row>>8)&511);
+                        keys[j++]=(l&63)+64*((row>>6)&8191);
+                    }
+                    keys[j++]=basic+2048*((a^b)>>9&127);
+                    keys[j++]=basic+2048*((b^c)>>9&127);
+                    keys[j++]=basic+2048*min(15u,length)+32768*min(height,15u);
+                    keys[j++]=(l&3)+4*((a>>11)&7)+32*min(previous,15u)+512*length;
+                    keys[j++]=shape+512*((b>>9)&127);
+                    keys[j++]=basic+2048*__builtin_popcount((a^b)&0x1fffff);
+                    keys[j++]=basic+2048*__builtin_popcount((a^c)&0x1fffff);
+                }
+                U banks[]={0,1+near,33+fine,1100+length+32*(near&15),1700+height+32*(near&15),2300+shape};
+                int x[Pixel::N]{},sum=0;
                 Pair *cells[K];
                 for(int k=0;k<K;k++){
                     U h=keys[k]*0x85ebca6bu;
                     auto &v=memory[(k<<17)+(h>>15)];
                     cells[k]=&v;
                     x[k]=logit[v.count[1]]-logit[v.count[0]];
-                    for(auto bank:banks)sum+=x[k]*bank[k];
+                    if constexpr(K==extendedContexts){
+                        int d=int(v.count[1])-v.count[0];
+                        x[K+2+k]=256*d/(v.count[1]+v.count[0]+1);
+                    }else for(auto bank:banks)sum+=x[k]*weights[bank][k];
                 }
                 int vote=0,gap=0;
                 auto strip=[&](U lag){return (rows[(lag+8)/stride]>>5)&65535;};
                 bool active=patches.predict(strip,stride,l,strip(stride-8),strip(2*stride-8),vote,gap);
                 x[K]=clamp(vote*16,-2048,2048);
                 x[K+1]=clamp(gap*64,-2048,2048);
-                for(auto bank:banks)sum+=x[K]*bank[K]+x[K+1]*bank[K+1];
-                int z=clamp(sum/4096,-4096,4096);
-                int q=sigmoid[4096+z];
-                auto &cal=calibration[near][(z+4096+32)/64];
-                U total=cal[0]+cal[1];
-                if(mode&16) q=clamp(int((W(q)*128+W(cal[1])*65536)/(128+total)),1,65535);
-                y=ac.code<dec>(U(q)<<14,input);
-                if(active)patches.learn(y);
-                if(++cal[y]>=512)for(auto &v:cal)v=(v+1)/2;
-                streak=y==guess?streak+1:0;
-                for(int k=0;k<K+2;k++){
-                    if(k<K){
-                        auto &v=cells[k]->count;
-                        if(v[y]<255)++v[y];
-                        if(v[1-y]>5)v[1-y]=3+v[1-y]/2;
+                if constexpr(K==extendedContexts){
+                    pixel->patch(rows,basic,x+2*K+2);
+                    x[Pixel::N-1]=pixel->net.forward(rows,length,height);
+                    y=pixel->predict<dec>(x,input,ac,sigmoid,l,a,b,c,length,height,previous,near,fine,shape,mode);
+                    pixel->remember(y);
+                }else{
+                    for(auto bank:banks)sum+=x[K]*weights[bank][K]+x[K+1]*weights[bank][K+1];
+                    int z=clamp(sum/4096,-4096,4096);
+                    int q=sigmoid[4096+z];
+                    auto &cal=calibration[near][(z+4096+32)/64];
+                    U total=cal[0]+cal[1];
+                    if(mode&16) q=clamp(int((W(q)*128+W(cal[1])*65536)/(128+total)),1,65535);
+                    y=ac.code<dec>(U(q)<<14,input);
+                    if(++cal[y]>=512)for(auto &v:cal)v=(v+1)/2;
+                    for(int k=0;k<K+2;k++){
+                        int scale=1<<(20+(mode>>2)%4);
+                        int product=(int(y)*65536-q)*x[k];
+                        int step=(product+(product<0?-scale/2:scale/2))/scale;
+                        for(auto bank:banks)weights[bank][k]=clamp(weights[bank][k]+step,-4096,4096);
                     }
-                    int scale=1<<(20+(mode>>2)%4);
-                    int product=(int(y)*65536-q)*x[k];
-                    int step=(product+(product<0?-scale/2:scale/2))/scale;
-                    for(auto bank:banks)bank[k]=clamp(bank[k]+step,-4096,4096);
+                }
+                if(active)patches.learn(y);
+                streak=y==guess?streak+1:0;
+                for(auto cell:cells){
+                    auto &v=cell->count;
+                    if(v[y]<255)++v[y];
+                    if(v[1-y]>5)v[1-y]=3+v[1-y]/2;
                 }
             }
             if(y!=(l&1))previous=run;
@@ -197,12 +238,13 @@ int main(int argc,char**argv)try{
         char sig[4];
         if(n<22||!in.read(sig,4)||memcmp(sig,"SPB1",4))return 2;
         U size=rd(in),w=rd(in),crc=rd(in),mode=in.get();
-        if(!size||size>8388608||w<2||w>8192||size%w||mode>31)return 2;
+        if(!size||size>8388608||w<2||w>8192||size%w||mode>39)return 2;
         raw.resize(size);
         ac.b.v.resize(n-17);
         if(!in.read((char*)ac.b.v.data(),n-17))return 2;
         ac.x=ac.b.get(32);
-        Spatial().process<true>(raw,w,mode,ac);
+        if(mode>=32)Spatial().process<true,extendedContexts>(raw,w,mode,ac);
+        else Spatial().process<true,48>(raw,w,mode,ac);
         ac.check_end();
         if(crc32(0,raw.data(),size)!=crc)return 2;
         cout.write((char*)raw.data(),size);
@@ -214,8 +256,9 @@ int main(int argc,char**argv)try{
         if(op=="detect"){cout<<w;return 0;}
         if(op!="c"||!w||argc!=4)return 2;
         U mode=stoul(argv[3]);
-        if(mode>31)return 2;
-        Spatial().process<false>(raw,w,mode,ac);
+        if(mode>39)return 2;
+        if(mode>=32)Spatial().process<false,extendedContexts>(raw,w,mode,ac);
+        else Spatial().process<false,48>(raw,w,mode,ac);
         ac.finish();
         cout.write("SPB1",4);wr(cout,n);wr(cout,w);wr(cout,crc32(0,raw.data(),n));cout.put(mode);
         cout.write((char*)ac.b.v.data(),ac.b.v.size());
