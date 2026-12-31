@@ -204,3 +204,7 @@ python3 research/shortest_x86/frontier_cli.py shared-corrections audit
   python3 -m unittest test_sharing
   python3 ../frontier_cli.py sharing
 )
+
+lean -DwarningAsError=true research/shortest_x86/sharing/Factor.lean
+python3 -m unittest research.shortest_x86.sharing.test_factor
+python3 research/shortest_x86/frontier_cli.py factor99
