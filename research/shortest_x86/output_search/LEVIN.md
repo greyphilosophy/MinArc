@@ -3,7 +3,8 @@
 Run on Linux x86-64 with GCC 14.2, binutils 2.44 and Lean 4.19.
 Use a private destination. The images contain the input. Supply the
 augmented compact grammar control trace (little-endian uint16 per bit,
-MSB first), obtainable from output-compact-grammar.
+MSB first). Pass - for TRACE to generate aug-shared.trace inside the
+private output directory and record capture costs in the report.
 
 ```sh
 python3 -m optimization.x86 output-levin CALGARY TRACE /tmp/private-prices

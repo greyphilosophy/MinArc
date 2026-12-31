@@ -43,3 +43,17 @@ class LevinTest(unittest.TestCase):
         r['rows'].pop()
         with self.assertRaises(ValueError):
             certificate(r)
+
+    def test_native_capture(self):
+        from levin import main
+        from levin_check import audit
+        from test_sequence import fork
+        with tempfile.TemporaryDirectory() as d:
+            target = Path(d)/'input'
+            target.write_bytes(b'hello world '*200 + fork())
+            out = Path(d)/'private'
+            main(target, Path('-'), out)
+            report = json.loads((out/'levin.json').read_text())
+            self.assertEqual(report['capture']['trace_sha'],
+                             digest((out/'aug-shared.trace').read_bytes()))
+            self.assertEqual(len(audit(report, out)), 1)

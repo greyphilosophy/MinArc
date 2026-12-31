@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 from overlap import trial, select
-from compact_search import HERE, calgary, digest, clock, elapsed
+from compact_search import run_case, HERE, calgary, digest, clock, elapsed
 
 MODES = (0, 8, 9, 10)
 
@@ -26,10 +26,15 @@ def main(target, trace, out):
     if not 0 < len(data) < 1 << 24:
         raise ValueError('invalid input size')
     out.mkdir(mode=0o700)
+    capture = None
+    if trace == Path('-'):
+        capture = run_case(data, out, True, True)
+        trace = out/'aug-shared.trace'
+    screen_start = clock()
     scores = {mode: screen(data, trace, out, depth)
               for depth, mode in enumerate(MODES)}
     order = sorted(MODES, key=lambda m: scores[m]['bits'])
-    screening = elapsed(start)
+    screening = elapsed(screen_start) if capture else elapsed(start)
     with ProcessPoolExecutor(max_workers=3) as pool:
         jobs = {m: pool.submit(trial, data, out, m) for m in order}
         rows = [jobs[m].result() for m in MODES]
@@ -42,6 +47,8 @@ def main(target, trace, out):
         row['max_overhead_to_win'] = rows[0]['bytes']-1-row['packet']
     report = dict(target=digest(data), order=order, screening=screening,
                   rows=rows, winner=best['sha'], elapsed=elapsed(start))
+    if capture:
+        report['capture'] = capture
     (out/'levin.json').write_text(json.dumps(report, indent=2)+'\n')
 
 
