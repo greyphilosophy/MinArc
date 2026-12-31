@@ -53,6 +53,9 @@ def main():
     recurrence=subs.add_parser('recurrence',help='synthesize periodic residual filters and mixer routes')
     recurrence.add_argument('mode',choices=('audit','bench'))
     recurrence.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    learning=subs.add_parser('learning',help='measure eight online word learning variants')
+    learning.add_argument('mode',choices=('audit','screen','bench','native'))
+    learning.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
     vocab.add_argument('mode',choices=('audit','bench','build','native'))
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -211,6 +214,14 @@ def main():
             print(json.dumps(runner.run(*(p.resolve() for p in args.paths))))
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
+        return
+    if args.command=='learning':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.learning.runner import run
+        if len(args.paths)!={'audit':0,'screen':2,'bench':4,'native':4}[args.mode]:
+            learning.error('audit takes no paths, screen needs NEW_DIRECTORY SIGNALS, bench/native need NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(run(args.mode, *(p.resolve() for p in args.paths))))
         return
     if args.command in ('suffix','followers','vocabulary','sil'):
         import sys
