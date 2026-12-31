@@ -181,11 +181,6 @@ lean -DwarningAsError=true research/shortest_x86/positional/Joint.lean
   LEAN_PATH="$build" lean -DwarningAsError=true ../rowbank/Ledger.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
 )
-python3 -m unittest research.shortest_x86.derivative.test_search
-python3 -m unittest research.shortest_x86.rowbank.test_search
-python3 research/shortest_x86/frontier_cli.py rowbank audit
-python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
-
 (
   cd research/shortest_x86/champions
   lean -DwarningAsError=true -o "$build/Champions.olean" Champions.lean
@@ -193,6 +188,11 @@ python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
 )
 python3 -m unittest research.shortest_x86.champions.test_universe
 python3 -m research.shortest_x86.champions.audit
+
+python3 -m unittest research.shortest_x86.derivative.test_search
+python3 -m unittest research.shortest_x86.rowbank.test_search
+python3 research/shortest_x86/frontier_cli.py rowbank audit
+python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
 
 (
   cd research/shortest_x86/sharing
@@ -212,3 +212,7 @@ python3 research/shortest_x86/frontier_cli.py shared-corrections audit
   python3 -m unittest test_sharing
   python3 ../frontier_cli.py sharing
 )
+
+lean -DwarningAsError=true research/shortest_x86/sharing/Factor.lean
+python3 -m unittest research.shortest_x86.sharing.test_factor
+python3 research/shortest_x86/frontier_cli.py factor99
