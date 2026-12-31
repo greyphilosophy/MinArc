@@ -27,6 +27,13 @@ lean -DwarningAsError=true -o "$build/Shannon.olean" proofs/Shannon.lean
 lean -DwarningAsError=true proofs/ShannonTests.lean
 lean -DwarningAsError=true proofs/ShannonShared.lean
 lean -DwarningAsError=true proofs/ShannonAsymmetric.lean
+online=research/shortest_x86/online_asym
+lean -DwarningAsError=true --run "$online/Online.lean" > "$build/online.lean.out"
+g++ -std=c++17 -O2 "$online/test.cpp" -o "$build/online"
+"$build/online" > "$build/online.cpp.out"
+diff -u "$build/online.lean.out" "$build/online.cpp.out"
+python3 -m optimization.x86 online-asym audit
+lean -DwarningAsError=true "$online/Prices.lean"
 printf '0 1 0 3 1 0 0 1\n' | lean -DwarningAsError=true --run proofs/ShannonStride.lean > "$build/stride"
 printf '3\n' | diff -u - "$build/stride"
 printf '0 0\n1 0\n0 1\n' | lean -DwarningAsError=true --run proofs/ShannonDiscovery.lean > "$build/decisions"

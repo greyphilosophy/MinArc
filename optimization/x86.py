@@ -61,7 +61,13 @@ if __name__=='__main__':
         sys.argv.pop(1)
         main()
         raise SystemExit(0)
-    if args and args[0] in ('recurrence','calibration','guild','forum-port','shtuka'):
+    if args and args[0]=='online-asym' and args[1:]==['audit']:
+        from research.shortest_x86.online_asym.audit import audit
+        audit()
+        raise SystemExit(0)
+    if args and args[0] in ('-h','--help'):
+        print('Online correction search with online-asym {audit | WORK CONTROL FORECAST SIGNALS}',flush=True)
+    if args and args[0] in ('recurrence','calibration','guild','forum-port','shtuka','online-asym'):
         driver=root/'frontier_cli.py'
     elif args and args[0] in tools:
         driver=root/tools[args.pop(0)]

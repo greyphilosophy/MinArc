@@ -1,0 +1,2665 @@
+{
+  "forecast": "bf9057f68091efef3b9b8d42df7a2d88fed4ecf816944f684b44ed15f3205020",
+  "events": 18022496,
+  "coded": 18014432,
+  "rows": [
+    {
+      "plan": [
+        0,
+        10,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -58844.5364074428,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        0,
+        10,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -7111.102230284,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        0,
+        10,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -60257.5621847746,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        0,
+        10,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -7096.8300191421,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        0,
+        10,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -13284.7080491206,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        0,
+        10,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -881.3789011135,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        0,
+        10,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -13630.3627757113,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        0,
+        10,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -896.1298874635,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        0,
+        10,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -3000.2402420452,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        0,
+        10,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -81.0764513057,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        0,
+        10,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -2968.3987495893,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        0,
+        10,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -72.6197481339,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        0,
+        10,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -539.3576439707,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        0,
+        10,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 10.8255069309,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        0,
+        10,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -600.1718056536,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        0,
+        10,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": 6.4069335821,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        0,
+        12,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -93552.5163827905,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        0,
+        12,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -7192.0991145805,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        0,
+        12,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -95837.355853805,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        0,
+        12,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -7129.1073081417,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        0,
+        12,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -23901.4884843745,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        0,
+        12,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -896.0700269214,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        0,
+        12,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -24838.6558564838,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        0,
+        12,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -895.4377471961,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        0,
+        12,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -5699.0146153949,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        0,
+        12,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -108.7391925166,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        0,
+        12,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -6071.6642279256,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        0,
+        12,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -108.4117337506,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        0,
+        12,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -1034.4587224025,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        0,
+        12,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": -1.9187693786,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        0,
+        12,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -1410.2055870061,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        0,
+        12,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": -1.0663903691,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        0,
+        14,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -182421.9900392795,
+      "state_bytes": 24
+    },
+    {
+      "plan": [
+        0,
+        14,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -7651.7498078403,
+      "state_bytes": 24
+    },
+    {
+      "plan": [
+        0,
+        14,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -182930.1362194796,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        0,
+        14,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -7525.4381966017,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        0,
+        14,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -51618.6589795016,
+      "state_bytes": 24
+    },
+    {
+      "plan": [
+        0,
+        14,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -956.1031866663,
+      "state_bytes": 24
+    },
+    {
+      "plan": [
+        0,
+        14,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -52150.3950806416,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        0,
+        14,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -975.6010937693,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        0,
+        14,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -14512.0197760691,
+      "state_bytes": 24
+    },
+    {
+      "plan": [
+        0,
+        14,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -118.2506873439,
+      "state_bytes": 24
+    },
+    {
+      "plan": [
+        0,
+        14,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -14370.9918012369,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        0,
+        14,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -137.3251705618,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        0,
+        14,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -3586.2098733139,
+      "state_bytes": 24
+    },
+    {
+      "plan": [
+        0,
+        14,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": -4.7594371655,
+      "state_bytes": 24
+    },
+    {
+      "plan": [
+        0,
+        14,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -3122.3436021756,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        0,
+        14,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": -9.9276802822,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        1,
+        10,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -59128.5967901226,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        1,
+        10,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -6826.6548534888,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        1,
+        10,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -59744.9652418792,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        1,
+        10,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -6814.9983846467,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        1,
+        10,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -13322.9695418392,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        1,
+        10,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -694.5803431537,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        1,
+        10,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -13668.6227170315,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        1,
+        10,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -719.7095835413,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        1,
+        10,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -3031.1223707134,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        1,
+        10,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": 26.5477940257,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        1,
+        10,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -3175.2133728047,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        1,
+        10,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": 8.2591059616,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        1,
+        10,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -788.1887617663,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        1,
+        10,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 45.5435869673,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        1,
+        10,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -888.5095890883,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        1,
+        10,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": 26.7274765247,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        1,
+        12,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -93751.9298653057,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        1,
+        12,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -6881.1583259771,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        1,
+        12,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -95655.8596967527,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        1,
+        12,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -6773.6265223622,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        1,
+        12,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -24135.1517998938,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        1,
+        12,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -689.1701847686,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        1,
+        12,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -24836.0601965334,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        1,
+        12,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -686.0508692194,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        1,
+        12,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -6681.7153847273,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        1,
+        12,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": 17.6475125405,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        1,
+        12,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -6815.7413679477,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        1,
+        12,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -5.5818955888,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        1,
+        12,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -2115.5950384373,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        1,
+        12,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 65.2842226029,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        1,
+        12,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -2248.457423668,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        1,
+        12,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": 50.8973373313,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        1,
+        14,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -172231.2135059449,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        1,
+        14,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -7329.8360932756,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        1,
+        14,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -173697.4515499012,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        1,
+        14,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -7287.9610330235,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        1,
+        14,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -49473.5897076559,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        1,
+        14,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -811.1920935384,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        1,
+        14,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -49799.7074918183,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        1,
+        14,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -844.7389900816,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        1,
+        14,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -15337.5996747778,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        1,
+        14,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -14.7166954626,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        1,
+        14,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -14817.1823773191,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        1,
+        14,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -42.0474244414,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        1,
+        14,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -5644.9548890718,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        1,
+        14,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 56.6395767502,
+      "state_bytes": 28
+    },
+    {
+      "plan": [
+        1,
+        14,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -5302.4896279036,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        1,
+        14,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": 43.4138591414,
+      "state_bytes": 36
+    },
+    {
+      "plan": [
+        2,
+        10,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -58781.8443709667,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        2,
+        10,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -6913.1708453314,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        2,
+        10,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -59042.5165163778,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        2,
+        10,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -6771.4640842067,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        2,
+        10,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -12876.5717455427,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        2,
+        10,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -720.9040140976,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        2,
+        10,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -12867.5306180397,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        2,
+        10,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -692.506913544,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        2,
+        10,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -2645.7631794349,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        2,
+        10,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -21.1549309941,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        2,
+        10,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -2686.0940382126,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        2,
+        10,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -4.688712421,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        2,
+        10,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -640.9702879648,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        2,
+        10,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 9.520782225,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        2,
+        10,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -612.0017172286,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        2,
+        10,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": 10.1095616764,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        2,
+        12,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -95182.2908781963,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        2,
+        12,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -7124.9313089932,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        2,
+        12,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -94552.6023491719,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        2,
+        12,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -6998.3554520397,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        2,
+        12,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -23909.3082334528,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        2,
+        12,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -815.6773499925,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        2,
+        12,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -23432.8903619656,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        2,
+        12,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -752.0688680622,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        2,
+        12,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -5755.88227655,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        2,
+        12,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -45.5177373713,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        2,
+        12,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -5986.3187930073,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        2,
+        12,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -28.3211594924,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        2,
+        12,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -1441.6131400176,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        2,
+        12,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 14.6232661418,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        2,
+        12,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -1663.0068568024,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        2,
+        12,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": 18.4818039049,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        2,
+        14,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -180070.8433506909,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        2,
+        14,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -7313.709503508,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        2,
+        14,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -176022.2722982481,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        2,
+        14,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -7287.9946503751,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        2,
+        14,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -51405.8192278917,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        2,
+        14,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -930.1287610834,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        2,
+        14,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -48663.1795725464,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        2,
+        14,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -992.3474856407,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        2,
+        14,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -14114.179255088,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        2,
+        14,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -99.2833489629,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        2,
+        14,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -12622.3613696005,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        2,
+        14,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -116.4939023031,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        2,
+        14,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -3494.349700821,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        2,
+        14,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": -5.7721252257,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        2,
+        14,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -3079.1545882805,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        2,
+        14,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": -10.629203767,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        3,
+        10,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -60483.1596625241,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        3,
+        10,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -7011.1191005092,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        3,
+        10,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -60523.1438190171,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        3,
+        10,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -6782.7368680797,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        3,
+        10,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -13555.4688408614,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        3,
+        10,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -785.9217055076,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        3,
+        10,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -13685.3859558874,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        3,
+        10,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -660.9890655978,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        3,
+        10,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -2909.662997933,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        3,
+        10,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -36.0159034768,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        3,
+        10,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -3057.5898084494,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        3,
+        10,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": 5.0916012051,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        3,
+        10,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -751.1627730182,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        3,
+        10,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 5.9319638193,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        3,
+        10,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -921.4713696239,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        3,
+        10,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": 11.5136536882,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        3,
+        12,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -96626.4096288525,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        3,
+        12,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -7008.6026505073,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        3,
+        12,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -96732.3336983013,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        3,
+        12,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -6683.713251338,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        3,
+        12,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -25181.0738645705,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        3,
+        12,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -854.9131298612,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        3,
+        12,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -25547.3659472626,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        3,
+        12,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -737.7568837193,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        3,
+        12,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -6155.5922945334,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        3,
+        12,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -78.2616665847,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        3,
+        12,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -6658.0291269796,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        3,
+        12,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -23.9909405448,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        3,
+        12,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -1382.4053500093,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        3,
+        12,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 4.2918537784,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        3,
+        12,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -1836.0187177611,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        3,
+        12,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": 17.7522296824,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        3,
+        14,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -182071.7658783103,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        3,
+        14,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -7199.3146763087,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        3,
+        14,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -184412.7635901501,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        3,
+        14,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -6841.4567801779,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        3,
+        14,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -52407.1469055478,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        3,
+        14,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -893.8695569982,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        3,
+        14,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -53787.7943137575,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        3,
+        14,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -847.8820028633,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        3,
+        14,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -15186.2090613125,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        3,
+        14,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -101.5447683127,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        3,
+        14,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -15252.5158469459,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        3,
+        14,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -94.5433509276,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        3,
+        14,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -4448.1936282723,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        3,
+        14,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": -8.4989533429,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        3,
+        14,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -4268.8991507889,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        3,
+        14,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": -2.4807334966,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        4,
+        10,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -58511.6466181476,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        4,
+        10,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -6795.280621915,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        4,
+        10,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -59706.071321478,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        4,
+        10,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -6804.5958919977,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        4,
+        10,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -13323.567717116,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        4,
+        10,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -770.1134868282,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        4,
+        10,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -13527.6953425388,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        4,
+        10,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -746.8284423428,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        4,
+        10,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -3107.0139671533,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        4,
+        10,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -54.5101492866,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        4,
+        10,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -2967.9389883322,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        4,
+        10,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -50.2237311079,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        4,
+        10,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -578.010701281,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        4,
+        10,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 1.6778413902,
+      "state_bytes": 532
+    },
+    {
+      "plan": [
+        4,
+        10,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -591.0272056331,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        4,
+        10,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": 2.1165416713,
+      "state_bytes": 1044
+    },
+    {
+      "plan": [
+        4,
+        12,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -94383.3467035519,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        4,
+        12,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -6906.9447460365,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        4,
+        12,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -95938.8370217763,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        4,
+        12,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -6862.1093846178,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        4,
+        12,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -24350.0772030909,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        4,
+        12,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -769.0062716101,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        4,
+        12,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -24808.5657277956,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        4,
+        12,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -792.6970879102,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        4,
+        12,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -6264.3801127138,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        4,
+        12,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -68.0474910006,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        4,
+        12,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -6282.5897100649,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        4,
+        12,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -80.7854227298,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        4,
+        12,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -1435.5306304603,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        4,
+        12,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 0.1927984272,
+      "state_bytes": 148
+    },
+    {
+      "plan": [
+        4,
+        12,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -1505.4699126883,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        4,
+        12,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": -1.3537851164,
+      "state_bytes": 276
+    },
+    {
+      "plan": [
+        4,
+        14,
+        22,
+        false,
+        false
+      ],
+      "saved_bits": -178926.585051104,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        4,
+        14,
+        22,
+        false,
+        true
+      ],
+      "saved_bits": -7309.9409591484,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        4,
+        14,
+        22,
+        true,
+        false
+      ],
+      "saved_bits": -179634.71251352,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        4,
+        14,
+        22,
+        true,
+        true
+      ],
+      "saved_bits": -7024.1896046744,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        4,
+        14,
+        25,
+        false,
+        false
+      ],
+      "saved_bits": -50516.9924445087,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        4,
+        14,
+        25,
+        false,
+        true
+      ],
+      "saved_bits": -869.8862509318,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        4,
+        14,
+        25,
+        true,
+        false
+      ],
+      "saved_bits": -51536.9447999216,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        4,
+        14,
+        25,
+        true,
+        true
+      ],
+      "saved_bits": -883.5760057474,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        4,
+        14,
+        28,
+        false,
+        false
+      ],
+      "saved_bits": -14776.3533548757,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        4,
+        14,
+        28,
+        false,
+        true
+      ],
+      "saved_bits": -78.1466396537,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        4,
+        14,
+        28,
+        true,
+        false
+      ],
+      "saved_bits": -14166.7992855816,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        4,
+        14,
+        28,
+        true,
+        true
+      ],
+      "saved_bits": -94.3888430261,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        4,
+        14,
+        31,
+        false,
+        false
+      ],
+      "saved_bits": -4070.9181470042,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        4,
+        14,
+        31,
+        false,
+        true
+      ],
+      "saved_bits": 0.8607155961,
+      "state_bytes": 52
+    },
+    {
+      "plan": [
+        4,
+        14,
+        31,
+        true,
+        false
+      ],
+      "saved_bits": -3514.9311208372,
+      "state_bytes": 84
+    },
+    {
+      "plan": [
+        4,
+        14,
+        31,
+        true,
+        true
+      ],
+      "saved_bits": -5.8738141358,
+      "state_bytes": 84
+    }
+  ],
+  "selected": [
+    15,
+    13,
+    79,
+    77,
+    127,
+    125,
+    175,
+    173,
+    207,
+    205
+  ],
+  "cost": {
+    "wall": 61.834144437998475,
+    "parent": 0.8807187680000002,
+    "child_user": 58.88088,
+    "child_system": 1.927738
+  }
+}
