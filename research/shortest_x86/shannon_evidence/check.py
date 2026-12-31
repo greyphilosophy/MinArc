@@ -140,6 +140,17 @@ def certificate():
             check(sum(g["coded"] for g in row["groups"]) == data["coded"])
     check(prices[0] == asym["winner"] == min(prices, key=lambda r: r["total"]))
     check([r["plan"] for r in prices if r["total"] == 570198] == [None, "calibration"])
+    replay = read("asymmetric_native.json")
+    attempt = read("asymmetric_control_attempt.json")
+    check(
+        attempt["sha"] == native["sha"]
+        and attempt["status"] == -9
+        and not attempt["exact"]
+    )
+    check(replay["sha"] == prices[6]["sha"] and prices[6]["plan"] == "calibration")
+    check(replay["native"] and replay["status"] == 0 and replay["exact"])
+    check(replay["size"] == native["size"] == 3141622)
+    check(replay["output"] == native["output"])
     union = rows + shared + stride + prices
     unique = {row["sha"]: row for row in union}
     for row in union:

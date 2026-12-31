@@ -302,3 +302,22 @@ The first 14 image hashes all reproduced. Native replay timings are
 separate. Historical training, cache production, development probes,
 unit tests, Lean checks and CI are excluded. Receipts live under
 research/shortest_x86/shannon_evidence.
+
+### Standalone verification of both minima
+
+The new 570198-byte calibration ELF was rebuilt from the pinned inputs
+and checked against its price-table SHA-256. In an empty directory with
+no environment, stdin from /dev/null and no other input, it returned
+status zero, no stderr and all 3141622 bytes in manifest order. The
+runner compared the bytes directly with the 14 hash-checked originals.
+Its output SHA-256 was
+`3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124`.
+The replay used 1025.170 CPU seconds, 1072.347 wall seconds and 757912 KiB
+peak child RSS. See asymmetric_native.json in the evidence directory.
+
+The fresh replay of the unchanged control received SIGKILL before output
+after 906.354 CPU seconds, 922.575 wall seconds and 728896 KiB peak child
+RSS. Its cause was not established. The original control's verified
+receipt remains in recurrence/evidence/native.json. Its ELF identity and
+combined output hash were independently rechecked against the actual
+selected image and the original files. The two executable hashes differ.
