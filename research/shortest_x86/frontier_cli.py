@@ -89,7 +89,15 @@ def main():
     residual=subs.add_parser('conditional',help='check or replay the conditional Calgary frontier')
     residual.add_argument('directory',type=Path,nargs='?',help='linked build directory or winning ELF')
     residual.add_argument('--calgary',type=Path,help='replay selected ELF on full concatenation')
+    weighted=subs.add_parser('weighted-masks',help='synthesize Calgary mask arithmetic')
+    weighted.add_argument('control',type=Path)
+    weighted.add_argument('output',type=Path)
+    weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
+    if args.command=='weighted-masks':
+        from synth.search import benchmark
+        benchmark(args.control,args.output,args.replay)
+        return
     if args.command=='conditional':
         from conditional import optimizer
         if args.calgary and not args.directory:
