@@ -1,6 +1,6 @@
 #pragma once
 namespace dynamics {
-constexpr U mode=65, kinds=8, limit=4;
+constexpr U mode=jx::dynamics, kinds=8, limit=4;
 // Each prefix is formed only from bits already decoded.
 static U address(U k,U history,U key,U q){
     U bit=(key>>8)&7,bin=q>>11;

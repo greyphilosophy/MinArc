@@ -2,7 +2,7 @@
 // Short descriptions of the six mode-17 rates. No change to the learner.
 namespace geometry {
 using gradient::Rates;
-constexpr U mode=64;
+constexpr U mode=jx::geometry;
 constexpr B grid[]={0,1,2,3,4,5,6,7,8,9,10,12,16,24,32,64};
 
 // 0..63: a bit per full-byte rate, otherwise a four-bit grid index.

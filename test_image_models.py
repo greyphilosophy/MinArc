@@ -82,7 +82,21 @@ class ImageTests(unittest.TestCase):
         self.assertEqual(self.decode(prior).stdout,raw)
         upgraded = m.image_upgrade(raw,self.src,prior,self.root,{})
         self.assertLess(len(upgraded),len(prior))
-        self.assertEqual(upgraded[len(plan)+1],17)
+        self.assertEqual(upgraded[len(plan)+1],41)
+        legacy = bytearray(upgraded)
+        legacy[len(plan)+1] = 17
+        self.assertEqual(self.decode(legacy).stdout,raw)
+        # Strict ties keep the old bytes, including the old identifier.
+        self.assertEqual(m.image_upgrade(raw,self.src,bytes(legacy),self.root,{}),legacy)
+        width_offset = 13+8+4  # width of the second span
+        for pos,value in [(len(plan),1),(len(plan)+1,42),(len(plan)+1,64),
+                          (len(plan)+1,65),(len(plan)+1,255),
+                          (width_offset,1),(width_offset,0),(width_offset,9)]:
+            bad = bytearray(upgraded)
+            bad[pos] = value
+            result = self.decode(bad)
+            self.assertNotEqual(result.returncode,0)
+            self.assertFalse(result.stdout)
         self.assertTrue(upgraded.endswith(literal(b'prefixtail')))
         self.assertEqual(self.decode(upgraded).stdout,raw)
         self.assertEqual(m.image_upgrade(raw,self.src,upgraded,self.root,{}),upgraded)

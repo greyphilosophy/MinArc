@@ -1,11 +1,13 @@
 #pragma once
+#include "modes.h"
 // Shared integer log-odds mixer. All state belongs to one JX01 group.
 namespace image {
-constexpr U patchMode=17, bmpMode=18, binaryMode=24, jpegMode=25, coefficientMode=27;
+constexpr U patchMode=jx::patch, bmpMode=jx::firstImage, binaryMode=24, jpegMode=25, coefficientMode=27;
 constexpr U progressiveMode=28, screenMode=29;
 constexpr U chromaMode=31, activityMode=32, axialMode=33;
 constexpr U lumaMode=34, sharedGridMode=35, paletteMode=36;
 constexpr U planeMode=37, localMode=38, redMode=39, blueMode=40, lastMode=blueMode;
+static_assert(lastMode==jx::lastImage);
 constexpr U limit=8u<<20;
 inline int magnitude(int x){return x?32-__builtin_clz(unsigned(abs(x))):0;}
 inline U le(const Bytes &v,size_t pos){
