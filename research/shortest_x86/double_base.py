@@ -185,7 +185,7 @@ def gain_ceiling(hist, offsets):
     return (acc[0] - 1).bit_length() + acc[1]
 
 
-def coded_counts(cache):
+def coded_counts(cache, *, include_skip=False):
     """Exclude inferred updates from the post-fit likelihood certificate."""
     import tempfile
 
@@ -231,6 +231,8 @@ def coded_counts(cache):
     counts = sum(histogram(chunk) for chunk in np.array_split(trace, 32))
     coded = counts - histogram(trace[-len(skip) :][skip])
     r.check(coded.sum() == 18014432 and coded.min() >= 0)
+    if include_skip:
+        return trace, counts, coded, skip
     return trace, counts, coded
 
 

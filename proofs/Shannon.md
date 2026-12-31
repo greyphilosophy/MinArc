@@ -182,3 +182,123 @@ reported by the build. Separate development runs used 47.680 CPU seconds
 for the first total-only benchmark and 15.133 for an interrupted
 discovery pass before correcting a local variable collision. Existing
 cache generation, ad hoc diagnostics, tests and CI are outside the totals.
+
+## Asymmetric calibration
+
+The opt-in `asymmetric` command uses the same frozen two-strong teacher
+as the other Shannon searches. It accepts additional pinned forecasts
+for the oracle only. Each must match the teacher's file and event sequence.
+Use raw 4-byte forecast records from the private recurrence and rowbank
+caches, not the side stream of arithmetic-coded bytes. The 8064 inferred
+updates advance direction state but carry no likelihood charge.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 research/shortest_x86/frontier_cli.py asymmetric WORK CONTROL FORECAST \
+  --also ROWBANK_FORECAST --also ROUTES_FORECAST
+python3 -m research.shortest_x86.asym_differential CHECK WORK/oracle.json FORECAST SIGNALS
+python3 -m research.shortest_x86.asym_replay REPLAY CONTROL FORECAST CALGARY
+python3 -m unittest research.shortest_x86.test_shannon_asym
+lean -DwarningAsError=true proofs/ShannonAsymmetric.lean
+```
+
+WORK, CHECK and REPLAY must be fresh private directories. CONTROL is the
+570198-byte two-strong ELF. SIGNALS is the matching pinned teacher input.
+The explicit replay command rebuilds the tied calibration candidate and
+checks the committed winning hash before execution.
+
+### How much does tying the tails cost?
+
+For each raw forecast p, count the zero and one outcomes. The continuous
+oracle uses their empirical proportion. Its folded counterpart joins p
+and 32767-p after swapping counts on the high side. The difference is
+the empirical conditional information in the side indicator, given the
+folded forecast, with the outcome expressed on that folded side. Compare
+the same 18014432 coded decisions. A separate grid diagnostic checks
+the neighboring legal probabilities (2p+1)/65536. The direction oracle
+also splits on a rise in absolute confidence.
+
+| Forecast SHA prefix | Extra ideal bytes from unfolding | Change on held-out blocks at prior 4096, bits saved vs folded |
+|---|---:|---:|
+| bf9057f6 | 1501.22 | −42.62 |
+| a46b51b5 | 1487.45 | 19.85 |
+| 11832afd | 1481.19 | 11.21 |
+
+The first column of results is an in-sample opportunity before any table,
+reader or framing bytes. It is unrestricted only within static calibration
+by the current forecast value. The scores use floating point. For validation
+fit even 65536-event blocks and score odd blocks, then reverse. The table
+estimates use 16, 256 or 4096 pseudocounts centered on the original forecast.
+At every tested strength all three unrestricted tables lost to the original
+teacher on held-out blocks. The blocks share a corpus and causal context.
+This diagnostic is neither a separate corpus nor an online evaluation.
+
+### Compact discoveries
+
+The encoder searches signed offsets using maximum-sum contiguous intervals
+in the log likelihood change. It considers signed 1, 2, 3, 4 and powers of
+two through 4096. It rejects out-of-grid translations. The decoder receives
+only compiled rules. The five families are:
+
+* One interval with no mirrored constraint. The best rule adds eight at
+  p in [27,2009). The multiply and subtract rows implement the same map.
+* Mirrored intervals with independently chosen offset magnitudes 1 through
+  4, requiring both even and odd correction components to be nonzero.
+* Up to four greedily chosen disjoint intervals, each clearing eight ideal bits.
+* Separate intervals for rising and non-rising confidence. Confidence is
+  abs(2p-32767) with a previous value of zero initially. Only uncorrected
+  forecasts determine state. Equal confidence counts as non-rising.
+* Independent quantizers on one interval per side. Steps are powers of two
+  from 2 to 1024 with low, middle or high cell representatives.
+
+The joint plan greedily admits positive-gain rules in descending standalone
+gain order when their predicates are disjoint. For each validation fold the
+compact rules are refitted from scratch. The emitted plans use all events.
+
+| Plan | Validation ideal bits saved | Main bytes | Packed bytes | Smaller complete ELF |
+|---|---:|---:|---:|---:|
+| Original | 0 | 495559 | 13270 | 570198 |
+| Calibration | 60.56 | 495551 | 13278 | 570198 |
+| Multiply | 60.56 | 495551 | 13281 | 570201 |
+| Subtract | 60.56 | 495551 | 13287 | 570207 |
+| Decomposition | 53.74 | 495551 | 13287 | 570207 |
+| Partitions | 10.46 | 495540 | 13309 | 570218 |
+| Direction | 73.27 | 495546 | 13305 | 570220 |
+| Precision | 44.15 | 495550 | 13289 | 570208 |
+| Joint | 139.66 | 495535 | 13346 | 570250 |
+
+Each row adds 61369 fixed bytes. The packed component charges the actual
+reader including constants, state handling and layout. The original wins
+ties with no tag. The generated maps match all 65536 combinations of
+forecast and direction. Independently compiled neural probes matched the
+first 524288 complete teacher records for all eight variants. Both layouts
+per plan passed full arithmetic-stream and inner handoff checks.
+
+ShannonAsymmetric.lean proves a likelihood dominance implication given
+independent optima, exact two-component reconstruction, a maximum suffix
+step, disjoint routing, direction-state properties and cell safety.
+The proof does not certify the floating optimizer or the native program.
+The price checker covers 38 distinct measured images across all Shannon
+menus. Exactly two rows tie for minimum. No stronger teacher is included.
+
+### CPU ledger
+
+Linux x86-64, GNU C++ 14.2, Python and NumPy, one BLAS thread for the
+search. Command timings include startup unless qualified below. Concurrent
+replay and build intervals overlap.
+
+| Step | CPU seconds | Wall seconds |
+|---|---:|---:|
+| First standalone oracle diagnostic, inner timer | 2.906 | 2.966 |
+| Initial five families, joint and original | 82.427 | 86.041 |
+| Final search including validation and alternative code forms | 83.741 | 85.518 |
+| Independent neural prefix checks | 26.247 | 24.749 |
+| Tied image rebuild, inner timer | 14.722 | 14.882 |
+| Oracle, plan and validation reproducibility check, inner timer | 9.769 | 12.053 |
+
+The final search includes all three oracle runs. Its parent and maximum
+child peak RSS were 287480 KiB, the prefix check's child peak was 96836 KiB.
+The first 14 image hashes all reproduced. Native replay timings are
+separate. Historical training, cache production, development probes,
+unit tests, Lean checks and CI are excluded. Receipts live under
+research/shortest_x86/shannon_evidence.
