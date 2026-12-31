@@ -40,7 +40,12 @@ static unsigned bit(unsigned p, unsigned y) {
 typedef struct { B n[2]; } Counts;
 static Counts table[1<<BITS];
 static U last[1<<20];
-static int weights[512][24];
+#if defined(HISTORY) && AUGMENT
+#define DIM 27
+#else
+#define DIM 24
+#endif
+static int weights[512][DIM];
 static int logit[256], prob[1025];
 
 static int clip(int x, int lim) {
@@ -81,7 +86,7 @@ static void adapt(Counts *s, int y) {
 }
 
 // Reuse online functions globally and by decoded context. Inputs and
-// weights are bounded, so even 24 terms fit in a signed 32-bit dot product.
+// weights are bounded, so even 27 terms fit in a signed 32-bit dot product.
 static int score(int *w, int *x, int n) {
     int z=0;
     for (int j=0; j<n; ++j) z += w[j]*x[j];
@@ -96,8 +101,13 @@ static void learn(int *w, int *x, int n, int error) {
 }
 
 #ifdef BOUNDARY
+#if !defined(HISTORY) || AUGMENT
 #include "sequence.h"
-#define SLOTS 23
+#endif
+#ifdef HISTORY
+#include "learned.h"
+#endif
+#define SLOTS (DIM-1)
 #else
 #define SLOTS 20
 #endif
@@ -158,7 +168,12 @@ static void transform(void) {
             h[n++]=tag|(a<<16)|(b<<8)|lane;
 #endif
 #ifdef BOUNDARY
+#if !defined(HISTORY) || AUGMENT
             n=sequence(h,n,pos,field,phase,a);
+#endif
+#ifdef HISTORY
+            n=grammar(h,n,pos,field,phase,a);
+#endif
 #endif
         }
 #endif
@@ -170,7 +185,7 @@ static void transform(void) {
         U candidate=match ? data[i-distance] : 0;
         U prefix=1;
         for (int k=7; k>=0; --k) {
-            int x[24], p=2048;
+            int x[DIM], p=2048;
             Counts *s[SLOTS];
             for (int j=0;j<n;++j) {
                 U idx=hash(h[j]*977+prefix+0x9e3779b9u*j)>>(32-BITS);
@@ -194,7 +209,7 @@ static void transform(void) {
 #endif
             int *local=weights[prefix], *context=weights[256+a];
 #ifdef ROUTE
-            static int bank[256][24];
+            static int bank[256][DIM];
             int *extra=bank[(shared^(ROUTE ? prefix : cls))&255];
 #endif
             if (MIX) {

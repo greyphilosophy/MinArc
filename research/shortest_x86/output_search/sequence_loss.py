@@ -10,10 +10,10 @@ import tempfile
 from sequence_search import calgary, clock, definitions, digest, elapsed, encode, region
 
 
-def measure(folder):
+def measure(folder,definitions=definitions,ledger='sequence.json'):
     start=clock()
     data=calgary(folder)
-    report=json.loads(Path(__file__).with_name('sequence.json').read_text())
+    report=json.loads(Path(__file__).with_name(ledger).read_text())
     offset,size=region(data)
     if data[offset:offset+size]!=(folder/'obj2').read_bytes():
         raise ValueError('segment')

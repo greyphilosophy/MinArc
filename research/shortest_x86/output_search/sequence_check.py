@@ -8,12 +8,12 @@ from sequence_search import GRID, digest
 HERE=Path(__file__).resolve().parent
 
 
-def check(r):
+def check(r, control='5fddfedccc5d76e527ea2544e0550c87da970fd5d0eea253960f4c5256973620'):
     require(r['size']==246814 and r['target']=='3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124','target')
     prices=r['prices']
     rows=r['rows']
     require(len(prices)==8 and len(rows)==3,'coverage')
-    require(rows[0]['sha']=='5fddfedccc5d76e527ea2544e0550c87da970fd5d0eea253960f4c5256973620','control')
+    require(rows[0]['sha']==control,'control')
     out='import Init\n\nnamespace SequencePrice\n'
     for i in (0,1):
         group=prices[i*4:i*4+4]
