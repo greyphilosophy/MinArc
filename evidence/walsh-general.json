@@ -1,0 +1,228 @@
+{
+  "threads": 1,
+  "shared_decoder_source_bytes": 4926,
+  "rows": {
+    "dependent": {
+      "input_sha": "1d6db45124ce3204ed85572527b92e419f888e222b64d7cd62d05b12aa5e2a21",
+      "size": 8192,
+      "trials": [
+        {
+          "format": "MNA1",
+          "size": 7354,
+          "hash": "bcd66158b811e56287f598a244e8459600b670f228b0ee6d959c1e326b5d7d26",
+          "enc_cpu": 3.7118,
+          "dec_cpu": 1.7451,
+          "enc_wall": 3.5228,
+          "dec_wall": 1.3378,
+          "enc_KiB": 273920,
+          "dec_KiB": 158464,
+          "offer": null
+        },
+        {
+          "format": "MNW1",
+          "size": 7290,
+          "hash": "55f2100ff6bf01ed562a9264dbca939cb279d9ffebf22ef3ad2ec12f51f201cb",
+          "enc_cpu": 6.2577,
+          "dec_cpu": 0.6852,
+          "enc_wall": 6.3008,
+          "dec_wall": 0.2745,
+          "enc_KiB": 273920,
+          "dec_KiB": 15744,
+          "offer": {
+            "prior_bytes": 7354,
+            "mask": 232,
+            "reused": false,
+            "pilot_trials": 3,
+            "proposed_bytes": 7290,
+            "selected_bytes": 7290
+          }
+        }
+      ]
+    },
+    "noise": {
+      "input_sha": "544e21c51004caa4c90fa91af3bfc7005d2ee31d78c3aaed41d9ca6e8750f8b9",
+      "size": 8192,
+      "trials": [
+        {
+          "format": "MNA1",
+          "size": 8281,
+          "hash": "4964619c5145f4726fe64f98c66f831174a50e5168d8991dfb9d95192836fafd",
+          "enc_cpu": 6.7889,
+          "dec_cpu": 0.4868,
+          "enc_wall": 7.7503,
+          "dec_wall": 0.0304,
+          "enc_KiB": 273920,
+          "dec_KiB": 14976,
+          "offer": null
+        },
+        {
+          "format": "MNA1",
+          "size": 8281,
+          "hash": "4964619c5145f4726fe64f98c66f831174a50e5168d8991dfb9d95192836fafd",
+          "enc_cpu": 6.1562,
+          "dec_cpu": 0.5016,
+          "enc_wall": 6.8318,
+          "dec_wall": 0.0654,
+          "enc_KiB": 273792,
+          "dec_KiB": 14976,
+          "offer": {
+            "prior_bytes": 8281,
+            "mask": 75,
+            "reused": false,
+            "pilot_trials": 3,
+            "proposed_bytes": 8310,
+            "selected_bytes": 8281
+          }
+        }
+      ]
+    },
+    "constant": {
+      "input_sha": "32beecb58a128af8248504600bd203dcc676adf41045300485655e6b8780a01d",
+      "size": 512,
+      "trials": [
+        {
+          "format": "MNA1",
+          "size": 90,
+          "hash": "7c7311e6da1fcdef4eb09e94b37ef763d7cc2fef586aad5b587914b2dbef43cb",
+          "enc_cpu": 1.0064,
+          "dec_cpu": 0.4129,
+          "enc_wall": 0.3238,
+          "dec_wall": 0.0348,
+          "enc_KiB": 16384,
+          "dec_KiB": 14976,
+          "offer": null
+        },
+        {
+          "format": "MNW1",
+          "size": 59,
+          "hash": "446645ce7d7cfb28c8171f1252e7343f149b0bb8035f2de01bdd24242fe33000",
+          "enc_cpu": 0.6457,
+          "dec_cpu": 0.563,
+          "enc_wall": 0.2301,
+          "dec_wall": 0.0647,
+          "enc_KiB": 16896,
+          "dec_KiB": 15744,
+          "offer": {
+            "prior_bytes": 90,
+            "mask": 15,
+            "reused": false,
+            "pilot_trials": 1,
+            "proposed_bytes": 59,
+            "selected_bytes": 59
+          }
+        }
+      ]
+    },
+    "text": {
+      "input_sha": "ee420809681c4fd065806ecefbe1a6c349e7e80fd843e49edace2c2fb79af83e",
+      "size": 8192,
+      "trials": [
+        {
+          "format": "MNA1",
+          "size": 3033,
+          "hash": "42c30902fca2436ca97f62df3db772e825c77262a1e07de35293ac3850248a3b",
+          "enc_cpu": 11.9476,
+          "dec_cpu": 1.857,
+          "enc_wall": 15.1729,
+          "dec_wall": 1.2435,
+          "enc_KiB": 273920,
+          "dec_KiB": 158464,
+          "offer": null
+        },
+        {
+          "format": "MNA1",
+          "size": 3033,
+          "hash": "42c30902fca2436ca97f62df3db772e825c77262a1e07de35293ac3850248a3b",
+          "enc_cpu": 8.5917,
+          "dec_cpu": 1.6332,
+          "enc_wall": 10.4488,
+          "dec_wall": 1.4992,
+          "enc_KiB": 273920,
+          "dec_KiB": 158464,
+          "offer": {
+            "prior_bytes": 3033,
+            "mask": 15,
+            "reused": false,
+            "pilot_trials": 3,
+            "proposed_bytes": 5805,
+            "selected_bytes": 3033
+          }
+        }
+      ]
+    },
+    "binary": {
+      "input_sha": "2504d690da2aac768bb20b5f15fb908a72ebfed26e7a3850a2b7daf98f12e175",
+      "size": 8192,
+      "trials": [
+        {
+          "format": "MNA1",
+          "size": 1362,
+          "hash": "87971c415cc13bce6fd670ffe262074e2425871235a6f82ac6204f556c8830b6",
+          "enc_cpu": 7.5697,
+          "dec_cpu": 1.3662,
+          "enc_wall": 7.777,
+          "dec_wall": 1.2092,
+          "enc_KiB": 273920,
+          "dec_KiB": 158464,
+          "offer": null
+        },
+        {
+          "format": "MNA1",
+          "size": 1362,
+          "hash": "87971c415cc13bce6fd670ffe262074e2425871235a6f82ac6204f556c8830b6",
+          "enc_cpu": 9.6877,
+          "dec_cpu": 1.7319,
+          "enc_wall": 11.1971,
+          "dec_wall": 1.1398,
+          "enc_KiB": 273920,
+          "dec_KiB": 158464,
+          "offer": {
+            "prior_bytes": 1362,
+            "mask": 106,
+            "reused": false,
+            "pilot_trials": 3,
+            "proposed_bytes": 2687,
+            "selected_bytes": 1362
+          }
+        }
+      ]
+    },
+    "mixed": {
+      "input_sha": "c358790b06094c24dec4c0715bb5aefd979531b8fdedeb4bf21469d1f892c6aa",
+      "size": 7536,
+      "trials": [
+        {
+          "format": "MNA1",
+          "size": 347,
+          "hash": "1ccc8b06d2fa32cb99fcb6afc45613f5c94022865e2c8ac3dc2daf5f77c28a19",
+          "enc_cpu": 6.657,
+          "dec_cpu": 1.8976,
+          "enc_wall": 6.5794,
+          "dec_wall": 1.6186,
+          "enc_KiB": 273920,
+          "dec_KiB": 158464,
+          "offer": null
+        },
+        {
+          "format": "MNA1",
+          "size": 347,
+          "hash": "1ccc8b06d2fa32cb99fcb6afc45613f5c94022865e2c8ac3dc2daf5f77c28a19",
+          "enc_cpu": 6.9639,
+          "dec_cpu": 1.0003,
+          "enc_wall": 6.9783,
+          "dec_wall": 0.6871,
+          "enc_KiB": 273920,
+          "dec_KiB": 158464,
+          "offer": {
+            "prior_bytes": 347,
+            "mask": 15,
+            "reused": false,
+            "pilot_trials": 2,
+            "proposed_bytes": 5531,
+            "selected_bytes": 347
+          }
+        }
+      ]
+    }
+  }
+}

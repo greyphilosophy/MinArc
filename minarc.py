@@ -324,6 +324,11 @@ def recover(src,out,temp,cache):
     with src.open("rb") as f:
         head=f.read(HEADER.size)
         magic=head[:4]
+        if magic == b"MNW1" and not SLIM:
+            from optimization import walsh
+            check(len(head)==HEADER.size,"short Walsh header")
+            out.write_bytes(walsh.restore(head,f))
+            return "MNW1"
         if magic == b"MAB1" and not SLIM:
             from optimization import abstraction
             return abstraction.recover(src,out,temp)
@@ -454,6 +459,8 @@ def main():
             if not SLIM:
                 p.add_argument("--no-auto",action="store_true",
                                help="skip automatic screening of optional member codecs")
+                p.add_argument("--walsh",action="store_true",
+                               help="compare a complete MNW1 arithmetic archive on inputs up to 8 MiB")
                 p.add_argument("--x86-search",action="store_true",
                                help="search verified x86 kernels for portable V members (optional dependencies)")
                 p.add_argument("--no-joint",action="store_true",
@@ -533,6 +540,7 @@ def main():
         check(entry.is_file() and entry.stat().st_size==21689868 and digest(entry)==EXPANDED,"wrong cache")
         cache=["--cache",entry]
     recipe=None
+    walsh_report=None
     if getattr(args,"expand",None):
         from optimization import layout
         check(0<src.stat().st_size<=args.chunk_mib*MIB,"layout needs a nonempty single chunk")
@@ -611,6 +619,13 @@ def main():
                 flex_report=compete(src,out,temp,args.feedback,recover)
                 if flex_report["winner"]!="incumbent":
                     fmt="MNP1"
+            if getattr(args,"walsh",False):
+                from optimization import walsh
+                if 0 < src.stat().st_size <= walsh.LIMIT:
+                    blob,walsh_report=walsh.offer(src.read_bytes(),out.stat().st_size)
+                    if blob is not None:
+                        out.write_bytes(blob)
+                        fmt="MNW1"
         else:
             fmt=recover(src,out,temp,cache)
         report=dict(edition=EDITION,operation=args.mode,format=fmt,input_bytes=src.stat().st_size,
@@ -618,6 +633,10 @@ def main():
         if online_rows:
             report["member_offers"]=online_rows
         incumbent=report['output_bytes']
+        if walsh_report is not None:
+            report['walsh']=walsh_report
+            check(walsh_report['selected_bytes']==incumbent,"Walsh price mismatch")
+            incumbent=walsh_report['prior_bytes']
         if flex_report is not None:
             report["flex"]=flex_report
             incumbent=flex_report['prior_bytes']

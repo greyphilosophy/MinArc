@@ -14,7 +14,7 @@ originals. The paired control measures 2,211,686 bytes, 412 below the
 earlier 2,212,098 result. The savings attributed to this change use
 the fresh control.
 
-## Current default including automatic selection
+## Default at PR 57 including automatic selection
 
 [PR 57](https://github.com/greyphilosophy/MinArc/pull/57) landed during
 the run. We replayed the additional automatic step on all 54 verified
@@ -220,7 +220,9 @@ predictors and arbitrary programs are outside that finite claim.
 Native parser and range coder behavior, hashes, timings and measured
 lengths are empirical inputs. The checker ties the table to the receipts.
 
-Use Lean 4.19 and a Linux x86-64 build. The ordinary receipt and proof
+Use Lean 4.19 and a Linux x86-64 build. For exact reproduction use the measured tree at
+`80e7fb5bfc9aacc660038b2b813274fc2df852c4` in a separate checkout.
+Later CLI, controller and image changes affect installed sizes, routes and candidate lists. The ordinary receipt and proof
 checks do not require the corpus.
 
 ```sh

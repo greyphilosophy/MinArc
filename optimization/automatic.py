@@ -73,6 +73,12 @@ def choose(raw, prior, stats, frame):
                 best = candidate
         else:
             stats['skips']['no_transform_signal_or_room'] += 1
+    if len(raw)>PAGE and len(best)>2:
+        from . import controller
+        stats['attempts']['controller'] += 1
+        best, detail = controller.choose(raw, best)
+        stats.setdefault('controller', []).append(detail)
+        stats['evaluated'] += detail['evaluated']
     name = 'prior' if best is prior else {b'V':'transform', b'A':'splice', b'Y':'targets'}[best[:1]]
     stats['winners'][name] += 1
     stats['prior_bytes'] += frame+len(prior)
