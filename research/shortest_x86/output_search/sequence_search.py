@@ -20,8 +20,8 @@ def definitions(plan,start,size):
     return cfg+[f'-DBOUNDARY={boundary}',f'-DFEATURES={features}']
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
+def main(definitions=definitions, ledger="sequence.json", description=__doc__):
+    parser=argparse.ArgumentParser(description=description)
     parser.add_argument('target',type=Path)
     parser.add_argument('out',type=Path)
     args=parser.parse_args()
@@ -48,7 +48,7 @@ def main():
                 result.update(bytes=len(image),winner=digest(image))
                 (args.out/'winner.run').write_bytes(image)
             result.update(total=elapsed(begin),peak=[resource.getrusage(i).ru_maxrss for i in (0,-1)])
-            (args.out/'sequence.json').write_text(json.dumps(result,indent=2)+'\n')
+            (args.out/ledger).write_text(json.dumps(result,indent=2)+'\n')
             print(plan,len(image),flush=True)
 
 

@@ -1,5 +1,7 @@
 # Independent sequence search
 
+See [online instruction grammar discovery](GRAMMAR.md) for the learned variants.
+
 Use the Linux prerequisites and input contract from OBJECT.md. Run from
 the repository root. These commands execute locally compiled native code.
 

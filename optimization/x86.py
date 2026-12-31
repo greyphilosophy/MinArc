@@ -11,6 +11,7 @@ if __name__=='__main__':
         'output-discover': 'output_search/discover.py',
         'output-object': 'output_search/object_search.py',
         'output-sequence': 'output_search/sequence_search.py',
+        'output-grammar': 'output_search/grammar_search.py',
         'output-mutate': 'output_search/mutate.py',
         'output-search': 'output_search/search.py',
         'raw':'general_x86.py','fallthrough':'fallthrough.py','elf-frontier':'elf_frontier.py'}
