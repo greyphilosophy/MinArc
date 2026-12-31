@@ -1,0 +1,20 @@
+{
+  "size": 3141622,
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "files": 14,
+  "exact": true,
+  "status": 0,
+  "stderr_bytes": 0,
+  "sha": "038d1a108946fe6ed9404bb79bf9789b2aad0a8deac9b56decdfd564a27b6f1b",
+  "cost": {
+    "wall": 1166.754,
+    "user": 1141.698,
+    "system": 9.186
+  },
+  "comparison": {
+    "wall": 0.08497535000060452,
+    "parent": 0.082781669,
+    "child_user": 0.0,
+    "child_system": 0.0
+  }
+}

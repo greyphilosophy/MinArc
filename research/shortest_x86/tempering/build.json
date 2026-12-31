@@ -1,0 +1,14 @@
+{
+  "geo": 42267,
+  "columns": true,
+  "main": 496323,
+  "packed": 13307,
+  "total": 570999,
+  "sha": "fa6bf07b5f97f706296aab99e812a50f8498e3a0baaa9866bc9d5300f188b118",
+  "cost": {
+    "wall": 11.716353388000016,
+    "parent": 0.6111681179999999,
+    "child_user": 9.388837,
+    "child_system": 1.998635
+  }
+}

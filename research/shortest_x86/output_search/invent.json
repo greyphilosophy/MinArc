@@ -1,0 +1,218 @@
+{
+  "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "search": [
+    {
+      "start": 2374075,
+      "width": 216,
+      "levels": [
+        {
+          "tested": 96,
+          "leaders": [
+            [
+              8896.966695890209,
+              "(data[i-216]|data[i-432])"
+            ],
+            [
+              8946.703610025987,
+              "(data[i-216]+data[i-216])"
+            ],
+            [
+              9055.735069846123,
+              "(data[i-1]+data[i-216])"
+            ],
+            [
+              9167.773087091948,
+              "(data[i-216]+data[i-432])"
+            ],
+            [
+              9654.423630999925,
+              "(data[i-216]&data[i-432])"
+            ],
+            [
+              9752.336388461554,
+              "(data[i-1]|data[i-216])"
+            ]
+          ]
+        },
+        {
+          "tested": 153,
+          "leaders": [
+            [
+              8060.764436371537,
+              "((data[i-216]+data[i-216])+data[i-216])"
+            ],
+            [
+              8060.764436371566,
+              "((data[i-216]+data[i-216])^data[i-216])"
+            ],
+            [
+              8231.681616147747,
+              "((data[i-1]+data[i-216])+data[i-1])"
+            ],
+            [
+              8243.000895977835,
+              "((data[i-216]+data[i-432])^data[i-432])"
+            ],
+            [
+              8430.433561146288,
+              "((data[i-1]+data[i-216])^data[i-1])"
+            ],
+            [
+              8468.640375753108,
+              "((data[i-216]+data[i-432])+data[i-432])"
+            ]
+          ]
+        },
+        {
+          "tested": 169,
+          "leaders": [
+            [
+              8068.990526829177,
+              "(((data[i-216]+data[i-216])+data[i-216])^data[i-1])"
+            ],
+            [
+              8137.501105317671,
+              "(((data[i-216]+data[i-216])+data[i-216])-data[i-1])"
+            ],
+            [
+              8154.790285435534,
+              "(((data[i-216]+data[i-216])+data[i-216])&data[i-216])"
+            ],
+            [
+              8179.797133654793,
+              "(((data[i-216]+data[i-216])+data[i-216])|data[i-216])"
+            ],
+            [
+              8245.923923656635,
+              "(((data[i-216]+data[i-432])+data[i-432])&data[i-216])"
+            ],
+            [
+              8375.207554144552,
+              "(((data[i-1]+data[i-216])+data[i-1])+data[i-1])"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "synthesis": {
+    "wall": 1.6629670550009905,
+    "user": 0.583282,
+    "system": 0.15078999999999998
+  },
+  "rows": [
+    {
+      "index": 9,
+      "tokens": false,
+      "source": 3141622,
+      "packet": 677587,
+      "overhead": 3125,
+      "bytes": 680712,
+      "sha": "71ea7634b07d7a4142bc4914a3d92e79b3b3cfcde3e5bcf75e863719f4a0beba",
+      "encode_with_compile": {
+        "wall": 79.45005219499944,
+        "user": 64.73301599999999,
+        "system": 1.2669679999999999
+      },
+      "native": {
+        "wall": 90.70899230600116,
+        "user": 75.998858,
+        "system": 0.6651570000000002
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 170.86703492000015,
+        "user": 140.999291,
+        "system": 1.9510150000000002
+      },
+      "plan": "control",
+      "header": "6d3cd0ea7f287bb8536a8f599ca15fc5630caf22eb349445fdca3d4d109e0aa1"
+    },
+    {
+      "index": 9,
+      "tokens": false,
+      "source": 3141622,
+      "packet": 677757,
+      "overhead": 3195,
+      "bytes": 680952,
+      "sha": "62db3f4fbebaf224fd595708c4c2630d61b7f15131493ca0a281c36cccc976f7",
+      "encode_with_compile": {
+        "wall": 38.016420248999566,
+        "user": 35.81849100000002,
+        "system": 0.4532440000000002
+      },
+      "native": {
+        "wall": 35.94940797399977,
+        "user": 35.65757499999998,
+        "system": 0.20897699999999997
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 74.18285146000017,
+        "user": 71.646927,
+        "system": 0.705749
+      },
+      "plan": "invent",
+      "header": "a1abafc5233acb70431cbdd0c212eb2c9bdb6e17623f5a3b91f4270c54d3168a"
+    },
+    {
+      "index": 9,
+      "tokens": false,
+      "source": 3141622,
+      "packet": 676713,
+      "overhead": 3199,
+      "bytes": 679912,
+      "sha": "16afc628c15541899651db923b4d8899b3da55656c452b123dd0bce40d860360",
+      "encode_with_compile": {
+        "wall": 28.427130682999632,
+        "user": 27.638708,
+        "system": 0.9493989999999999
+      },
+      "native": {
+        "wall": 54.14393611000014,
+        "user": 53.16861300000001,
+        "system": 0.3175620000000001
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 83.06781896999928,
+        "user": 81.159163,
+        "system": 1.404621
+      },
+      "plan": "paired",
+      "header": "dc497be794430beda25ff22442795fb0a53aed4acf56e350f5aa19fa3ebcfe66"
+    }
+  ],
+  "matches_prior": true,
+  "bytes": 679912,
+  "winner": "16afc628c15541899651db923b4d8899b3da55656c452b123dd0bce40d860360",
+  "total": {
+    "wall": 330.05733170500025,
+    "user": 294.55311,
+    "system": 4.286883
+  },
+  "peak_kib": [
+    41712,
+    73344
+  ],
+  "extension_setup": {
+    "wall": 0.20136036300027627,
+    "user": 0.13182899999999997,
+    "system": 0.067581
+  },
+  "extension": {
+    "wall": 83.27062539100007,
+    "user": 81.29226500000001,
+    "system": 1.472389
+  },
+  "optimality": {
+    "status": "incumbent",
+    "universe": "standalone-linux-x86_64-stdout-v1",
+    "target_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "image_sha256": "16afc628c15541899651db923b4d8899b3da55656c452b123dd0bce40d860360",
+    "measured_count": 3,
+    "upper_bound_bytes": 679912,
+    "lower_bound_bytes": null,
+    "optimality_gap_bytes": null
+  }
+}

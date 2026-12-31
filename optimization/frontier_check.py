@@ -105,3 +105,31 @@ def verify(data, cert):
             or decode(b'V'+packet, len(data)) != data):
         raise ValueError('incorrect bracket or witness')
     return groups
+
+
+def verify_spatial(before, after, bits):
+    """Independent semantics for commuting byte maps and address gathers.
+
+    Compare every byte and each address basis bit. The latter suffices
+    because gathers only permute bits. Never commute across history.
+    """
+    if bits not in (12, 13, 14, 23):
+        raise ValueError('invalid block exponent')
+
+    def signature(program):
+        table = bytes(range(256))
+        basis = [1 << i for i in range(bits)]
+        for op in program:
+            if op in '248':
+                stride = int(op)
+                basis = [(x % stride) * ((1 << bits) // stride) + x // stride
+                         for x in basis]
+            elif op in 'gGfF':
+                for _ in range(2 if op in 'fF' else 1):
+                    table = _step(table, 20 if op.islower() else 21)
+            else:
+                raise ValueError('unsupported spatial operation')
+        return table, basis
+
+    if signature(before) != signature(after):
+        raise ValueError('invalid spatial equivalence')

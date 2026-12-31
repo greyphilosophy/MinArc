@@ -24,7 +24,7 @@ BANK_FLAG = 1 << 31
 # independent formats, so neither participates in this ordering.
 REVISIONS = (
     MAGIC, b"MNA2", b"MNA3", b"MNA4", b"MNA5",
-    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA",
+    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA", b"MNAB",
 )
 FRAMED_FORMATS = {*REVISIONS, VARIABLE, b"MNX1"}
 IMPLICIT_BANK = {b"MNA3", b"MNA4", b"MNA5"}
@@ -33,6 +33,7 @@ FLAGGED_BANK = {*REVISIONS[5:], b"MNX1"}
 # The encoder selects the newest required revision. The reader uses the
 # same introduction points to reject newer tags in older archives.
 MEMBER_REVISION = {
+    b"\x01": b"MNAB",
     b"T": b"MNA2", b"E": b"MNA2",
     b"OCM4": b"MNA4", b"OC5A": b"MNA4", b"OCSW": b"MNA5",
     b"G": b"MNA6", b"V": b"MNA7", b"A": b"MNA8",
@@ -181,11 +182,16 @@ def read_outcome(data,temp):
         run("outcomes",["decode",packet],root,raw)
         return raw.read_bytes()
 
-SPATIAL_MODES = (4, 5, 6, 7, 9, 21, 33, 37)
+SPATIAL_MODES = (4, 5, 6, 7, 9, 21, 33, 37, 45, 41, 53, 49, 65, 66, 68, 72, 80, 95, 97, 98, 99, 101, 110, 111, 112, 113, 114, 115, 120, 121, 122, 123, 124)
+
+
+def spatial_improves(candidate, incumbent):
+    # Both packets occupy the same fixed-size member framing.
+    return len(candidate) < len(incumbent)
 
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False,guild=False):
     if causal:
         from collections import Counter
         from optimization import generators, graph_codec
@@ -410,15 +416,29 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     source.write_bytes(data)
                     run("spatial", ["detect", source], root, trial)
                     if int(trial.read_text()):
+                        from optimization.spatial_routes import candidates
+                        for candidate in candidates(data):
+                            if spatial_improves(candidate, buf):
+                                check(decode_member(candidate,len(data),size,MAGIC,(),root)==data,
+                                      "spatial route replay mismatch")
+                                buf = candidate
                         for mode in SPATIAL_MODES:
                             run("spatial", ["c", source, str(mode)], root, trial)
                             candidate = trial.read_bytes()
-                            if len(candidate) < len(buf):
+                            if spatial_improves(candidate, buf):
                                 check(decode_member(candidate,len(data),size,MAGIC,(),root)==data,
                                       "spatial replay mismatch")
                                 buf = candidate
                 if stats is not None:
                     stats["spatial_saved"] = stats.get("spatial_saved",0)+old_size-len(buf)
+            if guild:
+                from optimization import guild_codec
+                selected = guild_codec.choose(data, buf)
+                if stats is not None:
+                    stats["guild_saved"] = stats.get("guild_saved", 0) + len(buf) - len(selected)
+                if selected is not buf:
+                    required.add(MEMBER_REVISION[b"\x01"])
+                    buf = selected
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
@@ -449,6 +469,9 @@ def decode_member(data, n, size, magic, members, temp):
     tag = data[:1]
     if tag == b"\0":
         return data[1:]
+    if tag == b"\x02" and not SLIM and magic in REVISIONS:
+        from optimization.spatial_routes import decode
+        return decode(data, n)
     if data[:4] == b"SPB1" and not SLIM:
         check(len(data)>=22 and int.from_bytes(data[4:8],"little")==n, "invalid SPB1")
         packet, restored = temp/"spatial.packet", temp/"spatial.raw"
@@ -471,6 +494,9 @@ def decode_member(data, n, size, magic, members, temp):
         check(len(data) == 2, "invalid repeat")
         return data[1:] * n
     if tag in members:
+        if tag == b"\x01":
+            from optimization.guild_codec import decode
+            return decode(data, n)
         if tag == b"S":
             from optimization.sets import decode
             result = decode(data, n)
@@ -620,6 +646,8 @@ def main():
                                help="compare causal shared predictors (G page mode 4)")
                 p.add_argument("--paq",action="store_true",
                                help="offer structural models and filters (requires OCP1/OCF1 reader)")
+                p.add_argument("--guild",action="store_true",
+                               help="try verified 8 KiB Guild rewrites and zlib (may emit MNAB)")
                 p.add_argument("--steiner",action="store_true",
                                help="compare shared-predictor and legacy reconstruction pages (MNA6)")
                 p.add_argument("--no-auto",action="store_true",
@@ -791,7 +819,7 @@ def main():
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
                      joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,
                      paq=not SLIM and args.paq,causal=not SLIM and args.generators,forest=not SLIM and args.forest,
-                     spatial=not SLIM and args.spatial)
+                     spatial=not SLIM and args.spatial,guild=not SLIM and args.guild)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -848,6 +876,9 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if "guild_saved" in stats:
+            report["guild_saved"] = stats.pop("guild_saved")
+            incumbent += report["guild_saved"]
         if "spatial_saved" in stats:
             report["spatial_saved"] = stats.pop("spatial_saved")
             incumbent += report["spatial_saved"]

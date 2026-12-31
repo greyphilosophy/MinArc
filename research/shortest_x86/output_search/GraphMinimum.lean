@@ -13,7 +13,7 @@ theorem promoted1 : 8294 ∈ group1 ∧
   simp [group1]
 
 def full : List Nat := [700403 + 2085, 699292 + 2212, 701247 + 2233]
-theorem minimum : 701504 ∈ full ∧ (∀ n ∈ full, 701504 ≤ n) := by
+theorem bestMeasured : 701504 ∈ full ∧ (∀ n ∈ full, 701504 ≤ n) := by
   simp [full]
 
 end IndependentGraph

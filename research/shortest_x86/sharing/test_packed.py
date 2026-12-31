@@ -53,3 +53,24 @@ class Packed(unittest.TestCase):
         from .packed_audit import validate_native
         with self.assertRaises(ValueError):
             validate_native({'image': 'not the winner'})
+
+    def test_standalone_receipt(self):
+        from .packed_audit import WIN, OUTPUT, manifest, validate_native
+        row = dict(image=WIN, bytes=571232, exit=0, stderr=0, exact=True,
+                   output=OUTPUT, size=3141622, files=manifest(), user=1, system=0, wall=1)
+        validate_native(row)
+        for key, bad in dict(exit=-9, exact=False, output='bad', files={}, stderr=1,
+                             user=0, wall=0, size=0, bytes=0).items():
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate_native({**row, key: bad})
+
+    def test_protect_previous_receipt(self):
+        import tempfile
+        from pathlib import Path
+        from .packed_audit import native
+        with tempfile.TemporaryDirectory() as d:
+            saved = Path(d)/'receipt.json'
+            saved.write_text('previous')
+            with self.assertRaises(FileExistsError):
+                native(Path(d)/'missing', Path(d), saved)
+            self.assertEqual(saved.read_text(), 'previous')

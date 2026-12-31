@@ -142,3 +142,52 @@ consumed 391.466 and 789.456 measured CPU seconds including recorded
 wrapper work where available. The other interrupted decode lost its
 process meter. Total session CPU is therefore unknown. No time from a
 failed attempt was counted as a completed decode.
+
+## Incumbents and optimality
+
+Run `python3 -m optimization.x86 output-bounds /path/to/calgary` from
+the repository root to audit the nine independent predictor ledgers.
+The command compares recorded native evidence without rerunning the images.
+It excludes other MinArc tracks. Each winner is local to its ledger.
+
+The universe `standalone-linux-x86_64-stdout-v1` counts every file byte
+of a self-contained Linux x86-64 executable that emits the exact target
+on stdout with empty environment and null stdin, no external data or
+helpers, empty stderr and successful exit. The target digest identifies
+the output. The observed costs give upper bounds. A null lower bound or
+gap means unknown. Row counts include repeated builds across ledgers.
+
+The measurement checkers accept only incumbent reports. The archived
+reports include the new metadata. Regenerate older local reports before
+using these checkers. Existing winner and bytes fields remain available.
+To certify a minimum, supply a Lean witness and prove a matching lower
+bound under the same universe, target and cost. See `Optimality.lean`
+for the coverage, failed evaluation and sound pruning obligations.
+A timeout alone cannot exclude a program under this unbounded runtime
+contract. Run `lean -DwarningAsError=true Optimality.lean` here.
+
+### Restricted arithmetic reader lower bounds
+
+Run `python3 -m optimization.x86 output-range-floor /path/to/calgary`
+from the repository root. An optional second path supplies a local
+augmented probability trace instead of regenerating it. The command
+checks the manifest and trace digest and replays intervals independently.
+Check the proofs here with `lean -DwarningAsError=true RangeFloor.lean`.
+
+* A reader making 25,132,976 binary decisions with the inclusive 32-bit
+  interval in predict.c, probabilities 1 through 4095, and all refills
+  from distinct file bytes needs at least 1,107 packet bytes. Every
+  decision contracts width by a factor at most 4096/4097 before refill.
+  Every 2,840 decisions therefore cost at least one bit of interval width.
+  Each refill gains eight bits and the initial four bytes count.
+* For the augmented model's exact probability and source bit sequence,
+  replay counted 695,678 refills. The initial four bytes and 232 disjoint
+  ELF headers bring the floor to 695,914 bytes. The recorded 698,472-byte
+  build leaves a gap of 2,558 bytes. The replay cost 17.837 CPU seconds
+  using the cached trace. Lean proves necessity conditional on the
+  externally computed count and the stated layout.
+
+Neither result covers arbitrary standalone programs. A different source
+transform, coder, synthesized packet bytes or overlapping layout can break
+the assumptions. A different predictor also invalidates the trace result.
+The unrestricted report therefore retains unknown lower bound and gap.

@@ -42,6 +42,8 @@ def validate_native(record):
 
 def native(exe, corpus, receipt):
     """Execute only the pinned ELF. Preserve the meter even on a failed run."""
+    if receipt.exists():
+        raise FileExistsError(receipt)
     exe = exe.resolve()
     blob = exe.read_bytes()
     check(len(blob) == 571232 and sha256(blob).hexdigest() == WIN)
@@ -53,7 +55,11 @@ def native(exe, corpus, receipt):
     before = resource.getrusage(-1)
     start = time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
-        r = subprocess.run([exe], cwd=tmp, env={}, stdin=subprocess.DEVNULL,
+        # Execute exactly the bytes checked above, even if the source changes.
+        private = Path(tmp)/'winner'
+        private.write_bytes(blob)
+        private.chmod(0o700)
+        r = subprocess.run([private], cwd=tmp, env={}, stdin=subprocess.DEVNULL,
                            capture_output=True)
     after = resource.getrusage(-1)
     result = dict(image=WIN, bytes=len(blob), exit=r.returncode, stderr=len(r.stderr),
@@ -63,7 +69,8 @@ def native(exe, corpus, receipt):
                   peak_KiB=after.ru_maxrss)
     if result['exact']:
         result['files'] = files
-    receipt.write_text(json.dumps(result, indent=2))
+    with receipt.open('x') as out:
+        json.dump(result, out, indent=2)
     validate_native(result)
 
 

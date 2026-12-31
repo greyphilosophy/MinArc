@@ -8,6 +8,15 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## Optional Guild search
+
+Run `python3 minarc.py compress input.bin archive.min --guild` to compare
+the normal General result with an additional menu of reversible 8 KiB
+transforms and zlib. The optimizer simplifies recipes before compression
+and retains the existing member on ties. A win requires the new MNAB
+reader. Earlier archives retain their original interpretation. See
+[the rules, wire format and measured results](proofs/GUILD.md).
+
 ## Automatic selection in General
 
 Run `python3 minarc.py compress input.bin archive.min` for automatic selection.
@@ -86,8 +95,13 @@ machine profiles.
 
 ## Smallest standalone executable
 
-On Linux x86-64, ask General to compare complete, statically linked
-self-extractors. Each prints the original file to standard output.
+General compares complete, statically linked Linux x86-64 self-extractors.
+Each prints the original file to standard output. For inputs from 8 KiB
+through 64 MiB the standard SFX search automatically tries three [Guild transform
+finalists](proofs/SFX.md#automatic-guild-search) and six [numerical prediction
+finalists](proofs/SFX.md#numerical-inference). The executable price includes
+the decoder, coefficients and compressed errors. No Guild flag, database or installed reader is needed.
+ARM64 Linux builders can use the x86-64 cross toolchain and QEMU.
 
 ```sh
 bash core/build.sh
@@ -344,5 +358,5 @@ against a saved one-member incumbent and a separately installed PAQ8PX.
 ### Inferred bilevel images
 
 After rebuilding with `bash core/build.sh`, use `python3 minarc.py compress INPUT OUTPUT --spatial`
-to compare eight spatial models against the incumbent for eligible General chunks.
+to compare eighteen spatial models, including five optional pixel predictors and their combination, against the incumbent for eligible General chunks.
 Older readers need an update for SPB1. See [geometry discovery, costs and proof scope](proofs/SPATIAL.md).

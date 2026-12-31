@@ -101,3 +101,21 @@ during the experiment without identifying the affected PIDs. The four
 attempts used 1,047.235 CPU seconds including user and system time.
 The subtotal including warm work is 1,932.881 CPU seconds. These failed
 attempts do not establish a standalone decode time or output.
+
+## Manual standalone verification
+
+Standalone verification remains pending. Regular CI checks the saved
+measurements, Lean bounds and synthetic receipt cases without running
+the private executable. To skip the search and replay the existing image
+on an isolated x86-64 Linux host, run from the repository root.
+
+    python3 -m research.shortest_x86.sharing.packed_audit IMAGE CALGARY NEW_RECEIPT.json
+
+Use the 571,232-byte finalist and the directory with 14 original files.
+Use a new private receipt path outside the checkout for each attempt.
+The verifier hashes the executable and all inputs, runs a private copy
+with empty environment and closed input, then compares every byte.
+Require successful exit and exact output. Failed child runs can also
+produce receipts. Keep all private inputs, executables and receipts local.
+Record host, CPU and any emulation separately. Emulated timing cannot
+establish native performance.
