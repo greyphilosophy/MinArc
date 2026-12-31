@@ -21,6 +21,18 @@ class Receipt(unittest.TestCase):
         with self.assertRaises(ValueError):
             opt.validate(self.e)
 
+    def test_bounds(self):
+        families = list(opt.families(self.e["rows"]))
+        self.assertEqual([f["floor"] for f in families], [571332, 571351, 571484])
+        for f in families:
+            self.assertTrue(all(f["floor"] <= opt.total(r) for r in f["rows"]))
+
+    def test_reopen(self):
+        rows = self.e["rows"]
+        rows[5]["packed"] -= 300
+        rows[5]["final"] -= 300
+        self.assertIs(opt.select(rows), rows[5])
+
     def test_missing(self):
         self.e["rows"].pop()
         with self.assertRaises(ValueError):

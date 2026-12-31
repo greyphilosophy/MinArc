@@ -1,5 +1,14 @@
 """Loader primitives used by the conditional build, extracted from MinArc 9c445c9."""
+
 from dataclasses import dataclass
+from hashlib import sha256
+from pathlib import Path
+import os
+import time
+import subprocess
+import tempfile
+
+
 @dataclass(frozen=True)
 class Stage:
     a: int
@@ -44,12 +53,7 @@ def choose(costs):
 def tail(data):
     return len(data) - len(data.rstrip(b"\0"))
 
-from pathlib import Path
-import json
-import os
-import time
-import subprocess
-import tempfile
+
 def handoff(blob):
     # Only called on output of the digest-pinned loader builder.
     with tempfile.TemporaryDirectory() as work:
@@ -87,4 +91,3 @@ def handoff(blob):
                     ("handoff contract", argv[:50], len(blob), sha256(blob).hexdigest())
                 )
         return inner
-

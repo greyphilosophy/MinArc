@@ -1,4 +1,4 @@
-import sys, struct, json, hashlib, time
+import sys, struct, json, hashlib
 from pathlib import Path
 from context_rank import search
 from loader_support import handoff
@@ -27,6 +27,10 @@ def price(name):
     assert len(small) == len(b) - 8 and len(report["rows"]) == 30
     search.BASE = digest(small)
     win, rank = search.solve(small)
+    expected = json.loads(Path("receipt.json").read_text())["rows"]
+    pinned = next(r for r in expected if r["name"] == name)
+    if digest(win) != pinned["digest"] or row["inner"] != pinned["inner"]:
+        raise ValueError("unrecognized rebuild")
     for blob in [small, win]:
         assert digest(handoff(blob)) == row["inner"]
     path = d / "winner"

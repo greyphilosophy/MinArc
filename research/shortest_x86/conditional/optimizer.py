@@ -32,7 +32,25 @@ def select(rows):
     for row in rows:
         require((row["geo"], row["side"], row["pic"]) == (37781, 4573, 18275))
         require(row["final"] == total(row) and row["packed"] > 0 and row["main"] > 0)
-    return min(rows, key=total)
+    # Group by reader context. The cheapest stream and cheapest prefix
+    # may come from incompatible rows. Their sum is still a valid floor.
+    incumbent = rows[0]
+    for family in families(rows):
+        if family["floor"] > total(incumbent):
+            continue
+        incumbent = min(
+            [incumbent, *family["rows"]],
+            key=lambda r: (total(r), NAMES.index(r["name"])),
+        )
+    return incumbent
+
+
+def families(rows):
+    for label, modes in (("refit", "0"), ("correction", "123"), ("table", "45")):
+        group = [r for r in rows if r["name"][1] in modes]
+        fixed = total(group[0]) - group[0]["packed"] - group[0]["main"]
+        floor = fixed + min(r["packed"] for r in group) + min(r["main"] for r in group)
+        yield dict(label=label, floor=floor, rows=group)
 
 
 def collect(folder):

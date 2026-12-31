@@ -94,3 +94,10 @@ theorem contextBound {X : Type} (key : X → Nat) (floor : Nat → Nat)
   exact Nat.le_trans (by rw [hx]; exact closed) (valid x)
 
 end Conditional
+
+namespace Conditional
+-- A relaxation can combine minima from two different members of the family.
+theorem familyFloor (fixed reader stream minPrefix minStream : Nat)
+    (hp : minPrefix ≤ reader) (hs : minStream ≤ stream) :
+    fixed + minPrefix + minStream ≤ fixed + reader + stream := by omega
+end Conditional
