@@ -53,3 +53,29 @@ class BasisTests(unittest.TestCase):
             masks(b'unpinned')
         with self.assertRaises(ValueError):
             solve([1], 1, 1, 0, False)
+
+    def test_native_failure_retains_receipt(self):
+        from unittest.mock import patch
+        from subprocess import CompletedProcess
+        from .replay import replay
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as root:
+            image = Path(root) / 'mock'
+            image.write_bytes(b'test')
+            with patch('positional.replay.sha256') as digest, \
+                 patch('positional.replay.subprocess.run') as run:
+                corpus = Path(root)
+                hashes = []
+                for i, line in enumerate((HERE.parents[1] / 'calgary.sha256').read_text().splitlines()):
+                    h, name = line.split()
+                    hashes.append(h)
+                    (corpus / name).write_bytes(bytes(3141622 if i == 0 else 0))
+                digest.return_value.hexdigest.side_effect = hashes + [
+                    json.loads((HERE / 'result.json').read_text())['image'], 'partial']
+                run.return_value = CompletedProcess([], -9, b'partial')
+                result = replay(image, corpus)
+                self.assertFalse(result['exact'])
+                self.assertEqual(result['status'], -9)
+                self.assertEqual(result['size'], 7)
+                self.assertGreaterEqual(result['user'], 0)

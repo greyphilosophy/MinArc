@@ -22,15 +22,21 @@ def replay(image, corpus):
     check(len(files) == 14 and len(target) == 3141622)
     digest = sha256(image.read_bytes()).hexdigest()
     check(digest == '6276048f2113d68554a544f7d98c96d5dbeac514644613365d21c3c12b74896f')
+    before = resource.getrusage(-1)
     start = time.monotonic()
-    output = subprocess.check_output([image.resolve()], env={}, stdin=subprocess.DEVNULL)
+    child = subprocess.run([image.resolve()], env={}, stdin=subprocess.DEVNULL,
+                           stdout=subprocess.PIPE)
+    output = child.stdout
     cpu = resource.getrusage(-1)
-    check(target == output)
+    exact = child.returncode == 0 and target == output
     return dict(image=digest, output=sha256(output).hexdigest(), size=len(output),
-                files=len(files), exact=True, user=cpu.ru_utime, system=cpu.ru_stime,
+                files_expected=len(files), exact=exact, status=child.returncode,
+                user=cpu.ru_utime-before.ru_utime, system=cpu.ru_stime-before.ru_stime,
                 wall=time.monotonic()-start, peak_KiB=cpu.ru_maxrss,
                 parent=time.process_time()-started)
 
 
 if __name__ == '__main__':
-    print(json.dumps(replay(*map(Path, sys.argv[1:])), indent=2))
+    result = replay(*map(Path, sys.argv[1:]))
+    print(json.dumps(result, indent=2), flush=True)
+    sys.exit(0 if result["exact"] else 1)

@@ -137,3 +137,16 @@ the existing precision replay to check file IDs and decoded bits.
 The trace-assisted output matched all 3141622 bytes and 14 file hashes.
 The forecast is verification input only. This test and the direct
 standalone process have distinct timing and evidence.
+
+### Standalone replay accounting
+
+The first direct execution of the 571314-byte image ended with SIGKILL
+after approximately 19 minutes. Its original check_output wrapper
+discarded the child CPU and peak memory counters on error. Those costs
+are unknown and excluded from sums. The cause of the signal was not
+established. The revised command prints a JSON receipt even for a
+signalled child, then exits unsuccessfully unless the child exited zero
+and output matched exactly. The failure-path regression test uses a mock
+child and took 2.640 CPU seconds including interpreter startup. The
+second attempt uses the same image after all replay helpers have exited.
+Its status and timing are reported on PR #88.
