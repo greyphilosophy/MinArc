@@ -50,6 +50,952 @@ the main arithmetic predictor and prices two loader layouts, including
 the 573,498-byte control from the reversible depth-three work. The detailed
 historical results below describe the first ten rounds.
 
+## Calgary obj2 checkpoint
+
+The 571,670-byte resource reader remains the smallest in this branch's
+four-way omission comparison. [Operand prediction](operands.md),
+[shared address calculations](rebase.md) and [exact omission](omit.md)
+all cost more after packaging. The winning cached reader reproduced
+3,141,622 bytes. No fresh standalone replay is claimed here.
+These comparisons use a fixed baseline and do not rank other branches.
+
+## Recover redundant Macintosh resource fields in obj2
+
+[Profiler and builder](fork_search.py) · [Encoder](fork_stream.cpp) ·
+[Map](fork_fields.h) · [Jump lookup](fork_short.h) ·
+[Lean](Fork.lean) · [Measurements](fork.json)
+
+The winning 571,670-byte program saves 70 bytes relative to the width
+reader. The main stream shrinks 269 bytes, the packed reader grows 199
+and the other four components are unchanged. All changes apply to obj2.
+This experiment targets the pinned Calgary corpus only.
+
+| Candidate | Main | Packed reader and headers | Complete ELF |
+|---|---:|---:|---:|
+| Previous width reader | 497,026 | 12,928 | 571,740 |
+| Map, byte assembly | 496,854 | 13,045 | 571,685 |
+| Map, reversed length word | 496,854 | 13,038 | 571,678 |
+| Map and jump targets | 496,757 | 13,146 | 571,689 |
+| Map and shorter jump lookup | 496,757 | 13,127 | 571,670 |
+
+Every row charges 1,102 loader bytes, 4,628 side bytes, 37,781 seismic
+bytes and 18,275 picture bytes. No separate offset list ships.
+
+* The 246,814-byte file has 96 contiguous resources in 15 types.
+  Their data start at 256 and end at 245,484, where the map begins.
+  Its 96 three-byte offsets can all be recovered by walking earlier
+  big-endian lengths. Reference lists group DLOG and DITL separately
+  while storage alternates between the two for 20 pairs.
+* The 15 CODE resources cover 219,630 bytes including length fields.
+  For segments 2 through 14, all 360 referenced entry points begin
+  with 4E 56. The compact decoder uses segment lengths and the already
+  available CODE 0 table to supply those two bytes. The first segment
+  has different entry conventions. The encoder checks every implied
+  bit. The reader still forecasts and learns at each skipped decision,
+  advancing the interval only on transmitted decisions.
+* The profiler sums ideal bit costs of the recorded forecasts. The
+  7,979 aligned 4E AD patterns always have next-word residue 2 mod 8,
+  but the three implied bits cost only about 37 bytes in total. The
+  operands after 48 6E account for about 2,209 bytes. These are
+  pattern-level measurements, not independent savings or a disassembly.
+
+Lean checks the directory permutation, prefix arithmetic, address
+alignment, label substitution, and minimum on the five measured prices.
+File-specific assumptions and compiled layouts are checked empirically.
+The encoder independently interval-decodes both streams. Four loader
+handoffs are byte-checked. Both map-only and combined winners receive
+full cached-forecast Calgary replays. There is no fresh end-to-end
+execution of the standalone heavyweight predictor.
+
+Use the same prerequisites as the typesetting experiment, with TYPESET_A
+pointing to its a directory. Its forecast symlink must resolve to the
+direct-stream cache containing interval.h. The winning file is written
+to NEW_DIR/jump/packed3/packed.
+
+```sh
+lean -DwarningAsError=true Fork.lean
+python3 fork_search.py
+python3 -m unittest test_fork test_typeset test_stream_attack
+python3 fork_search.py NEW_DIR TYPESET_A PATH_TO_b0 CALGARY
+```
+
+
+The two encoder runs, four builds with packaging, and two cached
+verification builds with replay took 265.964 CPU seconds combined.
+The combined candidate's verification alone used 168.804 CPU seconds
+(286.010 seconds elapsed). These measurements exclude cache generation,
+profiling, auxiliary checks, and standalone runtime.
+
+## Predict line breaks by character width
+
+[Search](typeset.py) · [Width grid](width_screen.cpp) ·
+[Object contexts](obj_lanes.h) · [Mixer trials](bank_screen.cpp) ·
+[Lean](Typeset.lean) · [Measurements](typeset.json)
+
+The 571,740-byte Calgary executable saves 480 bytes against the
+572,220-byte control. The ten text/code and two object files still
+use the original 497,026-byte main stream. The line-break stream falls
+from 5,242 to 4,628 bytes. The packed reader grows by 134 bytes to
+12,928, including the width table and seismic headers. The loader,
+seismic payload and picture cost 1,102, 37,781 and 18,275 bytes.
+
+For book1, fit a regularized least squares model to character counts
+before a break plus 72% of the next word's counts. Five rounds reject
+outliers beyond 2.5 standard deviations. Round the widths to integers
+in [1,26] and store them in the reader. Screen 189 combinations of
+width quantization, word contribution, bin width and learning rate.
+The winning model uses the current line width plus three quarters
+of the next word's width, divided by 13. A marker, LF and a space
+all terminate the lookahead. Other files retain their previous rules.
+This is a corpus-specific fit. No training files or fonts ship.
+
+| Candidate | Main | Packed reader | Complete ELF |
+|---|---:|---:|---:|
+| Prior reader and side stream | 497,026 | 12,794 | 572,220 |
+| Widths | 497,026 | 12,928 | 571,740 |
+| Widths and one object lag | 496,945 | 13,085 | 571,816 |
+| Widths and four object lags | 496,903 | 13,147 | 571,836 |
+| Widths and reassigned mixer row | 497,004 | 12,959 | 571,749 |
+
+Text and object residual screens report idealized log losses in bytes.
+Eleven lag combinations and eight mixer changes plus the control were
+then priced with complete arithmetic coding. The two linked lag trials
+passed separate interval decoding, as did every mixer trial. Replacing
+one context in obj2 with a 16-bit word phase and eight earlier bits
+saved 22 main bytes at a 31-byte decoder cost. The control reproduces
+the original stream exactly.
+
+Lean checks lookahead stability, index bounds, the savings and the
+minimum over the five supplied prices. The linked sizes are measurements.
+The winner's loader emitted the expected inner ELF byte for byte.
+The full cached-forecast replay matched all 3,141,622 output bytes.
+The new native predictor has not been run end to end. The replay
+cost 115.877 CPU seconds, setup 6.494 and four reader builds including
+packaging 52.819. Those stages exclude screening, original forecast
+capture, exploratory runs and tests.
+
+Use the same b0, Linux environment and Calgary directory as the
+direct-stream experiment below, plus NumPy. PRIOR is the completed
+stream_attack.py output directory. The last command creates a fresh
+search and writes the winning image to NEW_DIR/a/pack/packed.
+
+```sh
+lean -DwarningAsError=true Typeset.lean
+python3 typeset.py
+python3 -m unittest test_typeset test_stream_attack test_shared test_adaptive
+OPENBLAS_NUM_THREADS=1 python3 typeset.py NEW_DIR PRIOR PATH_TO_b0 CALGARY
+```
+
+## Direct main, object and line-break stream search
+
+[Optimizer](stream_attack.py) · [Line contexts](line_screen.cpp) ·
+[Probability calibration](stream_calibrate.cpp) · [Lean](StreamAttack.lean) ·
+[Evidence](stream_attack.json)
+
+The new 572,220-byte x86-64 candidate saves 402 bytes over 572,622.
+The control's 497,026-byte main stream, 37,781 seismic bytes, 18,275
+picture bytes and 1,102-byte loader stay fixed. The line-break stream
+shrinks from 5,702 to 5,242. The packed reader including seismic
+headers grows from 12,736 to 12,794.
+
+The five files with wrapping use seven-bit characters and LF. The main
+decoder emits a high-bit marker at each eligible space. Once the file
+is expanded, the separate range decoder can see the length of the next
+word without knowing which markers represent line breaks. It knows
+the current column from earlier decisions. Resolving a marker leaves
+the word boundary in place. The file-specific rules and context tables
+are charged through the linked executable. This specialization requires
+the pinned files, marker alphabet and line endings.
+
+The line screen measured 600 parameter settings per wrapped file,
+using renormalization byte counts with a fresh range per file as a
+ranking proxy. The actual joint stream uses a continuous range with
+one termination. Eight text/object probability calibration settings
+were encoded and independently interval-decoded over all 18,022,496
+decisions. The best raw main stream saved nine bytes. The linked
+text adjustment costs 572,270 and the text plus object adjustment
+572,296. The side-only result wins across those three and the control.
+Lean proves marker separation, the local boundary property, context
+bounds and the 402-byte arithmetic identity. The finite comparison
+is a measured result, not a proof of global optimality.
+
+At byte emission boundaries the control spends 446,502 bytes on the
+ten text/code files, 7,304 on obj1 and 43,220 on obj2 including the
+flush. This is one continuous stream. Against Parsons, text plus new
+line breaks cost 7,420 extra and obj2 costs 2,777 extra. The apparent
+163-byte advantage on obj1 includes different routing of 4,928 geo
+bytes. These differences cannot be attributed to one algorithm.
+
+For reproduction use the unchanged policy-zero directory b0 from
+adaptive.py (image, decoder.cpp, c, learned.inc and packet.S), the same
+verified signals and levels cache, and the 14-file Calgary directory.
+Use the Linux x86-64 setup below with GCC 14 and Lean 4.19.
+
+```sh
+python3 stream_attack.py NEW_DIR PATH_TO_b0 CACHE CALGARY
+lean -DwarningAsError=true StreamAttack.lean
+python3 -m unittest test_stream_attack test_shared test_adaptive
+```
+
+The full cached replay emitted exactly the reference 3,141,622 bytes
+in 285.489 CPU seconds and 490.277 wall seconds including its build.
+It replaced main prediction and model updates with recorded forecasts,
+checked each decoded label and file number, and decoded the side,
+seismic and picture streams. The shipped loader recovered its expected
+inner ELF byte for byte. The new standalone executable has not been
+run end to end. Its measured stages consumed 425.202 CPU seconds,
+including replay and independent text/object checks. A separate
+progress-instrumented diagnostic used 113.307 CPU seconds before its
+180-second timeout. Development, prior trace capture, analysis, some
+preparation and test CPU are excluded.
+
+## Can the optimizer represent Parsons at 561,481 bytes?
+
+[Importer and optimizer](inclusion.py) · [Arithmetic repacker](inclusion_pack.cpp) ·
+[Graph contracts](Inclusion.lean) · [Transport proofs](ParsonsTransport.lean) ·
+[Evidence](inclusion.json)
+
+**Linux compiler profile.** Yes, given the original five coded streams
+and foreign model implementations. The importer checks the
+[official transport](https://mattmahoney.net/dc/calgary_561481.zip)
+against the recorded SHA-256 and validates all 14 Calgary input files.
+It reconstructs the 131-byte header from the file order, lengths and
+stream sizes. The resulting payload is byte-identical to the original.
+The geo split moves 4,928 bytes, applying delta distances 200 and 328
+with a switch at index 4,728. Its inverse is checked on the actual geo
+file. Stream lengths after routing are in the evidence.
+
+The importer retains source fragments, lifts five configuration rows
+and regenerates their C++ initializer. It re-encodes all 48,036 source
+bytes with the imported 325-byte ZPAQL model using libzpaq 7.15.
+This produces the original compressed member, checksum included.
+The model is already charged inside that member. The three packages
+all extract the same d.cpp with zpaq. Prices follow the
+[competition's two-file convention](https://mattmahoney.net/dc/calgary.html).
+
+| Segment comment | a | d.zpaq | Names + fees | Total |
+|---|---:|---:|---:|---:|
+| Size and timestamp | 547,670 | 13,796 | 15 | 561,481 |
+| Size only | 547,670 | 13,781 | 15 | 561,466 |
+| Empty | 547,670 | 13,776 | 15 | 561,461 |
+
+**Boundary of the result.** Only the comment changed. The 20-byte
+saving is metadata, below the contest's improvement threshold. All
+program behavior claims require deterministic extraction, compilation
+and execution with the same inputs and environment as the reference.
+No new full decoder replay or contest eligibility claim is made.
+Source fragments retain C++ bodies. This import does not synthesize
+the original neural weights, learn the five streams from raw data or
+translate every operation into the native predictor grammar.
+The compiler profile has no automatic promotion to standalone.
+
+Lean covers parameterized graph composition, per-lane state isolation,
+minimum-distance retrieval over past states, joint plan pricing and
+conditional inclusion. The transport proofs add causal delta indexing,
+byte inversion, actual member lengths, and minimality for a fixed
+13,776-byte non-comment part and a variable-length comment. Python
+checks concrete lengths and bytes. The generic graph and retrieval
+theorems do not prove the C++ implements those abstractions.
+
+**Native probe.** Holding a fixed, 13,811 bytes remain at 561,481.
+The GCC -Oz stripped x86-64 build is 80,352 bytes. Even xz compression
+of this particular binary costs 37,200 bytes, which exceeds the budget
+by 23,389 before any decompressor, file interface or dependency charge.
+This rules out these two representations only. The binary uses an
+external input file and system libraries and is not a standalone result.
+
+Measured CPU seconds were 13.652 for import and round trips, 11.304
+for re-encoding with an already compiled helper and 78.004 for the
+native build and xz probe. Excludes toolchain setup, exploratory work,
+tests and Lean checks. Reproduction builds the helper inside pack_cost.
+Use GNU g++ on Linux x86-64, Lean 4.19, the existing Python dependencies,
+and [ZPAQ 7.15](https://mattmahoney.net/dc/zpaq715.zip) with its unmodified
+libzpaq sources. Run from this directory in a fresh work directory.
+The original decoder and model are not redistributed.
+
+```sh
+lean -DwarningAsError=true Inclusion.lean
+lean -DwarningAsError=true ParsonsTransport.lean
+python3 inclusion.py
+python3 -m unittest test_inclusion test_parsons
+python3 inclusion.py NEW_DIR calgary_561481.zip CALGARY /path/to/zpaq /path/to/zpaq715
+```
+
+## Sharing the mask predictor across x86 and seismic data
+
+[Optimizer](shared.py) · [Lean](Shared.lean) · [Measurements](shared.json)
+
+The 572,716-byte control already runs a single arithmetic coder across
+24,680 normalized decoder bytes and 4,800 seismic header bytes. This
+search gives the two data types different history inputs to the same
+32 masks, count table, four mixer inputs and update loop. All state
+is reconstructed at runtime. The winner keeps three recent bytes in
+the low part of its history and fills the next five bytes from the
+window starting 25 bytes back for seismic data. The first 25 positions
+can read the end of the normalized decoder. The shift pair implements
+this splice before the next byte is predicted.
+
+The first 32 linked programs cross separate or tied lag banks, four
+restart choices (neither table, counts, weights, both), and local
+history or one to three local bytes plus lagged history. Four smaller
+count tables are tried for the best combination. In the original table
+size, keeping separate lag banks and carrying state into the seismic
+rows gives 572,679 bytes with three local bytes. Resetting both tables
+cuts the seismic contribution from 212 to 200 bytes but raises the
+complete size to 572,706. Tying the lag banks with continuous state
+costs 573,090. The program/seismic split uses bytes emitted before
+the boundary, assigning pending interval bytes and termination to the
+second part.
+
+The compact routing family uses separate banks, continuous state and
+three local bytes. It screens eight replacements per mask in descending
+slot order, holding slot zero fixed. Screening ranks dictionary plus
+stream length, then links the starting point and every strict improvement
+and measures actual instruction widths. The five changes replace masks
+in slots 31, 30, 29, 27 and 22. The search is greedy and the minimum
+covers only the linked programs. The Lean checker proves the routing
+identity, causal access, bank bounds and minimum on supplied costs.
+It relies on the host measurements and does not verify machine code.
+
+Every linked program was stopped at execveat and checked against the
+same inner ELF. The winner was also compared byte for byte in Lean.
+This carries forward [PR #59's full replay](adaptive_reference.json)
+under the same launch conditions. The corpus is checked against the
+14-file manifest. The experiment does not time a new full decode.
+No masks, learned weights, external models or launch scripts need to
+be supplied alongside the output ELF. The target is solid stdout.
+
+For Linux x86-64 with seccomp user notification, GNU GCC, Lean 4.19
+and the existing research Python dependencies, use the following
+commands from this directory. The first checks the recorded ledger.
+The last rebuilds from the previous executable and a Calgary directory
+and writes NEW_DIR/final/winner.run and NEW_DIR/final/shared.json.
+
+```sh
+python3 shared.py
+python3 -m unittest test_shared test_adaptive test_indicators test_partition test_parsons test_carry test_boot
+python3 shared.py NEW_DIR MinArc-Calgary-572716.run CALGARY
+```
+
+The certified minimum across 42 linked programs is 572,622 bytes.
+Loader and instructions cost 998, mask digits 104, normalized x86
+12,527, seismic headers with termination 209, and unchanged streams
+37,781 seismic, 497,026 main, 5,702 side and 18,275 picture.
+The 248 mask proposals are screening observations only.
+
+The completed search and validation took 651.319 CPU seconds and
+633.535 summed stage wall seconds, with the screen and grid overlapping.
+CPU includes grid builds and handoffs (140.697 s), mask screening
+(467.419 s), finalists and Lean handoff comparison (35.094 s), and
+certificate validation (8.110 s). Excludes driver startup, regression
+tests, development and an aborted exploratory grid with unrecorded CPU
+that attempted an oversized count table. Both the Python and host
+encoder now reject unsupported sizes. Prior native replay took
+1,682.341 CPU seconds separately.
+
+## Reusing predictor state and shortening the loader
+
+[Search](adaptive.py) · [Policies](adaptive_expert.h) · [Lean](Adaptive.lean) · [Measurements](adaptive.json)
+
+Starting from [PR #59](https://github.com/greyphilosophy/MinArc/pull/59)
+at 9537ca60251db5d4d3f278754ed19b93ee60bdaa, this uses its expert.h,
+learned.inc and [replay receipt](adaptive_reference.json). Rebuilding the
+control reproduces the 497,026-byte main stream and original inner ELF.
+The five policies reuse existing state across 18,022,496 cached Calgary
+decisions. Each stream was checked using recorded probabilities. Under
+the same first-pass packing parameters, the complete control costs
+572,730 bytes. Faster updates after misses save two stream bytes but
+add 22 packed bytes. Forgetting, reset, variance scaling, allocation
+and the joint policy cost 96, 90, 25, 23 and 166 extra bytes respectively.
+
+Two rounds of tuning the outer coder reduced the packed decoder and
+seismic header from 12,901 to 12,855 bytes. Shortening the predicate,
+empty-path setup and write loop reduced the loader including masks
+from 1,086 to 1,077 bytes. Caching a constant tied. Adding 37,781
+geophysical, 497,026 main, 5,702 side and 18,275 picture bytes gives
+572,716 bytes. Lean checks the minimum over 59 distinct measured
+programs. Greedy tuning leaves untested combinations. This is a solid
+stdout benchmark, with no contest archive framing.
+
+The winning wrapper was stopped at the execution boundary and the
+entire recovered ELF matched PR #59 byte for byte. Exact reconstruction
+of the 3,141,622 bytes relies on that replay and equivalent execution
+conditions. No fresh full replay was timed. Changed losing readers were
+not run end to end. The recorded stages consumed 437.08 CPU seconds,
+524.00 summed wall seconds (some overlap), excluding prior capture,
+prior replay, development, separate tests and driver startup.
+
+Run from this directory with Lean 4.19, the existing Python dependencies
+and Linux x86-64 with GCC 14 and seccomp support. The first command
+checks saved evidence. Reproduction also requires the PR #59 signals
+and levels files in CACHE and the stream synthesis checkpoint.
+
+```sh
+python3 adaptive.py
+python3 -m unittest test_adaptive test_indicators test_partition test_parsons test_carry test_boot
+python3 adaptive.py --run NEW_DIR MinArc-Calgary-572771.run CALGARY CACHE MinArc-Stream-Synthesis.zip
+```
+
+## Residual indicators in the heavyweight reader
+
+[Search](indicators.py) · [Causal layer](indicators.h) · [Lean](Indicators.lean) · [Prices](indicators.json)
+
+These are compression experiments on forecast errors. At each main-stream
+decision the existing round 10 Expert supplies a probability p. After
+decoding the label y, the new layer observes e = y − p. State resets at each
+file. A five-bit subset selects the following computations.
+
+| Bit value | Correction |
+|---:|---|
+| 1 | Bollinger-style 32-error window. After a two-standard-deviation surprise tilt the next forecast toward 1/2. |
+| 2 | MACD histogram using exponential means with periods 12, 26 and 9. |
+| 4 | Centered RSI of positive and negative errors, Wilder smoothing over 14 decisions and a stabilizing denominator. |
+| 8 | Scalar Kalman estimate of residual bias, with process variance 0.000001 and observation variance 0.125. |
+| 16 | Kelly-style proportional allocation between the original and corrected predictions, with 1/1024 fixed sharing. On its own the alternative softens the original forecast. |
+
+The first four signals add a bounded correction scaled by p(1-p).
+The mixture settles wealth using each expert's likelihood on the decoded
+bit. The alternative stays in [1/8192,8191/8192]. No external training
+or serialized histories are needed.
+
+All 32 dynamic readers are linked, stripped and measured. Each includes
+one selector byte and the complete layer. The selector precedes the main
+stream. The specializations remove that byte and compile only the control
+or the first nonempty mask with minimum stream size. The 35th option is
+the replay-backed 572,820-byte reference. It uses a different inner ELF,
+so compare predictor effects against the round 10 control. The reference
+has no compatible frozen forecast trace here.
+
+The trace covers all 18,022,496 arithmetic decisions of the twelve main
+files. The original geo and pic streams and the 5,702 side bytes remain
+fixed. Every mask round-trips through a separate interval decoder that
+updates its own predictor from recovered bits. Mask zero matches the
+original arithmetic stream byte for byte. The harness also compares each
+actual loader's memfd with the intended inner ELF before launch. These
+checks do not establish end-to-end reconstruction for changed readers.
+Only a changed portfolio winner requires a new full replay. The retained
+reference is rebuilt exactly, then its observed handoff is checked against
+the prior replay identity under the equivalent-launch assumption.
+
+Lean uses exact rational indicator definitions and checks causal decoding
+under a correct interval premise, warmup, conservation of shared stakes and
+the finite price lists. The C++ floating-point implementation and native
+execution remain empirical. The measured minimum covers these exact
+programs and settings. Other gains, window sizes and predictors remain open.
+
+Run on Linux x86-64 with the compact loader dependencies and Lean 4.19.
+The first command checks sources and equations from saved receipts. The
+last command uses the fusion predictions, cc580.zip, 573,614-byte round
+10 ELF and the 572,820-byte reference.
+
+```sh
+python3 indicators.py
+python3 -m unittest test_indicators test_partition test_parsons test_carry test_boot
+python3 indicators.py --run NEW_DIR CALGARY cc580.zip ROUND10_ELF PREDICTIONS MinArc-Calgary-572820.run
+```
+
+| Variant | Main bytes | ELF bytes |
+|---|---:|---:|
+| Dynamic control | 497,190 | 573,492 |
+| Dynamic Bollinger or Bollinger with Kelly | 497,183 | 573,484 |
+| Dynamic all five | 497,200 | 573,501 |
+| Compiled control | 497,190 | 572,953 |
+| Compiled Bollinger | 497,183 | 573,178 |
+| Retained prior reference | 497,061 | 572,820 |
+
+Each linked trial charges 1,091 loader bytes including masks plus the
+packed program and geo header, 37,783 remaining geo bytes, the selector
+if present, main, 5,702 side bytes and 18,275 picture bytes. Compiling
+only the Bollinger layer increases the packed prefix from 12,912 to
+13,144 bytes. The reference instead charges 1,086 loader, 12,915 prefix,
+37,781 remaining geo, 497,061 main, 5,702 side and 18,275 picture.
+
+New work used 385.164 CPU seconds. Screening and independent arithmetic
+decoding used 211.471, initial reader preparation 9.906, linking, packing
+and observing the 32 dynamic readers 112.610, two specializations 32.551,
+reference verification 2.021 and final validation 16.605. Summed stage
+wall time was 516.376 seconds with overlap. The retained reference's
+prior inner replay used 3,442.077 CPU seconds. Cached teacher capture
+and forecast preparation used 1,721.868 and 456.666 CPU seconds in the
+earlier fusion experiment. Historical costs are separate. Timings exclude
+development, unit tests, interpreter startup and CLI file staging. No
+full decoding time is inferred from the forecast trace.
+
+## Cross-file partition portfolio
+
+[Optimizer](partition.py) · [Direct reader](partition.cpp) · [Prefix search](partition_boot.py) · [Lean](Partition.lean) · [Evidence](partition.json)
+
+**572,820 bytes** is the least price in this 189-entry menu. It improves
+the dequantization reference by 29 bytes. The executable emits the
+3,141,622 Calgary bytes in alphabetical file order on Linux x86-64.
+A stdout program has a different contract from writing fourteen files.
+
+| Stage | Choices | Best complete ELF | Verification |
+|---|---:|---:|---|
+| Direct partition reader | 84 | 1,097,728 | Both reader winners executed and compared |
+| Round 10 prefix | 81 | 573,084 | Same inner ELF as the verified replay |
+| Dequantization prefix | 24 | 572,820 | Same inner ELF as the verified replay |
+
+The winner keeps the existing 1,086-byte loader including its 100-byte
+mask description. Its predictor uses prior 0.014, smoothing 0.1 and rate
+1e-10. The 12,915-byte packed prefix covers the normalized program and
+4,800 seismic header bytes. The remaining streams cost 497,061 main,
+37,781 seismic, 5,702 side and 18,275 picture bytes. No weights, plans,
+digests or competition metadata are required beyond the executable.
+The search report and proofs are host tools and do not ship.
+
+### What the five additions did
+
+1. Rank 13 candidate strides by equal byte pairs in geo. Search widths
+   1 and half the stride for the best two, plus the original layout
+   and the split observed in Parsons' decoder.
+2. Use stable two-way extraction and scatter, optionally coding a
+   modular difference against a prior extracted byte.
+3. Jointly price each cut with 8-bit or 16-bit byte history and both
+   page readers. All direct prices include 8 recipe bytes and three
+   24-bit stream lengths. Fixed components are measured once per reader.
+4. Either continue obj1's adaptive state into the extracted lane or
+   reset at the file boundary. For the winning cut, sharing cost 1,179
+   bytes. The winning split takes the first two of each four geo bytes,
+   differences at lag two and resets. It saves 5,014 bytes in this
+   simple reader compared with its best unsplit variant.
+5. Charge the actual linked reader. The bounded 8-row, 256-neighbor
+   vote from [PR 56](https://github.com/greyphilosophy/MinArc/pull/56)
+   uses a static ring here. It reduces pic from 20,359 to 19,673 bytes
+   and increases reader cost from 3,035 to 3,698. Net saving is 23 bytes.
+   The stronger dequantization decoder already stores pic in 18,275
+   bytes. The direct reader's gains cannot be added to the prefix gains.
+
+The direct track uses the existing lightweight SFX byte model for the
+other files. It is an independent comparison. Reordering a file inside
+the heavy predictor invalidates the earlier replay. The prefix tracks
+vary only the loader, including three header traversal orders on round
+10. All 105 freshly linked programs were stopped at execveat and their
+inner bytes compared. The dequantization control was rebuilt exactly
+from the pinned reference. [Prior execution record](partition_reference.json)
+and [round 10 control](boot.json) are trusted premises. Full output
+correctness for a repack assumes a successful equivalent launch. There
+was no fresh end-to-end execution of the winning repack. The measured
+minimum is a byte-price result, independent of that assumption.
+
+Lean checks stable inversion, cross-file recovery, general causal
+delta inversion, state continuity, joint minimization and machinery
+costs. The checker regenerates the measured lists and proves membership
+and lower bounds. These proofs rely on measurement and do not formalize
+native execution or establish a minimum outside the listed menu.
+
+### Reproduce
+
+Use the compact loader dependencies, GCC 14.2, POPCNT, Lean 4.19 and
+Linux x86-64 with seccomp user notifications and procfs. Supply the
+round 10 inner ELF with SHA-256 beginning e10c33b0 and the 572,849-byte
+dequantization executable matching partition_reference.json. Supplied
+executables are data. The linked programs use local source files.
+
+```sh
+python3 partition.py
+python3 -m unittest test_partition test_parsons test_boot test_carry
+python3 partition.py --run NEW_DIR CALGARY ROUND10_INNER MinArc-Calgary-572849.run
+```
+
+The recorded stages consumed 292.682 CPU seconds and 368.880 summed
+wall seconds. Stages overlapped. Direct search and both full replays used
+41.310 CPU seconds, round 10 used 159.623, dequantization used 80.799
+and final accounting with Lean used 10.950. The two direct decoders
+used 5.631 and 9.670 CPU seconds respectively. The historical
+dequantization replay consumed 3,442.077 CPU seconds, excluded from new
+costs along with previous training, development, tests, downloads and
+CLI staging. No fresh winning decoder time is claimed. Per-stage peak
+process RSS is a high-water mark, not aggregate memory.
+
+## Parsons predictor search
+
+[Optimizer](parsons.py) · [Models](parsons.h) · [Lean](Parsons.lean) ·
+[Measured prices and handoff receipts](parsons.json)
+
+The [contest archive](https://mattmahoney.net/dc/calgary_561481.zip)
+is a 561,973-byte transport ZIP. Its two entries cost 547,670 bytes for
+`a`, 13,796 for `d.zpaq`, and 15 in filename and per-file charges under
+the [rules](https://mattmahoney.net/dc/calgary.html). The expanded C++
+is 48,036 bytes. Model constants embedded in that code are included in
+the compressed source charge. We unpacked and inspected the pinned source
+without executing the entrant's program.
+
+| Contents of a | Bytes |
+|---|---:|
+| 14 file descriptors and 4 stream sizes | 131 |
+| Ten text and code files | 444,324 |
+| obj1 plus selected geo bytes | 7,467 |
+| obj2 | 40,443 |
+| Remaining geo | 37,361 |
+| pic | 17,944 |
+
+The source routes 4,928 geo bytes to the obj1 stream. It also uses two
+delta strides on that part. Treat the stream assignments as a joint
+representation. The 568,668-byte experimental repack has 555,044 bytes
+of streams and 13,624 bytes of packaging. Against Parsons this is
+7,374 more data bytes and 187 fewer packaging bytes. This accounting
+does not assign those bytes to individual algorithms.
+
+### Search and evidence
+
+The 573,115-byte MinArc control has an independent [replay](boot.json)
+for all 3,141,622 bytes in alphabetical concatenation. This research track
+emits stdout. Competition scores require all fourteen files. The repack
+of Szewczyk uses a different decoder and remains conditional.
+
+Each bit enables one causal component in the existing round 10 reader.
+These small experiments are inspired by the public description. They do
+not implement the entrant's exact models.
+
+| Bit value | Candidate |
+|---:|---|
+| 1 | Single hard-gated LSTM cell with bounded local online updates |
+| 2 | Tagged 32-bit history cache of residuals and cell or teacher features |
+| 4 | Binary PPM with 16-bit, 8-bit and uniform backoff |
+| 8 | Adaptive residual mixer in place of fixed feature coefficients |
+| 16 | File-specific bit-position counts |
+
+Only the teacher forecast and file number enter prediction. The model
+updates after observing a bit. Every mask re-encodes all 18,022,496
+main decisions and an independent interval reader checks the decisions
+using recorded probabilities. The rest of the packet stays fixed. A
+separate small test regenerates predictions from decoded bits. Sampling
+the most promising masks by stream length can miss a cheaper decoder.
+
+The finalist set contains the control, cache, cell plus cache, PPM plus
+mixer, cache plus PPM plus mixer, all five and the first stream winner.
+Duplicates count once. Each gets an actual compact ELF and a two-file
+compiler package. The latter includes preprocessed source, build commands,
+assembly and linker script in d.tar.xz plus payload and 23 bytes of file
+charges. It keeps 4,800 geo bytes in the data file that the ELF packs with
+its prefix. The compiler and system utilities are assumed available.
+Extraction and compilation are measured and the loadable image is compared
+byte for byte after removing the section table. The local research format
+does not establish submission eligibility.
+
+Lean proves causal synchronization under an interval premise, cache
+and range properties, the gap arithmetic and least **measured** prices.
+It does not verify C++ floating point or the x86 implementation. The actual
+loader handoff is checked with Carry.lean. Only the control inherits the
+pinned replay. Changed inner programs remain conditional. Neither the
+cached teacher nor the receipts ship. No new decoder replay time is
+inferred from a screen or a handoff.
+
+### Reproduction
+
+Use GCC 14.2, Lean 4.19, Linux x86-64 with seccomp notifications, zpaq 7.15
+and the dependencies of the fusion and compact loader experiments.
+
+```sh
+python3 parsons.py
+python3 -m unittest test_parsons test_boot test_carry
+python3 parsons.py --run NEW_DIR CALGARY cc580.zip ROUND10_ELF PREDICTIONS calgary_561481.zip /path/to/zpaq
+```
+
+Use the original 573,614-byte round 10 ELF. PREDICTIONS is the pinned
+`trial/predictions` from fusion.py. To regenerate it, run fusion.capture,
+then fusion.setup on the trial directory and fusion.recode with the returned
+key and mask 0. The prior teacher capture and forecast preparation took
+1,721.868 and 456.666 CPU seconds, respectively, already recorded in
+fusion.json. The prior standalone replay took 1,047.570 CPU seconds.
+The new report sums archive audit, screen (including compilation), builds,
+compiler round trips, handoffs and final Lean validation. Stage wall times
+overlap. Costs exclude downloads, interpreter startup, CLI orchestration,
+development tests and prior runs. Peak process RSS is a high-water mark,
+not an incremental memory cost.
+
+| Mask | Main stream | Standalone ELF | Compiler package |
+|---:|---:|---:|---:|
+| 0 | 497,190 | 573,115 | 580,253 |
+| 2 | 497,181 | 573,353 | 580,968 |
+| 3 | 497,179 | 573,673 | 580,966 |
+| 12 | 497,106 | 573,353 | 580,889 |
+| 14 | 497,078 | 573,399 | 580,865 |
+| 31 | 497,080 | 573,748 | 580,867 |
+
+The 32 screens took 341.371 CPU seconds. The full measured workflow took
+537.723 CPU seconds. Mask 14 saved 112 stream bytes and added 396 packed
+bytes. The control remains the cheapest finalist in each format.
+
+## Proof-carrying loader transformations
+
+[Carry.lean](Carry.lean) separates five obligations.
+
+1. Check every byte of the recovered ELF against a pinned reference. On Linux
+   x86-64, [handoff.c](handoff.c) stops a freshly rebuilt, byte-identical
+   wrapper at execveat and reads the actual memfd before denying execution.
+2. Require independent reconstruction evidence for that inner program,
+   target, output interface and execution context.
+3. Compose the two facts assuming successful, equivalent launch. The Lean
+   theorem is conditional on that premise. The observer, Linux, toolchain,
+   SHA-256 bindings and prior measurements remain trusted.
+4. Reuse a receipt only with a separately trusted pin and matching bindings,
+   including verifier sources. An untrusted cache alone grants nothing.
+5. Recheck changed packaging. Fall back to replay for an unproven native
+   candidate or reject changed references. Keep the external files case
+   conditional until a complete independent replay is available.
+
+Run from this directory with the compact loader dependencies, GCC, Linux
+seccomp user notification, procfs and Lean 4.19. The two input paths denote
+the 568,668-byte wrapper and Szewczyk's December 19 original, respectively.
+Use a private scratch cache for a fresh check. For reuse, authenticate the
+commit containing this pin independently of the cache.
+
+```sh
+python3 carry.py "$(mktemp -d)" /path/to/packed /path/to/restore
+python3 carry.py carry_cache /path/to/packed /path/to/restore --pin 3dd2efaeb79a7b1791e5826bf4368d82a585733f7e19043b28102c20a85e1914
+python3 -m unittest test_carry test_boot
+```
+
+For native optimization add `--carry CACHE` and optionally `--pin SHA256`
+to `boot.py --run NEW_DIR REFERENCE CALGARY`. The unchanged native inner
+ELF can inherit the round 10 stdout replay under equivalent launch.
+A carried result writes carried.json. Default runs still replay.
+The stdout receipt cannot establish correctness of the 14-file decoder.
+
+[Measurements](carry_results.json) include a separate native control.
+The external ELF charges 1,195 loader bytes including masks, 12,429
+compressed prefix bytes and 555,044 unchanged bytes. It recovered all
+578,044 bytes at handoff. The 1,038-byte host receipt brings combined
+storage to 569,706 bytes if bundled, excluding verification tooling and
+reference files. Neither checker nor receipt runs or ships in the ELF.
+
+| External operation | Wall seconds | CPU seconds |
+|---|---:|---:|
+| Original build, separate run | 6.764653 | 6.505441 |
+| Fresh verification including rebuild | 23.116002 | 10.823870 |
+| Pinned reuse | 0.032486 | 0.017810 |
+
+Verification timings cover the Python operation and waited children,
+excluding interpreter startup. The fresh run includes 4.178353 CPU seconds
+to rebuild, 2.232968 to observe and 4.376915 for Lean. The balance covers
+input, binding, cache and other overhead. These are single-run observations.
+An earlier replay produced only six matching files (1,383,336 bytes) in
+8,439.364 wall seconds. Its sandbox did not record the decoder's CPU time.
+Full reconstruction, total decoder costs and a new minimum remain open.
+
+## Compact prefix loader
+
+**573,115 bytes** is the smallest verified executable here. It saves 383
+bytes against the 573,498-byte depth-three reference and 499 against round
+10. The reference SHA-256 is
+`a4190bb874ee30d3dea15e45913ae72f226a5773058a73b960b9c0aeaa3b4e28`.
+Its 588,494-byte inner program is identical to the round 10 inner ELF.
+
+The [SSE2 reader](compact.S) reconstructs 32 masks from delimited integer
+digits, preserves the scalar order of the four weight-bank sums and
+updates four independent weights together. Its code, constants and ELF
+headers take 1,117 bytes. The fixed-layout control with 139 mask bytes
+and a 12,968-byte packed prefix cost 573,174 bytes.
+
+[The screen](boot.py) visits mask slots 31 through 1, testing replacements
+by 0, then 65535, then 16777215 in three passes. It keeps a substitution
+only if the packed bytes plus all mask digits shrink. Slot zero stays
+fixed. This greedy path measured 94 rows including its control. The best
+row (44, one-based) used 105 mask bytes and 12,943 prefix bytes. These
+include the packed decoder and seismic header information. The 558,950
+unchanged bytes comprise main 497,190, side 5,702, geo 37,783 and pic
+18,275. No selection tag or external model is required.
+
+[Lean](Boot.lean) checks the minimum over the previous 573,498-byte price
+and the [recorded path](boot.json). The Python checker reconstructs the
+sequence of proposed masks. Costs assume the fixed loader layout. Only
+the selected new layout needs a complete replay to witness the minimum.
+Native arithmetic, the assembler and the measured prices are empirical
+inputs. This does not exhaust other mask combinations, predictors or x86.
+
+The winner recovered the pinned inner ELF exactly in a check build.
+The actual executable independently reproduced the 3,141,622-byte
+manifest concatenation from an empty directory with an empty environment.
+The single-thread run used GCC 14.2, GNU ld 2.44 and Lean 4.19 on x86-64
+Linux (POPCNT required by the inner reader). The benchmark used 1,141.088
+CPU seconds including reference recovery 1.563, search 86.843, winner
+build 2.645, replay 1,047.570 and certificate 2.466. Replay took 1,049.948
+wall seconds with a process peak of 757,656 KiB. Development, independent
+tests and historical reference costs are excluded.
+
+```sh
+python3 boot.py
+python3 -m unittest test_boot
+python3 boot.py --run /tmp/new-boot reference.run /path/to/calgary
+```
+
+The third command requires a new directory and the pinned depth-three
+reference as data. It produces candidate.run and boot.json. Never run
+arbitrary supplied executables.
+
+### Separate storage comparison
+
+[boot_price.py](boot_price.py) accepts the extracted, digest-pinned
+December 19 and December 22 Szewczyk ELFs from the
+[Calgary list](https://mattmahoney.net/dc/calgary.html) in that order.
+The two external ZPAQ packages are 567,847 and 548,447 bytes. Their ELFs
+contain 23,000 and 35,776 prefix bytes respectively. The actual streams
+start after four little-endian 24-bit lengths at the end of each prefix.
+The [storage experiment](boot_prices.json) leaves these streams intact
+and repacks the prefixes without another call filter. The 1,195-byte
+loader brings the totals to 568,668 and 550,751 bytes. Verification
+recovered the supplied ELFs byte for byte. Neither external decoder was
+executed. These prices are excluded from the native Calgary certificate.
+The comparison used 4.416 additional CPU seconds.
+
+## Integrated Calgary recipes
+
+[The integrated search](fusion.py) runs inside the Round 10 x86-64 reader.
+It retains the teacher, 18-bank residual mixer, PPM, numeric stream,
+Hamming patch model, prefix packer and winning layout flags. The old
+program is the control. The [nine measured programs](fusion.json) cover
+the explicit ablations below. Other mask combinations remain open.
+
+| Main mask | Page variant | Main | Page | Packed prefix | Complete ELF |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 497,190 | 18,275 | 12,968 | **573,614** |
+| 0 | 1 | 497,190 | 18,276 | 12,981 | 573,628 |
+| 1 | 0 | 497,181 | 18,275 | 13,305 | 573,942 |
+| 18 | 0 | 497,124 | 18,275 | 13,415 | 573,995 |
+| 20 | 0 | 497,166 | 18,275 | 13,447 | 574,069 |
+| 22 | 0 | 497,104 | 18,275 | 13,485 | 574,045 |
+| 30 | 0 | 497,153 | 18,275 | 13,503 | 574,112 |
+| 31 | 0 | 497,144 | 18,275 | 13,602 | 574,202 |
+| 31 | 1 | 497,144 | 18,276 | 13,608 | 574,209 |
+
+Every total includes the other 37,783 geo bytes, 5,702 side bytes and
+1,696 bootstrap bytes. The packed prefix includes the 4,800 raw seismic
+header bytes. All model choices are compiled into the priced binary.
+The trace and forecast cache are host-only. No external inputs are needed
+by the emitted ELF.
+
+[Shared predictor code](fusion.h) uses these mask values.
+
+* 1 regenerates 20 bits for each of 241 news markers and 128 bits from
+  the repeated obj2 resource header. The dictionary escape distinguishes
+  two shell lines. Remaining decimal digits are still coded. Both models
+  learn the implied bits, while the arithmetic interval is left alone.
+  The host rejects a wrong implication or count. This saves nine main
+  bytes alone, despite removing 4,948 arithmetic decisions.
+* 2 adds hashed word-prefix and previous-word bit counts over the
+  teacher's transformed text. 4 adds lane and stride contexts for the
+  two object files. The prediction path switches at file boundaries.
+* 16 adds per-file, per-bit mixer rows alongside the shared correction
+  on the existing Expert forecast. 8 adds a per-weight cumulative
+  squared-gradient term to the learning rule. Comparing 22 with 30,
+  this update increased the stream by 49 bytes.
+* Page variant 1 replaces one distant-row context with a local combination
+  of the left and previous-row strips. It retains the existing patch votes.
+
+The [Lean model](Fusion.lean) proves reconstruction and final state equality
+for a conforming omission trace, normalized interval bypass, causal header
+access, context bounds and a minimum over the measured menu. Extending an
+earlier lower bound requires its original assumptions. The proof takes
+native prices as inputs. It does not certify compiler semantics or global
+optimality. Every recoded stream is checked with an independent interval
+decoder. The winning and fully enabled ELFs each reproduced all 3,141,622
+bytes of the manifest concatenation exactly.
+
+| Phase | CPU seconds |
+|---|---:|
+| Source capture and verification | 1,721.868 |
+| Page encode and decode | 504.144 |
+| Search including control, build and packing | 836.590 |
+| Winning ELF replay | 3,518.146 |
+| Fully enabled ELF replay | 3,166.156 |
+| Lean certificate | 8.387 |
+| **Measured benchmark total** | **9,755.291** |
+
+Phases overlapped on a loaded host. Timings are individual observations.
+The total sums top-level CPU costs once, including child processes. It
+excludes development, tests and an abandoned attempt to capture the trace
+from an instrumented incumbent that reached 1,200 seconds of wall time.
+Its CPU cost was not recorded. The completed capture uses the pinned
+cc580 source and matches the exact Round 10 signal digest.
+
+Run the saved certificate or rebuild in a new directory using the same
+GCC 14.2.0, binutils 2.44, Lean 4.19.0 and pyppmd environment as Round 10.
+
+```sh
+python3 fusion.py
+python3 -m unittest test_fusion test_recipes
+python3 fusion.py --run /tmp/fusion-work /path/to/calgary /path/to/cc580.zip /path/to/round10.run
+```
+
+The work directory retains fusion.json and trial/elf0 through trial/elf8.
+Use the receipt's zero-based index to locate the winner.
+
+## Independent semantic recipes
+
+[recipes.py](recipes.py) adds a second search that can change the bytes fed
+to the predictor. It uses a separate, simpler model than round 10. The
+**573,614-byte incumbent won this comparison**. To check the saved measurements,
+run the first command. The second rebuilds and replays the experimental
+ELF. Add `--incumbent PATH` to emit the smaller of the new ELF and the
+digest-pinned round 10 program. The output and its adjacent .json receipt
+must be new paths.
+
+```sh
+python3 recipes.py
+python3 recipes.py /path/to/calgary /tmp/recipes.run
+python3 -m unittest test_recipes
+```
+
+The pinned manifest supplies 14 independent frames. The one-byte recipe
+selects transforms and model components. A three-byte little-endian length
+counts transformed bytes. Four bytes terminate each range stream. The
+decoder consumes the next frame immediately after the last renormalization.
+The reader contains all branches, so its size is fixed across choices.
+
+* Bits 0–1 select identity, NUL-delimited article bodies with canonical
+  decimal length recovery, or two- or four-byte lane transposition. Partial
+  final rows stay in place. Bit 7 removes duplicate resource metadata
+  before transposition. The encoder requires identical headers and
+  consistent lengths. It stores the resource map offset.
+* Bits 2–3 select base byte contexts or add stride 2, 4 or 216 contexts.
+  The page uses causal pixel neighborhoods on the 216-byte rows.
+* Bit 4 adds hashed conditional bit counts keyed by the evolving lowercase
+  word prefix, optionally paired with the previous word. This models
+  continuations without enumerating a full vocabulary.
+* Bit 5 adds per-weight accumulated squared gradients and a bucketed
+  inverse-root rate to a fixed update. Bit 6 enables a local second mixer
+  keyed by the previous byte class and bit position. Both learn after
+  decoding the current bit. Counters use frame epochs and weights reset.
+  See [recipes.cpp](recipes.cpp) for the shared encoder and reader.
+
+### Calgary measurements
+
+The [receipt](recipes.json) covers 228 frame encodes. Independent resets
+make these sufficient to price all 1,068,725,302,198,272 combinations
+of the specified menus. The reader occupies 2,424 bytes, including ELF
+headers. Frame headers cost 56 bytes. Coded streams including termination
+cost 878,949 bytes. The 881,429-byte ELF reproduced all 3,141,622 bytes.
+With all recipe bits clear the same reader would cost 1,020,449 bytes
+including its frames. CPU time was 267.35 s for compilation and search,
+26.70 s for ELF replay and 5.37 s for the Lean receipt check. Timings are
+single observations on this host. No external decoder or dictionary is used.
+
+Holding every other selected bit fixed gives the following frame savings.
+Do not add the rows together because the features interact.
+
+| Enabled feature | Bytes saved |
+|---|---:|
+| Second mixer across 14 files | 67,928 |
+| Spatial contexts on pic | 46,117 |
+| Word contexts across 10 text and source files | 18,115 |
+| Adaptive rates where selected | 11,706 |
+| Four-byte stride contexts on obj2 | 9,169 |
+| Article regeneration on news | 767 |
+
+Removing 28 raw resource header bytes increased the obj2 frame by four
+bytes at its winning predictor settings. The search rejected that transform.
+
+[Recipes.lean](Recipes.lean) checks abstract reconstruction properties,
+causal indexing, rate damping, mixer bounds, interval splitting and the
+minimum over independent menus plus the incumbent. The checker validates
+the recipe IDs and instantiates the proof with the measured costs. Native
+code correctness, the measured costs and completeness beyond these menus
+are outside this proof. Byte equality is tested by executing the generated
+reader. The search does not combine these predictors with the incumbent's
+shared arithmetic state.
+
 ## Sequential Calgary search
 
 Through round 10 the minimum was **573,614 bytes** over the previous discovery

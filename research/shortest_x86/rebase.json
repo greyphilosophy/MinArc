@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "sha": "3b82f3bb3d59bf02c323e37b334f6151a36260916260cffecab9b25e41fc03a3",
+      "inner": "593d248afa0df55fd21a13af56bd6745255f68263b5c49773d4fca190195ed55",
+      "total": 571819,
+      "loader": 1102,
+      "packed": 13313,
+      "main": 496720,
+      "side": 4628,
+      "geo": 37781,
+      "pic": 18275,
+      "cost": {
+        "wall_s": 16.041925,
+        "cpu_s": 8.503783,
+        "peak_process_KiB": 73448
+      },
+      "mask": 1,
+      "shift": 2,
+      "screen": [
+        [
+          498139,
+          0
+        ],
+        [
+          496839,
+          1
+        ],
+        [
+          496720,
+          2
+        ],
+        [
+          496721,
+          3
+        ]
+      ],
+      "stage": {
+        "wall_s": 47.985162,
+        "cpu_s": 28.63279,
+        "peak_process_KiB": 73448
+      }
+    },
+    {
+      "sha": "b39f523474ce523ce87118a9b8c5788a59744d169374f009b4b6fc651076c245",
+      "inner": "7b2f2a496d715867ccba5200e8956ab482a40765424734c70be0cef5b738fae8",
+      "total": 571878,
+      "loader": 1102,
+      "packed": 13329,
+      "main": 496763,
+      "side": 4628,
+      "geo": 37781,
+      "pic": 18275,
+      "cost": {
+        "wall_s": 12.667927,
+        "cpu_s": 6.844996,
+        "peak_process_KiB": 73448
+      },
+      "mask": 2,
+      "shift": 7,
+      "screen": [
+        [
+          497493,
+          3
+        ],
+        [
+          496855,
+          5
+        ],
+        [
+          496763,
+          7
+        ]
+      ],
+      "stage": {
+        "wall_s": 49.509005,
+        "cpu_s": 28.773949,
+        "peak_process_KiB": 73448
+      }
+    }
+  ],
+  "run": {
+    "wall_s": 97.538898,
+    "cpu_s": 57.424754,
+    "peak_process_KiB": 73448
+  },
+  "winner": {
+    "sha": "fc138ee18ab8029e550e33daad0ed94e3516fafa86c00f16be6dc6e098017eaa",
+    "inner": "4a6cbca5373fb847474f5f7a698e89f5cc10c49a307cf2f6318ee9dc63126430",
+    "total": 571670,
+    "loader": 1102,
+    "packed": 13127,
+    "main": 496757,
+    "side": 4628,
+    "geo": 37781,
+    "pic": 18275,
+    "cost": {
+      "wall_s": 9.590895,
+      "cpu_s": 5.133335,
+      "peak_process_KiB": 40360
+    },
+    "variant": 3,
+    "stage": {
+      "wall_s": 31.178355,
+      "cpu_s": 14.739083,
+      "peak_process_KiB": 40360
+    }
+  }
+}
