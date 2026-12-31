@@ -1,0 +1,42 @@
+{
+  "two-strong": [
+    "b260ed8b10acc39fa04481897b5dc98d395ecce61acd57c4a336469089101fd4",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "state": [
+    "4159fd844dc05a9ae3d29cc3bbfa1413e08982d2c216f5366b144b0c3d8e477a",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "recall": [
+    "662d62f052ee26c807666359a74414ce3ca704e32a770d8bf65af7a999507e3b",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "words": [
+    "6e1dba9328f32995fd18075f12f5a05b0596990cfcf402486bcfddb7c426289d",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "joint": [
+    "d3082b0c008044591aa1c95d1411228f8a903dab836e135d8bd8fbe0d50f752f",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "wide-words": [
+    "4130c6ec9a352dcd0c2274aef09bc2f7bfe318748815a00db3108835d055761f",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "wide-joint": [
+    "61236bb4ccac4c778750e6a4600be2cb643d3fc0322ff9a05f627c9d2083f971",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "conditional": [
+    "d587f91159253008a8e51727d1d3e78965dda6e7c6a1be59da4ec2f9319d19c5",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "medium": [
+    "15b7eea2904aef8db30c728c9750198c94c1aa65b4ca388cdf2e4c1961e33a90",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ],
+  "large": [
+    "6df62442f4e8546febdbe95ef40dd6909a42e6683988933869b380ede211a6d4",
+    "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+  ]
+}

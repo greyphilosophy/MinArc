@@ -14,21 +14,21 @@ def signals(path):
         r.check(hashlib.file_digest(f,'sha256').hexdigest()==PIN)
 
 
-def compile_model(w,name):
-    src,trie=generate(name)
+def compile_model(w,name,render=generate):
+    src,trie=render(name)
     (w/'backoff.h').write_text(trie)
     (w/'adaptive_expert.h').write_text(src)
     subprocess.run(['g++','-O3','-ffp-contract=off','-I',w,HERE/'probe.cpp','-o',w/'probe'],check=True)
     return src
 
 
-def screen(w,path,menu=PLANS):
+def screen(w,path,menu=PLANS,render=generate):
     start=r.clock()
     w.mkdir()
     signals(path)
     rows={}
     for name in menu:
-        compile_model(w,name)
+        compile_model(w,name,render)
         vals=subprocess.check_output([w/'probe',path,'524288']).split()
         rows[name]=list(map(float,vals))
         print(name,rows[name],flush=True)
