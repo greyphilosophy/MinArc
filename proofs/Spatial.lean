@@ -126,3 +126,77 @@ theorem certificate :
   exact ⟨h.1.resolve_left (by decide), h.2⟩
 
 end Pixel
+
+namespace Symbols
+
+-- A completed shape ends strictly before the last observed scan line.
+theorem finished (bottom observed target : Nat)
+    (closed : bottom < observed) (step : target = observed + 1) :
+    bottom + 1 < target := by omega
+
+-- The bitmap has six pixels of left padding, with five shifts either way.
+theorem align (x shift : Int) (low : 0 ≤ x) (high : x < 48)
+    (sl : -5 ≤ shift) (sr : shift ≤ 5) :
+    0 ≤ x + 6 + shift ∧ x + 6 + shift < 64 := by omega
+
+theorem causalPrefix (x i n : Nat) (small : n ≤ x)
+    (pos : 1 ≤ i) (inside : i ≤ n) : x - i < x := by omega
+
+-- Store rows as sets of column indices. Joining two components preserves
+-- exactly their ink under translation to the new bounding box.
+def join (a b : Nat → Prop) (x : Nat) := a x ∨ b x
+def normalize (row : Nat → Prop) (origin offset : Nat) := row (origin + offset)
+theorem merged (a b : Nat → Prop) (origin x : Nat) (h : origin ≤ x) :
+    normalize (join a b) origin (x-origin) ↔ a x ∨ b x := by
+  simp [normalize, join, Nat.add_sub_of_le h]
+
+-- Only the decoded prefix may influence the next probability.
+theorem voteSync {D : Type} (discover : List Bool → D)
+    (vote : D → List Bool → Int) (rows seen a b : List Bool) :
+    vote (discover rows) ((seen ++ a).take seen.length) =
+    vote (discover rows) ((seen ++ b).take seen.length) := by simp
+
+theorem extend (incumbent : Nat) (packets : List Nat) :
+    packets.foldl Spatial.keep incumbent ≤ incumbent :=
+  (Spatial.minimum incumbent packets).2.1
+
+theorem alignedVote (left right x : Int) (width : right - left < 48)
+    (lo : left - 3 ≤ x) (hi : x < right + 4) :
+    0 ≤ x - (left - 6) ∧ x - (left - 6) < 64 := by omega
+
+-- Approximate matches contribute evidence to a class vote. Both classes
+-- retain their pseudocount and at most 32 neighbours can contribute.
+def weight (distance : Nat) := 2^18 / (2^(min (distance/2) 19))
+theorem voteBound (ds : List Nat) :
+    1 ≤ 1 + (ds.map weight).sum ∧
+    1 + (ds.map weight).sum ≤ 1 + ds.length * 2^18 := by
+  induction ds with
+  | nil => simp
+  | cons d ds ih =>
+    have h : weight d ≤ 2^18 := Nat.div_le_self _ _
+    simp only [List.length_cons, List.map_cons, List.sum_cons]
+    omega
+
+theorem countBound (ds : List Nat) (limit : ds.length ≤ 32) :
+    1 + (ds.map weight).sum < 2^32 := by
+  have := (voteBound ds).2
+  omega
+
+theorem accumulator :
+    (171 : Nat)*65536*4096 < 2^63 ∧ 12*131072*2304 < 2^63 ∧
+    65536*4096 < 2^31 := by decide
+
+-- Same frame and prefix as Pixel.offers. Last two are high precision
+-- without and with the dictionary, in that order.
+def offers : List Nat := Pixel.offers ++ [18046,17629].map Spatial.price
+
+theorem measured :
+    offers.foldl Spatial.keep (88+1+513216) = 17734 := by decide
+
+theorem certificate :
+    17734 ∈ offers ∧ 17734 ≤ 513305 ∧ ∀ x ∈ offers, 17734 ≤ x := by
+  have h := Spatial.minimum (88+1+513216) offers
+  rw [measured] at h
+  exact ⟨h.1.resolve_left (by decide), h.2⟩
+
+end Symbols

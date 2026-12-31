@@ -78,11 +78,15 @@ struct Pixel {
         current->items[current->pos++%256]=pending;
         current->count=min(256u,current->count+1);
     }
-    static constexpr int N=2*extendedContexts+7, M=12;
+    static constexpr int N=2*extendedContexts+11, M=12;
     using Row=array<int,N>;
     vector<Row> experts=vector<Row>(4096);
     int combine[33][M]{};
-    Pixel(){for(int &v:combine[0])v=4096/M;}
+    // Higher-precision modes keep four extra fractional weight bits.
+    const int precision,limit;
+    explicit Pixel(bool precise):precision(precise?16:12),limit(1<<precision){
+        for(int &v:combine[0])v=limit/M;
+    }
     static int rounded(int64_t x,int shift){
         return (x+(x<0?-1:1)*(1LL<<(shift-1)))/(1LL<<shift);
     }
@@ -107,11 +111,11 @@ struct Pixel {
         for(int j=0;j<M;j++){
             auto &w=experts[idx[j]];
             int64_t s=0;
-            for(int k=0;k<N;k++)s+=w[k]*x[k];
-            out[j]=clamp(rounded(s,12),-2304,2304);
+            for(int k=0;k<N;k++)s+=int64_t(w[k])*x[k];
+            out[j]=clamp(rounded(s,precision),-2304,2304);
             sum+=(combine[0][j]+combine[near+1][j])*out[j];
         }
-        int q=sigmoid[4096+clamp(rounded(sum,12),-4096,4096)];
+        int q=sigmoid[4096+clamp(rounded(sum,precision),-4096,4096)];
         U y=ac.code<dec>(U(q)<<14,input);
         net.update(int(y)*65536-sigmoid[4096+x[N-1]]);
         for(int j=0;j<M;j++){
@@ -119,11 +123,11 @@ struct Pixel {
             auto &w=experts[idx[j]];
             for(int k=0;k<N;k++){
                 int v=err*x[k];
-                int step=(mode&4)?rounded(v,18):rounded(v,19);
-                w[k]=clamp(w[k]+step,-4096,4096);
+                int step=mode>=40?rounded(v,16):rounded(v,(mode&4)?18:19);
+                w[k]=clamp(w[k]+step,-limit,limit);
             }
             int e=(int(y)*65536-q)*out[j];
-            for(U z:{0u,near+1})combine[z][j]=clamp(combine[z][j]+rounded(e,22),-4096,4096);
+            for(U z:{0u,near+1})combine[z][j]=clamp(combine[z][j]+rounded(e,mode>=40?17:22),-limit,limit);
         }
         return y;
     }

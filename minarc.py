@@ -181,7 +181,12 @@ def read_outcome(data,temp):
         run("outcomes",["decode",packet],root,raw)
         return raw.read_bytes()
 
-SPATIAL_MODES = (4, 5, 6, 7, 9, 21, 33, 37)
+SPATIAL_MODES = (4, 5, 6, 7, 9, 21, 33, 37, 45, 41)
+
+
+def spatial_improves(candidate, incumbent):
+    # Both packets occupy the same fixed-size member framing.
+    return len(candidate) < len(incumbent)
 
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
@@ -413,7 +418,7 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                         for mode in SPATIAL_MODES:
                             run("spatial", ["c", source, str(mode)], root, trial)
                             candidate = trial.read_bytes()
-                            if len(candidate) < len(buf):
+                            if spatial_improves(candidate, buf):
                                 check(decode_member(candidate,len(data),size,MAGIC,(),root)==data,
                                       "spatial replay mismatch")
                                 buf = candidate
