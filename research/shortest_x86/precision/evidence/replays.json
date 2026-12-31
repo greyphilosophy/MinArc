@@ -1,0 +1,351 @@
+{
+  "rows": [
+    {
+      "mask": 0,
+      "n": 0,
+      "inner": "7e2ccbf455df3bd763fd88d780fa95091a2518595105903b87614cc1327f57ff",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 85.488265,
+        "user": 57.121224,
+        "system": 0.720871,
+        "cpu": 57.842095,
+        "max_process_KiB": 310872
+      },
+      "total": {
+        "wall": 114.937598,
+        "user": 66.214041,
+        "system": 5.24591,
+        "cpu": 71.459951,
+        "max_process_KiB": 310872
+      }
+    },
+    {
+      "mask": 1,
+      "n": 4,
+      "inner": "41e120be9ec699a0b31306d244ea0a872be011be562597a6274693f683cd0824",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 34.604068,
+        "user": 33.161742,
+        "system": 0.535069,
+        "cpu": 33.696811,
+        "max_process_KiB": 396696
+      },
+      "total": {
+        "wall": 51.412632,
+        "user": 43.814254,
+        "system": 4.290322,
+        "cpu": 48.104576,
+        "max_process_KiB": 396696
+      }
+    },
+    {
+      "mask": 2,
+      "n": 4,
+      "inner": "f0aa0fc362386c8eb7cf5cb4bef564f53774825e0b80e80e340d6abe9340c98f",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 91.44506,
+        "user": 85.596791,
+        "system": 1.149877,
+        "cpu": 86.746668,
+        "max_process_KiB": 397856
+      },
+      "total": {
+        "wall": 109.775354,
+        "user": 99.077269,
+        "system": 5.691446,
+        "cpu": 104.768715,
+        "max_process_KiB": 397856
+      }
+    },
+    {
+      "mask": 4,
+      "n": 4,
+      "inner": "fdd592c9058af3e18196b8e0f2a217a2cf53146dbfcf4bb06e83ef0194c19a84",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 89.898411,
+        "user": 83.840232,
+        "system": 1.56455,
+        "cpu": 85.404782,
+        "max_process_KiB": 397864
+      },
+      "total": {
+        "wall": 114.216091,
+        "user": 99.223287,
+        "system": 11.08468,
+        "cpu": 110.307967,
+        "max_process_KiB": 397864
+      }
+    },
+    {
+      "mask": 7,
+      "n": 4,
+      "inner": "e7a5ceec7705df8bd396ee2a8333b5f89e2f9658d84aee744083d9d447a586ed",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 34.848676,
+        "user": 32.004712,
+        "system": 0.435765,
+        "cpu": 32.440477,
+        "max_process_KiB": 398240
+      },
+      "total": {
+        "wall": 60.111422,
+        "user": 42.824287,
+        "system": 13.227812,
+        "cpu": 56.052099,
+        "max_process_KiB": 398240
+      }
+    },
+    {
+      "mask": 1,
+      "n": 8,
+      "inner": "94264cde2403cc471857d2fa90aebcded3fb74f62f4374d08dfa86a7b7189c2e",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 39.243548,
+        "user": 32.172463,
+        "system": 0.45551,
+        "cpu": 32.627973,
+        "max_process_KiB": 398252
+      },
+      "total": {
+        "wall": 50.367644,
+        "user": 38.729583,
+        "system": 3.714137,
+        "cpu": 42.44372,
+        "max_process_KiB": 398252
+      }
+    },
+    {
+      "mask": 2,
+      "n": 8,
+      "inner": "c513f40f0b7a2b3108fb2f03a9a76445478f56875c2435e1dd52e3272dca33b7",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 48.75963,
+        "user": 40.11599,
+        "system": 0.714585,
+        "cpu": 40.830575,
+        "max_process_KiB": 398264
+      },
+      "total": {
+        "wall": 62.52588,
+        "user": 49.531959,
+        "system": 3.517372,
+        "cpu": 53.049331,
+        "max_process_KiB": 398264
+      }
+    },
+    {
+      "mask": 4,
+      "n": 8,
+      "inner": "34b0e838d5bacd6946bcd315e7009880caf7b4c54df0e28d5f5f60974b145674",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 150.913966,
+        "user": 123.003724,
+        "system": 2.560814,
+        "cpu": 125.564538,
+        "max_process_KiB": 401300
+      },
+      "total": {
+        "wall": 162.104367,
+        "user": 131.200935,
+        "system": 4.368919,
+        "cpu": 135.569854,
+        "max_process_KiB": 401300
+      }
+    },
+    {
+      "mask": 7,
+      "n": 8,
+      "inner": "6aee0c9cb219b81d8dd41647e8213ce8f39cd8138276b1b021dfe92a406e63e3",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 46.015079,
+        "user": 41.687827,
+        "system": 0.334748,
+        "cpu": 42.022575,
+        "max_process_KiB": 401416
+      },
+      "total": {
+        "wall": 60.796389,
+        "user": 51.118137,
+        "system": 4.145757,
+        "cpu": 55.263894,
+        "max_process_KiB": 401416
+      }
+    },
+    {
+      "mask": 1,
+      "n": 16,
+      "inner": "beb444ce367f58106463c15572e996dbb8fd6619d74bfba7460b0b48f67101f2",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 69.031715,
+        "user": 68.12746,
+        "system": 0.519591,
+        "cpu": 68.647051,
+        "max_process_KiB": 401416
+      },
+      "total": {
+        "wall": 87.030601,
+        "user": 79.498269,
+        "system": 6.913303,
+        "cpu": 86.411572,
+        "max_process_KiB": 401416
+      }
+    },
+    {
+      "mask": 2,
+      "n": 16,
+      "inner": "f52aadc9e23a56d06d38abbdfd4f37a923e79ce78a8a2117ea337fbab490473a",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 44.827336,
+        "user": 44.392084,
+        "system": 0.363969,
+        "cpu": 44.756053,
+        "max_process_KiB": 401416
+      },
+      "total": {
+        "wall": 70.987745,
+        "user": 64.506168,
+        "system": 6.828327,
+        "cpu": 71.334495,
+        "max_process_KiB": 401416
+      }
+    },
+    {
+      "mask": 4,
+      "n": 16,
+      "inner": "d9bcc524b053e4e07b06513450e61d36e344e5ba8953f981fedeec3bc6085c1b",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 109.407324,
+        "user": 108.463628,
+        "system": 0.640384,
+        "cpu": 109.104012,
+        "max_process_KiB": 401416
+      },
+      "total": {
+        "wall": 138.717893,
+        "user": 132.513461,
+        "system": 6.225073,
+        "cpu": 138.738534,
+        "max_process_KiB": 401416
+      }
+    },
+    {
+      "mask": 7,
+      "n": 16,
+      "inner": "c4101e3e490db7c572379e0e26e65208ec9ddcfab44e481cd7b2fcaa8a44a291",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 29.804861,
+        "user": 29.269451,
+        "system": 0.489907,
+        "cpu": 29.759358,
+        "max_process_KiB": 401784
+      },
+      "total": {
+        "wall": 65.144797,
+        "user": 55.89931,
+        "system": 9.116422,
+        "cpu": 65.015732,
+        "max_process_KiB": 401784
+      }
+    },
+    {
+      "mask": 1,
+      "n": 0,
+      "inner": "134a0e4ad64aad858273eb07d09f6cbf77185c88c5b7a5b276a642b66857097a",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 21.171363,
+        "user": 21.037037,
+        "system": 0.123001,
+        "cpu": 21.160038,
+        "max_process_KiB": 401800
+      },
+      "total": {
+        "wall": 33.420052,
+        "user": 28.222257,
+        "system": 5.326422,
+        "cpu": 33.548679,
+        "max_process_KiB": 401800
+      }
+    },
+    {
+      "mask": 2,
+      "n": 0,
+      "inner": "6f7c4618b477c7ba7dd1deb20bbd4255865f03add0f8e1cc8d9a751c93b59a42",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 92.271952,
+        "user": 91.43032,
+        "system": 0.600724,
+        "cpu": 92.031044,
+        "max_process_KiB": 401948
+      },
+      "total": {
+        "wall": 106.943056,
+        "user": 101.919878,
+        "system": 4.92444,
+        "cpu": 106.844318,
+        "max_process_KiB": 401948
+      }
+    },
+    {
+      "mask": 4,
+      "n": 0,
+      "inner": "db4a7354c2db9a3b2b79c72ac2edc6db10499961a75f901f86876c0b43322236",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 48.377992,
+        "user": 47.743137,
+        "system": 0.500167,
+        "cpu": 48.243304,
+        "max_process_KiB": 401948
+      },
+      "total": {
+        "wall": 62.543465,
+        "user": 54.983199,
+        "system": 7.793136,
+        "cpu": 62.776335,
+        "max_process_KiB": 401948
+      }
+    },
+    {
+      "mask": 7,
+      "n": 0,
+      "inner": "ca2ec6ce7c874b4e8dde9b6850abdf69d4c101d2e8b9c4d3a472a82bcbdc8d56",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "decode": {
+        "wall": 49.11031,
+        "user": 48.649122,
+        "system": 0.335383,
+        "cpu": 48.984505,
+        "max_process_KiB": 401948
+      },
+      "total": {
+        "wall": 62.528922,
+        "user": 56.584391,
+        "system": 6.460056,
+        "cpu": 63.044447,
+        "max_process_KiB": 401948
+      }
+    }
+  ],
+  "total": {
+    "wall": 1427.002406,
+    "user": 1200.367827,
+    "system": 110.746031,
+    "cpu": 1311.113858,
+    "max_process_KiB": 401948
+  }
+}
