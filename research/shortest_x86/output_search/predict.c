@@ -82,12 +82,19 @@ static int score(int *w, int *x, int n) {
     return z;
 }
 
+#if POLICY >= 7
+#include "competition.h"
+#elif defined(POLICY)
+#include "adaptive.h"
+#else
 static void learn(int *w, int *x, int n, int error) {
     for (int j=0; j<n; ++j) {
         int step = (x[j]*error)/(1<<RATE);
         w[j] = clip(w[j]+step,32767);
     }
 }
+
+#endif
 
 static void transform(void) {
     U word=0, previous=0, cls=0, match=0, distance=0;
@@ -131,6 +138,9 @@ static void transform(void) {
             int m=n;
             if (EXTRA) x[m++]=match ? (((candidate>>k)&1) ? 1 : -1)*
                 (64+logit[match>255 ? 255 : match]) : 0;
+#if POLICY >= 7
+            p=choose(prefix,256+a,x,m);
+#else
             int *local=weights[prefix], *context=weights[256+a];
             if (MIX) {
                 int z=score(weights[0],x,m);
@@ -138,12 +148,23 @@ static void transform(void) {
                 if (MIX>=3) z+=score(context,x,m);
                 p=prob[512+clip(z/4096,512)];
             }
+#endif
             unsigned y=bit(p,(data[i]>>k)&1);
             if (MIX) {
+#if POLICY >= 7
+                compete(prefix,256+a,x,m,(int)y);
+#else
                 int err=(int)y*4096-p;
+#ifdef POLICY
+                adaptive_learn(0,x,m,err);
+                adaptive_learn(prefix,x,m,err);
+                adaptive_learn(256+a,x,m,err);
+#else
                 learn(weights[0],x,m,err);
                 if (MIX>=2) learn(local,x,m,err);
                 if (MIX>=3) learn(context,x,m,err);
+#endif
+#endif
             }
             for (int j=0; j<n; ++j) adapt(s[j],y);
             if (y!=((candidate>>k)&1)) match=0;

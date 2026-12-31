@@ -8,6 +8,7 @@ if __name__=='__main__':
     args=sys.argv[1:]
     tools={
         'output-predict': 'output_search/predict.py',
+        'output-rate': 'output_search/rate.py',
         'output-mutate': 'output_search/mutate.py',
         'output-search': 'output_search/search.py',
         'raw':'general_x86.py','fallthrough':'fallthrough.py','elf-frontier':'elf_frontier.py'}
