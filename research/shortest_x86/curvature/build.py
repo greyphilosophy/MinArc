@@ -49,6 +49,14 @@ def build(d):
         .replace("packet+539338", "packet+" + str(42581 + len(main)))
     )
     (d / "decoder.cpp").write_text(src)
+    return pack_reader(d, base, seed, main, packet, t)
+
+
+def pack_reader(d, base, seed, main, packet, t):
+    """Link an already generated decoder and charge the complete packed image."""
+    def cmd(*args, stdin=None, stdout=None):
+        run(str(d) + "." + str(args[0]), list(args), d, stdin, stdout)
+
     shutil.copy(d / "expert.h", d / "adaptive_expert.h")
     (d / "payload").write_bytes(packet)
     cmd(
