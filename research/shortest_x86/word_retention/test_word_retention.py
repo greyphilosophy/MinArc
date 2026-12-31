@@ -8,7 +8,7 @@ from ..suffix.screen import HERE as SUFFIX
 from .models import generate
 
 
-class AdmissionTests(unittest.TestCase):
+class WordRetentionTests(unittest.TestCase):
     def test_joint(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)

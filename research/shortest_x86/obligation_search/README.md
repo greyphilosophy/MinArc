@@ -145,3 +145,72 @@ must have the same successor. If the first two bytes differ, a conflict
 closes the entire loop branch, independently of the number of AL updates.
 This argument would require new hypotheses if other persistent state could
 affect AL. Do not apply it to the general raw interpreter.
+
+## Stateful profile
+
+    python3 -m optimization.x86 proof-search input.bin new-directory --grammar state
+    PROOF_LEAN=lean python3 -m unittest research.shortest_x86.test_proof_search
+    python3 -m unittest research.shortest_x86.test_state_emulator
+
+The last command uses optional Unicorn. The grammar is a sibling of the
+earlier profiles. It reuses all WideALU AL updates in structured kernels.
+It does not inherit a claim about arbitrary raw machine code.
+
+The runner supplies RAX=RDX=0, RCX=target length, DF=0, a disjoint
+output at RDI and a literal source at image+3 in RSI. The program may
+clobber RBX and EBP. C3 is a success sentinel charged as one step.
+A literal is F3 A4 C3 followed by all bytes. A kernel has optional table
+address setup, initialization, a repeated body, STOSB, backward LOOP,
+C3 and its inline table. Exactly one byte is emitted per outer iteration.
+The body is limited to 125 bytes by rel8. The init and loop together
+including STOSB, LOOP and C3 are capped at 255 bytes in this profile.
+
+| Capability | Semantics and search |
+| --- | --- |
+| Persistent registers | AL and DL survive stores. ADD, XOR, XCHG and DL updates support coupled recurrences. Second differences suggest initial DL and its increment. |
+| Branches | CMP followed by JE, JNE, JB or JAE can skip a MOV. The model computes ZF and CF for unsigned comparisons and charges the executed path. A reset hypothesis uses the first stride mismatch. |
+| Indexed memory | A seven-byte RIP-relative LEA locates the table. MOV AL,[RBX+RDX] indexes up to 256 paid bytes. Period candidates use a DL increment and conditional reset. Out-of-range reads fail. |
+| Wider arithmetic | MUL DL, a multiply plus wrapping 16-bit ADD and high-byte extraction, and unsigned AX/DL division. Search intersects feasible bias or dividend intervals. Zero divisors and quotient overflow fail. |
+| Nested loops | MOV EBP,imm32, a straight body, DEC EBP and JNZ run 1 through 255 times per outer iteration. The independent RCX counter is untouched. Search tests additive and XOR accumulations. |
+
+The interpreter tracks executed instructions, including taken branches,
+counter setup, stores and the exit sentinel. Fuel defaults to max(64,16*n+2).
+Every byte of the raw image counts, including immediates, displacements,
+address setup and table data. The external runner, ELF overhead and OS
+are outside the cost model. Flags, AH and EBP are scratch. Any operation
+that consumes one first defines it. The kernel cannot read RCX as data,
+the output history, or unrelated memory. These restrictions are essential
+to the proof. Adding persistent state requires a new capacity bound.
+
+### Proof discovery and evidence
+
+The old single-AL successor exclusion is deliberately disabled. The
+search learns a zero-start relation from AL operations and reuses it
+only for kernels shorter than eight bytes after proving a classification
+in Lean. It also searches continuation widths 2, 3, 4, 8 and 16 in up
+to 65,536 starting positions. After storing a fixed AL there are at most
+256 DL values. From each, the same body and immutable table determine
+one continuation of each fixed width, irrespective of the outer index.
+A 257th distinct continuation therefore excludes every kernel, including
+untried ones. Failure to find this evidence leaves the search incomplete.
+
+Python verifies the target digest and observations and records positions.
+Lean checks strict ordering and cardinality of the actual continuation
+list and proves the bound conditional on those windows occurring.
+For synthesized kernels Lean checks encoding and initialization, and
+also time and output for up to 64 bytes and 512 steps. Larger upper
+bounds rely on interpreter replay. Candidate generation is heuristic.
+An open interval is never a certified minimum. Keep all outputs private,
+including generated certificates containing target-derived windows.
+
+### Full Calgary run
+
+Concatenate the 14 files in research/calgary.sha256 order after checking
+each digest. The 3,141,622-byte input had SHA-256
+3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124.
+At default fuel the search found 257 two-byte continuations after byte
+32 by zero-based offset 6038. The capacity proof excluded kernels before
+enumeration. The remaining literal is 3,141,625 bytes and 3,141,624
+modeled steps. Unicorn reproduced all target bytes up to the RET sentinel.
+This measures the stateful grammar only. It does not benchmark the
+standalone neural compressor.

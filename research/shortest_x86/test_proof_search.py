@@ -167,3 +167,85 @@ class ExtendedALU(unittest.TestCase):
             path = Path(tmp)/"Wide.lean"
             path.write_text(alu.source(proofs))
             check(os.environ["PROOF_LEAN"], path)
+
+
+if __package__:
+    from . import state_search as state
+else:
+    import state_search as state
+
+
+def state_examples():
+    a = d = wide = 0
+    nested = bytearray()
+    high = bytearray()
+    for _ in range(24):
+        for _ in range(3):
+            a ^= d
+            d = (d+1)&255
+        nested.append(a)
+        wide = ((wide*211+0x6a00)>>8)&255
+        high.append(wide)
+    return {
+        "table": b"ABAC"*10,
+        "registers": bytes(i*(i+1)//2 % 256 for i in range(24)),
+        "branch": bytes([1,2,3,0])*5,
+        "multiply": bytes(3**i % 256 for i in range(24)),
+        "divide": bytes([64,32,16,8,4,2,1])+bytes(12),
+        "wide": bytes(high),
+        "nested": bytes(nested),
+    }
+
+
+class StatefulTests(unittest.TestCase):
+    def test_synthesis(self):
+        for family,data in state_examples().items():
+            with self.subTest(family=family):
+                code,r = state.discover(data)
+                self.assertEqual(r["family"],family)
+                self.assertLess(len(code),len(data)+3)
+                self.assertLessEqual(r["lower"],len(code))
+                p = next(p for _,p in state.candidates(data) if state.image(p)==code)
+                self.assertEqual(state.verify(p,data,r["steps"]),r["timing"])
+                self.assertIsNone(state.verify(p,data,r["steps"]-1))
+        # Same byte, two futures. The single-AL exclusion is unsound here.
+        self.assertIsNone(state.obstruction(b"ABAC"*10))
+        self.assertEqual(state.discover(b"ABAC"*10)[1]["table_bytes"],4)
+
+    def test_state_limit(self):
+        seq = b"".join(bytes((255,i//256,i%256)) for i in range(257))
+        self.assertIsNone(state.obstruction(seq[:-3]))
+        code,r = state.discover(seq)
+        self.assertEqual(r["lower"],len(seq)+3)
+        self.assertEqual(code[3:],seq)
+        self.assertEqual(len(r["conflict"]["positions"]),257)
+        r["conflict"]["positions"][0] = len(seq)
+        with self.assertRaises(ValueError):
+            state.certificate(seq,code,r)
+
+    def test_traps_and_flags(self):
+        for a,b in ((0,255),(255,0),(128,128)):
+            for cond,expected in (("eq",a==b),("ne",a!=b),("below",a<b),("aboveEq",a>=b)):
+                got = state.execute((("skip",cond,b,23),),a,0,b"",3)
+                self.assertEqual(got,(a,0,1) if expected else (23,0,0))
+        for op,d in [(("div",0),0),(("div",7),7),(("lookup",),1)]:
+            with self.assertRaises(state.Trap):
+                state.execute((op,),1,d,b"x",32)
+        self.assertEqual(state.execute((("div",1),),254,2,b"",2),(255,2,0))
+        for body in [(("inner",0,()),), (("swap",),)*63,
+                     (("inner",2,(("swap",),)*63),)]:
+            with self.assertRaises(ValueError):
+                state.image(state.Kernel((),body))
+
+    @unittest.skipUnless(os.getenv("PROOF_LEAN"), "set PROOF_LEAN to Lean executable")
+    def test_certificates(self):
+        examples = list(state_examples().values())
+        examples += [b"".join(bytes((255,i//256,i%256)) for i in range(257))]
+        proofs = ""
+        for i,data in enumerate(examples):
+            code,report = state.discover(data)
+            proofs += state.certificate(data,code,report,f"kernel{i}")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"State.lean"
+            path.write_text(state.source(proofs))
+            check(os.environ["PROOF_LEAN"],path)
