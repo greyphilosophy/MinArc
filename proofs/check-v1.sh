@@ -15,6 +15,11 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
+(
+  cd research/shortest_x86/recursive_contexts
+  lean -o "$build/Joint.olean" Joint.lean
+  lean -DwarningAsError=true State.lean
+)
 for unit in Frontier TransformBytes Expansion; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
   lean -DwarningAsError=true "proofs/${unit}Tests.lean"
@@ -122,6 +127,8 @@ lean -DwarningAsError=true proofs/Structured.lean
   python3 ../frontier_cli.py intermediate --audit
   python3 ../frontier_cli.py intermediate --prune --audit
   python3 ../frontier_cli.py branches --audit
+  python3 -m unittest test_shtuka
+  python3 ../frontier_cli.py shtuka --audit
 )
 lean -DwarningAsError=true proofs/Causal.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
