@@ -134,3 +134,51 @@ identity and accounting, Lean checks the corresponding finite price list.
 The additional command took 107.042 CPU seconds and 189.723 wall seconds,
 including a fresh discovery pass and both control layouts. It matched
 the previously verified control byte for byte. No fresh native replay.
+
+### Learning across separated regions
+
+Use `shannon --stride WORK CONTROL FORECAST` in the same CLI. Each
+rule applies one signed offset to folded forecast indices in equal-width
+bands. Parameters are start, width, distance between starts, repeat
+count and offset. The distance exceeds the width. Higher-side forecasts
+receive the mirrored change. All other predictions remain unchanged.
+
+The search uses prefix sums of log likelihood changes. It tries all
+legal starts on the folded grid for widths 1, 2 and 4, distances of
+2, 3, 4, 5, 8, 16, 32, 64, 128, 256 or 512 widths, and 2, 4 or 8 repeats.
+The 24 offsets are signed 3 and signed powers of two through 1024.
+No clipping is allowed. Floating-point ranking selects one finalist per
+width for each of two objectives, total gain and minimum band gain.
+Lean multiplies the exact joint likelihoods including any individual
+losses, then checks each band's gain separately. The minimum objective
+requires every band to clear one bit. A zero in the band report can
+mean a loss or a gain of at most one bit. Neither screen proves a global
+optimum. ShannonStride.lean proves separation and the integer threshold
+identity. The actual filter and data extraction are external to Lean.
+
+The 36,615,876 legal rules were scored on 18,014,432 coded Calgary
+decisions from the same pinned control. In-sample measurements follow.
+Each compiled map was checked at all 32768 inputs before recoding.
+
+| Objective | Rule | Strict joint bits | Best ELF bytes |
+|---|---|---:|---:|
+| Minimum | 1,1,2,2,-1 | 26 | 570215 |
+| Total | 2,1,2,2,-1 | 29 | 570215 |
+| Minimum | 29,2,4,2,+16 | 16 | 570218 |
+| Total | 2,2,128,2,-1 | 46 | 570216 |
+| Minimum | 45,4,32,2,+16 | 20 | 570219 |
+| Total | 1,4,512,4,-1 | 56 | 570212 |
+
+The 45–48 and 77–80 bands separately cleared ten and nine bits.
+The largest joint gain came almost entirely from the first band.
+The best new image saved seven main bytes but added 21 packed bytes.
+Across all three menus the certificate checks 22 distinct images.
+The winner matched the prior native control byte for byte. No fresh
+standalone replay was needed to identify the same image.
+
+The final command took 79.588 CPU seconds and 80.155 wall seconds
+including compilation and discovery, with 378016 KiB peak child RSS
+reported by the build. Separate development runs used 47.680 CPU seconds
+for the first total-only benchmark and 15.133 for an interrupted
+discovery pass before correcting a local variable collision. Existing
+cache generation, ad hoc diagnostics, tests and CI are outside the totals.

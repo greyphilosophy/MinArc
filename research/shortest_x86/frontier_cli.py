@@ -180,7 +180,9 @@ def main():
     weighted.add_argument('--replay',action='store_true')
     sh=subs.add_parser("shannon",help="discover profitable forecast changes using Lean")
     sh.add_argument("paths",type=Path,nargs=3,metavar="PATH")
-    sh.add_argument("--shared",action="store_true",help="group adjacent proposals under one charge")
+    modes=sh.add_mutually_exclusive_group()
+    modes.add_argument("--stride",action="store_true",help="learn corrections on separated bands")
+    modes.add_argument("--shared",action="store_true",help="group adjacent proposals under one charge")
     db=subs.add_parser("double-base",help="price sparse integer forecast corrections")
     db.add_argument("paths",type=Path,nargs=3,metavar="PATH")
     db.add_argument("--fallback",type=Path,help="also offer the pinned 569579-byte standalone image")
@@ -193,7 +195,9 @@ def main():
     if args.command=="shannon":
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-        if args.shared:
+        if args.stride:
+            from research.shortest_x86.shannon_stride import run
+        elif args.shared:
             from research.shortest_x86.shannon_shared import run
         else:
             from research.shortest_x86.shannon_search import run

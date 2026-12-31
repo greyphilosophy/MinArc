@@ -1,0 +1,168 @@
+{
+  "forecast": "bf9057f68091efef3b9b8d42df7a2d88fed4ecf816944f684b44ed15f3205020",
+  "coded": 18014432,
+  "tried": 36615876,
+  "finalists": [
+    {
+      "rule": [
+        1,
+        1,
+        2,
+        2,
+        -1
+      ],
+      "objective": "minimum",
+      "estimated_score": 8.86103519082576,
+      "strict_bits": 26,
+      "band_bits": [
+        8,
+        17
+      ]
+    },
+    {
+      "rule": [
+        2,
+        1,
+        2,
+        2,
+        -1
+      ],
+      "objective": "total",
+      "estimated_score": 29.346047942059833,
+      "strict_bits": 29,
+      "band_bits": [
+        28,
+        0
+      ]
+    },
+    {
+      "rule": [
+        29,
+        2,
+        4,
+        2,
+        16
+      ],
+      "objective": "minimum",
+      "estimated_score": 8.055961522194593,
+      "strict_bits": 16,
+      "band_bits": [
+        8,
+        8
+      ]
+    },
+    {
+      "rule": [
+        2,
+        2,
+        128,
+        2,
+        -1
+      ],
+      "objective": "total",
+      "estimated_score": 46.81887849664073,
+      "strict_bits": 46,
+      "band_bits": [
+        46,
+        0
+      ]
+    },
+    {
+      "rule": [
+        45,
+        4,
+        32,
+        2,
+        16
+      ],
+      "objective": "minimum",
+      "estimated_score": 9.399805671948343,
+      "strict_bits": 20,
+      "band_bits": [
+        10,
+        9
+      ]
+    },
+    {
+      "rule": [
+        1,
+        4,
+        512,
+        4,
+        -1
+      ],
+      "objective": "total",
+      "estimated_score": 56.153935666264545,
+      "strict_bits": 56,
+      "band_bits": [
+        56,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "discovery": {
+    "wall": 12.345325914997375,
+    "parent": 1.1859790560000003,
+    "child_user": 10.572572,
+    "child_system": 0.8126329999999999
+  },
+  "winner": {
+    "geo": 42267,
+    "columns": true,
+    "main": 495559,
+    "packed": 13270,
+    "total": 570198,
+    "sha": "038d1a108946fe6ed9404bb79bf9789b2aad0a8deac9b56decdfd564a27b6f1b",
+    "plan": null,
+    "link": {
+      "wall": 2.3965554810019967,
+      "parent": 0.06365612300000034,
+      "child_user": 1.997871,
+      "child_system": 0.374355
+    },
+    "stream": {
+      "wall": 0.9024433150007098,
+      "parent": 0.0843757730000001,
+      "child_user": 0.6318129999999993,
+      "child_system": 0.18426900000000002
+    },
+    "groups": [
+      {
+        "coded": 15875936,
+        "ideal_bytes": 445511.73328,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "coded": 2138496,
+        "ideal_bytes": 50046.88615,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "cost": {
+    "wall": 79.43948574800015,
+    "parent": 6.103949313,
+    "child_user": 64.02813,
+    "child_system": 8.399265
+  }
+}
