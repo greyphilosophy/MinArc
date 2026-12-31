@@ -51,6 +51,9 @@ def main():
     recurrence=subs.add_parser('recurrence',help='synthesize periodic residual filters and mixer routes')
     recurrence.add_argument('mode',choices=('audit','bench'))
     recurrence.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
+    vocab.add_argument('mode',choices=('audit','bench','build','native'))
+    vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     followers=subs.add_parser('followers',help='benchmark neural retrieval and word prediction')
     followers.add_argument('mode',choices=('audit','obligations','bench','build','native','joint'))
     followers.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -188,10 +191,12 @@ def main():
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
         return
-    if args.command in ('suffix','followers'):
+    if args.command in ('suffix','followers','vocabulary'):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-        if args.command=='followers':
+        if args.command=='vocabulary':
+            from research.shortest_x86.vocabulary import audit, runner
+        elif args.command=='followers':
             from research.shortest_x86.followers import audit, runner
             if args.mode=='obligations' and not args.paths:
                 from research.shortest_x86.followers import obligations
