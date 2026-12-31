@@ -52,7 +52,7 @@ def main():
     recurrence.add_argument('mode',choices=('audit','bench'))
     recurrence.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     followers=subs.add_parser('followers',help='benchmark neural retrieval and word prediction')
-    followers.add_argument('mode',choices=('audit','bench','build','native','joint'))
+    followers.add_argument('mode',choices=('audit','obligations','bench','build','native','joint'))
     followers.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     suffix=subs.add_parser('suffix',help='reprice overlapping PPM suffixes on the PR 121 decoder')
     suffix.add_argument('mode',choices=('audit','bench','build','native'))
@@ -193,6 +193,10 @@ def main():
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         if args.command=='followers':
             from research.shortest_x86.followers import audit, runner
+            if args.mode=='obligations' and not args.paths:
+                from research.shortest_x86.followers import obligations
+                print(json.dumps(obligations.run()))
+                return
         else:
             from research.shortest_x86.suffix import audit, runner
         if args.mode=='audit' and not args.paths:

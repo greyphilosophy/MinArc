@@ -145,3 +145,32 @@ bytes. Total metered cost including failed attempts, control, hybrid,
 winner, screen, all batches and rebuild was **10,328.377 CPU seconds**.
 The larger vocabulary saved space at substantial runtime cost. The
 optimizer ranks by total ELF size and remains opt-in.
+
+## Proof-directed search
+
+Run `python3 research/shortest_x86/frontier_cli.py followers obligations`
+from the repository root with Lean 4.19.0. Append `NEW_DIRECTORY SEED CALGARY SIGNALS`
+to rebuild both layouts per model in proof order and replay the selected ELF.
+The no-path mode uses the full Calgary measurements and native receipts above.
+
+[Obligations.lean](Obligations.lean) independently names ten models crossed
+with both column choices. It also covers any nonnegative additional byte
+charge on these bases, including repeated setup. It says nothing about new
+model parameters, cheaper shared code, arbitrary native programs or other
+search families. A candidate outside this domain requires a new proof.
+
+Lean schedules every key whose fixed bytes plus main stream could beat
+the verified control. All 20 survive this first bound. Conditional goes
+first at 493,809 main bytes but its cheaper layout still costs 569,953.
+The next model, large, supplies a 566-byte counterexample to two-strong.
+Its 493,831 main bytes plus 14,432 packed and 61,369 fixed bytes total
+569,632. The cheapest remaining layout costs 569,647. No new size record.
+
+The generated Lean theorem assumes a valid winning replay and takes the
+audited lengths as input. Python checks native receipts against the pinned
+target. Removing a cheaper replay leaves its obligation unresolved. Missing
+or repeated keys reject the evidence before certification. Only the
+three previously replayed images can serve as witnesses in cached mode.
+The 10,328.377 CPU seconds in the historical ledger include interrupted
+attempts. The CLI reports current search costs separately. No certificate,
+teacher signals or optimizer code are appended to the standalone file.
