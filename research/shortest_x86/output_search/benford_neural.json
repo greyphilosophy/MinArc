@@ -1,0 +1,97 @@
+[
+  {
+    "mode": null,
+    "main": 493602,
+    "forecast": "c04595d18cec95dfbb77f2649afa30270683cee1fd6f7d67bf815c868e2fd74e",
+    "images": [
+      {
+        "geo": 42267,
+        "columns": false,
+        "main": 493602,
+        "packed": 14474,
+        "total": 569445,
+        "sha": "0d72f4026c87c51882679145947c9535ca1a2ef82acf39600f367af0310e0918"
+      },
+      {
+        "geo": 42267,
+        "columns": true,
+        "main": 493602,
+        "packed": 14481,
+        "total": 569452,
+        "sha": "bdec4a07645ff74586ebcc0c78efee608322cf3958fe955bb56f90c4666d0396"
+      }
+    ],
+    "cumulative": {
+      "wall": 20.10727292399679,
+      "parent": 0.5556404610000001,
+      "child_user": 10.432616,
+      "child_system": 2.715195
+    }
+  },
+  {
+    "mode": [
+      10,
+      0,
+      1
+    ],
+    "main": 499958,
+    "forecast": "bae3ef4810f8f9b5186fb5fa3e821f1420d55909f378ed67f85f3c9902d62e9a",
+    "images": [
+      {
+        "geo": 42267,
+        "columns": false,
+        "main": 499958,
+        "packed": 14829,
+        "total": 576156,
+        "sha": "246ef5cbb199164a7f9ec3c23fe6f72447b55a2f829a5ab3029158dd6058cced"
+      },
+      {
+        "geo": 42267,
+        "columns": true,
+        "main": 499958,
+        "packed": 14828,
+        "total": 576155,
+        "sha": "26f2a2a1091661cd128f8109ea805cb791f147fba8e4129b0d079a7e7be89a51"
+      }
+    ],
+    "cumulative": {
+      "wall": 38.50188582699775,
+      "parent": 1.210236146,
+      "child_user": 19.066384,
+      "child_system": 3.637572
+    }
+  },
+  {
+    "mode": [
+      0,
+      0,
+      1
+    ],
+    "main": 499958,
+    "forecast": "863aab1e4eb096a9b21899fdbc9983aa99154a5fa4f7b6e094d5d7e81117184d",
+    "images": [
+      {
+        "geo": 42267,
+        "columns": false,
+        "main": 499958,
+        "packed": 14979,
+        "total": 576306,
+        "sha": "09692a4cd05f4c12fe80c5cef072c38a860e4a06362aaa974be556a05770e5e1"
+      },
+      {
+        "geo": 42267,
+        "columns": true,
+        "main": 499958,
+        "packed": 14972,
+        "total": 576299,
+        "sha": "6c7464a90f3bffc42873b21f49f0167a2a9e45bab6d923e80cda829b793846ff"
+      }
+    ],
+    "cumulative": {
+      "wall": 61.81202422299975,
+      "parent": 2.04968429,
+      "child_user": 31.530175,
+      "child_system": 5.190827
+    }
+  }
+]

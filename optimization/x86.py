@@ -6,6 +6,8 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args and args[0]=='neural-benford':
+        sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.output_search.benford_neural',*args[1:]]))
     if args and args[0]=='neural-routes':
         sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.neural_routes.search',*args[1:]]))
     if args and args[0]=='primitive':
@@ -33,6 +35,8 @@ if __name__=='__main__':
         'output-overlap': 'output_search/overlap.py',
         'output-learned': 'output_search/learned.py',
         'output-levin': 'output_search/levin.py',
+        'output-benford': 'output_search/benford.py',
+        'benford-ranks': 'output_search/benford_ranks.py',
         'output-forum': 'output_search/forum.py',
         'output-schema': 'output_search/schema_search.py',
         'output-distant': 'output_search/distant.py',
