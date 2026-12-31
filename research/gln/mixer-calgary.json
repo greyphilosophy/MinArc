@@ -1,0 +1,226 @@
+{
+  "size": 3141622,
+  "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "setup_cpu": 8.612403,
+  "rows": [
+    {
+      "mask": 0,
+      "name": "OCM1",
+      "compile": {
+        "cpu": 3.1326680000000002,
+        "wall": 3.1329240880004363
+      },
+      "encode": {
+        "cpu": 16.704207999999998,
+        "wall": 16.785263792000478
+      },
+      "build": {
+        "cpu": 0.22623400000000515,
+        "wall": 0.22624989399628248
+      },
+      "decode": {
+        "cpu": 56.90516699999999,
+        "wall": 57.106759699003305
+      },
+      "total": 656629,
+      "payload": 654257,
+      "overhead": 2372,
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "image_sha256": "fcd1d61a2ba04be6b145e7381aa601095810aa72a06625015850705549433a90",
+      "peak_process_kib": 214868
+    },
+    {
+      "mask": 1,
+      "name": "nibble",
+      "compile": {
+        "cpu": 5.03827,
+        "wall": 5.068516043997079
+      },
+      "encode": {
+        "cpu": 35.640076,
+        "wall": 35.67948525600514
+      },
+      "build": {
+        "cpu": 0.6903450000000007,
+        "wall": 0.6953668879941688
+      },
+      "decode": {
+        "cpu": 50.803355999999994,
+        "wall": 50.95186973499949
+      },
+      "total": 655992,
+      "payload": 653591,
+      "overhead": 2401,
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "image_sha256": "3f0b656e12448ff74ec0a166fd846636ed1e8cacacf801006f46fb5acb155460",
+      "peak_process_kib": 215132
+    },
+    {
+      "mask": 2,
+      "name": "transport",
+      "compile": {
+        "cpu": 2.768081,
+        "wall": 2.7729157430003397
+      },
+      "encode": {
+        "cpu": 30.283567,
+        "wall": 30.327771995995136
+      },
+      "build": {
+        "cpu": 0.4604849999999985,
+        "wall": 0.46024057900649495
+      },
+      "decode": {
+        "cpu": 47.696927,
+        "wall": 47.85980980399472
+      },
+      "total": 656675,
+      "payload": 654260,
+      "overhead": 2415,
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "image_sha256": "cb580ea5b078853f44114d7900adb22c2a4a2eb75d802d3cbf1af4da66617cbe",
+      "peak_process_kib": 215328
+    },
+    {
+      "mask": 4,
+      "name": "d2",
+      "compile": {
+        "cpu": 4.139508000000006,
+        "wall": 4.203871514000639
+      },
+      "encode": {
+        "cpu": 38.272323,
+        "wall": 38.279153843999666
+      },
+      "build": {
+        "cpu": 0.5604730000000018,
+        "wall": 0.5628467060014373
+      },
+      "decode": {
+        "cpu": 43.85148600000001,
+        "wall": 43.98104531200079
+      },
+      "total": 656630,
+      "payload": 653910,
+      "overhead": 2720,
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "image_sha256": "d2dffa1b250cfd305aae91f131862dd294d179492484adf15ed169a83405dc22",
+      "peak_process_kib": 215384
+    },
+    {
+      "mask": 8,
+      "name": "E4",
+      "compile": {
+        "cpu": 3.187540999999996,
+        "wall": 3.201201003001188
+      },
+      "encode": {
+        "cpu": 33.107884,
+        "wall": 33.23506842999632
+      },
+      "build": {
+        "cpu": 0.2888379999999984,
+        "wall": 0.2893828439991921
+      },
+      "decode": {
+        "cpu": 43.013896,
+        "wall": 43.04762287700578
+      },
+      "total": 656683,
+      "payload": 653963,
+      "overhead": 2720,
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "image_sha256": "d5696264792cd2b0c2a8ac2d04de38a1d023d920e16c287f4860a17082888ffe",
+      "peak_process_kib": 215520
+    },
+    {
+      "mask": 16,
+      "name": "Frob3",
+      "compile": {
+        "cpu": 7.357070999999991,
+        "wall": 7.357782412000233
+      },
+      "encode": {
+        "cpu": 36.711963,
+        "wall": 36.75581912600319
+      },
+      "build": {
+        "cpu": 0.8143320000000074,
+        "wall": 0.8170895340008428
+      },
+      "decode": {
+        "cpu": 31.002758,
+        "wall": 31.0224884700001
+      },
+      "total": 656289,
+      "payload": 653885,
+      "overhead": 2404,
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "image_sha256": "be653ac51caf0a43271b6bf1e7eb9fd59368b6984c5c73c1cbec27aeb5e4818b",
+      "peak_process_kib": 215324
+    },
+    {
+      "mask": 31,
+      "name": "all",
+      "compile": {
+        "cpu": 4.231504000000001,
+        "wall": 4.251599237999471
+      },
+      "encode": {
+        "cpu": 23.60832899999997,
+        "wall": 23.606970606000687
+      },
+      "build": {
+        "cpu": 0.24516199999999344,
+        "wall": 0.2445797059990582
+      },
+      "decode": {
+        "cpu": 30.372899000000018,
+        "wall": 30.4001082360046
+      },
+      "total": 657122,
+      "payload": 653890,
+      "overhead": 3232,
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "image_sha256": "5650d07cbe35fcab3c81a7891dd12cd50e0f48246f83c83f8e0c40dc6bffa9c1",
+      "peak_process_kib": 217860
+    },
+    {
+      "mask": 17,
+      "name": "nibble+Frob3",
+      "compile": {
+        "cpu": 3.8547149999999997,
+        "wall": 3.8557005140028195
+      },
+      "encode": {
+        "cpu": 37.960829,
+        "wall": 37.98769524900126
+      },
+      "build": {
+        "cpu": 0.2590510000000066,
+        "wall": 0.259436211999855
+      },
+      "decode": {
+        "cpu": 27.431708,
+        "wall": 27.457552262996614
+      },
+      "total": 656043,
+      "payload": 653602,
+      "overhead": 2441,
+      "recovered_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "image_sha256": "b9ab22b5869e504ffeb57b9be506170b10c688ad437ad690ddf22d099d9d2c5b",
+      "peak_process_kib": 216200
+    }
+  ],
+  "winner": "nibble",
+  "initial_search": {
+    "jobs": 3,
+    "total_cpu": 560.0003459999999,
+    "wall": 228.19939714099746
+  },
+  "followup": {
+    "cpu": 69.53763299999999,
+    "wall": 69.59169063199806
+  },
+  "total_cpu": 629.537979
+}

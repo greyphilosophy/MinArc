@@ -1,5 +1,8 @@
 // Additional forecasts use decoded history only. The base model and switch
 // choices stay synchronized even when a correction changes the coded bit cost.
+#ifdef MINARC_PORTFOLIO
+#include "portfolio.h"
+#endif
 namespace causal {
 struct Graph {
     struct Node { U edge[2],count[2]; };
@@ -91,6 +94,9 @@ static int step(AC &ac,const Model &layer,int qp,int *x,int k,U pre,
     int base=clipScore(z+sign*((u+v)>>13));
     int scores[4]={base},votes[6]={};
     int *weights=mix[depth+8*active+16*k+128*spatial];
+#ifdef MINARC_PORTFOLIO
+    portfolio::extra.predict(scores,pre,k,p,pos);
+#else
     if constexpr(CAUSAL>=2){
         votes[0]=clamp(groups.forecast(x,k,depth,active,spatial)>>4,-160,160);
         if constexpr(CAUSAL>=3)votes[1]=clamp(graph.vote()/4,-160,160);
@@ -104,6 +110,7 @@ static int step(AC &ac,const Model &layer,int qp,int *x,int k,U pre,
             scores[min(j+1,3)]=clipScore(base+(sum>>12));
         }
     }
+#endif
     auto probability=[&](int j){return fine[layer.depth][4096+scores[j]];};
 #ifdef CAUSAL_ENCODE
     int bit=ac.code<true>(forecasts(qp,layer)[choice]);
@@ -124,6 +131,9 @@ static int step(AC &ac,const Model &layer,int qp,int *x,int k,U pre,
     history[1]=(2*history[1]+(loss>847))&255;
     int err=target-prob[4096+base];
     for(int *r:{&u,&v})*r=clamp(*r+((err*sign)>>5),-2097152,2097152);
+#ifdef MINARC_PORTFOLIO
+    portfolio::extra.learn(scores,bit);
+#else
     if constexpr(CAUSAL>=2){
         groups.learn(x,k,target,err);
         // Each stage learns against its own residual, so adding a stage
@@ -135,6 +145,7 @@ static int step(AC &ac,const Model &layer,int qp,int *x,int k,U pre,
     }
     if constexpr(CAUSAL>=3)graph.observe(bit);
     if constexpr(CAUSAL>=4)for(auto r:records.selected)r->update(bit);
+#endif
     return bit;
 }
 }

@@ -40,13 +40,23 @@ static void tables(){
 #include "refine.h"
 #include "adapt.h"
 #include "count.h"
+#if !defined(MINARC_SWITCH_ELF) || defined(COMPACT_ALPHA)
+#define MINARC_ALPHA
+#include "alphabet.h"
+#include "derived.h"
+#endif
 #include "switch.h"
+#ifdef GLN_CONTEXT
+#include "gln_switch.h"
+#endif
 #ifdef CAUSAL
 #include "../sfx/causal.h"
 #endif
 #ifdef MINARC_SWITCH_ELF
 static Params cfg{0,0,0};
 #else
+#include "derived_grid.h"
+#include "alpha_grid.h"
 static Params cfg;
 #endif
 constexpr int mode=7;
@@ -86,8 +96,15 @@ template<bool decode> void process(vector<B>& data, AC& ac){
             int best=2048,lag=0,adjacent=0;
             for(int t=1;t<=512;t++){
                 int loss=0;
-                for(int j=1;j<=1024;j+=5)
+                for(int j=1;j<=1024;j+=5){
+#ifdef GLN_NIBBLE_COUNT
+                    static constexpr B ones[]={0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4};
+                    U value=p[-j]^p[-j-t];
+                    loss+=ones[value&15]+ones[value>>4];
+#else
                     loss+=__builtin_popcount(p[-j]^p[-j-t]);
+#endif
+                }
                 if(t==1)adjacent=loss;
                 if(loss<best){best=loss;lag=t;}
             }
@@ -199,17 +216,57 @@ template<bool decode> void process(vector<B>& data, AC& ac){
                 z=gain(errors.predict(z,pre,k),cfg.g);
                 if(!k && pos%REGION==0) learner=Guided{};
                 int action=cfg.actions[pos/REGION];
+#ifdef GLN_SINGLE
+                int s=z;
+                if(action){
+                    learner.x=clamp(z>>4,-96,96);
+                    s=clipScore(z+((learner.x*learner.slope)>>16)
+                        +(learner.phase[k]>>12)+(learner.prefix[pre]>>12));
+                }
+                int qp=prob[4096+s];
+                if(memory){
+#else
                 int qp=action?learner.predict(z,k,pre):prob[4096+z];
                 if(memory){
                     int s=action?clipScore(z+((learner.x*learner.slope)>>16)
                         +(learner.phase[k]>>12)+(learner.prefix[pre]>>12)):z;
+#endif
                     memory->prepare(pre,s);
                     int qr=layer.predict(*memory,pre,k,s,mode);
+#if defined(MINARC_ALPHA) && !defined(GLN_BATCH)
+                    if(reader.width && !k && pos%reader.width==0){
+                        alphabet::remaining=min(reader.width,U(data.size()-i));
+                        alphabet::offset=pos;
+                        reader.start(ac);
+                    }
+                    U probability=reader.width?forecasts(qp,layer)[reader.choice]:layer.coded;
+                    if(derived::enabled){
+                        auto& h=derived::current;
+                        h=derived::model.predict(pos,pre,k,layer.coded);
+                        U adjusted=derived::overlay.apply(pos,h,probability);
+                        if(adjusted==0||adjusted==derived::ONE)++derived::hard;
+                        else if(adjusted!=probability)++derived::changed;
+                        probability=adjusted;
+                    }
+                    if(alphabet::enabled)probability=alphabet::decoder.restrictProb(pos,pre,probability);
+                    if(alphabet::enabled && (probability==0||probability==(1u<<30)))++alphabet::implied;
+                    bit=ac.code<true>(probability);
+                    if(derived::enabled)derived::model.observe(pos,pre,k,derived::current,bit);
+#else
+#ifdef GLN_FIXED
+                    if(!k && pos%GLN_FIXED==0)reader.start(ac);
+#else
                     if(reader.width && !k && pos%reader.width==0)reader.start(ac);
-#ifdef CAUSAL
+#endif
+#ifdef GLN_BATCH
+                    bit=glnsw::step(qp,layer,pre,k,p,pos);
+#elif defined(GLN_CONTEXT) && defined(MINARC_SWITCH_ELF)
+                    bit=glnsw::step(ac,qp,layer,pre,k,p);
+#elif defined(CAUSAL)
                     bit=causal::step(ac,layer,qp,x,k,pre,depth,active,stride!=0,p,pos);
 #else
                     bit=ac.code<true>(reader.width?forecasts(qp,layer)[reader.choice]:layer.coded);
+#endif
 #endif
                     layer.update(bit,qr,mode);
                     memory->update(bit,qp,s);
@@ -324,7 +381,7 @@ void emit(const vector<int16_t>& v,const vector<B>& src,Params& c,const string& 
 
 // Fit both models once. The adaptive layer uses the same OCM4 predictions,
 // including the actions actually transmitted, without reading future bits.
-static void encode(vector<B> &data, const string &ocm, const string &adaptive, const char *local){
+static void encode(vector<B> &data, const string &ocm, const string &adaptive, const char *local,const char *alpha,const char *history){
     const U n=data.size()-pad;
     scores.resize(8*n);
     terms.resize(8*n);
@@ -348,6 +405,8 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
     vector<Terms>().swap(terms);
     cfg.g=fit(scores,src);
     emit(scores,src,cfg,ocm);
+    AlphaGrid recursive;
+    derived::DerivedGrid predicted;
     vector<Grid> grids;
     AC calibrated[2];
     bool audit=local && getenv("MINARC_SWITCH_COSTS");
@@ -356,6 +415,9 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
     auto memory=make_unique<Count>();
     Model layer;
     Guided learner;
+#ifdef GLN_CAPTURE
+    ofstream trace("base.bin",ios::binary);
+#endif
     for(U i=0;i<n;i++){
         if(i%REGION==0) learner=Guided{};
         int action=cfg.actions[i/REGION],pre=1;
@@ -368,12 +430,23 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
                 +(learner.phase[k]>>12)+(learner.prefix[pre]>>12)):z;
             memory->prepare(pre,s);
             int qr=layer.predict(*memory,pre,k,s,mode);
+#ifdef GLN_CAPTURE
+            const uint16_t pair[]={uint16_t(layer.index), uint16_t(qp)};
+            trace.write(reinterpret_cast<const char*>(pair),4);
+            trace.put(layer.depth);
+#endif
             stream.code<false>(layer.coded,bit);
             auto f=forecasts(qp,layer);
             for(auto &g:grids)g.add(i,k,f,bit);
 #ifdef MINARC_GRID_PROGRESS
             MINARC_GRID_PROGRESS(grids,n,i,k);
 #endif
+            if(history){
+                auto h=derived::model.predict(i,pre,k,f[0]);
+                predicted.hints.push_back(h);
+                derived::model.observe(i,pre,k,h,bit);
+            }
+            if(alpha)recursive.add(i,k,f,src,grids.back(),history?&predicted:nullptr);
             if(audit)for(int j=0;j<2;j++)calibrated[j].code<false>(f[2+j],bit);
             layer.update(bit,qr,mode);
             memory->update(bit,qp,s);
@@ -391,7 +464,28 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
     out.write((char*)stream.b.v.data(),stream.b.v.size());
     out.close();
     if(!out) throw runtime_error("adaptive write failed");
+    if(alpha){
+        auto b=recursive.grid.solve(&recursive.prices);
+        ofstream file(alpha,ios::binary);
+        file.write("OCRA",4);wr(file,n);wr(file,crc32(0,src.data(),n));
+        cfg.write(file);file.put(options);file.put(std::size(widths)-1);
+        file.write((char*)b.v.data(),b.v.size());file.close();
+        if(!file)throw runtime_error("alphabet write failed");
+    }
+    if(history){
+        cerr<<"predictor-derived packet\n";
+        auto b=predicted.grid.solve(&predicted.prices);
+        ofstream file(history,ios::binary);
+        file.write("OCPD",4);wr(file,n);wr(file,crc32(0,src.data(),n));
+        cfg.write(file);file.put(options);file.put(std::size(widths)-1);
+        file.write((char*)b.v.data(),b.v.size());file.close();
+        if(!file)throw runtime_error("history write failed");
+    }
     if(local){
+#ifdef GLN_CAPTURE
+        trace.close();
+        if(!trace) throw runtime_error("forecast trace write failed");
+#endif
         if(audit){
             for(auto &a:calibrated)a.finish();
             cerr<<"fixed "<<calibrated[0].b.v.size()<<' '<<calibrated[1].b.v.size()<<'\n';
@@ -413,7 +507,9 @@ static void encode(vector<B> &data, const string &ocm, const string &adaptive, c
 static int decode_packet(istream& in, U size) {
     char sig[4];
     if(!in.read(sig,4)) return 2;
-    bool local=!memcmp(sig,"OCSW",4);
+    derived::enabled=!memcmp(sig,"OCPD",4);
+    alphabet::enabled=derived::enabled||!memcmp(sig,"OCRA",4);
+    bool local=alphabet::enabled||!memcmp(sig,"OCSW",4);
     bool adaptive=local || !memcmp(sig,"OC5A",4);
     if(!adaptive && memcmp(sig,"OCM4",4)) return 2;
     U n=rd(in),crc=rd(in);
@@ -429,6 +525,7 @@ static int decode_packet(istream& in, U size) {
         U id=in.get();
         if(id>=std::size(widths))return 2;
         reader.width=widths[id];
+        if(alphabet::enabled&&reader.width!=alphabet::spanBytes)return 2;
     }
     if(!in || in.tellg()>size-5) return 2;
     U bytes=size-U(in.tellg());
@@ -438,6 +535,9 @@ static int decode_packet(istream& in, U size) {
     if(!in.read((char*)ac.b.v.data(),bytes)) return 2;
     if(!local)ac.x=ac.b.get(32);
     process<true>(data,ac);
+    if(derived::enabled&&alphabet::trace)cerr<<"hard "<<derived::hard<<" adjusted "<<derived::changed<<'\n';
+    if(alphabet::enabled&&alphabet::trace)
+        cerr<<"implied "<<alphabet::implied<<" end "<<ac.b.pos-30<<'\n';
     if(local)reader.finish(ac);else ac.check_end();
     if(crc32(0,data.data()+pad,n)!=crc) return 2;
     cout.write((char*)data.data()+pad,n);
@@ -453,7 +553,7 @@ int main() try {
     return decode_packet(in,bytes.size());
 #else
 int main(int argc,char **argv) try {
-    if(argc!=3 && argc!=5 && argc!=6) return 2;
+    if(argc!=3 && argc!=5 && argc!=6 && argc!=7 && argc!=8) return 2;
     ifstream in(argv[2],ios::binary|ios::ate);
     if(!in || in.tellg()<=0 || in.tellg()>block+1) return 2;
     U size=in.tellg();
@@ -463,7 +563,7 @@ int main(int argc,char **argv) try {
         if(size>block) return 2;
         vector<B> data(pad+size);
         if(!in.read((char*)data.data()+pad,size)) return 2;
-        encode(data,argv[3],argv[4],argc==6?argv[5]:nullptr);
+        encode(data,argv[3],argv[4],argc>=6?argv[5]:nullptr,argc>=7?argv[6]:nullptr,argc==8?argv[7]:nullptr);
         return 0;
     }
     if(argc!=3 || string(argv[1])!="decode") return 2;

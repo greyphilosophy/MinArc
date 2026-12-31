@@ -75,3 +75,37 @@ class BranchTest(unittest.TestCase):
         raw[251] ^= 1
         with self.assertRaises(ValueError):
             b.positional(raw)
+
+
+class ReplayTest(unittest.TestCase):
+    def test_packed_lanes(self):
+        for row in b.inputs():
+            self.assertEqual(b.lane_prices(row),
+                             [b.floor([row], i, 1) for i in range(4)])
+        row['main'] = 1 << 32
+        with self.assertRaises(ValueError):
+            b.lane_prices(row)
+
+    def test_shared_reader(self):
+        from unittest.mock import patch
+        from pathlib import Path
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            row = b.inputs()[10]
+            packed = row['pictures'][0][0]
+            size = 37781 + row['main'] + 4573 + b.PIC[0]
+            inner = bytes(size)
+            raw = bytes(size + 1086 + packed - 4)
+            row['pictures'][0] = [packed, b.digest(raw), b.digest(inner)]
+            (root / '10-2.run').write_bytes(raw)
+            (root / 'trace').write_bytes(b'')
+            (root / 'roundtrip').write_bytes(bytes(row['main']))
+            checked = {}
+            with patch.object(b, 'handoff', return_value=inner) as link, \
+                 patch.object(b.subprocess, 'check_output', return_value=b'8064') as events:
+                for trace in ('a', 'a', 'b'):
+                    row['trace'] = trace
+                    b.restore(root, root, row, 0, 0, checked)
+                self.assertEqual(link.call_count, 3)
+                self.assertEqual(events.call_count, 2)

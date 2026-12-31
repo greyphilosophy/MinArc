@@ -83,6 +83,10 @@ def main():
     modes=structures.add_mutually_exclusive_group()
     modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
     modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
+    state=subs.add_parser('shtuka',help='screen equivalent states and price three mask readers')
+    state.add_argument('--audit',action='store_true')
+    state.add_argument('inputs',type=Path,nargs='?')
+    state.add_argument('directory',type=Path,nargs='?')
     branches=subs.add_parser('branches',help='prune Calgary predictor and transform choices')
     gain=subs.add_parser('gain',help='screen residual features and price Calgary branches')
     gain.add_argument('--audit',action='store_true')
@@ -152,6 +156,14 @@ def main():
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)
+    if args.command=='shtuka':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import shtuka
+        if (args.audit and args.inputs) or (not args.audit and not args.directory):
+            state.error('expected --audit or INPUTS NEW_DIRECTORY')
+        print(shtuka.run(args))
+        return
     if args.command=='gain':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
