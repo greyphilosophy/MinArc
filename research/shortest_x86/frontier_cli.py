@@ -78,7 +78,14 @@ def main():
     modes=structures.add_mutually_exclusive_group()
     modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
     modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
+    rank=subs.add_parser('context-rank',help='optimize 32 Calgary masks and replay the ELF')
+    rank.add_argument('calgary',type=Path)
+    rank.add_argument('control',type=Path)
+    rank.add_argument('directory',type=Path,help='fresh result directory')
     args=parser.parse_args()
+    if args.command=='context-rank':
+        from context_rank.search import benchmark
+        return benchmark(args.control,args.calgary,args.directory)
     if args.command=='structures':
         from dequant.structures.runner import run as structures_search
         if not args.audit and not all((args.calgary,args.control,args.directory,args.cache,args.checkpoint,args.line_control)):
