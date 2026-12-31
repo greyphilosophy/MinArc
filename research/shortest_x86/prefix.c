@@ -67,13 +67,6 @@ static void code(void) {
     for(int i=0;i<4;i++) x=x*256+READ();
 #endif
     for(U i=0;i<LENGTH;i++){
-#ifdef MOVING
-        if(i>=FILTER_SIZE){
-            Z row;
-            __builtin_memcpy(&row,source+i-25,8);
-            history=(history&0xfffffful)|(row<<24);
-        }
-#endif
         U c=1;
 #ifdef HOST
         U byte=READ();
@@ -115,23 +108,14 @@ static void code(void) {
 #endif
             c=c*2+y;
 #ifdef MIX_PREFIX
-#ifdef MOVING
-            static const float rates[]={.6f,2.f,1.25f,1.24f};
-#else
             static const float rates[]={.32f,2.f,1.48f,1.24f};
-#endif
             for(U t=0;t<4;t++){
                 float delta=(y-prob)*PREFIX_RATE*rates[t];
                 for(U k=0;k<PREFIX_WIDTH;k++)w[t][k]+=delta*feature[k];
             }
             for(U k=0;k<PREFIX_WIDTH;k++){
                 float *r=rows[k];r[y]++;
-                float a=r[1-y];
-#ifdef MOVING
-                float z=1+.04f*a;
-#else
-                float z=1+.09f*a;
-#endif
+                float a=r[1-y],z=1+.09f*a;
                 if(a>z)r[1-y]=z;
             }
 #else

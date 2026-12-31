@@ -80,7 +80,7 @@ def outer(w,inner,tail,masks):
     (w/'payload').write_bytes(packed+tail)
     # The kernel supplies the four trailing zeros. Share a nul-terminated
     # argv[0] with existing bytes and reuse the cleared write count.
-    asm=(X/'dequant/prefix.S').read_text().replace('lea edi,[rsi-34]','mov edi,esi')
+    asm=(X/'counts/prefix.S').read_text().replace('lea edi,[rsi-34]','mov edi,esi')
     asm=asm.replace('name: .asciz "m"','').replace('push offset name','push offset packet+ALIAS')
     asm=asm.replace('mov r8d,4096','').replace('push rsp; pop rdx\n#ifndef MOVING',
                      'mov dh,16; push rdx; pop r8\n    push rsp; pop rdx\n#ifndef MOVING')

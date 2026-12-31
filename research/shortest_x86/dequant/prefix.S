@@ -28,9 +28,6 @@ start:
     loop 1b
     push rdi
     sub esi,NDIGITS+16
-#ifdef MOVING
-    movss xmm6,[rsi-16]
-#endif
     mov eax,[rsi-32]
     mov edi,offset weights
     mov ecx,6400*32
@@ -44,14 +41,6 @@ start:
     pop rdi
     push rdi
 .byte_loop:
-#ifdef MOVING
-    cmp edi,offset outbuf+FILTER_SIZE
-    jb 20f
-    mov rax,[rdi-25]
-    shl r8,40
-    shrd r8,rax,40
-20:
-#endif
     push rdi
     push 1; pop r10
     xor r11d,r11d
@@ -78,17 +67,6 @@ start:
 .feature:
     mov rax,[rbx+240+rcx*8]
     and rax,r8
-#ifdef SLOT
-    cmp ecx,SLOT
-    jne 21f
-    popcnt rax,rax
-#ifdef DIFFERENCE
-    movzx edx,r8b
-    popcnt edx,edx
-    sub rax,rdx
-#endif
-21:
-#endif
 #ifdef WALSH
     cmp ecx,14
     jne 11f
@@ -133,11 +111,7 @@ start:
     cvttss2si eax,xmm1
     add eax,0x3f800000
     movd xmm1,eax
-#ifdef MOVING
-    movaps xmm0,xmm6
-#else
     movss xmm0,[rsi-16]
-#endif
     addss xmm0,xmm1
     divss xmm1,xmm0
     movss xmm0,[rsi-12]
@@ -177,21 +151,13 @@ start:
     xor ecx,ecx
 8:  mov edi,[rbx-32+rcx]
     lea edi,[rdi+r12*4]
-#ifdef MOVING
-    movaps xmm0,xmm6
-#else
     movss xmm0,[rsi-16]
-#endif
     addss xmm0,[rdi]
     movss [rdi],xmm0
     xor edi,4
     movss xmm0,[rsi+12]
     mulss xmm0,[rdi]
-#ifdef MOVING
-    addss xmm0,xmm6
-#else
     addss xmm0,[rsi-16]
-#endif
     minss xmm0,[rdi]
     movss [rdi],xmm0
     add cl,4
@@ -234,17 +200,10 @@ start:
     push rdi
 .filter:
     mov eax,[rdi]; and al,254
-#ifdef MOVING
-    sub eax,232
-#else
     cmp eax,232
-#endif
     // Check bytes 1 and 2 for zero, byte 3 for nonzero.
     jbe .advance
-    shl eax,8
-#ifndef MOVING
-    cmp eax,59392
-#endif
+    shl eax,8; cmp eax,59392
     jne .advance
     mov eax,[rdi+1]
     bswap eax
@@ -299,14 +258,9 @@ start:
 #else
     xor r10d,r10d
     push rdx
-#ifdef MOVING
-    push rsp; pop rsi
-#endif
     push offset name
     push rsp; pop rdx
-#ifndef MOVING
     lea rsi,[rdx+8]
-#endif
     mov r8d,4096
     mov eax,322
     syscall
@@ -320,34 +274,20 @@ start:
     je .send
     test eax,eax
     jle .fail
-#ifdef MOVING
-    add esi,eax
-    sub edx,eax
-#else
     add rsi,rax
     sub rdx,rax
-#endif
     jnz .send
     ret
 name: .asciz "m"
 prior: .float 0.014
-#ifdef MOVING
-alpha: .float 0.11
-#else
 alpha: .float 0.05
-#endif
 upper: .float 120000000
 lower: .float -120000000
 one: .float 1
 scale: .float 65534
 rate: .float SPEED
-#ifdef MOVING
-rates: .float 0.6,2,1.25,1.24
-decay: .float 0.04
-#else
 rates: .float 0.32,2,1.48,1.24
 decay: .float 0.09
-#endif
 digits: .incbin "digits"
 digits_end:
 .global packet,packet_end

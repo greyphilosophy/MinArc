@@ -28,7 +28,7 @@ def build(w,digits,packed,tail,speed,slot=32,diff=0,check=False):
     if diff: flags.append('-DDIFFERENCE')
     if check: flags.append('-DCHECK')
     sp.run(['gcc','-nostdlib','-static','-no-pie','-Wl,--build-id=none',
-            '-Wl,-T,'+str(ASM/'loader.ld'),*flags,ASM/'prefix.S','-o','emit'],cwd=w,check=True)
+            '-Wl,-T,'+str(ASM/'loader.ld'),*flags,HERE/'prefix.S','-o','emit'],cwd=w,check=True)
     b=bytearray((w/'emit').read_bytes())
     end=struct.unpack_from('<Q',b,96)[0]
     b[40:48]=bytes(8)

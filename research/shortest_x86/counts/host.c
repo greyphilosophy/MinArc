@@ -9,7 +9,7 @@ static unsigned char source[LENGTH];
 static unsigned pos,slot,difference;
 #define getchar() (pos<LENGTH?source[pos++]:EOF)
 #define main encode
-#include "../prefix.c"
+#include "prefix.c"
 #undef main
 int main(void){
     if(fread(masks,8,32,stdin)!=32 || fread(&speed,4,1,stdin)!=1 ||
