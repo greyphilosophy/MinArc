@@ -38,6 +38,7 @@ if __name__=='__main__':
         'output-compact-grammar': 'output_search/compact_search.py',
         'output-mutate': 'output_search/mutate.py',
         'output-search': 'output_search/search.py',
+        'proof-search': 'proof_search.py',
         'raw':'general_x86.py','fallthrough':'fallthrough.py','elf-frontier':'elf_frontier.py'}
     discover=('prepare-discovery','discover','audit-discovery','replay-discovery','bound-calgary','bound-file')
     if args and args[0]=='applicability':
