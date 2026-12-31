@@ -46,3 +46,14 @@ class Joint(unittest.TestCase):
         for a in (40,44):
             self.assertRaises(ValueError,emit,bytes(1200),bytes(26),bytes(78),a,True)
         self.assertRaises(ValueError, emit, bytes(1100), bytes(22), bytes(85), 0, True)
+
+    def test_replay_evidence(self):
+        from synthesis.runner import validate_native
+        row = dict(image=WINNER, bytes=571307, exit=0, stderr=0, exact=True,
+                   size=3141622, sha='3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124')
+        validate_native(row)
+        for key, bad in dict(image='other', bytes=0, exit=-9, stderr=1,
+                             exact=False, size=0, sha='bad').items():
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate_native({**row, key: bad})
+        self.assertNotIn('native', json.loads((HERE/'receipt.json').read_text()))

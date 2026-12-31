@@ -61,7 +61,7 @@ bounds the larger set including all 12 aligned anchors, even those rejected
 by the cursor and name checks. It checks the arithmetic lower bound, rotations,
 inverse bias, coefficient savings, endpoint examples and attaining price.
 It trusts the extracted histogram, final interval and machine-code costs.
-Python checks the concrete layouts and replay. This certifies the specified
+Python checks layouts and cached side decisions. The price bound covers the specified
 grammar only. It does not optimize arbitrary weights or retrain the predictor.
 
 ## Validation and incremental CPU
@@ -77,6 +77,22 @@ The last two anchor positions lacked a terminator in the constant pool
 and are excluded. All 18 remaining layouts for the selected table emitted
 the same 587236-byte inner ELF as the control, with argv[0] equal to m.
 Inner SHA-256 is fb47b7cdea8c6fef2672c3fa62a8cf274dbc7f84dde1888dd713c4ee2f0bb5f7.
-Native replay timing is recorded in the PR. The accounting starts with
+The first standalone run stopped before output after 251.828 CPU seconds. The accounting starts with
 the supplied executable and events. It excludes upstream model training,
 event capture, exploratory development iterations and hosted CI.
+
+## Manual standalone verification
+
+The 571,307-byte search result is pending standalone verification.
+CI runs the price proof and offline tests only. On an isolated x86-64 Linux
+host, from research/shortest_x86, run the following with private paths.
+
+    python3 -m synthesis.manual IMAGE CALGARY NEW_RECEIPT.json
+
+IMAGE is the pinned winner.run, CALGARY holds all 14 original files, and
+the receipt must be a new path outside the checkout. The command checks
+the input hashes, runs a private copy with empty environment and closed
+input, and verifies every output byte. A child failure also writes a receipt
+and returns an error. Require successful exit and exact output. Keep the
+image, inputs and receipt private. Record host, CPU and any emulation
+separately. Emulated timing cannot establish native performance.

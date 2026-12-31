@@ -1,18 +1,22 @@
-"""Audit the four Calgary prices and generate a finite Lean certificate."""
+"""Audit Calgary prices and generate a finite Lean certificate."""
 import json
 from pathlib import Path
 import sys
 from audit import require
 from compact_check import HERE, layout, meter
 from optimality import check_claim
-from overlap import digest, select
+from overlap import digest, select, MODES, LEARNED
 
 
-def check(report, images=None):
+def check(report, images=None, *, modes=MODES):
     check_claim(report)
     control = json.loads((HERE/'compact.json').read_text())
     rows = report['rows']
-    best = select(rows)
+    require(modes in (MODES, LEARNED), 'unknown search')
+    best = select(rows, modes)
+    learned = modes == LEARNED
+    namespace = 'LearnedPrice' if learned else 'OverlapPrice'
+    labels = 'Control, gate, member, joint, position' if learned else 'Control, match, repeat, both'
     require(report['target'] == control['target'] and rows[0]['sha'] == control['winner'],
             'wrong target or changed compact control')
     meter(report['elapsed'], [r['costs']['total'] for r in rows], parallel=True)
@@ -34,18 +38,21 @@ def check(report, images=None):
                     all(r[k] == v for k,v in layout(blob, packet).items()), 'packet')
     terms = ', '.join(f"{r['packet']} + {r['overhead']}" for r in rows)
     n = best['bytes']
-    return f"""namespace OverlapPrice
+    return f"""namespace {namespace}
 
--- Control, match, repeat, both. Each term includes the full reader.
+-- {labels}. Each term includes the full reader.
 def prices : List Nat := [{terms}]
 
 theorem bestMeasured : {n} ∈ prices ∧ (∀ x ∈ prices, {n} ≤ x) := by
   simp [prices]
 
-end OverlapPrice
+end {namespace}
 """
 
 
 if __name__ == '__main__':
     root = Path(sys.argv[1])
-    print(check(json.loads((root/'overlap.json').read_text()), root), end='')
+    if sys.argv[2:] == ['--learned']:
+        print(check(json.loads((root/'learned.json').read_text()), root, modes=LEARNED), end='')
+    else:
+        print(check(json.loads((root/'overlap.json').read_text()), root), end='')

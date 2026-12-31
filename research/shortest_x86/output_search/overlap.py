@@ -7,10 +7,11 @@ from optimality import incumbent
 from compact_search import run_case, calgary, clock, elapsed, digest
 
 MODES = (0, 1, 2, 3)
+LEARNED = (0, 4, 5, 6, 7)
 
 
-def select(rows):
-    if tuple(r['mode'] for r in rows) != MODES:
+def select(rows, modes=MODES):
+    if tuple(r['mode'] for r in rows) != modes:
         raise ValueError('incomplete overlap search')
     return min(rows, key=lambda r: r['bytes'])
 
@@ -21,20 +22,21 @@ def trial(data, out, mode):
     return dict(row, mode=mode, costs=result)
 
 
-def main(target, out):
+def main(target, out, modes=MODES):
     start = clock()
     data = calgary(target) if target.is_dir() else target.read_bytes()
     if not 0 < len(data) < 1 << 24:
         raise ValueError('expected 1..16777215 bytes')
     out.mkdir(mode=0o700)
     with ProcessPoolExecutor(max_workers=4) as pool:
-        tasks = [pool.submit(trial, data, out, mode) for mode in MODES]
+        tasks = [pool.submit(trial, data, out, mode) for mode in modes]
         rows = [task.result() for task in tasks]
-    best = select(rows)
+    best = select(rows, modes)
     report = dict(target=digest(data), rows=rows, winner=best['sha'], bytes=best['bytes'],
                   elapsed=elapsed(start))
     report['optimality'] = incumbent(report)
-    (out/'overlap.json').write_text(json.dumps(report, indent=2)+'\n')
+    name = 'learned.json' if modes == LEARNED else 'overlap.json'
+    (out/name).write_text(json.dumps(report, indent=2)+'\n')
 
 
 if __name__ == '__main__':
