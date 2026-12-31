@@ -26,7 +26,7 @@ def prices : List Nat := [
   1233904 + 2168,
   1118218 + 2166]
 
-theorem minimum :
+theorem bestMeasured :
     prices.length = 21 ∧ 702488 ∈ prices ∧
     (∀ n ∈ prices, 702488 ≤ n) ∧ 702488 < 1473840 := by
   simp [prices]

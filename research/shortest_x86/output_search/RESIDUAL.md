@@ -87,7 +87,7 @@ used 454.912 user + 5.111 system = 460.023 CPU,
 604.502 wall. Driver and child peaks were 57,212 and
 73,600 KiB respectively. Each native reader recovered all
 3,141,622 bytes. Relative to the 698,904-byte control,
-the measured minimum saves 18,192 bytes.
+the incumbent saves 18,192 bytes.
 
 The geo screen transferred width 4 from a 68,134-byte difference
 versus 68,434 baseline. The pic screen transferred width 216 despite

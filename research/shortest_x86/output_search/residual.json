@@ -2014,5 +2014,15 @@
  "peak_kib": [
   57212,
   73600
- ]
+ ],
+  "optimality": {
+    "status": "incumbent",
+    "universe": "standalone-linux-x86_64-stdout-v1",
+    "target_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "image_sha256": "71ea7634b07d7a4142bc4914a3d92e79b3b3cfcde3e5bcf75e863719f4a0beba",
+    "measured_count": 4,
+    "upper_bound_bytes": 680712,
+    "lower_bound_bytes": null,
+    "optimality_gap_bytes": null
+  }
 }

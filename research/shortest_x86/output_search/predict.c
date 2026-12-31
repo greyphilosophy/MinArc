@@ -104,11 +104,20 @@ static void learn(int *w, int *x, int n, int error) {
 }
 
 #ifdef BOUNDARY
+#ifdef COMPACT_GRAMMAR
+#if WIDTH != 2 || BOUNDARY != 1 || FEATURES != 3 || \
+    (defined(HISTORY) && (!AUGMENT || HISTORY != 16 || RELATION != 1)) || \
+    (!defined(HISTORY) && AUGMENT)
+#error Unsupported compact grammar
+#endif
+extern void compact_grammar(U *, U, U, U);
+#else
 #if !defined(HISTORY) || AUGMENT
 #include "sequence.h"
 #endif
 #ifdef HISTORY
 #include "learned.h"
+#endif
 #endif
 #define SLOTS (DIM-1)
 #else
@@ -171,11 +180,16 @@ static void transform(void) {
             h[n++]=tag|(a<<16)|(b<<8)|lane;
 #endif
 #ifdef BOUNDARY
+#ifdef COMPACT_GRAMMAR
+            compact_grammar(h+n,pos,field,a);
+            n+=(DIM == 27 ? 6 : 3);
+#else
 #if !defined(HISTORY) || AUGMENT
             n=sequence(h,n,pos,field,phase,a);
 #endif
 #ifdef HISTORY
             n=grammar(h,n,pos,field,phase,a);
+#endif
 #endif
 #endif
         }

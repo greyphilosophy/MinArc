@@ -1,6 +1,7 @@
 """Learn reversible layouts and causal contexts from output residuals."""
 import argparse
 import json
+from optimality import incumbent
 import resource
 import sys
 import tempfile
@@ -120,6 +121,7 @@ def main():
                 (args.out/'winner.run').write_bytes(image)
             report.update(total=elapsed(begin),
                           peak_kib=[resource.getrusage(i).ru_maxrss for i in (0,-1)])
+            report['optimality'] = incumbent(report)
             (args.out/'residual.json').write_text(json.dumps(report, indent=1)+'\n')
             print(mode, len(image), flush=True)
 

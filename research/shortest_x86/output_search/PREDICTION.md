@@ -82,7 +82,7 @@ interval containment, bounded counters, indexed function reuse,
 clipping, causal model updates, decoding from valid interval transcripts
 and composition of exact readers. It does not prove that the C program
 produces such transcripts. The complete native replays test that link.
-The separate minimum theorem checks packet plus overhead for the 21
+The separate price comparison checks packet plus overhead for the 21
 measured images. The configuration list is fixed, with no pruning.
 The claim excludes untried model topologies, other token parses, the
 incumbent loader family and unrestricted machine code.

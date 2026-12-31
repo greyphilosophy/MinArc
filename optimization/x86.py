@@ -10,6 +10,8 @@ if __name__=='__main__':
         sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.quant.search', *args[1:]]))
     tools={
         'output-inherit': 'output_search/inherit.py',
+        'output-bounds': 'output_search/bounds_report.py',
+        'output-range-floor': 'output_search/range_floor.py',
         'output-invent': 'output_search/invent.py',
         'output-residual': 'output_search/residual_search.py',
         'output-predict': 'output_search/predict.py',
@@ -17,6 +19,7 @@ if __name__=='__main__':
         'output-object': 'output_search/object_search.py',
         'output-sequence': 'output_search/sequence_search.py',
         'output-grammar': 'output_search/grammar_search.py',
+        'output-compact-grammar': 'output_search/compact_search.py',
         'output-mutate': 'output_search/mutate.py',
         'output-search': 'output_search/search.py',
         'raw':'general_x86.py','fallthrough':'fallthrough.py','elf-frontier':'elf_frontier.py'}

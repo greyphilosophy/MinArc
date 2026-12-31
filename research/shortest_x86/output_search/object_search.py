@@ -2,6 +2,7 @@
 import argparse
 import itertools
 import json
+from optimality import incumbent
 from pathlib import Path
 import resource
 import tempfile
@@ -60,6 +61,7 @@ def main():
                 result.update(bytes=len(image),winner=digest(image))
                 (args.out/'winner.run').write_bytes(image)
             result.update(total=elapsed(begin),peak=[resource.getrusage(i).ru_maxrss for i in (0,-1)])
+            result['optimality'] = incumbent(result)
             (args.out/'object.json').write_text(json.dumps(result,indent=2)+'\n')
             print(plan,len(image),flush=True)
 
