@@ -1,5 +1,7 @@
 # Sparse hidden units on the Calgary predictor
 
+See the [shared hidden-unit comparison](Sharing.md) for the follow-up six-program benchmark.
+
 The minimum among the five linked programs is **571,320 bytes**. Each produces
 a candidate for the same 14-file Calgary concatenation. Only the winner was
 selected for complete output verification. Calgary was also the training set.

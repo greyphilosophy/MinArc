@@ -1,0 +1,10 @@
+{
+  "elf": "01954c827fae20c07a35144caa987b26a8331bddfb595c361b0f450e5967c74d",
+  "size": 571319,
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "bytes": 3141622,
+  "wall": 1533.4111094280015,
+  "user": 1502.15355,
+  "system": 14.199473,
+  "max_process_KiB": 757784
+}

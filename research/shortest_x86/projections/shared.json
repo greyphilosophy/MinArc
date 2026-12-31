@@ -1,0 +1,241 @@
+{
+  "rows": [
+    {
+      "total": 571320,
+      "sha": "3c884a51b8c2975df7ae4877b38f8524ca3b1f0bfc3652eac42f5a650d7ee393",
+      "inner": "fb47b7cdea8c6fef2672c3fa62a8cf274dbc7f84dde1888dd713c4ee2f0bb5f7",
+      "main": 496391,
+      "packed": 13218,
+      "plan": [
+        [
+          0,
+          16,
+          2,
+          1
+        ]
+      ],
+      "trace": "5691f24a82653a94aed08f32110d08b763e798400e24ebabadfe36e44d82a18d",
+      "name": "control",
+      "stage": {
+        "wall": 20.112771,
+        "user": 16.04149,
+        "system": 2.281146,
+        "cpu": 18.322636,
+        "max_process_KiB": 88788
+      }
+    },
+    {
+      "total": 571375,
+      "sha": "d7f1ef3f983e620fe17c7635b9a71b6a7f4863b039bdaf1584089f896ee0cee2",
+      "inner": "cd608d7883f8499c995265543c016dc4cb9138cf0dde371e94c607d9be2bda81",
+      "main": 496381,
+      "packed": 13283,
+      "plan": [
+        [
+          1,
+          7,
+          1,
+          0
+        ],
+        [
+          0,
+          16,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          -1,
+          2
+        ]
+      ],
+      "trace": "0676a8c2c2054c1c9d9212ee4b8cfd47118aef6abacd9a17ea05a9e7f2e810d4",
+      "name": "scale",
+      "stage": {
+        "wall": 32.193323,
+        "user": 26.253554,
+        "system": 4.06212,
+        "cpu": 30.315674,
+        "max_process_KiB": 89324
+      }
+    },
+    {
+      "total": 571326,
+      "sha": "9f3342184f6a0f6507f4a58b6499777533daf41da5d13332b284ded8db7da9ad",
+      "inner": "cab3d3b23804cbdd99f784c4555745c00c6f224dba225bc7576c318edc1976db",
+      "main": 496380,
+      "packed": 13235,
+      "plan": [
+        [
+          0,
+          16,
+          2,
+          0
+        ],
+        [
+          0,
+          16,
+          2,
+          1
+        ],
+        [
+          0,
+          16,
+          2,
+          2
+        ]
+      ],
+      "trace": "4267b8815c0f96d56db60e0d3dfc6efe80c9d5c6df97309cd2cfde034f9e411d",
+      "name": "fanout",
+      "stage": {
+        "wall": 35.625513,
+        "user": 27.93412,
+        "system": 4.349515,
+        "cpu": 32.283635,
+        "max_process_KiB": 89324
+      }
+    },
+    {
+      "total": 571352,
+      "sha": "83aac095cb14f70d160a6292f96cc47434cd7493a17f11d3da150217336829b0",
+      "inner": "3c21ff9c82de4c7e10ef63a2368ec5fe69314e21364e01f5a42b92aa67e52cce",
+      "main": 496403,
+      "packed": 13238,
+      "plan": [
+        [
+          1,
+          7,
+          1,
+          0
+        ],
+        [
+          7,
+          0,
+          -1,
+          0
+        ],
+        [
+          7,
+          9,
+          -2,
+          0
+        ]
+      ],
+      "trace": "0140f61824767a186331af424296f5f9caef952a1382dbdf59169034e8db91d2",
+      "name": "loop0",
+      "stage": {
+        "wall": 33.193155,
+        "user": 27.169322,
+        "system": 3.261479,
+        "cpu": 30.430801,
+        "max_process_KiB": 89324
+      }
+    },
+    {
+      "total": 571319,
+      "sha": "01954c827fae20c07a35144caa987b26a8331bddfb595c361b0f450e5967c74d",
+      "inner": "13de36d641a96bfeb328d3b4911ad5f1050972d9980cdecf2137ea39f6edbff6",
+      "main": 496391,
+      "packed": 13217,
+      "plan": [
+        [
+          0,
+          16,
+          2,
+          1
+        ],
+        [
+          16,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          7,
+          -2,
+          1
+        ]
+      ],
+      "trace": "cf56adb20946e3b1ba433f82b6901fa41ea5b12216758d0b339075efd309852b",
+      "name": "loop1",
+      "stage": {
+        "wall": 28.443525,
+        "user": 21.632091,
+        "system": 3.856727,
+        "cpu": 25.488818,
+        "max_process_KiB": 89324
+      }
+    },
+    {
+      "total": 571361,
+      "sha": "1669c430412450c5f1eaca6f260956c941198bda0905bebdac73314f6a1792ae",
+      "inner": "d0d46a9f1bc7f8b51b35fc30d0d61ca00fc860ce75247947c79a77654310f5f4",
+      "main": 496401,
+      "packed": 13249,
+      "plan": [
+        [
+          1,
+          2,
+          -1,
+          2
+        ],
+        [
+          7,
+          0,
+          -1,
+          2
+        ],
+        [
+          1,
+          2,
+          -2,
+          2
+        ]
+      ],
+      "trace": "e83f37e94d9737e20478314463bb0bbbf19345fe2c379e3ca2c31187432290c7",
+      "name": "loop2",
+      "stage": {
+        "wall": 46.751569,
+        "user": 35.562408,
+        "system": 6.240261,
+        "cpu": 41.802669,
+        "max_process_KiB": 89324
+      }
+    }
+  ],
+  "setup": {
+    "wall": 3.203112,
+    "user": 2.164866,
+    "system": 0.872569,
+    "cpu": 3.037435,
+    "max_process_KiB": 67844
+  },
+  "winner": "loop1",
+  "search": {
+    "wall": 199.543036,
+    "user": 156.772718,
+    "system": 24.929057,
+    "cpu": 181.701775,
+    "max_process_KiB": 89324
+  },
+  "cached": {
+    "sha": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "size": 3141622,
+    "timing": {
+      "wall": 112.397519,
+      "user": 97.81991,
+      "system": 6.178173,
+      "cpu": 103.998083,
+      "max_process_KiB": 229296
+    }
+  },
+  "total": {
+    "wall": 311.946545,
+    "user": 254.592982,
+    "system": 31.112928,
+    "cpu": 285.70591,
+    "max_process_KiB": 229296
+  }
+}

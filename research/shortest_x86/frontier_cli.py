@@ -92,7 +92,17 @@ def main():
     proj=subs.add_parser('projections',help='screen sparse hidden units and compare linked Calgary programs')
     for name in ('directory','cache','seed','inner'):
         proj.add_argument(name,type=Path)
+    shared=subs.add_parser('shared-hidden',help='compare shared Calgary hidden unit implementations')
+    for name in ('directory','cache','seed','inner'):
+        shared.add_argument(name,type=Path)
     args=parser.parse_args()
+    if args.command=='shared-hidden':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from shortest_x86.projections.shared import bench as compare_shared
+        compare_shared(*(getattr(args,n).resolve() for n in ('directory','cache','seed','inner')))
+        print((args.directory/'shared.json').read_text())
+        return
     if args.command=='projections':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]))

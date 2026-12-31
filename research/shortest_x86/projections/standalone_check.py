@@ -43,12 +43,12 @@ def verify(program, digest, expected):
                         )
                     except FileNotFoundError:
                         pass
-            assert (
-                proc.returncode == 0
-                and not err
-                and out == raw
-                and list(Path(folder).iterdir()) == [path]
-            )
+            usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+            print(proc.returncode, len(out), len(err), usage.ru_utime, usage.ru_stime, file=sys.stderr)
+            assert proc.returncode == 0, proc.returncode
+            assert not err, err[:128]
+            assert out == raw, (len(out), sha256(out).hexdigest())
+            assert list(Path(folder).iterdir()) == [path]
     cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
     return dict(
         elf=digest,
