@@ -10,7 +10,9 @@ static const unsigned char *cursor;
 #endif
 
 typedef uint32_t U;
-#ifdef DEPTH
+#ifdef BENFORD
+#include "benford.h"
+#elif defined(DEPTH)
 #include "levin.h"
 #elif defined(CYCLE)
 #include "cycle.h"
@@ -296,7 +298,10 @@ static void transform(void) {
                 mass+=4096*(int)((a>>k)&1)-p;
             p=(mass+8)/16;
 #endif
-#ifdef DEPTH
+#ifdef BENFORD
+            U original=p;
+            p=bf_predict(p,prefix,k,a);
+#elif defined(DEPTH)
             U original=p;
             p=aggregate(original,0,0);
 #elif defined(CYCLE)
@@ -317,7 +322,10 @@ static void transform(void) {
 #else
             unsigned y=bit(p,(data[i]>>k)&1);
 #endif
-#ifdef DEPTH
+#ifdef BENFORD
+            bf_update(prefix,k,a,y,p);
+            p=original;
+#elif defined(DEPTH)
             aggregate(original,y,1);
             p=original;
 #elif defined(CYCLE)

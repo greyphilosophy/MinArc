@@ -1,5 +1,7 @@
 # Output-driven x86-64 search
 
+See [Benford base search](BENFORD.md) for compact and neural reader experiments.
+
 See [independent arithmetic synthesis](PREDICTION.md) for the 702,488-byte
 Calgary reader and the 21-program comparison.
 

@@ -38,7 +38,12 @@ def run_case(data, out, augment, compact, *, overlap=None):
     rows = []
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         w = Path(tmp)
-        if overlap in (14,15,16):
+        if isinstance(overlap, tuple):
+            base, xor, learn = overlap
+            if base not in (0, *range(2,257)) or xor not in (0,1) or learn not in (0,1):
+                raise ValueError("invalid Benford model")
+            flags.extend([f"-DBENFORD={base}", f"-DBF_XOR={xor}", f"-DBF_LEARN={learn}"])
+        elif overlap in (14,15,16):
             flags.extend([f"-DCYCLE={overlap-13}", "-DEDGE_XOR"])
         elif overlap in (11,12,13):
             flags.append(f"-DCYCLE={overlap-10}")
@@ -79,6 +84,8 @@ def run_case(data, out, augment, compact, *, overlap=None):
             name = ('aug-' if augment else 'seq-') + form
             if overlap is not None:
                 name = f'overlap-{overlap}'
+                if isinstance(overlap, tuple):
+                    name = f'benford-{base}-{xor}-{learn}'
             (out/(name+'.run')).write_bytes(image)
             rows.append(dict(name=name, sha=digest(image), bytes=len(image),
                              packet=len(packet), overhead=len(image)-len(packet),

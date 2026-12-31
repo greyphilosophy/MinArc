@@ -79,3 +79,6 @@ jobs:
           lean -DwarningAsError=true Cycles.lean
           lean -DwarningAsError=true CyclePrice.lean
           python3 -m unittest test_cycles
+          lean -DwarningAsError=true Benford.lean
+          lean -DwarningAsError=true BenfordPrices.lean
+          python3 -m unittest test_benford

@@ -1,0 +1,477 @@
+{
+  "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "scores": [
+    {
+      "mode": [
+        10,
+        0,
+        1
+      ],
+      "bits": 5611709.451037809,
+      "trace": "4d60b155a2e0b90913dfc12c9108744323384fd843f050d575e4d6d83bbe43a1"
+    },
+    {
+      "mode": [
+        31,
+        0,
+        1
+      ],
+      "bits": 5611709.982896653,
+      "trace": "8561e8338b3917b324659bc8bd2f8ecf3ef083a0171a2d74883a9908d19cfc11"
+    },
+    {
+      "mode": [
+        2,
+        0,
+        1
+      ],
+      "bits": 5611710.17722724,
+      "trace": "984235c3d2f362abcb820c2af09961d68a0f6ac8f5de4e59139dc58381f16a0d"
+    },
+    {
+      "mode": [
+        64,
+        0,
+        1
+      ],
+      "bits": 5611710.308022661,
+      "trace": "5187b6cffa8e42b447128626bd8a772773a21540ee3a81677374bae079282ffc"
+    },
+    {
+      "mode": [
+        0,
+        0,
+        1
+      ],
+      "bits": 5611710.433800644,
+      "trace": "8a319d545f3e8aa17568bb42e5c41836e66ba1137786fce204e09ae7733f5985"
+    },
+    {
+      "mode": [
+        3,
+        0,
+        1
+      ],
+      "bits": 5611710.775133559,
+      "trace": "eb7b6759d57b3eaece57cba13025d18972ebace8b24af33071ddcd789d6c861a"
+    },
+    {
+      "mode": [
+        16,
+        0,
+        1
+      ],
+      "bits": 5611710.800079982,
+      "trace": "7084735d29800b894da43a095dd28832c81bfea57edd53552e43b345782eca80"
+    },
+    {
+      "mode": [
+        5,
+        0,
+        1
+      ],
+      "bits": 5611710.848237466,
+      "trace": "eb99f532ec2db9780b778ee6847f7c8be8170c123694fef4a5d333669a47df11"
+    },
+    {
+      "mode": [
+        256,
+        0,
+        1
+      ],
+      "bits": 5611711.459152552,
+      "trace": "9763b1fcd89d667eb074abe0b02db31e411345b828b953ccd700e5bcf3fee89d"
+    },
+    {
+      "mode": [
+        0,
+        1,
+        1
+      ],
+      "bits": 5633396.700770743,
+      "trace": "74f911d7d4895976effd0976608e656225a91d81130f61bc29322939be3019fa"
+    },
+    {
+      "mode": [
+        2,
+        1,
+        1
+      ],
+      "bits": 5633397.266036785,
+      "trace": "54f91ad559db5ff6c82d5d3b93b1bee04683f65f6d8e837e53dc65628a1c9669"
+    },
+    {
+      "mode": [
+        10,
+        1,
+        1
+      ],
+      "bits": 5633397.374004768,
+      "trace": "ebcfebc0b612dd7281e0c492f771e46e8a8841982e4d0c71edac84c2ab409fc9"
+    },
+    {
+      "mode": [
+        5,
+        1,
+        1
+      ],
+      "bits": 5633397.540045268,
+      "trace": "a612b76ea69b74f873da3a8a0acc6d7372d731f3c78d19406d7995604416e808"
+    },
+    {
+      "mode": [
+        31,
+        1,
+        1
+      ],
+      "bits": 5633397.611613713,
+      "trace": "e06ef3221ad90d0e53a4e936aad0f20bebc24b14dcd8b03ea80bc2b3dd0ef6ef"
+    },
+    {
+      "mode": [
+        3,
+        1,
+        1
+      ],
+      "bits": 5633397.8689719,
+      "trace": "b3edf42ff3d183d5057e12076238511eef9928a216fd2a76eb2cf4ce9e7643f1"
+    },
+    {
+      "mode": [
+        64,
+        1,
+        1
+      ],
+      "bits": 5633397.93706826,
+      "trace": "0b8376938de925f3b71b55f6ae2951f66694ade379e4c39bd7c75df4c72eda26"
+    },
+    {
+      "mode": [
+        16,
+        1,
+        1
+      ],
+      "bits": 5633398.00834309,
+      "trace": "45406742910a5b64f01d299d3cefb3879143fb2c617c8b81190e53025264aa59"
+    },
+    {
+      "mode": [
+        256,
+        1,
+        1
+      ],
+      "bits": 5633398.573199734,
+      "trace": "df5b9ba992aa109ff207de070aa214207d9ea6402c0223880c93e1c2652d630a"
+    },
+    {
+      "mode": [
+        2,
+        1,
+        0
+      ],
+      "bits": 5658052.11820479,
+      "trace": "608f797370b94fa10ca77d1df6904fef279aa5351a201fb37c0ff3fefe12f515"
+    },
+    {
+      "mode": [
+        31,
+        1,
+        0
+      ],
+      "bits": 5658084.12668256,
+      "trace": "bba8c5aa2df27bcd9caf03b0aa75d38aebc1aa7ce94e9d5f1e40e168cebb4b85"
+    },
+    {
+      "mode": [
+        5,
+        1,
+        0
+      ],
+      "bits": 5658907.58367204,
+      "trace": "6dceba94ce85fdae6c0bbd25d9c873ff574c5cabb44642b70b0670ef4d4ef593"
+    },
+    {
+      "mode": [
+        3,
+        1,
+        0
+      ],
+      "bits": 5660879.284365805,
+      "trace": "ff4d45df936b524ec0d74b6602c005e3e69ee38deec5aed3a57a83ec7fedc79b"
+    },
+    {
+      "mode": [
+        10,
+        1,
+        0
+      ],
+      "bits": 5661396.634406206,
+      "trace": "3c25ba1472d54d46acaf98ccd1e60135ee212d9c40ecb77ff8dc9f9c08d67c61"
+    },
+    {
+      "mode": [
+        0,
+        1,
+        0
+      ],
+      "bits": 5663153.151580803,
+      "trace": "0d98cecb26dd3a6beab977d3ecfcd75ef9b8525e41ddaf55aa24e282e5f8e29a"
+    },
+    {
+      "mode": [
+        64,
+        1,
+        0
+      ],
+      "bits": 5664375.97395168,
+      "trace": "8f85761341d5c8bf7bf7ee7ad2a9b95fa27ff9ba03fc7d0827e984af295ae329"
+    },
+    {
+      "mode": [
+        16,
+        1,
+        0
+      ],
+      "bits": 5670156.486979327,
+      "trace": "caf9d19c866bbebe13e24b641dc33c0fd7b33f2860f15e996ea34765c9109795"
+    },
+    {
+      "mode": [
+        10,
+        0,
+        0
+      ],
+      "bits": 5677238.487346822,
+      "trace": "8ef93f2c5876d80ae198e0ad622fcbe16a420a146810e74dc001a40f47829300"
+    },
+    {
+      "mode": [
+        31,
+        0,
+        0
+      ],
+      "bits": 5677884.769703586,
+      "trace": "f7baa556e73162aa92b40802553ce51ac6f94371129422988fbe487643d7f62a"
+    },
+    {
+      "mode": [
+        256,
+        1,
+        0
+      ],
+      "bits": 5678781.295438829,
+      "trace": "4f3d40f9ba0ba311238ddc85c12a7649d8809dc8121ceea366e885eec9178fba"
+    },
+    {
+      "mode": [
+        2,
+        0,
+        0
+      ],
+      "bits": 5681044.114581719,
+      "trace": "989a83bfe6c79c0e66725680a3e2115900ebf3b13708b9d61f64e6fb52ff902a"
+    },
+    {
+      "mode": [
+        64,
+        0,
+        0
+      ],
+      "bits": 5681410.150315501,
+      "trace": "1e4ddfa5267359b728b07df264c102b366135378545e7c7099b7a8f866917be3"
+    },
+    {
+      "mode": [
+        5,
+        0,
+        0
+      ],
+      "bits": 5683188.342496435,
+      "trace": "d29ffd99023698b2b969da12553ff6abbfba36286e40d1f274b70430b93940c7"
+    },
+    {
+      "mode": [
+        0,
+        0,
+        0
+      ],
+      "bits": 5683701.50612339,
+      "trace": "e9e0f142fd42af569be8a283b4e3b45e8beef881e46c17bc4ed35934af014952"
+    },
+    {
+      "mode": [
+        3,
+        0,
+        0
+      ],
+      "bits": 5684131.628288793,
+      "trace": "85879590469fe709827a9f78bbaadbef300963e87fd87448fca6d595efcdcade"
+    },
+    {
+      "mode": [
+        16,
+        0,
+        0
+      ],
+      "bits": 5693063.277058314,
+      "trace": "491bc005c29a0a302bd8c5814da181eb5dacbb0151d32ee0679dea9d43c3a6ff"
+    },
+    {
+      "mode": [
+        256,
+        0,
+        0
+      ],
+      "bits": 5701724.493199108,
+      "trace": "9c80097b0f4a2abc66d1f790bd48ef6de2eb112203a84f1c1b77eaf2d5150500"
+    }
+  ],
+  "rows": [
+    {
+      "name": "overlap-0",
+      "sha": "a88a8eee43522dd679fef91a38a56a55a7f8a07bf30d65900a6b21a16fc591e9",
+      "bytes": 698472,
+      "packet": 695682,
+      "overhead": 2790,
+      "headers": 232,
+      "code": 2558,
+      "trailer": 0,
+      "bss": 76974224,
+      "native": {
+        "wall": 59.83617801500077,
+        "user": 45.398146999999994,
+        "system": 1.70966
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 60.212737259003916,
+        "user": 45.551158,
+        "system": 1.7293460000000003
+      },
+      "mode": 0,
+      "costs": {
+        "augment": true,
+        "compact": true,
+        "setup": {
+          "wall": 48.21215253500122,
+          "user": 34.181812,
+          "system": 1.347262
+        },
+        "packet_sha": "1b40156e32d4fc71103147b66502bbfd4e96250fccaaeca8f40bd7e56a79b949",
+        "trace_sha": "bd4d24fd42820457bd3c9088f943d2c6fd64ef225a31bd367b51fbeadc874f90",
+        "predictions": 25132976,
+        "peak_KiB": [
+          74616,
+          75520
+        ],
+        "total": {
+          "wall": 108.50889483199717,
+          "user": 79.802154,
+          "system": 3.0766370000000003
+        }
+      }
+    },
+    {
+      "name": "benford-10-0-1",
+      "sha": "37f91ac85420ba385803636a1dd98fa2f75e7e4c53febda44e77eb6a5aaccd39",
+      "bytes": 705102,
+      "packet": 701952,
+      "overhead": 3150,
+      "headers": 232,
+      "code": 2918,
+      "trailer": 0,
+      "bss": 77502616,
+      "native": {
+        "wall": 48.9066533840014,
+        "user": 43.27694799999999,
+        "system": 0.7190619999999999
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 49.276465573995665,
+        "user": 43.532091,
+        "system": 0.7900219999999998
+      },
+      "mode": [
+        10,
+        0,
+        1
+      ],
+      "costs": {
+        "augment": true,
+        "compact": true,
+        "setup": {
+          "wall": 53.714898120000726,
+          "user": 46.323167999999995,
+          "system": 1.096387
+        },
+        "packet_sha": "b9680c8bc1acd774dd4c00829af642f8ec5c55713590b7096e34b13da2afde23",
+        "trace_sha": "4d60b155a2e0b90913dfc12c9108744323384fd843f050d575e4d6d83bbe43a1",
+        "predictions": 25132976,
+        "peak_KiB": [
+          74488,
+          75392
+        ],
+        "total": {
+          "wall": 103.08543808399554,
+          "user": 89.925565,
+          "system": 1.8984759999999998
+        }
+      }
+    },
+    {
+      "name": "benford-0-0-1",
+      "sha": "fcdadb667c3a7cecc49726d03fe0e4b619192c1423756514c794f67636e9f4fc",
+      "bytes": 705441,
+      "packet": 701962,
+      "overhead": 3479,
+      "headers": 232,
+      "code": 3247,
+      "trailer": 0,
+      "bss": 77502648,
+      "native": {
+        "wall": 57.421630307995656,
+        "user": 51.33526099999999,
+        "system": 0.7287520000000003
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 57.746155863998865,
+        "user": 51.580717,
+        "system": 0.772221
+      },
+      "mode": [
+        0,
+        0,
+        1
+      ],
+      "costs": {
+        "augment": true,
+        "compact": true,
+        "setup": {
+          "wall": 54.7414931769963,
+          "user": 45.496120999999995,
+          "system": 1.600715
+        },
+        "packet_sha": "01fb83dc51fb54aec996e649bee18bb04095d706f0590bf0fcddbf9672c35afe",
+        "trace_sha": "8a319d545f3e8aa17568bb42e5c41836e66ba1137786fce204e09ae7733f5985",
+        "predictions": 25132976,
+        "peak_KiB": [
+          74596,
+          75520
+        ],
+        "total": {
+          "wall": 112.53159758399852,
+          "user": 97.120342,
+          "system": 2.372957
+        }
+      }
+    }
+  ],
+  "winner": "a88a8eee43522dd679fef91a38a56a55a7f8a07bf30d65900a6b21a16fc591e9",
+  "elapsed": {
+    "wall": 240.04457843599812,
+    "user": 326.31862800000005,
+    "system": 23.7585
+  }
+}
