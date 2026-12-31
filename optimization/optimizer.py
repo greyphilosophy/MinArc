@@ -27,6 +27,34 @@ def simplify(program):
     return b''.join(tokens) + program[i:]
 
 
+def simplify_guild(program):
+    """Normalize an 8192-byte Guild program. History operations are barriers."""
+    from itertools import groupby
+
+    parts = []
+    for movable, ops in groupby(program, key=lambda op: op in '248gGfFpb'):
+        group = ''.join(ops)
+        if not movable:
+            # Equal-cost aliases with simpler predictors (GuildTables).
+            parts.append(group.replace('c', 't').replace('h', 'q'))
+            continue
+        # GuildPlanes: gathers commute with independent pointwise maps.
+        bits = sum({'2': 1, '4': 2, '8': 3}.get(op, 0) for op in group)
+        count, rem = divmod(bits % 13, 3)
+        parts.append('8' * count + ('', '2', '4')[rem])
+        pointwise = ''.join(op for op in group if op not in '248').replace('b', 'p')
+        # GuildBytes: each substitution strictly decreases length.
+        while True:
+            before = pointwise
+            for old, new in (('gG', ''), ('Gg', ''), ('gg', 'f'), ('GG', 'F'),
+                             ('fF', ''), ('Ff', ''), ('fff', 'F')):
+                pointwise = pointwise.replace(old, new)
+            if pointwise == before:
+                break
+        parts.append(pointwise)
+    return ''.join(parts)
+
+
 def _reduce(row):
     # Keep original indices and order. Identical sets may have different spellings.
     return [i for i,(v,s) in enumerate(row)

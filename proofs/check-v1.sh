@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -eu
 cd -- "$(dirname -- "$0")/.."
+bash optimization/check_guild.sh
+python3 -m unittest optimization.test_guild_search
 lean -DwarningAsError=true proofs/X86General.lean
 lean -DwarningAsError=true proofs/WalshOffer.lean
 python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
@@ -113,6 +115,7 @@ python3 proofs/search_costs.py
 lean -DwarningAsError=true -o "$build/proofs/Mixer.olean" proofs/Mixer.lean
 lean -DwarningAsError=true proofs/MixerTests.lean
 lean -DwarningAsError=true -o "$build/proofs/SFX.olean" proofs/SFX.lean
+lean -DwarningAsError=true research/shortest_x86/guild/Direct.lean
 lean -DwarningAsError=true proofs/SFXTests.lean
 lean -DwarningAsError=true proofs/Structured.lean
 (
@@ -248,3 +251,17 @@ python3 -m unittest research.shortest_x86.tempering.test_tempering
 )
 python3 -m unittest research.shortest_x86.suffix.test_suffix
 python3 research/shortest_x86/frontier_cli.py suffix audit
+(
+  cd research/shortest_x86/guild
+  lean -DwarningAsError=true Archive.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Minimum.lean
+)
+python3 -m unittest research.shortest_x86.guild.test_search
+python3 -m optimization.x86 guild audit
+(
+  cd research/shortest_x86/followers
+  lean -DwarningAsError=true -o "$build/Followers.olean" Followers.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.followers.test_followers
+python3 research/shortest_x86/frontier_cli.py followers audit

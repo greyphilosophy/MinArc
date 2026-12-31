@@ -1,0 +1,1 @@
+{"edition": "General", "operation": "decompress", "format": "MNA1", "input_bytes": 621806, "output_bytes": 3141622, "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124", "wall_s": 119.5542, "cpu_s": 119.5582, "peak_process_KiB": 169204}
