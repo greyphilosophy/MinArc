@@ -1,0 +1,125 @@
+{
+  "pilot": 95721.0701447173,
+  "setup": {
+    "wall": 42.33203607099858,
+    "parent": 5.6279517939999995,
+    "child_user": 21.094873,
+    "child_system": 3.145671
+  },
+  "rows": [
+    {
+      "delta": 0,
+      "events": 18014432,
+      "floor": 558006,
+      "packed": 13233,
+      "main": 496323,
+      "total": 571239,
+      "transpose": false,
+      "sha": "0fd507cecf2ec2902b5c21814238b046a96fe334e8a1005fc216c463cfdded6c",
+      "inner": "0d589e23fab66358ba609c6782a275249b6c57d1082e632fc6b9fd29bae2055b",
+      "cost": {
+        "wall": 10.914655198001128,
+        "parent": 0.24517322099999994,
+        "child_user": 4.591725000000004,
+        "child_system": 0.6829910000000003
+      }
+    },
+    {
+      "delta": -6,
+      "events": 18014432,
+      "floor": 558006,
+      "packed": 13254,
+      "main": 496323,
+      "total": 571260,
+      "transpose": false,
+      "sha": "f7bdf30d879457438a1da1dcd25a46f667dc562dfa897a4b20e5d672fd246bf8",
+      "inner": "dbe90c835a0048b6a63d8d8b5bc016b005ce67c1734ad59aadc3cdcff1544818",
+      "cost": {
+        "wall": 15.992852389004838,
+        "parent": 0.25540701700000046,
+        "child_user": 7.2444929999999985,
+        "child_system": 1.230035
+      }
+    },
+    {
+      "delta": -1,
+      "events": 18014432,
+      "floor": 558006,
+      "packed": 13254,
+      "main": 496323,
+      "total": 571260,
+      "transpose": false,
+      "sha": "f9e386f439d5432dd887906edc4706e5fc1ea73b4880db16b386e2c667442943",
+      "inner": "8bd716a587181c0a322558e353c8ee720f7853e7f2c36333eff708b833e91611",
+      "cost": {
+        "wall": 14.730497219003155,
+        "parent": 0.1409457519999986,
+        "child_user": 8.525445999999995,
+        "child_system": 1.3230149999999998
+      }
+    },
+    {
+      "delta": 1,
+      "events": 18014432,
+      "floor": 558006,
+      "packed": 13255,
+      "main": 496323,
+      "total": 571261,
+      "transpose": false,
+      "sha": "cea0e4168db1b8d8930b66bc9565b5a796d85ebe6af81058ca4c23f31eea200d",
+      "inner": "39b31f963f74b45f05c8e865562e578ae52f106c1e80c79dc28db234ba41ab64",
+      "cost": {
+        "wall": 2.5677294330016593,
+        "parent": 0.032632671,
+        "child_user": 1.9416500000000028,
+        "child_system": 0.24326199999999965
+      }
+    },
+    {
+      "delta": -4096,
+      "events": 16707584,
+      "floor": 571358,
+      "cost": {
+        "wall": 1.2978998711332679e-05,
+        "parent": 1.2877999999716394e-05,
+        "child_user": 0.0,
+        "child_system": 0.0
+      }
+    },
+    {
+      "delta": 4096,
+      "events": 16941056,
+      "floor": 571281,
+      "cost": {
+        "wall": 4.198001988697797e-06,
+        "parent": 4.181999999630648e-06,
+        "child_user": 0.0,
+        "child_system": 0.0
+      }
+    }
+  ],
+  "sweep": {
+    "wall": 15.903202647998114,
+    "parent": 0.19201721100000047,
+    "child_user": 10.940199,
+    "child_system": 1.4879119999999997
+  },
+  "slope": 40048369,
+  "count": 3559179,
+  "proposal": -6,
+  "winner": "0fd507cecf2ec2902b5c21814238b046a96fe334e8a1005fc216c463cfdded6c",
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "length": 3141622,
+  "verify": {
+    "wall": 40.667451522997,
+    "parent": 0.5500280059999998,
+    "child_user": 30.925787999999997,
+    "child_system": 0.8062699999999996
+  },
+  "total": {
+    "wall": 143.11965919599606,
+    "parent": 7.0482682070000005,
+    "child_user": 85.264174,
+    "child_system": 8.919156
+  }
+}
