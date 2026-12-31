@@ -13,13 +13,23 @@ def run(w,seed,cal,path,mode):
     rows = audit.candidates()
     if mode == 'joint':
         rows = [x for x in rows if x['name']=='joint']
-    winner = min(rows,key=lambda row:row['total'])
+    if mode == 'obligations':
+        from . import obligations
+        plan = obligations.run()
+        r.check(plan['status'] == 'optimal')
+        winner = obligations.index(rows)[plan['winner']]
+    else:
+        winner = min(rows,key=lambda row:row['total'])
     w.mkdir()
     if mode == 'bench':
         screen.screen(w/'screen',path,audit.SCREEN,generate)
         scores = json.loads((w/'screen/screen.json').read_text())['rows']
         r.check(scores == audit.read('screen')['rows'])
         batches = audit.BATCHES
+    elif mode == 'obligations':
+        # A single encode yields both layouts. Follow the Lean order once per model.
+        names = dict.fromkeys(key.split(':')[0] for key in plan['queue'])
+        batches = {name: (name,) for name in names}
     else:
         batches = {'build':(winner['name'],)}
     for key,names in batches.items():
@@ -32,7 +42,7 @@ def run(w,seed,cal,path,mode):
     exe = w/'winner.run'
     exe.write_bytes(data)
     exe.chmod(0o700)
-    if mode in ('native','joint'):
+    if mode in ('native','joint','obligations'):
         verify_pinned(exe,cal,w/'native.json',winner['total'],winner['sha'])
     return dict(winner=winner,cost=r.elapsed(start))
 
