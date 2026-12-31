@@ -84,6 +84,9 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    pos=subs.add_parser("positional",help="discover Calgary mask bases and verify cached traces")
+    for arg in ("control","cache","directory"):
+        pos.add_argument(arg,type=Path)
     rank=subs.add_parser('context-rank',help='optimize 32 Calgary masks and replay the ELF')
     rank.add_argument('calgary',type=Path)
     rank.add_argument('control',type=Path)
@@ -107,6 +110,9 @@ def main():
         print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
                          else optimizer.check(),indent=2))
         return
+    if args.command=="positional":
+        from positional.bench import bench as positional_bench
+        return positional_bench(args.control,args.cache,args.directory)
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)

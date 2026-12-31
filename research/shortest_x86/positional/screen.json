@@ -1,0 +1,33 @@
+{
+  "main": {
+    "raw": 496391,
+    "best": [
+      500250,
+      4,
+      256,
+      false
+    ],
+    "candidates": 24
+  },
+  "side": {
+    "raw": 4573,
+    "best": [
+      4608,
+      1,
+      256,
+      false
+    ],
+    "candidates": 24
+  },
+  "state": {
+    "raw": 1024,
+    "best": [
+      738,
+      4,
+      32,
+      false
+    ],
+    "candidates": 24
+  },
+  "cpu": 11.533847207
+}
