@@ -1,0 +1,1751 @@
+{
+  "rows": [
+    {
+      "name": "spacing.0.2.0",
+      "size": 571667,
+      "packet": 13123,
+      "digits": 105,
+      "reader": 998,
+      "hash": "9e93df11fdcdea74ddaffa8fbce0ee76850673f012093dee908c4717dd865341",
+      "cost": {
+        "wall": 1.097838,
+        "user": 0.787298,
+        "system": 0.303318,
+        "cpu": 1.090616,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.2.1",
+      "size": 571673,
+      "packet": 13129,
+      "digits": 105,
+      "reader": 998,
+      "hash": "23cb24a69190cb2cc47e97644cdc9d32463a4b6efbed456c66abdd5653f073b0",
+      "cost": {
+        "wall": 2.233734,
+        "user": 1.815806,
+        "system": 0.342886,
+        "cpu": 2.158692,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.3.0",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "ee9dcd9d5fe3e103666ef559856b8745de0bef174ea3ae8743b62a6d8ded5932",
+      "cost": {
+        "wall": 2.612614,
+        "user": 2.068936,
+        "system": 0.486921,
+        "cpu": 2.555857,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.3.1",
+      "size": 571672,
+      "packet": 13128,
+      "digits": 105,
+      "reader": 998,
+      "hash": "a5340ee12bd81af88934b2a03d14ebcafb2b2602a83ca486cea9741c496fce08",
+      "cost": {
+        "wall": 2.494097,
+        "user": 1.97971,
+        "system": 0.46364,
+        "cpu": 2.44335,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.4.2",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "1ae978348a2051180113d108ad540c827d4a7dc1c1fd78a8768998c5195c1a09",
+      "cost": {
+        "wall": 1.980187,
+        "user": 1.659028,
+        "system": 0.313427,
+        "cpu": 1.972455,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.5.0",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "136eb159d46e7189cf60e8e66fa336f1ab5c43a9c173f5679e97c77e0b2ec08c",
+      "cost": {
+        "wall": 1.622358,
+        "user": 1.139454,
+        "system": 0.458259,
+        "cpu": 1.597713,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.5.2",
+      "size": 571666,
+      "packet": 13122,
+      "digits": 105,
+      "reader": 998,
+      "hash": "573597e330b3442e5d1714d4f59abb4168cc182813c3e43c9e2ee6d53ff10b6f",
+      "cost": {
+        "wall": 2.45912,
+        "user": 1.88678,
+        "system": 0.425867,
+        "cpu": 2.312647,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.6.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "c04647559671114a12615eb7964c4e6ca050fb92f15d8f620939f3d1c51cedad",
+      "cost": {
+        "wall": 0.912679,
+        "user": 0.685116,
+        "system": 0.22482,
+        "cpu": 0.909936,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.6.3",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "81198ce1ae0d1e34801393871ea6bd3e1deb51b6f5ecc84776c1b07d13caa6e0",
+      "cost": {
+        "wall": 1.233316,
+        "user": 0.979654,
+        "system": 0.239009,
+        "cpu": 1.218663,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.7.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "12237852b3719689a4cd1c6b5cddf2c2f64d9d33546185f2b5c83acd6269c777",
+      "cost": {
+        "wall": 1.02166,
+        "user": 0.832488,
+        "system": 0.190208,
+        "cpu": 1.022696,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.7.3",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "cb5210cd945d3cce333d8bccf5718210963bb656ed9afde932714e66e182cdb2",
+      "cost": {
+        "wall": 0.982487,
+        "user": 0.736323,
+        "system": 0.224003,
+        "cpu": 0.960326,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.8.4",
+      "size": 571671,
+      "packet": 13126,
+      "digits": 106,
+      "reader": 998,
+      "hash": "a185227de280314399cb154127cc47ea86e614f8e6422bfcf61373e9056094c8",
+      "cost": {
+        "wall": 1.478266,
+        "user": 1.226305,
+        "system": 0.235204,
+        "cpu": 1.461509,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.9.0",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "072ee6ba8ac3098dbc86e5017f3fd8983c1691d77b1aafaafd103bd0eabc88b8",
+      "cost": {
+        "wall": 1.888485,
+        "user": 1.384038,
+        "system": 0.494891,
+        "cpu": 1.878929,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.9.4",
+      "size": 571671,
+      "packet": 13126,
+      "digits": 106,
+      "reader": 998,
+      "hash": "887ee5dacf40aa228723d6b78436eacd5dc23431ad1ad435b1afa0791b1c2333",
+      "cost": {
+        "wall": 1.107002,
+        "user": 0.892697,
+        "system": 0.208614,
+        "cpu": 1.101311,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.10.0",
+      "size": 571665,
+      "packet": 13120,
+      "digits": 106,
+      "reader": 998,
+      "hash": "6ee55a91a80c6ee41332a1ced7f86b62e87b543f3d5f40d26cd459672eccfa94",
+      "cost": {
+        "wall": 2.149219,
+        "user": 1.802836,
+        "system": 0.348417,
+        "cpu": 2.151253,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.10.5",
+      "size": 571667,
+      "packet": 13122,
+      "digits": 106,
+      "reader": 998,
+      "hash": "5ed551598ce58932c97dfe1f8dc55fff9450f14daec5e6ab3ed767716b49fc51",
+      "cost": {
+        "wall": 1.888922,
+        "user": 1.557703,
+        "system": 0.318049,
+        "cpu": 1.875752,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.11.0",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "e975d8cacf19fb90cb6cb93ddec9d73318bf8a5d181cc18e7fe9290208bd58cd",
+      "cost": {
+        "wall": 2.012068,
+        "user": 1.317065,
+        "system": 0.626063,
+        "cpu": 1.943128,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.11.5",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "c9968883ae3775a6a6ae00b3f7284e9240a678b01db49b2b471cd143dc675643",
+      "cost": {
+        "wall": 0.83323,
+        "user": 0.617911,
+        "system": 0.21348,
+        "cpu": 0.831391,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.12.0",
+      "size": 571671,
+      "packet": 13126,
+      "digits": 106,
+      "reader": 998,
+      "hash": "09e21504b7bc59e63640beb8cd0e5f5e4c7e13a576d2ab6088af6098365cab10",
+      "cost": {
+        "wall": 0.778712,
+        "user": 0.572034,
+        "system": 0.20731,
+        "cpu": 0.779344,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.12.6",
+      "size": 571674,
+      "packet": 13129,
+      "digits": 106,
+      "reader": 998,
+      "hash": "7f476dd72d6174abbeb10c794b0ea5984ace76b61c68c3f48bfdcbae00f3911e",
+      "cost": {
+        "wall": 1.552052,
+        "user": 1.154558,
+        "system": 0.355925,
+        "cpu": 1.510483,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.13.0",
+      "size": 571667,
+      "packet": 13122,
+      "digits": 106,
+      "reader": 998,
+      "hash": "c63e20de6bcc9f621e49e3128c2282f3adc7db51c60384ef0a08660d09ac27ea",
+      "cost": {
+        "wall": 1.870329,
+        "user": 1.391791,
+        "system": 0.457978,
+        "cpu": 1.849769,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.13.6",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "08dd1dbffd04fcb13e1a3145800c160fd9664f754996d70915b1b156f4554b92",
+      "cost": {
+        "wall": 1.407928,
+        "user": 1.120216,
+        "system": 0.291188,
+        "cpu": 1.411404,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.14.0",
+      "size": 571665,
+      "packet": 13120,
+      "digits": 106,
+      "reader": 998,
+      "hash": "bb9bfb09d31b742ae57d2f54829890ceca5876f23598b0861d8b745c077264a5",
+      "cost": {
+        "wall": 1.746331,
+        "user": 1.158994,
+        "system": 0.586858,
+        "cpu": 1.745852,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.14.7",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "528697563d0178623a4fc60cf025311823c3470387f89d60f951aa2f2e053434",
+      "cost": {
+        "wall": 1.421769,
+        "user": 0.878334,
+        "system": 0.330275,
+        "cpu": 1.208609,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.15.0",
+      "size": 571662,
+      "packet": 13117,
+      "digits": 106,
+      "reader": 998,
+      "hash": "bdb0cf927403733b5b86b11b40fd11b04c6472e7814f57e6602063c6a8553f9f",
+      "cost": {
+        "wall": 1.077147,
+        "user": 0.779413,
+        "system": 0.294583,
+        "cpu": 1.073996,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.15.7",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "5ecb1b6b6914a9a111fd047b6cfe2650a27aa73931550b5590fc78770a1dda8f",
+      "cost": {
+        "wall": 1.820065,
+        "user": 1.54733,
+        "system": 0.262051,
+        "cpu": 1.809381,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.16.0",
+      "size": 571666,
+      "packet": 13120,
+      "digits": 107,
+      "reader": 998,
+      "hash": "6726b7864a6e2e47d6e97a1c9a251b918990f2e5e4202673d6c9a37ab0f03d38",
+      "cost": {
+        "wall": 1.241706,
+        "user": 1.003344,
+        "system": 0.235285,
+        "cpu": 1.238629,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.16.8",
+      "size": 571665,
+      "packet": 13119,
+      "digits": 107,
+      "reader": 998,
+      "hash": "9f841a70de204692d5553ef41d6db8327f56984bee3b28579f6caa74c453a177",
+      "cost": {
+        "wall": 1.923219,
+        "user": 1.209599,
+        "system": 0.707619,
+        "cpu": 1.917218,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.0.1.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "3773e349e4e31681e53e3a738e5a1330e18af75fd8e7bc19a9edd778ca0df788",
+      "cost": {
+        "wall": 1.931917,
+        "user": 1.241611,
+        "system": 0.650495,
+        "cpu": 1.892106,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.2.0",
+      "size": 571667,
+      "packet": 13123,
+      "digits": 105,
+      "reader": 998,
+      "hash": "d9e7318c9a58caa412096298fa15e7cdbede3f78fe25eff206b1ec9fb75935af",
+      "cost": {
+        "wall": 2.586285,
+        "user": 2.116789,
+        "system": 0.463478,
+        "cpu": 2.580267,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.2.1",
+      "size": 571672,
+      "packet": 13128,
+      "digits": 105,
+      "reader": 998,
+      "hash": "45be66aad58ab49f6fa00ece338bcd40cf71cec4a2b62277a23d832f70965905",
+      "cost": {
+        "wall": 1.48224,
+        "user": 1.177054,
+        "system": 0.29788,
+        "cpu": 1.474934,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.3.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "251dc5efa8c97a8460752016cd7b0b1c3c8cf700abd7e803fc0cf8c2fe49ba9b",
+      "cost": {
+        "wall": 1.362605,
+        "user": 0.824228,
+        "system": 0.481645,
+        "cpu": 1.305873,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.3.1",
+      "size": 571671,
+      "packet": 13127,
+      "digits": 105,
+      "reader": 998,
+      "hash": "36706e237f231f6d6affcd227029d0ed130a8cf563eeba5a3d9539bfa5512095",
+      "cost": {
+        "wall": 1.096009,
+        "user": 0.855229,
+        "system": 0.23656,
+        "cpu": 1.091789,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.4.2",
+      "size": 571668,
+      "packet": 13124,
+      "digits": 105,
+      "reader": 998,
+      "hash": "b6d5ffe1ccd2d8a73918cc0b67789799cc9bd2b1007122ecd2535c158551127f",
+      "cost": {
+        "wall": 0.82473,
+        "user": 0.663908,
+        "system": 0.160188,
+        "cpu": 0.824096,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.5.0",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "fd087bb356a62c8fffddced9b6cd44a2297b41400d3ac3155cfb204092c62fc9",
+      "cost": {
+        "wall": 1.573836,
+        "user": 1.279494,
+        "system": 0.257026,
+        "cpu": 1.53652,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.5.2",
+      "size": 571665,
+      "packet": 13121,
+      "digits": 105,
+      "reader": 998,
+      "hash": "c982548ca94e8f12c0764431a724a0f38eb25d1c270ab3c837323b39937f5d5a",
+      "cost": {
+        "wall": 2.955138,
+        "user": 2.314748,
+        "system": 0.594476,
+        "cpu": 2.909224,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.6.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "0db45437694c2135943b55247aededee7dba6db57ecd362ddce46b510606474b",
+      "cost": {
+        "wall": 3.884237,
+        "user": 3.10026,
+        "system": 0.781163,
+        "cpu": 3.881423,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.6.3",
+      "size": 571671,
+      "packet": 13127,
+      "digits": 105,
+      "reader": 998,
+      "hash": "cfe76993507993184713d3858230cab3b0a837af2cd795f84ba0d445b80275b5",
+      "cost": {
+        "wall": 2.636428,
+        "user": 1.832011,
+        "system": 0.749539,
+        "cpu": 2.58155,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.7.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "27c9e415edcd4941fad23e0fac62c3b3e89d5f3556a7dc0bc883f86786aa56ee",
+      "cost": {
+        "wall": 1.808556,
+        "user": 1.497369,
+        "system": 0.309596,
+        "cpu": 1.806965,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.7.3",
+      "size": 571671,
+      "packet": 13127,
+      "digits": 105,
+      "reader": 998,
+      "hash": "ba7e71cb204d39801470cd9b9e35e79aa5cf82e3601ff8a6edc22047651f14c4",
+      "cost": {
+        "wall": 2.782698,
+        "user": 2.118171,
+        "system": 0.666445,
+        "cpu": 2.784616,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.8.4",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "b0ffee73129cdd43a903958301c7c8852a80f2592515ea90cb759dced7553697",
+      "cost": {
+        "wall": 1.190435,
+        "user": 0.848217,
+        "system": 0.332122,
+        "cpu": 1.180339,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.9.0",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "1758bf623d66eb8227fc2c19ff6363ea37bbf7445146d667a622145e3eb1c06d",
+      "cost": {
+        "wall": 1.696708,
+        "user": 1.33439,
+        "system": 0.364361,
+        "cpu": 1.698751,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.9.4",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "9325605862df52d70f1b12596f93f4a9307dba72216c8deb01cc8af699ae58ea",
+      "cost": {
+        "wall": 1.735457,
+        "user": 1.325021,
+        "system": 0.409494,
+        "cpu": 1.734515,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.10.0",
+      "size": 571666,
+      "packet": 13121,
+      "digits": 106,
+      "reader": 998,
+      "hash": "1930f37178bd58d1a323fc6a69488f687fe79197877bed903c7b38157fee89c8",
+      "cost": {
+        "wall": 1.374517,
+        "user": 1.039954,
+        "system": 0.327114,
+        "cpu": 1.367068,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.10.5",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "aa3e2e8cd270a3c68946772bfa36dff6a96913a4c3445433f96e54227d10b88a",
+      "cost": {
+        "wall": 1.356104,
+        "user": 1.017436,
+        "system": 0.326861,
+        "cpu": 1.344297,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.11.0",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "dffc45c5693328d0dcac8f5eca865c6ba7dfe6c4adcdfbc82365b4f9777a962d",
+      "cost": {
+        "wall": 2.512854,
+        "user": 1.950762,
+        "system": 0.554387,
+        "cpu": 2.505149,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.11.5",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "32a8f7d3ca97c4b1b721fbdb1348df8755ee4834aa62d5ed0d355216731bbe57",
+      "cost": {
+        "wall": 5.17962,
+        "user": 4.534334,
+        "system": 0.609926,
+        "cpu": 5.14426,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.12.0",
+      "size": 571671,
+      "packet": 13126,
+      "digits": 106,
+      "reader": 998,
+      "hash": "456541d8b01404dab78ab35b3e81ff847fc0a73ce1ec92644bb78781a66fbc57",
+      "cost": {
+        "wall": 7.49321,
+        "user": 6.283464,
+        "system": 1.143652,
+        "cpu": 7.427116,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.12.6",
+      "size": 571674,
+      "packet": 13129,
+      "digits": 106,
+      "reader": 998,
+      "hash": "fd8e6ef51531b1b5e5f8e98e90c2c6557b477a89a37dede3c196956afd0de27b",
+      "cost": {
+        "wall": 4.579582,
+        "user": 2.970575,
+        "system": 1.566902,
+        "cpu": 4.537477,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.13.0",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "0abb1d3e756c2cfc89bae612e8054a542971365cfab923715fdc4201bdd20100",
+      "cost": {
+        "wall": 1.048144,
+        "user": 0.740646,
+        "system": 0.270263,
+        "cpu": 1.010909,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.13.6",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "619642e90a64fd324dedceb56929c214d7003ec7ead6c38abbd0a310fa0d1ac8",
+      "cost": {
+        "wall": 5.070337,
+        "user": 3.155992,
+        "system": 1.846224,
+        "cpu": 5.002216,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.14.0",
+      "size": 571665,
+      "packet": 13120,
+      "digits": 106,
+      "reader": 998,
+      "hash": "99c6db2c51bcdeff0440daf6c75d74aa1038a19565b2a34bfa876f626cd787eb",
+      "cost": {
+        "wall": 2.104155,
+        "user": 1.306065,
+        "system": 0.789679,
+        "cpu": 2.095744,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.14.7",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "c20c5c82324e92a5d8a1fb382de44aa75aeb35fc386bf80bea6083b6371526ef",
+      "cost": {
+        "wall": 2.134061,
+        "user": 1.347183,
+        "system": 0.732149,
+        "cpu": 2.079332,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.15.0",
+      "size": 571663,
+      "packet": 13118,
+      "digits": 106,
+      "reader": 998,
+      "hash": "2ecb1e59821bc99dd19988f3b9cb6b678d0797f59ecacdcf3fbfca69b6f55510",
+      "cost": {
+        "wall": 2.840956,
+        "user": 2.202469,
+        "system": 0.619959,
+        "cpu": 2.822428,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.15.7",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "ce11dbd9be21fee44d536ce7deee8602d63045bdc91f4e7b860376392670d97e",
+      "cost": {
+        "wall": 2.443876,
+        "user": 1.929377,
+        "system": 0.514171,
+        "cpu": 2.443548,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.16.0",
+      "size": 571666,
+      "packet": 13120,
+      "digits": 107,
+      "reader": 998,
+      "hash": "2ed3803542fd91fb4a927e80f73bbc00c5bfa1c4938997eac427681928790c30",
+      "cost": {
+        "wall": 3.428426,
+        "user": 2.49925,
+        "system": 0.923708,
+        "cpu": 3.422958,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.16.8",
+      "size": 571666,
+      "packet": 13120,
+      "digits": 107,
+      "reader": 998,
+      "hash": "86213af278bb00712782f85afbd08a9d5314a2b0fb48f77e09dff1fa91e3fa98",
+      "cost": {
+        "wall": 4.124233,
+        "user": 2.56507,
+        "system": 0.980797,
+        "cpu": 3.545867,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.10.1.0",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "1791c1d89f39b1119b330559d7a389ef24ec8193b0e8c707f5a75dca81a79bca",
+      "cost": {
+        "wall": 2.874166,
+        "user": 2.411369,
+        "system": 0.446295,
+        "cpu": 2.857664,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.2.0",
+      "size": 571666,
+      "packet": 13122,
+      "digits": 105,
+      "reader": 998,
+      "hash": "5d8fead817682f27e323840e917cd55c265de366a451c5546d1f0171d5951f3c",
+      "cost": {
+        "wall": 2.690644,
+        "user": 2.154615,
+        "system": 0.519781,
+        "cpu": 2.674396,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.2.1",
+      "size": 571672,
+      "packet": 13128,
+      "digits": 105,
+      "reader": 998,
+      "hash": "f778deb78f4e2ebedfa9f55b1da6ad7121ef0fae6d79f7756c9d19f192757c2e",
+      "cost": {
+        "wall": 3.276993,
+        "user": 1.983228,
+        "system": 1.272336,
+        "cpu": 3.255564,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.3.0",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "371a4ca2308009a2f757f5d0a36df773ecc2707d5072aa9e03ce3f17950489c2",
+      "cost": {
+        "wall": 2.847016,
+        "user": 2.339929,
+        "system": 0.498853,
+        "cpu": 2.838782,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.3.1",
+      "size": 571673,
+      "packet": 13129,
+      "digits": 105,
+      "reader": 998,
+      "hash": "798f84c7e4eaf0acb1ec8af1be946749b1f266509bdce92a177f8a5b8e9800b7",
+      "cost": {
+        "wall": 2.959486,
+        "user": 2.496194,
+        "system": 0.416772,
+        "cpu": 2.912966,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.4.2",
+      "size": 571667,
+      "packet": 13123,
+      "digits": 105,
+      "reader": 998,
+      "hash": "169061b4fd163d6e92f0c7828e8a4de7ce49e3d1e9e95ce5b2e5165f9908b079",
+      "cost": {
+        "wall": 3.113482,
+        "user": 2.53805,
+        "system": 0.571301,
+        "cpu": 3.109351,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.5.0",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "c774d35ba72e599dfcdbea688ea101fe6276a87b7997cdadc2464f02a8db9265",
+      "cost": {
+        "wall": 2.598557,
+        "user": 1.375691,
+        "system": 1.223381,
+        "cpu": 2.599072,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.5.2",
+      "size": 571664,
+      "packet": 13120,
+      "digits": 105,
+      "reader": 998,
+      "hash": "0cec364e1cabe34b23653c03c88676c3f4f31f4ee3bcdca4be81dc64326df8aa",
+      "cost": {
+        "wall": 1.383758,
+        "user": 1.0005,
+        "system": 0.380814,
+        "cpu": 1.381314,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.6.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "9dbca260ef21b9f49e9f0c7f5069dc1288dfa9e346eccd6d8846596815f5294f",
+      "cost": {
+        "wall": 2.608776,
+        "user": 1.899632,
+        "system": 0.68907,
+        "cpu": 2.588702,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.6.3",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "3ffca50af25f822ddbde869ea517d1854a99824b80c42ffff5288cba46326ac6",
+      "cost": {
+        "wall": 2.755652,
+        "user": 1.800063,
+        "system": 0.867295,
+        "cpu": 2.667358,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.7.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "26461231c1a82be7d6f8841dda8ff5a2c2bba0ff5455d1afeb07cfa207de20a1",
+      "cost": {
+        "wall": 2.85498,
+        "user": 1.79282,
+        "system": 0.997264,
+        "cpu": 2.790084,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.7.3",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "47dfd2f357be656a513943bf79fccdee1731b180fcdc599f9c46e06d92b4d793",
+      "cost": {
+        "wall": 4.283925,
+        "user": 2.878408,
+        "system": 1.370213,
+        "cpu": 4.248621,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.8.4",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "d272dcbd606c0d9a80a8cb5d2d38abe8545a36d602890a614b354b2d6196d527",
+      "cost": {
+        "wall": 2.608213,
+        "user": 1.995676,
+        "system": 0.586092,
+        "cpu": 2.581768,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.9.0",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "05bea90a3bdbb3e3ce1e885df715dc9366010b1538b5b8d7ac5db5b979824f88",
+      "cost": {
+        "wall": 1.953155,
+        "user": 1.491924,
+        "system": 0.448416,
+        "cpu": 1.94034,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.9.4",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "0b39929e407c860ce25832756d0bc55d97b04b50bf4fd889ce2dbbe0e94bfdc4",
+      "cost": {
+        "wall": 2.916101,
+        "user": 2.238076,
+        "system": 0.645859,
+        "cpu": 2.883935,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.10.0",
+      "size": 571665,
+      "packet": 13120,
+      "digits": 106,
+      "reader": 998,
+      "hash": "d6df58c9492713edfaf12afd1a722e84bbe974d99496e4510d417ae6c856eb48",
+      "cost": {
+        "wall": 2.834543,
+        "user": 1.492653,
+        "system": 1.254964,
+        "cpu": 2.747617,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.10.5",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "df756500814bfc014a9ecf1c7fc352f4e62783b169600480880dc23add6b82fa",
+      "cost": {
+        "wall": 2.379471,
+        "user": 1.866397,
+        "system": 0.455884,
+        "cpu": 2.322281,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.11.0",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "02b159868a29691aecccd2c625f14dbc86fa0abf4a4d73029a8a6d1481e74d2e",
+      "cost": {
+        "wall": 3.274923,
+        "user": 2.150381,
+        "system": 1.100854,
+        "cpu": 3.251235,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.11.5",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "4dfab1de4d21dc24e61c4c376e6648d55ee7794cba965dd3fe582e6d69eb6ec2",
+      "cost": {
+        "wall": 2.318693,
+        "user": 1.769416,
+        "system": 0.515887,
+        "cpu": 2.285303,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.12.0",
+      "size": 571671,
+      "packet": 13126,
+      "digits": 106,
+      "reader": 998,
+      "hash": "47406e57089063efa0faa870b7d5355b5cc05a10cf2d6520a2217928be516abf",
+      "cost": {
+        "wall": 1.450916,
+        "user": 1.135555,
+        "system": 0.305528,
+        "cpu": 1.441083,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.12.6",
+      "size": 571674,
+      "packet": 13129,
+      "digits": 106,
+      "reader": 998,
+      "hash": "5b8f3b45888d07b59938149bdb45ef72fe6af1f604f65831afd2547860803a19",
+      "cost": {
+        "wall": 1.625374,
+        "user": 1.331584,
+        "system": 0.243217,
+        "cpu": 1.574801,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.13.0",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "afd2dbd4d4cd85d6714b702e89507dbb9f4dcb0540c9970acfd27bffea81c027",
+      "cost": {
+        "wall": 1.273295,
+        "user": 1.002688,
+        "system": 0.269619,
+        "cpu": 1.272307,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.13.6",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "1ca1781456317834146083b3b8039081a1dafd79f936da43f8d75f23203425e3",
+      "cost": {
+        "wall": 1.614583,
+        "user": 1.121095,
+        "system": 0.488507,
+        "cpu": 1.609602,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.14.0",
+      "size": 571664,
+      "packet": 13119,
+      "digits": 106,
+      "reader": 998,
+      "hash": "256783f8430576b655258a16a2030a090fb94ce5d3d82b30ba4dc658d948252d",
+      "cost": {
+        "wall": 1.282573,
+        "user": 0.760271,
+        "system": 0.477172,
+        "cpu": 1.237443,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.14.7",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "1c77a7a076389958ee553190db1fe8c1edce548f96f61c43d6be7493baf3578b",
+      "cost": {
+        "wall": 2.133329,
+        "user": 1.700072,
+        "system": 0.42432,
+        "cpu": 2.124392,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.15.0",
+      "size": 571663,
+      "packet": 13118,
+      "digits": 106,
+      "reader": 998,
+      "hash": "bff4d17d324fd7e60b892fc700faa62cd4172575a3a95f25bafd5c882903dd74",
+      "cost": {
+        "wall": 1.209319,
+        "user": 0.926088,
+        "system": 0.270385,
+        "cpu": 1.196473,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.15.7",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "ebcb4484c622fcf964e693d4806c8e3fd6967049dff1c6bf40948353c3b84c75",
+      "cost": {
+        "wall": 2.091684,
+        "user": 1.467043,
+        "system": 0.659464,
+        "cpu": 2.126507,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.16.0",
+      "size": 571666,
+      "packet": 13120,
+      "digits": 107,
+      "reader": 998,
+      "hash": "c79f52c182e5580bea6ea462dcae68521b24544aeab76739cd32ecaa5d9696b8",
+      "cost": {
+        "wall": 1.839092,
+        "user": 1.424918,
+        "system": 0.353646,
+        "cpu": 1.778564,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.16.8",
+      "size": 571665,
+      "packet": 13119,
+      "digits": 107,
+      "reader": 998,
+      "hash": "8bb170520a1060d0ceb4963fa129922f9fe0e39ed7693483d9726063ec9a6aac",
+      "cost": {
+        "wall": 2.208072,
+        "user": 1.811794,
+        "system": 0.386915,
+        "cpu": 2.198709,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.15.1.0",
+      "size": 571671,
+      "packet": 13127,
+      "digits": 105,
+      "reader": 998,
+      "hash": "6e2c00b5221bb6296f583bce98f3e3b211ae24c4cdb74395f982af626d39c61e",
+      "cost": {
+        "wall": 3.161433,
+        "user": 2.720919,
+        "system": 0.370604,
+        "cpu": 3.091523,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.2.0",
+      "size": 571667,
+      "packet": 13123,
+      "digits": 105,
+      "reader": 998,
+      "hash": "408ca2c8a08e8930651bee5e62f84535195eda711929cd0396a93631d1607533",
+      "cost": {
+        "wall": 3.684457,
+        "user": 2.809161,
+        "system": 0.857508,
+        "cpu": 3.666669,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.2.1",
+      "size": 571673,
+      "packet": 13129,
+      "digits": 105,
+      "reader": 998,
+      "hash": "87d7ab7b425016c2aa940ca5f2b5727b7385b9bae0f2c9bf9e13ae6368a0f6e9",
+      "cost": {
+        "wall": 1.638331,
+        "user": 1.207532,
+        "system": 0.400265,
+        "cpu": 1.607797,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.3.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "c39e215f295bc0024643a80079df81e8fd1d87edb59368f28f95269985c518b6",
+      "cost": {
+        "wall": 5.565877,
+        "user": 3.870831,
+        "system": 0.906647,
+        "cpu": 4.777478,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.3.1",
+      "size": 571673,
+      "packet": 13129,
+      "digits": 105,
+      "reader": 998,
+      "hash": "42595982156b5c7ca6086fba3dd95228d54ab3e1af9dd90fa8b33458444f8393",
+      "cost": {
+        "wall": 1.538035,
+        "user": 1.180077,
+        "system": 0.348167,
+        "cpu": 1.528244,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.4.2",
+      "size": 571667,
+      "packet": 13123,
+      "digits": 105,
+      "reader": 998,
+      "hash": "31d74b389473a69c27d73afc17bb108011ea6ed548675c57fb4b2319e1ec87fe",
+      "cost": {
+        "wall": 7.465931,
+        "user": 5.364998,
+        "system": 1.735689,
+        "cpu": 7.100687,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.5.0",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "6b33127a1a29f3ff9bf0d60090d9cf31980a24e75f27f9777721be86e9888155",
+      "cost": {
+        "wall": 3.860626,
+        "user": 2.991681,
+        "system": 0.828185,
+        "cpu": 3.819866,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.5.2",
+      "size": 571665,
+      "packet": 13121,
+      "digits": 105,
+      "reader": 998,
+      "hash": "fce622b06dd826c6103a43145ab21947011c258dc4cfc32008d8da409980a8b9",
+      "cost": {
+        "wall": 1.389579,
+        "user": 0.990412,
+        "system": 0.397765,
+        "cpu": 1.388177,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.6.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "4aea5020cc901661fddaea2eed1c1dbbac98809a2b11e50fc0b93459621c327b",
+      "cost": {
+        "wall": 3.506896,
+        "user": 2.769421,
+        "system": 0.70252,
+        "cpu": 3.471941,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.6.3",
+      "size": 571671,
+      "packet": 13127,
+      "digits": 105,
+      "reader": 998,
+      "hash": "cbfe70ff778f1cc871ed4ee128598c6103ec2625d121e29b6572359dbf76be94",
+      "cost": {
+        "wall": 2.391492,
+        "user": 1.581869,
+        "system": 0.803462,
+        "cpu": 2.385331,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.7.0",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "3942af466b5a1106f01b29b13edcdbb88f152d17bcc2c7af073102e4f64363cc",
+      "cost": {
+        "wall": 1.909508,
+        "user": 1.328904,
+        "system": 0.558189,
+        "cpu": 1.887093,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.7.3",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "1950e234d93389d85401397aea4a20f228b1833563e0c5700518f388d434fe00",
+      "cost": {
+        "wall": 2.370719,
+        "user": 1.164257,
+        "system": 1.187092,
+        "cpu": 2.351349,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.8.4",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "70d47b8d8f19f53f107b248bdeabc6fc9d45c6fede615e14261b58e7bd1eef2f",
+      "cost": {
+        "wall": 3.02345,
+        "user": 2.288567,
+        "system": 0.679019,
+        "cpu": 2.967586,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.9.0",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "961163196ff0d772733092adf18b025383b82a4bf12a37dd883981d8e4d14d12",
+      "cost": {
+        "wall": 2.443941,
+        "user": 2.057565,
+        "system": 0.379622,
+        "cpu": 2.437187,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.9.4",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "b7bb4038a4ee36734d982c652db2dffff20a97b0163c86dce3667bdd1dc18b2c",
+      "cost": {
+        "wall": 1.27478,
+        "user": 0.887885,
+        "system": 0.387409,
+        "cpu": 1.275294,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.10.0",
+      "size": 571666,
+      "packet": 13121,
+      "digits": 106,
+      "reader": 998,
+      "hash": "219213976c33da201ad14f24739867c87952960162de3b2d951f711b65877081",
+      "cost": {
+        "wall": 2.975525,
+        "user": 2.463077,
+        "system": 0.483405,
+        "cpu": 2.946482,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.10.5",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "ce6c3382458254ba712631299e110e1a89a2325270101ace4390020ee9b63aea",
+      "cost": {
+        "wall": 1.033832,
+        "user": 0.700636,
+        "system": 0.338875,
+        "cpu": 1.039511,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.11.0",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "a0ace59ca8231444365a8098ce24ca55afe07f39a75de7e047411ea4bd9af47e",
+      "cost": {
+        "wall": 1.181315,
+        "user": 0.945118,
+        "system": 0.229984,
+        "cpu": 1.175102,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.11.5",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "2b548f7b0e37fb211e44e7af7ceedb888f99cf4ba9758f72656dcc106f59351a",
+      "cost": {
+        "wall": 1.514393,
+        "user": 1.136512,
+        "system": 0.37152,
+        "cpu": 1.508032,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.12.0",
+      "size": 571672,
+      "packet": 13127,
+      "digits": 106,
+      "reader": 998,
+      "hash": "c3ffa86cfee93cdd5648b9b8002b81a6f11b1277e7844347d8f0ff54e753a4a1",
+      "cost": {
+        "wall": 1.698958,
+        "user": 1.253716,
+        "system": 0.438639,
+        "cpu": 1.692355,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.12.6",
+      "size": 571674,
+      "packet": 13129,
+      "digits": 106,
+      "reader": 998,
+      "hash": "c4289d3898a272ee1bdf35999092f22761b9bad3fbc815dcda4524ee3d0c3156",
+      "cost": {
+        "wall": 2.560823,
+        "user": 2.053109,
+        "system": 0.484917,
+        "cpu": 2.538026,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.13.0",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "36d09b8fa442f1a9a23d7f9d09d42ce1202958abbc1893b0662b652373051c44",
+      "cost": {
+        "wall": 2.875343,
+        "user": 2.131485,
+        "system": 0.702221,
+        "cpu": 2.833706,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.13.6",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "a8a4184b6205154ba9556b2b7c9dcfaa93cec81c1664949dde51c22d33a5a93d",
+      "cost": {
+        "wall": 1.903439,
+        "user": 1.279485,
+        "system": 0.59647,
+        "cpu": 1.875955,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.14.0",
+      "size": 571665,
+      "packet": 13120,
+      "digits": 106,
+      "reader": 998,
+      "hash": "856218b6317a24bf809ec578802513fdf8749e446459480b0ad8013e6acd7f7c",
+      "cost": {
+        "wall": 2.033882,
+        "user": 1.514656,
+        "system": 0.487582,
+        "cpu": 2.002238,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.14.7",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "f8a936c720889710416f8b4f5a20919d959c88255db5d717fd2f6794c989b6b2",
+      "cost": {
+        "wall": 1.523873,
+        "user": 1.18427,
+        "system": 0.338901,
+        "cpu": 1.523171,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.15.0",
+      "size": 571663,
+      "packet": 13118,
+      "digits": 106,
+      "reader": 998,
+      "hash": "fa3414f035311b90f062df3b4fd8d92c17b82d08cfad2a231a802ae3bb1f4a21",
+      "cost": {
+        "wall": 1.923679,
+        "user": 1.479493,
+        "system": 0.407494,
+        "cpu": 1.886987,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.15.7",
+      "size": 571667,
+      "packet": 13122,
+      "digits": 106,
+      "reader": 998,
+      "hash": "1931522278e9ab38a3260108dc63da56725e6687e180d66a6448076682c0a293",
+      "cost": {
+        "wall": 1.777367,
+        "user": 1.12223,
+        "system": 0.625609,
+        "cpu": 1.747839,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.16.0",
+      "size": 571666,
+      "packet": 13120,
+      "digits": 107,
+      "reader": 998,
+      "hash": "94f727500df2c4742bb8f16bde53c224c1a9de8c62e2c6a27a857c8594e16fbf",
+      "cost": {
+        "wall": 1.012278,
+        "user": 0.771778,
+        "system": 0.238615,
+        "cpu": 1.010393,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.16.8",
+      "size": 571666,
+      "packet": 13120,
+      "digits": 107,
+      "reader": 998,
+      "hash": "803331f2b1e53c158baeb8decfdd1122f89a6e6cbfa934e1c166499cfceb6cde",
+      "cost": {
+        "wall": 1.870852,
+        "user": 1.305717,
+        "system": 0.519933,
+        "cpu": 1.82565,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "spacing.19.1.0",
+      "size": 571671,
+      "packet": 13127,
+      "digits": 105,
+      "reader": 998,
+      "hash": "51666dd7e6f23b0ab591efcd1f23ce5ed2a457b2d9309d1727e542c769e341e2",
+      "cost": {
+        "wall": 3.354095,
+        "user": 2.577645,
+        "system": 0.70321,
+        "cpu": 3.280855,
+        "max_process_KiB": 34048
+      }
+    }
+  ],
+  "total": {
+    "wall": 265.359278,
+    "user": 196.818791,
+    "system": 63.902904,
+    "cpu": 260.721695,
+    "max_process_KiB": 34048
+  }
+}
