@@ -11,7 +11,7 @@ from discover import HERE, calgary, clock, digest, elapsed, encode, flags
 FORECAST='27c5abe94d560253e68dff5ee5fb05c9417c68e643a57085fc272de797ff4da1'
 
 
-def compare(folder, forecast, key):
+def compare(folder, forecast, key, *, definitions=None):
     start=clock()
     data=calgary(folder)
     if digest(forecast.read_bytes())!=FORECAST:
@@ -19,7 +19,7 @@ def compare(folder, forecast, key):
     events=np.memmap(forecast,dtype='<u4',mode='r')
     with tempfile.TemporaryDirectory() as tmp:
         work=Path(tmp)
-        defs=flags(key) if key else ['-DRATE=13']
+        defs=definitions if definitions is not None else flags(key) if key else ['-DRATE=13']
         packet=encode(work,data,defs+['-DTRACE'])
         scores=np.fromfile(work/'trace',dtype='<u2')
     if len(scores)!=8*len(data):
