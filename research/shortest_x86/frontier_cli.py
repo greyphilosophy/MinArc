@@ -53,6 +53,9 @@ def main():
     recurrence=subs.add_parser('recurrence',help='synthesize periodic residual filters and mixer routes')
     recurrence.add_argument('mode',choices=('audit','bench'))
     recurrence.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    group=subs.add_parser('neural-groups',help='bound and group the cross4096 neural stream')
+    group.add_argument('mode',choices=('audit','bench','screen','native'))
+    group.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
     vocab.add_argument('mode',choices=('audit','bench','build','native'))
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -211,6 +214,20 @@ def main():
             print(json.dumps(runner.run(*(p.resolve() for p in args.paths))))
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
+        return
+    if args.command=='neural-groups':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.neural_groups import audit, search
+        if args.mode=='audit' and not args.paths:
+            result=audit.verify()
+        elif args.mode in ('bench','screen') and len(args.paths)==2:
+            result=search.run(*(p.resolve() for p in args.paths),audit=args.mode=='bench')
+        elif args.mode=='native' and len(args.paths)==2:
+            result=audit.native(*(p.resolve() for p in args.paths))
+        else:
+            group.error('audit takes no paths, bench/screen need NEW_DIR CROSS4096, native needs BENCH_DIR CALGARY')
+        print(json.dumps(result))
         return
     if args.command in ('suffix','followers','vocabulary','sil'):
         import sys
