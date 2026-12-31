@@ -3,7 +3,9 @@
 import json
 import subprocess
 from pathlib import Path
+
 import numpy as np
+
 from .recurrence.search import BASE, build, model, r
 
 MENU = (
@@ -161,12 +163,12 @@ int main(){for(unsigned i=0;i<32768;i++){unsigned x=adjust(i);fwrite(&x,4,1,stdo
     image.chmod(0o700)
     import resource
 
-    result = dict(
-        winner=winner,
-        cost=r.elapsed(t),
-        parent_peak_kib=resource.getrusage(0).ru_maxrss,
-        child_peak_kib=resource.getrusage(-1).ru_maxrss,
-    )
+    result = {
+        "winner": winner,
+        "cost": r.elapsed(t),
+        "parent_peak_kib": resource.getrusage(0).ru_maxrss,
+        "child_peak_kib": resource.getrusage(-1).ru_maxrss,
+    }
     (w / "screen.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
 
@@ -256,23 +258,23 @@ def certify(cache, folder, menu=MENU):
     for plan in menu[1:]:
         ds, codes, loss = fit(counts, plan)
         bounds.append(
-            dict(
-                plan=plan,
-                full_bits=loss,
-                prefix_bits=fit(histogram(trace[:524288]), plan)[2],
-                codes=codes,
-                adjustments=ds.tolist(),
-                ceiling_bits=gain_ceiling(coded, ds),
-                table_bytes=len(codes),
-            )
+            {
+                "plan": plan,
+                "full_bits": loss,
+                "prefix_bits": fit(histogram(trace[:524288]), plan)[2],
+                "codes": codes,
+                "adjustments": ds.tolist(),
+                "ceiling_bits": gain_ceiling(coded, ds),
+                "table_bytes": len(codes),
+            }
         )
-    report = dict(
-        forecast=BASE["forecast"],
-        coded=int(coded.sum()),
-        bounds=bounds,
-        relaxation=relaxed_bound(coded),
-        cost=r.elapsed(start),
-    )
+    report = {
+        "forecast": BASE["forecast"],
+        "coded": int(coded.sum()),
+        "bounds": bounds,
+        "relaxation": relaxed_bound(coded),
+        "cost": r.elapsed(start),
+    }
     (folder / "bounds.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
 
@@ -309,10 +311,10 @@ def relaxed_bound(hist):
                 hi -= (-2 * n * scale) // den
         slack += max(0, (-63 - a) * lo, (63 - a) * hi)
     cap = gain_ceiling(hist, anchors)
-    return dict(
-        anchors=anchors,
-        anchor_bits=cap,
-        slack_scaled=slack,
-        scale=scale,
-        ceiling_bits=cap + (3 * slack + 2 * scale - 1) // (2 * scale),
-    )
+    return {
+        "anchors": anchors,
+        "anchor_bits": cap,
+        "slack_scaled": slack,
+        "scale": scale,
+        "ceiling_bits": cap + (3 * slack + 2 * scale - 1) // (2 * scale),
+    }

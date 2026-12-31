@@ -1,13 +1,15 @@
 import unittest
+
 import numpy as np
-from .double_base import MENU, FREE, fit, terms, gain_ceiling, relaxed_bound
+
+from .double_base import FREE, MENU, fit, gain_ceiling, relaxed_bound, terms
 from .recurrence.search import choose
 
 
 class TestDouble(unittest.TestCase):
     def test_selection(self):
         for price, index in [(9, 1), (10, 0), (11, 0)]:
-            self.assertEqual(choose([dict(total=10), dict(total=price)]), index)
+            self.assertEqual(choose([{"total": 10}, {"total": price}]), index)
 
     def test_exact_exponents(self):
         for base in (2, 3, 5):

@@ -94,3 +94,24 @@ verify the inner handoff and relink both layouts. Only the winning
 standalone image is designated for native replay. See vocabulary/native.json
 and recurrence/evidence/native.json for prior exact replays of both
 unchanged controls.
+
+## Costs
+
+GNU C++ 14.2.0 on Linux x86-64. Two concurrent searches, each with
+serial recoding and linking. Costs in double_evidence/*_run.json include
+the certificate, setup, screen, compilation, recodes, handoffs, both layouts
+and fallback selection. The price and bound timings are nested in those
+totals. Shell timings below include interpreter startup.
+
+| Batch | CPU seconds | Wall seconds | Parent / max child RSS KiB |
+|---|---:|---:|---:|
+| Priced | 131.738 | 298.249 | 187128 / 187128 |
+| Free during fitting | 93.054 | 209.525 | 187092 / 187092 |
+
+Both runs reproduce all first-pass executable hashes. First-pass price
+receipts accounted for another 133.822 and 84.320 CPU seconds before
+summary serialization failed on NumPy integers. The code converts them
+to ordinary integers and includes a regression test. No aggregate wall
+time is inferred from overlapping runs. Historical teacher training,
+cache creation, development, exploratory diagnostics, tests and CI are
+outside these benchmark timings. Forecast hashes bind the cached inputs.

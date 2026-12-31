@@ -597,9 +597,9 @@
     "ceiling_bits": 24
   },
   "cost": {
-    "wall": 20.53171653699974,
-    "parent": 5.58765929,
-    "child_user": 1.227824,
-    "child_system": 0.51538
+    "wall": 14.015685422000388,
+    "parent": 4.9308261259999995,
+    "child_user": 1.038942,
+    "child_system": 0.392298
   }
 }

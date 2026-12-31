@@ -16,6 +16,36 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def decode(point):
+    base, policy, depth = point["plan"]
+    values = point["codes"]
+    check(all(type(x) is int and 0 <= x <= 255 for x in values))
+    for _ in range(depth):
+        from itertools import accumulate
+
+        values = [x % 256 for x in accumulate(values)]
+    result = []
+    cursor = 0
+    while cursor < len(values):
+        first = values[cursor]
+        count = 1 + (first >> 7)
+        check(count == 1 or policy > 1)
+        check(cursor + count <= len(values))
+        magnitude = 0
+        for i in range(count):
+            code = values[cursor + i]
+            if code == 0:
+                check(count == 1)
+                continue
+            check(i == 0 or code < 64)
+            a, b = (code & 15) - 1, (code >> 4) & 3
+            check(0 <= a < 6 and (base != 2 or b == 0))
+            magnitude += 2**a * base**b
+        result.append(-magnitude if first & 64 else magnitude)
+        cursor += count
+    return result
+
+
 def audit():
     base = read(HERE / "suffix/rebuild.json")["winner"]
     fallback = read(HERE / "vocabulary/cross4096.json")["rows"][0]
@@ -25,6 +55,9 @@ def audit():
         ("free", [330, 530, 331, 332]),
     ]:
         prices = read(ROOT / (name + ".json"))["rows"]
+        run = read(ROOT / (name + "_run.json"))
+        check(run["winner"] == fallback)
+        check(run["cost"]["wall"] > 0 and run["parent_peak_kib"] > 0)
         bounds = read(ROOT / (name + "_bounds.json"))
         check(bounds["forecast"] == base["forecast"] and bounds["coded"] == 18014432)
         check(len(prices) == 2 * (len(plans) + 1))
@@ -44,6 +77,7 @@ def audit():
                 check(point["plan"] == key and point["ceiling_bits"] <= 24)
                 check(len(point["adjustments"]) == 32 and point["adjustments"][0] == 0)
                 check(max(map(abs, point["adjustments"])) <= 63)
+                check(decode(point) == point["adjustments"])
                 check(len(point["codes"]) == point["table_bytes"])
             a, b = prices[2 * i : 2 * i + 2]
             check(a["main"] == b["main"] and a["columns"] and not b["columns"])
@@ -53,7 +87,9 @@ def audit():
                 check(row["total"] == 61369 + row["packed"] + row["main"])
                 if i or name == "priced":
                     pairs.append((row["main"], row["packed"]))
-    check(fallback["sha"] == read(HERE / "vocabulary/native.json")["sha"])
+    native = read(HERE / "vocabulary/native.json")
+    check(native["exact"] and native["status"] == 0 and native["size"] == 3141622)
+    check(fallback["sha"] == native["sha"])
     check(fallback["total"] == 61369 + fallback["main"] + fallback["packed"])
     pairs.append((fallback["main"], fallback["packed"]))
     return pairs
