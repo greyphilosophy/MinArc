@@ -210,9 +210,13 @@ theorem {name}Witness : Produces {f} {list(code)} {list(data)} ∧
 """
 
 
-def source(proofs):
+def source(proofs, *, embedded=False):
     root = Path(__file__).with_name("obligation_search")
-    return ("import Std.Tactic.BVDecide\n"+(root/"Model.lean").read_text()+"\n"+
-            (root/"ALU.lean").read_text().replace("import Model\n","")+
-            (root/"Semantic.lean").read_text().split("import Std.Tactic.BVDecide",1)[1]+
-            "\nnamespace WideALU\n"+proofs+"\nend WideALU\n")
+    # Recursive.lean already imports Std when embedding the ALU model.
+    header = "" if embedded else "import Std.Tactic.BVDecide\n"
+    body = []
+    for name in ("Model", "ALU", "Semantic"):
+        for line in (root/(name+".lean")).read_text().splitlines():
+            if not line.startswith("import "):
+                body.append(line)
+    return header+"\n".join(body)+"\nnamespace WideALU\n"+proofs+"\nend WideALU\n"

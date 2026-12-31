@@ -19,7 +19,7 @@ def discover(inner, incumbent):
     report = dict(status='excluded' if lower >= incumbent else 'open',
                   evidence=event, charged_tail=tail, lower=lower,
                   prefix_bytes=n, priced_members=0, inner=s.INNER)
-    source = alu.source('').removeprefix('import Std.Tactic.BVDecide\n')
+    source = alu.source('', embedded=True)
     source += f'''
 namespace WideALU
 theorem prefixBound (xs code : List UInt8) (fuel extra : Nat)

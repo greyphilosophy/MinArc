@@ -50,6 +50,10 @@ class MassTests(unittest.TestCase):
             lower = m.s.TAIL-4+7
             code, report = alternative.discover(inner, lower)
             self.assertIn('theorem prefixCut', code)
+            self.assertNotIn('\nimport ', '\n'+code)
+            import shutil
+            if shutil.which('lean'):
+                m.s.lean(m.s.proof_text()+code)
             self.assertEqual(report['status'], 'excluded')
             self.assertEqual(report['priced_members'], 0)
             _, report = alternative.discover(inner, lower+1)
