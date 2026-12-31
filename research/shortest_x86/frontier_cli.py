@@ -44,6 +44,9 @@ def main():
     experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
     for arg in ('directory', 'corpus', 'control', 'cache'):
         experts.add_argument(arg, type=Path, nargs='?')
+    tempering=subs.add_parser('tempering',help='audit or reproduce the Calgary annealing search')
+    tempering.add_argument('mode',choices=('audit','bench','native','build'))
+    tempering.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     factor=subs.add_parser('factor99',help='price shared calculations on the PR 99 reader')
     factor.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     plan_share=subs.add_parser('sharing',help='saturate Plan 26 sharing rewrites')
@@ -140,6 +143,20 @@ def main():
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
+    if args.command=='tempering':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.tempering import audit, bench, replay
+        paths=[p.resolve() for p in args.paths]
+        if args.mode=='audit' and not paths:
+            print(json.dumps(audit.verify()))
+        elif args.mode=='bench' and len(paths)==4:
+            print(json.dumps(bench.run(*paths)))
+        elif args.mode in ('build','native') and len(paths)==3:
+            replay.rebuild(*paths, execute=args.mode=='native')
+        else:
+            tempering.error('audit takes no paths, build/native need NEW_DIRECTORY SEED CALGARY, bench also needs CACHE')
+        return
     if args.command == 'causal-experts':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
