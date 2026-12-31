@@ -4,7 +4,7 @@ namespace image {
 // Sort every possible byte by its palette entry. Duplicate colours keep
 // distinct ranks, as do indices outside a short palette. The original
 // table and its reserved bytes remain in the side stream.
-inline void indexed(Bytes &file,Bytes &stream,bool dec,U off,U width,U height,U stride){
+inline void indexed(Bytes &file,Bytes &stream,bool dec,U off,U width,U height,U stride,bool nearest){
     U table=14+le(file,14);
     U order[256],rank[256],key[256];
     for(U i=0;i<256;i++){
@@ -20,6 +20,25 @@ inline void indexed(Bytes &file,Bytes &stream,bool dec,U off,U width,U height,U 
             --j;
         }
         order[j]=i;
+    }
+    if(nearest){
+        // Permute the IDs, never the stored palette. Start with the
+        // brightness order so equal distances have a deterministic tie.
+        require(table+1024<=off);
+        auto distance=[&](U i,U j){
+            int d=0;
+            for(U c=0;c<3;c++){
+                int delta=file[table+4*i+c]-file[table+4*j+c];
+                d+=delta*delta;
+            }
+            return d;
+        };
+        for(U i=1;i<256;i++){
+            U best=i;
+            for(U j=i+1;j<256;j++)
+                if(distance(order[j],order[i-1])<distance(order[best],order[i-1]))best=j;
+            swap(order[i],order[best]);
+        }
     }
     for(U i=0;i<256;i++)rank[order[i]]=i;
     Model model(dec,stream,false,8);
@@ -49,10 +68,10 @@ inline void indexed(Bytes &file,Bytes &stream,bool dec,U off,U width,U height,U 
 inline void screen(Bytes &file,Bytes &stream,bool dec,U mode,U off,U width,
                    U height,U stride,U channels){
     if(channels==1){
-        require(mode==screenMode);
-        return indexed(file,stream,dec,off,width,height,stride);
+        require(mode==screenMode || mode==paletteMode);
+        return indexed(file,stream,dec,off,width,height,stride,mode==paletteMode);
     }
-    require(channels==3 || channels==4);
+    require(mode!=paletteMode && (channels==3 || channels==4));
     bool reverse=mode==screenMode+1;
     // Start with small positive weights for sparse contexts. In reverse
     // order decay counts sooner and halve each weight update.

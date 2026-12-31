@@ -17,9 +17,11 @@ struct Progressive : Scan {
         int plane[64];
     } grid[3];
     U cols=0,rows=0,first=0,last=0,hi=0,lo=0,eob=0,scans=0,prior=0;
-    U component=0;
+    bool aligned() const {return channels==3 && maxH==1 && maxV==1;}
+    U component=0,slot=0;
     Tile *cur=nullptr,*west=nullptr,*north=nullptr;
     void setup(){
+        if(mode!=progressiveMode)require(aligned());
         cols=(width+8*maxH-1)/(8*maxH);
         rows=(height+8*maxV-1)/(8*maxV);
         U total=0;
@@ -46,6 +48,20 @@ struct Progressive : Scan {
         Model::Key ids={0,g,band*8+g,k*8+g,prior*8+g,
             activity+8*band+64*g,cur->nonzero+64*g,
             mag*8+g,signs+32*band+256*g,sig+8*k+512*g};
+        if(mode!=progressiveMode && component){
+            // A not-yet-visited band contributes zeros. Use the same
+            // block index only on grids with identical sampling.
+            const Tile &ref=grid[mode==lumaMode?0:3-component].data[slot];
+            int cross=ref.q[k];
+            U level=magnitude(ref.nonzero),prev=2*U(magnitude(cross))+(cross<0);
+            ids[4]=level+8*band+64*g;
+            ids[7]=prev+64*k+4096*g;
+            if(mode==sharedGridMode){
+                const Tile &lum=grid[0].data[slot];
+                ids[5]=magnitude(lum.nonzero)+8*level+64*g;
+                ids[8]=prev+64*U(magnitude(lum.q[k]))+2048*g;
+            }
+        }
         for(auto &id:ids)id=hash32(id*0x9e3779b9u+prefix);
         return accept(model.mix(next(),family*64+g*8+band,ids,10,true));
     }
@@ -107,7 +123,8 @@ struct Progressive : Scan {
         component=c;
         auto &g=grid[c];
         require(x<g.stride && y<rows*comp[c].v);
-        cur=&g.data[y*g.stride+x];
+        slot=y*g.stride+x;
+        cur=&g.data[slot];
         north=y?cur-g.stride:&blank;
         west=x?cur-1:&blank;
         if(first)acBand();

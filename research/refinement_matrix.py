@@ -7,7 +7,7 @@ import tempfile
 from PIL import Image
 
 
-def matrix():
+def matrix(progressive=True):
     root=Path(__file__).resolve().parents[1]/'core'
     count=0
     with tempfile.TemporaryDirectory() as td:
@@ -19,13 +19,21 @@ def matrix():
                 buf=rng.randbytes(w*h*len(mode))
                 for restarts in (0,7):
                     with BytesIO() as io:
-                        Image.frombytes(mode,(w,h),buf).save(io,'JPEG',progressive=True,quality=83,
+                        Image.frombytes(mode,(w,h),buf).save(io,'JPEG',progressive=progressive,quality=83,
                             subsampling=sampling,restart_marker_blocks=restarts,comment=b'keep bytes')
                         raw=io.getvalue()
-                    assert b'\xff\xc2' in raw and (not restarts or b'\xff\xdd' in raw)
+                    marker=b'\xff\xc2' if progressive else b'\xff\xc0'
+                    assert marker in raw and (not restarts or b'\xff\xdd' in raw)
                     src.write_bytes(raw)
                     output=subprocess.run([root/'joint','i',src],input=b'',capture_output=True,check=True)
-                    assert b'image 28 ' in output.stderr, (mode,w,h,restarts,output.stderr)
+                    expected=[28] if progressive else [25,26,27]
+                    if sampling==0 and progressive:
+                        expected.extend([34,35])
+                    if sampling>=0 and not progressive:
+                        expected.extend([31,32,33])
+                    prices=[int(line.split()[1]) for line in output.stderr.splitlines()
+                            if line.startswith(b'image ')]
+                    assert prices==expected, (mode,w,h,restarts,output.stderr)
                     # The encoder checks the inverse even when a short noisy
                     # input expands and only its ordinary packet is eligible.
                     if output.stdout:
@@ -38,4 +46,5 @@ def matrix():
 
 
 if __name__=='__main__':
-    matrix()
+    matrix(False)
+    matrix(True)
