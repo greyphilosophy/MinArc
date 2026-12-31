@@ -108,6 +108,9 @@ def main():
     derivative.add_argument('mode',choices=['audit','bench','cached','native'])
     for arg in ('directory','corpus','control','cache'):
         derivative.add_argument(arg,type=Path,nargs='?')
+    joint=subs.add_parser('joint-hidden',help='cross shared projections and positional bases')
+    for arg in ('directory','seed','cache','calgary'):
+        joint.add_argument(arg,type=Path)
     sharing=subs.add_parser('shared-corrections', help='discover grouped second-stage updates')
     sharing.add_argument('mode',choices=['audit','bench','cached','native'])
     for arg in ('directory','corpus','control','cache'):
@@ -138,6 +141,11 @@ def main():
         print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
                          else optimizer.check(),indent=2))
         return
+    if args.command=='joint-hidden':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from shortest_x86.positional.joint import bench as joint_search
+        return joint_search(*(getattr(args,k).resolve() for k in ('directory','seed','cache','calgary')))
     if args.command in ('shared-corrections','derivative-mixer'):
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))

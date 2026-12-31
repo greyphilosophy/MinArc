@@ -43,3 +43,15 @@ updates and finite selection. Ledger.lean certifies the minimum over the
 36 recorded prices. The Python audit checks source hashes and accounting.
 Compilation, measured bytes, floating point and native execution remain
 empirical. Calgary supplied both selection and evaluation data.
+
+## Native status
+
+All three direct runs of the unmodified winning ELF ended with SIGKILL
+and zero output. No standalone reconstruction claim is made. The table
+includes the first attempt above. Peak RSS is in KiB, times in seconds.
+
+| Attempt | User | System | Wall | Peak RSS |
+|---|---:|---:|---:|---:|
+| 1 | 31.568750 | 5.079847 | 54.537696 | 544152 |
+| 2 | 268.700986 | 6.005888 | 276.744767 | 593688 |
+| 3 | 89.165655 | 3.800058 | 93.363858 | 562584 |
