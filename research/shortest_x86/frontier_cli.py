@@ -53,6 +53,9 @@ def main():
     recurrence=subs.add_parser('recurrence',help='synthesize periodic residual filters and mixer routes')
     recurrence.add_argument('mode',choices=('audit','bench'))
     recurrence.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    predictive=subs.add_parser('predictive-partitions',help='learn causal probability corrections on cross4096')
+    predictive.add_argument('mode',choices=('audit','bench','replay','native','native-rule'))
+    predictive.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     group=subs.add_parser('neural-groups',help='bound and group the cross4096 neural stream')
     group.add_argument('mode',choices=('audit','bench','screen','native'))
     group.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -221,6 +224,25 @@ def main():
                                             bench=args.mode=='bench',cache=args.cache)))
         else:
             calibration.error('audit takes no paths, prescreen needs NEW_DIRECTORY INCUMBENT SIGNALS, screen and bench also need CALGARY')
+        return
+    if args.command=='predictive-partitions':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.predictive import audit
+        paths=[p.resolve() for p in args.paths]
+        if args.mode=='audit' and len(paths)<=1:
+            result=audit.verify(*paths)
+        elif args.mode=='bench' and len(paths)==2:
+            from research.shortest_x86.predictive import search
+            result=search.run(*paths)
+        elif args.mode=='replay' and len(paths)==3:
+            from research.shortest_x86.predictive import replay
+            result=replay.run(*paths)
+        elif args.mode in ('native','native-rule') and len(paths)==2:
+            result=audit.native(*paths,rule=args.mode=='native-rule')
+        else:
+            predictive.error('audit [BENCH], bench NEW_DIR CROSS4096, replay NEW_DIR BENCH CALGARY, native/native-rule BENCH CALGARY')
+        print(json.dumps(result))
         return
     if args.command=='neural-groups':
         import sys
