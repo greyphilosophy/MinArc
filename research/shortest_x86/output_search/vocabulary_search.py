@@ -150,17 +150,21 @@ def extend(data, screen, base, previous, out, report, start, memory=None):
     (out/'inherit.json').write_text(json.dumps(report,indent=2)+'\n')
 
 
+def neighbor_header(base, best, offset, size, w, taps):
+    lines = [f'    if (i-{offset}u < {size}u && i >= {offset+2*w+1}u) {{']
+    for slot, d, (_, tree) in zip((8,13,14), (w-1,w+1,2*w), best):
+        lines.append(f'        h[{slot}]=(data[i-{d}]<<8) | (255u & {render(tree,taps)});')
+    lines.append('    }')
+    return base.replace('\n}\n#ifndef ENCODE','\n'+'\n'.join(lines)+'\n}\n#ifndef ENCODE')
+
+
 def diversify(data, screen, base, report, out):
     row, = [r for r in screen if r.get('failed')]
     w, offset, size = row['width'], row['start'], row['size']
     taps = sorted({1,2,w-1,w,w+1,2*w})
     for mode in ('cold', 'warm'):
         best = report['search'][mode]['best']
-        lines = [f'    if (i-{offset}u < {size}u && i >= {offset+2*w+1}u) {{']
-        for slot, d, (_, tree) in zip((8,13,14), (w-1,w+1,2*w), best):
-            lines.append(f'        h[{slot}]=(data[i-{d}]<<8) | (255u & {render(tree,taps)});')
-        lines.append('    }')
-        code = base.replace('\n}\n#ifndef ENCODE','\n'+'\n'.join(lines)+'\n}\n#ifndef ENCODE')
+        code = neighbor_header(base, best, offset, size, w, taps)
         result = price(data, code, mode+'_neighbor', out)
         report['rows'].append(result)
         print(result['plan'], result['bytes'], flush=True)
