@@ -1,0 +1,92 @@
+{
+  "transcript": [
+    {
+      "file": "proofs/SFX.lean",
+      "sha": "6767825d55ce83f6d2edb4ae4c73b18dec7e310be477355cda25ed5df0fd4f44",
+      "log": ""
+    },
+    {
+      "file": "Dequant.lean",
+      "sha": "79e97702d28d28f9915c04266658f9476f9404b18dcc6178afc9ff9229c5963f",
+      "log": "'MinArc.Dequant.SQ.ticket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MinArc.Dequant.Rank.exact' depends on axioms: [propext, Quot.sound]\n'MinArc.Dequant.Walsh.character' does not depend on any axioms\n'MinArc.Dequant.Walsh.gauge' depends on axioms: [propext]\n'MinArc.Dequant.reduce' does not depend on any axioms\n'MinArc.Dequant.canonical' depends on axioms: [propext, Quot.sound]\n'MinArc.Dequant.SQ.unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MinArc.Dequant.actualMinimum' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "file": "Arithmetic.lean",
+      "sha": "75be7c53c5e95cd8460c3b4005a98c5e3c65b923c3892a8dd9a6c2dfe032a2b7",
+      "log": "'MinArc.Dequant.Arithmetic.weightedCut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MinArc.Dequant.Arithmetic.safeWord' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MinArc.Dequant.Arithmetic.safeWide' depends on axioms: [propext, Quot.sound]\n'MinArc.Dequant.Arithmetic.historyBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MinArc.Dequant.Arithmetic.executableMinimum' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "file": "Structures.lean",
+      "sha": "f213ebbf6d44e06adfdaaacc8e92cba322e0eb73c480ef0ebe39b9a53f0b8178",
+      "log": "'MinArc.Structures.Hankel.nearestSound' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.LowRank.rankAtMostOne' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.LowRank.update' depends on axioms: [propext]\n'MinArc.Structures.Sparse.product' does not depend on any axioms\n'MinArc.Structures.Train.regroup' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.Train.perturb' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.Born.constructive' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.Born.energy' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.Born.interior' does not depend on any axioms\n'MinArc.Structures.bitReplay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MinArc.Structures.lockstep' depends on axioms: [propext]\n'MinArc.Structures.routedHistory' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MinArc.Structures.causalLoad' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.nonRegression' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.certified' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "file": "Fit.lean",
+      "sha": "0ffee7a8725b7e48f4f690aca831e285d410cf42f536d2ce925856388a52d43a",
+      "log": "'MinArc.Structures.Fit.dimensions' does not depend on any axioms\n'MinArc.Structures.Fit.nearestRows' does not depend on any axioms\n'MinArc.Structures.Fit.cluster' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "file": "Portfolio.lean",
+      "sha": "6cb9ce5b9257ec3dfdd84908fcf31e5f24ada9e791aec4f66fa4e03f2d71b6d9",
+      "log": "'MinArc.Structures.Cal.projectionMinimum' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.Cal.firstGrid' depends on axioms: [propext]\n'MinArc.Structures.Cal.minimum' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.Cal.allFamilies' depends on axioms: [propext, Quot.sound]\n'MinArc.Structures.Cal.saving' does not depend on any axioms\n"
+    }
+  ],
+  "sources": {
+    "research/shortest_x86/dequant/structures/Structures.lean": "f213ebbf6d44e06adfdaaacc8e92cba322e0eb73c480ef0ebe39b9a53f0b8178",
+    "research/shortest_x86/dequant/structures/models.h": "1cfef4182788d2b17d569e5998535a343e684a7317a0ca423929fc8b618f6b11",
+    "research/shortest_x86/dequant/structures/bench.cpp": "db0c9eaa495672975a400c11f1376372739b65a7118f27d4c6d3298cb59db6d3",
+    "research/shortest_x86/dequant/structures/fit.cpp": "475a4fc1bc5618dae0beedfb32b476c945f2ec75feb39e5f17006b75d576e26f",
+    "research/shortest_x86/dequant/structures/packing.py": "d4aa67cc50fd4106e873b60dcea27e785b1e7fb17c102981169d6354d9faa408",
+    "research/shortest_x86/dequant/structures/screen.py": "b254284ed269cfbba53ad16b09f59b4e5d5dbfd4a272d6a624021e309eda7e9c",
+    "research/shortest_x86/dequant/structures/outer.py": "1f069432ff258455e6d8c045be118d6e6eb1437f6a713aa56b09980ac8cc8d6e",
+    "research/shortest_x86/dequant/structures/route.py": "85eaac2975d448d9ca763ccf9c3c831f581e4bd31da135eebc8966ccad76e1bb",
+    "research/shortest_x86/dequant/structures/handoff.py": "5798b79d4e4f84c0f571b5b309e986f423fff3832b48979d396b4a749b31197f",
+    "research/shortest_x86/dequant/structures/lines.py": "2b428d7da26f40a4220faeb32e99b2479eb3f480049d5e0bfbf0c12a8593c8c6",
+    "research/shortest_x86/dequant/structures/runner.py": "2310f4c8cae624bda8d709819d7f909163dccbb4b32b9c9171c6095d5af1def0",
+    "research/shortest_x86/dequant/structures/certificate.py": "e40e3c3ff15cf56812f212563a43e18d7092b1f1be30afa2b957fd59e648075d",
+    "research/shortest_x86/dequant/loader.ld": "c38248e14bc73b2a64f40e29bec22d344a7b93e829dd917382dbed4cd2e708e0",
+    "research/shortest_x86/dequant/prefix.S": "a108429769ed6c5f59facb9bbf70a259319aebbbdd8a31a5b31017903dd8351f",
+    "research/shortest_x86/dequant/masks.inc": "16131bc154a6a247eb82b1a9b4e874fac220801087b85d2661fddc26d19a4e60",
+    "research/shortest_x86/dequant/host.c": "0a4023905e86688e20ddd28668bca74b4d0609904926bfc983a79b1425bf8a84",
+    "research/shortest_x86/dequant/model.py": "42fbcd2b9845c8fa6481c4a3009e24eb14eed4cbf68a47039103a784222edaba",
+    "research/shortest_x86/dequant/search.py": "d20201c761a1ef03d549bf2869e262996373e08530694a1a00d465ba88d90a81",
+    "research/shortest_x86/dequant/stream/build.py": "d9dc0ec53cebf304ab6244ff1cdafb3c253459cd612a77f280f4455b66890245",
+    "research/shortest_x86/dequant/stream/plan.py": "4c315dbc4202c0531cc56cb876ef3611a9038c636de30f88d41aa556d5654ba3",
+    "research/shortest_x86/dequant/stream/src/expert.h": "170db1c675c30ba7b570607865019de9172259b885bd25c1376deb5b6a31f37c",
+    "research/shortest_x86/dequant/stream/src/packet.S": "d5cf0164b9701fa758c1efb73a263085affd41f3d557f0869f3a6c6124a09a4c",
+    "research/shortest_x86/dequant/stream/src/image.ld": "8322758661da7431442ac804bd0b0e3301b611f8f374a0afaf2f6e5a4465e70b",
+    "research/shortest_x86/dequant/stream/src/learned.inc": "a96087671212f207da376c6f9f6e37f48a0a658977902281281dd4f5524408e1",
+    "research/shortest_x86/dequant/stream/src/raster.h": "3aa790bce18f3d7e3bb83804829bedc1c64b45b65af106a23a038ffebff12833",
+    "research/shortest_x86/prefix.c": "7ed313cdcb10ffe171bd227c394fda1bd74d785c0c9b0e8e41f45c58d1576df6",
+    "research/shortest_x86/handoff.c": "4e56fd4659a03f03e762e607817c70537ac7197159cbfc613d7f2805e58e6cf3",
+    "research/shortest_x86/pasqda/recode.cpp": "e34a7950ff9665fe16a186b57a83dec2562a69124b146e0753512d07cb22f853",
+    "research/shortest_x86/pasqda/validate.cpp": "2b12af38d8c224d7e73b49187560c92dfde10db4f49171c9363d8ff6a548d001",
+    "research/shortest_x86/backoff.h": "46232651385f584ca00ecdef118d43e440408251f9a175d81a91b9c0fbec20da",
+    "research/shortest_x86/composition.h": "32cb9132517ec86398cb4fbf354a2f10b03b19292176d0985de07ee9db262aa3",
+    "research/shortest_x86/numeric.h": "fe32ec24ac844b7cdecb3c91f1b06d15cec053b6704077958aa2479b7ae733fa",
+    "research/shortest_x86/post.h": "0310946fd91a3461d4106687fb837b5fdf2f2ce79f629c2743ee37aebdb3e95e",
+    "research/shortest_x86/patch.h": "057c690e58010c571403bf48175cceaa81ebd03f0ae8b50221b39eb02c8eb400"
+  },
+  "inputs": {
+    "fit": "05820f79624d330da4049cdf83a368e93f79fd0d138f19ef74c0692a42f22208",
+    "loader": "2ebd0dae811b9bda2ad686ee1f281afc3321ced9400be556c9f42b83bd970327",
+    "pilots": "710ca647a7027d7f77c0716d3e513f456fc41d3b266d7313df6b69e856739757",
+    "streams": "b8795c78f7853d065ee22342e2a796662edc18bf6edd4f2d1905fec3f596c7c5",
+    "builds": "1fe420e0e311ef100a49a98d401dad8306aea07874e444ed1fc2e029c98e0921",
+    "outer": "0d9f833dd503b0a5895ca57d9f84fd5d12e81dce4342f983d6e9cf4cc2b6e846",
+    "cross": "0875d60013de620969edcc7ea1654b6d572b43f37c9fa2c843dd3b20539c1f20",
+    "routed": "23a382fdc24345571a652271e6700f5fd456950cb84f45fba1ab94795a1d76a4",
+    "handoffs": "a9ed0c9480ee9c0a951e65600772c818244c31ea34db8c68d370aa153e5d8c23",
+    "lines": "52bed03bfa44e5db0fcd7d9e97428fb4d1ad6035a24361fec28329083a60b45a",
+    "line_streams": "a00dd4caec7bc92e2c82d78363590d22c41c7b113ad8b2084ec5f20af8911558",
+    "line_handoffs": "1cef051b471e1be7d2940c082d0b3d35c4d7e9a1b36de91a66279485764e7d0e",
+    "search": "61a349bfb3878300d55300221ed0fce3e7b78ea6555b0b5971a8bbe2af3c0dba"
+  },
+  "time": {
+    "wall": 109.103301,
+    "user": 55.076895,
+    "system": 11.034157,
+    "cpu": 66.111052,
+    "max_process_KiB": 504964
+  }
+}

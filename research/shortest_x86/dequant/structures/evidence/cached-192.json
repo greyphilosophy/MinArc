@@ -1,0 +1,16 @@
+{
+  "id": 192,
+  "inner": "b37b2e97e3e8d4fb24fe36fb983127561731475d98620b2fa0074e1794ba1c60",
+  "files": 14,
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "raw_bytes": 3141622,
+  "decisions": 18022496,
+  "cached": true,
+  "time": {
+    "wall": 237.194072,
+    "user": 117.279542,
+    "system": 8.947797,
+    "cpu": 126.227339,
+    "max_process_KiB": 236892
+  }
+}

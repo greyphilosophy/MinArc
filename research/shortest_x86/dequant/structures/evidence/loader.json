@@ -1,0 +1,11 @@
+{
+  "control": "49099546e4b8726823aa870ccfc70dee9e80137f6bfd7e0c1ecf38c78a3d4a2f",
+  "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+  "time": {
+    "wall": 1.687921,
+    "user": 1.174076,
+    "system": 0.369335,
+    "cpu": 1.543411,
+    "max_process_KiB": 34048
+  }
+}

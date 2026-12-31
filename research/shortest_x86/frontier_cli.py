@@ -67,7 +67,24 @@ def main():
     stream.add_argument('--cache',type=Path,help='reuse the pinned signals and levels')
     stream.add_argument('--rebuild-only',action='store_true',
                         help='rebuild the published winner and compare its digest, skipping native replay')
+    structures=subs.add_parser('structures',help='screen five predictors and price their joint Calgary readers')
+    structures.add_argument('calgary',type=Path,nargs='?')
+    structures.add_argument('control',type=Path,nargs='?',help='pinned 572716-byte Calgary executable')
+    structures.add_argument('directory',type=Path,nargs='?',help='fresh directory for evidence and winner.run')
+    structures.add_argument('--cache',type=Path,help='verified arithmetic signals and levels')
+    structures.add_argument('--checkpoint',type=Path,help='stream-synthesis ZIP with the local key 5 source')
+    structures.add_argument('--line-control',type=Path,help='pinned 572220-byte line-break checkpoint')
+    structures.add_argument('--jobs',type=int,default=1)
+    modes=structures.add_mutually_exclusive_group()
+    modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
+    modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
     args=parser.parse_args()
+    if args.command=='structures':
+        from dequant.structures.runner import run as structures_search
+        if not args.audit and not all((args.calgary,args.control,args.directory,args.cache,args.checkpoint,args.line_control)):
+            structures.error('a native run requires CALGARY CONTROL DIRECTORY --cache DIR --checkpoint ZIP --line-control ELF')
+        print(json.dumps(structures_search(args),indent=2))
+        return
     if args.command=='arithmetic':
         from dequant.stream.runner import run as arithmetic
         print(json.dumps(arithmetic(args),indent=2))
