@@ -21,7 +21,9 @@ static void send(const byte *p, size n) {
     }
 }
 
-#ifdef PERIOD
+#ifdef DERIVED
+#include "applicability/derived.h"
+#elif defined(PERIOD)
 static __attribute__((used)) void repeat(void) {
     size n;
     __builtin_memcpy(&n,packet,8);
