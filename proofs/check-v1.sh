@@ -141,3 +141,6 @@ PY
   lean --run proofs/Trace.lean "$build/input" "$build/trace"
   echo "ffecab4e819cc1653a4c4cf22c46673d13623b88e226cbc6fedf593b78db45f2  $build/trace" | sha256sum -c -
 fi
+
+lean -DwarningAsError=true research/shortest_x86/context_rank/ContextRank.lean
+python3 research/shortest_x86/context_rank/check.py

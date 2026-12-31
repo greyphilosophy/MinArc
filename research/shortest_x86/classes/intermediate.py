@@ -10,6 +10,9 @@ from pathlib import Path
 from transform_classes import HERE, digest, handoff, minima, require, rewrite
 from verify_native import corpus
 
+sys.path.insert(0, str(HERE.parent))
+from context_rank.search import solve as compact_masks, WINNER as MASK_WINNER
+
 EVENTS = 18_022_496
 TARGET = '3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124'
 
@@ -86,6 +89,18 @@ def search(folder, temp):
                 if best is None or len(image) < len(best):
                     best = image
         print(name, group, len(rows), flush=True)
+    # The compact mask encoding is another spelling of the teacher's
+    # initialization state. Validate each complete handoff independently.
+    require(name == 'teacher')
+    compact, plan = compact_masks(raw)
+    require(digest(compact) == MASK_WINNER and plan['code'] == 28)
+    for mask in range(8):
+        image = rewrite(compact, mask, 0, bias=plan['code'] - 18)
+        require(handoff(image) == inner)
+        entries.append((group, len(image)))
+        rows.append(['compact', group, mask, 0, len(image), digest(image)])
+        if len(image) < len(best):
+            best = image
     selected, winner = reduce_paths(entries)
     require(digest(best) == rows[winner][-1])
     return best, dict(rows=rows, paths=evidence, selected=selected, winner=winner)
@@ -122,7 +137,7 @@ def audit(report):
     groups = [0, 0, 0, 1, 1]
     require([b['size'] for b in bases] == [571740, 571670, 571520, 571537, 571350])
     require(len(report['paths']) == len(bases))
-    require(len(report['rows']) == 64)
+    require(len(report['rows']) == 72)
     keys = {}
     prices = []
     for i, (base, record) in enumerate(zip(bases, report['paths'])):
@@ -143,9 +158,17 @@ def audit(report):
                     require(row[5] == base['sha'])
                 prices.append((groups[i],cost))
     require(len({r['main'] for r in report['paths']}) == 5)
+    for mask in range(8):
+        row = report['rows'][64 + mask]
+        cost = bases[-1]['size'] + (28 - 18) + (85 - 104) - mask.bit_count()
+        require(row[:5] == ['compact', 1, mask, 0, cost])
+        require(len(row) == 6 and len(bytes.fromhex(row[5])) == 32)
+        if not mask:
+            require(row[5] == MASK_WINNER)
+        prices.append((1, cost))
     kept, winner = reduce_paths(prices)
-    require(kept == report['selected'] == [47,63])
-    require(winner == report['winner'] == 63)
-    require(report['rows'][winner][-1] == 'f23aad02ef4ae1211453a3f315be8a83f05a48ab4a0c5393fc95eb77a6583e32')
+    require(kept == report['selected'] == [47,71])
+    require(winner == report['winner'] == 71)
+    require(report['rows'][winner][-1] == 'f779da06709b976cfaa068b9f84e912fc7c622319e11b6ac6f212c3ce68ead03')
     return dict(images=len(prices), representatives=[prices[i][1] for i in kept],
                 minimum=prices[winner][1])

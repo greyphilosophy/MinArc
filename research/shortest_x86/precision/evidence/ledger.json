@@ -1,0 +1,46 @@
+{
+  "winner": 2,
+  "bytes": 571610,
+  "hash": "d730bf399b08cf97e5e3f866e3d736bfb21d91b86423e69332dbbd9eafd217a3",
+  "entries": 35,
+  "images": 17,
+  "stages": {
+    "precision": {
+      "wall": 254.684593,
+      "user": 165.837207,
+      "system": 40.007359,
+      "cpu": 205.844566,
+      "max_process_KiB": 114084
+    },
+    "endpoints": {
+      "wall": 131.39449,
+      "user": 72.416776,
+      "system": 15.118179,
+      "cpu": 87.534955,
+      "max_process_KiB": 112428
+    },
+    "replays": {
+      "wall": 1427.002406,
+      "user": 1200.367827,
+      "system": 110.746031,
+      "cpu": 1311.113858,
+      "max_process_KiB": 401948
+    },
+    "native": {
+      "wall": 1689.69219,
+      "user": 1534.863042,
+      "system": 17.165491,
+      "cpu": 1552.028533,
+      "max_process_KiB": 757656
+    },
+    "audit": {
+      "wall": 0.104339,
+      "user": 0.071003,
+      "system": 0.027894,
+      "cpu": 0.098897,
+      "max_process_KiB": 20964
+    }
+  },
+  "cpu": 3156.620809,
+  "peak": 757656
+}

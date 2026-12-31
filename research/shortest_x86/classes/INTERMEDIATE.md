@@ -10,13 +10,16 @@ The optimizer keys each path by the exact file sequence, bit sequence, side byte
 | Object control | 496757 | 13127 | 4628 | 1102 | 18275 | 571670 | 571663 |
 | Joint curvature | 496533 | 13201 | 4628 | 1102 | 18275 | 571520 | **571513** |
 | Switching | 496660 | 13154 | 4573 | 1098 | 18271 | 571537 | 571534 |
-| Teacher | 496418 | 13209 | 4573 | 1098 | 18271 | 571350 | **571347** |
+| Teacher | 496418 | 13209 | 4573 | 1098 | 18271 | 571350 | 571347 |
+| Teacher with compact mask digits | 496418 | 13209 | 4573 | 1089 | 18271 | 571341 | **571338** |
 
-Every total includes 37,781 seismic bytes. The reader includes its tables, model constants, seismic headers and alignment. All five retain the identity and eight comparison masks including zero. The first three also allow implicit storage of the four trailing zero bytes. The last two already use it. This gives 64 images. Three narrowed comparisons reduce the winning loader to 1,095 bytes. The winning arithmetic data is unchanged from the teacher input. The gain over the previous 571,534-byte class experiment is 187 bytes, and the gain over the best incoming executable is three bytes.
+Every total includes 37,781 seismic bytes. The reader includes its tables, model constants, seismic headers and alignment. The final row is derived from the teacher checkpoint using the context-rank solver from PR #78. A 28-byte loop replaces an 18-byte loop, while 85 digits replace 104. The solver checks all 32 reconstructed masks. The new encoding shifts subsequent instructions by ten bytes. The optimizer relocates the three comparison rewrites accordingly. All eight derived loaders must emit exactly the teacher's inner executable.
+
+Each of the six layouts offers eight comparison masks including identity. The first three also allow representing four trailing zeros implicitly, an optimization already applied in the last three. This gives 72 images. The best loader including digits costs 1,086 bytes. The gain is 12 bytes against the 571,350-byte teacher input and three against the independently compacted 571,341-byte version. The arithmetic payload is unchanged from the teacher input.
 
 ### Verification boundary
 
-The search verifies every loader handoff against its pinned inner ELF. The full cached replays check all 14 Calgary files against the hash-verified 3,141,622-byte reference. The search reuses those replay receipts, while the new native check runs the selected ELF directly. No cache, external index or selection flag ships. Intermediate.lean proves observational equivalence, checked omission, common-continuation substitution, the need for explicit equal outputs across different continuations, and preservation of the minimum when reducing by class. Its numerical certificate covers the supplied 64 prices. The byte counts, grouping and decoder runs are measured inputs. There is no claim about unseen inputs or arbitrary programs.
+The search verifies every loader handoff against its pinned inner ELF. The full cached replays check all 14 Calgary files against the hash-verified 3,141,622-byte reference. The search reuses those replay receipts, while the new native check runs the selected ELF directly. No cache, external index or selection flag ships. Intermediate.lean proves observational equivalence, checked omission, common-continuation substitution, terminal equivalence given equal recovered outputs, and preservation of the minimum when reducing by class. Its numerical certificate covers the supplied 72 prices. The byte counts, grouping and decoder runs are measured inputs. There is no claim about unseen inputs or arbitrary programs.
 
 ### Reproduce
 

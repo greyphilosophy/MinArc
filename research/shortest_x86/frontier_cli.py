@@ -82,7 +82,14 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    rank=subs.add_parser('context-rank',help='optimize 32 Calgary masks and replay the ELF')
+    rank.add_argument('calgary',type=Path)
+    rank.add_argument('control',type=Path)
+    rank.add_argument('directory',type=Path,help='fresh result directory')
     args=parser.parse_args()
+    if args.command=='context-rank':
+        from context_rank.search import benchmark
+        return benchmark(args.control,args.calgary,args.directory)
     if args.command=='intermediate':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))

@@ -59,21 +59,22 @@ def plan : List (Nat × Nat × Nat) :=
    (0,1102+13127+496757+4628+37781+18275,4),
    (0,1102+13201+496533+4628+37781+18275,4),
    (1,1098+13154+496660+4573+37781+18271,0),
-   (1,1098+13209+496418+4573+37781+18271,0)]
+   (1,1098+13209+496418+4573+37781+18271,0),
+   (1,1004+85+13209+496418+4573+37781+18271,0)]
 
 def menu := plan.flatMap fun (k,n,z) =>
   (if z = 0 then [0] else [0,z]).flatMap fun t =>
     [0,1,1,2,1,2,2,3].map fun m => (k,n-t-m)
 
-def kept : List (Nat × Nat) := [(0,571513),(1,571347)]
+def kept : List (Nat × Nat) := [(0,571513),(1,571338)]
 
 set_option maxRecDepth 5000 in
 theorem ledger :
-    menu.length = 64 ∧
+    menu.length = 72 ∧
     kept.all (fun r => menu.contains r) = true ∧
     menu.all (fun x => kept.any fun r =>
       x.1 == r.1 && decide (r.2 ≤ x.2)) = true ∧
-    menu.contains (1,571347) = true ∧
-    menu.all (fun x => decide (571347 ≤ x.2)) = true := by
+    menu.contains (1,571338) = true ∧
+    menu.all (fun x => decide (571338 ≤ x.2)) = true := by
   decide +kernel
 end Intermediate

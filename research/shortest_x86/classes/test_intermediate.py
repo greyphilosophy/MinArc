@@ -21,11 +21,12 @@ class Intermediate(unittest.TestCase):
         import json
         from copy import deepcopy
         report=json.loads((ir.HERE/'intermediate_results.json').read_text())
-        self.assertEqual(ir.audit(report)['minimum'],571347)
+        self.assertEqual(ir.audit(report)['minimum'],571338)
         for change in [lambda r:r['rows'].pop(),
                        lambda r:r['rows'][0].__setitem__(4,1),
                        lambda r:r['paths'][0].__setitem__('side','different'),
                        lambda r:r['paths'][2].__setitem__('omitted',0),
+                       lambda r:r['rows'][64].__setitem__(4,571340),
                        lambda r:r.update(selected=[63]),
                        lambda r:r.update(winner=47)]:
             altered=deepcopy(report)
