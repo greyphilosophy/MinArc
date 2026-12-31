@@ -297,6 +297,13 @@ python3 research/shortest_x86/frontier_cli.py followers audit
 python3 -m unittest research.shortest_x86.successors.test_successors
 python3 -m optimization.x86 successors audit
 (
+  cd research/shortest_x86/admission
+  lean -DwarningAsError=true Admission.lean
+  lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.admission.test_policy
+python3 -m optimization.x86 admission audit
+(
   cd research/shortest_x86/vocabulary
   lean -DwarningAsError=true -o "$build/Vocabulary.olean" Vocabulary.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
