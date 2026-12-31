@@ -314,3 +314,7 @@ lean -DwarningAsError=true research/shortest_x86/learning/Learning.lean
 lean -DwarningAsError=true research/shortest_x86/learning/Prices.lean
 python3 -m unittest research.shortest_x86.learning.test_learning
 python3 research/shortest_x86/frontier_cli.py learning audit
+lean -DwarningAsError=true research/shortest_x86/final_loss/FinalLoss.lean
+lean -DwarningAsError=true research/shortest_x86/final_loss/Prices.lean
+python3 -m unittest research.shortest_x86.final_loss.test_loss
+python3 research/shortest_x86/frontier_cli.py final-loss
