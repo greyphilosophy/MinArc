@@ -7,6 +7,73 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Recover redundant Macintosh resource fields in obj2
+
+[Profiler and builder](fork_search.py) · [Encoder](fork_stream.cpp) ·
+[Map](fork_fields.h) · [Jump lookup](fork_short.h) ·
+[Lean](Fork.lean) · [Measurements](fork.json)
+
+The winning 571,670-byte program saves 70 bytes relative to the width
+reader. The main stream shrinks 269 bytes, the packed reader grows 199
+and the other four components are unchanged. All changes apply to obj2.
+This experiment targets the pinned Calgary corpus only.
+
+| Candidate | Main | Packed reader and headers | Complete ELF |
+|---|---:|---:|---:|
+| Previous width reader | 497,026 | 12,928 | 571,740 |
+| Map, byte assembly | 496,854 | 13,045 | 571,685 |
+| Map, reversed length word | 496,854 | 13,038 | 571,678 |
+| Map and jump targets | 496,757 | 13,146 | 571,689 |
+| Map and shorter jump lookup | 496,757 | 13,127 | 571,670 |
+
+Every row charges 1,102 loader bytes, 4,628 side bytes, 37,781 seismic
+bytes and 18,275 picture bytes. No separate offset list ships.
+
+* The 246,814-byte file has 96 contiguous resources in 15 types.
+  Their data start at 256 and end at 245,484, where the map begins.
+  Its 96 three-byte offsets can all be recovered by walking earlier
+  big-endian lengths. Reference lists group DLOG and DITL separately
+  while storage alternates between the two for 20 pairs.
+* The 15 CODE resources cover 219,630 bytes including length fields.
+  For segments 2 through 14, all 360 referenced entry points begin
+  with 4E 56. The compact decoder uses segment lengths and the already
+  available CODE 0 table to supply those two bytes. The first segment
+  has different entry conventions. The encoder checks every implied
+  bit. The reader still forecasts and learns at each skipped decision,
+  advancing the interval only on transmitted decisions.
+* The profiler sums ideal bit costs of the recorded forecasts. The
+  7,979 aligned 4E AD patterns always have next-word residue 2 mod 8,
+  but the three implied bits cost only about 37 bytes in total. The
+  operands after 48 6E account for about 2,209 bytes. These are
+  pattern-level measurements, not independent savings or a disassembly.
+
+Lean checks the directory permutation, prefix arithmetic, address
+alignment, label substitution, and minimum on the five measured prices.
+File-specific assumptions and compiled layouts are checked empirically.
+The encoder independently interval-decodes both streams. Four loader
+handoffs are byte-checked. Both map-only and combined winners receive
+full cached-forecast Calgary replays. There is no fresh end-to-end
+execution of the standalone heavyweight predictor.
+
+Use the same prerequisites as the typesetting experiment, with TYPESET_A
+pointing to its a directory. Its forecast symlink must resolve to the
+direct-stream cache containing interval.h. The winning file is written
+to NEW_DIR/jump/packed3/packed.
+
+```sh
+lean -DwarningAsError=true Fork.lean
+python3 fork_search.py
+python3 -m unittest test_fork test_typeset test_stream_attack
+python3 fork_search.py NEW_DIR TYPESET_A PATH_TO_b0 CALGARY
+```
+
+
+The two encoder runs, four builds with packaging, and two cached
+verification builds with replay took 265.964 CPU seconds combined.
+The combined candidate's verification alone used 168.804 CPU seconds
+(286.010 seconds elapsed). These measurements exclude cache generation,
+profiling, auxiliary checks, and standalone runtime.
+
 ## Predict line breaks by character width
 
 [Search](typeset.py) · [Width grid](width_screen.cpp) ·
