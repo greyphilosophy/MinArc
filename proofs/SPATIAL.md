@@ -620,3 +620,225 @@ for the native pilot build and 295.14 for its four encodes. The final
 Lean check used 30.52, the local spatial and dispatch suite 405.31
 and the receipt linkage check 0.30. Development retries, host setup,
 repository operations and CI are outside these benchmark totals.
+
+## Indexed partial shapes (mode 101)
+
+This is an additive option under General's existing `--spatial`. It reserves
+one previously rejected SPB1 selector, avoiding 97–99 used by the existing
+vote models. Earlier readers reject 101. The legacy selector
+list and its tie order are an unchanged prefix. On a tie General keeps its
+incumbent. No tags, shape dictionaries or parameters are transmitted beyond
+the existing mode byte. The implementation uses only raster history, learned
+local statistics and the existing geometry estimate. Every bit still passes
+through the arithmetic coder, including incorrect guesses.
+
+### What changed
+
+- The original connected-component and warp matchers remain available.
+  Alongside them, align candidate fragments at the pixel being predicted.
+  Index by four left bits, seven bits above and two from the next line up.
+  The first left ink pixel or first ink row can start a fragment. It can
+  acquire a label immediately after coding. It needn't wait for closure.
+- For a blank band of one through seven rows in the 13-column window,
+  index separately by gap length, six bits from the closest nonempty row
+  and three left bits. This lets a dot, accent or other nearby mark inform
+  a prediction without permanently joining the two shapes. A local gap
+  is a heuristic. A connecting stroke could exist outside the window.
+- Each of 11,776 lazy rings stores up to 64 prior fragments. Compare
+  four Hamming costs on the last twelve left pixels, two 13×4 halves
+  and a 7×8 central strip. Clip the window at both scanline edges. Add
+  a pseudocount to each class, and give each neighbour weight
+  `2^18 >> min(19,d)` for the first two distances or use floor(d/2)
+  for the broader two. Supply a log vote, closest-class gap and
+  reliability-weighted vote per distance. The largest possible allocation
+  for ring contents is 11,776 × 64 × 32 bytes on this ABI, plus counters,
+  directory and allocator overhead. There is no new search over all pairs
+  of dictionary entries.
+- For each metric, gap flag, magnitude bin and sign, keep correct and
+  incorrect counts. Multiply the vote by (correct − wrong) / (total + 4)
+  with signed division toward zero. This channel initially abstains. It
+  may reverse direction. Halve counts at 256 observations. Zero votes
+  do not train the reliability table. The original vote stays available.
+- Mode 101 shares the 95 profile with expert and final mixer update
+  shifts 17 and 20 instead of 16 and 17. The log votes, trust and nearest-class
+  features occupy twelve otherwise zero inputs. Blank shortcuts remain
+  intact. All new state resets at the start of the member.
+
+### Reproduce
+
+From the repository root with the pinned Lean version, GCC 14.2.0 and
+zlib, use fresh output paths. This isolated replay uses one 513,216-byte
+member with an 8 MiB chunk limit and one codec thread per worker. Set `PIC` to the raw input.
+
+```sh
+export OMP_NUM_THREADS=1
+g++ -std=c++17 -O3 -fopenmp -s core/spatial.cpp -lz -o core/spatial
+python3 research/bench_partial.py "$PIC" /tmp/partial-prices
+python3 -c 'import sys; sys.path.insert(0,"research"); from check_symbols import controls; import json; print(json.dumps(controls((98,101)),indent=2))'
+python3 -m unittest -v test_archive_dispatch test_spatial test_partial
+lean -DwarningAsError=true proofs/Spatial.lean
+g++ -std=c++17 -Icore -O1 -fopenmp -fsanitize=address,undefined -fno-sanitize-recover=all research/check_partial.cpp -o /tmp/check-partial
+ASAN_OPTIONS=detect_leaks=0 /tmp/check-partial
+g++ -Icore -std=c++17 -O3 -march=native -fopenmp research/partial_ablation.cpp -lz -o /tmp/partial-comparison
+for trial in mixer covered fixed no-gap full; do
+    /tmp/partial-comparison "$PIC" "$trial"
+done
+```
+
+The comparison harness prints arithmetic body lengths only. Its alternative
+models deliberately cannot emit SPB1 packets. The [release replay](../evidence/partial.json)
+compares fresh archives with the [prior receipt](../evidence/votes.json).
+Twenty historical SPB1 prices and all 43 [route prices](../evidence/routes.json)
+are reused. The overlapping mode 98 archive must match SHA-256 exactly. All newly priced production packets
+must survive public decompression and a byte comparison. The separate
+[synthetic checks](../evidence/partial-controls.json) use the raw packet
+reader when a frame expands past literal cost.
+
+[Lean](Spatial.lean) proves causal tap bounds, one-run eligibility, disjoint
+gap indices, bounded prefix history, distance and accumulator bounds,
+reliability decay, confidence attenuation in magnitude, incumbent retention
+and the minimum of the listed costs. The measured body lengths are inputs.
+The proof does not verify the compiled program, the arithmetic coder, or
+optimality across other widths, predictors or General portfolios. The
+development page was used for tuning. The five synthetic controls were held
+out of tuning. Neither demonstrates generalization to unseen page scans.
+
+### Search, checks and the measured minimum
+
+The [cost ledger](../evidence/partial-costs.json) records wall and CPU
+seconds, process high-water marks in KiB, status and archive-equivalent
+prices. The compiler and reader digests identify this build. CPU includes
+child processes. Runs overlap on a shared host. Summing wall times would
+overstate elapsed time. The early sanitizer entry subtracts the preceding
+compiler's inherited child CPU and drops that inherited RSS value. The
+second sanitizer run uses fresh counters. Failed exploratory Lean checks
+and the initial red tests remain in the ledger. Repository setup, fixture
+inspection, documentation, receipt aggregation and remote CI are outside
+the measured jobs.
+
+Twenty pilot encodes used `-march=native`. Their full prices include an
+88-byte allowance for outer framing, with no deployment claim for the
+diagnostic bitstreams. The first fragment attempt reached 17,265 bytes,
+21 worse than 95. Experiments varied expert, hidden layer, final mixer
+and calibration updates, precision, fragment magnitude, hidden features
+and transposed scan directions. The general-purpose release build uses
+no CPU-specific code-generation flags. The best pilot used half-size
+fragment features and expert/mixer shifts 17/20.
+
+In the preliminary 17/19 profile, masking the new evidence gave the
+following prices including framing. To reproduce *these diagnostic runs*
+use 19 in place of 20 for the partial mode's `mixShift` in a temporary
+checkout and compile the comparison harness there. The final 17/20
+profile is the only new public format. The preliminary 101 packet was
+local to development, is incompatible with that final format and is not
+distributed. Suppression affects the mixer input only. History continues
+learning in all rows.
+
+| Evidence admitted at shifts 17/19 | Archive-equivalent bytes | Extra bytes vs all |
+| --- | ---: | ---: |
+| No fragment features | 17,065 | 14 |
+| Only positions covered by the component dictionary | 17,061 | 10 |
+| Without trust channel | 17,053 | 2 |
+| Without gap positions | 17,051 | 0 |
+| All fragment features | 17,051 | 0 |
+
+The gap heuristic fired often without changing this rounded byte total.
+The differences overlap. They cannot be added as independent savings.
+Accounting for rounding is important when interpreting small differences.
+The ablations are encoder-only measurements, outside the certificate.
+
+### Final results
+
+Initial development on c440967 used modes 41 and 95 as controls.
+After the spatial-equivalence changes landed, the implementation was
+integrated at 40debec. The final selector bypasses the mode 97–99
+disagreement filters. It uses the shared column and paired table
+implementation. The two builds produced byte-identical mode 101 archives.
+The new evidence is placed before the eight existing symbol coordinates,
+which retain their relative positions at the end of the input vector.
+
+The same bytes as PR #119 were used (SHA-256
+`0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650`).
+All profiles inferred 216 bytes per row. The final **17,043 bytes**
+consist of 16,938 terminated arithmetic bytes, 17 SPB1 bytes, the 48-byte
+file header and the 40-byte frame. Side information outside the archive
+is zero bytes. This saves 691 vs PR #119 (mode 41), 201 vs mode 95 and **182 vs mode 98**
+at 17,225 bytes, which became the incumbent during this work. It trails the [recorded PAQ8PX -8L](../evidence/experts-paq.jsonl)
+by 135 bytes and -8 by 136. PAQ8PX was not timed again. The minimum
+covers 22 SPB1 offers, 43 routes and the 513,305-byte literal.
+
+With the **final** 17/20 shifts and all new features suppressed, the
+encoder-only control had 16,952 body bytes, a 17,057-byte framed price.
+Holding the rates fixed gives a 14-byte incremental gain for the indexed
+features. Changing the rates first saved 187 of the 201 bytes. This is a
+conditional breakdown for this input and order of changes.
+
+Of 4,105,728 pixels, 979,399 had an indexed candidate and 979,303 had
+nonzero fragment features. Of these, 622,919 were outside the 358,694
+positions owned by the original symbol matcher. The union covers 981,613
+positions (23.91% vs 8.74%). This measures opportunities to help, not
+correct guesses. The early counter (143,468) requires local ink in the
+current prefix or first previous row and blank second and third rows in
+the window. It is a local proxy for a new stroke. Gap evidence appeared
+at 261,631 positions and scaled confidence was nonzero at 978,059.
+These counts overlap. In the separate narrow-mark regression, the
+component matcher fired zero times and 32,122 positions received a
+nonzero fragment signal.
+
+| Held-out 4 KiB control | Mode 98 | Mode 101 | Minimum including literal |
+| --- | ---: | ---: | ---: |
+| Text | 160 | 164 | 160 |
+| Binary | 325 | 338 | 325 |
+| Mixed | 402 | 439 | 402 |
+| Repetition | 116 | 117 | 116 |
+| Noise | 4,228 | 4,229 | 4,185 |
+
+All ten control packets reconstructed exactly. Noise prices are
+hypothetical framed costs. Retaining the original offers matters on
+these controls. There is no evidence here for replacing mode 98.
+
+### Installed and runtime costs
+
+The stripped combined spatial helper grew from 117,376 to 125,568 bytes.
+The shared Python driver grew from 48,074 to 48,079 source bytes.
+Distributing the new helper with this one archive would cost 142,611
+bytes before the driver and dependencies. Adding the driver and the
+1,937-byte bank_codec.py makes 192,627 bytes. Python 3.12, its standard
+library, the platform loader, libc, libstdc++, libgcc_s, libm and zlib
+are assumed installed. This is a General archive, not a self-extractor.
+The incremental distribution cost exceeds the saving on one page.
+
+The latest comparison ran modes 98 and 101 concurrently in separate
+single-worker processes. The receipt gives per-mode wall and CPU seconds
+in that order, including the independent public decode and comparison.
+The harness can reproduce the pair in one two-worker run. The archived
+times came from separate calls to the same single-offer routine, so their
+individual totals are reported separately. The 20 historical SPB1 prices
+and 43 route prices incur no new execution cost here. Reproducing the full
+spatial competition also incurs the cost of running those offers. The
+full General CLI additionally runs unrelated encoders, geometry detection
+and strict-improvement replays. Its total time was not measured.
+
+| Mode | Archive bytes | Encode CPU s | Decode CPU s | Encode wall s | Decode wall s | Peak KiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 98 | 17,225 | 82.80 | 74.61 | 84.01 | 75.10 | 60,436 |
+| 101 | 17,043 | 102.49 | 80.19 | 103.85 | 80.58 | 66,448 |
+
+Both files recovered all 513,216 bytes exactly. The two processes used
+340.54 CPU seconds including startup and exit. The additional mode costs
+a full encode during selection and a replay when it improves the incumbent.
+The final 98/101 controls used 65.09 CPU seconds. Building the prior
+and new helpers on this host took 19.96 and 21.22 CPU seconds. The
+integrated Lean run took 27.33 CPU seconds. The final isolated matcher
+sanitizer took 17.24 CPU seconds to build and 0.05 CPU seconds to run.
+
+The integrated dispatch, route, spatial and partial-shape suites passed
+all 21 tests (472.47 CPU seconds). The 20 pilot encodes used 1,063.08
+CPU seconds and their builds used 135.35. Across both revisions,
+the tracked jobs used 4,103.04 CPU seconds in total. This includes
+pilot trials, preliminary replays, comparisons, builds, repeated tests,
+negative results, sanitizers and proof checks. Individual entries are
+listed in the cost ledger. The final mode's encoder-only suppression
+comparison used 57.03 CPU seconds before the integration, where the full
+mode produced the same archive bytes. No external service was used for
+encoding or decoding.

@@ -38,6 +38,7 @@ static U discover(const vector<B>& data) {
 struct Pair { B count[2]{}; };
 static constexpr int extendedContexts=80;
 #include "spatial_experts.h"
+#include "partial_shapes.h"
 #include "pixel.h"
 #include "symbols.h"
 struct Spatial {
@@ -55,7 +56,9 @@ struct Spatial {
             if(value<(1ull<<44))value+=(value*5694+524288)>>20;
         }
     }
-    template<bool dec,int K> void process(vector<B>& raw,U w,U mode,AC& ac){
+    template<bool dec,int K,class Fragments=PartialShapes> void process(vector<B>& raw,U w,U mode,AC& ac){
+        auto partial=mode==101?make_unique<Fragments>():nullptr;
+        if(partial)mode=95;
         U confidence=mode>=97?mode-96:0;
         if(confidence)mode=95;
         auto extra=mode>=64?make_unique<SpatialExperts>(mode-64):nullptr;
@@ -214,7 +217,10 @@ struct Spatial {
                     }
                     x[Pixel::N-1]=pixel->net.forward(rows,length,height,v,mode,column8);
                     if(extra)extra->prepare(origin,i,stride,rows,keys,basic,x+2*K+6);
-                    y=pixel->predict<dec>(x,input,ac,sigmoid,l,a,b,c,length,height,previous,near,fine,shape,mode,extra.get(),forecast);
+                    if(partial)partial->prepare(rows,i%stride,stride,
+                        x+Pixel::N-9-PartialShapes::features,symbols->owner[i%stride]>=0);
+                    y=pixel->predict<dec>(x,input,ac,sigmoid,l,a,b,c,length,height,previous,near,fine,shape,mode,extra.get(),forecast,partial!=nullptr);
+                    if(partial)partial->finish(y);
                     pixel->remember(y);
                 }else{
                     for(auto bank:banks)sum+=x[K]*weights[bank][K]+x[K+1]*weights[bank][K+1];
@@ -249,12 +255,15 @@ struct Spatial {
             rows[0]=2*l+y;
             if(dec)raw[pos/8]|=y<<(7-pos%8);
         }
+        if(partial)cerr<<"hits "<<partial->hits<<" partial "<<partial->votes
+                       <<" additional "<<partial->additional<<" early "<<partial->early
+                       <<" detached "<<partial->detached<<" adapted "<<partial->adapted<<"\n";
         if(symbols)cerr<<"symbols "<<symbols->learned<<" votes "<<symbols->votes<<" warped "<<symbols->warped<<"\n";
     }
 };
 
 static bool validMode(U mode){
-    return mode<=55||mode==65||mode==66||mode==68||mode==72||mode==80||mode==95||(mode>=97&&mode<=99);
+    return mode<=55||mode==65||mode==66||mode==68||mode==72||mode==80||mode==95||(mode>=97&&mode<=99)||mode==101;
 }
 
 int main(int argc,char**argv)try{
