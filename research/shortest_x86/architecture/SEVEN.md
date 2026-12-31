@@ -110,3 +110,12 @@ has no CPU receipt. Setup experiments, historical checkpoint production,
 development, CI and transfer are excluded. The external cache's previous
 recapture cost was 3,565.372 CPU s. The two baseline transformations and
 handoffs used 2.971 CPU s. Checking both Lean files used 12.625 CPU s.
+
+A separate reconstruction with cached probabilities verified every source
+byte and the digest of the concatenation. It regenerated the winning
+forecast and checked its hash, substituted its probabilities into an
+instrumented decoder, then checked each recovered bit and file index
+against the trace. It also checked side-stream consumption and the
+complete output. It took 111.031 CPU s, 112.581 wall. Reproduce with
+`python3 architecture/seven_trace.py NEW_DIRECTORY CACHE CALGARY` after
+the benchmark. This extra check is independent of the standalone replay.

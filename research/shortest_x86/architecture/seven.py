@@ -87,7 +87,7 @@ def full(cache, seed, photo, corpus, scores):
         rows.append(row)
         P("rows.json").write_text(json.dumps(rows, indent=2))
         (d / "trace").unlink()
-    return rows, [round(sum(a),6) for a in zip(*(r["stage"] for r in rows))]
+    return rows, [round(sum(a), 6) for a in zip(*(r["stage"] for r in rows))]
 
 
 def shorten(rows, corpus):
