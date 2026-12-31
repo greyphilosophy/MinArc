@@ -75,3 +75,56 @@ that traversal against every recorded key. The CLI reports fresh audit
 costs separately. Measurements exclude original seed production,
 exploratory setup, development checks, packaging and CI. A preliminary
 layout check caught an incorrect 15-byte estimate before the timed search.
+
+## Universe mass and missing evidence
+
+From the repository root, with Lean 4.19 on PATH, run
+
+```sh
+python3 -m optimization.x86 universe-mass --cuts 122 --lean-out Open.lean
+python3 -m optimization.x86 universe-mass --lean-out Closed.lean
+python3 -m unittest research.shortest_x86.recipe_proof.test_mass
+```
+
+The command rechecks the archived schedule, bounds and native receipt.
+It does not execute the private image. Keep all four completed builds and
+use --cuts N to retain only the first N of 124 early stops. Missing floors
+revert to zero. The generated Lean statement assumes the retained lower
+bounds and (for a minimum) the attained packed price. It covers every
+finite expression in Recursive.charge, including arbitrarily deep edits.
+The 555030 fixed bytes and the target are shared across this universe.
+No claim covers unrelated programs or proves native x86 semantics.
+
+Two distributions answer different questions.
+
+* Syntax. Use 00 for seed, 01 for expansion, 10 for ordered composition,
+  and 11 followed by a three-bit index for a flip (index 7 reserved).
+  Each constructor is followed by its children in order. Starting from
+  seed at depth zero, pool disjoint spellings by XOR key and reader flag.
+  The recurrence counts each ordered pair once. --depth 0..8 controls
+  only the scheduling prior. Unassigned slots include reserved paths and
+  deeper trees. A zero weight never removes an obligation. Lean checks
+  aggregate capacity. Python computes the grouped convolution and tests
+  it against independent enumeration through depth two.
+* Executable cost. Each compact key receives a distinct fixed seven-bit
+  tag followed by its unique image for this fixed target and model.
+  This analytical prefix code has one word per tag. The tag cancels in
+  ratios and is not shipped. Reader dominance removes expanded variants
+  from the minimum proof. The identical semantic key is counted once
+  regardless of syntax. residual_upper_pow2 gives multiplicities by
+  exponent e for the sum of 2^e over unpriced compact keys, relative
+  to the incumbent. Each e is eight times the incumbent minus floor
+  difference in bytes. These are upper bounds, not attained probabilities.
+
+One byte cheaper means at least 256 incumbent units. For a second,
+conservative decision test on **all** 128 keys, cap each contribution
+at 256 and round positive fractions up to one. This preserves detection
+of a single cheaper key. The capped sum need not upper-bound the uncapped
+sum. The check is equivalent to covering every key with a sufficient
+floor here. It does not create new semantic lower bounds.
+
+With 122 cuts, the score is 638. Keys 40 and 41 require packed floors
+of 14415 bytes. Lean proves any improvement must fall in that list and
+generates the remaining sufficient hypotheses. All 124 cuts give 128,
+strictly below 256, closing the archived 569445-byte result at key 87.
+Unpriced ties can still exist.
