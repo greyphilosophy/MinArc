@@ -216,3 +216,9 @@ python3 research/shortest_x86/frontier_cli.py shared-corrections audit
 lean -DwarningAsError=true research/shortest_x86/sharing/Factor.lean
 python3 -m unittest research.shortest_x86.sharing.test_factor
 python3 research/shortest_x86/frontier_cli.py factor99
+(
+  cd research/shortest_x86/tempering
+  lean -DwarningAsError=true -o "$build/Tempering.olean" Tempering.lean
+  lean -DwarningAsError=true Minimum.lean
+)
+python3 -m unittest research.shortest_x86.tempering.test_tempering
