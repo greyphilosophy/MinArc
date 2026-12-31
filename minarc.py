@@ -176,7 +176,7 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,forest=False):
     if automatic:
         from optimization import automatic as router
         audit=router.ledger(HEADER.size)
@@ -343,6 +343,22 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                         ledger[-1]["filter_"+str(packet[4])]=len(packet)
                 if stats is not None:
                     stats["paq_saved"] = stats.get("paq_saved", 0) + old_size - len(buf)
+            if forest and 4096 <= len(data) <= 64*MIB:
+                from optimization import format_tree
+                old_size = len(buf)
+                with tempfile.TemporaryDirectory(dir=temp) as td:
+                    source, trial = Path(td)/"source", Path(td)/"trial"
+                    source.write_bytes(data)
+                    run("online", ["forest", source], td, trial)
+                    native = trial.read_bytes()
+                check(len(native)>=17 and native[:4]==b"OCF2" and
+                      int.from_bytes(native[4:8],"little")==len(data), "invalid OCF2")
+                tree = format_tree.encode(data)
+                buf = min(buf, native, tree, key=len)
+                if ledger is not None and len(ledger)>rows:
+                    ledger[-1].update(forest=len(native),format_tree=len(tree))
+                if stats is not None:
+                    stats["forest_saved"] = stats.get("forest_saved", 0) + old_size - len(buf)
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
@@ -363,7 +379,7 @@ def uncode(src,temp,out,cache=()):
             signature=f.read(4)
         if signature==b"JX01":
             run("joint_read",["d",src],temp,out)
-        elif signature in (b"OCM1",b"OCX1",b"OCP1"):
+        elif signature in (b"OCM1",b"OCX1",b"OCP1",b"OCF2"):
             run("online" if (CORE/"online").is_file() else "joint_read",["d",src],temp,out)
         else:
             run("restore",[src],temp,out)
@@ -379,6 +395,9 @@ def decode_member(data, n, size, magic, members, temp):
         return restore_layout(data, n, lambda pkt: read_outcome(pkt, temp))
     if magic in FLAGGED_BANK and data[0] in TAGS:
         raise ValueError("missing bank flag")
+    if data[:4] == b"OFT1" and not SLIM:
+        from optimization import format_tree
+        return format_tree.restore(data, n)
     if data[:4] == b"OCF1" and not SLIM:
         from optimization import paq_filters
         return paq_filters.restore(data, n)
@@ -517,6 +536,8 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--forest",action="store_true",
+                               help="try gated forest and recursive formats (OCF2/OFT1)")
                 p.add_argument("--paq",action="store_true",
                                help="offer structural models and filters (requires OCP1/OCF1 reader)")
                 p.add_argument("--steiner",action="store_true",
@@ -572,6 +593,8 @@ def main():
         p.add_argument("--cache",type=Path)
         p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
     args=parser.parse_args()
+    if getattr(args,"forest",False) and (args.general_only or args.no_experts):
+        parser.error("--forest requires online experts")
     if getattr(args,"paq",False) and (args.general_only or args.no_experts):
         parser.error("--paq requires online experts")
     if getattr(args,"function_depth",None) is not None:
@@ -656,7 +679,8 @@ def main():
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
-                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,paq=not SLIM and args.paq)
+                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,paq=not SLIM and args.paq,
+                     forest=not SLIM and args.forest)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -713,6 +737,9 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if "forest_saved" in stats:
+            report["forest_saved"] = stats.pop("forest_saved")
+            incumbent += report["forest_saved"]
         if "paq_saved" in stats:
             report["paq_saved"] = stats.pop("paq_saved")
             incumbent += report["paq_saved"]

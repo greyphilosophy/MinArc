@@ -286,3 +286,19 @@ online structural predictor and reversible file filters to the existing member
 competition. Old packets win ties. Compression takes an extra online pass.
 Readers predating this option cannot read winning OCP1 or OCF1 packets.
 Omit the flag for legacy output. See [the comparison and measurements](PAQ.md).
+
+### Gated forest and recursive formats
+
+General's optional `--forest` flag compares two more complete packets on
+members of at least 4096 bytes. OCF2 adds a three-graph dynamic Markov
+forest, three quantized recurrent cells, sparse substitution-tolerant
+matches and context-specific readouts. OFT1 recursively compares format
+filters, byte-class splits and leaf compressors. Use `--paq --forest` to
+also keep all standalone PAQ-inspired offers. Both flags require updated
+readers when new packets win. Earlier archives retain their decoding rules.
+
+Build with `bash core/build.sh`, then try
+`python3 minarc.py compress input output.mna --forest` and
+`python3 minarc.py decompress output.mna restored`.
+The [benchmark driver](research/bench_forest.py) compares these offers
+against a saved one-member incumbent and a separately installed PAQ8PX.
