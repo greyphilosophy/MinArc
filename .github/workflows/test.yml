@@ -63,3 +63,6 @@ jobs:
           lean -DwarningAsError=true Levin.lean
           lean -DwarningAsError=true LevinPrice.lean
           python3 -m unittest test_levin
+          lean -DwarningAsError=true Cycles.lean
+          lean -DwarningAsError=true CyclePrice.lean
+          python3 -m unittest test_cycles
