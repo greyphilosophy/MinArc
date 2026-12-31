@@ -65,3 +65,13 @@ class QuantTest(unittest.TestCase):
             (HERE / "Prices.lean").read_text(),
             certificate(rows).replace("RecurrencePrices", "QuantPrices"),
         )
+
+    def test_prior_native_receipt(self):
+        receipt = json.loads((HERE.parent / "suffix/native.json").read_text())
+        self.assertEqual(receipt["sha"], BASE["sha"])
+        self.assertTrue(receipt["native"] and receipt["exact"])
+        self.assertEqual((receipt["status"], receipt["size"]), (0, 3141622))
+        self.assertEqual(
+            receipt["output"],
+            "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        )

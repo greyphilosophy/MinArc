@@ -44,3 +44,16 @@ Final search cost was 193.224 CPU seconds (225.914 wall, maximum child
 RSS 91520 KiB). The screen and build subtotals are included. Two preliminary
 searches cost 43.662 and 36.919 CPU seconds. Preexisting cache generation,
 development, tests, proofs and CI are excluded. Native costs are separate.
+
+## Standalone evidence
+
+The rebuilt winner compared byte for byte equal to the saved 570198-byte
+control. Its SHA-256 and the digest of the manifest-order concatenation
+of the 14 independently checked originals match [the prior successful
+standalone receipt](../suffix/native.json). This verifies the identity
+of the previously tested program and expected output. Fresh execution
+did not complete. Two overlapping attempts ended with signal 9 without
+CPU receipts. A separate attempt also received signal 9 after 1019.980
+wall seconds, 819.941 CPU seconds and 685632 KiB peak child RSS. Cause
+unknown. Total measured research CPU including pilots and that attempt
+is at least 1093.746 seconds. The earlier successful replay is excluded.
