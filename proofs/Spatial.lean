@@ -692,3 +692,105 @@ theorem certificate :
   rw [measured] at h
   exact ⟨h.1.resolve_left (by decide), h.2⟩
 end SpatialCredit
+
+namespace SpatialContour
+
+-- A transition at distance 1..12 ahead and distance 0..14 behind.
+-- The two remaining codes denote no observed edge in the window.
+def edge (front back : Nat) := front + 16*back
+theorem unpack (front back : Nat) (f : front ≤ 13) (b : back ≤ 15) :
+    edge front back < 256 ∧ edge front back % 16 = front ∧
+    edge front back / 16 = back := by unfold edge; omega
+
+def triple (a b c : Nat) := a + 16*b + 256*c
+theorem tripleBound (a b c : Nat) (ha : a < 16) (hb : b < 16) (hc : c < 16) :
+    triple a b c < 4096 ∧ triple a b c % 16 = a ∧
+    triple a b c / 16 % 16 = b ∧ triple a b c / 256 = c := by
+  unfold triple; omega
+
+-- Each diagonal reads an existing bit in one of the eight causal windows.
+def offset (j r : Nat) := ((j%3+1)*r)/3
+theorem ray : ∀ j : Fin 6, ∀ r : Fin 9,
+    4 ≤ 12 - offset j.val r.val ∧ 12 + offset j.val r.val ≤ 20 := by decide
+theorem causal (pos stride row : Nat) (width : 16 ≤ stride) (above : 1 ≤ row) :
+    pos + 12 < pos + row*stride := by
+  have := Nat.mul_le_mul_right stride above
+  omega
+
+-- The silhouette uses only the number of marked pixels in a 2×3 tile.
+def tile (a b : List Bool) := (a ++ b).count true
+theorem tileSwap (a b : List Bool) : tile a b = tile b a := by
+  simp [tile, List.count_append, Nat.add_comm]
+theorem tileLimit (a b : List Bool) (ha : a.length = 3) (hb : b.length = 3) :
+    tile a b ≤ 6 := by
+  have h := List.count_le_length (a := true) (l := a ++ b)
+  simpa [tile,ha,hb] using h
+
+def slot (j hash : Nat) := j*65536 + hash%65536
+theorem disjoint (j k h g : Nat) (lt : j < k) : slot j h < slot k g := by
+  unfold slot; omega
+
+def observe (hit miss : Nat) :=
+  (min 255 (hit+1), if miss > 5 then 3+miss/2 else miss)
+theorem counters (hit miss : Nat) (h : miss ≤ 255) :
+    (observe hit miss).1 ≤ 255 ∧ (observe hit miss).2 ≤ 255 := by
+  simp only [observe]; split <;> omega
+
+end SpatialContour
+
+namespace SpatialContour
+-- The same target-aligned raster is read by both sides. Bits 8..15 of
+-- each historical row form the central 8x8 square. The side windows
+-- deliberately overlap it, including earlier and later columns.
+def column (pixel : Nat → Nat → Nat) (j : Nat) :=
+  (List.range 8).foldl (fun v i => 2*v + pixel (i+1) (8+j)) 0
+
+theorem packed (xs : List Nat) (bit : Nat → Nat) (v : Nat)
+    (h : ∀ i, bit i < 2) :
+    xs.foldl (fun a i => 2*a + bit i) v < (v+1)*2^xs.length := by
+  induction xs generalizing v with
+  | nil => simp
+  | cons a xs ih =>
+    simp only [List.foldl_cons, List.length_cons, Nat.pow_succ]
+    apply Nat.lt_of_lt_of_le (ih _)
+    have bound : 2*v + bit a + 1 ≤ (v+1)*2 := by have := h a; omega
+    exact Nat.le_trans (Nat.mul_le_mul_right (2^xs.length) bound)
+      (by rw [Nat.mul_assoc, Nat.mul_comm 2]; exact Nat.le_refl _)
+
+theorem embedding (pixel : Nat → Nat → Nat) (j : Nat)
+    (h : ∀ r k, pixel r k < 2) : column pixel j < 256 := by
+  have H := packed (List.range 8) (fun i => pixel (i+1) (8+j)) 0
+    (fun i => h _ _)
+  simpa [column] using H
+
+theorem separate (i j : Nat) (hi : i < 8) (hj : j < 8) :
+    26+i < 34+j ∧ 34+i < 42+j ∧ 42+j < 50 := by omega
+
+-- Even if every extended embedding saturates, summation fits signed int.
+theorem sumBound : 50*8192 < (2:Nat)^31 ∧ 128*8192 < (2:Nat)^31 := by decide
+
+end SpatialContour
+
+namespace SpatialContour
+
+-- The selector occupies the existing one-byte SPB1 field.
+def modes : List Nat := [120,121,122,123,124]
+theorem selectors : ∀ m ∈ modes, 115 < m ∧ m < 256 := by decide
+
+-- Twelve adjacent, twelve run, twelve tile and twelve ray contexts.
+-- Optionally extend with 24 three-row contexts.
+theorem counts : 3*4+3*4+6*2+6*2 = 48 ∧ 48+4*6 = 72 ∧
+    26+8*3 = 50 ∧ 295*65536*4096 < (2:Nat)^63 := by decide
+
+def bodies : List Nat := [16769,16802,16628,16627,16499]
+def offers := SpatialCredit.offers ++ bodies.map Spatial.price
+set_option maxRecDepth 8192 in
+theorem measured : offers.foldl Spatial.keep (88+1+513216) = 16604 := by decide
+theorem certificate :
+    16604 ∈ offers ∧ 16604 ≤ 513305 ∧ ∀ x ∈ offers, 16604 ≤ x := by
+  have h := Spatial.minimum (88+1+513216) offers
+  rw [measured] at h
+  exact ⟨h.1.resolve_left (by decide), h.2⟩
+theorem comparison : 16604 + 302 = 16906 ∧ 16604 + 436 = 17040 := by decide
+
+end SpatialContour
