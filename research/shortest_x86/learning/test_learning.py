@@ -43,3 +43,13 @@ int main(){
             subprocess.run(['g++','-O2','-fsanitize=undefined','-fno-sanitize-recover=all',
                             'test.cpp','-o','test'],cwd=d,check=True)
             subprocess.run([d/'test'],cwd=d,check=True)
+
+    def test_evidence(self):
+        from . import runner
+        evidence=runner.read(runner.HERE/'results.json')
+        rows=evidence['rows']
+        self.assertEqual(runner.verify()['offers'],20)
+        for bad in (rows[:-1],rows+[rows[0]], [dict(rows[0],total=1)]+rows[1:]):
+            with self.assertRaises(ValueError):
+                runner.validate(bad)
+        self.assertEqual(runner.certificate(rows),runner.certificate(rows[::-1]))

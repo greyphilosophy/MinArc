@@ -53,3 +53,49 @@ loader. Native mode replays the cheapest complete image against the manifest
 in a fresh directory with no stdin, environment, trace or external model.
 Lean models exact arithmetic properties. Compiler behavior, measurements,
 state synchronization in generated C++ and native execution are empirical.
+
+## Measured Calgary results
+
+Full corpus, GCC 14.2, x86-64 Linux. Both layouts are in results.json.
+The table uses the cheaper layout and adds 61,369 fixed bytes to the
+main and packed sizes. These cover 37,467 seismic sample bytes, 4,573
+breaks, 18,249 picture bytes and 1,080 loader and framing bytes.
+The packed cost includes the 4,800-byte uncompressed seismic header's
+compressed contribution and reader code. Training tables use runtime RAM.
+
+| Model | Main | Packed | ELF | Delta |
+|---|---:|---:|---:|---:|
+| shared | 493731 | 14399 | 569499 | 0 |
+| escape | 493736 | 14466 | 569571 | +72 |
+| ghost | 493758 | 14438 | 569565 | +66 |
+| credit | 494272 | 14450 | 570091 | +592 |
+| pool | 493708 | 14473 | 569550 | +51 |
+| width | 493780 | 14469 | 569618 | +119 |
+| regime | 493783 | 14475 | 569627 | +128 |
+| blend | 493776 | 14445 | 569590 | +91 |
+| share | 493722 | 14454 | 569545 | +46 |
+| joint | 494158 | 14722 | 570249 | +750 |
+
+The shared control is a reproduction of an existing private build.
+It saves 80 bytes relative to the PR 149 cross4096 result. The screen
+ranked regime first by 0.242 bits. Neither that gain nor the two full
+payload reductions survived complete executable pricing.
+
+The winning SHA-256 d8e513e0b3317d302e6dd2d2b5e260af733d368e2bac1629ab6ca3d86340c06b
+reproduced all 3,141,622 bytes standalone on attempt four. Three runs
+ended with signal 9 before output. Cause undetermined. The first used the
+identical saved executable, subsequent runs the fresh build. Peak child
+RSS on success was 777,884 KiB. Other images passed inner handoff checks.
+
+Screen CPU was 99.157 s. Full builds took 5,095.595 s including four
+setups, ten forecasts of 18,022,496 decisions, arithmetic recoding,
+both links and handoff checks. Failed attempts used 1,627.952 s combined.
+Successful verification used 1,334.694 s (1,363.932 s wall). Total
+8,157.397 CPU s before rounding. Four independent batches overlapped.
+Excludes inherited seed and teacher generation, prior tuning, development,
+tests, Lean and CI. Measurements are in-sample. Only the 20 listed prices
+are certified. The standalone result is externally measured.
+
+Run the learning audit, check Prices.lean and run the regression suite
+to verify receipt consistency. Each layout pair has one pair_cost in
+the second row. Setups and pair costs are included in batch totals.

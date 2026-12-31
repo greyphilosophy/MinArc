@@ -66,7 +66,15 @@ def verify():
     r.check(set(data['screen']['rows'])==set(MENU))
     for loss,ppm,nodes in data['screen']['rows'].values():
         r.check(0 < loss < 524288 and 0 < ppm < 524288 and nodes>0)
-    costs = [data['screen']['cost'],*data['batches'],native['cost'],*data['extra']]
+    r.check(len(data['setup'])==len(BATCHES))
+    r.check(len(data['extra'])>=3)
+    for rec in data['extra']:
+        r.check(rec['sha']==winner['sha'] and rec['status']==-9 and not rec['exact'])
+    for names,setup,cost in zip(BATCHES,data['setup'],data['batches']):
+        pairs=sum(cpu(x['pair_cost']) for x in rows if not x['columns'] and x['name'] in names)
+        r.check(0 < cpu(setup) and 0 <= cpu(cost)-cpu(setup)-pairs < 1)
+    costs = [data['screen']['cost'],*data['batches'],native['cost']]
+    costs.extend(rec['cost'] for rec in data['extra'])
     r.check(len(data['batches'])==len(BATCHES) and all(cpu(c)>0 for c in costs))
     return dict(name=winner['name'],total=winner['total'],sha=winner['sha'],
                 cpu=sum(map(cpu,costs)),offers=len(rows))
@@ -94,6 +102,8 @@ def run(mode,*paths):
     exe=w/str(index)/'winner.run'
     r.check(sha256(exe.read_bytes()).hexdigest()==winner['sha'])
     (w/'Prices.lean').write_text(certificate(rows))
+    total=sum(map(cpu,batches))
     if mode=='native':
         verify_pinned(exe,cal,w/'native.json',winner['total'],winner['sha'])
-    return dict(winner=winner,cpu=sum(map(cpu,batches)))
+        total+=cpu(read(w/'native.json')['cost'])
+    return dict(winner=winner,cpu=total)
