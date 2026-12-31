@@ -168,3 +168,9 @@ lean -DwarningAsError=true research/shortest_x86/positional/Positional.lean
 )
 python3 -m unittest research.shortest_x86.sharing.test_shared
 python3 research/shortest_x86/frontier_cli.py shared-corrections audit
+(
+  cd research/shortest_x86/architecture
+  lean -DwarningAsError=true Sharing.lean
+  python3 -m unittest test_sharing
+  python3 ../frontier_cli.py sharing
+)
