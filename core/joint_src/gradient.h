@@ -38,9 +38,9 @@ struct Learner {
 #ifndef JX_READ
 using Vec=array<double,N>;
 struct State {double w=0;Vec d{};};
-struct Result {Vec g{},f{};};
+struct Result {Vec g{},f{};array<Vec,N> cross{};};
 // Forward Jacobian of *all* active weights with respect to every rate.
-static Result sensitivity(const vector<Event> &data,const Vec &eta){
+template<bool full=false> static Result sensitivity(const vector<Event> &data,const Vec &eta){
     vector<State> bank(slots);
     Result res;
     for(auto e:data){
@@ -53,6 +53,10 @@ static Result sensitivity(const vector<Event> &data,const Vec &eta){
         }
         if(m<=.5||m>=2){z.fill(0);m=clamp(m,.5,2.);}
         double a=e.q()*m,p=a/(a+65536-e.q()),err=e.y()-p,h=p*(1-p);
+        if constexpr(full){
+            for(U i=0;i<N;i++)for(U j=0;j<=i;j++)
+                res.cross[i][j]+=h*(z[i]/m)*(z[j]/m);
+        }
         for(U k=0;k<N;k++){
             double t=z[k]/m;
             res.g[k]-=err*t;
@@ -70,11 +74,14 @@ static Result sensitivity(const vector<Event> &data,const Vec &eta){
             }
         }
     }
+    if constexpr(full)
+        for(U i=0;i<N;i++)for(U j=0;j<i;j++)res.cross[j][i]=res.cross[i][j];
     return res;
 }
-template<class Submit> static void optimize(const vector<Event> &data,Submit submit){
+template<class Submit> static Rates optimize(const vector<Event> &data,Submit submit){
     Vec eta;eta.fill(8./16384);
     vector<Rates> seen;
+    Rates seed{};size_t shortest=SIZE_MAX;
     for(int pass=0;pass<5;pass++){
         auto s=sensitivity(data,eta);
         Rates r{};
@@ -97,8 +104,10 @@ template<class Submit> static void optimize(const vector<Event> &data,Submit sub
         cerr<<" "<<stream.size()<<"\n";
         Bytes packet(r.begin(),r.end());
         packet.insert(packet.end(),stream.begin(),stream.end());
+        if(packet.size()<shortest){shortest=packet.size();seed=r;}
         submit(move(packet));
     }
+    return seed;
 }
 #endif
 }

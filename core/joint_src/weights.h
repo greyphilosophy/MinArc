@@ -73,6 +73,7 @@ struct Layer {
 #include "events.h"
 #include "arithmetic.h"
 #include "gradient.h"
+#include "geometry.h"
 #ifndef JX_READ
 #include "fit.h"
 #endif
@@ -133,7 +134,7 @@ static array<Bytes,count+1> price(const Bytes &raw,Discovery *search=nullptr,vec
     return streams;
 }
 static Bytes restore(Bytes packet,U n,U mode){
-    require(mode>=first && mode<=gradient::mode);
+    require((mode>=first && mode<=gradient::mode) || mode==geometry::mode);
     memset(weights,0,sizeof(weights));
     Bytes data(pad+n);
     vector<Cell> cells(1<<25);vector<U> last(1<<21);
@@ -141,8 +142,9 @@ static Bytes restore(Bytes packet,U n,U mode){
     unique_ptr<Machine> custom;
     Calibrator fitted;
     gradient::Learner learner;
-    if(mode==gradient::mode){
-        learner.parse(packet);
+    if(mode==gradient::mode || mode==geometry::mode){
+        if(mode==geometry::mode)learner.rate=geometry::unpack(packet);
+        else learner.parse(packet);
         expert->selected=3;
         expert->learner=&learner;
     }else if(mode==fittedMode){

@@ -109,6 +109,8 @@ lean -DwarningAsError=true proofs/Structured.lean
 lean -DwarningAsError=true proofs/Causal.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
 lean -DwarningAsError=true proofs/DecodedGradient.lean
+lean -DwarningAsError=true proofs/WeightGeometry.lean
+python3 -m unittest test_geometry.WeightGeometry.test_receipts test_geometry.WeightGeometry.test_search
 python3 -m unittest test_gradient.GradientTests.test_prices
 lean -DwarningAsError=true -o "$build/proofs/ImageModels.olean" proofs/ImageModels.lean
 lean -DwarningAsError=true -o "$build/proofs/ImageRefinement.olean" proofs/ImageRefinement.lean
