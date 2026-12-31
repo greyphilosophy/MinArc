@@ -21,10 +21,10 @@ def setup(w, seed, cal):
     return data+packet[42581:]
 
 
-def link(w, packet, columns, src):
+def link(w, packet, columns, src, *, old_main=496323):
     (w/'adaptive_expert.h').write_text(src)
     main = (w/'main').read_bytes()
-    geo = len(packet) - 496323 - 22826
+    geo = len(packet) - old_main - 22826
     payload = packet[:geo]+main+packet[-22826:]
     reader = r.decoder(w,len(main),columns)
     for key, value in [('cursor=42581;', f'cursor={geo};'),
