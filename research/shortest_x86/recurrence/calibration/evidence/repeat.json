@@ -1,0 +1,22 @@
+{
+  "first": {
+    "pick": "base",
+    "cost": {
+      "wall": 172.89592279099998,
+      "parent": 4.566514471,
+      "child_user": 121.627323,
+      "child_system": 12.406851
+    },
+    "peak_child_kib": 140248
+  },
+  "second": {
+    "pick": "base",
+    "cost": {
+      "wall": 93.29412532599963,
+      "parent": 0.78358829,
+      "child_user": 54.477814,
+      "child_system": 5.690734
+    },
+    "peak_child_kib": 72192
+  }
+}
