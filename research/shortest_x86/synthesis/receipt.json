@@ -1,0 +1,37 @@
+{
+  "size": 571307,
+  "rotation": 5,
+  "bias": 192,
+  "anchor": 16,
+  "reuse": true,
+  "code": 26,
+  "digits": 78,
+  "layouts": 10436,
+  "ties": 1,
+  "sha": "44f65bd0a6e2e81d684be51736cc1722a83390f3f6a85fc8c7b68c066ad51dd2",
+  "setup_and_search_cpu": 1.5190858269999998,
+  "interval": [
+    2978887498,
+    3018017661
+  ],
+  "overlaps": {
+    "1": {
+      "word": 2978887680,
+      "size": 571318,
+      "sha": "13dd8096a125eb9f13f9f5f454e37aa3ee1b62e3d6179751841f5724788257b1"
+    },
+    "2": {
+      "word": 2978938880,
+      "size": 571317,
+      "sha": "7a554d5ee241e203b523a15cba4a3fa9d1417254011622d91f5c8bc7b49bd015"
+    },
+    "3": {
+      "word": 2986344448,
+      "size": 571316,
+      "sha": "109788b94c839f3c8f57e99162cc39947476224933d2193f4c8e691f00d12fc9"
+    }
+  },
+  "combined_layouts": 41744,
+  "cpu": 5.294492292999999,
+  "wall": 6.292692573006207
+}

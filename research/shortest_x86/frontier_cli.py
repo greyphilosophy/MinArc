@@ -168,6 +168,12 @@ def main():
     residual=subs.add_parser('conditional',help='check or replay the conditional Calgary frontier')
     residual.add_argument('directory',type=Path,nargs='?',help='linked build directory or winning ELF')
     residual.add_argument('--calgary',type=Path,help='replay selected ELF on full concatenation')
+    joint=subs.add_parser('weighted-joint',help='price Calgary coefficients, tables and side endpoints')
+    joint.add_argument('control',type=Path)
+    joint.add_argument('calgary',type=Path)
+    joint.add_argument('events',type=Path)
+    joint.add_argument('directory',type=Path)
+    joint.add_argument('--replay',action='store_true')
     weighted=subs.add_parser('weighted-masks',help='synthesize Calgary mask arithmetic')
     weighted.add_argument('control',type=Path)
     weighted.add_argument('output',type=Path)
@@ -177,6 +183,10 @@ def main():
     db.add_argument("--fallback",type=Path,help="also offer the pinned 569579-byte standalone image")
     db.add_argument("--free",action="store_true",help="omit the second-term penalty during fitting")
     args=parser.parse_args()
+    if args.command=='weighted-joint':
+        from synthesis.runner import run
+        print(json.dumps(run(args),indent=2))
+        return
     if args.command=="double-base":
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))

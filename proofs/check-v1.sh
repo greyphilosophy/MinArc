@@ -225,6 +225,8 @@ python3 research/shortest_x86/frontier_cli.py row-layout audit
 python3 -m unittest research.shortest_x86.rowbank.test_search
 python3 research/shortest_x86/frontier_cli.py rowbank audit
 python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
+lean -DwarningAsError=true research/shortest_x86/synthesis/Joint.lean
+(cd research/shortest_x86 && python3 -m unittest test_weighted_joint)
 
 (
   cd research/shortest_x86/sharing
