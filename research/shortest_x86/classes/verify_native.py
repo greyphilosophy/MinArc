@@ -1,0 +1,29 @@
+"""Compare the pinned winner against all 14 Calgary files in manifest order."""
+import json,resource,subprocess,sys,time
+from pathlib import Path
+from transform_classes import HERE,require,digest
+
+def corpus(cal):
+    files=[]
+    for line in (HERE/'../../calgary.sha256').read_text().splitlines():
+        h,name=line.split()
+        raw=(cal/name).read_bytes()
+        require(digest(raw)==h)
+        files.append(raw)
+    require(len(files)==14 and sum(map(len,files))==3141622)
+    return b''.join(files)
+
+if __name__=='__main__':
+    image,cal,out=map(Path,sys.argv[1:])
+    target=corpus(cal)
+    sha=digest(image.read_bytes())
+    require(sha=='b06d03dbc1fabfc8c3477220b129314d9d7ed7587daf9e2dda94345f23dc8316')
+    start=time.monotonic()
+    run=subprocess.run([image.resolve()],stdout=subprocess.PIPE)
+    u=resource.getrusage(-1)
+    row=dict(image=sha,exit=run.returncode,wall=time.monotonic()-start,
+             user=u.ru_utime,system=u.ru_stime,peak_KiB=u.ru_maxrss,
+             size=len(run.stdout),output=digest(run.stdout),exact=run.stdout==target)
+    out.write_text(json.dumps(row,indent=2))
+    print(row)
+    require(run.returncode==0 and row['exact'])
