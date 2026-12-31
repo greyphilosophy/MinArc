@@ -261,7 +261,27 @@ static void transform(void) {
 #endif
             }
 #endif
-#ifdef OVERLAP
+#if defined(OVERLAP) && OVERLAP >= 4
+            // Two overlapping routes: learned base and a calibration cell.
+            // Condition on base confidence and agreement with causal copies.
+            static struct Cell { U count[2], prior; } cells[OVERLAP==7 ? 9216 : 1152];
+            U route=(match ? 1+((candidate>>k)&1) : 0);
+            if (i && ((256+a)>>(k+1))==prefix)
+                route+=3*(1+((a>>k)&1));
+            U bin=(U)p>>5;
+            U index=bin+128*route;
+            if (OVERLAP==7) index+=128*9*k;
+            struct Cell *cell=&cells[index];
+            U *counts=cell->count, total=counts[0]+counts[1];
+            U member=bin*32+16;
+            if (OVERLAP!=4)
+                member=(counts[1]*4096+16*member+total/2)/(total+16);
+            if (!member) member=1;
+            if (member>=4096) member=4095;
+            U w=OVERLAP==5 ? 1024 : cell->prior+1;
+            U base=p;
+            p=((4096-w)*base+w*member+2048)>>12;
+#elif defined(OVERLAP)
             // Full binary support plus two possible singleton continuations.
             // Redistribute missing slots to the base. Round once, ties to one.
             int mass=16*p;
@@ -277,6 +297,15 @@ static void transform(void) {
             if (!trace || putc(p&255,trace)==EOF || putc(p>>8,trace)==EOF) exit(2);
 #endif
             unsigned y=bit(p,(data[i]>>k)&1);
+#if defined(OVERLAP) && OVERLAP >= 4
+            // Bayesian update after observing y. Reserve one unit per route.
+            U hit=w*(y ? member : 4096-member);
+            U other=(4096-w)*(y ? base : 4096-base);
+            cell->prior=(4094ull*hit+(hit+other)/2)/(hit+other);
+            ++counts[y];
+            if (total>=1023) { counts[0]>>=1; counts[1]>>=1; }
+            p=base; // Train the base expert on its own errors.
+#endif
             if (MIX) {
 #if POLICY == 7 || POLICY == 8
                 compete(prefix,256+a,x,m,(int)y);

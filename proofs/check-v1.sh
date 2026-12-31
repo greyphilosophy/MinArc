@@ -8,6 +8,9 @@ lean -DwarningAsError=true research/shortest_x86/DoublePrices.lean
 python3 -m unittest optimization.test_guild_search
 lean -DwarningAsError=true proofs/X86General.lean
 lean -DwarningAsError=true proofs/WalshOffer.lean
+python3 research/shortest_x86/output_search/rate_check.py
+lean -DwarningAsError=true research/shortest_x86/output_search/AdaptiveRate.lean
+lean -DwarningAsError=true research/shortest_x86/output_search/RateMinimum.lean
 python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
 (
   cd research/shortest_x86
@@ -142,6 +145,8 @@ lean -DwarningAsError=true proofs/Structured.lean
   python3 ../frontier_cli.py shtuka --audit
 )
 lean -DwarningAsError=true proofs/Causal.lean
+python3 -m unittest research.gap.test_ledger
+lean -DwarningAsError=true -o "$build/proofs/PayloadGap.olean" proofs/PayloadGap.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
 lean -DwarningAsError=true proofs/DecodedGradient.lean
 lean -DwarningAsError=true proofs/WeightGeometry.lean
