@@ -42,5 +42,8 @@ extern "C" __attribute__((noreturn,force_align_arg_pointer)) void start() {
     for (int i=0;i<32;i++) r.next();
     tables();
     online_model<true>(data_bytes,r,cells,last);
+#ifdef GLN_ROUTE
+    #include "../../research/gln/inverse.inc"
+#endif
     emit_bytes(data_bytes.data()+pad);
 }

@@ -24,7 +24,7 @@ class ArchiveDispatch(unittest.TestCase):
         self.assertEqual(output.read_bytes(), expected)
 
     def test_member_versions(self):
-        versions = [f"MNA{i}".encode() for i in range(1, 10)] + [b"MNS1"]
+        versions = [f"MNA{i}".encode() for i in range(1, 10)] + [b"MNS1", b"MNAA"]
         for tag, module, first in [
             (b"T", "template_codec", 2),
             (b"G", "optimization.graph_codec", 6),

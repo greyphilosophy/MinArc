@@ -40,7 +40,10 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    plan_share=subs.add_parser('sharing',help='saturate Plan 26 sharing rewrites')
+    plan_share.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     architecture=subs.add_parser('architecture',help='synthesize and price Calgary predictive graphs')
+    architecture.add_argument('--seven',action='store_true',help='search compact seven-bank residuals')
     architecture.add_argument('paths',type=Path,nargs='*',metavar='PATH',
                               help='CONTROL CALGARY CACHE NEW_DIRECTORY (omit to audit)')
     check=subs.add_parser('check')
@@ -81,7 +84,15 @@ def main():
     modes=structures.add_mutually_exclusive_group()
     modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
     modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
+    state=subs.add_parser('shtuka',help='screen equivalent states and price three mask readers')
+    state.add_argument('--audit',action='store_true')
+    state.add_argument('inputs',type=Path,nargs='?')
+    state.add_argument('directory',type=Path,nargs='?')
     branches=subs.add_parser('branches',help='prune Calgary predictor and transform choices')
+    gain=subs.add_parser('gain',help='screen residual features and price Calgary branches')
+    gain.add_argument('--audit',action='store_true')
+    for arg in ['cache','calgary','image','directory']:
+        gain.add_argument(arg,type=Path,nargs='?')
     mode=branches.add_mutually_exclusive_group()
     mode.add_argument('--audit',action='store_true')
     mode.add_argument('--compare',action='store_true',help='also replay the full grid')
@@ -93,6 +104,10 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    sharing=subs.add_parser('shared-corrections', help='discover grouped second-stage updates')
+    sharing.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        sharing.add_argument(arg,type=Path,nargs='?')
     pos=subs.add_parser("positional",help="discover Calgary mask bases and verify cached traces")
     for arg in ("control","cache","directory"):
         pos.add_argument(arg,type=Path)
@@ -119,12 +134,45 @@ def main():
         print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
                          else optimizer.check(),indent=2))
         return
+    if args.command=='shared-corrections':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.sharing import run, verify
+        if args.mode=='audit':
+            data=json.loads((run.HERE/'report.json').read_text())
+            run.check(verify.certificate(data)==(run.HERE/'Ledger.lean').read_text())
+            print(verify.audit(data)[0])
+            return
+        if not args.directory or not args.corpus:
+            sharing.error('provide DIRECTORY CALGARY')
+        if args.mode=='bench':
+            if not args.cache or not args.control:
+                sharing.error('provide NEW_DIRECTORY CALGARY CONTROL CACHE')
+            return run.benchmark(args.directory.resolve(),args.cache.resolve(),
+                                 args.control.resolve(),args.corpus.resolve())
+        return verify.verify(args.directory.resolve(),args.corpus.resolve(),args.mode=='native')
     if args.command=="positional":
         from positional.bench import bench as positional_bench
         return positional_bench(args.control,args.cache,args.directory)
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)
+    if args.command=='shtuka':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import shtuka
+        if (args.audit and args.inputs) or (not args.audit and not args.directory):
+            state.error('expected --audit or INPUTS NEW_DIRECTORY')
+        print(shtuka.run(args))
+        return
+    if args.command=='gain':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import gain_search
+        if not args.audit and not args.directory:
+            gain.error('expected --audit or CACHE CALGARY IMAGE DIRECTORY')
+        print(json.dumps(gain_search.run(args),indent=2))
+        return
     if args.command=='branches':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
@@ -181,6 +229,14 @@ def main():
         from dequant.summary import summarize
         print(json.dumps(summarize(args.directory),indent=2))
         return
+    if args.command=='sharing':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'architecture'))
+        import sharing as engine
+        if len(args.paths) not in (0,4):
+            plan_share.error('supply CONTROL CALGARY CACHE NEW_DIRECTORY or no arguments')
+        print(json.dumps(engine.benchmark(*args.paths) if args.paths else engine.audit()))
+        return
     if args.command=='architecture':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parent/'architecture'))
@@ -188,6 +244,10 @@ def main():
         from runner import benchmark
         if len(args.paths) not in (0,4):
             architecture.error('supply CONTROL CALGARY CACHE NEW_DIRECTORY or no arguments')
+        if args.seven:
+            import seven
+            print(json.dumps(seven.benchmark(*args.paths) if args.paths else seven.published(),indent=2))
+            return
         print(json.dumps(benchmark(args.paths[3],*args.paths[:3]) if args.paths
                          else check_published(),indent=2))
         return

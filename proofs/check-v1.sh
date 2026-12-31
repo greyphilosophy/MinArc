@@ -15,6 +15,12 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
+lean -DwarningAsError=true proofs/Portfolio.lean
+(
+  cd research/shortest_x86/recursive_contexts
+  lean -o "$build/Joint.olean" Joint.lean
+  lean -DwarningAsError=true State.lean
+)
 for unit in Frontier TransformBytes Expansion; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
   lean -DwarningAsError=true "proofs/${unit}Tests.lean"
@@ -87,6 +93,8 @@ for unit in Segments Reconstruction; do
 done
 lean -DwarningAsError=true proofs/Steiner.lean
 lean -DwarningAsError=true proofs/SteinerResults.lean
+lean -DwarningAsError=true proofs/CausalGenerators.lean
+python3 -m unittest optimization.test_generators
 python3 -m unittest optimization.test_steiner
 python3 -m optimization.graph_proof > "$build/proofs/MeasuredGraph.lean"
 lean --root="$build" -DwarningAsError=true "$build/proofs/MeasuredGraph.lean"
@@ -113,10 +121,17 @@ lean -DwarningAsError=true proofs/Structured.lean
   lean -DwarningAsError=true -o "$build/Intermediate.olean" Intermediate.lean
   lean -DwarningAsError=true -o "$build/Pruning.olean" Pruning.lean
   lean -DwarningAsError=true BranchSearch.lean
+  lean -DwarningAsError=true Gain.lean
+  lean -DwarningAsError=true Replay.lean
+  lean -DwarningAsError=true gain_evidence/Ledger.lean
+  python3 -m unittest test_gain
+  python3 ../frontier_cli.py gain --audit
   python3 -m unittest test_classes test_intermediate test_pruning test_branch_search
   python3 ../frontier_cli.py intermediate --audit
   python3 ../frontier_cli.py intermediate --prune --audit
   python3 ../frontier_cli.py branches --audit
+  python3 -m unittest test_shtuka
+  python3 ../frontier_cli.py shtuka --audit
 )
 lean -DwarningAsError=true proofs/Causal.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
@@ -145,6 +160,7 @@ PY
   lean --run proofs/Trace.lean "$build/input" "$build/trace"
   echo "ffecab4e819cc1653a4c4cf22c46673d13623b88e226cbc6fedf593b78db45f2  $build/trace" | sha256sum -c -
 fi
+python3 -c 'import json; from optimization.portfolio import check_lean; check_lean(json.load(open("evidence/portfolio.json"))["rows"])'
 
 lean -DwarningAsError=true research/shortest_x86/context_rank/ContextRank.lean
 python3 research/shortest_x86/context_rank/check.py
@@ -156,3 +172,17 @@ python3 research/shortest_x86/frontier_cli.py conditional
 
 lean -DwarningAsError=true research/shortest_x86/positional/Positional.lean
 (cd research/shortest_x86 && python3 -m unittest positional.test_search)
+
+(
+  cd research/shortest_x86/sharing
+  lean -DwarningAsError=true -o "$build/Shared.olean" Shared.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
+)
+python3 -m unittest research.shortest_x86.sharing.test_shared
+python3 research/shortest_x86/frontier_cli.py shared-corrections audit
+(
+  cd research/shortest_x86/architecture
+  lean -DwarningAsError=true Sharing.lean
+  python3 -m unittest test_sharing
+  python3 ../frontier_cli.py sharing
+)
