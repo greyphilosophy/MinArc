@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493743,
+      "packed": 14493,
+      "total": 569605,
+      "sha": "585cc4829872e63c4e8c224ba0ec4995745fdefbb0b20b1722cff22c82a6d5d6",
+      "name": "flip",
+      "forecast": "f1e8f32e3fe5a124e64d84861a152df1da02e334acc2c7d1ecdf47ea4cb05de9",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443745.2029,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49996.76233,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493743,
+      "packed": 14495,
+      "total": 569607,
+      "sha": "16aa4e8dcf33abcbfbed0ff0d3bf26bb883a2dc3b2a1c6040e98aed3010ef2f7",
+      "name": "flip",
+      "forecast": "f1e8f32e3fe5a124e64d84861a152df1da02e334acc2c7d1ecdf47ea4cb05de9",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443745.2029,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49996.76233,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pair_cost": {
+        "wall": 20.0750972800015,
+        "parent": 0.34435330799999997,
+        "child_user": 7.780779000000001,
+        "child_system": 1.035959
+      }
+    }
+  ],
+  "cost": {
+    "wall": 20.0751502000021,
+    "parent": 0.34440255099999995,
+    "child_user": 7.780779000000001,
+    "child_system": 1.035959
+  },
+  "reused": "length"
+}
