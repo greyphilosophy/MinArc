@@ -1,4 +1,4 @@
-"""Synthesize Lean lower bounds and replay witnesses in tiny or expanded ALU profiles."""
+"""Synthesize Lean lower bounds and replay witnesses in tiny, expanded ALU or stateful profiles."""
 import argparse
 import sys
 from hashlib import sha256
@@ -216,9 +216,14 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--lean", default="lean")
     parser.add_argument("--fuel", type=int)
-    parser.add_argument("--grammar", choices=("tiny", "alu"), default="tiny")
+    parser.add_argument("--grammar", choices=("tiny", "alu", "state"), default="tiny")
     args = parser.parse_args()
-    if args.grammar == "alu":
+    if args.grammar == "state":
+        if __package__:
+            from . import state_search as engine
+        else:
+            import state_search as engine
+    elif args.grammar == "alu":
         if __package__:
             from . import alu_search as engine
         else:
