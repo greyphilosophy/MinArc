@@ -56,6 +56,9 @@ def main():
     recurrence=subs.add_parser('recurrence',help='synthesize periodic residual filters and mixer routes')
     recurrence.add_argument('mode',choices=('audit','bench'))
     recurrence.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    four=subs.add_parser('compact-four',help='minimize the fixed four-region cross4096 reader')
+    four.add_argument('mode',choices=('audit','plain','trim','control','native','native-control'))
+    four.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     predictive=subs.add_parser('predictive-partitions',help='learn causal probability corrections on cross4096')
     predictive.add_argument('mode',choices=('audit','bench','replay','native','native-rule'))
     predictive.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -262,6 +265,21 @@ def main():
                                             bench=args.mode=='bench',cache=args.cache)))
         else:
             calibration.error('audit takes no paths, prescreen needs NEW_DIRECTORY INCUMBENT SIGNALS, screen and bench also need CALGARY')
+        return
+    if args.command=='compact-four':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.predictive import compact, compact_audit
+        paths=[p.resolve() for p in args.paths]
+        if args.mode=='audit' and not paths:
+            result=compact_audit.validate(compact_audit.archived())
+        elif args.mode in compact_audit.MODES and len(paths)==2:
+            result=compact.run(*paths,args.mode)
+        elif args.mode in ('native','native-control') and len(paths)==2:
+            result=compact_audit.native('trim' if args.mode=='native' else 'control',*paths)
+        else:
+            four.error('audit, plain/trim/control NEW_DIR PARTITION_BENCH, native/native-control NEW_BUILD CALGARY')
+        print(json.dumps(result))
         return
     if args.command=='predictive-partitions':
         import sys
