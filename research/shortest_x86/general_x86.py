@@ -196,6 +196,15 @@ def evaluate(code,target,fuel,*,unicorn=False,tape=False,strict=False):
                 rax=(rax&~255)|((rax+(1 if b==0xc0 else -1))&255)
                 pc+=2
                 continue
+            if (a,b) in ((0xf6,0xd0),(0xf6,0xd8),(0xd0,0xc0),(0xd0,0xc8),
+                          (0xd0,0xe0),(0xd0,0xe8),(0xd0,0xf8)):
+                al = rax & 255
+                v = {0xd0:~al, 0xd8:-al, 0xc0:(al<<1)|(al>>7),
+                     0xc8:(al>>1)|(al<<7), 0xe0:al<<1, 0xe8:al>>1,
+                     0xf8:(al>>1)|(al&128)}[b]
+                rax = (rax & ~255) | (v & 255)
+                pc += 2
+                continue
             if a in (0x31,0x29) and b==0xc0:
                 rax=0
                 pc+=2

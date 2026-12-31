@@ -1,5 +1,6 @@
-"""Synthesize lower-bound proofs and matching tiny64-v1 witnesses."""
+"""Synthesize Lean lower bounds and replay witnesses in tiny or expanded ALU profiles."""
 import argparse
+import sys
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -215,12 +216,20 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--lean", default="lean")
     parser.add_argument("--fuel", type=int)
+    parser.add_argument("--grammar", choices=("tiny", "alu"), default="tiny")
     args = parser.parse_args()
+    if args.grammar == "alu":
+        if __package__:
+            from . import alu_search as engine
+        else:
+            import alu_search as engine
+    else:
+        engine = sys.modules[__name__]
     data = args.target.read_bytes()
-    code, report = discover(data, args.fuel)
+    code, report = engine.discover(data, args.fuel)
     args.out.mkdir(parents=True, exist_ok=False)
     path = args.out / "Certificate.lean"
-    path.write_text(source(certificate(data, code, report)))
+    path.write_text(engine.source(engine.certificate(data, code, report)))
     check(args.lean, path)
     report["status"] = "open" if report["open"] else "Lean lower meets replayed upper"
     (args.out / "witness.bin").write_bytes(code)
