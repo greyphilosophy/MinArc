@@ -74,6 +74,7 @@ struct Layer {
 #include "arithmetic.h"
 #include "gradient.h"
 #include "geometry.h"
+#include "dynamics.h"
 #ifndef JX_READ
 #include "fit.h"
 #endif
@@ -85,6 +86,7 @@ template<bool reading> struct Weighted : Experts {
     Discovery *search=nullptr;
     Machine *custom=nullptr;
     Calibrator *fitted=nullptr;
+    dynamics::Model *dynamicModel=nullptr;
     gradient::Learner *learner=nullptr;
     Layer layers[reading?1:count];
     AC streams[reading?1:count];
@@ -94,6 +96,7 @@ template<bool reading> struct Weighted : Experts {
         if constexpr(reading){
             if(custom)return custom->forecast(i);
             int q8=layers[0].predict(i,selected);
+            if(dynamicModel)return dynamicModel->predict(q8,fieldsOf(i,k,left,q8));
             if(learner)return learner->predict(q8,fieldsOf(i,k,left,q8));
             return fitted?int(fitted->predict(q8,fieldsOf(i,k,left,q8))):q8;
         }
@@ -109,6 +112,7 @@ template<bool reading> struct Weighted : Experts {
         if constexpr(reading){
             if(custom)custom->learn(bit);else layers[0].learn(bit,selected);
             if(fitted)fitted->update(bit);
+            if(dynamicModel)dynamicModel->learn(bit);
             if(learner)learner->learn(bit);
         }
         else for(int j=0;j<count;j++){
@@ -134,7 +138,7 @@ static array<Bytes,count+1> price(const Bytes &raw,Discovery *search=nullptr,vec
     return streams;
 }
 static Bytes restore(Bytes packet,U n,U mode){
-    require((mode>=first && mode<=gradient::mode) || mode==geometry::mode);
+    require((mode>=first && mode<=gradient::mode) || mode==geometry::mode || mode==dynamics::mode);
     memset(weights,0,sizeof(weights));
     Bytes data(pad+n);
     vector<Cell> cells(1<<25);vector<U> last(1<<21);
@@ -142,7 +146,12 @@ static Bytes restore(Bytes packet,U n,U mode){
     unique_ptr<Machine> custom;
     Calibrator fitted;
     gradient::Learner learner;
-    if(mode==gradient::mode || mode==geometry::mode){
+    dynamics::Model model;
+    if(mode==dynamics::mode){
+        model.parse(packet);
+        expert->selected=3;
+        expert->dynamicModel=&model;
+    }else if(mode==gradient::mode || mode==geometry::mode){
         if(mode==geometry::mode)learner.rate=geometry::unpack(packet);
         else learner.parse(packet);
         expert->selected=3;

@@ -23,3 +23,5 @@ jobs:
       - run: python3 test_online.py
       - run: lean -DwarningAsError=true proofs/OCM1Selection.lean
       - run: python3 test_trace.py
+      - run: lean -DwarningAsError=true proofs/LearningDynamics.lean
+      - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_dynamics
