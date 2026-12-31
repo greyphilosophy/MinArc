@@ -118,3 +118,75 @@ lean --run CheckScan.lean "$WORK/masses.bin"
 
 No corpus, raw forecasts, mass stream, executable or user-specific path
 belongs in the published evidence.
+
+## Measurements and review
+
+Both builds reproduced all 23 SHA-256 digests. All 23 candidates reached
+the prefix cutoff, including the control which tied. The complete audit
+found no rejected improvement. These are in-sample results. The best
+member of each subset is shown below.
+
+| Plan | Mask | Main | Packed | Fixed | Total |
+|---|---:|---:|---:|---:|---:|
+| Original | 0 | 493761 | 14449 | 61369 | 569579 |
+| Pooled calibration | 0 | 493763 | 14553 | 61369 | 569685 |
+| Two streams | 2 or 4 | 493762 | 14559 | 61369 | 569690 |
+| Group calibration | 2 or 10 | 493762 | 14567 | 61369 | 569698 |
+| Two streams and group calibration | 4 | 493762 | 14659 | 61369 | 569790 |
+
+The first measurement in [results.json](results.json) matches the
+[existing native receipt](../vocabulary/native.json) by executable hash.
+The 23 entries in [replay.json](replay.json) use **cached** forecasts.
+Each test recovers the inner image, rebuilds it from source and checks
+identity before replacing the neural teacher with its recorded predictions.
+The checker tests the predicted file index and every decoded outcome,
+including implied outcomes. The final independent geo and pic decoders
+run on the first replay. Subsequent runs check unchanged packet regions
+and dispatch code and fill those two untouched output spans with that
+verified result. Every reconstructed byte was compared against the
+manifest-verified 14 files. The cached tests do not certify standalone
+execution of the 22 alternatives.
+
+```sh
+python3 -m research.shortest_x86.neural_groups.replay REPLAY_DIR NEW_DIR CALGARY
+```
+
+CPU seconds sum parent CPU, child user and child system time. The full
+benchmark includes setup, compilation, recompression, termination,
+independent arithmetic decoding, both cutoff and uncapped passes, linking
+and checking each loader's recovered image. The C++ scan used 0.494 CPU
+seconds inside the benchmark. Of 183.678 CPU seconds in the candidate
+loop, 126.341 were spent through cutoff. This split excludes setup and
+is not a comparison against a one-pass uncapped search.
+
+| Metered work | CPU seconds |
+|---|---:|
+| Final benchmark, including setup | 186.013 |
+| Cached full reconstruction checks | 448.343 |
+| Initial full build | 218.852 |
+| Initial C++ floor scan | 1.814 |
+| First cached baseline check | 189.062 |
+| Independent Lean scan with mass extraction | 132.659 |
+
+The final benchmark ran for 331.132 wall seconds, with peak process RSS
+88,292 KiB. Cached checking took 569.343 wall seconds and peaked at
+252,028 KiB. Runs overlap on a shared host. The Lean scan reproduced the
+C++ mantissa and exponent from the private mass file. The C++ extraction
+of implied outcomes is shared. The 23 size entries and the input hash
+checks are separate from the universal theorems.
+
+The stage ledger excludes inherited model development, checkpoint and
+forecast creation, the historical replay, exploratory rate probes, tests,
+CI and development. An exploratory cached replay stopped partway through
+its second case when the shared-output checker replaced it. The first
+case is included above, the partial second case had no final CPU receipt.
+These are measured incremental costs, not a cold training budget.
+
+[ledger.json](ledger.json) includes three SIGKILL interruptions during
+standalone execution (two attempts on the original and one on mask 2
+with two streams and calibration). These produced no bytes. Together
+they consumed 1,514.927 CPU seconds. The host-wide OOM counter rose from
+64 to 68 during the second control attempt. This does not identify a
+particular kernel victim. The measured subtotal through those attempts
+is **2,691.670 CPU seconds** including the table above. The interrupted
+runs are not successful verification receipts.

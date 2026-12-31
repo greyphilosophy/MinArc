@@ -39,6 +39,15 @@ class Groups(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit.check_rows(bad,floor)
 
+    def test_replay_binding(self):
+        rows = audit.read(HERE/'results.json')['rows']
+        receipt = audit.read(HERE.parent/'vocabulary/native.json')
+        for field, value in [('sha','bad'),('exact',False),('plan',[99,0,0])]:
+            replay = audit.read(HERE/'replay.json')
+            replay['rows'][1][field] = value
+            with self.assertRaises(ValueError):
+                audit.check_replays(rows,replay,receipt)
+
     def test_two_stream_reader(self):
         # Exercise real C++ arithmetic boundaries, including partial bytes,
         # arbitrary lookahead and per-symbol state updates without Calgary.

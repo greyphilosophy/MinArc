@@ -75,6 +75,26 @@ def native(w, corpus):
     return winner['total']
 
 
+def check_replays(rows, replay, receipt):
+    r.check(replay['output']==receipt['output'] and replay['size']==receipt['size'])
+    r.check(len(rows)==len(replay['rows']))
+    for row, checked in zip(rows, replay['rows']):
+        r.check(row['sha']==checked['sha'] and row['plan']==checked['plan'])
+        r.check(checked['exact'] is True and cpu(checked['full']) >= cpu(checked['decode']) > 0)
+
+
+def measured_cpu(report, replay, ledger):
+    # Never sum nested charges (e.g. floor, screen and recode are in bench).
+    stages = [report['cost'], replay['cost'], *ledger['stages'].values()]
+    r.check(ledger['repeated_hashes'] == [x['sha'] for x in report['rows']])
+    for attempt in ledger['interrupted']:
+        r.check(attempt['sha'] in ledger['repeated_hashes'])
+        r.check(not attempt['exact'] and attempt['status'] != 0)
+        stages.append(attempt['cost'])
+    r.check(all(cpu(x) > 0 for x in stages))
+    return round(sum(map(cpu,stages)),6)
+
+
 def verify():
     report = read(HERE/'results.json')
     bound = read(HERE/'floor.json')
@@ -84,6 +104,9 @@ def verify():
     receipt = read(HERE.parent/'vocabulary/native.json')
     r.check(receipt['native'] and receipt['exact'] and receipt['status'] == 0)
     r.check(receipt['size']==3141622 and receipt['sha']==winner['sha'])
+    replay = read(HERE/'replay.json')
+    check_replays(rows,replay,receipt)
+    measured = measured_cpu(report,replay,read(HERE/'ledger.json'))
     r.check(report['max_static_packed'] == packed_budget(OLD,FIXED,bound['floor']))
     return dict(best=winner['total'], sha=winner['sha'], plans=len(rows),
-                max_static_packed=report['max_static_packed'])
+                max_static_packed=report['max_static_packed'], measured_cpu=measured)
