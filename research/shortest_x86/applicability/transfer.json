@@ -1,0 +1,305 @@
+{
+  "rows": [
+    {
+      "target": "727350969f4514e3da1c8179084a55aa6de097cd9b5a7568057fe7ccceaa985c",
+      "length": 32768,
+      "baseline": {
+        "selected": "literal",
+        "input_bytes": 32768,
+        "deflate_payload": 32253,
+        "literal_elf": 33009,
+        "deflate_elf": 34040,
+        "period_elf": null,
+        "output_bytes": 33009
+      },
+      "reader": 2011,
+      "blocks": [
+        {
+          "key": "28",
+          "explore": [],
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65
+          ],
+          "prices": [
+            32253,
+            19140,
+            21473,
+            24268,
+            25038,
+            26726,
+            28256,
+            29309,
+            30204,
+            30951,
+            31397,
+            10130,
+            11587,
+            12688,
+            13373,
+            14470,
+            15317,
+            16184,
+            17005,
+            17994,
+            18676,
+            13791,
+            14690,
+            15742,
+            17108,
+            18302,
+            19450,
+            20659,
+            22086,
+            23179,
+            17039,
+            16992,
+            18716,
+            20234,
+            21678,
+            23236,
+            24896,
+            26250,
+            18746,
+            19943,
+            21586,
+            23379,
+            25151,
+            26832,
+            27747,
+            23800,
+            25639,
+            27987,
+            29127,
+            29382,
+            29428,
+            30303,
+            30372,
+            30487,
+            30445,
+            30488,
+            31574,
+            31107,
+            31087,
+            31098,
+            31961,
+            31651,
+            31645,
+            32259,
+            32004,
+            32441
+          ],
+          "winner": 11
+        }
+      ],
+      "offers": [
+        {
+          "name": "legacy",
+          "total": 33009,
+          "sha": "ce430c5b1496ada385d57da540b3d38a7456179caaf96163d20010ea06ce1f8e",
+          "decode": {
+            "wall_s": 0.01567,
+            "cpu_s": 0.007507,
+            "peak_process_KiB": 24380
+          }
+        },
+        {
+          "name": "reset",
+          "total": 12147,
+          "sha": "4c27491c74df9e213f72fe8bda4f409fca12f88c60f62f6d6fc52afcabb7b258",
+          "decode": {
+            "wall_s": 0.012116,
+            "cpu_s": 0.005095,
+            "peak_process_KiB": 24380
+          }
+        },
+        {
+          "name": "solid",
+          "total": 12147,
+          "sha": "4c27491c74df9e213f72fe8bda4f409fca12f88c60f62f6d6fc52afcabb7b258",
+          "decode": {
+            "wall_s": 0.017501,
+            "cpu_s": 0.008197,
+            "peak_process_KiB": 24380
+          }
+        }
+      ],
+      "reset": {
+        "fixed": 2017,
+        "available": 22879,
+        "margin": 20862,
+        "applies": true
+      },
+      "solid": {
+        "fixed": 2017,
+        "available": 22879,
+        "margin": 20862,
+        "applies": true
+      },
+      "encode": {
+        "wall_s": 3.443809,
+        "cpu_s": 1.503117,
+        "peak_process_KiB": 24380
+      },
+      "selected": "reset",
+      "total": 12147
+    },
+    {
+      "target": "5cf2156834c7aea9fa6c418a2214285ecfb8b8a3898c41759b48ce774f7789e2",
+      "length": 32768,
+      "baseline": {
+        "selected": "literal",
+        "input_bytes": 32768,
+        "deflate_payload": 32304,
+        "literal_elf": 33009,
+        "deflate_elf": 34091,
+        "period_elf": null,
+        "output_bytes": 33009
+      },
+      "reader": 2011,
+      "blocks": [
+        {
+          "key": "28",
+          "explore": [],
+          "order": [
+            0,
+            11,
+            12,
+            21,
+            1,
+            2
+          ],
+          "prices": [
+            32304,
+            10145,
+            11620,
+            13833,
+            19198,
+            21576
+          ],
+          "winner": 11
+        }
+      ],
+      "offers": [
+        {
+          "name": "legacy",
+          "total": 33009,
+          "sha": "b390ade443322db5e0fe44798735f82a297f805e1a7d0d47fc7f88361192bff2",
+          "decode": {
+            "wall_s": 0.009469,
+            "cpu_s": 0.005716,
+            "peak_process_KiB": 24380
+          }
+        },
+        {
+          "name": "reset",
+          "total": 12162,
+          "sha": "2e2bc29a56e7eb1f8bcf03825909d8ac7b310d5e569b147a109f8b7dda089a45",
+          "decode": {
+            "wall_s": 0.0094,
+            "cpu_s": 0.001533,
+            "peak_process_KiB": 24380
+          }
+        },
+        {
+          "name": "solid",
+          "total": 12162,
+          "sha": "2e2bc29a56e7eb1f8bcf03825909d8ac7b310d5e569b147a109f8b7dda089a45",
+          "decode": {
+            "wall_s": 0.004866,
+            "cpu_s": 0.001609,
+            "peak_process_KiB": 24380
+          }
+        }
+      ],
+      "reset": {
+        "fixed": 2017,
+        "available": 22864,
+        "margin": 20847,
+        "applies": true
+      },
+      "solid": {
+        "fixed": 2017,
+        "available": 22864,
+        "margin": 20847,
+        "applies": true
+      },
+      "encode": {
+        "wall_s": 0.411739,
+        "cpu_s": 0.189231,
+        "peak_process_KiB": 24380
+      },
+      "selected": "reset",
+      "total": 12162
+    }
+  ],
+  "cost": {
+    "wall_s": 3.94534,
+    "cpu_s": 1.731405,
+    "peak_process_KiB": 24380
+  }
+}

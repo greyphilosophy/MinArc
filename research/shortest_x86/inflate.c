@@ -133,9 +133,32 @@ static unsigned expand(Stream *s, unsigned i, unsigned group) {
     return ((group+i%group)<<extra)+take(s,extra);
 }
 
+#ifdef APPLICABLE
+static void restore(byte *out,const byte *src,size n,const byte *plan) {
+    for (size i=0;i<n;i++) out[i]=src[i];
+    for (unsigned j=2;j;--j) {
+        unsigned lag=plan[j-1];
+        if (lag) for (size i=lag;i<n;i++) out[i]+=out[i-lag];
+    }
+    send(out,n);
+}
+#endif
+
 static __attribute__((used)) void inflate(void) {
     Stream s = {packet+8,0,0,0};
     __builtin_memcpy(&s.remaining,packet,8);
+#ifdef APPLICABLE
+    // Keep the DEFLATE dictionary intact. Restore a private output copy.
+    unsigned count;
+    require(s.remaining>=4);
+    __builtin_memcpy(&count,s.p,4);
+    const byte *plans=s.p+4;
+    size header=4+2ul*count;
+    require(s.remaining>=header);
+    s.p+=header;
+    s.remaining-=header;
+    byte restored[32768];
+#endif
     Tree lit,dist;
     byte window[32768];
     size pos=0;
@@ -169,12 +192,26 @@ static __attribute__((used)) void inflate(void) {
             while (length--) {
                 if (distance) value=window[(pos-distance)&32767];
                 window[pos++ & 32767]=value;
+#ifdef APPLICABLE
+                if (!(pos&32767)) {
+                    require(count);
+                    restore(restored,window,32768,plans);
+                    plans+=2;
+                    --count;
+                }
+#else
                 if (!(pos&32767)) send(window,32768);
+#endif
             }
         }
     } while (!last);
     require(!s.remaining);
+#ifdef APPLICABLE
+    require(count==!!(pos&32767));
+    if (count) restore(restored,window,pos&32767,plans);
+#else
     send(window,pos&32767);
+#endif
     finish(0);
 }
 __asm__(".globl start\nstart: call inflate\n");
