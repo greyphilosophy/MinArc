@@ -151,3 +151,25 @@ the private bytes in Python, while Lean checks the conditional bound.
 The syntax weights and residual histogram still describe only the original
 recipe tree. This cut cannot close missing arithmetic settings or exclude
 other ways of reconstructing the inner image.
+
+### Stateful prefix alternative
+
+```sh
+python3 -m optimization.x86 universe-mass --state-prefix PRIVATE_INNER_ELF --lean-out State.lean
+```
+
+This also accepts --alu-prefix alongside --state-prefix. The stateful
+alternative uses Stateful.Produces with both AL and DL live, fixed
+read-only data and local compare/branch instructions. The direct raw
+prefix and disjoint tail accounting is identical to the AL-only alternative.
+
+The scanner groups equal emitted bytes by their subsequent windows.
+After a fixed emitted AL, only 256 DL values remain. For a deterministic
+kernel, the same register pair cannot produce different fixed-width
+continuations. A certificate supplies 257 distinct windows for one byte.
+Python checks their occurrence in the digest-pinned prefix. Lean checks
+distinctness and the resulting conditional size bound. If the scanner's
+bounded set of widths and positions misses a contradiction the family
+stays open. Individual arithmetic-reader keys still need their own
+evidence. Keep the generated Lean file private because it includes
+observations from the inner image.

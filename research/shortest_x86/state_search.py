@@ -4,8 +4,10 @@ from hashlib import sha256
 from pathlib import Path
 
 if __package__:
+    from . import state_cuts
     from .alu_search import OPS, IMMEDIATE, UNARY, COPY, orbit_cover
 else:
+    import state_cuts
     from alu_search import OPS, IMMEDIATE, UNARY, COPY, orbit_cover
 
 
@@ -156,8 +158,9 @@ def alu(tag, v):
     return ("alu",bytes((tag,v)))
 
 
-def candidates(data):
+def candidates(data, cuts=None, incumbent=None):
     """Invert early transitions, then replay each survivor on the full target."""
+    cuts = cuts or {}
     x = data[0]
     yield "constant",Kernel((),())
     yield "constant",Kernel((),(alu(176,x),))
@@ -170,22 +173,25 @@ def candidates(data):
     yield "stride",Kernel(seed,(alu(4,delta),))
     # Reconstruct the state immediately before the first addition.
     accel = (z-2*y+x)&255
-    d = (delta-accel)&255
-    pre = ((alu(176,(x-d)&255),) if x!=d else ()) + ((("setD",d),) if d else ())
-    yield "registers",Kernel(pre,
-                             (("addAD",),("addD",accel)))
-    for i in range(1,min(257,len(data))):
-        test = (data[i-1]+delta)&255
-        if data[i]!=test:
-            for cond in JCC:
-                yield "branch",Kernel(seed,(alu(4,delta),("skip",cond,test,data[i])))
-            break
+    if 'registers' not in cuts:
+        d = (delta-accel)&255
+        pre = ((alu(176,(x-d)&255),) if x!=d else ()) + ((("setD",d),) if d else ())
+        yield "registers",Kernel(pre,
+                                 (("addAD",),("addD",accel)))
+    if 'branch' not in cuts:
+        for i in range(1,min(257,len(data))):
+            test = (data[i-1]+delta)&255
+            if data[i]!=test:
+                for cond in JCC:
+                    yield "branch",Kernel(seed,(alu(4,delta),("skip",cond,test,data[i])))
+                break
     # MOV AL,[RBX+RDX] with an inline cyclic table and a paid LEA.
-    for period in range(1,min(257,len(data))):
-        if data[period] == x and data[:min(512,len(data))-period] == data[period:512]:
-            wrap = (("wrapD",period),) if period<256 else ()
-            yield "table",Kernel((),(("lookup",),("addD",1))+wrap,data[:period])
-            break
+    if incumbent is None or 'table' not in cuts or cuts['table']['lower'] < incumbent():
+        for period in range(1,min(257,len(data))):
+            if data[period] == x and data[:min(512,len(data))-period] == data[period:512]:
+                wrap = (("wrapD",period),) if period<256 else ()
+                yield "table",Kernel((),(("lookup",),("addD",1))+wrap,data[:period])
+                break
     for m in range(1,256):
         # Infer the bias for the low byte of a multiplicative recurrence.
         bias = (y-x*m)&255
@@ -253,9 +259,10 @@ def discover(data, fuel=None):
     if (not conflict and n>=2 and data[0]!=data[1]
             and all(data[1] != (c*data[0])%256 for c in cover)):
         low = min(n+3,8)
+    cuts = {} if conflict else state_cuts.discover(data)
     counts = {}
     if data and not conflict:
-        for name,p in candidates(data):
+        for name,p in candidates(data,cuts,lambda: len(best)):
             if len(best) == low:
                 break
             counts[name] = counts.get(name,0)+1
@@ -272,9 +279,27 @@ def discover(data, fuel=None):
         raise ValueError("literal replay failed")
     return best,dict(scope="Stateful.Produces",status="unchecked proposal",n=n,fuel=fuel,
                      target_sha256=sha256(data).hexdigest(),code_sha256=sha256(best).hexdigest(),
-                     family=family,cover=cover,screened=counts,conflict=conflict,lower=low,upper=len(best),
+                     family=family,cuts=cuts,cover=cover,screened=counts,conflict=conflict,lower=low,upper=len(best),
                      steps=n+2 if family=="literal" else sum(detail["timing"][2:]),
                      open=[] if low==len(best) else ["exclude cheaper stateful kernels"],**detail)
+
+
+def window_evidence(data, hit, name):
+    a,k = hit["byte"],hit["width"]
+    words = []
+    for i in hit["positions"]:
+        if not 0 <= i < len(data)-k or data[i]!=a:
+            raise ValueError("invalid continuation position")
+        words.append(list(data[i+1:i+1+k]))
+    prefix = f"""
+def {name}Words : List (List UInt8) := {words}
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 4000000 in
+theorem {name}Distinct : {name}Words.Nodup := by
+  exact (unique 0 _ (by decide : rising 0 {name}Words = true)).1
+"""
+    args = f"(seen : ∀ w ∈ {name}Words, Window xs {a} {k} w)"
+    return prefix,args
 
 
 def certificate(data, code, report, name="bound"):
@@ -284,19 +309,7 @@ def certificate(data, code, report, name="bound"):
     hit = report["conflict"]
     if hit:
         a,k = hit["byte"],hit["width"]
-        words = []
-        for i in hit["positions"]:
-            if not 0 <= i < len(data)-k or data[i]!=a:
-                raise ValueError("invalid continuation position")
-            words.append(list(data[i+1:i+1+k]))
-        prefix = f"""
-def {name}Words : List (List UInt8) := {words}
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 4000000 in
-theorem {name}Distinct : {name}Words.Nodup := by
-  exact (unique 0 _ (by decide : rising 0 {name}Words = true)).1
-"""
-        args = f"(seen : ∀ w ∈ {name}Words, Window xs {a} {k} w)"
+        prefix,args = window_evidence(data,hit,name)
         body = f"""  have h := exclude xs code _ run {a} {k} _ {name}Distinct seen (by decide)
   omega"""
     elif low > 4:
@@ -313,6 +326,8 @@ theorem {name}Cover : WideALU.Covers {name}Rel := by
         body = f"""  have h := orbit _ {name}Cover xs code _ run _ _ _ obs (by decide)
     (by unfold {name}Rel; decide)
   omega"""
+    if not hit:
+        prefix += state_cuts.certificate(data,report["cuts"],name)
     proof = prefix+f"""
 set_option maxRecDepth 8192 in
 theorem {name} (xs code : List UInt8) (len : xs.length = {n}) {args}
@@ -345,8 +360,12 @@ theorem {name}Witness : Produces {f} {list(code)} {list(data)} := by
     return proof
 
 
-def source(proofs):
+def source(proofs, *, embedded=False, shared=False):
     root = Path(__file__).with_name("obligation_search")
-    models = [(root/(item+".lean")).read_text() for item in ("Model","ALU","Stateful")]
-    return ("\n".join(models).replace("import Model\n","").replace("import ALU\n","")
-            +"\nnamespace Stateful\n"+proofs+"\nend Stateful\n")
+    body = []
+    models = () if shared else ("Model", "ALU")
+    for item in (*models, "Stateful", "StateCuts"):
+        body.extend(line for line in (root/(item+".lean")).read_text().splitlines()
+                    if not line.startswith("import "))
+    header = "" if embedded else "import Std\n"
+    return header+"\n".join(body)+"\nnamespace Stateful\n"+proofs+"\nend Stateful\n"

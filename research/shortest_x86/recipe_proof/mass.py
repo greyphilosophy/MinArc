@@ -84,14 +84,21 @@ theorem minimum (prices : Key → Nat) (sound : ∀ k, lower k ≤ prices k)
     return source+'end Recursive\n', pending, units
 
 
-def audit(data, native, depth, cuts, save=None, inner=None):
+def audit(data, native, depth, cuts, save=None, inner=None, state_inner=None):
     bounds, sha = ledger(data, s.menu(), cuts)
     verify_native(dict(sha=sha), native)
     code, pending, units = proof(bounds, data['winner'], data['total'])
     families = {}
+    shared = False
     if inner is not None:
         from .alternative import discover
         extra, families['direct_alu_prefix'] = discover(inner.read_bytes(), data['total'])
+        code += extra
+        shared = bool(extra)
+    if state_inner is not None:
+        from .alternative import stateful
+        extra, families['stateful_prefix'] = stateful(state_inner.read_bytes(), data['total'],
+                                                       shared=shared)
         code += extra
     try:
         s.lean(code)
@@ -128,7 +135,8 @@ def main(argv=None):
     parser.add_argument('--cuts', type=int)
     parser.add_argument('--lean-out', type=Path)
     parser.add_argument('--alu-prefix', type=Path, help='include direct regeneration of the pinned inner ELF prefix')
+    parser.add_argument('--state-prefix', type=Path, help='bound direct stateful regeneration of the pinned prefix')
     args = parser.parse_args(argv)
     read = lambda name: json.loads((s.HERE/name).read_text())
     print(json.dumps(audit(read('results.json'), read('native.json'), args.depth,
-                           args.cuts, args.lean_out, args.alu_prefix), indent=2))
+                           args.cuts, args.lean_out, args.alu_prefix, args.state_prefix), indent=2))
