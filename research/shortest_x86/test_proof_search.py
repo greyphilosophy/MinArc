@@ -274,3 +274,52 @@ class StatefulTests(unittest.TestCase):
             path = Path(tmp)/"State.lean"
             path.write_text(state.source(proofs))
             check(os.environ["PROOF_LEAN"],path)
+
+
+class StateCutTests(unittest.TestCase):
+    def test_unpriced(self):
+        data = b'ABAC'*10
+        code,r = state.discover(data)
+        self.assertEqual(r['family'],'table')
+        for tag in ('branch','registers'):
+            self.assertIn(tag,r['cuts'])
+            self.assertNotIn(tag,r['screened'])
+        self.assertEqual(r['cuts']['table']['lower'],20)
+        r['cuts']['table']['lower'] += 1
+        with self.assertRaises(ValueError):
+            state.certificate(data,code,r)
+
+    def test_table_floor(self):
+        # Generates a table without pruning. Its mandatory bytes exceed literal.
+        data = b'ABCABC'
+        self.assertIn('table',dict(state.candidates(data)))
+        _,r = state.discover(data)
+        self.assertNotIn('table',r['screened'])
+        self.assertEqual(r['cuts']['table']['lower'],20)
+
+    def test_matching(self):
+        # Compare the matching algorithm against all small three-edge subsets.
+        for seq in itertools.product(range(4), repeat=6):
+            data = bytes(seq)
+            pairs = list(zip(data,data[1:]))
+            found = state.state_cuts.independent_edges(data)
+            self.assertEqual(bool(found),any(
+                len({y for x,y in group}) == len({(y-x)%256 for x,y in group}) == 3
+                for group in itertools.combinations(pairs,3)))
+
+    def test_real_transitions(self):
+        for cond in state.JCC:
+            for step in (1,7,128,255):
+                a,d = 252,0
+                values = bytearray()
+                for _ in range(40):
+                    a,d,_ = state.execute((state.alu(4,step),('skip',cond,3,19)),a,d,b'',4)
+                    values.append(a)
+                self.assertNotIn('branch',state.state_cuts.discover(values))
+        for step in (0,1,37,255):
+            a,d = 187,231
+            values = bytearray()
+            for _ in range(40):
+                a,d,_ = state.execute((('addAD',),('addD',step)),a,d,b'',2)
+                values.append(a)
+            self.assertNotIn('registers',state.state_cuts.discover(values))

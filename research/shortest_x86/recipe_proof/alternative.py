@@ -36,3 +36,30 @@ end WideALU
     if lower >= incumbent:
         source += f'theorem prefixCut : {incumbent} ≤ {lower} := by decide\n'
     return source, report
+
+
+def stateful(inner, incumbent, *, shared=False):
+    """Bound two-register programs without assuming an AL-only transition."""
+    from .. import state_search as state
+    s.check(s.digest(inner) == s.INNER and inner.endswith(bytes(4)))
+    prefix = inner[:-s.TAIL]
+    hit = state.obstruction(prefix)
+    if not hit:
+        return '', dict(status='open', reason='insufficient distinct continuations')
+    n, tail = len(prefix), s.TAIL-4
+    lower = n+3+tail
+    facts, args = state.window_evidence(prefix, hit, 'statePrefix')
+    proof = facts + f'''
+theorem statePrefixBound (xs code : List UInt8) (fuel extra : Nat)
+    (len : xs.length = {n}) {args} (run : Produces fuel code xs) :
+    {lower} ≤ {tail} + code.length + extra := by
+  have h := exclude xs code fuel run {hit['byte']} {hit['width']} _
+    statePrefixDistinct seen (by decide)
+  omega
+'''
+    if lower >= incumbent:
+        proof += f'theorem statePrefixCut : {incumbent} ≤ {lower} := by decide\n'
+    report = dict(status='excluded' if lower >= incumbent else 'open',
+                  evidence=hit, charged_tail=tail, lower=lower, prefix_bytes=n,
+                  priced_members=0, inner=s.INNER)
+    return state.source(proof, embedded=True, shared=shared), report

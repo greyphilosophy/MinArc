@@ -247,3 +247,40 @@ the nine-byte literal wins. At 25 steps the proof allows an eight-byte
 loop and the optimizer reports an open gap. Budget is a model parameter.
 The result does not transfer to a loop with hidden register state,
 memory lookup or flag-dependent control flow.
+
+### Stateful family bounds
+
+```sh
+python3 -m optimization.x86 proof-search INPUT NEW_DIRECTORY --grammar state
+```
+
+The stateful screen works on the target before assembling candidates.
+Report field `cuts` contains observations for the three supported templates.
+The generated certificate checks each implication relative to the actual
+stream. As in the main search, Python binds the observations to the input.
+The unrestricted stateful lower bound remains separate from these local
+bounds. A surviving family may still fail to produce the requested data.
+
+* **AL and DL.** For ADD AL,DL followed by ADD DL,imm8 the difference
+  between consecutive outputs is DL. Its own difference is constant
+  modulo 256. Four consecutive observations can rule out every starting
+  pair and immediate.
+* **Flags.** After ADD AL,imm8, CMP and a conditional skip of MOV AL,v,
+  each edge has a fixed increment or a fixed destination. A matching of
+  three distinct increments to three distinct destinations excludes all
+  initial states, immediates, tests and choices of JE/JNE/JB/JAE. The
+  matching is sufficient. Its absence does not establish feasibility.
+* **Indexed memory.** A successful load indexed by DL followed by address
+  increment and optional conditional reset emits a table member. For D
+  distinct target bytes, the charged image needs at least D+17 bytes
+  (D data, seven address setup, three load, three increment and four
+  output/loop/return). Reset and initialization can only add bytes.
+  The proof requires successful execution. Trap completion cannot supply
+  a missing table entry. The search skips this template when the bound
+  meets or exceeds the incumbent, retaining the incumbent on ties.
+
+The general 256-future check takes priority. It allows any supported
+combination of instructions, including nested blocks. Flags are produced
+and consumed within the comparison templates. Tables are read-only.
+Neither hidden mutable memory nor flags that persist across iterations
+are covered by that check.

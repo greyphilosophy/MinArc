@@ -62,3 +62,26 @@ class MassTests(unittest.TestCase):
         with patch.object(m.s, 'INNER', m.s.digest(inner)):
             code, report = alternative.discover(inner, 1)
             self.assertEqual((code,report['status']), ('','open'))
+
+    def test_stateful_family(self):
+        from unittest.mock import patch
+        from . import alternative
+        from .. import state_search
+        # Conflicting successors alone cannot exclude a hidden register.
+        raw = b'ABAC'*20 + bytes(m.s.TAIL)
+        with patch.object(m.s, 'INNER',m.s.digest(raw)):
+            self.assertEqual(alternative.stateful(raw,1)[1]['status'],'open')
+        seq = b''.join(bytes((255,i//256,i%256)) for i in range(257))
+        raw = seq + bytes(m.s.TAIL)
+        with patch.object(m.s, 'INNER',m.s.digest(raw)), \
+             patch.object(state_search,'candidates',side_effect=AssertionError):
+            floor = len(raw)-1
+            proof,r = alternative.stateful(raw,floor)
+            self.assertIn('statePrefixCut',proof)
+            self.assertEqual(r['status'],'excluded')
+            self.assertEqual(r['priced_members'],0)
+            self.assertEqual(alternative.stateful(raw,floor+1)[1]['status'],'open')
+            shared,_ = alternative.stateful(raw,1,shared=True)
+            self.assertNotIn('namespace WideALU',shared)
+        with self.assertRaises(ValueError):
+            alternative.stateful(raw,1)
