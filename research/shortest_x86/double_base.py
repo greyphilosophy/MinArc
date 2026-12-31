@@ -124,31 +124,9 @@ def run(w, incumbent, cache, menu=MENU, fallback=None):
             return src
         ds, codes, _ = fit(hist, plan)
         code = source(plan, codes)
-        # Verify all possible reader inputs against the encoder before recoding.
-        check = (
-            code
-            + """
-#include <stdio.h>
-int main(){for(unsigned i=0;i<32768;i++){unsigned x=adjust(i);fwrite(&x,4,1,stdout);}}
-"""
-        )
-        subprocess.run(
-            ["g++", "-O2", "-x", "c++", "-", "-o", w / "check"],
-            input=check.encode(),
-            check=True,
-        )
-        lut = np.frombuffer(subprocess.check_output([w / "check"]), dtype="<u4")
         p = np.arange(32768)
         expected = p + np.where(p < 16384, 1, -1) * ds[np.minimum(p, 32767 - p) // 512]
-        r.check(np.array_equal(lut, expected) and lut.max() < 32768)
-        out = np.memmap(w / "forecast", dtype=data.dtype, mode="w+", shape=data.shape)
-        out[:] = data
-        for chunk in np.array_split(out, 32):
-            chunk["p"] = lut[chunk["p"]]
-        out.flush()
-        old = "return v>32767?32767:v;"
-        r.check(src.count(old) == 1)
-        return code + src.replace(old, "return adjust(v>32767?32767:v);")
+        return apply_map(w, data, src, code, expected)
 
     winner = build(w, incumbent, menu, custom=emit)
     if fallback is not None:
@@ -207,11 +185,10 @@ def gain_ceiling(hist, offsets):
     return (acc[0] - 1).bit_length() + acc[1]
 
 
-def certify(cache, folder, menu=MENU):
+def coded_counts(cache):
     """Exclude inferred updates from the post-fit likelihood certificate."""
     import tempfile
 
-    start = r.clock()
     r.check(r.sha256(cache.read_bytes()).hexdigest() == BASE["forecast"])
     trace = np.memmap(
         cache, dtype=[("p", "<u2"), ("file", "u1"), ("y", "u1")], mode="r"
@@ -254,6 +231,12 @@ def certify(cache, folder, menu=MENU):
     counts = sum(histogram(chunk) for chunk in np.array_split(trace, 32))
     coded = counts - histogram(trace[-len(skip) :][skip])
     r.check(coded.sum() == 18014432 and coded.min() >= 0)
+    return trace, counts, coded
+
+
+def certify(cache, folder, menu=MENU):
+    start = r.clock()
+    trace, counts, coded = coded_counts(cache)
     bounds = []
     for plan in menu[1:]:
         ds, codes, loss = fit(counts, plan)
@@ -318,3 +301,29 @@ def relaxed_bound(hist):
         "scale": scale,
         "ceiling_bits": cap + (3 * slack + 2 * scale - 1) // (2 * scale),
     }
+
+
+def apply_map(w, data, src, code, expected):
+    # Verify all possible reader inputs against the encoder before recoding.
+    check = (
+        code
+        + """
+#include <stdio.h>
+int main(){for(unsigned i=0;i<32768;i++){unsigned x=adjust(i);fwrite(&x,4,1,stdout);}}
+"""
+    )
+    subprocess.run(
+        ["g++", "-O2", "-x", "c++", "-", "-o", w / "check"],
+        input=check.encode(),
+        check=True,
+    )
+    lut = np.frombuffer(subprocess.check_output([w / "check"]), dtype="<u4")
+    r.check(np.array_equal(lut, expected) and lut.max() < 32768)
+    out = np.memmap(w / "forecast", dtype=data.dtype, mode="w+", shape=data.shape)
+    out[:] = data
+    for chunk in np.array_split(out, 32):
+        chunk["p"] = lut[chunk["p"]]
+    out.flush()
+    old = "return v>32767?32767:v;"
+    r.check(src.count(old) == 1)
+    return code + src.replace(old, "return adjust(v>32767?32767:v);")

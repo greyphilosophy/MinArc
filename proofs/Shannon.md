@@ -56,3 +56,56 @@ build=$(mktemp -d)
 LEAN_PATH="$build" lean -DwarningAsError=true -o "$build/Shannon.olean" proofs/Shannon.lean
 LEAN_PATH="$build" lean -DwarningAsError=true proofs/ShannonTests.lean
 ```
+
+## Forecast discovery
+
+The x86 optimizer uses this specification in its opt-in `shannon` command.
+It requires NumPy, Lean 4.19.0 on PATH, the existing recurrence toolchain,
+the two-strong 570198-byte control and its private forecast cache.
+Use a fresh working directory.
+
+```sh
+python3 research/shortest_x86/frontier_cli.py shannon WORK CONTROL FORECAST
+python3 -m unittest research.shortest_x86.test_shannon_search research.shortest_x86.test_double_base
+```
+
+Each row contains the zero and one counts for a folded 15-bit forecast.
+The high side complements both the forecast and the event. The reader's
+mass for a one is (2p+1)/65536. The Lean executable compares the original
+forecast with two grid points near the empirical frequency. The search
+retains the original on ties. For each positive integer k, a change is
+proposed only if its likelihood ratio strictly exceeds 2^k. The reported
+zero also covers gains below one bit.
+
+`optimalPair` proves the choice among the three proposals and `threshold`
+proves the strict test for positive original likelihood. Events have
+positive likelihood on this grid. The proofs do not claim exhaustiveness
+over other grids, stateful predictors or compiled x86 programs.
+
+Charges of 32, 24, 16 and 8 bits per correction create a nested menu.
+These are screening parameters. Empty and duplicate proposals require
+no new image. The actual reader price is measured by compiling each
+distinct switch, checking all 32768 possible inputs against the selected
+map, recoding the full stream, and packing two layouts. The unmodified
+control participates without a selector. Both the counts and the results
+are in-sample. Use the measured winner only after separate native replay.
+
+### Calgary result
+
+The 18014432 coded decisions exclude 8064 implied updates. Best of two
+layouts for each distinct switch, including 61369 fixed bytes in each ELF.
+
+| Charge in bits | Changes | Main bytes | Packed bytes | ELF bytes |
+|---|---:|---:|---:|---:|
+| Control or 32 | 0 | 495559 | 13270 | 570198 |
+| 24 | 1 | 495556 | 13278 | 570203 |
+| 16 | 2 | 495553 | 13285 | 570207 |
+| 8 | 24 | 495527 | 13632 | 570528 |
+
+The full command used 75.983 CPU seconds and 153.793 wall seconds
+including interpreter startup. Peak child RSS was 371504 KiB. This
+excludes the original cache creation, exploratory checks, independent
+verification, CI and prior native replay. The result is scoped to this
+teacher and these eight rows. The selected ELF matched the control byte
+for byte. Its prior standalone receipt is recurrence/evidence/native.json
+under research/shortest_x86. This search did not repeat native execution.
