@@ -147,7 +147,14 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,causal=False):
+    if causal:
+        from collections import Counter
+        from optimization import generators, graph_codec
+        gen=dict(prior_bytes=HEADER.size,selected_bytes=HEADER.size,candidate_bytes=HEADER.size,
+                 uses=Counter(),pages=0,edges=0,wins=0,cpu_ns=0,promoted=0,legacy_bytes=HEADER.size)
+        if stats is not None:
+            stats['generators']=gen
     if automatic:
         from optimization import automatic as router
         audit=router.ledger(HEADER.size)
@@ -295,6 +302,21 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     metrics['wins']+=1
                     buf=graph
                 metrics['cpu_ns']+=time.process_time_ns()-started
+            if causal:
+                started=time.process_time_ns()
+                candidate=generators.encode(data,gen)
+                gen['legacy_bytes']+=FRAME.size+1
+                gen['prior_bytes']+=FRAME.size+len(buf)
+                gen['candidate_bytes']+=FRAME.size+len(candidate)
+                check(graph_codec.decode(candidate,len(data))==data,"generator replay failed")
+                if len(candidate)<len(buf):
+                    graph_used=True
+                    gen['wins']+=1
+                    buf=candidate
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1]['generators']=len(buf)
+                gen['selected_bytes']+=FRAME.size+len(buf)
+                gen['cpu_ns']+=time.process_time_ns()-started
             if sets and buf[:1]==b'S':
                 set_used=True
             if targets and buf[:1]==b'Y':
@@ -470,6 +492,8 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--generators",action="store_true",
+                               help="compare causal shared predictors (G page mode 4)")
                 p.add_argument("--steiner",action="store_true",
                                help="compare shared-predictor and legacy reconstruction pages (MNA6)")
                 p.add_argument("--no-auto",action="store_true",
@@ -605,7 +629,8 @@ def main():
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
-                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner)
+                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,
+                     causal=not SLIM and args.generators)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -662,6 +687,10 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if 'generators' in stats:
+            report['generators']=stats.pop('generators')
+            check(report['generators']['selected_bytes']==incumbent,"generator price mismatch")
+            incumbent=report['generators']['prior_bytes']
         if 'reconstruction' in stats and 'plans' in stats['reconstruction']:
             stats['reconstruction']['selected_bytes']=incumbent
             incumbent=stats['reconstruction']['prior_bytes']

@@ -143,6 +143,11 @@ The page audit can also check if a particular representation is reachable.
 It compares adaptive recurrences and dependency-checked block schedules against
 the current encoder. Only a strictly smaller winning member requires MNA6.
 
+[Causal generators](proofs/CAUSAL_GENERATORS.md) add `--generators`
+to General. The optional search uses decoded history and paid parameters
+to generate predictors shared across blocks. A winning G page in mode 4
+requires the updated reader.
+
 [Shared reconstruction](proofs/STEINER.md) adds `--steiner` to General.
 It retains the normal selection and compares the legacy graph pages with
 a bounded shared predictor search. New G page mode 3 needs an updated
