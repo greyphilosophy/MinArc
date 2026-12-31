@@ -54,6 +54,8 @@ structure Model where
   pos : Nat := 0
   len : Nat := 0
   keys : Array U := #[]
+  extensionKeys : Array U := #[]
+  extendKeys : Array U → U → U → Array U := fun _ _ _ => #[]
   pre : Nat := 1
   k : Nat := 0
 
@@ -98,7 +100,10 @@ def prepare (m : Model) : Model := Id.run do
   let mut keys := #[]
   for j in [:23] do
     keys := keys.push (hash32 (raw.getD j 0 + UInt32.ofNat j * 2654435769))
-  return {m with last := m.last.insert slot i, word, prev, older, classes, folded, col, pos, len, keys}
+  let extensionKeys := m.extendKeys m.extensionKeys b a
+  for v in extensionKeys do
+    keys := keys.push (hash32 (v + UInt32.ofNat keys.size * 2654435769))
+  return {m with extensionKeys, last := m.last.insert slot i, word, prev, older, classes, folded, col, pos, len, keys}
 
 -- Calculate the bit probability before consuming the bit. The continuation
 -- applies the same update in both directions, including repeated cell hits.
@@ -108,9 +113,10 @@ def predict (input : Model) : Nat × (Bool → Model) := Id.run do
   let mut rows := #[]
   let mut xs := #[]
   let mut depth := 0
-  for j in [:23] do
+  let n := m.keys.size+1
+  for j in [:m.keys.size] do
     let id := (m.keys.getD j 0 + UInt32.ofNat m.pre * 0x9e3779b9).toNat
-    let idx := id / 128
+    let idx := if j < 23 then id / 128 else 2^25 + id / 1024
     let tag := id % 65536
     let old := cells.getD idx {}
     let cell := if old.tag == tag then old else {tag := tag : Cell}
@@ -128,16 +134,16 @@ def predict (input : Model) : Nat × (Bool → Model) := Id.run do
     520+depth+(if active then 8 else 0)+16*(m.classes.toNat%4)]
   let mut score : Int := 0
   for g in groups do
-    for j in [:24] do
-      score := score + (m.weights.getD (24*g+j) 0) * xs.getD j 0
+    for j in [:n] do
+      score := score + (m.weights.getD (n*g+j) 0) * xs.getD j 0
   let q := probability score
   return (q, fun bit => Id.run do
     let err : Int := (if bit then 65536 else 0) - Int.ofNat q
     let mut weights := m.weights
-    for j in [:24] do
+    for j in [:n] do
       let delta := (err * xs.getD j 0 + 8192) / 16384
       for g in groups do
-        let idx := 24*g+j
+        let idx := n*g+j
         weights := weights.insert idx (max (-65536) (min 65536 (weights.getD idx 0 + delta)))
     let mut updated := cells
     for idx in rows do

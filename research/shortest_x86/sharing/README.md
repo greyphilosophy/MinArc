@@ -157,3 +157,71 @@ control interruption is not a successful replay. See the PR for final
 standalone status and accounting. Prior cache production, tool setup,
 repository operations, source editing, unmetered inspection and remote
 CI are excluded.
+
+## Bounded specialization of plan 23
+
+From the repository root, supply fresh work space, the signals/levels
+directory, the 571259-byte branch winner and all 14 Calgary files.
+
+    python3 -m research.shortest_x86.sharing.specialize WORK CACHE CONTROL CALGARY
+
+The normal shared-corrections benchmark now compiles once per unique
+source across pilot and full passes. The map belongs to one invocation
+with fixed headers, flags and compiler. Each evaluation starts a new
+process. The model header is restored on cache hits for the downstream
+reader build. There is no cross-run binary trust.
+
+The optional search above takes the audited shared winner, freezes the
+layout, mask digits and online expert, and changes only the probability
+presented to the arithmetic coder. The pilot and full pass use one build.
+All six arms share the expert and omission graph. Each has its own range
+state. The reader generator converts a contiguous admissible set into one
+unsigned range comparison. It rejects noncontiguous sets. The original
+expert still learns from each true bit.
+
+For probabilities 4096 through 28671, allow integer shifts from -4096 to
+4096. Else use zero. For twice-residual r = 2p + 1 - 65536y, the change
+in squared error divided by four is d(sum r + n d). Over 3559179 eligible
+coded events the sum was 40048369. The exact integer minimizer was -6.
+The surrogate proposes one arm. It cannot eliminate an executable.
+Specialization.lean covers the abstract laws and observed bounds, with
+implementation checks in test_shared.py. It assumes the recorded counts,
+lengths, compiler behavior and monotonicity of committed output.
+
+| Shift | Events processed | Main or committed bytes | Complete ELF or lower bound |
+|---:|---:|---:|---:|
+| 0 |18014432|496323|571239|
+| -6 |18014432|496323|571260|
+| -1 |18014432|496323|571260|
+| 1 |18014432|496323|571261|
+| -4096 |16707584|509675|at least 571358|
+| 4096 |16941056|509598|at least 571281|
+
+Every candidate pays at least 61683 fixed bytes (1080 loader, 37781
+seismic, 4573 side, 18249 net picture). The cuts ignore all packed
+reader bytes and pending bits. Every 4096 coded events the sweep checks
+committed bytes against the incumbent. It skipped 2380224 coder updates
+and two builds. A separate uncapped check with cap 4294967295 found
+532030 and 527949 bytes respectively and reproduced the other four
+streams exactly. The minimum is scoped to these six candidates, not all
+8193 shifts. All four completed loaders passed handoff. Trace-assisted
+reconstruction of the unchanged winner matched all 3141622 input bytes.
+See specialization.json for hashes and nested timings. No fresh standalone
+decoder run. The tape, compiled tools and search ledger are offline only.
+
+| Measured job | User + system CPU seconds |
+|---|---:|
+| Full pilot, forecast, sweep, linking and verification |103.059|
+| Preliminary compiled sweep |14.946|
+| Uncapped replay and first paired pilot builds |13.041|
+| Four further pilot pairs |14.831|
+| Intermediate Lean checks including one failed proof |13.762|
+| Final proofs, ten tests and CLI audit |9.445|
+
+The full job took 147.275 wall seconds. Its nested verification consumed
+32.282 CPU seconds. Two pilot executions took 3.452 CPU seconds with
+fresh builds versus 5.929 with reuse in the initial comparison. The
+repeat measured 2.483 reused, 3.321 fresh, 6.145 fresh and 2.516 reused.
+The compile count halves on repeated sources. Timing varies with load.
+These shell costs include waited children and exclude prior checkpoint and
+cache production, editing, interactive inspection, repository I/O and CI.

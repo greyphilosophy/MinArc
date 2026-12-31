@@ -1,0 +1,714 @@
+{
+  "source_bytes": 3141622,
+  "source_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "files": [
+    {
+      "name": "bib",
+      "bytes": 111261,
+      "sha256": "0f1a13936e358191533aca4a32ff42906d1b7f641f3afb0a90458b2410419fcf"
+    },
+    {
+      "name": "book1",
+      "bytes": 768771,
+      "sha256": "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951"
+    },
+    {
+      "name": "book2",
+      "bytes": 610856,
+      "sha256": "c8538730cf2ce6a243acf3eb299c43d619b5c695d892f4884df796c13081fdf8"
+    },
+    {
+      "name": "geo",
+      "bytes": 102400,
+      "sha256": "913ff6f45610599020c02f543a0d5a1f46cf772412e25a568b683d23db8c447d"
+    },
+    {
+      "name": "news",
+      "bytes": 377109,
+      "sha256": "7f0482f9774681429eb7021050c17966f6acf19450e170de6611e1ed953d42e8"
+    },
+    {
+      "name": "obj1",
+      "bytes": 21504,
+      "sha256": "8c06109caffd7e794516e4ed10095b0238ea8df63ed66840907cd4dd23e2cf72"
+    },
+    {
+      "name": "obj2",
+      "bytes": 246814,
+      "sha256": "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984"
+    },
+    {
+      "name": "paper1",
+      "bytes": 53161,
+      "sha256": "8d9c42d9fa58b5bce1a8b5fae3cc27c9eb7cc7a032bc12a633d44e816497e143"
+    },
+    {
+      "name": "paper2",
+      "bytes": 82199,
+      "sha256": "dc4b9cf68094c632a920f4e76d0a0a8b9617b624c36928ca46a5d29798c5bbbe"
+    },
+    {
+      "name": "pic",
+      "bytes": 513216,
+      "sha256": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650"
+    },
+    {
+      "name": "progc",
+      "bytes": 39611,
+      "sha256": "151377a9d6aa9b7e872000269707a15e2b038c826340628e6f4d8b4db9ec3c19"
+    },
+    {
+      "name": "progl",
+      "bytes": 71646,
+      "sha256": "9388db0cfb71ffbe5687d381819a5ff69cdd992d6931e0cf81a310a1caed0ba0"
+    },
+    {
+      "name": "progp",
+      "bytes": 49379,
+      "sha256": "d0cd70ab5f7381a8584b25fa73b3608571a17ee1042cc5c546f63b904614d1bc"
+    },
+    {
+      "name": "trans",
+      "bytes": 93695,
+      "sha256": "117a00c6af3e1c57f20013a8f1b468158f70634f685a348bedb7e4069cdd576a"
+    }
+  ],
+  "compiler": "14.2.0",
+  "system": "x86_64",
+  "lean": "4.19.0",
+  "native_reader_bytes": 142136,
+  "native_build": {
+    "user": 8.193322,
+    "system": 0.6918679999999999,
+    "wall": 8.896809074001794
+  },
+  "native_fit": {
+    "user": 113.020625,
+    "system": 3.39746,
+    "wall": 120.04842053500033,
+    "rss": 815472,
+    "exit": 0,
+    "wall_note": "Sampled at 5 s intervals. CPU is from wait4."
+  },
+  "records_fit": {
+    "cpu": 166.164492,
+    "cache": true,
+    "source": "evidence/structured-sfx.json",
+    "sha256": "7ab433e14491377fd3b7ec78c53213b1c650f5796e54c2c22b6e780598423990"
+  },
+  "records_preparation_cpu": 1.687244,
+  "recode": {
+    "build": {
+      "user": 4.790315,
+      "system": 0.8144389999999999,
+      "wall": 5.619247586000711
+    },
+    "fit": {
+      "user": 136.14098,
+      "system": 2.519725,
+      "wall": 139.00023850199796
+    }
+  },
+  "records_recode": {
+    "build": {
+      "user": 3.6416649999999997,
+      "system": 0.5930019999999999,
+      "wall": 4.244894495001063
+    },
+    "fit": {
+      "user": 139.624942,
+      "system": 2.142243,
+      "wall": 142.03794976399513
+    }
+  },
+  "archive": [
+    {
+      "name": "switch",
+      "packet_bytes": 623084,
+      "packet_sha256": "ca0b69bdb737b2bbd83dfa8129e8368f39de52aa0b74a4a2912d0cbfbfc03b13",
+      "directory": 143,
+      "header": 48,
+      "frame": 40,
+      "archive_bytes": 623315,
+      "archive_sha256": "549065a18463e20dbf37f83eb9531f2ce3e52650629df2e2bbc7328fab2305bb"
+    },
+    {
+      "name": "recursive",
+      "packet_bytes": 623047,
+      "packet_sha256": "7b38e9fab53f122698ea4297c69746ae16eccfd8ab6bfc0ca4839f354fcf1c10",
+      "directory": 143,
+      "header": 48,
+      "frame": 40,
+      "archive_bytes": 623278,
+      "archive_sha256": "7b8f2eb53c118741671ff014ef8fdf46176bb4b04e22f26cc374342c79377d47",
+      "folder_replay": {
+        "archive_sha256": "7b8f2eb53c118741671ff014ef8fdf46176bb4b04e22f26cc374342c79377d47",
+        "cpu": 123.25574200000001,
+        "verified_files": 14
+      }
+    },
+    {
+      "name": "derived",
+      "packet_bytes": 622987,
+      "packet_sha256": "7976eedbc5616476669ec1349f5f2826b2a65889881db5f3f5066ef9a188c7de",
+      "directory": 143,
+      "header": 48,
+      "frame": 40,
+      "archive_bytes": 623218,
+      "archive_sha256": "c70edb3daf995a2b55589dbf80b7fce1410380de95216ffa1e595b8c4dccc436",
+      "decode": {
+        "user": 107.651821,
+        "system": 3.513856,
+        "wall": 111.28171072599798
+      },
+      "folder_replay": {
+        "archive_sha256": "c70edb3daf995a2b55589dbf80b7fce1410380de95216ffa1e595b8c4dccc436",
+        "cpu": 107.91383,
+        "verified_files": 14
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "switch",
+      "payload": 623068,
+      "guidance": 107,
+      "stream": 622961,
+      "reader": 9268,
+      "total": 632336,
+      "builds": [
+        {
+          "flags": [],
+          "total": 632336,
+          "sha256": "589c6ecbe1e2d31825a4ea06d415b5a7656908fc236c168e9709e11e127bbf8a",
+          "cpu": 0.9360599999999999
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 632336,
+          "sha256": "589c6ecbe1e2d31825a4ea06d415b5a7656908fc236c168e9709e11e127bbf8a",
+          "cpu": 0.6121210000000001
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 632432,
+          "sha256": "5daec5c4791f44aac1699ed0a0fb515195c5172538ae2a1b8db0e6f89053be96",
+          "cpu": 0.7589939999999997
+        }
+      ],
+      "sha256": "589c6ecbe1e2d31825a4ea06d415b5a7656908fc236c168e9709e11e127bbf8a",
+      "program": 0,
+      "decode": {
+        "user": 128.00667700000002,
+        "system": 2.3045,
+        "wall": 130.70630481900298
+      }
+    },
+    {
+      "name": "failure",
+      "payload": 622627,
+      "guidance": 107,
+      "stream": 622520,
+      "reader": 9620,
+      "total": 632247,
+      "builds": [
+        {
+          "flags": [],
+          "total": 632279,
+          "sha256": "5e50fef3a827c3166d9fd00a15a758d15c678041e55aa5ea40fedf62a9bb1b71",
+          "cpu": 0.609064
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 632279,
+          "sha256": "5e50fef3a827c3166d9fd00a15a758d15c678041e55aa5ea40fedf62a9bb1b71",
+          "cpu": 0.8021259999999999
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 632247,
+          "sha256": "3258d527c989cb1cf41fe7e3274cd29c7301b7d5574910851db5e8c825229d24",
+          "cpu": 0.7388019999999997
+        }
+      ],
+      "sha256": "3258d527c989cb1cf41fe7e3274cd29c7301b7d5574910851db5e8c825229d24",
+      "program": 0,
+      "decode": {
+        "user": 156.381199,
+        "system": 2.17463,
+        "wall": 158.6785270590044
+      }
+    },
+    {
+      "name": "persistent",
+      "payload": 622017,
+      "guidance": 107,
+      "stream": 621910,
+      "reader": 10436,
+      "total": 632453,
+      "builds": [
+        {
+          "flags": [],
+          "total": 632453,
+          "sha256": "3db9ff9fe28f4071e83975ac92dd06cb3df6af7b1dca0e737d21e4ca25a601e4",
+          "cpu": 0.713317
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 632453,
+          "sha256": "3db9ff9fe28f4071e83975ac92dd06cb3df6af7b1dca0e737d21e4ca25a601e4",
+          "cpu": 0.9362130000000004
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 632453,
+          "sha256": "9fd9772a86e12e11b6ab512b00e2ca631268d4934c33e35ed5b135b4d0fa079e",
+          "cpu": 0.986205
+        }
+      ],
+      "sha256": "3db9ff9fe28f4071e83975ac92dd06cb3df6af7b1dca0e737d21e4ca25a601e4",
+      "program": 0,
+      "decode": {
+        "user": 144.577695,
+        "system": 1.719298,
+        "wall": 146.52011430499988
+      }
+    },
+    {
+      "name": "suffix",
+      "payload": 621943,
+      "guidance": 107,
+      "stream": 621836,
+      "reader": 10564,
+      "total": 632507,
+      "builds": [
+        {
+          "flags": [],
+          "total": 632555,
+          "sha256": "48bd8c6b99c910e6ee32682acb7b18b1d7c4361f8cd51ec0d60420fed52ec56a",
+          "cpu": 0.8764310000000002
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 632555,
+          "sha256": "48bd8c6b99c910e6ee32682acb7b18b1d7c4361f8cd51ec0d60420fed52ec56a",
+          "cpu": 0.7573330000000009
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 632507,
+          "sha256": "4ae43e2f0b1ce67ff8e828c0173a3974a112fbd1ee1d3047ab2a3e7e7a65641a",
+          "cpu": 0.9098149999999983
+        }
+      ],
+      "sha256": "4ae43e2f0b1ce67ff8e828c0173a3974a112fbd1ee1d3047ab2a3e7e7a65641a",
+      "program": 0,
+      "decode": {
+        "user": 160.023097,
+        "system": 1.8389630000000001,
+        "wall": 162.08407325699955
+      }
+    },
+    {
+      "name": "champion",
+      "payload": 621606,
+      "guidance": 107,
+      "stream": 621499,
+      "reader": 10852,
+      "total": 632458,
+      "builds": [
+        {
+          "flags": [],
+          "total": 632458,
+          "sha256": "6c493194d5fe802456ca910e44840e8604c81a897e5bee812e22a7a3a77281ef",
+          "cpu": 0.7403969999999997
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 632458,
+          "sha256": "6c493194d5fe802456ca910e44840e8604c81a897e5bee812e22a7a3a77281ef",
+          "cpu": 1.044380000000002
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 632474,
+          "sha256": "581f17f1867315f8b6b9c9b1ea148d5b1e4ddd22460a7f5b7a351f6e838c992a",
+          "cpu": 0.7995009999999994
+        }
+      ],
+      "sha256": "6c493194d5fe802456ca910e44840e8604c81a897e5bee812e22a7a3a77281ef",
+      "program": 0,
+      "decode": {
+        "user": 184.19597599999997,
+        "system": 2.072685,
+        "wall": 186.6146204159959
+      }
+    },
+    {
+      "name": "recursive",
+      "payload": 623031,
+      "guidance": 107,
+      "stream": 622924,
+      "reader": 10260,
+      "total": 633291,
+      "builds": [
+        {
+          "flags": [],
+          "total": 633291,
+          "sha256": "a9e6a48d306752b9d7a3a785e0801d03df0e92aa74676ffe4c164299724afa6e",
+          "cpu": 0.8047199999999997
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 633291,
+          "sha256": "a9e6a48d306752b9d7a3a785e0801d03df0e92aa74676ffe4c164299724afa6e",
+          "cpu": 0.6538930000000001
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 633355,
+          "sha256": "08374d398bd2bf06cb94a20081a407a057439ee7dabd60832a6041214aea885c",
+          "cpu": 0.8608820000000019
+        }
+      ],
+      "sha256": "a9e6a48d306752b9d7a3a785e0801d03df0e92aa74676ffe4c164299724afa6e",
+      "program": 0,
+      "decode": {
+        "user": 162.02939199999997,
+        "system": 2.4448190000000003,
+        "wall": 164.67388482599927
+      }
+    },
+    {
+      "name": "derived",
+      "payload": 622971,
+      "guidance": 107,
+      "stream": 622864,
+      "reader": 11524,
+      "total": 634495,
+      "builds": [
+        {
+          "flags": [],
+          "total": 634495,
+          "sha256": "854d1e96d8b24e424c6383d1c193e1da6aa7b73baf94cfdf05e69d91d7313bf2",
+          "cpu": 1.0824719999999992
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 634495,
+          "sha256": "854d1e96d8b24e424c6383d1c193e1da6aa7b73baf94cfdf05e69d91d7313bf2",
+          "cpu": 0.7149780000000003
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 634591,
+          "sha256": "a899af293de53df5f36b3b2354833c9ea43f75c4004e8ce652a5c07ab785eb34",
+          "cpu": 0.9815210000000008
+        }
+      ],
+      "sha256": "854d1e96d8b24e424c6383d1c193e1da6aa7b73baf94cfdf05e69d91d7313bf2",
+      "program": 0,
+      "decode": {
+        "user": 141.422546,
+        "system": 2.058006,
+        "wall": 143.98561572199833
+      }
+    },
+    {
+      "name": "records-switch",
+      "program": 332,
+      "payload": 616519,
+      "guidance": 107,
+      "stream": 616412,
+      "reader": 11220,
+      "total": 627739,
+      "builds": [
+        {
+          "flags": [],
+          "total": 627739,
+          "sha256": "6a70c10eea46d19676c7cb49405baeab673a7aaea30d6410dd4bf4c61ef6238c",
+          "cpu": 0.7690329999999999
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 627739,
+          "sha256": "6a70c10eea46d19676c7cb49405baeab673a7aaea30d6410dd4bf4c61ef6238c",
+          "cpu": 0.6235760000000001
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 627819,
+          "sha256": "cace97a8293320ea80cec0562a26e2adcff09463d2154ae3b95bd1068f3ca4fb",
+          "cpu": 0.7135179999999999
+        }
+      ],
+      "sha256": "6a70c10eea46d19676c7cb49405baeab673a7aaea30d6410dd4bf4c61ef6238c",
+      "decode": {
+        "user": 131.731984,
+        "system": 1.13692,
+        "wall": 132.9605785120002
+      }
+    },
+    {
+      "name": "records-failure",
+      "program": 332,
+      "payload": 616052,
+      "guidance": 107,
+      "stream": 615945,
+      "reader": 11556,
+      "total": 627608,
+      "builds": [
+        {
+          "flags": [],
+          "total": 627640,
+          "sha256": "decca3d64bc0e5e37d1e4c9dc84aeacc26e42d739b9ca7ee255514423b66aad8",
+          "cpu": 1.0439350000000003
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 627640,
+          "sha256": "decca3d64bc0e5e37d1e4c9dc84aeacc26e42d739b9ca7ee255514423b66aad8",
+          "cpu": 1.0902970000000005
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 627608,
+          "sha256": "e933df27ca3e1c10fc7f216f92b2bacb1cab5434df830a816b30f0fcb27e3d8e",
+          "cpu": 0.9539999999999997
+        }
+      ],
+      "sha256": "e933df27ca3e1c10fc7f216f92b2bacb1cab5434df830a816b30f0fcb27e3d8e",
+      "decode": {
+        "user": 132.956127,
+        "system": 2.822713,
+        "wall": 135.9973182169997
+      }
+    },
+    {
+      "name": "records-persistent",
+      "program": 332,
+      "payload": 615402,
+      "guidance": 107,
+      "stream": 615295,
+      "reader": 12372,
+      "total": 627774,
+      "builds": [
+        {
+          "flags": [],
+          "total": 627774,
+          "sha256": "3eb8d402bbaf536515edf776defc482622da278b5475f83dce49c223cdaa24d7",
+          "cpu": 0.7149829999999993
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 627774,
+          "sha256": "3eb8d402bbaf536515edf776defc482622da278b5475f83dce49c223cdaa24d7",
+          "cpu": 0.6842299999999994
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 627774,
+          "sha256": "c73db584442499ba576541f8b998ebe2b6b49e5fe24311b8558d385f10471098",
+          "cpu": 0.8182050000000007
+        }
+      ],
+      "sha256": "3eb8d402bbaf536515edf776defc482622da278b5475f83dce49c223cdaa24d7",
+      "decode": {
+        "user": 167.29066099999997,
+        "system": 1.9983,
+        "wall": 169.3646511400002
+      }
+    },
+    {
+      "name": "records-suffix",
+      "program": 332,
+      "payload": 615325,
+      "guidance": 107,
+      "stream": 615218,
+      "reader": 12500,
+      "total": 627825,
+      "builds": [
+        {
+          "flags": [],
+          "total": 627873,
+          "sha256": "50f1c725d55aaf322ab81b484431a87b694129a1b9bd464cd949d70051c5cdcd",
+          "cpu": 1.131203000000001
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 627873,
+          "sha256": "50f1c725d55aaf322ab81b484431a87b694129a1b9bd464cd949d70051c5cdcd",
+          "cpu": 1.1210289999999983
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 627825,
+          "sha256": "f48e0d516853d20ef02ce268da526185dd529be1bd5e9a350de5c13e44298ea9",
+          "cpu": 1.499680999999999
+        }
+      ],
+      "sha256": "f48e0d516853d20ef02ce268da526185dd529be1bd5e9a350de5c13e44298ea9",
+      "decode": {
+        "user": 161.55696600000002,
+        "system": 1.4823870000000001,
+        "wall": 163.15182110100432
+      }
+    },
+    {
+      "name": "records-champion",
+      "program": 332,
+      "payload": 615061,
+      "guidance": 107,
+      "stream": 614954,
+      "reader": 12788,
+      "total": 627849,
+      "builds": [
+        {
+          "flags": [],
+          "total": 627849,
+          "sha256": "9aa9d331bc368ad23f5f84e25652f3f1195ab76c78745772bb248e258f4d9f40",
+          "cpu": 1.038748
+        },
+        {
+          "flags": [
+            "-fno-align-functions",
+            "-fno-align-jumps",
+            "-fno-align-labels",
+            "-fno-align-loops",
+            "-fno-reorder-blocks"
+          ],
+          "total": 627849,
+          "sha256": "9aa9d331bc368ad23f5f84e25652f3f1195ab76c78745772bb248e258f4d9f40",
+          "cpu": 1.2125399999999988
+        },
+        {
+          "flags": [
+            "-flto"
+          ],
+          "total": 627849,
+          "sha256": "d48bae823d0b37b06d07c1cdc9a762fad8b6767cc91c160a3beae8f429303116",
+          "cpu": 1.6597439999999999
+        }
+      ],
+      "sha256": "9aa9d331bc368ad23f5f84e25652f3f1195ab76c78745772bb248e258f4d9f40",
+      "decode": {
+        "user": 168.344548,
+        "system": 2.510186,
+        "wall": 171.27639131100295
+      }
+    }
+  ],
+  "notes": [
+    "Each executable writes the canonical byte stream to stdout. The program column is included in reader bytes.",
+    "Each native archive includes a 143-byte directory, 48-byte header and 40-byte frame. An installed reader is needed.",
+    "Timings sum successful staged work. Some stages ran concurrently. CPU means user plus system, not elapsed wall time.",
+    "The record transform was re-created and compared to the prior fit input. A cached records OCSW fit is charged at its original measured cost.",
+    "Both recoders and all 36 layouts were rebuilt with identical hashes. One build per layout is charged.",
+    "The cost excludes failed attempts, exploratory builds, duplicate verification, documentation, CI and uninstrumented orchestration.",
+    "Each row records the smallest linked layout verified by byte comparison. Timing does not establish a speed ranking."
+  ],
+  "winner": "records-failure",
+  "winning_sha256": "e933df27ca3e1c10fc7f216f92b2bacb1cab5434df830a816b30f0fcb27e3d8e",
+  "cpu_seconds": {
+    "native_build": 8.88519,
+    "native_fit": 116.41808499999999,
+    "prepare_records": 1.687244,
+    "records_fit_cached": 166.164492,
+    "recoder_build": 9.839421,
+    "recode": 280.42789000000005,
+    "link": 32.393947,
+    "native_audits": 111.165677,
+    "folder_replay": 231.16957200000002,
+    "replay": 1863.080275,
+    "lean": 2.418131,
+    "total": 2823.6499240000003
+  }
+}
