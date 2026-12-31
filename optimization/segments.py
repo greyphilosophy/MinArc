@@ -202,6 +202,8 @@ def decode(packet: bytes, expected: int) -> bytes:
             raw = _inflate(body, n)
         elif mode == 2 and m == 1:
             raw = body * n
+        elif mode == 10:
+            raw = _ungroup(body, n)
         elif 3 <= mode <= 8:
             raw = _restore(_inflate(body[1:], n), (mode-3)%3 + 1, body[0])
             if mode >= 6:
@@ -212,3 +214,53 @@ def decode(packet: bytes, expected: int) -> bytes:
     if len(out) != expected:
         raise ValueError("incomplete segment packet")
     return bytes(out)
+
+
+def _recursive(data, depth=2):
+    """Descend into intervals, comparing split and unsplit record costs."""
+    leaf = _record(data, _probe(data))
+    if depth == 0 or len(data) < 512:
+        return leaf
+    cuts = _changes(data)
+    if len(cuts) == 2:
+        cuts.insert(1, len(data)//2)
+    parts = b''.join(_recursive(data[i:j], depth-1)
+                     for i, j in zip(cuts, cuts[1:]))
+    return min(leaf, parts, key=len)
+
+
+def _group(data):
+    """Sort equal-width blocks by byte frequency or exact contents."""
+    if len(data) < 512:
+        return None
+    width = len(data)//16
+    blocks = [data[i*width:(i+1)*width] for i in range(16)]
+    tail = data[16*width:]
+    best = None
+    for key in (lambda b: b, lambda b: tuple(Counter(b).most_common(3))):
+        order = sorted(range(16), key=lambda i: key(blocks[i]))
+        schedule = bytes(a*16+b for a,b in zip(order[::2], order[1::2]))
+        stream = b''.join(blocks[i] for i in order) + tail
+        body = schedule + zlib.compress(stream, 6, -15)
+        if len(body) < len(data) and (best is None or len(body) < len(best)):
+            best = body
+    if best is not None:
+        return HEADER.pack(len(data)-1, len(best)-1, 10) + best
+
+
+def _ungroup(body, n):
+    order = [v for b in body[:8] for v in divmod(b, 16)]
+    if n < 512 or sorted(order) != list(range(16)):
+        raise ValueError("invalid block permutation")
+    raw = _inflate(body[8:], n)
+    width = n//16
+    blocks = [None]*16
+    for i, target in enumerate(order):
+        blocks[target] = raw[i*width:(i+1)*width]
+    return b''.join(blocks) + raw[16*width:]
+
+
+def discover(data):
+    """Opt-in extended packet. Mode 10 requires an upgraded reader."""
+    old = encode(data)
+    return min(old, _recursive(data), _group(data) or old, key=len)

@@ -135,5 +135,38 @@ class SegmentTests(unittest.TestCase):
                 s.decode(frame, 512)
 
 
+class DiscoveryTests(unittest.TestCase):
+    def test_nested_transition(self):
+        raw = (random.Random(9).randbytes(1200) + bytes(600) + b"abc"*800
+               + bytes([255])*900 + random.Random(8).randbytes(700))
+        packet = s._recursive(raw, 2)
+        self.assertLess(len(packet), len(s._recursive(raw, 1)))
+        self.assertEqual(s.decode(packet, len(raw)), raw)
+
+    def test_distant_reuse(self):
+        rng = random.Random(2026)
+        chunks = [rng.randbytes(4096) for _ in range(8)]
+        raw = b"".join(chunks * 2)
+        packet = s.discover(raw)
+        self.assertLess(len(packet), len(s.encode(raw)))
+        self.assertEqual(s.decode(packet, len(raw)), raw)
+
+    def test_group_schedule(self):
+        raw = b"abcd"*1024 + b"tail!"
+        packet = s._group(raw)
+        self.assertEqual(s.decode(packet, len(raw)), raw)
+        i = s.HEADER.size
+        for bad in (packet[:i]+bytes(8)+packet[i+8:], packet[:-1]):
+            with self.assertRaises(ValueError):
+                s.decode(bad, len(raw))
+
+    def test_portfolio(self):
+        for raw in (b"0", bytes(1024), random.Random(5).randbytes(1537),
+                    bytes(777) + b"abc"*500 + bytes(888)):
+            packet = s.discover(raw)
+            self.assertLessEqual(len(packet), len(s.encode(raw)))
+            self.assertEqual(s.decode(packet, len(raw)), raw)
+
+
 if __name__ == "__main__":
     unittest.main()

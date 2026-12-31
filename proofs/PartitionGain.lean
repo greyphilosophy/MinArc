@@ -86,4 +86,45 @@ theorem optimal {edge : Nat → Nat → Nat → Prop} (price : Nat → Nat)
   intro cost p
   simpa [zero] using lower price check p
 
+-- A split with three children can use a nested branch whose extra charge
+-- is zero. The children already include their own record headers.
+inductive Menu where
+  | leaf (bytes : Nat)
+  | branch (whole extra : Nat) (left right : Menu)
+
+def best : Menu → Nat
+  | .leaf n => n
+  | .branch n h l r => min n (h + best l + best r)
+
+inductive Feasible : Menu → Nat → Prop where
+  | leaf (n) : Feasible (.leaf n) n
+  | whole (n h l r) : Feasible (.branch n h l r) n
+  | split {n h l r a b} : Feasible l a → Feasible r b →
+      Feasible (.branch n h l r) (h + a + b)
+
+theorem attainable (m : Menu) : Feasible m (best m) := by
+  induction m with
+  | leaf n => exact .leaf n
+  | branch n h l r il ir =>
+    simp only [best]
+    by_cases e : n ≤ h + best l + best r
+    · rw [Nat.min_eq_left e]
+      exact .whole _ _ _ _
+    · rw [Nat.min_eq_right (Nat.le_of_not_le e)]
+      exact .split il ir
+
+theorem minimal {m : Menu} {n : Nat} (p : Feasible m n) : best m ≤ n := by
+  induction p with
+  | leaf => exact Nat.le_refl _
+  | whole => exact Nat.min_le_left _ _
+  | split _ _ il ir => simp only [best]; omega
+
+-- The schedule names the original destination for every stored block.
+theorem scatterGather {α : Type} (blocks : Fin 16 → α)
+    (schedule inverseSchedule : Fin 16 → Fin 16)
+    (valid : ∀ i, schedule (inverseSchedule i) = i) :
+    (fun i => (blocks ∘ schedule) (inverseSchedule i)) = blocks := by
+  funext i
+  simp [valid]
+
 end PartitionGain
