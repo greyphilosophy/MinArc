@@ -71,6 +71,21 @@
         "child_system": 12.622881
       },
       "peak": 666780
+    },
+    {
+      "native": true,
+      "sha": "890a64362b1ccd19ab3d6341a4e75b4f43386a9ee9835e7627648bc82bfba1bb",
+      "status": -9,
+      "size": 0,
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exact": false,
+      "cost": {
+        "wall": 567.4620701239983,
+        "parent": 0.03748056599999999,
+        "child_user": 489.957568,
+        "child_system": 6.212084
+      },
+      "peak": 633884
     }
   ],
   "repeated_hashes": [
@@ -97,5 +112,13 @@
     "9f63b1ef9a87c66f17fdf02c31a4e8475b894f20ea09012dcca9e0b28fd9ad68",
     "075839b49465512b85a0ae57f7cc9150c952fe5ad540d3bf26ada0680c964eeb",
     "c9508a96613afdac1de1ec187c67caaeb3ab93e2153da5e4f89a25959a6739c8"
+  ],
+  "last_host_oom_counter": [
+    73,
+    77
+  ],
+  "last_available_kib": [
+    2454156,
+    1899936
   ]
 }

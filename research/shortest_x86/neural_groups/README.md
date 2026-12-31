@@ -182,11 +182,22 @@ its second case when the shared-output checker replaced it. The first
 case is included above, the partial second case had no final CPU receipt.
 These are measured incremental costs, not a cold training budget.
 
-[ledger.json](ledger.json) includes three SIGKILL interruptions during
-standalone execution (two attempts on the original and one on mask 2
-with two streams and calibration). These produced no bytes. Together
-they consumed 1,514.927 CPU seconds. The host-wide OOM counter rose from
-64 to 68 during the second control attempt. This does not identify a
-particular kernel victim. The measured subtotal through those attempts
-is **2,691.670 CPU seconds** including the table above. The interrupted
-runs are not successful verification receipts.
+[ledger.json](ledger.json) records all four fresh native attempts. Three
+ran the unchanged winner and one ran the two-stream adaptive variant with
+mask 2. All four received SIGKILL before any output. These attempts used
+2,011.134 CPU seconds, bringing the measured total to **3,187.877 CPU
+seconds**. The final solo retry started with 2,454,156 KiB available and
+peaked at 633,884 KiB RSS. The host-wide OOM counter rose from 73 to 77
+during that attempt. This does not identify any specific kernel victim.
+
+The evidence for standalone reconstruction is the prior successful
+[native receipt](../vocabulary/native.json) for the identical executable.
+Both the independently rebuilt control and the retained winner have
+SHA-256 `890a64362b1ccd19ab3d6341a4e75b4f43386a9ee9835e7627648bc82bfba1bb`.
+The manifest-checked concatenation of all 14 current files has SHA-256
+`3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124`,
+matching that receipt's 3,141,622-byte output. The historical run used
+1,440.218 CPU seconds, 1,534.465 wall seconds and 777,884 KiB peak RSS.
+This historical cost is excluded from the new benchmark. There was no
+fresh successful standalone run. The alternatives all cost more than the
+verified incumbent even before considering whether they run correctly.
