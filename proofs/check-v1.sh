@@ -149,3 +149,6 @@ lean -DwarningAsError=true research/shortest_x86/conditional/Conditional.lean
 lean -DwarningAsError=true research/shortest_x86/conditional/Measured.lean
 python3 research/shortest_x86/conditional/test_receipt.py
 python3 research/shortest_x86/frontier_cli.py conditional
+
+lean -DwarningAsError=true research/shortest_x86/positional/Positional.lean
+(cd research/shortest_x86 && python3 -m unittest positional.test_search)

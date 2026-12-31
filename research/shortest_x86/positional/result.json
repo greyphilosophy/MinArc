@@ -1,0 +1,114 @@
+{
+  "screen": {
+    "wall": 65.40619064999919,
+    "parent": 38.672353627999996,
+    "child_user": 19.726439,
+    "child_system": 6.911587
+  },
+  "traces": {
+    "width": {
+      "omitted": 0,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "f532345d8038e2c8f9375c9586c19fe4eab0a869de5d12b76dd5f0d76be44d9c",
+      "side": "30e42796f4ab571f95d19c4198c58e3a16b8a22d56eb11931a94ebaceea970ae",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    },
+    "control": {
+      "omitted": 8064,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "c68b49f2925003ae26065b35bd5fa6e25203436d7c049569232a6db7acbb5575",
+      "side": "30e42796f4ab571f95d19c4198c58e3a16b8a22d56eb11931a94ebaceea970ae",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    },
+    "joint": {
+      "omitted": 8064,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "7c96d57086123fa18ee1f6a64134e89e48f7ab2d583948027a3355b05853b047",
+      "side": "30e42796f4ab571f95d19c4198c58e3a16b8a22d56eb11931a94ebaceea970ae",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    },
+    "switching": {
+      "omitted": 8064,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "203de36daae18d52dbd79c79091db0471461099c0d9ac93148875f6a8785bfbf",
+      "side": "7a9543b64ab27ff60cc0bc274143f053c81a51e657b60e31178796cca43b4bf7",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    },
+    "teacher": {
+      "omitted": 8064,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "b05b69fb4283cb94b7af20468468d0b86e2bd9c96d2fd27204f545e4f023280a",
+      "side": "7a9543b64ab27ff60cc0bc274143f053c81a51e657b60e31178796cca43b4bf7",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    }
+  },
+  "decisions": 18022496,
+  "search": {
+    "wall": 4.24566445700475,
+    "parent": 4.240307475999998,
+    "child_user": 0.0,
+    "child_system": 0.0
+  },
+  "count": 2304,
+  "admitted": 583,
+  "ledger": "c0d85667d30c8dd339a8c5ad0d7ea578844a835b94618ca5780b6bceb086f3f7",
+  "fixed": 571207,
+  "control": 571320,
+  "winner": [
+    256,
+    1,
+    185,
+    false,
+    22,
+    85
+  ],
+  "size": 571314,
+  "image": "6276048f2113d68554a544f7d98c96d5dbeac514644613365d21c3c12b74896f",
+  "controls": [
+    [
+      256,
+      1,
+      249,
+      true,
+      22,
+      85
+    ],
+    [
+      256,
+      1,
+      185,
+      false,
+      22,
+      85
+    ],
+    [
+      129,
+      1,
+      0,
+      true,
+      31,
+      102
+    ],
+    [
+      130,
+      1,
+      0,
+      false,
+      31,
+      105
+    ]
+  ],
+  "inner": "fb47b7cdea8c6fef2672c3fa62a8cf274dbc7f84dde1888dd713c4ee2f0bb5f7",
+  "handoff": {
+    "wall": 11.235319633997278,
+    "parent": 0.9647884410000032,
+    "child_user": 9.413040000000002,
+    "child_system": 1.5780280000000007
+  },
+  "peak_child_KiB": 193276
+}
