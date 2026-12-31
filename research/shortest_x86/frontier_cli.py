@@ -67,6 +67,9 @@ def main():
     sil=subs.add_parser('sil',help='test five causal extensions to followers.large')
     sil.add_argument('mode',choices=('audit','bench','build','native'))
     sil.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    contours=subs.add_parser('contours',help='price compact stroke and neural raster readers in full Calgary ELFs')
+    contours.add_argument('mode',choices=('audit','bench'))
+    contours.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     followers=subs.add_parser('followers',help='benchmark neural retrieval and word prediction')
     followers.add_argument('mode',choices=('audit','obligations','bench','build','native','joint'))
     followers.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -251,6 +254,17 @@ def main():
         if len(args.paths) not in (0,4):
             product.error('supply no paths or NEW_DIRECTORY SEED CALGARY SIGNALS')
         print(json.dumps(search.build(*(p.resolve() for p in args.paths)) if args.paths else search.audit()))
+        return
+    if args.command=='contours':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.contours import run
+        if args.mode=='audit' and not args.paths:
+            print(json.dumps(run.audit_results()))
+        elif args.mode=='bench' and len(args.paths)==3:
+            run.bench(*(p.resolve() for p in args.paths))
+        else:
+            contours.error('audit takes no paths, bench needs NEW_DIRECTORY PINNED_ELF CALGARY')
         return
     if args.command in ('suffix','followers','vocabulary','sil','classage'):
         import sys
