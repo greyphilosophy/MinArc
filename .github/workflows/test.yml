@@ -51,3 +51,8 @@ jobs:
           lean -DwarningAsError=true Learned.lean
           lean -DwarningAsError=true LearnedPrice.lean
           python3 -m unittest test_overlap test_learned
+      - name: Check neural probability routes
+        run: |
+          lean -DwarningAsError=true research/shortest_x86/neural_routes/Routes.lean
+          lean -DwarningAsError=true research/shortest_x86/neural_routes/Prices.lean
+          python3 -m unittest research.shortest_x86.neural_routes.test_routes
