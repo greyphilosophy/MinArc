@@ -1,0 +1,161 @@
+{
+  "paths": [
+    {
+      "name": "width",
+      "group": 0,
+      "omitted": 0,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "f532345d8038e2c8f9375c9586c19fe4eab0a869de5d12b76dd5f0d76be44d9c",
+      "side": "30e42796f4ab571f95d19c4198c58e3a16b8a22d56eb11931a94ebaceea970ae",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    },
+    {
+      "name": "control",
+      "group": 0,
+      "omitted": 8064,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "c68b49f2925003ae26065b35bd5fa6e25203436d7c049569232a6db7acbb5575",
+      "side": "30e42796f4ab571f95d19c4198c58e3a16b8a22d56eb11931a94ebaceea970ae",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    },
+    {
+      "name": "joint",
+      "group": 0,
+      "omitted": 8064,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "7c96d57086123fa18ee1f6a64134e89e48f7ab2d583948027a3355b05853b047",
+      "side": "30e42796f4ab571f95d19c4198c58e3a16b8a22d56eb11931a94ebaceea970ae",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    },
+    {
+      "name": "switching",
+      "group": 1,
+      "omitted": 8064,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "203de36daae18d52dbd79c79091db0471461099c0d9ac93148875f6a8785bfbf",
+      "side": "7a9543b64ab27ff60cc0bc274143f053c81a51e657b60e31178796cca43b4bf7",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    },
+    {
+      "name": "teacher",
+      "group": 1,
+      "omitted": 8064,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "b05b69fb4283cb94b7af20468468d0b86e2bd9c96d2fd27204f545e4f023280a",
+      "side": "7a9543b64ab27ff60cc0bc274143f053c81a51e657b60e31178796cca43b4bf7",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    },
+    {
+      "name": "conditional",
+      "group": 1,
+      "omitted": 8064,
+      "events": "a79fec22851f85a7b25c6b952d18ba72aa66b7d4237f7ee869e1aa1f3c53126f",
+      "main": "20ac53f8b812029afbbe575ced74f74c2136af56b6e9ec397f854e7f1538e615",
+      "side": "7a9543b64ab27ff60cc0bc274143f053c81a51e657b60e31178796cca43b4bf7",
+      "geo": "fa62e98c896d002cac689658548b1d3b83b745154b81d9469eddb1a40f25db04",
+      "pic": "c52ae6866563937f97d059b70be09c7155541bd255de76b9465a37ab3d3dc98f"
+    }
+  ],
+  "selected": [
+    47,
+    79
+  ],
+  "winner": 79,
+  "cuts": [
+    [
+      78,
+      1,
+      571330,
+      79
+    ],
+    [
+      76,
+      2,
+      571330,
+      79
+    ],
+    [
+      72,
+      4,
+      571330,
+      79
+    ],
+    [
+      64,
+      8,
+      571338,
+      79
+    ],
+    [
+      56,
+      8,
+      571347,
+      79
+    ],
+    [
+      46,
+      1,
+      571514,
+      47
+    ],
+    [
+      44,
+      2,
+      571514,
+      47
+    ],
+    [
+      40,
+      4,
+      571514,
+      47
+    ],
+    [
+      32,
+      8,
+      571517,
+      47
+    ],
+    [
+      48,
+      8,
+      571534,
+      79
+    ],
+    [
+      16,
+      16,
+      571663,
+      47
+    ],
+    [
+      0,
+      16,
+      571733,
+      47
+    ]
+  ],
+  "leaves": [
+    [
+      79,
+      571329,
+      "ab7d5d9c859dccf906bbea8feffc439a6ec2524353cefdabc7d8ffd41200e193"
+    ],
+    [
+      47,
+      571513,
+      "b65aaf1c7dd79798b998abf65f8363cb1b1e1572ba4fb4f8dd6c8627ac26159f"
+    ]
+  ],
+  "wall": 32.85497350100195,
+  "parent_cpu": 16.424976,
+  "child_user": 10.029092,
+  "child_system": 4.386363,
+  "peak_child_kib": 270052,
+  "peak_parent_kib": 270052
+}

@@ -1,5 +1,8 @@
 name: Calgary 511909 payload trace
 on:
+  push:
+    branches: [research/calgary-charge]
+    paths: [".github/workflows/calgary-charge.yml"]
   workflow_dispatch:
 concurrency: calgary-champion-trace
 permissions:
@@ -32,9 +35,27 @@ jobs:
         working-directory: replay
         run: |
           python3 ../research/gap/champion.py
-          /usr/bin/time -v bash trace.sh
+          set -o pipefail
+          /usr/bin/time -v bash trace.sh 2>&1 | tee reference.log
       - name: Compare every reconstructed file
         working-directory: replay
         run: |
           sha256sum -c ../research/calgary.sha256
           cat $(awk '{print $2}' ../research/calgary.sha256) | sha256sum
+      - name: Reconcile measured streams and verify the concrete witness
+        run: |
+          python3 research/gap/ledger.py replay
+          python3 research/gap/ledger.py
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean -DwarningAsError=true -o proofs/PayloadGap.olean proofs/PayloadGap.lean
+          LEAN_PATH=. lean -DwarningAsError=true proofs/CalgaryGap.lean
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measured-calgary-ledger
+          if-no-files-found: error
+          path: |
+            replay/reference.log
+            evidence/payload-gap.json
+            proofs/CalgaryGap.lean

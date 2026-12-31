@@ -1,0 +1,423 @@
+{
+  "baseline": {
+    "packed": true,
+    "sha256": "2857b5437c607ead49f86315617fc2dc61d05f956a8577c84c775749d2812b85",
+    "offset": 256,
+    "code": 23956,
+    "instructions": 6550,
+    "payload": 592292,
+    "total": 619656,
+    "other": 3408,
+    "build": {
+      "wall_s": 1.405724,
+      "cpu_s": 1.405874,
+      "peak_process_KiB": 40052
+    },
+    "flags": [],
+    "i": null,
+    "replay": {
+      "wall_s": 253.962684,
+      "cpu_s": 253.338835,
+      "peak_process_KiB": 447904
+    },
+    "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "output_bytes": 3141622
+  },
+  "candidates": [
+    {
+      "packed": true,
+      "sha256": "4d5e0c4b3cf58708230c5ed8097914ef56b1bdbd092052938c152c9fca352422",
+      "offset": 256,
+      "code": 19138,
+      "instructions": 5365,
+      "payload": 592292,
+      "total": 615336,
+      "other": 3906,
+      "build": {
+        "wall_s": 1.001736,
+        "cpu_s": 0.984631,
+        "peak_process_KiB": 40052
+      },
+      "flags": [],
+      "i": 0
+    },
+    {
+      "packed": true,
+      "sha256": "4164bff2fd1a8052f67fd6228c9276d3edae7b6efc3a1d19962746ead561d2c8",
+      "offset": 256,
+      "code": 19122,
+      "instructions": 5352,
+      "payload": 592292,
+      "total": 615304,
+      "other": 3890,
+      "build": {
+        "wall_s": 1.13552,
+        "cpu_s": 1.114655,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-inline-small-functions"
+      ],
+      "i": 1
+    },
+    {
+      "packed": true,
+      "sha256": "9c3532abb9a6719c32ef3a4146b7bfc8123a3f8dc4f759d7e45f448265b054d6",
+      "offset": 256,
+      "code": 19026,
+      "instructions": 5378,
+      "payload": 592292,
+      "total": 615208,
+      "other": 3890,
+      "build": {
+        "wall_s": 1.181835,
+        "cpu_s": 1.177171,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-inline-functions-called-once"
+      ],
+      "i": 2,
+      "replay": {
+        "wall_s": 228.619047,
+        "cpu_s": 228.389825,
+        "peak_process_KiB": 630976
+      },
+      "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "output_bytes": 3141622,
+      "audit": {
+        "wall_s": 3.184755,
+        "cpu_s": 3.262958,
+        "peak_process_KiB": 630976
+      },
+      "resolved": 5378
+    },
+    {
+      "packed": true,
+      "sha256": "08ea6f859f4b32af1a6b59f5cdfb568c89778fd8ce5bec3924c79dbdc447e00c",
+      "offset": 256,
+      "code": 19294,
+      "instructions": 5432,
+      "payload": 592292,
+      "total": 615496,
+      "other": 3910,
+      "build": {
+        "wall_s": 1.129055,
+        "cpu_s": 1.118767,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-tree-ter"
+      ],
+      "i": 3
+    },
+    {
+      "packed": true,
+      "sha256": "39494657d96f641065a19b4a5267b277ba93ba76322f850803b8618b51a28965",
+      "offset": 256,
+      "code": 19218,
+      "instructions": 5371,
+      "payload": 592292,
+      "total": 615400,
+      "other": 3890,
+      "build": {
+        "wall_s": 1.240267,
+        "cpu_s": 1.212863,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-tree-pre"
+      ],
+      "i": 4
+    },
+    {
+      "packed": true,
+      "sha256": "4d5e0c4b3cf58708230c5ed8097914ef56b1bdbd092052938c152c9fca352422",
+      "offset": 256,
+      "code": 19138,
+      "instructions": 5365,
+      "payload": 592292,
+      "total": 615336,
+      "other": 3906,
+      "build": {
+        "wall_s": 1.253156,
+        "cpu_s": 1.223541,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-inline-functions"
+      ],
+      "i": 5
+    },
+    {
+      "packed": true,
+      "sha256": "2ab5c808c1516b5a4a865234da5a3ba0a7bbcf6c9e79aa762f7ec4911bf482a4",
+      "offset": 256,
+      "code": 19123,
+      "instructions": 5364,
+      "payload": 592292,
+      "total": 615304,
+      "other": 3889,
+      "build": {
+        "wall_s": 1.140769,
+        "cpu_s": 1.140379,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-guess-branch-probability"
+      ],
+      "i": 6
+    },
+    {
+      "packed": true,
+      "sha256": "4d5e0c4b3cf58708230c5ed8097914ef56b1bdbd092052938c152c9fca352422",
+      "offset": 256,
+      "code": 19138,
+      "instructions": 5365,
+      "payload": 592292,
+      "total": 615336,
+      "other": 3906,
+      "build": {
+        "wall_s": 1.304837,
+        "cpu_s": 1.303207,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-reorder-blocks"
+      ],
+      "i": 7
+    },
+    {
+      "packed": true,
+      "sha256": "5c648ceac3a9bcda91c5af1111676e600908885b83a0da954896d8d67572a003",
+      "offset": 256,
+      "code": 19174,
+      "instructions": 5397,
+      "payload": 592292,
+      "total": 615368,
+      "other": 3902,
+      "build": {
+        "wall_s": 1.009756,
+        "cpu_s": 1.009783,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-tree-fre"
+      ],
+      "i": 8
+    },
+    {
+      "packed": true,
+      "sha256": "deb324fed077afe099b534308d0f7ebd88052e150bc95d090644dac9f12a4671",
+      "offset": 256,
+      "code": 19278,
+      "instructions": 5419,
+      "payload": 592292,
+      "total": 615464,
+      "other": 3894,
+      "build": {
+        "wall_s": 1.130971,
+        "cpu_s": 1.127008,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-inline-small-functions",
+        "-fno-tree-ter"
+      ],
+      "i": 9
+    },
+    {
+      "packed": true,
+      "sha256": "2d4370322a5cdc9494ad53590afe481c465d17049b21001d6bb7d4eb11956392",
+      "offset": 256,
+      "code": 19140,
+      "instructions": 5372,
+      "payload": 592292,
+      "total": 615336,
+      "other": 3904,
+      "build": {
+        "wall_s": 1.283699,
+        "cpu_s": 1.27586,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-tree-dominator-opts"
+      ],
+      "i": 10
+    },
+    {
+      "packed": true,
+      "sha256": "83fd045a8b15b26d588ed1afbf43c2ccbd7fc092242613033e85a6024ef7a95a",
+      "offset": 256,
+      "code": 19136,
+      "instructions": 5365,
+      "payload": 592292,
+      "total": 615336,
+      "other": 3908,
+      "build": {
+        "wall_s": 1.105345,
+        "cpu_s": 1.099173,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-schedule-insns2"
+      ],
+      "i": 11
+    },
+    {
+      "packed": true,
+      "sha256": "8232501174544b99f2f5036cef5653744f95268f0576971f0a511489ae1444ce",
+      "offset": 256,
+      "code": 19188,
+      "instructions": 5426,
+      "payload": 592292,
+      "total": 615368,
+      "other": 3888,
+      "build": {
+        "wall_s": 1.098298,
+        "cpu_s": 1.085111,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-tree-loop-optimize"
+      ],
+      "i": 12
+    },
+    {
+      "packed": true,
+      "sha256": "b52e37a5b0260222be722d83cbd2c907b4c4514098570ca1d1b179e9608222f8",
+      "offset": 256,
+      "code": 19132,
+      "instructions": 5363,
+      "payload": 592292,
+      "total": 615336,
+      "other": 3912,
+      "build": {
+        "wall_s": 0.973354,
+        "cpu_s": 0.96681,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-tree-scev-cprop"
+      ],
+      "i": 13
+    },
+    {
+      "packed": true,
+      "sha256": "ee7adb81351585bfadf4da6449c16f3e1ee73436c869127760934ebd9c2a3f81",
+      "offset": 256,
+      "code": 19056,
+      "instructions": 5342,
+      "payload": 592292,
+      "total": 615240,
+      "other": 3892,
+      "build": {
+        "wall_s": 1.170409,
+        "cpu_s": 1.164847,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-tree-loop-im"
+      ],
+      "i": 14
+    },
+    {
+      "packed": true,
+      "sha256": "4d5e0c4b3cf58708230c5ed8097914ef56b1bdbd092052938c152c9fca352422",
+      "offset": 256,
+      "code": 19138,
+      "instructions": 5365,
+      "payload": 592292,
+      "total": 615336,
+      "other": 3906,
+      "build": {
+        "wall_s": 1.019303,
+        "cpu_s": 1.016153,
+        "peak_process_KiB": 40052
+      },
+      "flags": [
+        "-fno-tree-switch-conversion"
+      ],
+      "i": 15
+    }
+  ],
+  "selected": 2,
+  "load_target": {
+    "wall_s": 0.034464,
+    "cpu_s": 0.034362,
+    "peak_process_KiB": 27456
+  },
+  "search": {
+    "wall_s": 19.658613,
+    "cpu_s": 19.496374,
+    "peak_process_KiB": 40052
+  },
+  "lean": {
+    "wall_s": 1.271264,
+    "cpu_s": 1.926917,
+    "peak_process_KiB": 454264
+  },
+  "source": "https://mattmahoney.net/dc/pc.ha",
+  "archive_sha256": "cc3a9bd3471747f20d3b50279350d8ce35e33a47dee5e0cbe77f035ad60490cb",
+  "decoder_sha256": "736271529234d3e2e004ff994ecf475ffca9724271efbf6c8600ee7ffa8645fc",
+  "data_sha256": "71fbac9be355cdc8bb5059745d6c4951601528bb29eaf17b64512f71ec3fcdbf",
+  "compiler": "gcc 14.2.0",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "diagnostics": [
+    {
+      "packed": true,
+      "sha256": "d94bf735a47bccf976e23adfb2896ca5547eefcb914841f473e88239c2d866b3",
+      "offset": 256,
+      "code": 24091,
+      "instructions": 6595,
+      "payload": 592292,
+      "total": 619816,
+      "other": 3433,
+      "build": {
+        "wall_s": 1.095937,
+        "cpu_s": 1.093664,
+        "peak_process_KiB": 40064
+      },
+      "replay": {
+        "wall_s": 231.212046,
+        "cpu_s": 230.605923,
+        "peak_process_KiB": 447872
+      },
+      "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "output_bytes": 3141622
+    },
+    {
+      "packed": true,
+      "sha256": "59f745d9516173ee651ce6c7d23d186e828ebc20307977b038c45dc7f5f657dc",
+      "offset": 256,
+      "code": 19160,
+      "instructions": 5422,
+      "payload": 592292,
+      "total": 615336,
+      "other": 3884,
+      "build": {
+        "wall_s": 0.993824,
+        "cpu_s": 0.993263,
+        "peak_process_KiB": 37632
+      },
+      "replay": {
+        "wall_s": 242.297198,
+        "cpu_s": 241.885797,
+        "peak_process_KiB": 448128
+      },
+      "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "output_bytes": 3141622
+    }
+  ],
+  "trace": {
+    "decisions": 23215864,
+    "sha256": "c33b7cc22dc6fe9b4be4b4e3fc011ae4bf7998f63bd2893d75e80d2c5a2b5fab",
+    "compare": {
+      "wall_s": 0.357221,
+      "cpu_s": 0.35707,
+      "peak_process_KiB": 111524
+    }
+  },
+  "phase_cpu_s": 981.384988,
+  "method": "Staged runs, overlapping wall times. CPU sum uses one serial menu build, two plain replays, two diagnostic builds and replays, target preparation, trace comparison, selected audit and Lean. Excludes development, duplicate builds, test suite and reporting."
+}

@@ -1,0 +1,889 @@
+{
+  "base": "9b696eaacd5af6e295f9fc304c24f21b3df980f7",
+  "integrated_base": "e5e3c48a6b9f6e3019c4a1a2aee3fe9fcd11fc10",
+  "baseline_components": {
+    "core/joint_read": 88712,
+    "core/restore": 76512,
+    "minarc.py": 35872,
+    "bank_codec.py": 1937,
+    "core/joint": 342752,
+    "core/online": 51776,
+    "core/fit": 55992,
+    "core/mix": 27312,
+    "core/payload": 64336,
+    "core/tree": 31400,
+    "core/run": 64280,
+    "core/costs": 8399,
+    "core/pack.py": 5448,
+    "optimization/__init__.py": 53,
+    "optimization/automatic.py": 3489,
+    "optimization/bitpack.py": 5893,
+    "optimization/controller.py": 4149,
+    "optimization/semantic.py": 1319,
+    "optimization/splice.py": 2639,
+    "optimization/targets.py": 13815,
+    "optimization/transforms.py": 4304,
+    "optimization/x86_general.py": 4934
+  },
+  "scope": "One 8 MiB chunk. Cached controller members, splice cuts, shallow V and fully priced additional ordinary-group finalists. Excludes unsent estimates.",
+  "platform": "Linux x86-64, GCC 14.2.0, CPython 3.12.16, Lean 4.19.0",
+  "threads": 1,
+  "components": {
+    "core/joint_read": 88712,
+    "core/restore": 76512,
+    "minarc.py": 35872,
+    "bank_codec.py": 1937,
+    "core/joint": 375528,
+    "core/online": 51776,
+    "core/fit": 55992,
+    "core/mix": 27312,
+    "core/payload": 64336,
+    "core/tree": 31400,
+    "core/run": 64280,
+    "core/costs": 8399,
+    "core/pack.py": 5448,
+    "optimization/__init__.py": 53,
+    "optimization/automatic.py": 3489,
+    "optimization/bitpack.py": 5893,
+    "optimization/controller.py": 4149,
+    "optimization/semantic.py": 1319,
+    "optimization/splice.py": 2639,
+    "optimization/targets.py": 13815,
+    "optimization/transforms.py": 4304,
+    "optimization/x86_general.py": 4934
+  },
+  "native_hashes": {
+    "core/joint_read": "f43cbc552840dc210f5581a8d91fc62b674878f236e925726ab56f3274022739",
+    "core/restore": "9c195fc3599872bda97eb980bd074c237e6fdc600d9f1f6722f31ec8d1c63bf6",
+    "core/joint": "955ec869d75384bf616227072ac4d311d6481951dc74b94f6bb5bce63a12b92d",
+    "core/online": "a4bd6df1bab74aba82021f210036a647a5417aa0f4ad1dc3fd28f4c9c19e9fe8",
+    "core/fit": "69e48bb88c090dd20ba6a1efe578a51840e5b1ef9a755fc34580df3d883c41c6",
+    "core/mix": "02fb5dfbf911c4c4f20cb2535829b27fd132056498a008b262439ca238e7ee64",
+    "core/payload": "ecf9bc09e93a80fcc19b0ccde3548a4d952f3e2db6c9102c0ebbcf7f44a522d3",
+    "core/tree": "9b10ee7d188c15db75edef5d1eb21723bfbdb5fdd8bbd279a4df1f3fe7ba3ce4",
+    "core/run": "e49606f893e3af1a39814f9ccd34f9fe01dbad4c62d2800c37617061c956e7a4",
+    "core/costs": "ff093ecf6ac0b5e257a4bcae792498f6c560603b8936100e480f9b72ee04cb7d",
+    "core/pack.py": "a294a1d5f0c14e7afb953319fc39c27d926a233cb36258375ec682e54bc49371"
+  },
+  "prior_reader": 203033,
+  "prior_install": 895323,
+  "reader": 203033,
+  "install": 928099,
+  "corpora": {
+    "Calgary": {
+      "source": "Calgary",
+      "input_bytes": 3141622,
+      "raw_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "trace_sha256": "fd88c93a138cb610666d7cfac6a7125346145646a224f47758b369143f5751d7",
+      "events": 20202864,
+      "labels_exact": true,
+      "prior": 622288,
+      "prior_rates": [
+        3,
+        0,
+        11,
+        10,
+        1,
+        26
+      ],
+      "prior_packet": 560520,
+      "bytes": 622250,
+      "archive_sha256": "2e90abcc2654d13fd22cd18b281fedf47c6604706870fe227269cc322583b870",
+      "offers": {
+        "packet": 811327,
+        "online": 654269,
+        "expert": 635160,
+        "joint": 622698,
+        "images": 622200,
+        "literal": 3141623,
+        "geometry": 622162
+      },
+      "splice_min": 2955364,
+      "overhead": {
+        "header": 48,
+        "frame": 40,
+        "regional": 83,
+        "specialized": [
+          {
+            "width": 1,
+            "route": 2,
+            "mode": 0,
+            "raw": 102400,
+            "bytes": 42086
+          },
+          {
+            "width": 216,
+            "route": 0,
+            "mode": 17,
+            "raw": 513864,
+            "bytes": 19511
+          }
+        ],
+        "fixed": 61768
+      },
+      "ledger": [
+        {
+          "family": "seed",
+          "rates": [
+            3,
+            0,
+            11,
+            10,
+            1,
+            26
+          ],
+          "mode": 64,
+          "description": "24030b1a1a",
+          "side": 5,
+          "body": 560514,
+          "packet": 560519,
+          "sha256": "361a61e08b9454597d3b99833a9ea842960a562cabf74b95e6ed2c350d05afda"
+        },
+        {
+          "family": "fisher",
+          "rates": [
+            2,
+            0,
+            11,
+            11,
+            1,
+            31
+          ],
+          "mode": 17,
+          "description": "02000b0b011f",
+          "side": 6,
+          "body": 560520,
+          "packet": 560526,
+          "sha256": "fdcbc23524b7d1b40baf5159f4ff6eb949345d0159bc191e983bd81cf12bf572"
+        },
+        {
+          "family": "fisher",
+          "rates": [
+            1,
+            0,
+            11,
+            12,
+            1,
+            35
+          ],
+          "mode": 64,
+          "description": "24010b1b23",
+          "side": 5,
+          "body": 560525,
+          "packet": 560530,
+          "sha256": "9d614b79b0d00743a319384db7c94a76a49bab61bb76dea3f9d45f5a342b58ef"
+        },
+        {
+          "family": "fisher",
+          "rates": [
+            1,
+            0,
+            11,
+            13,
+            1,
+            36
+          ],
+          "mode": 17,
+          "description": "01000b0d0124",
+          "side": 6,
+          "body": 560523,
+          "packet": 560529,
+          "sha256": "6bdbec221de71b4394ed8376c41a2c224e6f73514a0f0421812112468a9e507b"
+        },
+        {
+          "family": "support",
+          "rates": [
+            1,
+            0,
+            11,
+            13,
+            0,
+            37
+          ],
+          "mode": 64,
+          "description": "ad010b0d25",
+          "side": 5,
+          "body": 560522,
+          "packet": 560527,
+          "sha256": "17792081ad75a92c2d616bd78852ea9d9c8dad45e7a41cc07a204e91e0778f97"
+        },
+        {
+          "family": "tensor",
+          "rates": [
+            3,
+            0,
+            9,
+            12,
+            0,
+            36
+          ],
+          "mode": 64,
+          "description": "4b030009",
+          "side": 4,
+          "body": 560514,
+          "packet": 560518,
+          "sha256": "6bc815f743337b0d8afbde49df5305fc1bd85a6cbd4561a0297a9f120cbc56ed"
+        },
+        {
+          "family": "precision",
+          "rates": [
+            0,
+            0,
+            11,
+            13,
+            0,
+            37
+          ],
+          "mode": 64,
+          "description": "ac0b0d25",
+          "side": 4,
+          "body": 560479,
+          "packet": 560483,
+          "sha256": "54e8bee88e7152ba43e8b986ab460187ba791fcfd095939b568f83e951d7522e"
+        },
+        {
+          "family": "mdl",
+          "rates": [
+            0,
+            0,
+            11,
+            14,
+            0,
+            37
+          ],
+          "mode": 64,
+          "description": "ac0b0e25",
+          "side": 4,
+          "body": 560478,
+          "packet": 560482,
+          "sha256": "98e60b603a925d71496eec91ee547d571f9a4f897ab8fcb7833940db8a65e887"
+        },
+        {
+          "family": "mdl",
+          "rates": [
+            0,
+            0,
+            11,
+            13,
+            0,
+            36
+          ],
+          "mode": 64,
+          "description": "ac0b0d24",
+          "side": 4,
+          "body": 560479,
+          "packet": 560483,
+          "sha256": "309c6b6181fe124c2feb05357cf64e697285234a269fd57f5cf5ad80532313bd"
+        },
+        {
+          "family": "mdl",
+          "rates": [
+            0,
+            0,
+            11,
+            14,
+            0,
+            36
+          ],
+          "mode": 64,
+          "description": "ac0b0e24",
+          "side": 4,
+          "body": 560479,
+          "packet": 560483,
+          "sha256": "8921823886ff99304cc7ae2d82ca861c102b5e3c04eb3f7fbfba00053475f9a1"
+        }
+      ],
+      "pool": {
+        "distinct": 287,
+        "best_estimate_bits": -1.41086,
+        "near_bits": -0.228525
+      },
+      "winner": {
+        "family": "mdl",
+        "rates": [
+          0,
+          0,
+          11,
+          14,
+          0,
+          37
+        ],
+        "mode": 64,
+        "description": "ac0b0e25",
+        "side": 4,
+        "body": 560478,
+        "packet": 560482,
+        "sha256": "98e60b603a925d71496eec91ee547d571f9a4f897ab8fcb7833940db8a65e887"
+      },
+      "auto": {
+        "prior_bytes": 622250,
+        "selected_bytes": 622250,
+        "cpu_ns": 1495719617,
+        "attempts": {
+          "splice": 1,
+          "transform": 1,
+          "controller": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198,
+        "controller": [
+          {
+            "estimate": 2498112,
+            "predicted_gain": -1875950,
+            "signatures": [
+              [
+                656,
+                912,
+                ""
+              ],
+              [
+                0,
+                3592,
+                ""
+              ],
+              [
+                109,
+                3592,
+                ""
+              ],
+              [
+                218,
+                3592,
+                ""
+              ],
+              [
+                328,
+                3592,
+                ""
+              ],
+              [
+                437,
+                3592,
+                ""
+              ],
+              [
+                547,
+                3592,
+                ""
+              ],
+              [
+                766,
+                3592,
+                ""
+              ]
+            ],
+            "heavy_pages": 0,
+            "reused": 0,
+            "aliases": 0,
+            "page_aliases": 0,
+            "evaluated": 0,
+            "deeper_skipped": true,
+            "lower": 623481,
+            "priced_pages": 0,
+            "cut": "shallow_floor"
+          }
+        ]
+      },
+      "cached": [
+        {
+          "cpu": 330.62423,
+          "wall": 577.346198,
+          "process_peak_kib": 274560,
+          "sizes": {
+            "packet": 811327
+          }
+        },
+        {
+          "cpu": 225.975021,
+          "wall": 327.228931,
+          "process_peak_kib": 163132,
+          "sizes": {
+            "online": 654269,
+            "expert": 635160
+          }
+        },
+        {
+          "cpu": 578.17325,
+          "wall": 1243.90633,
+          "process_peak_kib": 269788,
+          "sizes": {
+            "joint": 622698
+          }
+        },
+        {
+          "cpu": 28.419296,
+          "wall": 57.741157,
+          "peak_kib": 29904
+        }
+      ],
+      "prior_cpu": 1163.1917970000002,
+      "trace_audit": {
+        "cpu": 1.6611053380000005,
+        "wall": 5.006690763999359,
+        "peak_kib": 118728
+      },
+      "fit": {
+        "cpu": 60.752,
+        "peak_kib": 82160,
+        "wall": 300.223,
+        "native_cpu": 60.7194
+      },
+      "frame": {
+        "cpu": 1.6853729819999996,
+        "wall": 5.27361615299742,
+        "peak_kib": 118728
+      },
+      "encode_cpu": 1225.6291699820001,
+      "decode": {
+        "cpu": 480.739371877,
+        "wall": 1310.7119324910018,
+        "peak_kib": 169348
+      },
+      "exact": true,
+      "decoded_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "compare_cpu": 0.08639878700000736,
+      "compare_wall": 0.20126892699772725,
+      "audit": {
+        "weights": {
+          "verified": 10,
+          "winning_packet": 560482,
+          "cpu": 45.3554,
+          "wall": 149.90221518400358,
+          "peak_kib": 84708
+        },
+        "pages": {
+          "pages": 767,
+          "choices": 17641,
+          "shallow_member": 2413109,
+          "shallow_sha256": "e6f3dee5cffd5bc121ed78171a6a27f8db1700f345e8dc040f60c3567215914d",
+          "replayed": true,
+          "cpu": 30.913681947,
+          "wall": 133.33088816700183,
+          "peak_kib": 22876
+        }
+      },
+      "integrated_image_stage": {
+        "cpu": 39.689091,
+        "wall": 137.863483,
+        "peak_kib": 28228
+      },
+      "integrated_encode_cpu": 1236.898964982,
+      "pipeline_cpu": 1706.454940646,
+      "audit_cpu": 77.930187285
+    },
+    "Canterbury": {
+      "source": "Canterbury",
+      "input_bytes": 2810784,
+      "raw_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "trace_sha256": "3711c406e3390fccb251e2559c556a0408146a921603ec1c9f598972434436b0",
+      "events": 18366720,
+      "labels_exact": true,
+      "prior": 328858,
+      "prior_rates": [
+        0,
+        5,
+        13,
+        8,
+        7,
+        57
+      ],
+      "prior_packet": 308999,
+      "bytes": 328784,
+      "archive_sha256": "8688530899f9646268a5deed736d572ca0094a41d4aab6da2529ccdd2185440a",
+      "offers": {
+        "packet": 439928,
+        "online": 362380,
+        "expert": 336792,
+        "joint": 329269,
+        "images": 328770,
+        "literal": 2810785,
+        "geometry": 328696
+      },
+      "splice_min": 2771290,
+      "overhead": {
+        "header": 48,
+        "frame": 40,
+        "regional": 57,
+        "specialized": [
+          {
+            "width": 216,
+            "route": 0,
+            "mode": 17,
+            "raw": 514944,
+            "bytes": 19714
+          }
+        ],
+        "fixed": 19859
+      },
+      "ledger": [
+        {
+          "family": "seed",
+          "rates": [
+            0,
+            5,
+            13,
+            8,
+            7,
+            57
+          ],
+          "mode": 64,
+          "description": "24500d7839",
+          "side": 5,
+          "body": 308993,
+          "packet": 308998,
+          "sha256": "080c84ea1bd3e5f38aacd1b265e5c45ff35df37ab0991b38d79bfa10b86fe62d"
+        },
+        {
+          "family": "fisher",
+          "rates": [
+            0,
+            3,
+            14,
+            8,
+            6,
+            64
+          ],
+          "mode": 64,
+          "description": "04300e680f",
+          "side": 5,
+          "body": 308992,
+          "packet": 308997,
+          "sha256": "5433d1b493eb50abbe52b1c478a71d8731cbaa9cfdf62fbafde12ce48b43bb11"
+        },
+        {
+          "family": "fisher",
+          "rates": [
+            0,
+            2,
+            14,
+            8,
+            6,
+            67
+          ],
+          "mode": 64,
+          "description": "24200e6843",
+          "side": 5,
+          "body": 308992,
+          "packet": 308997,
+          "sha256": "b1e5c8347b8c3b77d3743f435c7ea164e404fba14fc0f0013ab8d92914aa85e3"
+        },
+        {
+          "family": "fisher",
+          "rates": [
+            0,
+            2,
+            14,
+            8,
+            5,
+            69
+          ],
+          "mode": 64,
+          "description": "24200e5845",
+          "side": 5,
+          "body": 308991,
+          "packet": 308996,
+          "sha256": "e367cb95a787efb503f3ce53e4140738dd92647142aa2c097eb32e53236503fc"
+        },
+        {
+          "family": "support",
+          "rates": [
+            0,
+            0,
+            15,
+            8,
+            5,
+            70
+          ],
+          "mode": 64,
+          "description": "bc0f080546",
+          "side": 5,
+          "body": 308920,
+          "packet": 308925,
+          "sha256": "60037bdafd032a66649289c18c480f191c9a0db521256a4d2ce80d700924ddf7"
+        },
+        {
+          "family": "tensor",
+          "rates": [
+            1,
+            1,
+            14,
+            5,
+            5,
+            70
+          ],
+          "mode": 64,
+          "description": "4c01010e",
+          "side": 4,
+          "body": 308993,
+          "packet": 308997,
+          "sha256": "e0e9afe040b61db4dc7f60fe1f939ff461df149365cbc83962bf32ccb51acf72"
+        },
+        {
+          "family": "precision",
+          "rates": [
+            0,
+            2,
+            16,
+            8,
+            5,
+            64
+          ],
+          "mode": 64,
+          "description": "00208cf5",
+          "side": 4,
+          "body": 308984,
+          "packet": 308988,
+          "sha256": "55150e98aabbe8fac2eecfc6254bbea4337e0c19c07a98910c09bcb2dc429af0"
+        },
+        {
+          "family": "mdl",
+          "rates": [
+            0,
+            2,
+            16,
+            8,
+            6,
+            64
+          ],
+          "mode": 64,
+          "description": "00208cf6",
+          "side": 4,
+          "body": 308984,
+          "packet": 308988,
+          "sha256": "4b917dd6d1816209317d3986e672e823d7d5f993e3d35511fbbb1ebbe8b1ce3b"
+        },
+        {
+          "family": "mdl",
+          "rates": [
+            0,
+            2,
+            16,
+            9,
+            5,
+            64
+          ],
+          "mode": 64,
+          "description": "00209cf5",
+          "side": 4,
+          "body": 308984,
+          "packet": 308988,
+          "sha256": "542009bf7ea9fff1f636ece7548709d809743d7a9261066f5737cf0dba110fe6"
+        },
+        {
+          "family": "mdl",
+          "rates": [
+            0,
+            2,
+            16,
+            9,
+            6,
+            64
+          ],
+          "mode": 64,
+          "description": "00209cf6",
+          "side": 4,
+          "body": 308985,
+          "packet": 308989,
+          "sha256": "82a81edfa1ab0c139af6d117896ce83db222ae7ca565216e1ad2a3b7f2184a6b"
+        }
+      ],
+      "pool": {
+        "distinct": 203,
+        "best_estimate_bits": -0.566888,
+        "near_bits": 5.44037
+      },
+      "winner": {
+        "family": "support",
+        "rates": [
+          0,
+          0,
+          15,
+          8,
+          5,
+          70
+        ],
+        "mode": 64,
+        "description": "bc0f080546",
+        "side": 5,
+        "body": 308920,
+        "packet": 308925,
+        "sha256": "60037bdafd032a66649289c18c480f191c9a0db521256a4d2ce80d700924ddf7"
+      },
+      "auto": {
+        "prior_bytes": 328784,
+        "selected_bytes": 328784,
+        "cpu_ns": 647407906,
+        "attempts": {
+          "splice": 1,
+          "transform": 1,
+          "controller": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198,
+        "controller": [
+          {
+            "estimate": 2062798,
+            "predicted_gain": -1734102,
+            "signatures": [
+              [
+                588,
+                1432,
+                "00"
+              ],
+              [
+                98,
+                2712,
+                ""
+              ],
+              [
+                196,
+                2728,
+                ""
+              ],
+              [
+                294,
+                2808,
+                ""
+              ],
+              [
+                0,
+                3592,
+                ""
+              ],
+              [
+                392,
+                3592,
+                ""
+              ],
+              [
+                490,
+                3592,
+                ""
+              ],
+              [
+                686,
+                3592,
+                ""
+              ]
+            ],
+            "heavy_pages": 0,
+            "reused": 0,
+            "aliases": 0,
+            "page_aliases": 0,
+            "evaluated": 0,
+            "deeper_skipped": true,
+            "lower": 329576,
+            "priced_pages": 0,
+            "cut": "shallow_floor"
+          }
+        ]
+      },
+      "cached": [
+        {
+          "cpu": 256.348047,
+          "wall": 473.398292,
+          "process_peak_kib": 274176,
+          "sizes": {
+            "packet": 439928
+          }
+        },
+        {
+          "cpu": 174.791504,
+          "wall": 260.740595,
+          "process_peak_kib": 162128,
+          "sizes": {
+            "online": 362380,
+            "expert": 336792
+          }
+        },
+        {
+          "cpu": 487.061858,
+          "wall": 1111.179928,
+          "process_peak_kib": 254948,
+          "sizes": {
+            "joint": 329269
+          }
+        },
+        {
+          "cpu": 33.256691,
+          "wall": 53.560469,
+          "peak_kib": 28588
+        }
+      ],
+      "prior_cpu": 951.4581000000001,
+      "trace_audit": {
+        "cpu": 2.3919094899999997,
+        "wall": 13.138303567000548,
+        "peak_kib": 110532
+      },
+      "fit": {
+        "cpu": 50.452,
+        "peak_kib": 74140,
+        "wall": 167.397,
+        "native_cpu": 50.414
+      },
+      "frame": {
+        "cpu": 0.9645664509999996,
+        "wall": 5.683944880998752,
+        "peak_kib": 110532
+      },
+      "encode_cpu": 1002.874666451,
+      "decode": {
+        "cpu": 414.09292552299996,
+        "wall": 1228.6681756100006,
+        "peak_kib": 168912
+      },
+      "exact": true,
+      "decoded_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "compare_cpu": 0.11989919299998064,
+      "compare_wall": 0.32535826999810524,
+      "audit": {
+        "weights": {
+          "verified": 10,
+          "winning_packet": 308925,
+          "cpu": 31.1032,
+          "wall": 128.84906775399577,
+          "peak_kib": 75148
+        },
+        "pages": {
+          "pages": 687,
+          "choices": 15801,
+          "shallow_member": 1898396,
+          "shallow_sha256": "1958de671392cf6c3a145e0227885ce737a8389ce4147a76ce196a7c5facfa38",
+          "replayed": true,
+          "cpu": 17.017755518,
+          "wall": 56.3266781209968,
+          "peak_kib": 21864
+        }
+      },
+      "integrated_image_stage": {
+        "cpu": 45.979483,
+        "wall": 146.691066,
+        "peak_kib": 27164
+      },
+      "integrated_encode_cpu": 1015.597458451,
+      "pipeline_cpu": 1417.087491167,
+      "audit_cpu": 50.512865008000006
+    }
+  },
+  "benchmark_binaries": {
+    "joint": {
+      "bytes": 342760,
+      "sha256": "e49bf683726a4974d7e3deacee2bc96bcb4144d11a4aaee70b3651ddced1e761"
+    },
+    "joint_read": {
+      "bytes": 76424,
+      "sha256": "756c2757a1ff740acfabd2496dd78eba938dbf813644319ab6fce3561c89e0be"
+    }
+  }
+}

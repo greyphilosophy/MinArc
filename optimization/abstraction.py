@@ -83,6 +83,12 @@ def assemble(plan):
     require(isinstance(plan, dict) and set(plan) <= {"declare", "main", "seed"},
             "expected declare, main and seed")
     declarations = plan.get("declare", [])
+    instances = 0
+    if isinstance(declarations, list) and any(isinstance(d, dict) and "params" in d
+                                               for d in declarations):
+        from .specialize import specialize
+        plan, instances = specialize(plan)
+        declarations = plan["declare"]
     seed = plan.get("seed", [])
     require(isinstance(declarations, list) and len(declarations) <= 255, "bad declarations")
     require(isinstance(seed, list), "seed must be a byte list")
@@ -102,11 +108,14 @@ def assemble(plan):
     table = b"".join(map(frame, defs))
     data = bytes([len(defs)]) + table + frame(main) + seed
     return data, dict(header=37, declarations=len(table), main=2+len(main),
-                      seed=len(seed), blocks=len(defs), inferred=len(defs)-len(names),
+                      seed=len(seed), specializations=instances, blocks=len(defs), inferred=len(defs)-len(names),
                       total=36+len(data))
 
 
-def execute(data, output, work):
+def execute(data, output, work, checks=()):
+    if data.startswith(bytes([0, 1, 0, 23])):
+        from .functions import run
+        return run(data, output, work, checks)
     # Compile only repository code. Program bytes are data, never Lean source.
     build = work/"abstraction"
     (build/"proofs").mkdir(parents=True)
@@ -114,8 +123,8 @@ def execute(data, output, work):
     body.write_bytes(data)
     env = dict(os.environ, LEAN_PATH=str(build))
     commands = [["-o", build/"proofs"/(unit+".olean"), "proofs/"+unit+".lean"]
-                for unit in ("Primitives", "Abstraction")]
-    commands.append(["--run", "proofs/AbstractRun.lean", body, output])
+                for unit in ("Primitives", "Abstraction", "Vocabulary")]
+    commands.append(["--run", "proofs/AbstractRun.lean", body, output, *checks])
     for args in commands:
         proc = subprocess.run(["lean", *args], cwd=ROOT, env=env, capture_output=True)
         if proc.returncode:
@@ -138,3 +147,14 @@ def recover(src, out, work):
     execute(blob[36:], out, work)
     require(hashlib.sha256(out.read_bytes()).digest() == blob[4:36], "MAB1 checksum failed")
     return "MAB1"
+
+
+def discover(raw, work):
+    from .vocabulary import search
+    data, report = search(raw)
+    target, restored = work/"target", work/"restored"
+    target.write_bytes(raw)
+    execute(data, restored, work, [target, *(str(r["total"]) for r in report["menu"])])
+    require(restored.read_bytes() == raw, "vocabulary reconstruction failed")
+    report["checked"] = True
+    return b"MAB1" + hashlib.sha256(raw).digest() + data, report

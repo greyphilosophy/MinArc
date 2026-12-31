@@ -1,0 +1,1596 @@
+{
+  "selected": "CompactSwitch",
+  "input_bytes": 3141622,
+  "deflate_payload": 1020745,
+  "literal_elf": 3141863,
+  "deflate_elf": 1022532,
+  "period_elf": null,
+  "output_bytes": 632320,
+  "models": {
+    "online": {
+      "winner": 20,
+      "prices": [
+        {
+          "profile": 0,
+          "ordered": false,
+          "flags": [
+            "-DONLINE"
+          ],
+          "edits": 0,
+          "instructions": 559,
+          "opaque": 0,
+          "code": 2140,
+          "other": 232,
+          "payload": 654257,
+          "total": 656629,
+          "sha256": "fcd1d61a2ba04be6b145e7381aa601095810aa72a06625015850705549433a90"
+        },
+        {
+          "profile": 0,
+          "ordered": true,
+          "flags": [
+            "-DONLINE"
+          ],
+          "edits": 0,
+          "instructions": 558,
+          "opaque": 0,
+          "code": 2139,
+          "other": 232,
+          "payload": 654257,
+          "total": 656628,
+          "sha256": "6be44e8d3ea2f38e791748823ab86227701304f12d087664f51f916ab5378531"
+        },
+        {
+          "profile": 1,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "5d4846bb86984f5d84b1b3ead57fa5e3fc7738a410238a2619e1143547d2589a"
+        },
+        {
+          "profile": 1,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "7931a37ceb00fbf354b1d073bef59215783ed072bb26af583cc75d4a5e940a6b"
+        },
+        {
+          "profile": 2,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "5d4846bb86984f5d84b1b3ead57fa5e3fc7738a410238a2619e1143547d2589a"
+        },
+        {
+          "profile": 2,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "7931a37ceb00fbf354b1d073bef59215783ed072bb26af583cc75d4a5e940a6b"
+        },
+        {
+          "profile": 3,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-tree-vectorize",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "5d4846bb86984f5d84b1b3ead57fa5e3fc7738a410238a2619e1143547d2589a"
+        },
+        {
+          "profile": 3,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-tree-vectorize",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "7931a37ceb00fbf354b1d073bef59215783ed072bb26af583cc75d4a5e940a6b"
+        },
+        {
+          "profile": 4,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-reorder-blocks",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "5d4846bb86984f5d84b1b3ead57fa5e3fc7738a410238a2619e1143547d2589a"
+        },
+        {
+          "profile": 4,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-reorder-blocks",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "7931a37ceb00fbf354b1d073bef59215783ed072bb26af583cc75d4a5e940a6b"
+        },
+        {
+          "profile": 5,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-inline-functions",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "5d4846bb86984f5d84b1b3ead57fa5e3fc7738a410238a2619e1143547d2589a"
+        },
+        {
+          "profile": 5,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-inline-functions",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "7931a37ceb00fbf354b1d073bef59215783ed072bb26af583cc75d4a5e940a6b"
+        },
+        {
+          "profile": 6,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-guess-branch-probability",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 591,
+          "opaque": 0,
+          "code": 2172,
+          "other": 232,
+          "payload": 654257,
+          "total": 656661,
+          "sha256": "60fc0a7df2b36eaf3a84ea5f4dddfe5592f52d6ddb08446d050de6fe9b5e9498"
+        },
+        {
+          "profile": 6,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-guess-branch-probability",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 591,
+          "opaque": 0,
+          "code": 2172,
+          "other": 232,
+          "payload": 654257,
+          "total": 656661,
+          "sha256": "c140636252ca70437f77c53080f51946d7436d220ae8fb300bc8d0ceb732063d"
+        },
+        {
+          "profile": 7,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-asynchronous-unwind-tables",
+            "-fno-reorder-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "5d4846bb86984f5d84b1b3ead57fa5e3fc7738a410238a2619e1143547d2589a"
+        },
+        {
+          "profile": 7,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-asynchronous-unwind-tables",
+            "-fno-reorder-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2110,
+          "other": 232,
+          "payload": 654257,
+          "total": 656599,
+          "sha256": "7931a37ceb00fbf354b1d073bef59215783ed072bb26af583cc75d4a5e940a6b"
+        },
+        {
+          "profile": 8,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-tree-ter",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2101,
+          "other": 232,
+          "payload": 654257,
+          "total": 656590,
+          "sha256": "dbca6de69a0d67e13eecafd463774789ed34ca2719874f7be8c83722da986ab3"
+        },
+        {
+          "profile": 8,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-tree-ter",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2101,
+          "other": 232,
+          "payload": 654257,
+          "total": 656590,
+          "sha256": "77202ed6827aabe68f0a2ea94bc470d7d8c34630e7a7f706ae077ec12955d80e"
+        },
+        {
+          "profile": 9,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-tree-dominator-opts",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 577,
+          "opaque": 0,
+          "code": 2105,
+          "other": 232,
+          "payload": 654257,
+          "total": 656594,
+          "sha256": "24dd1b82a47e88e23d275ae88d25386cf53e1975d96da36bd505b9aea80d0b17"
+        },
+        {
+          "profile": 9,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-tree-dominator-opts",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 577,
+          "opaque": 0,
+          "code": 2105,
+          "other": 232,
+          "payload": 654257,
+          "total": 656594,
+          "sha256": "38f12155306a8c868c4fbe3e8b5dab3b32c9631f3e8548bbf1cfd741683afde3"
+        },
+        {
+          "profile": 10,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-tree-pre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 573,
+          "opaque": 0,
+          "code": 2073,
+          "other": 232,
+          "payload": 654257,
+          "total": 656562,
+          "sha256": "0822421d4096388ca77d686170c57a4803c66b35d96f8d885022ea45c0fc9914"
+        },
+        {
+          "profile": 10,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-tree-pre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 573,
+          "opaque": 0,
+          "code": 2073,
+          "other": 232,
+          "payload": 654257,
+          "total": 656562,
+          "sha256": "711aae0db309bd6a886aa1f5a628ff104fa5c62080af2c9c14f0a3ed10a298c6"
+        },
+        {
+          "profile": 11,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-tree-fre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 574,
+          "opaque": 0,
+          "code": 2104,
+          "other": 232,
+          "payload": 654257,
+          "total": 656593,
+          "sha256": "f613b19d356f62c1ce8697b23d627528b499ed2ec1601a9296904a321dd391bb"
+        },
+        {
+          "profile": 11,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-tree-fre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 574,
+          "opaque": 0,
+          "code": 2104,
+          "other": 232,
+          "payload": 654257,
+          "total": 656593,
+          "sha256": "79ebdfc25e8b72ea3f3b28c0c829f71174c9ad4e1b76b65dc56c121a5d2eff5a"
+        },
+        {
+          "profile": 12,
+          "ordered": false,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-schedule-insns2",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 576,
+          "opaque": 0,
+          "code": 2109,
+          "other": 232,
+          "payload": 654257,
+          "total": 656598,
+          "sha256": "7d1daac5ead9f7ef181a21e46aea148d647a18adfd29e079fe6a6d2e7012c00e"
+        },
+        {
+          "profile": 12,
+          "ordered": true,
+          "flags": [
+            "-DONLINE",
+            "-Oz",
+            "-fno-schedule-insns2",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 575,
+          "opaque": 0,
+          "code": 2108,
+          "other": 232,
+          "payload": 654257,
+          "total": 656597,
+          "sha256": "e58346b5eacb9d8a55f018249fa00d4706f4e9e53d7a397158a1d8c21781a751"
+        }
+      ],
+      "search": {
+        "wall_s": 4.431464,
+        "cpu_s": 4.347408,
+        "peak_process_KiB": 32472
+      },
+      "fit": {
+        "wall_s": 47.147207,
+        "cpu_s": 46.701341,
+        "peak_process_KiB": 208936
+      },
+      "replay": {
+        "wall_s": 24.974949,
+        "cpu_s": 24.938033,
+        "peak_process_KiB": 142848
+      },
+      "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    },
+    "switch": {
+      "winner": 32,
+      "prices": [
+        {
+          "profile": 0,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "589c6ecbe1e2d31825a4ea06d415b5a7656908fc236c168e9709e11e127bbf8a"
+        },
+        {
+          "profile": 0,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "416704d76a4b669a24ec69ca566f6ca41fc291e2f0a258791afb11e79e203dd7"
+        },
+        {
+          "profile": 0,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "81fc62474828b0365a480bcef0699c3c649eb052ed3c72165b277157c565aa8b"
+        },
+        {
+          "profile": 0,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9002,
+          "other": 266,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "421746b7921c52502e7b1354971b30974cfb5f080d193dadf09b33fa6b285fb9"
+        },
+        {
+          "profile": 1,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "589c6ecbe1e2d31825a4ea06d415b5a7656908fc236c168e9709e11e127bbf8a"
+        },
+        {
+          "profile": 1,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "416704d76a4b669a24ec69ca566f6ca41fc291e2f0a258791afb11e79e203dd7"
+        },
+        {
+          "profile": 1,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "81fc62474828b0365a480bcef0699c3c649eb052ed3c72165b277157c565aa8b"
+        },
+        {
+          "profile": 1,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9002,
+          "other": 266,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "421746b7921c52502e7b1354971b30974cfb5f080d193dadf09b33fa6b285fb9"
+        },
+        {
+          "profile": 2,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "589c6ecbe1e2d31825a4ea06d415b5a7656908fc236c168e9709e11e127bbf8a"
+        },
+        {
+          "profile": 2,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "416704d76a4b669a24ec69ca566f6ca41fc291e2f0a258791afb11e79e203dd7"
+        },
+        {
+          "profile": 2,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "81fc62474828b0365a480bcef0699c3c649eb052ed3c72165b277157c565aa8b"
+        },
+        {
+          "profile": 2,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9002,
+          "other": 266,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "421746b7921c52502e7b1354971b30974cfb5f080d193dadf09b33fa6b285fb9"
+        },
+        {
+          "profile": 3,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-vectorize",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "589c6ecbe1e2d31825a4ea06d415b5a7656908fc236c168e9709e11e127bbf8a"
+        },
+        {
+          "profile": 3,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-vectorize",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "416704d76a4b669a24ec69ca566f6ca41fc291e2f0a258791afb11e79e203dd7"
+        },
+        {
+          "profile": 3,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-vectorize",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "81fc62474828b0365a480bcef0699c3c649eb052ed3c72165b277157c565aa8b"
+        },
+        {
+          "profile": 3,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-vectorize",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9002,
+          "other": 266,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "421746b7921c52502e7b1354971b30974cfb5f080d193dadf09b33fa6b285fb9"
+        },
+        {
+          "profile": 4,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-reorder-blocks",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "589c6ecbe1e2d31825a4ea06d415b5a7656908fc236c168e9709e11e127bbf8a"
+        },
+        {
+          "profile": 4,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-reorder-blocks",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "416704d76a4b669a24ec69ca566f6ca41fc291e2f0a258791afb11e79e203dd7"
+        },
+        {
+          "profile": 4,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-reorder-blocks",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "81fc62474828b0365a480bcef0699c3c649eb052ed3c72165b277157c565aa8b"
+        },
+        {
+          "profile": 4,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-reorder-blocks",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9002,
+          "other": 266,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "421746b7921c52502e7b1354971b30974cfb5f080d193dadf09b33fa6b285fb9"
+        },
+        {
+          "profile": 5,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-inline-functions",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "589c6ecbe1e2d31825a4ea06d415b5a7656908fc236c168e9709e11e127bbf8a"
+        },
+        {
+          "profile": 5,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-inline-functions",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "416704d76a4b669a24ec69ca566f6ca41fc291e2f0a258791afb11e79e203dd7"
+        },
+        {
+          "profile": 5,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-inline-functions",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "81fc62474828b0365a480bcef0699c3c649eb052ed3c72165b277157c565aa8b"
+        },
+        {
+          "profile": 5,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-inline-functions",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9002,
+          "other": 266,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "421746b7921c52502e7b1354971b30974cfb5f080d193dadf09b33fa6b285fb9"
+        },
+        {
+          "profile": 6,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-guess-branch-probability",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9038,
+          "other": 262,
+          "payload": 623068,
+          "total": 632368,
+          "sha256": "489cd3859d3367e89211bc930ba6c7bdd544f885f67327dc84447f37401afdb4"
+        },
+        {
+          "profile": 6,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-guess-branch-probability",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9038,
+          "other": 262,
+          "payload": 623068,
+          "total": 632368,
+          "sha256": "747b3d7905eb882ce3aa21288e0c516384d5fe2a4c8f1d3a71a8554155961fe3"
+        },
+        {
+          "profile": 6,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-guess-branch-probability",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9038,
+          "other": 262,
+          "payload": 623068,
+          "total": 632368,
+          "sha256": "dc40dba43190c692ed5daec586512ee66da63dbf35b1d7880a0d2e5c03e71d90"
+        },
+        {
+          "profile": 6,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-guess-branch-probability",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9030,
+          "other": 270,
+          "payload": 623068,
+          "total": 632368,
+          "sha256": "a09045bd9856a16b35abc4f8be1e8ba02b112d7e6ba197cd92ef9491e6b87abe"
+        },
+        {
+          "profile": 7,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-asynchronous-unwind-tables",
+            "-fno-reorder-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "589c6ecbe1e2d31825a4ea06d415b5a7656908fc236c168e9709e11e127bbf8a"
+        },
+        {
+          "profile": 7,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-asynchronous-unwind-tables",
+            "-fno-reorder-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "416704d76a4b669a24ec69ca566f6ca41fc291e2f0a258791afb11e79e203dd7"
+        },
+        {
+          "profile": 7,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-asynchronous-unwind-tables",
+            "-fno-reorder-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "81fc62474828b0365a480bcef0699c3c649eb052ed3c72165b277157c565aa8b"
+        },
+        {
+          "profile": 7,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-asynchronous-unwind-tables",
+            "-fno-reorder-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9002,
+          "other": 266,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "421746b7921c52502e7b1354971b30974cfb5f080d193dadf09b33fa6b285fb9"
+        },
+        {
+          "profile": 8,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-ter",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2432,
+          "opaque": 0,
+          "code": 8990,
+          "other": 262,
+          "payload": 623068,
+          "total": 632320,
+          "sha256": "18ada44d524c8931950b3d776f14e2341669f0b8c4c142d182b2dd0daeed23ea"
+        },
+        {
+          "profile": 8,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-ter",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2430,
+          "opaque": 0,
+          "code": 8985,
+          "other": 267,
+          "payload": 623068,
+          "total": 632320,
+          "sha256": "15a46f0a19e3c3923d980f0df30b49834f83a4329726a0c402cd8dca67008917"
+        },
+        {
+          "profile": 9,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-dominator-opts",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2448,
+          "opaque": 0,
+          "code": 9022,
+          "other": 262,
+          "payload": 623068,
+          "total": 632352,
+          "sha256": "170ac1a0a603d830c6736b925d4e3d96969a9373f6a206d0bae8433e34599a2c"
+        },
+        {
+          "profile": 9,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-dominator-opts",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2448,
+          "opaque": 0,
+          "code": 9016,
+          "other": 268,
+          "payload": 623068,
+          "total": 632352,
+          "sha256": "0c3be7ea3998ea7537f3cc6516118e996ed854b268970e71e12a831a768b24ab"
+        },
+        {
+          "profile": 9,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-dominator-opts",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2449,
+          "opaque": 0,
+          "code": 9022,
+          "other": 262,
+          "payload": 623068,
+          "total": 632352,
+          "sha256": "8cb24abd23cb8f31be70d34cf95b623babf3025926b41e466c6d2e844b3631c0"
+        },
+        {
+          "profile": 9,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-dominator-opts",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2448,
+          "opaque": 0,
+          "code": 9012,
+          "other": 272,
+          "payload": 623068,
+          "total": 632352,
+          "sha256": "9ee684454008691ae490d1d8f9b22e241c021ce4c1b93b8700fe3496c4d9b84c"
+        },
+        {
+          "profile": 10,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-pre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2438,
+          "opaque": 0,
+          "code": 9022,
+          "other": 262,
+          "payload": 623068,
+          "total": 632352,
+          "sha256": "9bd282d7c2cf4d21d078abada2bc4fe52d597fd953a7a5c4be45ec71dedcc5e4"
+        },
+        {
+          "profile": 10,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-pre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2438,
+          "opaque": 0,
+          "code": 9013,
+          "other": 271,
+          "payload": 623068,
+          "total": 632352,
+          "sha256": "58cd8b6ded007696c7da391e3683963deca7b2eccaaa8981cf97c6f132bb56da"
+        },
+        {
+          "profile": 10,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-pre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2439,
+          "opaque": 0,
+          "code": 9022,
+          "other": 262,
+          "payload": 623068,
+          "total": 632352,
+          "sha256": "a9cfbb6ec37747cc22299e947d54a7acd1d72c34a6f2beec76033078383f3259"
+        },
+        {
+          "profile": 10,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-pre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2438,
+          "opaque": 0,
+          "code": 9009,
+          "other": 275,
+          "payload": 623068,
+          "total": 632352,
+          "sha256": "5da4c2cd4fb33401a718a7420adca8741045e58505963cf265ee3c7be422f5f7"
+        },
+        {
+          "profile": 11,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-fre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2445,
+          "opaque": 0,
+          "code": 9038,
+          "other": 262,
+          "payload": 623068,
+          "total": 632368,
+          "sha256": "1e3af89e178ff085cc8e51a231ac67d7c09db568077bf62f58eef4e21bc91ebc"
+        },
+        {
+          "profile": 11,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-fre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2445,
+          "opaque": 0,
+          "code": 9036,
+          "other": 264,
+          "payload": 623068,
+          "total": 632368,
+          "sha256": "8b7cf60b011046ca611556328f52ad8fc9f19d1c8e8fcbc6d996c3124d1d8533"
+        },
+        {
+          "profile": 11,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-fre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2445,
+          "opaque": 0,
+          "code": 9038,
+          "other": 262,
+          "payload": 623068,
+          "total": 632368,
+          "sha256": "50cbbdcbdf63fa3220876c56f11b3440048c38e32138c80bd64cb7471a90087e"
+        },
+        {
+          "profile": 11,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-tree-fre",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2445,
+          "opaque": 0,
+          "code": 9032,
+          "other": 268,
+          "payload": 623068,
+          "total": 632368,
+          "sha256": "084017491b7f98978331965029b88e3326f371587c68e56d7d4ac5d2cb5a798b"
+        },
+        {
+          "profile": 12,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-schedule-insns2",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2447,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "967ac41b8dad69aa1165e70b2fbc1f45847e1ea335a1315773494615d4cdf2f7"
+        },
+        {
+          "profile": 12,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-schedule-insns2",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 0,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9004,
+          "other": 264,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "a0118dfdca23decc2e5b3dd818154722eb06199e873aed52a240ead8c861668e"
+        },
+        {
+          "profile": 12,
+          "ordered": false,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-schedule-insns2",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2447,
+          "opaque": 0,
+          "code": 9006,
+          "other": 262,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "99f1f3be3d1c89ee32b382f0d715b4082dc6c20ef1f5b8abd47e3306f2d83b56"
+        },
+        {
+          "profile": 12,
+          "ordered": true,
+          "flags": [
+            "-DMINARC_SWITCH_ELF",
+            "-Oz",
+            "-fno-inline-small-functions",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-Oz",
+            "-fno-schedule-insns2",
+            "-fno-inline-small-functions"
+          ],
+          "edits": 2,
+          "instructions": 2446,
+          "opaque": 0,
+          "code": 9000,
+          "other": 268,
+          "payload": 623068,
+          "total": 632336,
+          "sha256": "d808e09a71d35e6be7e4f9c217bf74c36a67c5010275cafe0e729942a3a5f7cb"
+        }
+      ],
+      "search": {
+        "wall_s": 11.89322,
+        "cpu_s": 11.776582,
+        "peak_process_KiB": 44372
+      },
+      "fit": {
+        "wall_s": 106.324779,
+        "cpu_s": 105.711503,
+        "peak_process_KiB": 673168
+      },
+      "replay": {
+        "wall_s": 132.485827,
+        "cpu_s": 132.280926,
+        "peak_process_KiB": 704768
+      },
+      "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+    }
+  },
+  "output_sha256": "18ada44d524c8931950b3d776f14e2341669f0b8c4c142d182b2dd0daeed23ea",
+  "independent": {
+    "wall_s": 132.850849,
+    "cpu_s": 132.080715,
+    "peak_process_KiB": 704896
+  },
+  "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "compiler": "gcc 14.2.0",
+  "decoder": "iced-x86 1.22.0",
+  "measurement": "staged",
+  "staged_cpu_s": 325.755793
+}

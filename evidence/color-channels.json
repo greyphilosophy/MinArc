@@ -1,0 +1,669 @@
+[
+  {
+    "source": "1593K3B.jpg",
+    "prior": 63012,
+    "selected": 63007,
+    "mode": 34,
+    "offers": [
+      [
+        34,
+        62919,
+        483,
+        62405
+      ],
+      [
+        35,
+        63018,
+        483,
+        62504
+      ]
+    ],
+    "archive": "bbcee031bb4e1fd93a1fd6f08e2079ef3a43d2f2ea63f86c5523dbe694133e2d",
+    "restored": "c5350ca82f16c6faed6dd61687deb6c3ffbecbf3b7295f702c99fa81282558c6",
+    "legacy": "c5350ca82f16c6faed6dd61687deb6c3ffbecbf3b7295f702c99fa81282558c6",
+    "stage_cpu": 4.662374,
+    "decode_cpu": 1.472649,
+    "legacy_cpu": 1.292393
+  },
+  {
+    "source": "beamer2thesis.jpg",
+    "prior": 16362,
+    "selected": 15638,
+    "mode": 32,
+    "offers": [
+      [
+        31,
+        15793,
+        242,
+        15520
+      ],
+      [
+        32,
+        15550,
+        242,
+        15277
+      ],
+      [
+        33,
+        15566,
+        242,
+        15293
+      ]
+    ],
+    "archive": "a313d0de8c6875997675a31ac3721aa7bd76713b856d95b9acbe83f06db1fe4a",
+    "restored": "fb078fc9ba60c11655995df4d413213b6828863c32f09d35de8e00d1457224df",
+    "legacy": "fb078fc9ba60c11655995df4d413213b6828863c32f09d35de8e00d1457224df",
+    "stage_cpu": 2.3927,
+    "decode_cpu": 0.838816,
+    "legacy_cpu": 1.068377
+  },
+  {
+    "source": "chart.bmp",
+    "prior": 18798,
+    "selected": 18798,
+    "mode": 30,
+    "offers": [],
+    "archive": "55d0168d34f7dc0f00f25d7cd004b6df0ea5b0d398b11c47de4fafb5f4b9b7be",
+    "restored": "1a6da7168618a5f9446f00f67490097fcc6d4f5ddeed06e7f85907b5d75449df",
+    "legacy": "1a6da7168618a5f9446f00f67490097fcc6d4f5ddeed06e7f85907b5d75449df",
+    "stage_cpu": 4.637766,
+    "decode_cpu": 1.220599,
+    "legacy_cpu": 1.356129
+  },
+  {
+    "source": "chart1.bmp",
+    "prior": 3328,
+    "selected": 3328,
+    "mode": 24,
+    "offers": [],
+    "archive": "8738390699ae6420468d1bfe8b400ba7b53d02ba3f9a9fe6c7e35e36d7a94505",
+    "restored": "cb315d4429148a1c1edad439f48eba0940d38359490ca48807f9845e0a65050f",
+    "legacy": "cb315d4429148a1c1edad439f48eba0940d38359490ca48807f9845e0a65050f",
+    "stage_cpu": 3.751421,
+    "decode_cpu": 2.793226,
+    "legacy_cpu": 2.535642
+  },
+  {
+    "source": "china.jpg",
+    "prior": 168496,
+    "selected": 167947,
+    "mode": 31,
+    "offers": [
+      [
+        31,
+        167859,
+        3241,
+        164587
+      ],
+      [
+        32,
+        168052,
+        3241,
+        164780
+      ],
+      [
+        33,
+        168079,
+        3241,
+        164807
+      ]
+    ],
+    "archive": "c1f619a5d8969924db00cf948a404cd39397c1b6ac36ead470b41a25fe5e540a",
+    "restored": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29",
+    "legacy": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29",
+    "stage_cpu": 17.930643,
+    "decode_cpu": 4.78354,
+    "legacy_cpu": 2.921716
+  },
+  {
+    "source": "d12.jpg",
+    "prior": 19279,
+    "selected": 19226,
+    "mode": 31,
+    "offers": [
+      [
+        31,
+        19138,
+        314,
+        18793
+      ],
+      [
+        32,
+        19666,
+        314,
+        19321
+      ],
+      [
+        33,
+        19628,
+        314,
+        19283
+      ]
+    ],
+    "archive": "a50d8f5da809ae1475a0b60cbb1093e04591b3ce8fbb8c54f77d15e56c52bddc",
+    "restored": "80d50f9dec1b55b463872ec3206b08c9679a595ec0dba6cc2524ea1ee7524fe1",
+    "legacy": "80d50f9dec1b55b463872ec3206b08c9679a595ec0dba6cc2524ea1ee7524fe1",
+    "stage_cpu": 3.261702,
+    "decode_cpu": 1.139021,
+    "legacy_cpu": 1.019091
+  },
+  {
+    "source": "flower.jpg",
+    "prior": 116090,
+    "selected": 115830,
+    "mode": 31,
+    "offers": [
+      [
+        31,
+        115742,
+        15518,
+        100193
+      ],
+      [
+        32,
+        115807,
+        15518,
+        100258
+      ],
+      [
+        33,
+        115818,
+        15518,
+        100269
+      ]
+    ],
+    "archive": "a68623f7341a7e2c0c069002fb0824d3e547b89490871900a9c3473f5ee67e42",
+    "restored": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638",
+    "legacy": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638",
+    "stage_cpu": 12.987366,
+    "decode_cpu": 2.410243,
+    "legacy_cpu": 2.248255
+  },
+  {
+    "source": "grace_hopper.jpg",
+    "prior": 52914,
+    "selected": 52716,
+    "mode": 32,
+    "offers": [
+      [
+        31,
+        52671,
+        373,
+        52267
+      ],
+      [
+        32,
+        52628,
+        373,
+        52224
+      ],
+      [
+        33,
+        52642,
+        373,
+        52238
+      ]
+    ],
+    "archive": "5f0ec117475407d2caf89019b6bc25c2b3dc57243c5bbe433652933b78fc6df6",
+    "restored": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+    "legacy": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+    "stage_cpu": 5.581129,
+    "decode_cpu": 1.45267,
+    "legacy_cpu": 1.28487
+  },
+  {
+    "source": "impexp.bmp",
+    "prior": 53213,
+    "selected": 53213,
+    "mode": 30,
+    "offers": [],
+    "archive": "8498800832aa9f612def6aa5df8209ac1030cd81181e9fe0f2898db260f47000",
+    "restored": "d8256c9131b99df954fc1272bfe2e78f775c4520f5fca7365f2ff018b1160f3c",
+    "legacy": "d8256c9131b99df954fc1272bfe2e78f775c4520f5fca7365f2ff018b1160f3c",
+    "stage_cpu": 38.711095,
+    "decode_cpu": 3.997011,
+    "legacy_cpu": 4.33078
+  },
+  {
+    "source": "logo1.bmp",
+    "prior": 5014,
+    "selected": 5014,
+    "mode": 24,
+    "offers": [],
+    "archive": "b2c1219e2a607bdc2640c39b973de8cc1967a12b9cc6d147d7cf0b732e82de06",
+    "restored": "74315e2daa36f16464bc9596d3a9afc720a9c55ece6f45d496511f803e7db951",
+    "legacy": "74315e2daa36f16464bc9596d3a9afc720a9c55ece6f45d496511f803e7db951",
+    "stage_cpu": 12.769092,
+    "decode_cpu": 4.339327,
+    "legacy_cpu": 4.749624
+  },
+  {
+    "source": "logopolito.jpg",
+    "prior": 210468,
+    "selected": 209901,
+    "mode": 33,
+    "offers": [
+      [
+        31,
+        210276,
+        4256,
+        205989
+      ],
+      [
+        32,
+        209827,
+        4256,
+        205540
+      ],
+      [
+        33,
+        209813,
+        4256,
+        205526
+      ]
+    ],
+    "archive": "409962f4063878bd7a14291075b5ca23bdb4a642a1a7b402ae299680af0648fa",
+    "restored": "00426a687dd531429a929a13412c8a452d47698f688c89b8b4d15c988eefb0be",
+    "legacy": "00426a687dd531429a929a13412c8a452d47698f688c89b8b4d15c988eefb0be",
+    "stage_cpu": 29.53475,
+    "decode_cpu": 4.482237,
+    "legacy_cpu": 4.523116
+  },
+  {
+    "source": "nut.bmp",
+    "prior": 64150,
+    "selected": 64150,
+    "mode": 29,
+    "offers": [],
+    "archive": "e02f582e9b7e878ad4a62040d13beb7c9638ba0007f51742dbf94ae902ab1347",
+    "restored": "24c58949c0d9a087f6475a125eb08dcbb3395b67e8e45ad1025b294873ecffd3",
+    "legacy": "24c58949c0d9a087f6475a125eb08dcbb3395b67e8e45ad1025b294873ecffd3",
+    "stage_cpu": 8.974213,
+    "decode_cpu": 2.791974,
+    "legacy_cpu": 2.452171
+  },
+  {
+    "source": "padded.bmp",
+    "prior": 348,
+    "selected": 348,
+    "mode": null,
+    "offers": [],
+    "archive": "c212f9aa1574ed325772a9228194b60275d527a62972d704442bdb3cf1dce176",
+    "restored": "0cfc298ba8d4a1f627f354f0f193f5ba5f975d6ec0ad3a14524857137a09d8b3",
+    "legacy": "0cfc298ba8d4a1f627f354f0f193f5ba5f975d6ec0ad3a14524857137a09d8b3",
+    "stage_cpu": 1.247333,
+    "decode_cpu": 4.133294,
+    "legacy_cpu": 3.033595
+  },
+  {
+    "source": "palette.bmp",
+    "prior": 7147,
+    "selected": 7056,
+    "mode": 36,
+    "offers": [
+      [
+        36,
+        6968,
+        511,
+        6426
+      ]
+    ],
+    "archive": "66a272d658a80241c70c163aaf9ed168d2fbe44743ffef56cf6dfc5fa5dbf2a6",
+    "restored": "685a422ae2850f3351cf8895b62cb8cb237fd8ab3d56f2d5450188570ab1fc20",
+    "legacy": "685a422ae2850f3351cf8895b62cb8cb237fd8ab3d56f2d5450188570ab1fc20",
+    "stage_cpu": 1.757063,
+    "decode_cpu": 1.045136,
+    "legacy_cpu": 1.268591
+  },
+  {
+    "source": "salome_interface04.jpg",
+    "prior": 108658,
+    "selected": 106523,
+    "mode": 33,
+    "offers": [
+      [
+        31,
+        107178,
+        7427,
+        99720
+      ],
+      [
+        32,
+        106550,
+        7427,
+        99092
+      ],
+      [
+        33,
+        106435,
+        7427,
+        98977
+      ]
+    ],
+    "archive": "a70dcd78423933fcd7a05d9f76cfca78d3d36efdfa69a3c1447f0a10d3e2a163",
+    "restored": "13170f31a52ee2f5db398109e791cfee2cf9aebfe924e293dd13532a2ac5b3cf",
+    "legacy": "13170f31a52ee2f5db398109e791cfee2cf9aebfe924e293dd13532a2ac5b3cf",
+    "stage_cpu": 15.281576,
+    "decode_cpu": 3.026524,
+    "legacy_cpu": 2.531173
+  },
+  {
+    "source": "slide.bmp",
+    "prior": 3358,
+    "selected": 3358,
+    "mode": 30,
+    "offers": [],
+    "archive": "ff6e762a32aa2e3d1bd8029a289db8ed05f670536d71a919b75872e37cd2c653",
+    "restored": "0cd44df994e924ce85187b4050779b917de5be36fd8ab632bb2ba49a31dec215",
+    "legacy": "0cd44df994e924ce85187b4050779b917de5be36fd8ab632bb2ba49a31dec215",
+    "stage_cpu": 1.634952,
+    "decode_cpu": 0.676277,
+    "legacy_cpu": 0.943504
+  },
+  {
+    "source": "texture.bmp",
+    "prior": 79976,
+    "selected": 79169,
+    "mode": 39,
+    "offers": [
+      [
+        37,
+        79279,
+        37,
+        79211
+      ],
+      [
+        38,
+        79630,
+        37,
+        79562
+      ],
+      [
+        39,
+        79081,
+        37,
+        79013
+      ],
+      [
+        40,
+        79183,
+        37,
+        79115
+      ]
+    ],
+    "archive": "5f524b8aa4cd2b0a29a5d3e81c8d5b31b7635e37a35a17e566f7feb706893246",
+    "restored": "da5ea6591b912c0c5c09a7501a95356cd432cb663c4adc16babe3533156cb9dd",
+    "legacy": "da5ea6591b912c0c5c09a7501a95356cd432cb663c4adc16babe3533156cb9dd",
+    "stage_cpu": 10.842432,
+    "decode_cpu": 1.486396,
+    "legacy_cpu": 1.967372
+  },
+  {
+    "source": "texture.jpg",
+    "prior": 18823,
+    "selected": 18816,
+    "mode": 31,
+    "offers": [
+      [
+        31,
+        18728,
+        446,
+        18251
+      ],
+      [
+        32,
+        18731,
+        446,
+        18254
+      ],
+      [
+        33,
+        18738,
+        446,
+        18261
+      ]
+    ],
+    "archive": "ee1ecb3105e3e090ffd3e67efcf3e3f5df4087985d68ceaed14c729779ba5041",
+    "restored": "5b03781a76ea06124df840a4cb4737b57a2bf459e50d6eb434f3ac829e37b183",
+    "legacy": "5b03781a76ea06124df840a4cb4737b57a2bf459e50d6eb434f3ac829e37b183",
+    "stage_cpu": 2.158701,
+    "decode_cpu": 1.077574,
+    "legacy_cpu": 0.869223
+  },
+  {
+    "source": "texture1.bmp",
+    "prior": 22882,
+    "selected": 22517,
+    "mode": 37,
+    "offers": [
+      [
+        37,
+        22429,
+        34,
+        22364
+      ],
+      [
+        38,
+        22437,
+        34,
+        22372
+      ],
+      [
+        39,
+        22488,
+        34,
+        22423
+      ],
+      [
+        40,
+        22520,
+        34,
+        22455
+      ]
+    ],
+    "archive": "49d2dfd0e97e2907e9dc084f6f490fda5a7e3944e9c666ead18dae8276bc5e7a",
+    "restored": "09b82153ec19b14aa42a714401fb97612c4768fed3eeb6eff404410960589f6d",
+    "legacy": "09b82153ec19b14aa42a714401fb97612c4768fed3eeb6eff404410960589f6d",
+    "stage_cpu": 2.661862,
+    "decode_cpu": 0.911046,
+    "legacy_cpu": 0.976254
+  },
+  {
+    "source": "texture1.jpg",
+    "prior": 3824,
+    "selected": 3799,
+    "mode": 32,
+    "offers": [
+      [
+        31,
+        3718,
+        446,
+        3241
+      ],
+      [
+        32,
+        3711,
+        446,
+        3234
+      ],
+      [
+        33,
+        3714,
+        446,
+        3237
+      ]
+    ],
+    "archive": "2e02ebcbe38f0f35a648b41baeb37151ed422454d8fbe209a5b72678da8567a0",
+    "restored": "6a5d4870cf23f109d3f946e1f136e06570914e631d258efabd4c3c3de87adc97",
+    "legacy": "6a5d4870cf23f109d3f946e1f136e06570914e631d258efabd4c3c3de87adc97",
+    "stage_cpu": 0.73914,
+    "decode_cpu": 0.665404,
+    "legacy_cpu": 0.773906
+  },
+  {
+    "source": "texture2.jpg",
+    "prior": 4183,
+    "selected": 4091,
+    "mode": 32,
+    "offers": [
+      [
+        31,
+        4021,
+        490,
+        3500
+      ],
+      [
+        32,
+        4003,
+        490,
+        3482
+      ],
+      [
+        33,
+        4009,
+        490,
+        3488
+      ]
+    ],
+    "archive": "d6f0d5099222654cbe5f48b092472c7f1ebdd28017f2c771cdbb927a380194aa",
+    "restored": "9954ce47af1bdd2101452a30288f360ffb134a1c256765495abbced669b70fe3",
+    "legacy": "9954ce47af1bdd2101452a30288f360ffb134a1c256765495abbced669b70fe3",
+    "stage_cpu": 0.742121,
+    "decode_cpu": 0.879978,
+    "legacy_cpu": 0.851897
+  },
+  {
+    "source": "texture3.bmp",
+    "prior": 12999,
+    "selected": 12716,
+    "mode": 39,
+    "offers": [
+      [
+        37,
+        12659,
+        34,
+        12594
+      ],
+      [
+        38,
+        12706,
+        34,
+        12641
+      ],
+      [
+        39,
+        12628,
+        34,
+        12563
+      ],
+      [
+        40,
+        12682,
+        34,
+        12617
+      ]
+    ],
+    "archive": "43aba6a7ea716bde8dcb1e880b9e6aa2bd7915410f2804d8828a7c6b374e6b03",
+    "restored": "824797e702fee64db9f6877c095053e02a1b31a471b51452ddbe09b348ede180",
+    "legacy": "824797e702fee64db9f6877c095053e02a1b31a471b51452ddbe09b348ede180",
+    "stage_cpu": 2.276239,
+    "decode_cpu": 0.881633,
+    "legacy_cpu": 0.93483
+  },
+  {
+    "source": "texture3.jpg",
+    "prior": 2878,
+    "selected": 2876,
+    "mode": 31,
+    "offers": [
+      [
+        31,
+        2788,
+        446,
+        2311
+      ],
+      [
+        32,
+        2788,
+        446,
+        2311
+      ],
+      [
+        33,
+        2790,
+        446,
+        2313
+      ]
+    ],
+    "archive": "61c2284cbc133ef6a86a72e687a8c11c8fb3250f5eb636783c24b35d9ac6bbcf",
+    "restored": "54b9a57e24ae6ef49b2e5ffd4cf0511e793346b7309bcf5915e50d9097c85323",
+    "legacy": "54b9a57e24ae6ef49b2e5ffd4cf0511e793346b7309bcf5915e50d9097c85323",
+    "stage_cpu": 0.502647,
+    "decode_cpu": 0.783824,
+    "legacy_cpu": 0.747118
+  },
+  {
+    "source": "tiny.bmp",
+    "prior": 17985,
+    "selected": 17727,
+    "mode": 40,
+    "offers": [
+      [
+        37,
+        17746,
+        38,
+        17677
+      ],
+      [
+        38,
+        17737,
+        38,
+        17668
+      ],
+      [
+        39,
+        17912,
+        38,
+        17843
+      ],
+      [
+        40,
+        17639,
+        38,
+        17570
+      ]
+    ],
+    "archive": "3138bc03d32cd58c4f8bb7ee0da9d03113461af72f8bf7063485cf1a6282df69",
+    "restored": "6ab2f9e8a78598a173330dc821097bd6b4601b72e4eb761181fb55b78b1a6390",
+    "legacy": "6ab2f9e8a78598a173330dc821097bd6b4601b72e4eb761181fb55b78b1a6390",
+    "stage_cpu": 1.773169,
+    "decode_cpu": 0.94358,
+    "legacy_cpu": 0.799636
+  },
+  {
+    "source": "xfce-blue.jpg",
+    "prior": 153679,
+    "selected": 153412,
+    "mode": 35,
+    "offers": [
+      [
+        34,
+        153519,
+        484,
+        153004
+      ],
+      [
+        35,
+        153324,
+        484,
+        152809
+      ]
+    ],
+    "archive": "9c1c423d34d610950f181728fd2368b0536bf74a053dc08b82b4dcd1cdb5192a",
+    "restored": "12ef92faa671ad1677d9669810e2382d46f66392ae91bfb9d212bfc9030efbb8",
+    "legacy": "12ef92faa671ad1677d9669810e2382d46f66392ae91bfb9d212bfc9030efbb8",
+    "stage_cpu": 12.176855,
+    "decode_cpu": 4.609905,
+    "legacy_cpu": 4.150772
+  }
+]

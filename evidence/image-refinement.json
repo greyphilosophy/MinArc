@@ -1,0 +1,5758 @@
+{
+  "revision": "06c5a831d614c3829ef996c57f2a752e9b298e1f",
+  "base": {
+    "components": {
+      "core/online": 51776,
+      "core/restore": 76512,
+      "core/fit": 55992,
+      "core/mix": 27312,
+      "core/payload": 64336,
+      "core/tree": 31400,
+      "core/run": 64280,
+      "core/costs": 8399,
+      "core/pack.py": 5448,
+      "minarc.py": 33412,
+      "bank_codec.py": 1937,
+      "core/joint": 301792,
+      "core/joint_read": 76424
+    },
+    "reader": 188285,
+    "install": 799020
+  },
+  "trial": {
+    "components": {
+      "core/online": 51776,
+      "core/restore": 76512,
+      "core/fit": 55992,
+      "core/mix": 27312,
+      "core/payload": 64336,
+      "core/tree": 31400,
+      "core/run": 64280,
+      "core/costs": 8399,
+      "core/pack.py": 5448,
+      "minarc.py": 33412,
+      "bank_codec.py": 1937,
+      "core/joint": 342752,
+      "core/joint_read": 88712
+    },
+    "reader": 200573,
+    "install": 852268
+  },
+  "rows": [
+    {
+      "source": "Calgary",
+      "n": 3141622,
+      "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "ordinary": {
+        "packet": {
+          "cpu": 330.62423,
+          "wall": 577.346198,
+          "process_peak_kib": 274560,
+          "sizes": {
+            "packet": 811327
+          }
+        },
+        "online": {
+          "cpu": 225.975021,
+          "wall": 327.228931,
+          "process_peak_kib": 163132,
+          "sizes": {
+            "online": 654269,
+            "expert": 635160
+          }
+        },
+        "joint": {
+          "cpu": 578.17325,
+          "wall": 1243.90633,
+          "process_peak_kib": 269788,
+          "sizes": {
+            "joint": 622698
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "8e8f808b675293666b6368b6b3ce50e0639fb0c97913ef56e6f38e87d6df4941",
+        "online": "1e99a37c9f185c8287a4748cae8264dd18f4d824627ee590f3fc90476065940e",
+        "expert": "7220cdfae5cc125e697abb019f0cc4dff0b2f4be87300868f8fa81f32ad37da3",
+        "joint": "cbdb1611f20be057e42cdf47db5437de20d8285d26a154e05a43c7a52ebd60de"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            1490944,
+            0
+          ],
+          [
+            102400,
+            1
+          ],
+          [
+            780288,
+            0
+          ],
+          [
+            513864,
+            216
+          ],
+          [
+            254126,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            2,
+            0,
+            102400,
+            42086
+          ],
+          [
+            0,
+            4,
+            513864,
+            20009
+          ],
+          [
+            0,
+            17,
+            2525358,
+            560520
+          ]
+        ],
+        "overhead": 83
+      },
+      "scheduled_hash": "356e7f11a294f475321e8aedb2b4286bd692f25b5aaeed3a6df311b1c8215380",
+      "scheduled_member": "cbdb1611f20be057e42cdf47db5437de20d8285d26a154e05a43c7a52ebd60de",
+      "base": {
+        "archive": "93fea64496504964fa600efbe660eb83f4b91acac330c6d9f6e1baf400232b69",
+        "bytes": 622288,
+        "scheduled": true,
+        "encode": {
+          "cpu": 28.419296,
+          "wall": 57.741157,
+          "peak_kib": 29904
+        },
+        "decode": {
+          "cpu": 358.312053,
+          "wall": 706.402718,
+          "peak_kib": 168928
+        },
+        "compare_cpu": 0.221759,
+        "exact": true,
+        "offers": {},
+        "restored_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              1490944,
+              0
+            ],
+            [
+              102400,
+              1
+            ],
+            [
+              780288,
+              0
+            ],
+            [
+              513864,
+              216
+            ],
+            [
+              254126,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              2,
+              0,
+              102400,
+              42086
+            ],
+            [
+              0,
+              17,
+              513864,
+              19511
+            ],
+            [
+              0,
+              17,
+              2525358,
+              560520
+            ]
+          ],
+          "overhead": 83
+        },
+        "whole": [],
+        "patches": [
+          [
+            2373632,
+            513864,
+            216,
+            20009,
+            19511
+          ]
+        ],
+        "patched": 622200,
+        "declined": false,
+        "inverse_cpu": 13.7465
+      },
+      "trial": {
+        "archive": "93fea64496504964fa600efbe660eb83f4b91acac330c6d9f6e1baf400232b69",
+        "bytes": 622288,
+        "scheduled": true,
+        "overlap": true,
+        "encode": {
+          "cpu": 39.689091,
+          "wall": 137.863483,
+          "peak_kib": 28228
+        },
+        "decode": {
+          "cpu": 420.970724,
+          "wall": 872.374093,
+          "peak_kib": 168672,
+          "sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+        },
+        "compare_cpu": 0.503147,
+        "exact": true,
+        "offers": {},
+        "restored_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              1490944,
+              0
+            ],
+            [
+              102400,
+              1
+            ],
+            [
+              780288,
+              0
+            ],
+            [
+              513864,
+              216
+            ],
+            [
+              254126,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              2,
+              0,
+              102400,
+              42086
+            ],
+            [
+              0,
+              17,
+              513864,
+              19511
+            ],
+            [
+              0,
+              17,
+              2525358,
+              560520
+            ]
+          ],
+          "overhead": 83
+        },
+        "whole": [],
+        "patches": [
+          [
+            2373632,
+            513864,
+            216,
+            20009,
+            19511
+          ]
+        ],
+        "patched": 622200,
+        "declined": false,
+        "inverse_cpu": 16.2958
+      }
+    },
+    {
+      "source": "Canterbury",
+      "n": 2810784,
+      "sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "ordinary": {
+        "packet": {
+          "cpu": 256.348047,
+          "wall": 473.398292,
+          "process_peak_kib": 274176,
+          "sizes": {
+            "packet": 439928
+          }
+        },
+        "online": {
+          "cpu": 174.791504,
+          "wall": 260.740595,
+          "process_peak_kib": 162128,
+          "sizes": {
+            "online": 362380,
+            "expert": 336792
+          }
+        },
+        "joint": {
+          "cpu": 487.061858,
+          "wall": 1111.179928,
+          "process_peak_kib": 254948,
+          "sizes": {
+            "joint": 329269
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "6e6e3bf67ea346cd7711a712c0bf5c91cf74cca2500e1e281127db701244e77f",
+        "online": "d73b3d689051919cc18b791c262956df77ed83cee0aa84c12304b6363ec92da8",
+        "expert": "30eab7c84f66da2f287331f415b4ae555df45a66b36c7031956377d7c3d6698a",
+        "joint": "1b6c0733d62004efc5325e9e51647f9e66612fe9c3507e0efe7fb5a90ec8bb75"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            2254848,
+            0
+          ],
+          [
+            514944,
+            216
+          ],
+          [
+            40992,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            4,
+            514944,
+            20213
+          ],
+          [
+            0,
+            17,
+            2295840,
+            308999
+          ]
+        ],
+        "overhead": 57
+      },
+      "scheduled_hash": "1666620732bb33577c7fb412178b278022666df664a29ccdcfe64e385875ef23",
+      "scheduled_member": "1b6c0733d62004efc5325e9e51647f9e66612fe9c3507e0efe7fb5a90ec8bb75",
+      "base": {
+        "archive": "60b7f2559cd56179dfe9eb1228b3cda75974ce33799403cd8ecaf1fa1ffaa80e",
+        "bytes": 328858,
+        "scheduled": true,
+        "encode": {
+          "cpu": 33.256691,
+          "wall": 53.560469,
+          "peak_kib": 28588
+        },
+        "decode": {
+          "cpu": 256.679705,
+          "wall": 445.121711,
+          "peak_kib": 168136
+        },
+        "compare_cpu": 0.115741,
+        "exact": true,
+        "offers": {},
+        "restored_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              2254848,
+              0
+            ],
+            [
+              514944,
+              216
+            ],
+            [
+              40992,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              17,
+              514944,
+              19714
+            ],
+            [
+              0,
+              17,
+              2295840,
+              308999
+            ]
+          ],
+          "overhead": 57
+        },
+        "whole": [],
+        "patches": [
+          [
+            2254848,
+            514944,
+            216,
+            20213,
+            19714
+          ]
+        ],
+        "patched": 328770,
+        "declined": false,
+        "inverse_cpu": 16.2618
+      },
+      "trial": {
+        "archive": "60b7f2559cd56179dfe9eb1228b3cda75974ce33799403cd8ecaf1fa1ffaa80e",
+        "bytes": 328858,
+        "scheduled": true,
+        "overlap": true,
+        "encode": {
+          "cpu": 45.979483,
+          "wall": 146.691066,
+          "peak_kib": 27164
+        },
+        "decode": {
+          "cpu": 353.824447,
+          "wall": 790.8701,
+          "peak_kib": 167976,
+          "sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c"
+        },
+        "compare_cpu": 0.457789,
+        "exact": true,
+        "offers": {},
+        "restored_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              2254848,
+              0
+            ],
+            [
+              514944,
+              216
+            ],
+            [
+              40992,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              17,
+              514944,
+              19714
+            ],
+            [
+              0,
+              17,
+              2295840,
+              308999
+            ]
+          ],
+          "overhead": 57
+        },
+        "whole": [],
+        "patches": [
+          [
+            2254848,
+            514944,
+            216,
+            20213,
+            19714
+          ]
+        ],
+        "patched": 328770,
+        "declined": false,
+        "inverse_cpu": 19.987
+      }
+    },
+    {
+      "source": "1593K3B.jpg",
+      "n": 72440,
+      "sha256": "c5350ca82f16c6faed6dd61687deb6c3ffbecbf3b7295f702c99fa81282558c6",
+      "ordinary": {
+        "packet": {
+          "cpu": 17.908726,
+          "wall": 38.590028,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 71791
+          }
+        },
+        "online": {
+          "cpu": 12.820975,
+          "wall": 34.10508,
+          "process_peak_kib": 158720,
+          "sizes": {
+            "online": 71508,
+            "expert": 71364
+          }
+        },
+        "joint": {
+          "cpu": 36.584223,
+          "wall": 88.463206,
+          "process_peak_kib": 164508,
+          "sizes": {
+            "joint": 71320
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "f70d297415189088a6db8f7525075b4130db3e3b92b9e6b22513b73fa6bcbfe2",
+        "online": "8540cf4949a26952fde11ce64c21b40568b9b1e27691fb8ae7bcfc9cc5c0b320",
+        "expert": "479c68fec5e61d1fe4b6f8891e26e741cd33226b1057b31c6f901367ab6891af",
+        "joint": "18e6dc2c3061b1c99d6e03320ed6bf7fd57c8d511db8c3dea3d47c15cdda81c6"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            72440,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            72440,
+            71289
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "ac20e4b552328d82ff565f143bb660adca5f4f6f83e7d30c78b896c59f1cf8fd",
+        "bytes": 71408,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.233132,
+          "wall": 0.505424,
+          "peak_kib": 21976
+        },
+        "decode": {
+          "cpu": 12.110487,
+          "wall": 27.766406,
+          "peak_kib": 158736,
+          "sha256": "c5350ca82f16c6faed6dd61687deb6c3ffbecbf3b7295f702c99fa81282558c6"
+        },
+        "compare_cpu": 0.000748,
+        "exact": true,
+        "offers": {
+          "packet": 71791,
+          "online": 71508,
+          "expert": 71364,
+          "joint": 71320,
+          "literal": 72441
+        },
+        "restored_sha256": "c5350ca82f16c6faed6dd61687deb6c3ffbecbf3b7295f702c99fa81282558c6",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              72440,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              17,
+              72440,
+              71289
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [],
+        "patches": [],
+        "patched": null,
+        "declined": true,
+        "inverse_cpu": 0.0
+      },
+      "trial": {
+        "archive": "be60cf160863be40308480cc53d93d38528ffebac87eaf3c0b17c5d045a8a7fc",
+        "bytes": 63012,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.1697,
+          "wall": 2.676501,
+          "peak_kib": 21964
+        },
+        "decode": {
+          "cpu": 1.170145,
+          "wall": 2.632482,
+          "peak_kib": 21964,
+          "sha256": "c5350ca82f16c6faed6dd61687deb6c3ffbecbf3b7295f702c99fa81282558c6"
+        },
+        "compare_cpu": 0.00541,
+        "exact": true,
+        "offers": {
+          "packet": 71791,
+          "online": 71508,
+          "expert": 71364,
+          "joint": 71320,
+          "images": 62924,
+          "literal": 72441
+        },
+        "restored_sha256": "c5350ca82f16c6faed6dd61687deb6c3ffbecbf3b7295f702c99fa81282558c6",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              72440,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              28,
+              72440,
+              62893
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            28,
+            62924,
+            483,
+            62410
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.618951
+      }
+    },
+    {
+      "source": "beamer2thesis.jpg",
+      "n": 18029,
+      "sha256": "fb078fc9ba60c11655995df4d413213b6828863c32f09d35de8e00d1457224df",
+      "ordinary": {
+        "packet": {
+          "cpu": 11.535163,
+          "wall": 48.425942,
+          "process_peak_kib": 273792,
+          "sizes": {
+            "packet": 17557
+          }
+        },
+        "online": {
+          "cpu": 3.136942,
+          "wall": 12.214266,
+          "process_peak_kib": 158464,
+          "sizes": {
+            "online": 17436,
+            "expert": 17426
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "e37f6fd875c84d7b56ca16bed4006fb79d326dd92463a86ac31a6e0c6c75ba3b",
+        "online": "93eb24759ccb57555aef122c702ccd32d58b321d9c457217221374add002ae67",
+        "expert": "e88ade8bca46e4c27861f8d825a842f4cf36d88b7f54dc61cd7ea995f0f52f4b"
+      },
+      "base": {
+        "archive": "3211a7ae481f8946955fc21dfff6d8c8e40c29509676b9ce04f3edc0873450d6",
+        "bytes": 16362,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.267482,
+          "wall": 3.419828,
+          "peak_kib": 21776
+        },
+        "decode": {
+          "cpu": 1.443696,
+          "wall": 3.668558,
+          "peak_kib": 21776,
+          "sha256": "fb078fc9ba60c11655995df4d413213b6828863c32f09d35de8e00d1457224df"
+        },
+        "compare_cpu": 0.006309,
+        "exact": true,
+        "offers": {
+          "packet": 17557,
+          "online": 17436,
+          "expert": 17426,
+          "images": 16274,
+          "literal": 18030
+        },
+        "restored_sha256": "fb078fc9ba60c11655995df4d413213b6828863c32f09d35de8e00d1457224df",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              18029,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              18029,
+              16243
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            16554,
+            242,
+            16281
+          ],
+          [
+            26,
+            16389,
+            242,
+            16116
+          ],
+          [
+            27,
+            16274,
+            242,
+            16001
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.591757
+      },
+      "trial": {
+        "archive": "3211a7ae481f8946955fc21dfff6d8c8e40c29509676b9ce04f3edc0873450d6",
+        "bytes": 16362,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.099113,
+          "wall": 2.458239,
+          "peak_kib": 21888
+        },
+        "decode": {
+          "cpu": 2.027426,
+          "wall": 4.490036,
+          "peak_kib": 21888,
+          "sha256": "fb078fc9ba60c11655995df4d413213b6828863c32f09d35de8e00d1457224df"
+        },
+        "compare_cpu": 0.002811,
+        "exact": true,
+        "offers": {
+          "packet": 17557,
+          "online": 17436,
+          "expert": 17426,
+          "images": 16274,
+          "literal": 18030
+        },
+        "restored_sha256": "fb078fc9ba60c11655995df4d413213b6828863c32f09d35de8e00d1457224df",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              18029,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              18029,
+              16243
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            16554,
+            242,
+            16281
+          ],
+          [
+            26,
+            16389,
+            242,
+            16116
+          ],
+          [
+            27,
+            16274,
+            242,
+            16001
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.475997
+      }
+    },
+    {
+      "source": "chart.bmp",
+      "n": 90294,
+      "sha256": "1a6da7168618a5f9446f00f67490097fcc6d4f5ddeed06e7f85907b5d75449df",
+      "ordinary": {
+        "packet": {
+          "cpu": 22.509785,
+          "wall": 49.708291,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 25354
+          }
+        },
+        "online": {
+          "cpu": 5.300148,
+          "wall": 9.757076,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 20668,
+            "expert": 19131
+          }
+        },
+        "joint": {
+          "cpu": 26.246774,
+          "wall": 57.491158,
+          "process_peak_kib": 164900,
+          "sizes": {
+            "joint": 19028
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "74bda7949510c7a70b88f8a0b9859aedda1161d3b23b86a8adfbec9f4b6f6634",
+        "online": "4644e1d0a34f50230b04a6d575fdfc4e89e80213cfe45f12f1489fe506651327",
+        "expert": "21c9261f68851feb80ec863e2233d00acd2ca27f4c8b1dc7ab9f56a7871b2d8f",
+        "joint": "84804ec0ce166e2890cdab5d3a6c589920e91527e0f24741cf90558dab5399b5"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            90294,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            6,
+            90294,
+            18997
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "77f2f362ae599c059b7bd8133b316a82080c952ed6909c00105f401b39fb97be",
+        "bytes": 19116,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 3.770658,
+          "wall": 11.735107,
+          "peak_kib": 21840
+        },
+        "decode": {
+          "cpu": 11.802994,
+          "wall": 28.797324,
+          "peak_kib": 158480,
+          "sha256": "1a6da7168618a5f9446f00f67490097fcc6d4f5ddeed06e7f85907b5d75449df"
+        },
+        "compare_cpu": 0.003141,
+        "exact": true,
+        "offers": {
+          "packet": 25354,
+          "online": 20668,
+          "expert": 19131,
+          "joint": 19028,
+          "images": 19842,
+          "literal": 90295
+        },
+        "restored_sha256": "1a6da7168618a5f9446f00f67490097fcc6d4f5ddeed06e7f85907b5d75449df",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              90294,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              6,
+              90294,
+              18997
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            29052,
+            39,
+            28982
+          ],
+          [
+            19,
+            26948,
+            39,
+            26878
+          ],
+          [
+            20,
+            24455,
+            39,
+            24385
+          ],
+          [
+            21,
+            21041,
+            39,
+            20971
+          ],
+          [
+            22,
+            20401,
+            39,
+            20331
+          ],
+          [
+            23,
+            19842,
+            39,
+            19772
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 1.76339
+      },
+      "trial": {
+        "archive": "55d0168d34f7dc0f00f25d7cd004b6df0ea5b0d398b11c47de4fafb5f4b9b7be",
+        "bytes": 18798,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 3.575542,
+          "wall": 7.188122,
+          "peak_kib": 21968
+        },
+        "decode": {
+          "cpu": 1.208496,
+          "wall": 3.053059,
+          "peak_kib": 21968,
+          "sha256": "1a6da7168618a5f9446f00f67490097fcc6d4f5ddeed06e7f85907b5d75449df"
+        },
+        "compare_cpu": 0.00485,
+        "exact": true,
+        "offers": {
+          "packet": 25354,
+          "online": 20668,
+          "expert": 19131,
+          "joint": 19028,
+          "images": 18710,
+          "literal": 90295
+        },
+        "restored_sha256": "1a6da7168618a5f9446f00f67490097fcc6d4f5ddeed06e7f85907b5d75449df",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              90294,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              30,
+              90294,
+              18679
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            29052,
+            39,
+            28982
+          ],
+          [
+            19,
+            26948,
+            39,
+            26878
+          ],
+          [
+            20,
+            24455,
+            39,
+            24385
+          ],
+          [
+            21,
+            21041,
+            39,
+            20971
+          ],
+          [
+            22,
+            20401,
+            39,
+            20331
+          ],
+          [
+            23,
+            19842,
+            39,
+            19772
+          ],
+          [
+            29,
+            19063,
+            39,
+            18993
+          ],
+          [
+            30,
+            18710,
+            39,
+            18640
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 1.53483
+      }
+    },
+    {
+      "source": "chart1.bmp",
+      "n": 44150,
+      "sha256": "cb315d4429148a1c1edad439f48eba0940d38359490ca48807f9845e0a65050f",
+      "ordinary": {
+        "packet": {
+          "cpu": 11.067712,
+          "wall": 26.068661,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 7169
+          }
+        },
+        "online": {
+          "cpu": 4.117687,
+          "wall": 9.126258,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 6372,
+            "expert": 4806
+          }
+        },
+        "joint": {
+          "cpu": 23.270475,
+          "wall": 74.315991,
+          "process_peak_kib": 163396,
+          "sizes": {
+            "joint": 4780
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "c23984c601baa21fa2ab58011800a5c0df3cba0d21607b24e1d98a4da108eb31",
+        "online": "5baa1e008b285b042e7a905e07a20298f1e4e7c4293da9646886e68333d945b7",
+        "expert": "c37c2b39ed4aea10f387d08f2a908b9c16aca05d3cd43a088c4ff419b4adf172",
+        "joint": "17a406fca895a12a4d8ef052ee84a6c735b5973f045c45de80dcff7a6e6a23d0"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            44150,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            44150,
+            4749
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "8738390699ae6420468d1bfe8b400ba7b53d02ba3f9a9fe6c7e35e36d7a94505",
+        "bytes": 3328,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 3.543937,
+          "wall": 10.062577,
+          "peak_kib": 25136
+        },
+        "decode": {
+          "cpu": 4.210275,
+          "wall": 12.518824,
+          "peak_kib": 21728,
+          "sha256": "cb315d4429148a1c1edad439f48eba0940d38359490ca48807f9845e0a65050f"
+        },
+        "compare_cpu": 0.000306,
+        "exact": true,
+        "offers": {
+          "packet": 7169,
+          "online": 6372,
+          "expert": 4806,
+          "joint": 4780,
+          "images": 3240,
+          "literal": 44151
+        },
+        "restored_sha256": "cb315d4429148a1c1edad439f48eba0940d38359490ca48807f9845e0a65050f",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              44150,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              24,
+              44150,
+              3209
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            24,
+            3240,
+            48,
+            3161
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 1.76992
+      },
+      "trial": {
+        "archive": "8738390699ae6420468d1bfe8b400ba7b53d02ba3f9a9fe6c7e35e36d7a94505",
+        "bytes": 3328,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 3.333189,
+          "wall": 8.093747,
+          "peak_kib": 25204
+        },
+        "decode": {
+          "cpu": 2.666548,
+          "wall": 6.017402,
+          "peak_kib": 21884,
+          "sha256": "cb315d4429148a1c1edad439f48eba0940d38359490ca48807f9845e0a65050f"
+        },
+        "compare_cpu": 0.000734,
+        "exact": true,
+        "offers": {
+          "packet": 7169,
+          "online": 6372,
+          "expert": 4806,
+          "joint": 4780,
+          "images": 3240,
+          "literal": 44151
+        },
+        "restored_sha256": "cb315d4429148a1c1edad439f48eba0940d38359490ca48807f9845e0a65050f",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              44150,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              24,
+              44150,
+              3209
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            24,
+            3240,
+            48,
+            3161
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 1.7591
+      }
+    },
+    {
+      "source": "china.jpg",
+      "n": 196653,
+      "sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29",
+      "ordinary": {
+        "packet": {
+          "cpu": 20.971868,
+          "wall": 26.947576,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 193987
+          }
+        },
+        "online": {
+          "cpu": 13.76002,
+          "wall": 19.648764,
+          "process_peak_kib": 158976,
+          "sizes": {
+            "online": 194063,
+            "expert": 193398
+          }
+        },
+        "joint": {
+          "cpu": 53.291674,
+          "wall": 108.309403,
+          "process_peak_kib": 170936,
+          "sizes": {
+            "joint": 193305
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "61355f8d89f9047231ecf5a83428c2b8e2ae2b9103113df6c170701e04ea8787",
+        "online": "1fee1f4cde29b87d7aff9ae9bb6fe53fe0b57399c33049dc6f02cc3c9f4bd7d6",
+        "expert": "d5e3402e5821381bd9ed1178d3baefa70e8f413ec5d1414391c7996fc8eadcb5",
+        "joint": "1a82464236efa6eb603b8cb26381b335c27528b247cb7702414610ce17e6e15b"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            196653,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            196653,
+            193274
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "7a3340da2bb6f5ea1eb49356627614ad36ed8688550e11b78e8a188b353f2ab1",
+        "bytes": 168496,
+        "scheduled": false,
+        "encode": {
+          "cpu": 7.990747,
+          "wall": 18.142637,
+          "peak_kib": 22192
+        },
+        "decode": {
+          "cpu": 3.003609,
+          "wall": 6.020891,
+          "peak_kib": 22320
+        },
+        "compare_cpu": 0.011115,
+        "exact": true,
+        "offers": {
+          "packet": 193987,
+          "online": 194063,
+          "expert": 193398,
+          "joint": 193305,
+          "images": 168408,
+          "literal": 196654
+        },
+        "restored_sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              196653,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              196653,
+              168377
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            175903,
+            3241,
+            172631
+          ],
+          [
+            26,
+            171713,
+            3241,
+            168441
+          ],
+          [
+            27,
+            168408,
+            3241,
+            165136
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 3.3221
+      },
+      "trial": {
+        "archive": "7a3340da2bb6f5ea1eb49356627614ad36ed8688550e11b78e8a188b353f2ab1",
+        "bytes": 168496,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 7.026156,
+          "wall": 23.827898,
+          "peak_kib": 22092
+        },
+        "decode": {
+          "cpu": 2.575005,
+          "wall": 6.002016,
+          "peak_kib": 22092,
+          "sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29"
+        },
+        "compare_cpu": 0.004574,
+        "exact": true,
+        "offers": {
+          "packet": 193987,
+          "online": 194063,
+          "expert": 193398,
+          "joint": 193305,
+          "images": 168408,
+          "literal": 196654
+        },
+        "restored_sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              196653,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              196653,
+              168377
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            175903,
+            3241,
+            172631
+          ],
+          [
+            26,
+            171713,
+            3241,
+            168441
+          ],
+          [
+            27,
+            168408,
+            3241,
+            165136
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 2.86135
+      }
+    },
+    {
+      "source": "d12.jpg",
+      "n": 42173,
+      "sha256": "80d50f9dec1b55b463872ec3206b08c9679a595ec0dba6cc2524ea1ee7524fe1",
+      "ordinary": {
+        "packet": {
+          "cpu": 12.361805,
+          "wall": 36.049426,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 26280
+          }
+        },
+        "online": {
+          "cpu": 6.357369,
+          "wall": 15.318688,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 27005,
+            "expert": 26937
+          }
+        },
+        "joint": {
+          "cpu": 24.845782,
+          "wall": 81.689495,
+          "process_peak_kib": 163156,
+          "sizes": {
+            "joint": 26910
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "4c876c2e6f3ab3108a89313cdcd027822f25c35c0b76377b9aa180c0094cb0c8",
+        "online": "b444e96d9f5ed961aa3ac43b3f9ca77da0decce10374a619bd8cf500efd7a797",
+        "expert": "201d69c311b05402c0c2d4ab43ebbba16061d45174c444f2072db40b587c3318",
+        "joint": "1e8decf3fe97b376179109a6149419ea6c1f344bfad48a6a30701727e27c0707"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            42173,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            15,
+            42173,
+            26879
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "99e4b9ab82f22f4e3a5bb8e73079e1906cbfdd36e2f1846ea4d8be2120de442f",
+        "bytes": 19279,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 2.820893,
+          "wall": 11.005241,
+          "peak_kib": 21900
+        },
+        "decode": {
+          "cpu": 1.949435,
+          "wall": 5.880108,
+          "peak_kib": 21900,
+          "sha256": "80d50f9dec1b55b463872ec3206b08c9679a595ec0dba6cc2524ea1ee7524fe1"
+        },
+        "compare_cpu": 0.000529,
+        "exact": true,
+        "offers": {
+          "packet": 26280,
+          "online": 27005,
+          "expert": 26937,
+          "joint": 26910,
+          "images": 19191,
+          "literal": 42174
+        },
+        "restored_sha256": "80d50f9dec1b55b463872ec3206b08c9679a595ec0dba6cc2524ea1ee7524fe1",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              42173,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              42173,
+              19160
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            31224,
+            314,
+            30879
+          ],
+          [
+            26,
+            28218,
+            314,
+            27873
+          ],
+          [
+            27,
+            19191,
+            314,
+            18846
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 1.25926
+      },
+      "trial": {
+        "archive": "99e4b9ab82f22f4e3a5bb8e73079e1906cbfdd36e2f1846ea4d8be2120de442f",
+        "bytes": 19279,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.366883,
+          "wall": 3.035327,
+          "peak_kib": 21892
+        },
+        "decode": {
+          "cpu": 1.484449,
+          "wall": 3.405276,
+          "peak_kib": 21892,
+          "sha256": "80d50f9dec1b55b463872ec3206b08c9679a595ec0dba6cc2524ea1ee7524fe1"
+        },
+        "compare_cpu": 0.003433,
+        "exact": true,
+        "offers": {
+          "packet": 26280,
+          "online": 27005,
+          "expert": 26937,
+          "joint": 26910,
+          "images": 19191,
+          "literal": 42174
+        },
+        "restored_sha256": "80d50f9dec1b55b463872ec3206b08c9679a595ec0dba6cc2524ea1ee7524fe1",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              42173,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              42173,
+              19160
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            31224,
+            314,
+            30879
+          ],
+          [
+            26,
+            28218,
+            314,
+            27873
+          ],
+          [
+            27,
+            19191,
+            314,
+            18846
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.706617
+      }
+    },
+    {
+      "source": "flower.jpg",
+      "n": 142987,
+      "sha256": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638",
+      "ordinary": {
+        "packet": {
+          "cpu": 19.135855,
+          "wall": 40.704458,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 135430
+          }
+        },
+        "online": {
+          "cpu": 15.247574,
+          "wall": 38.751646,
+          "process_peak_kib": 159104,
+          "sizes": {
+            "online": 134058,
+            "expert": 133695
+          }
+        },
+        "joint": {
+          "cpu": 44.394686,
+          "wall": 109.877672,
+          "process_peak_kib": 168608,
+          "sizes": {
+            "joint": 133617
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "cac5d48b3a173030308058d5005f6ac469757bad2d0da6b2ab49e138dd31d9cf",
+        "online": "76da425ff1fd6de20d255769fcb0138ff4fe1dc6fe091672ce7eccaa639fef43",
+        "expert": "d7565e6471b675515397f19cac106ee99a09e5da690c5607a6f4dfddd32a2dd0",
+        "joint": "247ff19ca7896e819a110eb94bab480876b9a6b2e550870a43550654b614705e"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            142987,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            142987,
+            133586
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "474b1d07771a5c133d3a6fa2b9ff7b8f6a8e2452ca836c44949e33b18e600a5c",
+        "bytes": 116090,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 5.992545,
+          "wall": 10.944523,
+          "peak_kib": 21996
+        },
+        "decode": {
+          "cpu": 4.531363,
+          "wall": 12.654831,
+          "peak_kib": 21996,
+          "sha256": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638"
+        },
+        "compare_cpu": 0.000739,
+        "exact": true,
+        "offers": {
+          "packet": 135430,
+          "online": 134058,
+          "expert": 133695,
+          "joint": 133617,
+          "images": 116002,
+          "literal": 142988
+        },
+        "restored_sha256": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              142987,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              142987,
+              115971
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            122887,
+            15518,
+            107338
+          ],
+          [
+            26,
+            118932,
+            15518,
+            103383
+          ],
+          [
+            27,
+            116002,
+            15518,
+            100453
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 3.13495
+      },
+      "trial": {
+        "archive": "474b1d07771a5c133d3a6fa2b9ff7b8f6a8e2452ca836c44949e33b18e600a5c",
+        "bytes": 116090,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 3.309411,
+          "wall": 8.219665,
+          "peak_kib": 21968
+        },
+        "decode": {
+          "cpu": 1.751799,
+          "wall": 4.429444,
+          "peak_kib": 21968,
+          "sha256": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638"
+        },
+        "compare_cpu": 0.003681,
+        "exact": true,
+        "offers": {
+          "packet": 135430,
+          "online": 134058,
+          "expert": 133695,
+          "joint": 133617,
+          "images": 116002,
+          "literal": 142988
+        },
+        "restored_sha256": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              142987,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              142987,
+              115971
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            122887,
+            15518,
+            107338
+          ],
+          [
+            26,
+            118932,
+            15518,
+            103383
+          ],
+          [
+            27,
+            116002,
+            15518,
+            100453
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 1.59652
+      }
+    },
+    {
+      "source": "grace_hopper.jpg",
+      "n": 61306,
+      "sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+      "ordinary": {
+        "packet": {
+          "cpu": 21.011752,
+          "wall": 40.313908,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 60109
+          }
+        },
+        "online": {
+          "cpu": 12.806627,
+          "wall": 33.536761,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 60795,
+            "expert": 60584
+          }
+        },
+        "joint": {
+          "cpu": 33.851974,
+          "wall": 76.516072,
+          "process_peak_kib": 163364,
+          "sizes": {
+            "joint": 60577
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "c14d091d94e45d8925600e94a0619b8d14c94729758a74e9dbf8ad55a6a9e2da",
+        "online": "b7de4ab3f8581c649385aa39ada20a2775dc03357b5575bed61e8246a321193b",
+        "expert": "7915e567c3a93b435d098d3564c140fa68450b58f0300aae45174c75e80e287c",
+        "joint": "879ca152b5217abe90fe72fc2c2e45214be73148dacabd58922d2c43bb6d5c10"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            61306,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            6,
+            61306,
+            60546
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "72b120f74d2a19ed9f23cc6e5f766122e5a4dd72d9178e26415a5be625bccab9",
+        "bytes": 52914,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 2.278141,
+          "wall": 5.868687,
+          "peak_kib": 21964
+        },
+        "decode": {
+          "cpu": 1.559459,
+          "wall": 3.462813,
+          "peak_kib": 21964,
+          "sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130"
+        },
+        "compare_cpu": 0.000392,
+        "exact": true,
+        "offers": {
+          "packet": 60109,
+          "online": 60795,
+          "expert": 60584,
+          "joint": 60577,
+          "images": 52826,
+          "literal": 61307
+        },
+        "restored_sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              61306,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              61306,
+              52795
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            55928,
+            373,
+            55524
+          ],
+          [
+            26,
+            54231,
+            373,
+            53827
+          ],
+          [
+            27,
+            52826,
+            373,
+            52422
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 1.06176
+      },
+      "trial": {
+        "archive": "72b120f74d2a19ed9f23cc6e5f766122e5a4dd72d9178e26415a5be625bccab9",
+        "bytes": 52914,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.65378,
+          "wall": 5.091252,
+          "peak_kib": 21880
+        },
+        "decode": {
+          "cpu": 1.639673,
+          "wall": 4.362252,
+          "peak_kib": 21964,
+          "sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130"
+        },
+        "compare_cpu": 0.000564,
+        "exact": true,
+        "offers": {
+          "packet": 60109,
+          "online": 60795,
+          "expert": 60584,
+          "joint": 60577,
+          "images": 52826,
+          "literal": 61307
+        },
+        "restored_sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              61306,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              61306,
+              52795
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            55928,
+            373,
+            55524
+          ],
+          [
+            26,
+            54231,
+            373,
+            53827
+          ],
+          [
+            27,
+            52826,
+            373,
+            52422
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.813549
+      }
+    },
+    {
+      "source": "impexp.bmp",
+      "n": 1370214,
+      "sha256": "d8256c9131b99df954fc1272bfe2e78f775c4520f5fca7365f2ff018b1160f3c",
+      "ordinary": {
+        "packet": {
+          "cpu": 104.361851,
+          "wall": 131.961715,
+          "process_peak_kib": 274048,
+          "sizes": {
+            "packet": 82343
+          }
+        },
+        "online": {
+          "cpu": 60.08219,
+          "wall": 84.483873,
+          "process_peak_kib": 160000,
+          "sizes": {
+            "online": 56346,
+            "expert": 54446
+          }
+        },
+        "joint": {
+          "cpu": 363.836812,
+          "wall": 757.533915,
+          "process_peak_kib": 216512,
+          "sizes": {
+            "joint": 54194
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "6df714f73cdc1d44bef7508a41738a620717fcff42007beff1c3d04daf62234d",
+        "online": "b15562d9941307a61d8c8d8ab964f95da1f6222f33bb853618f3bbef4dfa0919",
+        "expert": "2e0d807caaa69e0059cc102a400d24da6ae7e32f184a1217fd92045832c83af5",
+        "joint": "6b935d62ff78a46c3b3ea32702eca1e38fbf21ace3bc541e89fe5e97b477b238"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            1370214,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            1370214,
+            54163
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "7cdb97028a3d970a0fe525502e195e26cb55a8739183f19b29f13fe7664fdae3",
+        "bytes": 54282,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 25.80275,
+          "wall": 56.700565,
+          "peak_kib": 24528
+        },
+        "decode": {
+          "cpu": 146.062387,
+          "wall": 415.006346,
+          "peak_kib": 161296,
+          "sha256": "d8256c9131b99df954fc1272bfe2e78f775c4520f5fca7365f2ff018b1160f3c"
+        },
+        "compare_cpu": 0.067696,
+        "exact": true,
+        "offers": {
+          "packet": 82343,
+          "online": 56346,
+          "expert": 54446,
+          "joint": 54194,
+          "images": 75694,
+          "literal": 1370215
+        },
+        "restored_sha256": "d8256c9131b99df954fc1272bfe2e78f775c4520f5fca7365f2ff018b1160f3c",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              1370214,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              17,
+              1370214,
+              54163
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            122058,
+            45,
+            121982
+          ],
+          [
+            19,
+            102195,
+            45,
+            102119
+          ],
+          [
+            20,
+            75694,
+            45,
+            75618
+          ],
+          [
+            21,
+            147768,
+            45,
+            147692
+          ],
+          [
+            22,
+            121871,
+            45,
+            121795
+          ],
+          [
+            23,
+            88701,
+            45,
+            88625
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 13.8815
+      },
+      "trial": {
+        "archive": "8498800832aa9f612def6aa5df8209ac1030cd81181e9fe0f2898db260f47000",
+        "bytes": 53213,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 51.508351,
+          "wall": 178.074215,
+          "peak_kib": 24536
+        },
+        "decode": {
+          "cpu": 4.417819,
+          "wall": 9.997468,
+          "peak_kib": 24536,
+          "sha256": "d8256c9131b99df954fc1272bfe2e78f775c4520f5fca7365f2ff018b1160f3c"
+        },
+        "compare_cpu": 0.045748,
+        "exact": true,
+        "offers": {
+          "packet": 82343,
+          "online": 56346,
+          "expert": 54446,
+          "joint": 54194,
+          "images": 53125,
+          "literal": 1370215
+        },
+        "restored_sha256": "d8256c9131b99df954fc1272bfe2e78f775c4520f5fca7365f2ff018b1160f3c",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              1370214,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              30,
+              1370214,
+              53094
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            122058,
+            45,
+            121982
+          ],
+          [
+            19,
+            102195,
+            45,
+            102119
+          ],
+          [
+            20,
+            75694,
+            45,
+            75618
+          ],
+          [
+            21,
+            147768,
+            45,
+            147692
+          ],
+          [
+            22,
+            121871,
+            45,
+            121795
+          ],
+          [
+            23,
+            88701,
+            45,
+            88625
+          ],
+          [
+            29,
+            54664,
+            45,
+            54588
+          ],
+          [
+            30,
+            53125,
+            45,
+            53049
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 25.7498
+      }
+    },
+    {
+      "source": "logo1.bmp",
+      "n": 48822,
+      "sha256": "74315e2daa36f16464bc9596d3a9afc720a9c55ece6f45d496511f803e7db951",
+      "ordinary": {
+        "packet": {
+          "cpu": 12.554204,
+          "wall": 25.407573,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 11372
+          }
+        },
+        "online": {
+          "cpu": 7.637336,
+          "wall": 11.874067,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 11324,
+            "expert": 6922
+          }
+        },
+        "joint": {
+          "cpu": 14.338556,
+          "wall": 31.735223,
+          "process_peak_kib": 163984,
+          "sizes": {
+            "joint": 5114
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "c33b13549f238d5caa362662c9e47ae22635e869593387681c38baf009cedfe8",
+        "online": "da21d06c14c26cb14e6b910b6293beda7db314205819697bb5edd3f0aa6bfd33",
+        "expert": "25957b40606b38ed1019a5836397b1462fb8e18ed14a176bdf8813b7bc447bdb",
+        "joint": "0571d00ce854c7bb8aa6cb6a2aa153cf3bcbdfb8c8d50717486dd94f82c0da7a"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            48024,
+            92
+          ],
+          [
+            798,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            4,
+            48024,
+            5000
+          ],
+          [
+            0,
+            2,
+            798,
+            65
+          ]
+        ],
+        "overhead": 49
+      },
+      "base": {
+        "archive": "b2c1219e2a607bdc2640c39b973de8cc1967a12b9cc6d147d7cf0b732e82de06",
+        "bytes": 5014,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 13.55537,
+          "wall": 32.060012,
+          "peak_kib": 21880
+        },
+        "decode": {
+          "cpu": 4.079264,
+          "wall": 10.459764,
+          "peak_kib": 21880,
+          "sha256": "74315e2daa36f16464bc9596d3a9afc720a9c55ece6f45d496511f803e7db951"
+        },
+        "compare_cpu": 0.002332,
+        "exact": true,
+        "offers": {
+          "packet": 11372,
+          "online": 11324,
+          "expert": 6922,
+          "joint": 5114,
+          "images": 4926,
+          "literal": 48823
+        },
+        "restored_sha256": "74315e2daa36f16464bc9596d3a9afc720a9c55ece6f45d496511f803e7db951",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              48822,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              24,
+              48822,
+              4895
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            24,
+            4926,
+            50,
+            4845
+          ]
+        ],
+        "patches": [
+          [
+            0,
+            48024,
+            92,
+            5000,
+            4937
+          ]
+        ],
+        "patched": 5051,
+        "declined": false,
+        "inverse_cpu": 6.93421
+      },
+      "trial": {
+        "archive": "b2c1219e2a607bdc2640c39b973de8cc1967a12b9cc6d147d7cf0b732e82de06",
+        "bytes": 5014,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 10.868121,
+          "wall": 24.482545,
+          "peak_kib": 21888
+        },
+        "decode": {
+          "cpu": 5.067027,
+          "wall": 13.403624,
+          "peak_kib": 21888,
+          "sha256": "74315e2daa36f16464bc9596d3a9afc720a9c55ece6f45d496511f803e7db951"
+        },
+        "compare_cpu": 0.003797,
+        "exact": true,
+        "offers": {
+          "packet": 11372,
+          "online": 11324,
+          "expert": 6922,
+          "joint": 5114,
+          "images": 4926,
+          "literal": 48823
+        },
+        "restored_sha256": "74315e2daa36f16464bc9596d3a9afc720a9c55ece6f45d496511f803e7db951",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              48822,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              24,
+              48822,
+              4895
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            24,
+            4926,
+            50,
+            4845
+          ]
+        ],
+        "patches": [
+          [
+            0,
+            48024,
+            92,
+            5000,
+            4937
+          ]
+        ],
+        "patched": 5051,
+        "declined": false,
+        "inverse_cpu": 4.29709
+      }
+    },
+    {
+      "source": "logopolito.jpg",
+      "n": 292349,
+      "sha256": "00426a687dd531429a929a13412c8a452d47698f688c89b8b4d15c988eefb0be",
+      "ordinary": {
+        "packet": {
+          "cpu": 33.322241,
+          "wall": 78.143996,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 257600
+          }
+        },
+        "online": {
+          "cpu": 28.427556,
+          "wall": 66.084782,
+          "process_peak_kib": 159360,
+          "sizes": {
+            "online": 261708,
+            "expert": 260188
+          }
+        },
+        "joint": {
+          "cpu": 90.618404,
+          "wall": 178.640215,
+          "process_peak_kib": 175048,
+          "sizes": {
+            "joint": 260104
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "8b7c0b42a4057bee9af714c80494fe20a623cab77bd9cb373618e8abf03bc8cb",
+        "online": "20c52341cf6ee7f3def5925bb454de035dc2cfa9a0d27924e6de896f79c84000",
+        "expert": "7c77faed1459e2e317d2232f0f78fbaebdf9658568684fc9f3a26dd48ed7706a",
+        "joint": "202cbdd1eca2de38e3abc6e592ff0773eb8ead5850d32687f8a3f2b8ca65d7af"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            292349,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            292349,
+            260073
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "33d68189d18fd4b383340690a0175e1e72b33c02993bdb3a78a878d5a1446320",
+        "bytes": 210468,
+        "scheduled": false,
+        "encode": {
+          "cpu": 10.580752,
+          "wall": 23.597076,
+          "peak_kib": 22200
+        },
+        "decode": {
+          "cpu": 4.169771,
+          "wall": 4.636165,
+          "peak_kib": 22456
+        },
+        "compare_cpu": 0.011549,
+        "exact": true,
+        "offers": {
+          "packet": 257600,
+          "online": 261708,
+          "expert": 260188,
+          "joint": 260104,
+          "images": 210380,
+          "literal": 292350
+        },
+        "restored_sha256": "00426a687dd531429a929a13412c8a452d47698f688c89b8b4d15c988eefb0be",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              292349,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              292349,
+              210349
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            227838,
+            4256,
+            223551
+          ],
+          [
+            26,
+            218227,
+            4256,
+            213940
+          ],
+          [
+            27,
+            210380,
+            4256,
+            206093
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 4.87157
+      },
+      "trial": {
+        "archive": "33d68189d18fd4b383340690a0175e1e72b33c02993bdb3a78a878d5a1446320",
+        "bytes": 210468,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 15.0149,
+          "wall": 54.037193,
+          "peak_kib": 21824
+        },
+        "decode": {
+          "cpu": 6.747489,
+          "wall": 12.113974,
+          "peak_kib": 21824,
+          "sha256": "00426a687dd531429a929a13412c8a452d47698f688c89b8b4d15c988eefb0be"
+        },
+        "compare_cpu": 0.002314,
+        "exact": true,
+        "offers": {
+          "packet": 257600,
+          "online": 261708,
+          "expert": 260188,
+          "joint": 260104,
+          "images": 210380,
+          "literal": 292350
+        },
+        "restored_sha256": "00426a687dd531429a929a13412c8a452d47698f688c89b8b4d15c988eefb0be",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              292349,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              292349,
+              210349
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            227838,
+            4256,
+            223551
+          ],
+          [
+            26,
+            218227,
+            4256,
+            213940
+          ],
+          [
+            27,
+            210380,
+            4256,
+            206093
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 7.92058
+      }
+    },
+    {
+      "source": "nut.bmp",
+      "n": 133974,
+      "sha256": "24c58949c0d9a087f6475a125eb08dcbb3395b67e8e45ad1025b294873ecffd3",
+      "ordinary": {
+        "packet": {
+          "cpu": 22.133631,
+          "wall": 47.80509,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 83134
+          }
+        },
+        "online": {
+          "cpu": 10.370263,
+          "wall": 18.915578,
+          "process_peak_kib": 158848,
+          "sizes": {
+            "online": 69382,
+            "expert": 68411
+          }
+        },
+        "joint": {
+          "cpu": 32.812391,
+          "wall": 76.765189,
+          "process_peak_kib": 166984,
+          "sizes": {
+            "joint": 68240
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "b594306cc1aa41209dcd725df4c88477d8bd5c71e01298e1b28cca139b6db1d2",
+        "online": "efe61c9c64025df3e9b602c5b30e82ceda46d96452e64b8ab627f3240cb7ad34",
+        "expert": "7c060265eb39386596640e79f6a1e54a2a88881a3de8ef3ebb08c8874d8fc664",
+        "joint": "262387c776d59462332da5fcaf042dd5ef9204b937dc32aa3653005024ba68c3"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            133974,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            133974,
+            68209
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "51c72b3181980e29a58b0151cb84f86f635d8930c717d3b6db6cad54321bf678",
+        "bytes": 68328,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 5.588362,
+          "wall": 13.799124,
+          "peak_kib": 21976
+        },
+        "decode": {
+          "cpu": 26.934128,
+          "wall": 68.38006,
+          "peak_kib": 158736,
+          "sha256": "24c58949c0d9a087f6475a125eb08dcbb3395b67e8e45ad1025b294873ecffd3"
+        },
+        "compare_cpu": 0.020442,
+        "exact": true,
+        "offers": {
+          "packet": 83134,
+          "online": 69382,
+          "expert": 68411,
+          "joint": 68240,
+          "images": 74636,
+          "literal": 133975
+        },
+        "restored_sha256": "24c58949c0d9a087f6475a125eb08dcbb3395b67e8e45ad1025b294873ecffd3",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              133974,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              17,
+              133974,
+              68209
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            90941,
+            39,
+            90871
+          ],
+          [
+            19,
+            82812,
+            39,
+            82742
+          ],
+          [
+            20,
+            75560,
+            39,
+            75490
+          ],
+          [
+            21,
+            83845,
+            39,
+            83775
+          ],
+          [
+            22,
+            78854,
+            39,
+            78784
+          ],
+          [
+            23,
+            74636,
+            39,
+            74566
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 2.80668
+      },
+      "trial": {
+        "archive": "e02f582e9b7e878ad4a62040d13beb7c9638ba0007f51742dbf94ae902ab1347",
+        "bytes": 64150,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 8.314366,
+          "wall": 21.083835,
+          "peak_kib": 21964
+        },
+        "decode": {
+          "cpu": 2.135697,
+          "wall": 5.61554,
+          "peak_kib": 21964,
+          "sha256": "24c58949c0d9a087f6475a125eb08dcbb3395b67e8e45ad1025b294873ecffd3"
+        },
+        "compare_cpu": 0.009708,
+        "exact": true,
+        "offers": {
+          "packet": 83134,
+          "online": 69382,
+          "expert": 68411,
+          "joint": 68240,
+          "images": 64062,
+          "literal": 133975
+        },
+        "restored_sha256": "24c58949c0d9a087f6475a125eb08dcbb3395b67e8e45ad1025b294873ecffd3",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              133974,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              29,
+              133974,
+              64031
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            90941,
+            39,
+            90871
+          ],
+          [
+            19,
+            82812,
+            39,
+            82742
+          ],
+          [
+            20,
+            75560,
+            39,
+            75490
+          ],
+          [
+            21,
+            83845,
+            39,
+            83775
+          ],
+          [
+            22,
+            78854,
+            39,
+            78784
+          ],
+          [
+            23,
+            74636,
+            39,
+            74566
+          ],
+          [
+            29,
+            64062,
+            39,
+            63992
+          ],
+          [
+            30,
+            66782,
+            39,
+            66712
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 4.2095
+      }
+    },
+    {
+      "source": "padded.bmp",
+      "n": 56142,
+      "sha256": "0cfc298ba8d4a1f627f354f0f193f5ba5f975d6ec0ad3a14524857137a09d8b3",
+      "ordinary": {
+        "packet": {
+          "cpu": 18.215361,
+          "wall": 36.839869,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 689
+          }
+        },
+        "online": {
+          "cpu": 2.586616,
+          "wall": 5.767962,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 268,
+            "expert": 260
+          }
+        },
+        "joint": {
+          "cpu": 22.640258,
+          "wall": 55.346185,
+          "process_peak_kib": 163716,
+          "sizes": {
+            "joint": 272
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "9d248dd5364f3877cd0297bfd9a5ef0c1efc81844a2c9311b386d1d3f952f28c",
+        "online": "a79f9cee9ace853345828aa9c9782fbf84fb3bc4c1c00ca6388fca018e308eb5",
+        "expert": "15ad2afc6396817e91d49c869e84f47a79939b7ed8494bdc8adc1ea93d20b002",
+        "joint": "156c188a226c97cf476d82e6e7aa143e8c405614726a7727f19ec1a7149a7216"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            56142,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            2,
+            56142,
+            241
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "c212f9aa1574ed325772a9228194b60275d527a62972d704442bdb3cf1dce176",
+        "bytes": 348,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.888395,
+          "wall": 2.024295,
+          "peak_kib": 21884
+        },
+        "decode": {
+          "cpu": 4.478716,
+          "wall": 10.684485,
+          "peak_kib": 158592,
+          "sha256": "0cfc298ba8d4a1f627f354f0f193f5ba5f975d6ec0ad3a14524857137a09d8b3"
+        },
+        "compare_cpu": 0.002156,
+        "exact": true,
+        "offers": {
+          "packet": 689,
+          "online": 268,
+          "expert": 260,
+          "joint": 272,
+          "images": 468,
+          "literal": 56143
+        },
+        "restored_sha256": "0cfc298ba8d4a1f627f354f0f193f5ba5f975d6ec0ad3a14524857137a09d8b3",
+        "layout": {
+          "tag": "OCX1",
+          "member": 260
+        },
+        "whole": [
+          [
+            18,
+            933,
+            43,
+            859
+          ],
+          [
+            19,
+            774,
+            43,
+            700
+          ],
+          [
+            20,
+            512,
+            43,
+            438
+          ],
+          [
+            21,
+            830,
+            43,
+            756
+          ],
+          [
+            22,
+            709,
+            43,
+            635
+          ],
+          [
+            23,
+            468,
+            43,
+            394
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.385521
+      },
+      "trial": {
+        "archive": "c212f9aa1574ed325772a9228194b60275d527a62972d704442bdb3cf1dce176",
+        "bytes": 348,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.870946,
+          "wall": 2.495432,
+          "peak_kib": 21888
+        },
+        "decode": {
+          "cpu": 4.347884,
+          "wall": 9.53431,
+          "peak_kib": 158592,
+          "sha256": "0cfc298ba8d4a1f627f354f0f193f5ba5f975d6ec0ad3a14524857137a09d8b3"
+        },
+        "compare_cpu": 0.00092,
+        "exact": true,
+        "offers": {
+          "packet": 689,
+          "online": 268,
+          "expert": 260,
+          "joint": 272,
+          "images": 269,
+          "literal": 56143
+        },
+        "restored_sha256": "0cfc298ba8d4a1f627f354f0f193f5ba5f975d6ec0ad3a14524857137a09d8b3",
+        "layout": {
+          "tag": "OCX1",
+          "member": 260
+        },
+        "whole": [
+          [
+            18,
+            933,
+            43,
+            859
+          ],
+          [
+            19,
+            774,
+            43,
+            700
+          ],
+          [
+            20,
+            512,
+            43,
+            438
+          ],
+          [
+            21,
+            830,
+            43,
+            756
+          ],
+          [
+            22,
+            709,
+            43,
+            635
+          ],
+          [
+            23,
+            468,
+            43,
+            394
+          ],
+          [
+            29,
+            269,
+            43,
+            195
+          ],
+          [
+            30,
+            283,
+            43,
+            209
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.412977
+      }
+    },
+    {
+      "source": "palette.bmp",
+      "n": 48694,
+      "sha256": "685a422ae2850f3351cf8895b62cb8cb237fd8ab3d56f2d5450188570ab1fc20",
+      "ordinary": {
+        "packet": {
+          "cpu": 14.858419,
+          "wall": 35.125205,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 10298
+          }
+        },
+        "online": {
+          "cpu": 5.089419,
+          "wall": 11.210764,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 7946,
+            "expert": 7155
+          }
+        },
+        "joint": {
+          "cpu": 24.227659,
+          "wall": 57.636477,
+          "process_peak_kib": 163560,
+          "sizes": {
+            "joint": 7136
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "a3769574b116f3e552b6403095b65c12db2e18c912c86c894b063ceb4e115cd1",
+        "online": "060ddf7e8d332854d3474158770b61f5de36edb52d7039527e12cafa9cb2d24f",
+        "expert": "936cc5a85d09e59ee36c885128efd18dce5f77b627a286159798c6016aebc03b",
+        "joint": "bcba9596a653e915f4088637da9820dd58ead4a8fee45a384da36465a2db646d"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            48694,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            48694,
+            7105
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "9ea419eb48d3922982a963c3c6c64d4558edd6165a2d94804c4cd49e231f0c12",
+        "bytes": 7224,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.404482,
+          "wall": 1.179274,
+          "peak_kib": 21880
+        },
+        "decode": {
+          "cpu": 4.058112,
+          "wall": 10.603062,
+          "peak_kib": 158608,
+          "sha256": "685a422ae2850f3351cf8895b62cb8cb237fd8ab3d56f2d5450188570ab1fc20"
+        },
+        "compare_cpu": 0.000391,
+        "exact": true,
+        "offers": {
+          "packet": 10298,
+          "online": 7946,
+          "expert": 7155,
+          "joint": 7136,
+          "images": 10487,
+          "literal": 48695
+        },
+        "restored_sha256": "685a422ae2850f3351cf8895b62cb8cb237fd8ab3d56f2d5450188570ab1fc20",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              48694,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              17,
+              48694,
+              7105
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            11570,
+            511,
+            11028
+          ],
+          [
+            19,
+            11042,
+            511,
+            10500
+          ],
+          [
+            20,
+            10487,
+            511,
+            9945
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.192658
+      },
+      "trial": {
+        "archive": "33599436dcf6b6fcf37c35ba77560f6868cea4106bb6aea0d30f22cc612dcc1d",
+        "bytes": 7147,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.918177,
+          "wall": 2.64424,
+          "peak_kib": 21888
+        },
+        "decode": {
+          "cpu": 1.454365,
+          "wall": 3.699791,
+          "peak_kib": 21972,
+          "sha256": "685a422ae2850f3351cf8895b62cb8cb237fd8ab3d56f2d5450188570ab1fc20"
+        },
+        "compare_cpu": 0.000771,
+        "exact": true,
+        "offers": {
+          "packet": 10298,
+          "online": 7946,
+          "expert": 7155,
+          "joint": 7136,
+          "images": 7059,
+          "literal": 48695
+        },
+        "restored_sha256": "685a422ae2850f3351cf8895b62cb8cb237fd8ab3d56f2d5450188570ab1fc20",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              48694,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              29,
+              48694,
+              7028
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            11570,
+            511,
+            11028
+          ],
+          [
+            19,
+            11042,
+            511,
+            10500
+          ],
+          [
+            20,
+            10487,
+            511,
+            9945
+          ],
+          [
+            29,
+            7059,
+            511,
+            6517
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.413628
+      }
+    },
+    {
+      "source": "salome_interface04.jpg",
+      "n": 153149,
+      "sha256": "13170f31a52ee2f5db398109e791cfee2cf9aebfe924e293dd13532a2ac5b3cf",
+      "ordinary": {
+        "packet": {
+          "cpu": 24.645019,
+          "wall": 45.189561,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 122779
+          }
+        },
+        "online": {
+          "cpu": 17.611733,
+          "wall": 40.253712,
+          "process_peak_kib": 158976,
+          "sizes": {
+            "online": 118835,
+            "expert": 118278
+          }
+        },
+        "joint": {
+          "cpu": 39.593086,
+          "wall": 71.737913,
+          "process_peak_kib": 167888,
+          "sizes": {
+            "joint": 118168
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "6a2df4b0b4db7eea8b8cdddaf05ce9cad1a463f95d07d090bb8d2015b6dc8b4b",
+        "online": "7d64c25ca77b24afd8a7f314de1e318909bd2d7492e6fa2e8dd0b96f77cc10aa",
+        "expert": "06ee7dfdceeb4a3aa940b7c9fcae185521dcb9e633c7fa5b8a165c68cc560fdc",
+        "joint": "e7b528fee6ef54c7d3b90485166124b479ca4fe6b46043e01a5dabce6e2ee688"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            153149,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            153149,
+            118137
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "cb8a4ea18fe4e0dcb8922fc54774a27a4c0f3378ac93610a031505a45b3f9531",
+        "bytes": 108658,
+        "scheduled": false,
+        "encode": {
+          "cpu": 4.890325,
+          "wall": 10.920594,
+          "peak_kib": 22056
+        },
+        "decode": {
+          "cpu": 2.137448,
+          "wall": 5.009143,
+          "peak_kib": 22184
+        },
+        "compare_cpu": 0.002496,
+        "exact": true,
+        "offers": {
+          "packet": 122779,
+          "online": 118835,
+          "expert": 118278,
+          "joint": 118168,
+          "images": 108570,
+          "literal": 153150
+        },
+        "restored_sha256": "13170f31a52ee2f5db398109e791cfee2cf9aebfe924e293dd13532a2ac5b3cf",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              153149,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              153149,
+              108539
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            120703,
+            7427,
+            113245
+          ],
+          [
+            26,
+            115974,
+            7427,
+            108516
+          ],
+          [
+            27,
+            108570,
+            7427,
+            101112
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 2.4681
+      },
+      "trial": {
+        "archive": "cb8a4ea18fe4e0dcb8922fc54774a27a4c0f3378ac93610a031505a45b3f9531",
+        "bytes": 108658,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 3.806372,
+          "wall": 8.542072,
+          "peak_kib": 21976
+        },
+        "decode": {
+          "cpu": 1.858263,
+          "wall": 4.579458,
+          "peak_kib": 21976,
+          "sha256": "13170f31a52ee2f5db398109e791cfee2cf9aebfe924e293dd13532a2ac5b3cf"
+        },
+        "compare_cpu": 0.009957,
+        "exact": true,
+        "offers": {
+          "packet": 122779,
+          "online": 118835,
+          "expert": 118278,
+          "joint": 118168,
+          "images": 108570,
+          "literal": 153150
+        },
+        "restored_sha256": "13170f31a52ee2f5db398109e791cfee2cf9aebfe924e293dd13532a2ac5b3cf",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              153149,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              153149,
+              108539
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            120703,
+            7427,
+            113245
+          ],
+          [
+            26,
+            115974,
+            7427,
+            108516
+          ],
+          [
+            27,
+            108570,
+            7427,
+            101112
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 1.87119
+      }
+    },
+    {
+      "source": "slide.bmp",
+      "n": 50622,
+      "sha256": "0cd44df994e924ce85187b4050779b917de5be36fd8ab632bb2ba49a31dec215",
+      "ordinary": {
+        "packet": {
+          "cpu": 10.209596,
+          "wall": 19.509243,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 7114
+          }
+        },
+        "online": {
+          "cpu": 2.894799,
+          "wall": 6.558006,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 3549,
+            "expert": 3482
+          }
+        },
+        "joint": {
+          "cpu": 13.488562,
+          "wall": 37.638116,
+          "process_peak_kib": 163532,
+          "sizes": {
+            "joint": 3469
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "6db865f9e302db4bab5d4264aea3ed8c09e5ac988dc5c9bf59c43c53d7928520",
+        "online": "d2fbcecbc240129ccffa81c4c32eeafa199351763a30f23ccfe286b0eed6ad1d",
+        "expert": "bf65c2b1fe0df2de09f7570d3402f476fab9c38a1670117efc7e5427434e0b5e",
+        "joint": "74b9185305f0b3b2b997ba1d8482a330cb0eb1dc0550f217ee7556deacafe737"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            50622,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            15,
+            50622,
+            3438
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "ebee048b1c91b0033b9f24f1908688d78671f4d755d357ea286795dd41e8639a",
+        "bytes": 3557,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.01828,
+          "wall": 1.996105,
+          "peak_kib": 21968
+        },
+        "decode": {
+          "cpu": 7.97522,
+          "wall": 17.481352,
+          "peak_kib": 158736,
+          "sha256": "0cd44df994e924ce85187b4050779b917de5be36fd8ab632bb2ba49a31dec215"
+        },
+        "compare_cpu": 0.000544,
+        "exact": true,
+        "offers": {
+          "packet": 7114,
+          "online": 3549,
+          "expert": 3482,
+          "joint": 3469,
+          "images": 4128,
+          "literal": 50623
+        },
+        "restored_sha256": "0cd44df994e924ce85187b4050779b917de5be36fd8ab632bb2ba49a31dec215",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              50622,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              15,
+              50622,
+              3438
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            5659,
+            43,
+            5585
+          ],
+          [
+            19,
+            5104,
+            43,
+            5030
+          ],
+          [
+            20,
+            4128,
+            43,
+            4054
+          ],
+          [
+            21,
+            7687,
+            43,
+            7613
+          ],
+          [
+            22,
+            6345,
+            43,
+            6271
+          ],
+          [
+            23,
+            4833,
+            43,
+            4759
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.521733
+      },
+      "trial": {
+        "archive": "ff6e762a32aa2e3d1bd8029a289db8ed05f670536d71a919b75872e37cd2c653",
+        "bytes": 3358,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.390665,
+          "wall": 4.729456,
+          "peak_kib": 21880
+        },
+        "decode": {
+          "cpu": 0.909344,
+          "wall": 2.223632,
+          "peak_kib": 21960,
+          "sha256": "0cd44df994e924ce85187b4050779b917de5be36fd8ab632bb2ba49a31dec215"
+        },
+        "compare_cpu": 0.008597,
+        "exact": true,
+        "offers": {
+          "packet": 7114,
+          "online": 3549,
+          "expert": 3482,
+          "joint": 3469,
+          "images": 3270,
+          "literal": 50623
+        },
+        "restored_sha256": "0cd44df994e924ce85187b4050779b917de5be36fd8ab632bb2ba49a31dec215",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              50622,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              30,
+              50622,
+              3239
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            5659,
+            43,
+            5585
+          ],
+          [
+            19,
+            5104,
+            43,
+            5030
+          ],
+          [
+            20,
+            4128,
+            43,
+            4054
+          ],
+          [
+            21,
+            7687,
+            43,
+            7613
+          ],
+          [
+            22,
+            6345,
+            43,
+            6271
+          ],
+          [
+            23,
+            4833,
+            43,
+            4759
+          ],
+          [
+            29,
+            3377,
+            43,
+            3303
+          ],
+          [
+            30,
+            3270,
+            43,
+            3196
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.619693
+      }
+    },
+    {
+      "source": "texture.bmp",
+      "n": 248886,
+      "sha256": "da5ea6591b912c0c5c09a7501a95356cd432cb663c4adc16babe3533156cb9dd",
+      "ordinary": {
+        "packet": {
+          "cpu": 34.292075,
+          "wall": 70.806552,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 145854
+          }
+        },
+        "online": {
+          "cpu": 25.736633,
+          "wall": 29.927557,
+          "process_peak_kib": 158976,
+          "sizes": {
+            "online": 120718,
+            "expert": 103615
+          }
+        },
+        "joint": {
+          "cpu": 96.264006,
+          "wall": 190.297166,
+          "process_peak_kib": 171328,
+          "sizes": {
+            "joint": 101655
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "1208b15b6cece2fc79738551045ed1fa49504ad9bc1be8f34f6db3bf48c2f452",
+        "online": "0e13a9c98c15f30e3e72c6267e530487f0d99f347a09d4217d09bfe9d8c1c970",
+        "expert": "e5236e1abcbabe4eed24a1e5a2798e7dbc7c344fdd5f7de4eb426c21ff1f0482",
+        "joint": "4fd4991b445d80cc662589622d4fd1590bfeb6377911d32619ee57b26285ca5e"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            248886,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            248886,
+            101624
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "d63bce3558e40cef6009570206a3f8597c25852d207c4d73774e99a64b30b275",
+        "bytes": 79976,
+        "scheduled": false,
+        "encode": {
+          "cpu": 5.833838,
+          "wall": 13.372309,
+          "peak_kib": 22196
+        },
+        "decode": {
+          "cpu": 1.579166,
+          "wall": 3.85214,
+          "peak_kib": 22324
+        },
+        "compare_cpu": 0.002641,
+        "exact": true,
+        "offers": {
+          "packet": 145854,
+          "online": 120718,
+          "expert": 103615,
+          "joint": 101655,
+          "images": 79888,
+          "literal": 248887
+        },
+        "restored_sha256": "da5ea6591b912c0c5c09a7501a95356cd432cb663c4adc16babe3533156cb9dd",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              248886,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              23,
+              248886,
+              79857
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            188392,
+            37,
+            188324
+          ],
+          [
+            19,
+            155907,
+            37,
+            155839
+          ],
+          [
+            20,
+            127358,
+            37,
+            127290
+          ],
+          [
+            21,
+            83436,
+            37,
+            83368
+          ],
+          [
+            22,
+            82149,
+            37,
+            82081
+          ],
+          [
+            23,
+            79888,
+            37,
+            79820
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 2.92451
+      },
+      "trial": {
+        "archive": "d63bce3558e40cef6009570206a3f8597c25852d207c4d73774e99a64b30b275",
+        "bytes": 79976,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 8.153651,
+          "wall": 33.513887,
+          "peak_kib": 22104
+        },
+        "decode": {
+          "cpu": 2.185634,
+          "wall": 6.798148,
+          "peak_kib": 22104,
+          "sha256": "da5ea6591b912c0c5c09a7501a95356cd432cb663c4adc16babe3533156cb9dd"
+        },
+        "compare_cpu": 0.008741,
+        "exact": true,
+        "offers": {
+          "packet": 145854,
+          "online": 120718,
+          "expert": 103615,
+          "joint": 101655,
+          "images": 79888,
+          "literal": 248887
+        },
+        "restored_sha256": "da5ea6591b912c0c5c09a7501a95356cd432cb663c4adc16babe3533156cb9dd",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              248886,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              23,
+              248886,
+              79857
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            188392,
+            37,
+            188324
+          ],
+          [
+            19,
+            155907,
+            37,
+            155839
+          ],
+          [
+            20,
+            127358,
+            37,
+            127290
+          ],
+          [
+            21,
+            83436,
+            37,
+            83368
+          ],
+          [
+            22,
+            82149,
+            37,
+            82081
+          ],
+          [
+            23,
+            79888,
+            37,
+            79820
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 4.41247
+      }
+    },
+    {
+      "source": "texture.jpg",
+      "n": 22622,
+      "sha256": "5b03781a76ea06124df840a4cb4737b57a2bf459e50d6eb434f3ac829e37b183",
+      "ordinary": {
+        "packet": {
+          "cpu": 10.465932,
+          "wall": 34.151117,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 22140
+          }
+        },
+        "online": {
+          "cpu": 2.064471,
+          "wall": 6.9973,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 22184,
+            "expert": 22158
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "cee4805e1ec39410e2b6ecee5fe885a6a25d9f714801cc7f9cccb6d468b09728",
+        "online": "d9373314106e897a12b1fa4683b59e8fca607af7d744ff40a44deb95f55a72fd",
+        "expert": "81cefcddd4c84c059106b879a25b49c1c4ee362706ce4ac0a2ff200cacddfb46"
+      },
+      "base": {
+        "archive": "7321c18a6f5bf2f74e34030f5bb963dbdcdb87958c1de6babdd40972a10647d0",
+        "bytes": 18823,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.70115,
+          "wall": 1.635347,
+          "peak_kib": 21892
+        },
+        "decode": {
+          "cpu": 1.322741,
+          "wall": 3.377522,
+          "peak_kib": 21892,
+          "sha256": "5b03781a76ea06124df840a4cb4737b57a2bf459e50d6eb434f3ac829e37b183"
+        },
+        "compare_cpu": 0.000275,
+        "exact": true,
+        "offers": {
+          "packet": 22140,
+          "online": 22184,
+          "expert": 22158,
+          "images": 18735,
+          "literal": 22623
+        },
+        "restored_sha256": "5b03781a76ea06124df840a4cb4737b57a2bf459e50d6eb434f3ac829e37b183",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              22622,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              22622,
+              18704
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            19215,
+            446,
+            18738
+          ],
+          [
+            26,
+            18957,
+            446,
+            18480
+          ],
+          [
+            27,
+            18735,
+            446,
+            18258
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.28176
+      },
+      "trial": {
+        "archive": "7321c18a6f5bf2f74e34030f5bb963dbdcdb87958c1de6babdd40972a10647d0",
+        "bytes": 18823,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.430671,
+          "wall": 0.502314,
+          "peak_kib": 21892
+        },
+        "decode": {
+          "cpu": 0.555057,
+          "wall": 0.699956,
+          "peak_kib": 21892,
+          "sha256": "5b03781a76ea06124df840a4cb4737b57a2bf459e50d6eb434f3ac829e37b183"
+        },
+        "compare_cpu": 0.000421,
+        "exact": true,
+        "offers": {
+          "packet": 22140,
+          "online": 22184,
+          "expert": 22158,
+          "images": 18735,
+          "literal": 22623
+        },
+        "restored_sha256": "5b03781a76ea06124df840a4cb4737b57a2bf459e50d6eb434f3ac829e37b183",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              22622,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              22622,
+              18704
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            19215,
+            446,
+            18738
+          ],
+          [
+            26,
+            18957,
+            446,
+            18480
+          ],
+          [
+            27,
+            18735,
+            446,
+            18258
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.183284
+      }
+    },
+    {
+      "source": "texture1.bmp",
+      "n": 49206,
+      "sha256": "09b82153ec19b14aa42a714401fb97612c4768fed3eeb6eff404410960589f6d",
+      "ordinary": {
+        "packet": {
+          "cpu": 12.131966,
+          "wall": 25.526214,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 36598
+          }
+        },
+        "online": {
+          "cpu": 6.389358,
+          "wall": 19.997236,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 28957,
+            "expert": 26765
+          }
+        },
+        "joint": {
+          "cpu": 35.112361,
+          "wall": 79.640295,
+          "process_peak_kib": 163392,
+          "sizes": {
+            "joint": 26579
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "399a387f942ecb10557a982a7d9d172628e16e5018816de1f5b0f97d0f8d7240",
+        "online": "0b523bd75b17c228d013342d076b1fb3dd34c348529246d5a3490e010a509e6e",
+        "expert": "12c41d4a4cdb42520cf230559836f1dab28279f161ed941ac782a5f6ba5b31f0",
+        "joint": "5bf7cb6190f2c48bcfabeca7b49d969ebe37d522fc9b20f93d641186b18a9f6b"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            49206,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            17,
+            49206,
+            26548
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "4594731173b5806ff77e7e8b2b68a57d948349420417fc97afdc369101966b5e",
+        "bytes": 22882,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.631845,
+          "wall": 3.507455,
+          "peak_kib": 21884
+        },
+        "decode": {
+          "cpu": 0.82488,
+          "wall": 1.793611,
+          "peak_kib": 21884,
+          "sha256": "09b82153ec19b14aa42a714401fb97612c4768fed3eeb6eff404410960589f6d"
+        },
+        "compare_cpu": 0.000314,
+        "exact": true,
+        "offers": {
+          "packet": 36598,
+          "online": 28957,
+          "expert": 26765,
+          "joint": 26579,
+          "images": 22794,
+          "literal": 49207
+        },
+        "restored_sha256": "09b82153ec19b14aa42a714401fb97612c4768fed3eeb6eff404410960589f6d",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              49206,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              23,
+              49206,
+              22763
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            30348,
+            34,
+            30283
+          ],
+          [
+            19,
+            28327,
+            34,
+            28262
+          ],
+          [
+            20,
+            26183,
+            34,
+            26118
+          ],
+          [
+            21,
+            23365,
+            34,
+            23300
+          ],
+          [
+            22,
+            22994,
+            34,
+            22929
+          ],
+          [
+            23,
+            22794,
+            34,
+            22729
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.919972
+      },
+      "trial": {
+        "archive": "4594731173b5806ff77e7e8b2b68a57d948349420417fc97afdc369101966b5e",
+        "bytes": 22882,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.179317,
+          "wall": 2.717005,
+          "peak_kib": 21888
+        },
+        "decode": {
+          "cpu": 0.984501,
+          "wall": 2.975506,
+          "peak_kib": 21968,
+          "sha256": "09b82153ec19b14aa42a714401fb97612c4768fed3eeb6eff404410960589f6d"
+        },
+        "compare_cpu": 0.011819,
+        "exact": true,
+        "offers": {
+          "packet": 36598,
+          "online": 28957,
+          "expert": 26765,
+          "joint": 26579,
+          "images": 22794,
+          "literal": 49207
+        },
+        "restored_sha256": "09b82153ec19b14aa42a714401fb97612c4768fed3eeb6eff404410960589f6d",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              49206,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              23,
+              49206,
+              22763
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            30348,
+            34,
+            30283
+          ],
+          [
+            19,
+            28327,
+            34,
+            28262
+          ],
+          [
+            20,
+            26183,
+            34,
+            26118
+          ],
+          [
+            21,
+            23365,
+            34,
+            23300
+          ],
+          [
+            22,
+            22994,
+            34,
+            22929
+          ],
+          [
+            23,
+            22794,
+            34,
+            22729
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.619147
+      }
+    },
+    {
+      "source": "texture1.jpg",
+      "n": 4256,
+      "sha256": "6a5d4870cf23f109d3f946e1f136e06570914e631d258efabd4c3c3de87adc97",
+      "ordinary": {
+        "packet": {
+          "cpu": 7.742059,
+          "wall": 23.353538,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 4238
+          }
+        },
+        "online": {
+          "cpu": 1.842148,
+          "wall": 9.102488,
+          "process_peak_kib": 158464,
+          "sizes": {
+            "online": 4020,
+            "expert": 4014
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "7378a8f30359ad8f1da9c5aacad473910707fdd56805d66028a87aa84d448240",
+        "online": "d4e29fdbfd3d74447e7bd3bd0f87a6c65b30fa2a708827ecac6db44e900d4832",
+        "expert": "493feb6de2e63f7e41b751a224a21590d01ce32382dbe3f94f3a7984b4dea561"
+      },
+      "base": {
+        "archive": "40a72a74a2fb229544f4da9f6ec9898974cdd721fdc6046a8338764664258d46",
+        "bytes": 3824,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.33118,
+          "wall": 0.934191,
+          "peak_kib": 21860
+        },
+        "decode": {
+          "cpu": 0.909593,
+          "wall": 2.195266,
+          "peak_kib": 21860,
+          "sha256": "6a5d4870cf23f109d3f946e1f136e06570914e631d258efabd4c3c3de87adc97"
+        },
+        "compare_cpu": 0.000237,
+        "exact": true,
+        "offers": {
+          "packet": 4238,
+          "online": 4020,
+          "expert": 4014,
+          "images": 3736,
+          "literal": 4257
+        },
+        "restored_sha256": "6a5d4870cf23f109d3f946e1f136e06570914e631d258efabd4c3c3de87adc97",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              4256,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              4256,
+              3705
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            3774,
+            446,
+            3297
+          ],
+          [
+            26,
+            3761,
+            446,
+            3284
+          ],
+          [
+            27,
+            3736,
+            446,
+            3259
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.153198
+      },
+      "trial": {
+        "archive": "40a72a74a2fb229544f4da9f6ec9898974cdd721fdc6046a8338764664258d46",
+        "bytes": 3824,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.182662,
+          "wall": 0.207519,
+          "peak_kib": 21892
+        },
+        "decode": {
+          "cpu": 0.747144,
+          "wall": 1.409523,
+          "peak_kib": 21892,
+          "sha256": "6a5d4870cf23f109d3f946e1f136e06570914e631d258efabd4c3c3de87adc97"
+        },
+        "compare_cpu": 0.000256,
+        "exact": true,
+        "offers": {
+          "packet": 4238,
+          "online": 4020,
+          "expert": 4014,
+          "images": 3736,
+          "literal": 4257
+        },
+        "restored_sha256": "6a5d4870cf23f109d3f946e1f136e06570914e631d258efabd4c3c3de87adc97",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              4256,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              4256,
+              3705
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            3774,
+            446,
+            3297
+          ],
+          [
+            26,
+            3761,
+            446,
+            3284
+          ],
+          [
+            27,
+            3736,
+            446,
+            3259
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.081102
+      }
+    },
+    {
+      "source": "texture2.jpg",
+      "n": 4983,
+      "sha256": "9954ce47af1bdd2101452a30288f360ffb134a1c256765495abbced669b70fe3",
+      "ordinary": {
+        "packet": {
+          "cpu": 11.347831,
+          "wall": 37.919762,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 4867
+          }
+        },
+        "online": {
+          "cpu": 2.882599,
+          "wall": 13.28914,
+          "process_peak_kib": 158464,
+          "sizes": {
+            "online": 4652,
+            "expert": 4647
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "02a96275fdee118dce4a7991cc28700ec1717b7d3f48d4de0a742bee09e80936",
+        "online": "85e22eb81b460bece29343328af55cad74127f8dd85cc5e1587996cfd3eb73b0",
+        "expert": "728f518339802d69c7e780be9f328a4b69025a59be8efa75339fade107bee314"
+      },
+      "base": {
+        "archive": "c38fc4cc775e7a5324e4915ee6173dce00a28d36f7e53a7cf3186325940ea7fb",
+        "bytes": 4183,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.387624,
+          "wall": 0.915676,
+          "peak_kib": 21880
+        },
+        "decode": {
+          "cpu": 0.976172,
+          "wall": 3.17512,
+          "peak_kib": 21880,
+          "sha256": "9954ce47af1bdd2101452a30288f360ffb134a1c256765495abbced669b70fe3"
+        },
+        "compare_cpu": 0.00026,
+        "exact": true,
+        "offers": {
+          "packet": 4867,
+          "online": 4652,
+          "expert": 4647,
+          "images": 4095,
+          "literal": 4984
+        },
+        "restored_sha256": "9954ce47af1bdd2101452a30288f360ffb134a1c256765495abbced669b70fe3",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              4983,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              4983,
+              4064
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            4173,
+            490,
+            3652
+          ],
+          [
+            26,
+            4163,
+            490,
+            3642
+          ],
+          [
+            27,
+            4095,
+            490,
+            3574
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.185234
+      },
+      "trial": {
+        "archive": "c38fc4cc775e7a5324e4915ee6173dce00a28d36f7e53a7cf3186325940ea7fb",
+        "bytes": 4183,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.273165,
+          "wall": 0.297675,
+          "peak_kib": 21892
+        },
+        "decode": {
+          "cpu": 1.318625,
+          "wall": 1.435365,
+          "peak_kib": 21892,
+          "sha256": "9954ce47af1bdd2101452a30288f360ffb134a1c256765495abbced669b70fe3"
+        },
+        "compare_cpu": 0.000295,
+        "exact": true,
+        "offers": {
+          "packet": 4867,
+          "online": 4652,
+          "expert": 4647,
+          "images": 4095,
+          "literal": 4984
+        },
+        "restored_sha256": "9954ce47af1bdd2101452a30288f360ffb134a1c256765495abbced669b70fe3",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              4983,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              4983,
+              4064
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            4173,
+            490,
+            3652
+          ],
+          [
+            26,
+            4163,
+            490,
+            3642
+          ],
+          [
+            27,
+            4095,
+            490,
+            3574
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.097768
+      }
+    },
+    {
+      "source": "texture3.bmp",
+      "n": 49206,
+      "sha256": "824797e702fee64db9f6877c095053e02a1b31a471b51452ddbe09b348ede180",
+      "ordinary": {
+        "packet": {
+          "cpu": 9.968285,
+          "wall": 22.958739,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 30615
+          }
+        },
+        "online": {
+          "cpu": 5.574623,
+          "wall": 16.228379,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 23756,
+            "expert": 19766
+          }
+        },
+        "joint": {
+          "cpu": 34.952393,
+          "wall": 76.853555,
+          "process_peak_kib": 167036,
+          "sizes": {
+            "joint": 19427
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "a18f3981c2717e8779748f1ae8890ba57de76898b13367878fd70a0f19840e6a",
+        "online": "6cbb36ba44176dc19bafa3097d145ecc5c5e74c64e734ee2f99460f0a0391e82",
+        "expert": "ec3194f72a63cfe11301805ec992a9c85632eb270ee2dc7423424f4d73032182",
+        "joint": "4b9f4a6fccb2f420d3dfba64ce1bf96c5e64a69517915c50de3b10fce4b6682d"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            49206,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            15,
+            49206,
+            19396
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "f9a9461662b52d13639d58683f2391ca300fc4e740c3ba81fcf6b31162be58b8",
+        "bytes": 12999,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.146384,
+          "wall": 2.756759,
+          "peak_kib": 21892
+        },
+        "decode": {
+          "cpu": 0.838773,
+          "wall": 2.05261,
+          "peak_kib": 21892,
+          "sha256": "824797e702fee64db9f6877c095053e02a1b31a471b51452ddbe09b348ede180"
+        },
+        "compare_cpu": 0.000327,
+        "exact": true,
+        "offers": {
+          "packet": 30615,
+          "online": 23756,
+          "expert": 19766,
+          "joint": 19427,
+          "images": 12911,
+          "literal": 49207
+        },
+        "restored_sha256": "824797e702fee64db9f6877c095053e02a1b31a471b51452ddbe09b348ede180",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              49206,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              23,
+              49206,
+              12880
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            25823,
+            34,
+            25758
+          ],
+          [
+            19,
+            22236,
+            34,
+            22171
+          ],
+          [
+            20,
+            18365,
+            34,
+            18300
+          ],
+          [
+            21,
+            13488,
+            34,
+            13423
+          ],
+          [
+            22,
+            13209,
+            34,
+            13144
+          ],
+          [
+            23,
+            12911,
+            34,
+            12846
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.538921
+      },
+      "trial": {
+        "archive": "f9a9461662b52d13639d58683f2391ca300fc4e740c3ba81fcf6b31162be58b8",
+        "bytes": 12999,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 1.205204,
+          "wall": 4.314125,
+          "peak_kib": 21888
+        },
+        "decode": {
+          "cpu": 1.024374,
+          "wall": 2.424231,
+          "peak_kib": 21888,
+          "sha256": "824797e702fee64db9f6877c095053e02a1b31a471b51452ddbe09b348ede180"
+        },
+        "compare_cpu": 0.003181,
+        "exact": true,
+        "offers": {
+          "packet": 30615,
+          "online": 23756,
+          "expert": 19766,
+          "joint": 19427,
+          "images": 12911,
+          "literal": 49207
+        },
+        "restored_sha256": "824797e702fee64db9f6877c095053e02a1b31a471b51452ddbe09b348ede180",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              49206,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              23,
+              49206,
+              12880
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            25823,
+            34,
+            25758
+          ],
+          [
+            19,
+            22236,
+            34,
+            22171
+          ],
+          [
+            20,
+            18365,
+            34,
+            18300
+          ],
+          [
+            21,
+            13488,
+            34,
+            13423
+          ],
+          [
+            22,
+            13209,
+            34,
+            13144
+          ],
+          [
+            23,
+            12911,
+            34,
+            12846
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.596469
+      }
+    },
+    {
+      "source": "texture3.jpg",
+      "n": 3245,
+      "sha256": "54b9a57e24ae6ef49b2e5ffd4cf0511e793346b7309bcf5915e50d9097c85323",
+      "ordinary": {
+        "packet": {
+          "cpu": 6.124968,
+          "wall": 15.712831,
+          "process_peak_kib": 273792,
+          "sizes": {
+            "packet": 3227
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "929342d7ab7159a86a6527a52054565e11de1ef8b9db6893c3c77acf7fafda4d"
+      },
+      "base": {
+        "archive": "83e8db105eca518fe70a659c3f4bcb683b3c4b9e2e8bdb63bdae22b5991adee8",
+        "bytes": 2878,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.205262,
+          "wall": 0.512693,
+          "peak_kib": 21888
+        },
+        "decode": {
+          "cpu": 0.995368,
+          "wall": 4.727918,
+          "peak_kib": 21888,
+          "sha256": "54b9a57e24ae6ef49b2e5ffd4cf0511e793346b7309bcf5915e50d9097c85323"
+        },
+        "compare_cpu": 0.000402,
+        "exact": true,
+        "offers": {
+          "images": 2790,
+          "packet": 3227,
+          "literal": 3246
+        },
+        "restored_sha256": "54b9a57e24ae6ef49b2e5ffd4cf0511e793346b7309bcf5915e50d9097c85323",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              3245,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              3245,
+              2759
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            2805,
+            446,
+            2328
+          ],
+          [
+            26,
+            2814,
+            446,
+            2337
+          ],
+          [
+            27,
+            2790,
+            446,
+            2313
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.090717
+      },
+      "trial": {
+        "archive": "83e8db105eca518fe70a659c3f4bcb683b3c4b9e2e8bdb63bdae22b5991adee8",
+        "bytes": 2878,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.193345,
+          "wall": 0.429339,
+          "peak_kib": 21888
+        },
+        "decode": {
+          "cpu": 0.705556,
+          "wall": 1.700288,
+          "peak_kib": 21888,
+          "sha256": "54b9a57e24ae6ef49b2e5ffd4cf0511e793346b7309bcf5915e50d9097c85323"
+        },
+        "compare_cpu": 0.000806,
+        "exact": true,
+        "offers": {
+          "images": 2790,
+          "packet": 3227,
+          "literal": 3246
+        },
+        "restored_sha256": "54b9a57e24ae6ef49b2e5ffd4cf0511e793346b7309bcf5915e50d9097c85323",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              3245,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              27,
+              3245,
+              2759
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            25,
+            2805,
+            446,
+            2328
+          ],
+          [
+            26,
+            2814,
+            446,
+            2337
+          ],
+          [
+            27,
+            2790,
+            446,
+            2313
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.059609
+      }
+    },
+    {
+      "source": "tiny.bmp",
+      "n": 27702,
+      "sha256": "6ab2f9e8a78598a173330dc821097bd6b4601b72e4eb761181fb55b78b1a6390",
+      "ordinary": {
+        "packet": {
+          "cpu": 7.537125,
+          "wall": 18.298463,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 23176
+          }
+        },
+        "online": {
+          "cpu": 3.054093,
+          "wall": 9.700285,
+          "process_peak_kib": 158592,
+          "sizes": {
+            "online": 21213,
+            "expert": 21175
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "6bf297e0020f5e97c256f12daa015d448cd24d53b210e5a7d639fcb97435efba",
+        "online": "8090e0db3bbc5be0234c04242812f125e5cf5b392fa46b534e6c2360e9a92ef8",
+        "expert": "d387def1033392bfced1802468bee6965b5a12fddaf3845440df1a3073dd2863"
+      },
+      "base": {
+        "archive": "881b6a0aa5104a6f91c5b50a9ec4a8d3deb3c17c78a9949946d448c5f24565e3",
+        "bytes": 17985,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.870034,
+          "wall": 3.095153,
+          "peak_kib": 21884
+        },
+        "decode": {
+          "cpu": 0.881281,
+          "wall": 3.261189,
+          "peak_kib": 21884,
+          "sha256": "6ab2f9e8a78598a173330dc821097bd6b4601b72e4eb761181fb55b78b1a6390"
+        },
+        "compare_cpu": 0.000641,
+        "exact": true,
+        "offers": {
+          "packet": 23176,
+          "online": 21213,
+          "expert": 21175,
+          "images": 17897,
+          "literal": 27703
+        },
+        "restored_sha256": "6ab2f9e8a78598a173330dc821097bd6b4601b72e4eb761181fb55b78b1a6390",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              27702,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              23,
+              27702,
+              17866
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            22561,
+            38,
+            22492
+          ],
+          [
+            19,
+            21155,
+            38,
+            21086
+          ],
+          [
+            20,
+            19831,
+            38,
+            19762
+          ],
+          [
+            21,
+            18141,
+            38,
+            18072
+          ],
+          [
+            22,
+            17965,
+            38,
+            17896
+          ],
+          [
+            23,
+            17897,
+            38,
+            17828
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.450477
+      },
+      "trial": {
+        "archive": "881b6a0aa5104a6f91c5b50a9ec4a8d3deb3c17c78a9949946d448c5f24565e3",
+        "bytes": 17985,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 0.671102,
+          "wall": 0.759855,
+          "peak_kib": 21888
+        },
+        "decode": {
+          "cpu": 0.562783,
+          "wall": 0.631877,
+          "peak_kib": 21888,
+          "sha256": "6ab2f9e8a78598a173330dc821097bd6b4601b72e4eb761181fb55b78b1a6390"
+        },
+        "compare_cpu": 0.000332,
+        "exact": true,
+        "offers": {
+          "packet": 23176,
+          "online": 21213,
+          "expert": 21175,
+          "images": 17897,
+          "literal": 27703
+        },
+        "restored_sha256": "6ab2f9e8a78598a173330dc821097bd6b4601b72e4eb761181fb55b78b1a6390",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              27702,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              23,
+              27702,
+              17866
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            18,
+            22561,
+            38,
+            22492
+          ],
+          [
+            19,
+            21155,
+            38,
+            21086
+          ],
+          [
+            20,
+            19831,
+            38,
+            19762
+          ],
+          [
+            21,
+            18141,
+            38,
+            18072
+          ],
+          [
+            22,
+            17965,
+            38,
+            17896
+          ],
+          [
+            23,
+            17897,
+            38,
+            17828
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 0.347204
+      }
+    },
+    {
+      "source": "xfce-blue.jpg",
+      "n": 197011,
+      "sha256": "12ef92faa671ad1677d9669810e2382d46f66392ae91bfb9d212bfc9030efbb8",
+      "ordinary": {
+        "packet": {
+          "cpu": 21.972666,
+          "wall": 44.788012,
+          "process_peak_kib": 273920,
+          "sizes": {
+            "packet": 172030
+          }
+        },
+        "online": {
+          "cpu": 21.327518,
+          "wall": 35.524881,
+          "process_peak_kib": 159104,
+          "sizes": {
+            "online": 174525,
+            "expert": 173460
+          }
+        },
+        "joint": {
+          "cpu": 76.217701,
+          "wall": 133.46908,
+          "process_peak_kib": 171188,
+          "sizes": {
+            "joint": 173197
+          }
+        }
+      },
+      "ordinary_digests": {
+        "packet": "6f2e99f12c17810ecf815235867f8ecb799fa30802764122e6c7c518a4964834",
+        "online": "84d294d9630cc9bafdc6e741107de0477f393406f113b4f9695995a91e09c448",
+        "expert": "00cc733f1c9da0325d4dfac97cd8d932fc7e13dde12fa10e51f27bf3ffcc4ba0",
+        "joint": "387630a8e4e07a9240e2e3e6628b8449779324370b4c370c8d164a2fbb562b5f"
+      },
+      "ordinary_layout": {
+        "tag": "JX01",
+        "spans": [
+          [
+            197011,
+            0
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            6,
+            197011,
+            173166
+          ]
+        ],
+        "overhead": 31
+      },
+      "base": {
+        "archive": "f19661abfd375f5dae54bca05f43ab4dc1b789c48dc90a2eae58bac2e00ab339",
+        "bytes": 172118,
+        "scheduled": false,
+        "encode": {
+          "cpu": 0.039895,
+          "wall": 0.092833,
+          "peak_kib": 22068
+        },
+        "decode": {
+          "cpu": 7.059442,
+          "wall": 16.116252,
+          "peak_kib": 273024
+        },
+        "compare_cpu": 0.001821,
+        "exact": true,
+        "offers": {
+          "packet": 172030,
+          "online": 174525,
+          "expert": 173460,
+          "joint": 173197,
+          "literal": 197012
+        },
+        "restored_sha256": "12ef92faa671ad1677d9669810e2382d46f66392ae91bfb9d212bfc9030efbb8",
+        "layout": {
+          "tag": "FJX2",
+          "member": 172030
+        },
+        "whole": [],
+        "patches": [],
+        "patched": null,
+        "declined": true,
+        "inverse_cpu": 0.0
+      },
+      "trial": {
+        "archive": "49687c1e1a189d4287c97f228b7ea908c09bd5c00e009110a5480a2bb0bf6348",
+        "bytes": 153679,
+        "scheduled": false,
+        "overlap": false,
+        "encode": {
+          "cpu": 5.332705,
+          "wall": 15.458523,
+          "peak_kib": 67564
+        },
+        "decode": {
+          "cpu": 6.052581,
+          "wall": 25.203552,
+          "peak_kib": 66588,
+          "sha256": "12ef92faa671ad1677d9669810e2382d46f66392ae91bfb9d212bfc9030efbb8"
+        },
+        "compare_cpu": 0.017972,
+        "exact": true,
+        "offers": {
+          "packet": 172030,
+          "online": 174525,
+          "expert": 173460,
+          "joint": 173197,
+          "images": 153591,
+          "literal": 197012
+        },
+        "restored_sha256": "12ef92faa671ad1677d9669810e2382d46f66392ae91bfb9d212bfc9030efbb8",
+        "layout": {
+          "tag": "JX01",
+          "spans": [
+            [
+              197011,
+              0
+            ]
+          ],
+          "groups": [
+            [
+              0,
+              28,
+              197011,
+              153560
+            ]
+          ],
+          "overhead": 31
+        },
+        "whole": [
+          [
+            28,
+            153591,
+            484,
+            153076
+          ]
+        ],
+        "patches": [],
+        "patched": null,
+        "declined": false,
+        "inverse_cpu": 2.7281
+      }
+    }
+  ],
+  "totals": {
+    "calgary": {
+      "files": 1,
+      "wins": 0,
+      "raw": 3141622,
+      "framing": 88,
+      "ordinary_cpu": 1134.772501,
+      "base": {
+        "bytes": 622288,
+        "image_cpu": 28.419296,
+        "encode_cpu": 1163.191797,
+        "inverse_included_cpu": 13.7465,
+        "decode_cpu": 358.312053,
+        "compare_cpu": 0.221759
+      },
+      "trial": {
+        "bytes": 622288,
+        "image_cpu": 39.689091,
+        "encode_cpu": 1174.461592,
+        "inverse_included_cpu": 16.2958,
+        "decode_cpu": 420.970724,
+        "compare_cpu": 0.503147
+      },
+      "saved": 0
+    },
+    "canterbury": {
+      "files": 1,
+      "wins": 0,
+      "raw": 2810784,
+      "framing": 88,
+      "ordinary_cpu": 918.201409,
+      "base": {
+        "bytes": 328858,
+        "image_cpu": 33.256691,
+        "encode_cpu": 951.4581,
+        "inverse_included_cpu": 16.2618,
+        "decode_cpu": 256.679705,
+        "compare_cpu": 0.115741
+      },
+      "trial": {
+        "bytes": 328858,
+        "image_cpu": 45.979483,
+        "encode_cpu": 964.180892,
+        "inverse_included_cpu": 19.987,
+        "decode_cpu": 353.824447,
+        "compare_cpu": 0.457789
+      },
+      "saved": 0
+    },
+    "images": {
+      "files": 25,
+      "wins": 7,
+      "raw": 3429115,
+      "framing": 2200,
+      "ordinary_cpu": 1862.092369,
+      "base": {
+        "bytes": 1260540,
+        "image_cpu": 101.773463,
+        "encode_cpu": 1963.865832,
+        "inverse_included_cpu": 50.509898,
+        "decode_cpu": 255.89378,
+        "compare_cpu": 0.137803
+      },
+      "trial": {
+        "bytes": 1227864,
+        "image_cpu": 132.847494,
+        "encode_cpu": 1994.939863,
+        "inverse_included_cpu": 64.986525,
+        "decode_cpu": 55.597684,
+        "compare_cpu": 0.151692
+      },
+      "saved": 32676
+    },
+    "jpeg": {
+      "files": 13,
+      "wins": 2,
+      "raw": 1211203,
+      "framing": 1144,
+      "ordinary_cpu": 756.228947,
+      "base": {
+        "bytes": 965501,
+        "image_cpu": 37.719128,
+        "encode_cpu": 793.948075,
+        "inverse_included_cpu": 17.420406,
+        "decode_cpu": 42.168584,
+        "compare_cpu": 0.036872
+      },
+      "trial": {
+        "bytes": 938666,
+        "image_cpu": 40.858863,
+        "encode_cpu": 797.08781,
+        "inverse_included_cpu": 20.014617,
+        "decode_cpu": 28.633212,
+        "compare_cpu": 0.052494
+      },
+      "saved": 26835
+    },
+    "bmp": {
+      "files": 12,
+      "wins": 5,
+      "raw": 2217912,
+      "framing": 1056,
+      "ordinary_cpu": 1105.863422,
+      "base": {
+        "bytes": 295039,
+        "image_cpu": 64.054335,
+        "encode_cpu": 1169.917757,
+        "inverse_included_cpu": 33.089492,
+        "decode_cpu": 213.725196,
+        "compare_cpu": 0.100931
+      },
+      "trial": {
+        "bytes": 289198,
+        "image_cpu": 91.988631,
+        "encode_cpu": 1197.852053,
+        "inverse_included_cpu": 44.971908,
+        "decode_cpu": 26.964472,
+        "compare_cpu": 0.099198
+      },
+      "saved": 5841
+    },
+    "combined": {
+      "files": 27,
+      "wins": 7,
+      "raw": 9381521,
+      "framing": 2376,
+      "ordinary_cpu": 3915.066279,
+      "base": {
+        "bytes": 2211686,
+        "image_cpu": 163.44945,
+        "encode_cpu": 4078.515729,
+        "inverse_included_cpu": 80.518198,
+        "decode_cpu": 870.885538,
+        "compare_cpu": 0.475303
+      },
+      "trial": {
+        "bytes": 2179010,
+        "image_cpu": 218.516068,
+        "encode_cpu": 4133.582347,
+        "inverse_included_cpu": 101.269325,
+        "decode_cpu": 830.392855,
+        "compare_cpu": 1.112628
+      },
+      "saved": 32676
+    }
+  },
+  "extra": {
+    "parent-enc": {
+      "cpu": 127.500289,
+      "wall": 163.47256663200096,
+      "peak_kib": 349756,
+      "code": 0
+    },
+    "parent-dec": {
+      "cpu": 40.754319,
+      "wall": 49.66095361100088,
+      "peak_kib": 289864,
+      "code": 0
+    },
+    "new-enc": {
+      "cpu": 170.429028,
+      "wall": 403.64702702700015,
+      "peak_kib": 392160,
+      "code": 0
+    },
+    "new-dec": {
+      "cpu": 45.607896,
+      "wall": 97.33737078700142,
+      "peak_kib": 298500,
+      "code": 0
+    },
+    "proofbase": {
+      "cpu": 37.650369,
+      "wall": 66.8944244000013,
+      "peak_kib": 513148,
+      "code": 0
+    },
+    "tests": {
+      "cpu": 354.746383,
+      "wall": 630.8274766610011,
+      "peak_kib": 310592,
+      "code": 0
+    },
+    "kernel": {
+      "cpu": 25.079369,
+      "wall": 42.83259093099696,
+      "peak_kib": 528320,
+      "code": 0
+    },
+    "matrix": {
+      "cpu": 13.203577,
+      "wall": 44.91087536000123,
+      "peak_kib": 14080,
+      "code": 0
+    },
+    "smoke": {
+      "cpu": 204.359289,
+      "wall": 486.8738374349996,
+      "peak_kib": 273920,
+      "code": 0
+    }
+  },
+  "direct": {
+    "1593K3B.jpg": {
+      "encode": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 72440,
+        "output_bytes": 63012,
+        "output_sha256": "be60cf160863be40308480cc53d93d38528ffebac87eaf3c0b17c5d045a8a7fc",
+        "member_offers": [
+          {
+            "packet": 71791,
+            "online": 71508,
+            "expert": 71364,
+            "joint": 71320,
+            "images": 62924,
+            "literal": 72441
+          }
+        ],
+        "wall_s": 217.8131,
+        "cpu_s": 67.0122,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 63012,
+        "output_bytes": 72440,
+        "output_sha256": "c5350ca82f16c6faed6dd61687deb6c3ffbecbf3b7295f702c99fa81282558c6",
+        "wall_s": 2.093,
+        "cpu_s": 1.1728,
+        "peak_process_KiB": 14848
+      }
+    },
+    "nut.bmp": {
+      "encode": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 133974,
+        "output_bytes": 64150,
+        "output_sha256": "e02f582e9b7e878ad4a62040d13beb7c9638ba0007f51742dbf94ae902ab1347",
+        "member_offers": [
+          {
+            "packet": 83134,
+            "online": 69382,
+            "expert": 68411,
+            "joint": 68240,
+            "images": 64062,
+            "literal": 133975
+          }
+        ],
+        "wall_s": 148.3763,
+        "cpu_s": 86.9616,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 64150,
+        "output_bytes": 133974,
+        "output_sha256": "24c58949c0d9a087f6475a125eb08dcbb3395b67e8e45ad1025b294873ecffd3",
+        "wall_s": 1.4042,
+        "cpu_s": 2.0905,
+        "peak_process_KiB": 14848
+      }
+    },
+    "palette.bmp": {
+      "encode": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 48694,
+        "output_bytes": 7147,
+        "output_sha256": "33599436dcf6b6fcf37c35ba77560f6868cea4106bb6aea0d30f22cc612dcc1d",
+        "member_offers": [
+          {
+            "packet": 10298,
+            "online": 7946,
+            "expert": 7155,
+            "joint": 7136,
+            "images": 7059,
+            "literal": 48695
+          }
+        ],
+        "wall_s": 101.5332,
+        "cpu_s": 45.0393,
+        "peak_process_KiB": 273920
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 7147,
+        "output_bytes": 48694,
+        "output_sha256": "685a422ae2850f3351cf8895b62cb8cb237fd8ab3d56f2d5450188570ab1fc20",
+        "wall_s": 0.843,
+        "cpu_s": 1.0816,
+        "peak_process_KiB": 14848
+      }
+    }
+  }
+}

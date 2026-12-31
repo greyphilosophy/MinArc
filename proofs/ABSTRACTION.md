@@ -83,3 +83,7 @@ bounded iteration and counts executed primitives. The unpack_sound theorem
 covers every successful body parse and execution. It establishes a V1
 program for the same result, with potentially very different size.
 The Python assembler and outer checksum are tested separately.
+
+For typed function parameters and automatic phrase discovery, see [MAB1 vocabulary search](VOCABULARY.md).
+
+For automatic composition of history-dependent predictors, see [function discovery](FUNCTIONS.md).

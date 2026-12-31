@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "name": "control",
+      "data": 1129,
+      "packed": 13218,
+      "outer": 571332,
+      "total": 571314,
+      "image": "6276048f2113d68554a544f7d98c96d5dbeac514644613365d21c3c12b74896f",
+      "inner": "fb47b7cdea8c6fef2672c3fa62a8cf274dbc7f84dde1888dd713c4ee2f0bb5f7"
+    },
+    {
+      "name": "columns",
+      "data": 1024,
+      "packed": 13208,
+      "outer": 571322,
+      "total": 571304,
+      "image": "5a77454fbc09d429dddb41a12ae1cf2ba7ad481bcd09a9590675349dc1d5a689",
+      "inner": "137420d76928ffa7c411fd6e92e96f15e39ff5dab1597d845122d63780f78b49"
+    },
+    {
+      "name": "base27x5",
+      "data": 678,
+      "packed": 13478,
+      "outer": 571592,
+      "total": 571574,
+      "image": "ecf3870844569139d6a3b1dcc68b398c3609324106383391af4c95c54291a619",
+      "inner": "a2a06fd1619f11f5297a9f1ac9d97b77bdd81b6c3404e82f429acc9f6d2bc629"
+    },
+    {
+      "name": "base27x3",
+      "data": 754,
+      "packed": 13442,
+      "outer": 571556,
+      "total": 571538,
+      "image": "dbb57c74d6e7251b3f04def281a6eab3254db0bea2627b2dbc4a6a547db47b88",
+      "inner": "b543ebfeaf00db5a0cd4bc3505e24b6a56aec9482efa24471b5d6c291314bcaa"
+    },
+    {
+      "name": "base32x3",
+      "data": 754,
+      "packed": 13403,
+      "outer": 571517,
+      "total": 571499,
+      "image": "b077b8625971863ce42afae4ded6e653225fd1d138608d21baeb04583bd810b2",
+      "inner": "2eb587be75182bba1cb426a6b5376cebf48cdbb0382fccf912e5ada3f93f4813"
+    }
+  ],
+  "timing": {
+    "wall": 46.11018387799413,
+    "parent": 0.6257338020000001,
+    "child_user": 34.103343,
+    "child_system": 5.512918
+  },
+  "winner": "columns"
+}

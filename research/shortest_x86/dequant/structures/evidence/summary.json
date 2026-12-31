@@ -1,0 +1,157 @@
+{
+  "winner": {
+    "id": 164,
+    "stream": "d1d21eb7801c5f261a86d9c2aee188cfdfdfbe1ec422850d0c5fdb42812dcd93",
+    "front": 24808,
+    "main": 497009,
+    "packed": 12801,
+    "digits": 106,
+    "total": 572205,
+    "inner": "171285f2213e6b77af5928aa1eef7b40eda09b01b48ac578fffd10b067ebe82a",
+    "sha": "05110a8278c310fe7baa33c2a4ae113c12849b21213bf4077450230c4e5ba34c",
+    "outer_exact": true
+  },
+  "control": 572716,
+  "saved": 511,
+  "shared": 572615,
+  "saved_shared": 410,
+  "line_control": 572220,
+  "saved_line": 15,
+  "n": 193,
+  "distinct": 193,
+  "phases": {
+    "fit": {
+      "wall": 6.87446,
+      "user": 4.784021,
+      "system": 2.188901,
+      "cpu": 6.972922,
+      "max_process_KiB": 44672
+    },
+    "loader": {
+      "wall": 1.687921,
+      "user": 1.174076,
+      "system": 0.369335,
+      "cpu": 1.543411,
+      "max_process_KiB": 34048
+    },
+    "pilots": {
+      "wall": 38.173193,
+      "user": 91.422876,
+      "system": 13.393206,
+      "cpu": 104.816082,
+      "max_process_KiB": 65100
+    },
+    "streams": {
+      "wall": 2106.74698,
+      "user": 2813.308013,
+      "system": 389.126925,
+      "cpu": 3202.434938,
+      "max_process_KiB": 64836
+    },
+    "builds": {
+      "wall": 2101.807122,
+      "user": 382.182155,
+      "system": 86.818106,
+      "cpu": 469.000261,
+      "max_process_KiB": 40376
+    },
+    "outer": {
+      "wall": 304.614334,
+      "user": 176.340816,
+      "system": 36.055872,
+      "cpu": 212.396688,
+      "max_process_KiB": 34176
+    },
+    "cross": {
+      "wall": 1441.877002,
+      "user": 108.796507,
+      "system": 37.160788,
+      "cpu": 145.957295,
+      "max_process_KiB": 34304
+    },
+    "routed": {
+      "wall": 808.505802,
+      "user": 268.687312,
+      "system": 104.047452,
+      "cpu": 372.734764,
+      "max_process_KiB": 34700
+    },
+    "handoffs": {
+      "wall": 751.824052,
+      "user": 185.71574,
+      "system": 54.182348,
+      "cpu": 239.898088,
+      "max_process_KiB": 34048
+    },
+    "lines": {
+      "wall": 178.704118,
+      "user": 318.057777,
+      "system": 57.684103,
+      "cpu": 375.74188,
+      "max_process_KiB": 40712
+    },
+    "line_streams": {
+      "wall": 634.342227,
+      "user": 791.739938,
+      "system": 43.734671,
+      "cpu": 835.474609,
+      "max_process_KiB": 62800
+    },
+    "line_handoffs": {
+      "wall": 63.360911,
+      "user": 35.673164,
+      "system": 8.507937,
+      "cpu": 44.181101,
+      "max_process_KiB": 34048
+    },
+    "search": {
+      "wall": 19.565818,
+      "user": 3.724346,
+      "system": 4.74894,
+      "cpu": 8.473286,
+      "max_process_KiB": 20004
+    },
+    "proof": {
+      "wall": 109.103301,
+      "user": 55.076895,
+      "system": 11.034157,
+      "cpu": 66.111052,
+      "max_process_KiB": 504964
+    },
+    "native_and_compare": {
+      "wall": 1283.859505,
+      "user": 1084.015301,
+      "system": 11.031063,
+      "cpu": 1095.046364,
+      "max_process_KiB": 757656
+    }
+  },
+  "additional_replays": {
+    "36": {
+      "wall": 3321.464876,
+      "user": 2198.883217,
+      "system": 31.383792,
+      "cpu": 2230.267009,
+      "max_process_KiB": 757656
+    },
+    "64": {
+      "wall": 1470.162213,
+      "user": 1359.107539,
+      "system": 14.992316,
+      "cpu": 1374.099855,
+      "max_process_KiB": 757504
+    }
+  },
+  "native": {
+    "wall": 1282.976991,
+    "user": 1083.814289,
+    "system": 10.836459,
+    "cpu": 1094.650748,
+    "max_process_KiB": 757656
+  },
+  "cached_cpu": 7180.782741,
+  "regeneration_cpu": 1736.336559,
+  "cold_cpu": 8917.1193,
+  "measured_total_cpu": 10785.149605,
+  "peak_process_KiB": 757656
+}

@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 set -eu
 cd -- "$(dirname -- "$0")/.."
+lean -DwarningAsError=true proofs/X86General.lean
+lean -DwarningAsError=true proofs/WalshOffer.lean
+python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
+(
+  cd research/shortest_x86
+  python3 -m unittest dequant.test_dequant dequant.test_certificate dequant.stream.test_stream dequant.structures.test_structures
+  python3 -c 'from dequant.certify import prove,HERE; prove(HERE/"evidence",check_only=True)'
+  python3 -c 'from dequant.stream.runner import prove,EVIDENCE; prove(EVIDENCE,frozen=True)'
+  python3 frontier_cli.py structures --audit
+)
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
@@ -9,6 +19,7 @@ for unit in Frontier TransformBytes Expansion; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
   lean -DwarningAsError=true "proofs/${unit}Tests.lean"
 done
+lean -DwarningAsError=true proofs/Controller.lean
 for unit in TargetRank Targets; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
 done
@@ -48,6 +59,15 @@ lean -DwarningAsError=true proofs/ChampionBudgetTests.lean
 lean -DwarningAsError=true proofs/ChampionTrace.lean
 lean -DwarningAsError=true -o "$build/proofs/Abstraction.olean" proofs/Abstraction.lean
 lean -DwarningAsError=true proofs/AbstractionTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Vocabulary.olean" proofs/Vocabulary.lean
+lean -DwarningAsError=true proofs/VocabularyTests.lean
+lean -DwarningAsError=true -o "$build/proofs/Functions.olean" proofs/Functions.lean
+lean -DwarningAsError=true proofs/FunctionRun.lean
+lean -DwarningAsError=true proofs/FunctionsTests.lean
+lean -DwarningAsError=true -o "$build/proofs/RecursiveFunctions.olean" proofs/RecursiveFunctions.lean
+lean -DwarningAsError=true proofs/RecursiveFunctionsTests.lean
+python3 -m unittest optimization.test_functions
+python3 -m unittest optimization.test_vocabulary
 python3 -m unittest optimization.test_abstraction
 lean -DwarningAsError=true -o "$build/proofs/Knowledge.olean" proofs/Knowledge.lean
 lean -DwarningAsError=true proofs/KnowledgeTests.lean
@@ -65,6 +85,9 @@ for unit in Segments Reconstruction; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
   lean -DwarningAsError=true "proofs/${unit}Tests.lean"
 done
+lean -DwarningAsError=true proofs/Steiner.lean
+lean -DwarningAsError=true proofs/SteinerResults.lean
+python3 -m unittest optimization.test_steiner
 python3 -m optimization.graph_proof > "$build/proofs/MeasuredGraph.lean"
 lean --root="$build" -DwarningAsError=true "$build/proofs/MeasuredGraph.lean"
 lean -DwarningAsError=true -o "$build/proofs/Switch.olean" proofs/Switch.lean
@@ -84,8 +107,37 @@ lean -DwarningAsError=true proofs/MixerTests.lean
 lean -DwarningAsError=true -o "$build/proofs/SFX.olean" proofs/SFX.lean
 lean -DwarningAsError=true proofs/SFXTests.lean
 lean -DwarningAsError=true proofs/Structured.lean
+(
+  cd research/shortest_x86/classes
+  lean -DwarningAsError=true -o "$build/TransformClasses.olean" TransformClasses.lean
+  lean -DwarningAsError=true -o "$build/Intermediate.olean" Intermediate.lean
+  lean -DwarningAsError=true -o "$build/Pruning.olean" Pruning.lean
+  lean -DwarningAsError=true BranchSearch.lean
+  lean -DwarningAsError=true Gain.lean
+  lean -DwarningAsError=true gain_evidence/Ledger.lean
+  python3 -m unittest test_gain
+  python3 ../frontier_cli.py gain --audit
+  python3 -m unittest test_classes test_intermediate test_pruning test_branch_search
+  python3 ../frontier_cli.py intermediate --audit
+  python3 ../frontier_cli.py intermediate --prune --audit
+  python3 ../frontier_cli.py branches --audit
+)
 lean -DwarningAsError=true proofs/Causal.lean
 lean -DwarningAsError=true -o "$build/proofs/PayloadGap.olean" proofs/PayloadGap.lean
+lean -DwarningAsError=true proofs/ArithmeticFit.lean
+lean -DwarningAsError=true proofs/DecodedGradient.lean
+lean -DwarningAsError=true proofs/WeightGeometry.lean
+python3 -m unittest test_geometry.WeightGeometry.test_receipts test_geometry.WeightGeometry.test_search
+python3 -m unittest test_gradient.GradientTests.test_prices
+lean -DwarningAsError=true -o "$build/proofs/ImageModels.olean" proofs/ImageModels.lean
+lean -DwarningAsError=true -o "$build/proofs/ImageRefinement.olean" proofs/ImageRefinement.lean
+lean -DwarningAsError=true proofs/ImageRouting.lean
+lean -DwarningAsError=true proofs/ColorChannels.lean
+python3 research/check_color.py
+python3 research/check_image_routing.py
+python3 research/check_refinement.py
+python3 research/check_images.py
+python3 -m unittest test_arithmetic_fit.FitTests.test_receipts
 if [ "$#" -eq 2 ]; then
   lean --run proofs/Trace.lean "$1" "$2"
 else
@@ -98,3 +150,22 @@ PY
   lean --run proofs/Trace.lean "$build/input" "$build/trace"
   echo "ffecab4e819cc1653a4c4cf22c46673d13623b88e226cbc6fedf593b78db45f2  $build/trace" | sha256sum -c -
 fi
+
+lean -DwarningAsError=true research/shortest_x86/context_rank/ContextRank.lean
+python3 research/shortest_x86/context_rank/check.py
+
+lean -DwarningAsError=true research/shortest_x86/conditional/Conditional.lean
+lean -DwarningAsError=true research/shortest_x86/conditional/Measured.lean
+python3 research/shortest_x86/conditional/test_receipt.py
+python3 research/shortest_x86/frontier_cli.py conditional
+
+lean -DwarningAsError=true research/shortest_x86/positional/Positional.lean
+(cd research/shortest_x86 && python3 -m unittest positional.test_search)
+
+(
+  cd research/shortest_x86/sharing
+  lean -DwarningAsError=true -o "$build/Shared.olean" Shared.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
+)
+python3 -m unittest research.shortest_x86.sharing.test_shared
+python3 research/shortest_x86/frontier_cli.py shared-corrections audit
