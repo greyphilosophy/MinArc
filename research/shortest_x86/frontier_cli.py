@@ -62,9 +62,14 @@ def main():
     group=subs.add_parser('neural-groups',help='bound and group the cross4096 neural stream')
     group.add_argument('mode',choices=('audit','bench','screen','native'))
     group.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    word_retention=subs.add_parser('word-retention',help='price word admission, replacement and resizing on Calgary')
+    word_retention.add_argument('mode',choices=('audit','bench','build','native','joint','adaptive'))
+    word_retention.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
     vocab.add_argument('mode',choices=('audit','bench','build','native'))
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    loss=subs.add_parser('final-loss',help='audit or measure integer residual updates on final probabilities')
+    loss.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     recipes=subs.add_parser('recipe-proof',help='search recursive prefix edits or certify the archived Calgary run')
     recipes.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     product=subs.add_parser('word-product',help='close vocabulary and class obligations')
@@ -137,7 +142,9 @@ def main():
     modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
     modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
     state=subs.add_parser('shtuka',help='screen equivalent states and price three mask readers')
-    state.add_argument('--audit',action='store_true')
+    modes=state.add_mutually_exclusive_group()
+    modes.add_argument('--audit',action='store_true')
+    modes.add_argument('--futures',action='store_true',help='synthesize a recursive byte-history predictor and measure all futures')
     state.add_argument('inputs',type=Path,nargs='?')
     state.add_argument('directory',type=Path,nargs='?')
     branches=subs.add_parser('branches',help='prune Calgary predictor and transform choices')
@@ -315,6 +322,14 @@ def main():
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
         return
+    if args.command=='final-loss':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.final_loss import run
+        if len(args.paths) not in (0,4):
+            loss.error('supply no paths or NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(run.rebuild(*(p.resolve() for p in args.paths)) if args.paths else run.audit()))
+        return
     if args.command=='recipe-proof':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -342,10 +357,12 @@ def main():
         else:
             contours.error('audit takes no paths, bench needs NEW_DIRECTORY PINNED_ELF CALGARY')
         return
-    if args.command in ('suffix','followers','vocabulary','sil','classage'):
+    if args.command in ('word-retention','suffix','followers','vocabulary','sil','classage'):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-        if args.command=='vocabulary':
+        if args.command=='word-retention':
+            from research.shortest_x86.word_retention import audit, runner
+        elif args.command=='vocabulary':
             from research.shortest_x86.vocabulary import audit, runner
         elif args.command=='classage':
             from research.shortest_x86.classage import audit, runner

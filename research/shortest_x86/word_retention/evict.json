@@ -1,0 +1,102 @@
+{
+  "setup": {
+    "wall": 20.601486026000202,
+    "parent": 1.869170983,
+    "child_user": 5.712265,
+    "child_system": 1.08424
+  },
+  "rows": [
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493766,
+      "packed": 14595,
+      "total": 569730,
+      "sha": "d12a80bd29f5be20f8f154c42c7fb4e2cb7651a4e7537f706d2d5c3dbf2becee",
+      "name": "evict",
+      "forecast": "7a0a3afd06d7a2c953e3313d2388c37bc88b3ba79cc36e98263adc7a4c6a7712",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443770.40506,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49995.40891,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493766,
+      "packed": 14579,
+      "total": 569714,
+      "sha": "07fc365bf9f0d9370af229f609734a9f2469ac83cbb3592932b771cd3231373e",
+      "name": "evict",
+      "forecast": "7a0a3afd06d7a2c953e3313d2388c37bc88b3ba79cc36e98263adc7a4c6a7712",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443770.40506,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49995.40891,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pair_cost": {
+        "wall": 1202.98066379,
+        "parent": 0.856994212,
+        "child_user": 573.086132,
+        "child_system": 14.547029
+      }
+    }
+  ],
+  "cost": {
+    "wall": 1223.5821890250008,
+    "parent": 2.7261993159999998,
+    "child_user": 578.798397,
+    "child_system": 15.631269
+  }
+}

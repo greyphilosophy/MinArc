@@ -1,0 +1,24 @@
+{
+  "metrics": {
+    "clock": 379209,
+    "hits": 287921,
+    "accepted": 39881,
+    "rejected": 51403,
+    "overlong": 4,
+    "alternate": 18805,
+    "retired": 0,
+    "shifts": 1,
+    "low": 92,
+    "mid": 0,
+    "high": 0,
+    "peak": 2048,
+    "occupied": 767856709
+  },
+  "forecast": "859e20265edeef0e61de879af4356da30daae9b4a529e74b10aeded0df8bf4d9",
+  "cost": {
+    "wall": 630.3574791790015,
+    "parent": 1.515490865,
+    "child_user": 358.206928,
+    "child_system": 11.688371
+  }
+}

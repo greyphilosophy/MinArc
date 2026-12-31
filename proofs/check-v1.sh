@@ -304,6 +304,20 @@ python3 research/shortest_x86/frontier_cli.py followers audit
 python3 -m unittest research.shortest_x86.successors.test_successors
 python3 -m optimization.x86 successors audit
 (
+  cd research/shortest_x86/admission
+  lean -DwarningAsError=true Admission.lean
+  lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.admission.test_policy
+python3 -m optimization.x86 admission audit
+(
+  cd research/shortest_x86/word_retention
+  lean -DwarningAsError=true -o "$build/WordRetention.olean" WordRetention.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.word_retention.test_word_retention
+python3 research/shortest_x86/frontier_cli.py word-retention audit
+(
   cd research/shortest_x86/vocabulary
   lean -DwarningAsError=true -o "$build/Vocabulary.olean" Vocabulary.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
@@ -314,3 +328,7 @@ lean -DwarningAsError=true research/shortest_x86/learning/Learning.lean
 lean -DwarningAsError=true research/shortest_x86/learning/Prices.lean
 python3 -m unittest research.shortest_x86.learning.test_learning
 python3 research/shortest_x86/frontier_cli.py learning audit
+lean -DwarningAsError=true research/shortest_x86/final_loss/FinalLoss.lean
+lean -DwarningAsError=true research/shortest_x86/final_loss/Prices.lean
+python3 -m unittest research.shortest_x86.final_loss.test_loss
+python3 research/shortest_x86/frontier_cli.py final-loss

@@ -50,7 +50,7 @@ def next_key(todo, winner):
     return min(todo, key=lambda k: ((k ^ winner).bit_count(), k ^ winner))
 
 
-def run(w, seed, corpus):
+def price(w, seed):
     start = r.clock()
     blob = seed.read_bytes()
     check(digest(blob) == SEED)
@@ -88,6 +88,13 @@ def run(w, seed, corpus):
         result['rows'].append(row)
         result.update(winner=winner, total=best, cost=r.elapsed(start))
         (w/'results.json').write_text(json.dumps(result,indent=2)+'\n')
+    return result, settings
+
+
+def run(w, seed, corpus):
+    start = r.clock()
+    result, settings = price(w, seed)
+    winner, best = result['winner'], result['total']
     verify_pinned(w/'winner.run',corpus,w/'native.json',best,digest((w/'winner.run').read_bytes()))
     bounds, sha = validate(result, settings)
     check(sha == digest((w/'winner.run').read_bytes()))

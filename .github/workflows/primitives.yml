@@ -16,3 +16,14 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
       - name: Check proofs and conformance examples
         run: bash proofs/check-v1.sh
+      - name: Check recursive mass and unresolved Calgary families
+        run: |
+          python3 -m unittest research.shortest_x86.recipe_proof.test_mass
+          python3 -m optimization.x86 universe-mass --cuts 122
+          python3 -m optimization.x86 universe-mass
+      - name: Check future profiles and recursive quotient synthesis
+        run: |
+          lean -DwarningAsError=true research/shortest_x86/futures/Futures.lean
+          python3 -m unittest research.shortest_x86.futures.test_profile
+          python3 -c 'open("/tmp/long-future","wb").write(bytes(65536)+b"Z")'
+          python3 -m optimization.x86 proof-search /tmp/long-future /tmp/future-proof --grammar state

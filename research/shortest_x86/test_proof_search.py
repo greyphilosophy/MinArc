@@ -10,6 +10,42 @@ else:
     from proof_search import certificate, check, discover, replay, source
 
 
+@unittest.skipUnless(__package__, "run from repository root")
+class NeuralAbstractSearch(unittest.TestCase):
+    def test_complete(self):
+        from .abstraction.cli import snapshot
+        from .abstraction.proof import validate_book
+        report,*_ = snapshot()
+        self.assertEqual(len(validate_book(report)),54)
+        self.assertEqual(sum(len(x["bands"]) for x in report["readers"]),151)
+
+    def test_reject(self):
+        from .abstraction.cli import snapshot
+        from .abstraction.proof import validate_book, bands, WIN
+        for mutate in (
+            lambda d: d["readers"].pop(),
+            lambda d: d["readers"][0]["bands"].pop(),
+            lambda d: d["readers"][1]["rows"].pop(),
+            lambda d: d["readers"][0]["samples"][1].update(weights=0),
+            lambda d: d["readers"][0]["reader"].update(header=0),
+            lambda d: d["gains"].reverse(),
+        ):
+            report,*_ = snapshot()
+            mutate(report)
+            with self.assertRaises(ValueError):
+                validate_book(report)
+        rows = snapshot()[0]["readers"][0]["rows"]
+        self.assertIsNone(bands(rows,0,WIN))
+        self.assertEqual(len(bands(rows,WIN,WIN)),6)
+
+    @unittest.skipUnless(os.getenv("PROOF_LEAN"), "set PROOF_LEAN and put lean on PATH")
+    def test_minimum(self):
+        from .abstraction.cli import snapshot
+        from .abstraction.proof import audit
+        result = audit(*snapshot())
+        self.assertEqual((result["total"],result["floor"]),(569445,569688))
+
+
 class ProofSearch(unittest.TestCase):
     def test_refinement(self):
         for data, fuel, low, high in [
@@ -137,6 +173,30 @@ class ExtendedALU(unittest.TestCase):
         for bad in ("d0d0","d0d8","f6f0","0480e2fd","d0"):
             self.assertIsNone(replay(bytes.fromhex(bad)+alu.RET,1,10,alu=alu.OPS))
 
+    def test_semantic_cuts(self):
+        from unittest.mock import patch
+        data = bytes([0,1,2,4,8,16])
+        with patch.object(alu, 'orbit_cover', side_effect=AssertionError), \
+             patch.object(alu, 'OPS', {}):
+            code,r = alu.discover(data,24)
+            self.assertEqual(code, alu.COPY+data)
+            self.assertEqual(r["lower"],9)
+            windows = r["events"][0]["windows"]
+            self.assertEqual([w["survives"] for w in windows], [1,40])
+            self.assertIsNone(alu.orbit_bounds.discover(data[:3]))
+            self.assertIsNone(alu.orbit_bounds.discover(data[1:]))
+            _,repeat = alu.discover(b"AAABBB",100)
+            self.assertEqual(repeat["lower"],9)
+        _,r = alu.discover(data,25)
+        self.assertEqual(r["lower"],8)
+        self.assertTrue(r["open"])
+
+    def test_actual_orbits_survive(self):
+        for f in alu.OPS.values():
+            for x in (0,1,127,128,255):
+                y = f(x)
+                self.assertTrue(alu.orbit_bounds.compatible(x,y,f(y)))
+
     def test_wider_minima(self):
         ramp = bytes(range(0,60,3))
         self.assertEqual(discover(ramp,101)[1]["lower"],10)
@@ -158,7 +218,8 @@ class ExtendedALU(unittest.TestCase):
     def test_wide_proofs(self):
         proofs = ""
         for i,(data,fuel) in enumerate([
-            (bytes(range(0,60,3)),61), (rotate_xor(),97),
+            (bytes([0,1,2,4,8,16]),24), (bytes([0,1,2,4,8,16]),25),
+            (b"AAABBB",100), (bytes(range(0,60,3)),61), (rotate_xor(),97),
             (bytes(range(42,74)),96), (bytes(5),11), (b"abcxyzdef",60), (b"ABACABAC",60),
         ]):
             code,report = alu.discover(data,fuel)
@@ -239,7 +300,7 @@ class StatefulTests(unittest.TestCase):
 
     @unittest.skipUnless(os.getenv("PROOF_LEAN"), "set PROOF_LEAN to Lean executable")
     def test_certificates(self):
-        examples = list(state_examples().values())
+        examples = list(state_examples().values()) + [bytes(range(256))]
         examples += [b"".join(bytes((255,i//256,i%256)) for i in range(257))]
         proofs = ""
         for i,data in enumerate(examples):
@@ -249,3 +310,52 @@ class StatefulTests(unittest.TestCase):
             path = Path(tmp)/"State.lean"
             path.write_text(state.source(proofs))
             check(os.environ["PROOF_LEAN"],path)
+
+
+class StateCutTests(unittest.TestCase):
+    def test_unpriced(self):
+        data = b'ABAC'*10
+        code,r = state.discover(data)
+        self.assertEqual(r['family'],'table')
+        for tag in ('branch','registers'):
+            self.assertIn(tag,r['cuts'])
+            self.assertNotIn(tag,r['screened'])
+        self.assertEqual(r['cuts']['table']['lower'],20)
+        r['cuts']['table']['lower'] += 1
+        with self.assertRaises(ValueError):
+            state.certificate(data,code,r)
+
+    def test_table_floor(self):
+        # Generates a table without pruning. Its mandatory bytes exceed literal.
+        data = b'ABCABC'
+        self.assertIn('table',dict(state.candidates(data)))
+        _,r = state.discover(data)
+        self.assertNotIn('table',r['screened'])
+        self.assertEqual(r['cuts']['table']['lower'],20)
+
+    def test_matching(self):
+        # Compare the matching algorithm against all small three-edge subsets.
+        for seq in itertools.product(range(4), repeat=6):
+            data = bytes(seq)
+            pairs = list(zip(data,data[1:]))
+            found = state.state_cuts.independent_edges(data)
+            self.assertEqual(bool(found),any(
+                len({y for x,y in group}) == len({(y-x)%256 for x,y in group}) == 3
+                for group in itertools.combinations(pairs,3)))
+
+    def test_real_transitions(self):
+        for cond in state.JCC:
+            for step in (1,7,128,255):
+                a,d = 252,0
+                values = bytearray()
+                for _ in range(40):
+                    a,d,_ = state.execute((state.alu(4,step),('skip',cond,3,19)),a,d,b'',4)
+                    values.append(a)
+                self.assertNotIn('branch',state.state_cuts.discover(values))
+        for step in (0,1,37,255):
+            a,d = 187,231
+            values = bytearray()
+            for _ in range(40):
+                a,d,_ = state.execute((('addAD',),('addD',step)),a,d,b'',2)
+                values.append(a)
+            self.assertNotIn('registers',state.state_cuts.discover(values))
