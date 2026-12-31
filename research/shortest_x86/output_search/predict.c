@@ -95,12 +95,18 @@ static void learn(int *w, int *x, int n, int error) {
     }
 }
 
+#ifdef BOUNDARY
+#include "sequence.h"
+#define SLOTS 23
+#else
+#define SLOTS 20
+#endif
 static void transform(void) {
     U word=0, previous=0, cls=0, match=0, distance=0;
     init();
     hi = UINT32_MAX;
     for (U i=0; i<SIZE; ++i) {
-        U h[20], hist=0, key=0;
+        U h[SLOTS], hist=0, key=0;
         int n=0;
         h[n++]=0;
         for (U j=1; j<=16; ++j) {
@@ -151,6 +157,9 @@ static void transform(void) {
 #else
             h[n++]=tag|(a<<16)|(b<<8)|lane;
 #endif
+#ifdef BOUNDARY
+            n=sequence(h,n,pos,field,phase,a);
+#endif
         }
 #endif
         if (!match && last[key]) {
@@ -162,7 +171,7 @@ static void transform(void) {
         U prefix=1;
         for (int k=7; k>=0; --k) {
             int x[24], p=2048;
-            Counts *s[20];
+            Counts *s[SLOTS];
             for (int j=0;j<n;++j) {
                 U idx=hash(h[j]*977+prefix+0x9e3779b9u*j)>>(32-BITS);
                 s[j]=&table[idx];
@@ -176,7 +185,11 @@ static void transform(void) {
 #ifdef OBJECT
             // The original match coefficient stays at index 17.
             if (active) {
+#ifdef BOUNDARY
+                int tmp=x[17]; x[17]=x[n]; x[n]=tmp;
+#else
                 int tmp=x[17]; x[17]=x[20]; x[20]=tmp;
+#endif
             }
 #endif
             int *local=weights[prefix], *context=weights[256+a];
