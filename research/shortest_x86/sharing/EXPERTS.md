@@ -90,3 +90,30 @@ rebuild used 39.107 CPU seconds in 99.165 wall seconds. Timings include
 parent and waited user and system work. The existing control, cache and
 corpus are inputs. Prior production costs, tool setup, editing, inspection,
 proof and test runs, Git operations and remote CI are outside these meters.
+
+## Reconstruction and failed-run accounting
+
+The [trace-assisted replay](experts-cached.json) compared all 3141622
+bytes with the concatenation of the 14 manifest-verified files. This
+took 55.860 CPU seconds, 63.268 wall seconds and 234044 KiB peak child
+RSS. The independently rebuilt control and grid winner were identical.
+
+Five standalone attempts ended with signal 9 and zero output. The first
+four ran the identical control ELF directly. The fifth used the released
+native command on the winner. The host OOM counter increased from 114
+to 115 during the [fifth attempt](experts-native.json). This is consistent
+with memory pressure but does not identify a killed PID.
+
+| Attempt | CPU seconds | Wall seconds | Peak KiB |
+|---|---:|---:|---:|
+| 1 | 10.594 | unmetered | 407192 |
+| 2 | 6.074 | 15.692 | 483352 |
+| 3 | 4.033 | 10.932 | 446744 |
+| 4 | 93.028 | 137.544 | 566296 |
+| 5 | 362.190 | 364.040 | 646936 |
+
+The first four entries count child CPU only. The fifth includes 0.122
+parent CPU seconds. Total measured CPU across both builds, successful
+trace-assisted verification and the failed standalone attempts was
+939.047 seconds. This is a measured size minimum with standalone
+verification outstanding. No new default decoder is installed.

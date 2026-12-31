@@ -144,10 +144,10 @@ def main():
             if not all(inputs):
                 experts.error('provide NEW_DIRECTORY CALGARY CONTROL CACHE')
             ex.bench(*(p.resolve() for p in inputs))
-        elif args.mode in ('''native''', '''cached'''):
+        elif args.mode in ('native', 'cached'):
             if not args.directory or not args.corpus:
-                experts.error('''provide DIRECTORY CALGARY''')
-            ex.replay(args.directory, args.corpus, args.mode == '''native''')
+                experts.error('provide DIRECTORY CALGARY')
+            ex.replay(args.directory, args.corpus, args.mode == 'native')
         else:
             report = json.loads((ex.HERE / 'experts.json').read_text())
             ex.check(ex.certificate(report) == (ex.HERE / 'ExpertLedger.lean').read_text())
