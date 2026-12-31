@@ -1,7 +1,7 @@
 """Use completed trials, including losses, to calibrate the next nomination."""
 import json
 import resource
-from .search import BASE, PLANS, audit, bench, compile_plan, r
+from .search import BASE, PLANS, audit, bench, model, r
 from ..suffix.runner import cpu
 
 
@@ -39,7 +39,7 @@ def extend(w,seed,cal,path):
     t=r.clock()
     first=json.loads((w/'report.json').read_text())
     selected,estimates=nominate(first)
-    bench.run(w/'followup',seed,cal,path,selected,compiler=compile_plan)
+    bench.run(w/'followup',seed,cal,path,selected,render=model)
     batch=json.loads((w/'followup/results.json').read_text())
     for row in batch['rows']:
         audit.price(row)

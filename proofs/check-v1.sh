@@ -258,3 +258,10 @@ python3 research/shortest_x86/frontier_cli.py suffix audit
 )
 python3 -m unittest research.shortest_x86.guild.test_search
 python3 -m optimization.x86 guild audit
+(
+  cd research/shortest_x86/followers
+  lean -DwarningAsError=true -o "$build/Followers.olean" Followers.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.followers.test_followers
+python3 research/shortest_x86/frontier_cli.py followers audit

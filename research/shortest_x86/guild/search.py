@@ -85,7 +85,7 @@ def run(w,seed,cal,path):
                 costs=costs,chosen=chosen,screen=r.elapsed(start))
     (w/'screen.json').write_text(json.dumps(report,indent=2)+'\n')
     print(chosen,flush=True)
-    bench.run(w/'full',seed,cal,path,chosen,compiler=compile_plan)
+    bench.run(w/'full',seed,cal,path,chosen,render=model)
     report.update(json.loads((w/'full/results.json').read_text()))
     for row in report['rows']:
         audit.price(row)

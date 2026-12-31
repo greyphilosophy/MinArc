@@ -4,13 +4,13 @@ import subprocess
 import sys
 from pathlib import Path
 from .screen import compile_model, signals
-from .models import PLANS, r
+from .models import PLANS, r, generate
 from ..tempering import audit
 from ..tempering.global_fit import configure
 from ..tempering.build import setup, bank, link
 
 
-def run(w,seed,cal,path,names, *, compiler=compile_model):
+def run(w,seed,cal,path,names,render=generate):
     start=r.clock()
     w.mkdir()
     signals(path)
@@ -24,7 +24,7 @@ def run(w,seed,cal,path,names, *, compiler=compile_model):
     best=float('inf')
     for name in names:
         t=r.clock()
-        src=compiler(w,name)
+        src=compile_model(w,name,render)
         with (w/'forecast').open('wb') as f:
             subprocess.run([w/'probe',path,str(r.N)],stdout=f,check=True)
         digest=r.sha256((w/'forecast').read_bytes()).hexdigest()
