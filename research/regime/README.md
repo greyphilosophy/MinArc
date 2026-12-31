@@ -68,3 +68,34 @@ f7a76e695979fa45fd226c98da2e7c4c3bbc60b2f635600fbe55452edb402238  fork_search.py
 478fe033bdefe5fd79e2aab4bb154c678fd970e09eed9d2c87d6f7bd77954940  stream_attack.py
 6e7866b5347587ec74aea0fc1c7e2fcb67e13be77dbbbf0fab924cf612217ec0  adaptive_expert.h
 ```
+
+## Wider search and timing of alarms
+
+The second pass priced 12 variants of each of the first 24 candidates on Calgary. The unconstrained winner adds two averages. Restricting selection to fast minus slow gives a useful comparison, but cannot count as independent rediscovery. Neither learned detector copies the fast state to the slow state on an alarm.
+
+| Rule | Calgary savings | Canterbury savings | Calgary matches | Canterbury matches |
+|---|---:|---:|---:|---:|
+| Original single | 295 | 30,567 | 82 / 233 | 18 / 76 |
+| Additive winner | 2,581 | 4,219 | 35 / 233 | 11 / 76 |
+| Best fast minus slow | 831 | 27,765 | 80 / 233 | 15 / 76 |
+
+Savings are packet bytes against the same reference above. Each rule runs on its own evolving predictor. Matches pair each alarm at most once within 256 bytes either way. The denominator counts reference alarms. The stored arrays use tolerances 0, 32 and 256. Even equal counts can hide poor overlap.
+
+Run python3 transfer.py to audit the stored records. To rebuild, run the primary experiment above with both wire outputs redirected into wire.log in corpus order (combine stdout and stderr). Then run the following in the same directory with SRC pointing to research/regime and absolute corpus paths.
+
+```sh
+g++ -O3 -std=c++17 -ffp-contract=off "$SRC/overlap.cpp" -o overlap
+./overlap --test
+./refine "$CALGARY" training >refinement 2>refinement.cost
+python3 "$SRC/transfer.py" --select refinement
+for r in refined signedrule; do
+  log=${r%rule}
+  ./compare "$r" "$CALGARY" "$CANTERBURY" >"$log.log" 2>"$log.cost"
+  ./wire "$r" "$CALGARY" "$r-Calgary.bin" >"$r.wire" 2>&1
+  ./wire "$r" "$CANTERBURY" "$r-Canterbury.bin" >>"$r.wire" 2>&1
+done
+./overlap "$CALGARY" "$CANTERBURY" >overlap.log 2>overlap.cost
+python3 "$SRC/transfer.py" . >repeated.json
+```
+
+The original 288 trials used 366.394 CPU seconds, the two additional comparisons 75.0572, the four additional wire checks 21.47654 and the timing comparison 8.10435. CPU measurements vary by run. These experiments change no default codec.
