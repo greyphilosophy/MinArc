@@ -5,6 +5,21 @@ SINGLE = ('classes', 'prefix', 'layout', 'review', 'generator')
 MENU = ('large', *SINGLE, 'joint')
 
 
+def apply_classes(src):
+    def before(anchor, code):
+        nonlocal src
+        src = once(src, anchor, code + '\n' + anchor)
+
+    # Group words by their last left context. Reassignment costs no map.
+    before('unsigned char text[24];', 'U group;')
+    before('void scoreWords()', 'float affinity[64][64];')
+    src = once(src, 'w.bias+ageBonus', 'w.bias+affinity[contextKey(0)&63][w.group]+ageBonus')
+    before('w.bias+=', 'affinity[contextKey(0)&63][w.group]+=.03125f*e;')
+    anchor = 'if(id)vocab[id].stamp' if 'if(id)vocab[id].stamp' in src else 'if(id){vocab[id].stamp'
+    before(anchor, 'if(id)vocab[id].group=contextKey(0)&63;')
+    return src
+
+
 def generate(name):
     if name not in MENU:
         raise ValueError(name)
@@ -25,12 +40,7 @@ def generate(name):
     }""")
 
     if 'classes' in active:
-        # Group words by their last left context. Reassignment costs no map.
-        before('unsigned char text[24];', 'U group;')
-        before('void scoreWords()', 'float affinity[64][64];')
-        src = once(src, 'w.bias+ageBonus', 'w.bias+affinity[contextKey(0)&63][w.group]+ageBonus')
-        before('w.bias+=', 'affinity[contextKey(0)&63][w.group]+=.03125f*e;')
-        before('if(id)vocab[id].stamp', 'if(id)vocab[id].group=contextKey(0)&63;')
+        src = apply_classes(src)
     if 'prefix' in active:
         before('void consult(', 'float offset[256][2]; U side;')
         before('active=correction', '''side=features[Channels-1]>0;

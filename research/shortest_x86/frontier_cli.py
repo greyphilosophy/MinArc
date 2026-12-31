@@ -56,6 +56,8 @@ def main():
     vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
     vocab.add_argument('mode',choices=('audit','bench','build','native'))
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    product=subs.add_parser('word-product',help='close vocabulary and class obligations')
+    product.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     sil=subs.add_parser('sil',help='test five causal extensions to followers.large')
     sil.add_argument('mode',choices=('audit','bench','build','native'))
     sil.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -211,6 +213,14 @@ def main():
             print(json.dumps(runner.run(*(p.resolve() for p in args.paths))))
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
+        return
+    if args.command=='word-product':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.word_product import search
+        if len(args.paths) not in (0,4):
+            product.error('supply no paths or NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(search.build(*(p.resolve() for p in args.paths)) if args.paths else search.audit()))
         return
     if args.command in ('suffix','followers','vocabulary','sil'):
         import sys
