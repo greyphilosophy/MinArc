@@ -181,8 +181,11 @@ def read_outcome(data,temp):
         run("outcomes",["decode",packet],root,raw)
         return raw.read_bytes()
 
+SPATIAL_MODES = (4, 5, 6, 7, 9, 21)
+
+
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False):
     if causal:
         from collections import Counter
         from optimization import generators, graph_codec
@@ -399,6 +402,23 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     ledger[-1].update(forest=len(native),format_tree=len(tree))
                 if stats is not None:
                     stats["forest_saved"] = stats.get("forest_saved", 0) + old_size - len(buf)
+            if spatial and 4096 <= len(data) <= 8*MIB:
+                old_size = len(buf)
+                with tempfile.TemporaryDirectory(dir=temp) as td:
+                    root = Path(td)
+                    source, trial = root/"source", root/"trial"
+                    source.write_bytes(data)
+                    run("spatial", ["detect", source], root, trial)
+                    if int(trial.read_text()):
+                        for mode in SPATIAL_MODES:
+                            run("spatial", ["c", source, str(mode)], root, trial)
+                            candidate = trial.read_bytes()
+                            if len(candidate) < len(buf):
+                                check(decode_member(candidate,len(data),size,MAGIC,(),root)==data,
+                                      "spatial replay mismatch")
+                                buf = candidate
+                if stats is not None:
+                    stats["spatial_saved"] = stats.get("spatial_saved",0)+old_size-len(buf)
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
@@ -429,6 +449,12 @@ def decode_member(data, n, size, magic, members, temp):
     tag = data[:1]
     if tag == b"\0":
         return data[1:]
+    if data[:4] == b"SPB1" and not SLIM:
+        check(len(data)>=22 and int.from_bytes(data[4:8],"little")==n, "invalid SPB1")
+        packet, restored = temp/"spatial.packet", temp/"spatial.raw"
+        packet.write_bytes(data)
+        run("spatial", ["d",packet],temp,restored)
+        return restored.read_bytes()
     if magic == b"MNX1":
         from optimization.layout import recover as restore_layout
         check(n == size, "expected one layout member")
@@ -586,6 +612,8 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--spatial",action="store_true",
+                               help="compare inferred bilevel layouts (requires SPB1 reader)")
                 p.add_argument("--forest",action="store_true",
                                help="try gated forest and recursive formats (OCF2/OFT1)")
                 p.add_argument("--generators",action="store_true",
@@ -762,7 +790,8 @@ def main():
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
                      joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,
-                     paq=not SLIM and args.paq,causal=not SLIM and args.generators,forest=not SLIM and args.forest)
+                     paq=not SLIM and args.paq,causal=not SLIM and args.generators,forest=not SLIM and args.forest,
+                     spatial=not SLIM and args.spatial)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -819,6 +848,9 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if "spatial_saved" in stats:
+            report["spatial_saved"] = stats.pop("spatial_saved")
+            incumbent += report["spatial_saved"]
         if "forest_saved" in stats:
             report["forest_saved"] = stats.pop("forest_saved")
             incumbent += report["forest_saved"]
