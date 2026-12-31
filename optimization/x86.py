@@ -10,6 +10,10 @@ if __name__=='__main__':
         sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.applicability.primitive',*args[1:]]))
     if args and args[0]=='derived':
         sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.applicability.derived',*args[1:]]))
+    if args and args[0]=='admission':
+        from research.shortest_x86.admission.cli import main
+        main(args[1:])
+        raise SystemExit(0)
     if args and args[0]=='successors':
         from research.shortest_x86.successors.cli import main
         main(args[1:])
@@ -55,5 +59,5 @@ if __name__=='__main__':
     else:
         driver=root/'unified.py'
         if args and args[0] in ('-h','--help'):
-            print('Additional search commands:',', '.join([*tools,*discover,'primitive','derived','applicability','recurrence','calibration','quant','guild','successors','forum-port']),flush=True)
+            print('Additional search commands:',', '.join([*tools,'admission',*discover,'primitive','derived','applicability','recurrence','calibration','quant','guild','successors','forum-port']),flush=True)
     raise SystemExit(subprocess.call([sys.executable,driver,*args]))
