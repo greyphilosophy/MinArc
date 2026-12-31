@@ -84,6 +84,9 @@ for unit in Segments Reconstruction; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
   lean -DwarningAsError=true "proofs/${unit}Tests.lean"
 done
+lean -DwarningAsError=true proofs/Steiner.lean
+lean -DwarningAsError=true proofs/SteinerResults.lean
+python3 -m unittest optimization.test_steiner
 python3 -m optimization.graph_proof > "$build/proofs/MeasuredGraph.lean"
 lean --root="$build" -DwarningAsError=true "$build/proofs/MeasuredGraph.lean"
 lean -DwarningAsError=true -o "$build/proofs/Switch.olean" proofs/Switch.lean
