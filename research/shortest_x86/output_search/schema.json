@@ -1,0 +1,234 @@
+{
+  "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "discovery": {
+    "wall": 2.6909873919994425,
+    "user": 1.0560330000000002,
+    "system": 0.079103
+  },
+  "jobs": 4,
+  "records": 241,
+  "specs": {
+    "digits": {
+      "start": 1593288,
+      "stop": 1969505,
+      "end": 1970397,
+      "outer": [],
+      "skip": 9,
+      "inner": [],
+      "bias": -1,
+      "marks": [
+        0
+      ],
+      "hits": 0
+    },
+    "headers": {
+      "start": 1593288,
+      "stop": 1967336,
+      "end": 1970397,
+      "outer": [
+        35,
+        33,
+        32,
+        114,
+        110,
+        101,
+        119,
+        115,
+        32
+      ],
+      "skip": 0,
+      "inner": [],
+      "bias": -1,
+      "marks": [
+        0
+      ],
+      "hits": 0
+    },
+    "counts": {
+      "start": 1593288,
+      "stop": 1965723,
+      "end": 1970397,
+      "outer": [
+        35,
+        33,
+        32,
+        114,
+        110,
+        101,
+        119,
+        115,
+        32
+      ],
+      "skip": 0,
+      "inner": [
+        76,
+        105,
+        110,
+        101,
+        115,
+        58,
+        32
+      ],
+      "bias": -1,
+      "marks": [
+        0,
+        1
+      ],
+      "hits": 181
+    }
+  },
+  "setup": {
+    "wall": 25.367664153000078,
+    "user": 10.204458,
+    "system": 0.611098
+  },
+  "rows": [
+    {
+      "index": 9,
+      "tokens": false,
+      "source": 3141622,
+      "packet": 676175,
+      "overhead": 3369,
+      "bytes": 679544,
+      "sha": "a1469526fcdbc2afa6ae92952ade4168ce1dfbd5e6dda1e07a67b888476d4fd8",
+      "encode_with_compile": {
+        "wall": 126.45600058400123,
+        "user": 58.488027,
+        "system": 0.701873
+      },
+      "native": {
+        "wall": 170.14751037099995,
+        "user": 81.56954000000002,
+        "system": 0.754602
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 297.4664334530007,
+        "user": 140.715663,
+        "system": 1.538197
+      },
+      "plan": "control",
+      "worker": {
+        "wall": 297.46789025900034,
+        "user": 140.71704,
+        "system": 1.538317
+      },
+      "peak_kib": [
+        78492,
+        73216
+      ]
+    },
+    {
+      "index": 9,
+      "tokens": false,
+      "source": 3141622,
+      "packet": 675629,
+      "overhead": 3475,
+      "bytes": 679104,
+      "sha": "756ab52ec60faed18e993cb3e9f409f786230116bd52b7f09d310f5d40a7f2a6",
+      "encode_with_compile": {
+        "wall": 87.10251862699988,
+        "user": 48.483149000000004,
+        "system": 0.660216
+      },
+      "native": {
+        "wall": 125.38390137900024,
+        "user": 66.285327,
+        "system": 0.7142499999999999
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 212.77803639700142,
+        "user": 114.97249899999998,
+        "system": 1.3952189999999998
+      },
+      "plan": "digits",
+      "worker": {
+        "wall": 212.77993406799942,
+        "user": 114.974296,
+        "system": 1.39533
+      },
+      "peak_kib": [
+        78492,
+        73344
+      ]
+    },
+    {
+      "index": 9,
+      "tokens": false,
+      "source": 3141622,
+      "packet": 675603,
+      "overhead": 3517,
+      "bytes": 679120,
+      "sha": "99756a1f30638a94a200eacdf1e06d853c8aec393c5e8010bc5d7430ff009edd",
+      "encode_with_compile": {
+        "wall": 104.82825166300063,
+        "user": 52.620087000000005,
+        "system": 0.7342429999999999
+      },
+      "native": {
+        "wall": 115.10084889800055,
+        "user": 64.154093,
+        "system": 0.6441690000000001
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 220.53648962199986,
+        "user": 117.18866999999999,
+        "system": 1.4514520000000002
+      },
+      "plan": "headers",
+      "worker": {
+        "wall": 220.5402383620003,
+        "user": 117.191482,
+        "system": 1.452469
+      },
+      "peak_kib": [
+        78492,
+        73216
+      ]
+    },
+    {
+      "index": 9,
+      "tokens": false,
+      "source": 3141622,
+      "packet": 675401,
+      "overhead": 3639,
+      "bytes": 679040,
+      "sha": "ba88fdf6dfb794f9672f5aab9e1c77d206cc7970f0c9d130d049e46a2bba6312",
+      "encode_with_compile": {
+        "wall": 103.06762649700067,
+        "user": 49.975271000000006,
+        "system": 1.2427970000000002
+      },
+      "native": {
+        "wall": 159.35091227700104,
+        "user": 74.26167000000001,
+        "system": 0.7285739999999998
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 263.34635161500046,
+        "user": 124.58332200000001,
+        "system": 2.029665
+      },
+      "plan": "counts",
+      "worker": {
+        "wall": 263.34828455000024,
+        "user": 124.585166,
+        "system": 2.029766
+      },
+      "peak_kib": [
+        78492,
+        73216
+      ]
+    }
+  ],
+  "best": "counts",
+  "total": {
+    "wall": 324.078739356999,
+    "user": 510.29013,
+    "system": 7.938136
+  },
+  "parent_peak_kib": 78492
+}
