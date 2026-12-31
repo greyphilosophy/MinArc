@@ -340,3 +340,9 @@ Build with `bash core/build.sh`, then try
 `python3 minarc.py decompress output.mna restored`.
 The [benchmark driver](research/bench_forest.py) compares these offers
 against a saved one-member incumbent and a separately installed PAQ8PX.
+
+### Inferred bilevel images
+
+After rebuilding with `bash core/build.sh`, use `python3 minarc.py compress INPUT OUTPUT --spatial`
+to compare six spatial models against the incumbent for eligible General chunks.
+Older readers need an update for SPB1. See [geometry discovery, costs and proof scope](proofs/SPATIAL.md).

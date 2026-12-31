@@ -1,0 +1,103 @@
+{
+  "raw": 513216,
+  "sha": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+  "rows": [
+    {
+      "mode": 4,
+      "width": 216,
+      "payload": 19634,
+      "total": 19739,
+      "sha": "c7286e1e1450ec7c4fb384497035fad84b58492f73cbde3834ec9aeb95441e02",
+      "encode": [
+        72.067037,
+        36.086101
+      ],
+      "decode": [
+        24.896002,
+        19.256598
+      ]
+    },
+    {
+      "mode": 5,
+      "width": 216,
+      "payload": 19363,
+      "total": 19468,
+      "sha": "5b564a6483347792dba588074baf85fe777adbc5db5f551ee4a0ba4a31cc9cc4",
+      "encode": [
+        34.78294,
+        23.018235
+      ],
+      "decode": [
+        4.604174,
+        4.521941
+      ]
+    },
+    {
+      "mode": 6,
+      "width": 216,
+      "payload": 19597,
+      "total": 19702,
+      "sha": "230f8bb6fb2d530ea585891b991f5c20af7994b854e53f2ced763119c560a2c8",
+      "encode": [
+        4.549425,
+        4.507194
+      ],
+      "decode": [
+        5.719871,
+        5.632724
+      ]
+    },
+    {
+      "mode": 7,
+      "width": 216,
+      "payload": 19579,
+      "total": 19684,
+      "sha": "491c8a6f20f6f5b741c2e303bf6f55ef96a8d433a8d523d35f1e2a0584132ff1",
+      "encode": [
+        5.574363,
+        5.245357
+      ],
+      "decode": [
+        25.493523,
+        23.794412
+      ]
+    },
+    {
+      "mode": 9,
+      "width": 216,
+      "payload": 19513,
+      "total": 19618,
+      "sha": "a8735a2e6e2d9a966bc381fe60750c156ffbc928cc7df85b05f6ddcfd8eceb73",
+      "encode": [
+        8.743257,
+        8.50408
+      ],
+      "decode": [
+        29.717285,
+        27.514076
+      ]
+    },
+    {
+      "mode": 21,
+      "width": 216,
+      "payload": 19363,
+      "total": 19468,
+      "sha": "066ccea3fa8e4efcedc99749b64a50f5dc3fb302fcb176d761a23b6e203e6dda",
+      "encode": [
+        7.305726,
+        6.468852
+      ],
+      "decode": [
+        7.150298,
+        6.348342
+      ]
+    }
+  ],
+  "minimum": 19468,
+  "reader": 43640,
+  "peak_kib": 28672,
+  "total": [
+    230.68233,
+    170.926217
+  ]
+}
