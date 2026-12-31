@@ -111,3 +111,59 @@ class ProofSearch(unittest.TestCase):
             path = Path(tmp)/"Example.lean"
             path.write_text(source(proofs))
             check(os.environ["PROOF_LEAN"], path)
+
+
+if __package__:
+    from . import alu_search as alu
+else:
+    import alu_search as alu
+
+
+def rotate_xor():
+    data = bytearray([0])
+    for _ in range(23):
+        x = data[-1]
+        data.append((((x<<1)|(x>>7))^129)&255)
+    return bytes(data)
+
+
+class ExtendedALU(unittest.TestCase):
+    def test_profile(self):
+        self.assertEqual(len(alu.OPS),1545)
+        self.assertEqual(alu.orbit_cover(), (0,1,2))
+        for raw,f in alu.OPS.items():
+            self.assertIsNone(replay(raw+alu.STORE+alu.RET,1,2,alu=alu.OPS))
+            self.assertEqual(replay(raw+alu.STORE+alu.RET,1,3,alu=alu.OPS),bytes([f(0)]))
+        for bad in ("d0d0","d0d8","f6f0","0480e2fd","d0"):
+            self.assertIsNone(replay(bytes.fromhex(bad)+alu.RET,1,10,alu=alu.OPS))
+
+    def test_wider_minima(self):
+        ramp = bytes(range(0,60,3))
+        self.assertEqual(discover(ramp,101)[1]["lower"],10)
+        for data,fuel,expected in [
+            (ramp,61,6), (bytes(range(42,74)),98,8),
+            (bytes(range(42,74)),96,35), (bytes([7,248])*10,62,8),
+            (rotate_xor(),97,8), (b"",2,1), (bytes(20),41,4),
+        ]:
+            code,r = alu.discover(data,fuel)
+            self.assertEqual((r["lower"],len(code)),(expected,expected))
+            self.assertEqual(replay(code,len(data),fuel,alu=alu.OPS),data)
+        self.assertIsNone(replay(alu.discover(ramp,61)[0],20,61))
+        self.assertTrue(alu.discover(b"abcxyzdef")[1]["open"])
+        _,conflict = alu.discover(b"ABACABAC")
+        self.assertEqual(conflict["events"][-1]["rule"],"successor")
+        self.assertEqual(conflict["lower"],11)
+
+    @unittest.skipUnless(os.getenv("PROOF_LEAN"), "set PROOF_LEAN to Lean executable")
+    def test_wide_proofs(self):
+        proofs = ""
+        for i,(data,fuel) in enumerate([
+            (bytes(range(0,60,3)),61), (rotate_xor(),97),
+            (bytes(range(42,74)),96), (bytes(5),11), (b"abcxyzdef",60), (b"ABACABAC",60),
+        ]):
+            code,report = alu.discover(data,fuel)
+            proofs += alu.certificate(data,code,report,f"wide{i}")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"Wide.lean"
+            path.write_text(alu.source(proofs))
+            check(os.environ["PROOF_LEAN"], path)

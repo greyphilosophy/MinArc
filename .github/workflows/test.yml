@@ -35,6 +35,8 @@ jobs:
       - run: python3 research/shortest_x86/frontier_cli.py followers obligations
       - run: python3 -m unittest research.shortest_x86.word_product.test_search
       - run: python3 research/shortest_x86/frontier_cli.py word-product
+      - run: python3 -m unittest research.shortest_x86.recipe_proof.test_search
+      - run: python3 research/shortest_x86/frontier_cli.py recipe-proof
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Quant.lean
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Prices.lean
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Region.lean
@@ -60,3 +62,6 @@ jobs:
           lean -DwarningAsError=true Learned.lean
           lean -DwarningAsError=true LearnedPrice.lean
           python3 -m unittest test_overlap test_learned
+          lean -DwarningAsError=true Levin.lean
+          lean -DwarningAsError=true LevinPrice.lean
+          python3 -m unittest test_levin

@@ -46,6 +46,9 @@ def main():
     experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
     for arg in ('directory', 'corpus', 'control', 'cache'):
         experts.add_argument(arg, type=Path, nargs='?')
+    learning=subs.add_parser('learning',help='measure eight online word learning variants')
+    learning.add_argument('mode',choices=('audit','screen','bench','native'))
+    learning.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     calibration=subs.add_parser('calibration',help='compare stratified, uncertainty and packed reader screens')
     calibration.add_argument('mode', choices=('audit','prescreen','screen','bench'))
     calibration.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -59,6 +62,8 @@ def main():
     vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
     vocab.add_argument('mode',choices=('audit','bench','build','native'))
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    recipes=subs.add_parser('recipe-proof',help='search recursive prefix edits or certify the archived Calgary run')
+    recipes.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     product=subs.add_parser('word-product',help='close vocabulary and class obligations')
     product.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     ca=subs.add_parser('classage',help='combine word classes with age and use counts')
@@ -208,6 +213,14 @@ def main():
         from research.shortest_x86.forum_port.portfolio import run
         run(*(p.resolve() for p in args.paths))
         return
+    if args.command=='learning':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.learning.runner import run
+        if len(args.paths)!={'audit':0,'screen':2,'bench':4,'native':4}[args.mode]:
+            learning.error('audit takes no paths, screen needs NEW_DIRECTORY SIGNALS, bench/native need NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(run(args.mode, *(p.resolve() for p in args.paths))))
+        return
     if args.command=='calibration':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -246,6 +259,14 @@ def main():
             print(json.dumps(runner.run(*(p.resolve() for p in args.paths))))
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
+        return
+    if args.command=='recipe-proof':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.recipe_proof import search
+        if len(args.paths) not in (0,3):
+            recipes.error('supply no paths or NEW_DIRECTORY PRIVATE_SEED CALGARY')
+        print(json.dumps(search.run(*(p.resolve() for p in args.paths)) if args.paths else search.audit()))
         return
     if args.command=='word-product':
         import sys
