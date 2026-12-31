@@ -1,0 +1,19 @@
+{
+  "cost": {
+    "wall": 230.06185157999425,
+    "parent": 6.4738382219999995,
+    "child_user": 130.98892700000002,
+    "child_system": 10.153792
+  },
+  "image": "d700bdd7d018bc223e3323792ec796f56ffbbad84590da1457cbb8e3b69d6a1b",
+  "trace": "020066765964a210a07a667b350a0733a27eac9a107efb09a465c1b79752c0d6",
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "size": 3141622,
+  "native": false,
+  "all": {
+    "wall": 230.6920126200057,
+    "parent": 6.500328576,
+    "child_user": 131.170958,
+    "child_system": 10.223645
+  }
+}

@@ -29,3 +29,31 @@ Auto uses closure where applicable and branch elsewhere. Worst-case search remai
 [History](history.py) replays published byte counts. The 15-region experiment allows arbitrary tree choices and charges each tree once plus a common 567 bytes. It omits any extra switching metadata, giving mixed plans a favorable comparison. The winner uses one tree and matches a recorded archive. The 36-file test chooses among separate complete archives per file. Neither test re-encodes the corpus. The existing round-trip workflow separately exercises the codec.
 
 The approach builds on Rissanen's MDL principle, Bellman's dynamic programming, Picard's maximum closure formulation, Edmonds and Karp's flow algorithm, and Land and Doig's branch and bound. See [research credits](../RESEARCH.md).
+
+### Guild Atlas recommendations
+
+From the repository root, point MinArc at a trusted local SQLite Atlas and
+supply a registry ID and one or more seeds in that registry.
+
+```sh
+python3 -m optimization.guild "$ATLAS_DB" "$REGISTRY" "$SEED"
+python3 -m unittest optimization.test_guild
+lean -DwarningAsError=true proofs/Guild.lean
+```
+
+Each JSON line compares the smallest mapped visit, the best option after
+measured slow terminals, and the final recommendation after Blacksmith
+refinements. The reader opens a read-only snapshot per seed. It expects
+`runs.layers` to contain zlib-compressed JSON with a context and visit
+layers. The mapped visit index identifies the original route. Slow routes
+carry their path and codec. Fused Blacksmith prices already include tables
+and framing. Optional numerical receipts in `numerical_models` must match
+the registry, seed and root, attest exact recovery, and reconcile the chosen
+packet with the outer header and numerical layout. Trial-only prices are
+excluded. Older databases without that table still work.
+
+The optimizer ranks one window at a time by recorded packet bytes with
+installed decoders shared. Ties retain the earlier option. CPU metadata
+is advisory. The reader does not run codecs or certify replay, enforce a
+CPU limit, or price a standalone decoder. Overlapping windows must not be
+summed as an archive estimate. No database, worker or archive is modified.

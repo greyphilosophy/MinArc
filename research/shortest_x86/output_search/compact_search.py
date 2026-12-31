@@ -29,7 +29,7 @@ def layout(image, packet):
                 trailer=len(image)-rx_end, bss=bss)
 
 
-def run_case(data, out, augment, compact):
+def run_case(data, out, augment, compact, *, overlap=None):
     begin = clock()
     plan = (1,1) if augment else None
     flags = ['gcc','-std=c11','-Wall','-Werror','-fno-pie', f'-DSIZE={len(data)}',
@@ -38,6 +38,8 @@ def run_case(data, out, augment, compact):
     rows = []
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         w = Path(tmp)
+        if overlap:
+            flags.append(f'-DOVERLAP={overlap}')
         objects = []
         if compact:
             flags.append('-DCOMPACT_GRAMMAR')
@@ -52,7 +54,10 @@ def run_case(data, out, augment, compact):
         (w/'packet').write_bytes(packet)
         command(w,'as','--64','--defsym',f'SIZE={len(data)}',HERE/'direct.S','-o','emit.o')
         setup = elapsed(begin)
-        for form in (FORMS[1:] if compact else FORMS[:1]):
+        forms = FORMS[1:] if compact else FORMS[:1]
+        if overlap is not None:
+            forms = ('small',)
+        for form in forms:
             start = clock()
             small = form == 'small'
             command(w,*flags,'-Oz' if small else '-Os','-ffreestanding',
@@ -60,8 +65,14 @@ def run_case(data, out, augment, compact):
             command(w,'ld','-s',*(['-z','nosectionheader'] if small else []),
                     '-T',HERE/'predict.ld','decode.o',*objects,'emit.o','-o','image')
             image = (w/'image').read_bytes()
-            replay = verify(image,data,w)
+            if overlap is None:
+                replay = verify(image,data,w)
+            else:
+                with tempfile.TemporaryDirectory(dir=w) as clean:
+                    replay = verify(image,data,Path(clean))
             name = ('aug-' if augment else 'seq-') + form
+            if overlap is not None:
+                name = f'overlap-{overlap}'
             (out/(name+'.run')).write_bytes(image)
             rows.append(dict(name=name, sha=digest(image), bytes=len(image),
                              packet=len(packet), overhead=len(image)-len(packet),
@@ -71,6 +82,9 @@ def run_case(data, out, augment, compact):
                       packet_sha=digest(packet), trace_sha=digest(trace),
                       predictions=len(trace)//2, peak_KiB=[
                           resource.getrusage(i).ru_maxrss for i in (0,-1)])
+        if overlap is not None:
+            result['total'] = elapsed(begin)
+            return result
         # The parent compares the actual bytes, not just digests.
         for name in ('trace','packet'):
             (w/name).rename(out/(rows[0]['name']+'.'+name))

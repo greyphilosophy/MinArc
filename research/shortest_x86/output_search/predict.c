@@ -96,12 +96,19 @@ static int score(int *w, int *x, int n) {
     return z;
 }
 
+#if POLICY == 7 || POLICY == 8
+#include "competition.h"
+#elif defined(POLICY)
+#include "adaptive.h"
+#else
 static void learn(int *w, int *x, int n, int error) {
     for (int j=0; j<n; ++j) {
         int step = (x[j]*error)/(1<<RATE);
         w[j] = clip(w[j]+step,32767);
     }
 }
+
+#endif
 
 #ifdef BOUNDARY
 #ifdef COMPACT_GRAMMAR
@@ -223,6 +230,9 @@ static void transform(void) {
             int m=n;
             if (EXTRA) x[m++]=match ? (((candidate>>k)&1) ? 1 : -1)*
                 (64+logit[match>255 ? 255 : match]) : 0;
+#if POLICY == 7 || POLICY == 8
+            p=choose(prefix,256+a,x,m);
+#else
 #ifdef OBJECT
             // The original match coefficient stays at index 17.
             if (active) {
@@ -250,14 +260,62 @@ static void transform(void) {
                 p=refine(z, prefix, k, local, context, x, m);
 #endif
             }
+#endif
+#if defined(OVERLAP) && OVERLAP >= 4
+            // Two overlapping routes: learned base and a calibration cell.
+            // Condition on base confidence and agreement with causal copies.
+            static struct Cell { U count[2], prior; } cells[OVERLAP==7 ? 9216 : 1152];
+            U route=(match ? 1+((candidate>>k)&1) : 0);
+            if (i && ((256+a)>>(k+1))==prefix)
+                route+=3*(1+((a>>k)&1));
+            U bin=(U)p>>5;
+            U index=bin+128*route;
+            if (OVERLAP==7) index+=128*9*k;
+            struct Cell *cell=&cells[index];
+            U *counts=cell->count, total=counts[0]+counts[1];
+            U member=bin*32+16;
+            if (OVERLAP!=4)
+                member=(counts[1]*4096+16*member+total/2)/(total+16);
+            if (!member) member=1;
+            if (member>=4096) member=4095;
+            U w=OVERLAP==5 ? 1024 : cell->prior+1;
+            U base=p;
+            p=((4096-w)*base+w*member+2048)>>12;
+#elif defined(OVERLAP)
+            // Full binary support plus two possible singleton continuations.
+            // Redistribute missing slots to the base. Round once, ties to one.
+            int mass=16*p;
+            if ((OVERLAP&1) && match)
+                mass+=4096*(int)((candidate>>k)&1)-p;
+            if ((OVERLAP&2) && i && (256+a)>>(k+1)==prefix)
+                mass+=4096*(int)((a>>k)&1)-p;
+            p=(mass+8)/16;
+#endif
 #ifdef TRACE
             static FILE *trace;
             if (!trace) trace=fopen("trace","wb");
             if (!trace || putc(p&255,trace)==EOF || putc(p>>8,trace)==EOF) exit(2);
 #endif
             unsigned y=bit(p,(data[i]>>k)&1);
+#if defined(OVERLAP) && OVERLAP >= 4
+            // Bayesian update after observing y. Reserve one unit per route.
+            U hit=w*(y ? member : 4096-member);
+            U other=(4096-w)*(y ? base : 4096-base);
+            cell->prior=(4094ull*hit+(hit+other)/2)/(hit+other);
+            ++counts[y];
+            if (total>=1023) { counts[0]>>=1; counts[1]>>=1; }
+            p=base; // Train the base expert on its own errors.
+#endif
             if (MIX) {
+#if POLICY == 7 || POLICY == 8
+                compete(prefix,256+a,x,m,(int)y);
+#else
                 int err=(int)y*4096-p;
+#ifdef POLICY
+                adaptive_learn(0,x,m,err);
+                adaptive_learn(prefix,x,m,err);
+                adaptive_learn(256+a,x,m,err);
+#else
 #ifdef FORUM
                 feedback(prefix, err);
 #endif
@@ -267,6 +325,8 @@ static void transform(void) {
                 learn(weights[0],x,m,err);
                 if (MIX>=2) learn(local,x,m,err);
                 if (MIX>=3) learn(context,x,m,err);
+#endif
+#endif
             }
             for (int j=0; j<n; ++j) adapt(s[j],y);
             if (y!=((candidate>>k)&1)) match=0;
@@ -282,7 +342,16 @@ static void transform(void) {
 }
 
 #ifdef ENCODE
+#ifdef SCREEN
+int main(int argc, char **argv) {
+    if (argc!=4) return 2;
+    for (int i=0; i<3; ++i) {
+        selected[i]=atoi(argv[i+1]);
+        if (selected[i]<1 || selected[i]>16) return 2;
+    }
+#else
 int main(void) {
+#endif
     if (fread(data,1,SIZE,stdin)!=SIZE) return 1;
     transform();
     for (int k=24; k>=0; k-=8) WRITE(lo>>k);

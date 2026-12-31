@@ -38,12 +38,20 @@ def tokens(folder, target):
     return (folder/'stream3').read_bytes()
 
 
-def build(folder, target, source, index, tokenized, *, definitions=()):
+def build(folder, target, source, index, tokenized, *, definitions=(), policy=0, gains=None):
     start = clock()
     orders, functions, extra, shift, bits = MODELS[index]
     flags = ['gcc', '-std=c11', '-Wall', '-Werror', '-fno-pie',
              f'-DSIZE={len(source)}', f'-DORDER={sum(1<<i for i in orders)}',
              f'-DMIX={functions}', f'-DEXTRA={extra}', f'-DRATE={shift}', f'-DBITS={bits}']
+    if policy:
+        if index != 9 or tokenized or policy not in range(1, 10):
+            raise ValueError('invalid adaptive production')
+        flags.append(f'-DPOLICY={policy}')
+    if policy == 9:
+        if not gains or len(gains)!=3 or any(type(v)!=int or v<1 or v>16 for v in gains):
+            raise ValueError('invalid gains')
+        flags.extend(f'-D{name}_GAIN={v}' for name,v in zip(('GLOBAL','LOCAL','CONTEXT'),gains))
     flags.extend(definitions)
     command(folder, *flags, '-O3', '-DENCODE', '-no-pie', HERE/'predict.c', '-o', 'encode')
     packet = command(folder, './encode', data=source)

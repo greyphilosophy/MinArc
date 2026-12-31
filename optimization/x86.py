@@ -14,9 +14,13 @@ if __name__=='__main__':
         from research.shortest_x86.successors.cli import main
         main(args[1:])
         raise SystemExit(0)
+    if args and args[0]=='quant-envelope':
+        sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.quant.envelope', *args[1:]]))
     if args and args[0]=='quant':
         sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.quant.search', *args[1:]]))
     tools={
+        'output-overlap': 'output_search/overlap.py',
+        'output-learned': 'output_search/learned.py',
         'output-forum': 'output_search/forum.py',
         'output-schema': 'output_search/schema_search.py',
         'output-distant': 'output_search/distant.py',
@@ -26,6 +30,7 @@ if __name__=='__main__':
         'output-invent': 'output_search/invent.py',
         'output-residual': 'output_search/residual_search.py',
         'output-predict': 'output_search/predict.py',
+        'output-rate': 'output_search/rate.py',
         'output-discover': 'output_search/discover.py',
         'output-object': 'output_search/object_search.py',
         'output-sequence': 'output_search/sequence_search.py',

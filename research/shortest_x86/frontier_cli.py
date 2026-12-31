@@ -56,6 +56,8 @@ def main():
     vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
     vocab.add_argument('mode',choices=('audit','bench','build','native'))
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    product=subs.add_parser('word-product',help='close vocabulary and class obligations')
+    product.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     sil=subs.add_parser('sil',help='test five causal extensions to followers.large')
     sil.add_argument('mode',choices=('audit','bench','build','native'))
     sil.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -166,6 +168,12 @@ def main():
     residual=subs.add_parser('conditional',help='check or replay the conditional Calgary frontier')
     residual.add_argument('directory',type=Path,nargs='?',help='linked build directory or winning ELF')
     residual.add_argument('--calgary',type=Path,help='replay selected ELF on full concatenation')
+    joint=subs.add_parser('weighted-joint',help='price Calgary coefficients, tables and side endpoints')
+    joint.add_argument('control',type=Path)
+    joint.add_argument('calgary',type=Path)
+    joint.add_argument('events',type=Path)
+    joint.add_argument('directory',type=Path)
+    joint.add_argument('--replay',action='store_true')
     weighted=subs.add_parser('weighted-masks',help='synthesize Calgary mask arithmetic')
     weighted.add_argument('control',type=Path)
     weighted.add_argument('output',type=Path)
@@ -178,6 +186,10 @@ def main():
     db.add_argument("--fallback",type=Path,help="also offer the pinned 569579-byte standalone image")
     db.add_argument("--free",action="store_true",help="omit the second-term penalty during fitting")
     args=parser.parse_args()
+    if args.command=='weighted-joint':
+        from synthesis.runner import run
+        print(json.dumps(run(args),indent=2))
+        return
     if args.command=="shannon":
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
@@ -223,6 +235,14 @@ def main():
             print(json.dumps(runner.run(*(p.resolve() for p in args.paths))))
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
+        return
+    if args.command=='word-product':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.word_product import search
+        if len(args.paths) not in (0,4):
+            product.error('supply no paths or NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(search.build(*(p.resolve() for p in args.paths)) if args.paths else search.audit()))
         return
     if args.command in ('suffix','followers','vocabulary','sil'):
         import sys

@@ -7,6 +7,7 @@ from pathlib import Path
 from ..recurrence.search import BASE, build, generate, r
 from ..recurrence.audit import certificate
 from ..recurrence.runner import native
+from .region import screen
 
 HERE = Path(__file__).resolve().parent
 
@@ -41,7 +42,7 @@ def run(w, incumbent, trace):
     menu = list(
         product((1, 8, 64), (0, 6, 10), (1, 4, 16), (0,), (8192, 16384, 65536), (0, 1))
     )
-    prefix = probe(menu, 524288)
+    prefix = screen(menu, probe, 524288)
     ranked = sorted(prefix, key=lambda x: -x["gain"])
     finalists = [
         next(

@@ -8,6 +8,9 @@ lean -DwarningAsError=true research/shortest_x86/DoublePrices.lean
 python3 -m unittest optimization.test_guild_search
 lean -DwarningAsError=true proofs/X86General.lean
 lean -DwarningAsError=true proofs/WalshOffer.lean
+python3 research/shortest_x86/output_search/rate_check.py
+lean -DwarningAsError=true research/shortest_x86/output_search/AdaptiveRate.lean
+lean -DwarningAsError=true research/shortest_x86/output_search/RateMinimum.lean
 python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
 (
   cd research/shortest_x86
@@ -149,6 +152,8 @@ lean -DwarningAsError=true proofs/Structured.lean
   python3 ../frontier_cli.py shtuka --audit
 )
 lean -DwarningAsError=true proofs/Causal.lean
+python3 -m unittest research.gap.test_ledger
+lean -DwarningAsError=true -o "$build/proofs/PayloadGap.olean" proofs/PayloadGap.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
 lean -DwarningAsError=true proofs/DecodedGradient.lean
 lean -DwarningAsError=true proofs/WeightGeometry.lean
@@ -227,6 +232,8 @@ python3 research/shortest_x86/frontier_cli.py row-layout audit
 python3 -m unittest research.shortest_x86.rowbank.test_search
 python3 research/shortest_x86/frontier_cli.py rowbank audit
 python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
+lean -DwarningAsError=true research/shortest_x86/synthesis/Joint.lean
+(cd research/shortest_x86 && python3 -m unittest test_weighted_joint)
 
 (
   cd research/shortest_x86/sharing
@@ -234,11 +241,13 @@ python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
   LEAN_PATH="$build" lean -DwarningAsError=true ExpertLedger.lean
   lean -DwarningAsError=true -o "$build/Shared.olean" Shared.lean
   lean -DwarningAsError=true Specialization.lean
+  lean -DwarningAsError=true Packed.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
 )
 python3 -m unittest research.shortest_x86.sharing.test_experts
 python3 research/shortest_x86/frontier_cli.py causal-experts audit
 python3 -m unittest research.shortest_x86.sharing.test_shared
+python3 -m unittest research.shortest_x86.sharing.test_packed
 python3 research/shortest_x86/frontier_cli.py shared-corrections audit
 (
   cd research/shortest_x86/architecture
