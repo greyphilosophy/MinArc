@@ -113,6 +113,10 @@ lean -DwarningAsError=true proofs/Structured.lean
   lean -DwarningAsError=true -o "$build/Intermediate.olean" Intermediate.lean
   lean -DwarningAsError=true -o "$build/Pruning.olean" Pruning.lean
   lean -DwarningAsError=true BranchSearch.lean
+  lean -DwarningAsError=true Gain.lean
+  lean -DwarningAsError=true gain_evidence/Ledger.lean
+  python3 -m unittest test_gain
+  python3 ../frontier_cli.py gain --audit
   python3 -m unittest test_classes test_intermediate test_pruning test_branch_search
   python3 ../frontier_cli.py intermediate --audit
   python3 ../frontier_cli.py intermediate --prune --audit

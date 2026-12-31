@@ -82,6 +82,10 @@ def main():
     modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
     modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
     branches=subs.add_parser('branches',help='prune Calgary predictor and transform choices')
+    gain=subs.add_parser('gain',help='screen residual features and price Calgary branches')
+    gain.add_argument('--audit',action='store_true')
+    for arg in ['cache','calgary','image','directory']:
+        gain.add_argument(arg,type=Path,nargs='?')
     mode=branches.add_mutually_exclusive_group()
     mode.add_argument('--audit',action='store_true')
     mode.add_argument('--compare',action='store_true',help='also replay the full grid')
@@ -125,6 +129,14 @@ def main():
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)
+    if args.command=='gain':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import gain_search
+        if not args.audit and not args.directory:
+            gain.error('expected --audit or CACHE CALGARY IMAGE DIRECTORY')
+        print(json.dumps(gain_search.run(args),indent=2))
+        return
     if args.command=='branches':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))

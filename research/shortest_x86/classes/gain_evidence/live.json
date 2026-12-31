@@ -1,0 +1,48 @@
+{
+  "physical": {
+    "wall": 0.673314,
+    "user": 0.12736,
+    "system": 0.115292,
+    "cpu": 0.242652,
+    "max_process_KiB": 18136
+  },
+  "bound": {
+    "time": {
+      "wall": 86.117395,
+      "user": 38.611476,
+      "system": 9.15675,
+      "cpu": 47.768226,
+      "max_process_KiB": 73284
+    },
+    "replayed": [
+      10
+    ]
+  },
+  "pilot": {
+    "time": {
+      "wall": 141.550305,
+      "user": 86.384194,
+      "system": 10.539479,
+      "cpu": 96.923673,
+      "max_process_KiB": 73284
+    },
+    "replayed": [
+      12,
+      10
+    ]
+  },
+  "full": {
+    "time": {
+      "wall": 116.299293,
+      "user": 91.320533,
+      "system": 7.186104,
+      "cpu": 98.506637,
+      "max_process_KiB": 73284
+    },
+    "replayed": [
+      12,
+      9,
+      10
+    ]
+  }
+}

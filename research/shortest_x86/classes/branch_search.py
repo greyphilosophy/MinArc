@@ -148,7 +148,7 @@ def children(rows, start, count, depth):
     return [(start, count // 2), (start + count // 2, count // 2)]
 
 
-def search(rows, emit):
+def search(rows, emit, priority=None):
     cuts, built = [], []
     best = None
 
@@ -166,14 +166,20 @@ def search(rows, emit):
             built.append([start, length, sha])
             return
         nodes = children(rows, start, count, depth)
-        for child, size in sorted(nodes, key=lambda x: (floor(rows, *x), x[0])):
+        def order(node):
+            i, n = node
+            bound = floor(rows, i, n)
+            if priority is None:
+                return (bound, i)
+            return (min(priority[i:i+n]), bound, i)
+        for child, size in sorted(nodes, key=order):
             visit(child, size, depth + 1)
 
     visit(0, len(rows)*4, 0)
     return dict(cuts=cuts, built=built, winner=best[1])
 
 
-def pruned(folder, tmp, rows):
+def pruned(folder, tmp, rows, priority=None):
     current = None
     winner = None
     replays = []
@@ -188,7 +194,7 @@ def pruned(folder, tmp, rows):
         winner, _ = restore(folder, tmp, row, index // 2 % 2, index % 2)
         return len(winner), digest(winner)
 
-    report = search(rows, emit)
+    report = search(rows, emit, priority)
     report['replays'] = replays
     return winner, report
 
