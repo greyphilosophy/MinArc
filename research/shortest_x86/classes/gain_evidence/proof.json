@@ -1,0 +1,19 @@
+{
+  "logs": [
+    {
+      "source": "4b4155064e7cb6892dd09098960d7b6c6e0303ba1b55d2aab127890ca5cb53ef",
+      "log": "'Gain.schur' depends on axioms: [propext, Quot.sound]\n'Gain.woodbury' depends on axioms: [propext, Quot.sound]\n'Gain.mobius' depends on axioms: [propext, Quot.sound]\n'Gain.krawtchouk' depends on axioms: [propext, Quot.sound]\n'Gain.mdl' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "6b7aa6fafc57703fcd43184a53f8b0ee68cd19eee09dda5a2533fe2fca7dd7bf",
+      "log": "'Gain.minimum' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "time": {
+    "wall": 29.32642,
+    "user": 8.83736,
+    "system": 2.414621,
+    "cpu": 11.251981,
+    "max_process_KiB": 298848
+  }
+}

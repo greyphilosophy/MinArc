@@ -1,0 +1,266 @@
+{
+  "rows": [
+    {
+      "name": "rate.109",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "6e93fa2bf82678457a47c58fb8ad12a2ce783cfb70e558ca92fc6b034af4415d",
+      "cost": {
+        "wall": 1.433052,
+        "user": 1.164707,
+        "system": 0.261284,
+        "cpu": 1.425991,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.110",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "5a06f743b13e6dbd674535a5fc577a25b814b6947313ab1b25d1c8af48c9d706",
+      "cost": {
+        "wall": 3.020584,
+        "user": 2.528205,
+        "system": 0.445972,
+        "cpu": 2.974177,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.111",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "3341c1e3065cb6066d096cbd7105c861097995df54f54e4c8aad7bba1204ab0b",
+      "cost": {
+        "wall": 2.106882,
+        "user": 1.343928,
+        "system": 0.701622,
+        "cpu": 2.04555,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.112",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "2f2e31afd83d278014aaa0db20dfa8763d3c6563d3da38adca4d4fda6917e559",
+      "cost": {
+        "wall": 2.663014,
+        "user": 2.034346,
+        "system": 0.601755,
+        "cpu": 2.636101,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.113",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "9dbeea80f6fc88cef542ada73098b93c163659a26bafe6e2466b54d6295d7302",
+      "cost": {
+        "wall": 2.411039,
+        "user": 1.799524,
+        "system": 0.530116,
+        "cpu": 2.32964,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.114",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "2222376884fd1cc013f4315e5e7ac1dbf00c87da2c5e39516daffc2954569aeb",
+      "cost": {
+        "wall": 1.91803,
+        "user": 1.439088,
+        "system": 0.470051,
+        "cpu": 1.909139,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.116",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "c2d1fa7b14b76a0b649e0f32b9ec1a1ed0cbf00a2f0a4f339b9d7370303a6d14",
+      "cost": {
+        "wall": 3.154746,
+        "user": 2.463698,
+        "system": 0.590746,
+        "cpu": 3.054444,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.117",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "40f92e4b8d3c57f4632ff134a65303847d1114a9b0b1a6116a75a414c2395e9e",
+      "cost": {
+        "wall": 1.995216,
+        "user": 1.353876,
+        "system": 0.632896,
+        "cpu": 1.986772,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.118",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "a81166d2651757aa04e99e9c185d7cd42776feb1957b28d837035b1fb64415f1",
+      "cost": {
+        "wall": 3.686809,
+        "user": 2.843627,
+        "system": 0.785297,
+        "cpu": 3.628924,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.119",
+      "size": 571669,
+      "packet": 13124,
+      "digits": 106,
+      "reader": 998,
+      "hash": "1556328a3babb52d348d9dd708d66bc59941baaacad9d1f2b61b3b0878dc948c",
+      "cost": {
+        "wall": 2.018234,
+        "user": 1.536633,
+        "system": 0.458923,
+        "cpu": 1.995556,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.120",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "38511ac803071b2dd8f101be9ed5eedae9398659044899896bbe71996ba48b2f",
+      "cost": {
+        "wall": 2.651749,
+        "user": 2.188747,
+        "system": 0.429059,
+        "cpu": 2.617806,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "rate.121",
+      "size": 571670,
+      "packet": 13125,
+      "digits": 106,
+      "reader": 998,
+      "hash": "0a1d80790adb0a6303b5e1b8dba55b3d85ec7a1b8dd829e65c779b95ac08a777",
+      "cost": {
+        "wall": 1.42286,
+        "user": 1.055917,
+        "system": 0.367113,
+        "cpu": 1.42303,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "joint.2",
+      "size": 571682,
+      "packet": 13132,
+      "digits": 108,
+      "reader": 1001,
+      "hash": "129b50ad7b51519446d2334f855c4a5a18f31e542a870590a2a859ffad3112cf",
+      "cost": {
+        "wall": 3.064806,
+        "user": 2.572796,
+        "system": 0.466996,
+        "cpu": 3.039792,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "joint.3",
+      "size": 571704,
+      "packet": 13152,
+      "digits": 110,
+      "reader": 1001,
+      "hash": "02fd3b90ca6265113c641d9cb0d9749d174c8fc74697bd44cfe2fe63b278bc47",
+      "cost": {
+        "wall": 2.465133,
+        "user": 2.016761,
+        "system": 0.380059,
+        "cpu": 2.39682,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "joint.4",
+      "size": 571748,
+      "packet": 13191,
+      "digits": 112,
+      "reader": 1004,
+      "hash": "730f3aaa4382b7e3120523308424f0ab2feb69df10b1c137bb967bb05c9efea0",
+      "cost": {
+        "wall": 0.896623,
+        "user": 0.583292,
+        "system": 0.283085,
+        "cpu": 0.866377,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "joint.5",
+      "size": 571748,
+      "packet": 13191,
+      "digits": 112,
+      "reader": 1004,
+      "hash": "83f771fe3a5c5a74e7baef9e1b77bba01fbf75662c5feed099d7e81458df65f7",
+      "cost": {
+        "wall": 0.820495,
+        "user": 0.596692,
+        "system": 0.180988,
+        "cpu": 0.77768,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "joint.6",
+      "size": 571776,
+      "packet": 13218,
+      "digits": 113,
+      "reader": 1004,
+      "hash": "2d67f3719c6e7f9bacc7673db433f44efc6e1d44e2c676dd84c7d68b4b5e057b",
+      "cost": {
+        "wall": 3.849722,
+        "user": 3.332708,
+        "system": 0.449673,
+        "cpu": 3.782381,
+        "max_process_KiB": 34048
+      }
+    }
+  ],
+  "total": {
+    "wall": 43.351648,
+    "user": 34.048798,
+    "system": 8.590517,
+    "cpu": 42.639315,
+    "max_process_KiB": 34048
+  }
+}

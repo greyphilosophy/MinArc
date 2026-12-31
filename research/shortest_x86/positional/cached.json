@@ -1,0 +1,24 @@
+{
+  "inner": "fb47b7cdea8c6fef2672c3fa62a8cf274dbc7f84dde1888dd713c4ee2f0bb5f7",
+  "trace": "5691f24a82653a94aed08f32110d08b763e798400e24ebabadfe36e44d82a18d",
+  "build": {
+    "wall": 70.51310418999492,
+    "parent": 4.882070763,
+    "child_user": 57.647507,
+    "child_system": 7.493384
+  },
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "size": 3141622,
+  "decode": {
+    "wall": 38.56367745700118,
+    "parent": 0.30994793799999965,
+    "child_user": 37.915324000000005,
+    "child_system": 0.21997
+  },
+  "total": {
+    "wall": 109.07689909999317,
+    "parent": 5.192104671999999,
+    "child_user": 95.562831,
+    "child_system": 7.713354
+  }
+}

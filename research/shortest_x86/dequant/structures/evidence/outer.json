@@ -1,0 +1,1618 @@
+{
+  "masks": [
+    0,
+    255,
+    65280,
+    65479,
+    199,
+    15139008,
+    7929824,
+    3234316543,
+    1095225082108,
+    3347087615,
+    0,
+    36306839779991776,
+    63680,
+    248,
+    14155776,
+    0,
+    16744647,
+    224,
+    13106688,
+    0,
+    65535,
+    14464,
+    64767,
+    4276551808,
+    12634104,
+    1022,
+    50945,
+    0,
+    49407,
+    4278255616,
+    0,
+    0
+  ],
+  "peaks": [
+    {
+      "mask": 41152,
+      "energy": 43582935575152896,
+      "band": [
+        2,
+        4
+      ]
+    },
+    {
+      "mask": 41172,
+      "energy": 32171784992291056,
+      "band": [
+        5,
+        7
+      ]
+    },
+    {
+      "mask": 15608,
+      "energy": 30315442903507200,
+      "band": [
+        8,
+        12
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "edits": [
+        [
+          0,
+          41152
+        ]
+      ],
+      "digits": 102,
+      "packed": 12838,
+      "packet": "df78b2babaa9baa83d30f9bd3b25d48997faf101fda6ae2958103dedae571ffd",
+      "total": 572701
+    },
+    {
+      "edits": [
+        [
+          0,
+          41172
+        ]
+      ],
+      "digits": 102,
+      "packed": 12843,
+      "packet": "605b13ef496831b490690bc0f410d473a0c1ebd50c4c3e24f5a0e5c13bf8b3a4",
+      "total": 572706
+    },
+    {
+      "edits": [
+        [
+          0,
+          15608
+        ]
+      ],
+      "digits": 102,
+      "packed": 12848,
+      "packet": "3d0c316ebe707d4bac5744cebd2f04053a2b638a6c0759a58d5e1345153614a0",
+      "total": 572711
+    },
+    {
+      "edits": [
+        [
+          1,
+          0
+        ]
+      ],
+      "digits": 99,
+      "packed": 12901,
+      "packet": "b11cd468eb1993f5e6b1f7df44d1be220a4c72a9c8f4aa3118185cb62199449c",
+      "total": 572761
+    },
+    {
+      "edits": [
+        [
+          1,
+          41152
+        ]
+      ],
+      "digits": 101,
+      "packed": 12884,
+      "packet": "f4db6631504ecee5660963ece2acd6e2d9d6f250d72fe389fe803009fd0662d5",
+      "total": 572746
+    },
+    {
+      "edits": [
+        [
+          1,
+          41172
+        ]
+      ],
+      "digits": 101,
+      "packed": 12884,
+      "packet": "d199341552a479840fd955a5e963ce6a787a008257768af7e399cfa6096c3265",
+      "total": 572746
+    },
+    {
+      "edits": [
+        [
+          1,
+          15608
+        ]
+      ],
+      "digits": 101,
+      "packed": 12891,
+      "packet": "bf3629451d362c999b23e62ecdf71d4b8561d6cfd62538f08100236f85170175",
+      "total": 572753
+    },
+    {
+      "edits": [
+        [
+          2,
+          0
+        ]
+      ],
+      "digits": 98,
+      "packed": 12886,
+      "packet": "08f110c151b83120c426a8558663465abae56006e795b7c9152daf5fc01f65f9",
+      "total": 572745
+    },
+    {
+      "edits": [
+        [
+          2,
+          41152
+        ]
+      ],
+      "digits": 100,
+      "packed": 12866,
+      "packet": "73634f88fbef38af8d26e86c8f0c058a74e3e38039164fa01504aba02e3cf176",
+      "total": 572727
+    },
+    {
+      "edits": [
+        [
+          2,
+          41172
+        ]
+      ],
+      "digits": 100,
+      "packed": 12869,
+      "packet": "379bcbfd2d2d90592252c4a840a01bdff3183c4fe62bd41d1b85841943bfdf86",
+      "total": 572730
+    },
+    {
+      "edits": [
+        [
+          2,
+          15608
+        ]
+      ],
+      "digits": 100,
+      "packed": 12877,
+      "packet": "0df780df070d8dd254b00f38cdb8a2c00cddab394cecc17de52c7bb5e3b7d320",
+      "total": 572738
+    },
+    {
+      "edits": [
+        [
+          3,
+          0
+        ]
+      ],
+      "digits": 98,
+      "packed": 12876,
+      "packet": "236d4de7f8fba7218f4863386c6fcc1a60b0a471c80d78e6bc592a0ff452fa40",
+      "total": 572735
+    },
+    {
+      "edits": [
+        [
+          3,
+          41152
+        ]
+      ],
+      "digits": 100,
+      "packed": 12858,
+      "packet": "32eb27bd8b4eaa51da0068f0748377c3b9098665d664685bfc7268b66787d90d",
+      "total": 572719
+    },
+    {
+      "edits": [
+        [
+          3,
+          41172
+        ]
+      ],
+      "digits": 100,
+      "packed": 12861,
+      "packet": "6b42339b416a3221ab897c6282e2b40e27274053798eff384bfc3d15054264a8",
+      "total": 572722
+    },
+    {
+      "edits": [
+        [
+          3,
+          15608
+        ]
+      ],
+      "digits": 100,
+      "packed": 12866,
+      "packet": "8c045bb553409b23235c02a6c70eae720ba2d3debc46c9e532fb045d454b4d89",
+      "total": 572727
+    },
+    {
+      "edits": [
+        [
+          4,
+          0
+        ]
+      ],
+      "digits": 99,
+      "packed": 12887,
+      "packet": "a41dde76e89f849298b8db201f3e2a6edbabf622b3d1d9125598ce6e4a831e01",
+      "total": 572747
+    },
+    {
+      "edits": [
+        [
+          4,
+          41152
+        ]
+      ],
+      "digits": 101,
+      "packed": 12864,
+      "packet": "81399aa9f9f939221ec70699b15552003fcd27337622b0fe9c1adbcc43dbaacb",
+      "total": 572726
+    },
+    {
+      "edits": [
+        [
+          4,
+          41172
+        ]
+      ],
+      "digits": 101,
+      "packed": 12868,
+      "packet": "dcee2594338d697a761604b5dd23fc125964058a9d648b7c5212faae0a3f6b5b",
+      "total": 572730
+    },
+    {
+      "edits": [
+        [
+          4,
+          15608
+        ]
+      ],
+      "digits": 101,
+      "packed": 12879,
+      "packet": "5d9622e23d3416601f197a7cd27df0d0993bc4fd2889773e51d3871d0b281413",
+      "total": 572741
+    },
+    {
+      "edits": [
+        [
+          5,
+          0
+        ]
+      ],
+      "digits": 97,
+      "packed": 12893,
+      "packet": "6aa9bf084e8a952b525f162bab87381c3aa2066ae16db3c8d4a28ba6a6490d62",
+      "total": 572751
+    },
+    {
+      "edits": [
+        [
+          5,
+          41152
+        ]
+      ],
+      "digits": 99,
+      "packed": 12872,
+      "packet": "69a500993baebc65c34af64d9d8d1bc6c97790a52cd050b1369427f976d83536",
+      "total": 572732
+    },
+    {
+      "edits": [
+        [
+          5,
+          41172
+        ]
+      ],
+      "digits": 99,
+      "packed": 12876,
+      "packet": "329ee3a116ffe0217278ccabf9f17a9028581e5b65c2f0c1190a893d797897dc",
+      "total": 572736
+    },
+    {
+      "edits": [
+        [
+          5,
+          15608
+        ]
+      ],
+      "digits": 99,
+      "packed": 12883,
+      "packet": "6499f60c80ba8310aabf2e881ac823083e70acc85dcf85d1d0e238a7d2e90aad",
+      "total": 572743
+    },
+    {
+      "edits": [
+        [
+          6,
+          0
+        ]
+      ],
+      "digits": 97,
+      "packed": 12877,
+      "packet": "72fa2ef30841aed900ba867221bc0038e18e5aafef848703f985e9ba2e0689b1",
+      "total": 572735
+    },
+    {
+      "edits": [
+        [
+          6,
+          41152
+        ]
+      ],
+      "digits": 99,
+      "packed": 12859,
+      "packet": "fe2f0ab3252ca0d833eb2d99e1e4eb44ed4063ffc9c2b651ced86e70d8d1eeac",
+      "total": 572719
+    },
+    {
+      "edits": [
+        [
+          6,
+          41172
+        ]
+      ],
+      "digits": 99,
+      "packed": 12863,
+      "packet": "ef2aa175ee14f1aea66b2adf40880ba498008dd43414bb08f713550f0fc77ff1",
+      "total": 572723
+    },
+    {
+      "edits": [
+        [
+          6,
+          15608
+        ]
+      ],
+      "digits": 99,
+      "packed": 12867,
+      "packet": "ea7074ac069a74c5d4b14c8e59c1439bbb8839ed1289f8f3ec287581d26d785d",
+      "total": 572727
+    },
+    {
+      "edits": [
+        [
+          7,
+          0
+        ]
+      ],
+      "digits": 96,
+      "packed": 12874,
+      "packet": "464f15a40bfdc33bbd388f4b5b7a6820c56c2491d95217189a6b09ea717e8720",
+      "total": 572731
+    },
+    {
+      "edits": [
+        [
+          7,
+          41152
+        ]
+      ],
+      "digits": 98,
+      "packed": 12857,
+      "packet": "9ae238e2b86e721a9f20851d00e78b5aee2c8e2faf0614b7c73b1e723f5d026a",
+      "total": 572716
+    },
+    {
+      "edits": [
+        [
+          7,
+          41172
+        ]
+      ],
+      "digits": 98,
+      "packed": 12860,
+      "packet": "5d4c8a97fe022451095433b073bdc9d2a80798a52865fbbb4666bac33cacdf3e",
+      "total": 572719
+    },
+    {
+      "edits": [
+        [
+          7,
+          15608
+        ]
+      ],
+      "digits": 98,
+      "packed": 12866,
+      "packet": "87d2c483d8babb014216e033c29bbfd36b99dc0852974bcfba126e6a61aacf35",
+      "total": 572725
+    },
+    {
+      "edits": [
+        [
+          8,
+          0
+        ]
+      ],
+      "digits": 95,
+      "packed": 12901,
+      "packet": "13f089a44cb2eeef5370796c4e2821fc42d24121b481e2384de7102405a4e9c3",
+      "total": 572757
+    },
+    {
+      "edits": [
+        [
+          8,
+          41152
+        ]
+      ],
+      "digits": 97,
+      "packed": 12884,
+      "packet": "a6335d46db1286df6f266aa84b00a421c10104c47ea5cfd8387b51c38cd0f2a4",
+      "total": 572742
+    },
+    {
+      "edits": [
+        [
+          8,
+          41172
+        ]
+      ],
+      "digits": 97,
+      "packed": 12887,
+      "packet": "1fdf237636adc368848e9db8e439a36281d5ba92c169842b8b2c17950d86e26d",
+      "total": 572745
+    },
+    {
+      "edits": [
+        [
+          8,
+          15608
+        ]
+      ],
+      "digits": 97,
+      "packed": 12890,
+      "packet": "324e1d3c72b4693369bb1fd720f94662cfb95791a4dfcfbe6c8210608f87c86e",
+      "total": 572748
+    },
+    {
+      "edits": [
+        [
+          9,
+          0
+        ]
+      ],
+      "digits": 96,
+      "packed": 12887,
+      "packet": "a22c7f986d25e501c11a2d4d041a25b245f8ca391cdd84b453cbdad568113be6",
+      "total": 572744
+    },
+    {
+      "edits": [
+        [
+          9,
+          41152
+        ]
+      ],
+      "digits": 98,
+      "packed": 12870,
+      "packet": "5b2d76871ea4b99ed92242ca97d55e07eb57e66daffd3a2e812d9246510a612f",
+      "total": 572729
+    },
+    {
+      "edits": [
+        [
+          9,
+          41172
+        ]
+      ],
+      "digits": 98,
+      "packed": 12871,
+      "packet": "b79da137ec2283145c145b7c4062877a64602985e4a3eb9b39595c089b69f03e",
+      "total": 572730
+    },
+    {
+      "edits": [
+        [
+          9,
+          15608
+        ]
+      ],
+      "digits": 98,
+      "packed": 12879,
+      "packet": "39ba09625cf74178e0e44b86e53aa102c200c68b2f8b27008b3563adc941d91e",
+      "total": 572738
+    },
+    {
+      "edits": [
+        [
+          10,
+          41152
+        ]
+      ],
+      "digits": 102,
+      "packed": 12839,
+      "packet": "a2c79cd995b447c7a7820fa14cb1d8199d33634e3e2fb3e39564b45394affbfd",
+      "total": 572702
+    },
+    {
+      "edits": [
+        [
+          10,
+          41172
+        ]
+      ],
+      "digits": 102,
+      "packed": 12842,
+      "packet": "d883c2f3cc52bef8fff27405560b9727728ec3008290bd0b99d6a3a954d93d0b",
+      "total": 572705
+    },
+    {
+      "edits": [
+        [
+          10,
+          15608
+        ]
+      ],
+      "digits": 102,
+      "packed": 12846,
+      "packet": "83e9793c17d7509e0f7ccf547a6fbdb9a31ecddedce86cd067e09cb1b7ed8bb7",
+      "total": 572709
+    },
+    {
+      "edits": [
+        [
+          11,
+          0
+        ]
+      ],
+      "digits": 93,
+      "packed": 12895,
+      "packet": "cbe79311f1dec80b73143af20ad240151db9b6d96ab5478944cb4b395447145a",
+      "total": 572749
+    },
+    {
+      "edits": [
+        [
+          11,
+          41152
+        ]
+      ],
+      "digits": 95,
+      "packed": 12875,
+      "packet": "5922388a9546d627f5919de91a915e7ade4aaa3240bd23d756ac1c95c86adbeb",
+      "total": 572731
+    },
+    {
+      "edits": [
+        [
+          11,
+          41172
+        ]
+      ],
+      "digits": 95,
+      "packed": 12877,
+      "packet": "d0f6ac3817d01dc3a50fe1ceaecb81953be2c4e95ef7ffffa1f9a10f6b974da5",
+      "total": 572733
+    },
+    {
+      "edits": [
+        [
+          11,
+          15608
+        ]
+      ],
+      "digits": 95,
+      "packed": 12887,
+      "packet": "d9f1687c3311d14ea39b1695ecdf0a878f42d3538c55d7c5ef52eb2e5e8857d2",
+      "total": 572743
+    },
+    {
+      "edits": [
+        [
+          12,
+          0
+        ]
+      ],
+      "digits": 98,
+      "packed": 12889,
+      "packet": "4b79ad790a0d1d8c2e07bccdd6169adc74a99df3331fced6d11ca839fc7580b4",
+      "total": 572748
+    },
+    {
+      "edits": [
+        [
+          12,
+          41152
+        ]
+      ],
+      "digits": 100,
+      "packed": 12863,
+      "packet": "8a95d544a73df282b87096a5bf803a70600b476f00f9723e6a1f39f2d1e7851d",
+      "total": 572724
+    },
+    {
+      "edits": [
+        [
+          12,
+          41172
+        ]
+      ],
+      "digits": 100,
+      "packed": 12870,
+      "packet": "9d47153e0d0e7303d227746fdc2dfd5a6b6610215215249fdbaeb262278ab3bf",
+      "total": 572731
+    },
+    {
+      "edits": [
+        [
+          12,
+          15608
+        ]
+      ],
+      "digits": 100,
+      "packed": 12875,
+      "packet": "77c8041232d1c886aa3821b542567aeaeb68206e9dd8e12e4cc82bad5f6f4113",
+      "total": 572736
+    },
+    {
+      "edits": [
+        [
+          13,
+          0
+        ]
+      ],
+      "digits": 99,
+      "packed": 12897,
+      "packet": "5fdcb793b08ac54dbc4e334186c8071d5f6a8df643a215c83d8a655a43abd70d",
+      "total": 572757
+    },
+    {
+      "edits": [
+        [
+          13,
+          41152
+        ]
+      ],
+      "digits": 101,
+      "packed": 12876,
+      "packet": "a1d9642a33c229ef08ef4884c646a97ba2c5640ca71ecf5481bb44f7481ce4b5",
+      "total": 572738
+    },
+    {
+      "edits": [
+        [
+          13,
+          41172
+        ]
+      ],
+      "digits": 101,
+      "packed": 12876,
+      "packet": "ad959a354ffe0ac3e68785664ef9edee55361e08914759922ffeb9edccf760fc",
+      "total": 572738
+    },
+    {
+      "edits": [
+        [
+          13,
+          15608
+        ]
+      ],
+      "digits": 101,
+      "packed": 12883,
+      "packet": "58af30955447b770e21d3786cb3b39ce5a06a37ef8906ed57395034c9995b56f",
+      "total": 572745
+    },
+    {
+      "edits": [
+        [
+          14,
+          0
+        ]
+      ],
+      "digits": 97,
+      "packed": 12880,
+      "packet": "23b1cd5c3f3b693844d36f5da6a52aab61470fb5b47e20d282de6dd60ae147d8",
+      "total": 572738
+    },
+    {
+      "edits": [
+        [
+          14,
+          41152
+        ]
+      ],
+      "digits": 99,
+      "packed": 12862,
+      "packet": "a1655c32ddb2cab7909f5cbf266491b2c04e8ee1eb5efaff068f7bd0a94d54eb",
+      "total": 572722
+    },
+    {
+      "edits": [
+        [
+          14,
+          41172
+        ]
+      ],
+      "digits": 99,
+      "packed": 12865,
+      "packet": "a79908d01065881c7b9d486262e0d165c8ff8fdf6de35f8a1326dd98daf5e4fa",
+      "total": 572725
+    },
+    {
+      "edits": [
+        [
+          14,
+          15608
+        ]
+      ],
+      "digits": 99,
+      "packed": 12872,
+      "packet": "8afe1848d9544c88b1d8e92c39989fbfa9b178d1bc839a6186001be5093205a2",
+      "total": 572732
+    },
+    {
+      "edits": [
+        [
+          15,
+          41152
+        ]
+      ],
+      "digits": 102,
+      "packed": 12840,
+      "packet": "01218303755b7e4905e5a95e9a9f980ca0ab4a4a2e379d1819d38f646e630ed5",
+      "total": 572703
+    },
+    {
+      "edits": [
+        [
+          15,
+          41172
+        ]
+      ],
+      "digits": 102,
+      "packed": 12844,
+      "packet": "d58d6ef113dcb43db90dc8702f6311790d4b697113ae551699ef1e5f5b46352e",
+      "total": 572707
+    },
+    {
+      "edits": [
+        [
+          15,
+          15608
+        ]
+      ],
+      "digits": 102,
+      "packed": 12851,
+      "packet": "11dc79707f5476113e65fa5014c635766a65046faec047a456faad8658094de1",
+      "total": 572714
+    },
+    {
+      "edits": [
+        [
+          16,
+          0
+        ]
+      ],
+      "digits": 97,
+      "packed": 12877,
+      "packet": "f4f1eed59f86cca93ad4fa7c74a74475c1a9b8e623b1dd07057e606ef8211734",
+      "total": 572735
+    },
+    {
+      "edits": [
+        [
+          16,
+          41152
+        ]
+      ],
+      "digits": 99,
+      "packed": 12859,
+      "packet": "5a95bd4181dced1d052f525b277aec85b7e379f3761414e0fbb452fd3081c8a0",
+      "total": 572719
+    },
+    {
+      "edits": [
+        [
+          16,
+          41172
+        ]
+      ],
+      "digits": 99,
+      "packed": 12861,
+      "packet": "f4ab53930fc885bfbffea94e0d242f7cecc1f582bce968c49da2c1a614bd86a0",
+      "total": 572721
+    },
+    {
+      "edits": [
+        [
+          16,
+          15608
+        ]
+      ],
+      "digits": 99,
+      "packed": 12868,
+      "packet": "aeb736076661beb46fd1c6f45d242c37d0608866050a401833cd0ebf8e9c45a9",
+      "total": 572728
+    },
+    {
+      "edits": [
+        [
+          17,
+          0
+        ]
+      ],
+      "digits": 99,
+      "packed": 12877,
+      "packet": "3912418067c71b922becdcbcde96906bab9235e144029a66aa508da2a862b6e9",
+      "total": 572737
+    },
+    {
+      "edits": [
+        [
+          17,
+          41152
+        ]
+      ],
+      "digits": 101,
+      "packed": 12855,
+      "packet": "caa8c2046515a7196cad3f9e763eade4973c2aa8f247a999da6bccd4db3ed88a",
+      "total": 572717
+    },
+    {
+      "edits": [
+        [
+          17,
+          41172
+        ]
+      ],
+      "digits": 101,
+      "packed": 12860,
+      "packet": "f4f4ff31633b8e38b2d9b27691c8c4bd19acf3f3672d950c1ed7f49ef1208343",
+      "total": 572722
+    },
+    {
+      "edits": [
+        [
+          17,
+          15608
+        ]
+      ],
+      "digits": 101,
+      "packed": 12867,
+      "packet": "5f183c60c319c8078638a8def743edb9a0ba006e37b8cabfd51bcd6463c9c342",
+      "total": 572729
+    },
+    {
+      "edits": [
+        [
+          18,
+          0
+        ]
+      ],
+      "digits": 97,
+      "packed": 12892,
+      "packet": "7713e88421e49c88bb7c06818eed1bf6c47092468d654b485ae001122610b35b",
+      "total": 572750
+    },
+    {
+      "edits": [
+        [
+          18,
+          41152
+        ]
+      ],
+      "digits": 99,
+      "packed": 12874,
+      "packet": "44eba00580e0937a5c4e731c19b2b3691dff473d45844d86aa156f42dfa8d142",
+      "total": 572734
+    },
+    {
+      "edits": [
+        [
+          18,
+          41172
+        ]
+      ],
+      "digits": 99,
+      "packed": 12876,
+      "packet": "1ab78c33d2cf662f8ab6ef086d1d2114d4711b517a80def60eb57257507e6241",
+      "total": 572736
+    },
+    {
+      "edits": [
+        [
+          18,
+          15608
+        ]
+      ],
+      "digits": 99,
+      "packed": 12883,
+      "packet": "5c03162df1310d73e8a4495c40406c8d662e721b2fb3c499c92903b62adad14c",
+      "total": 572743
+    },
+    {
+      "edits": [
+        [
+          19,
+          41152
+        ]
+      ],
+      "digits": 102,
+      "packed": 12838,
+      "packet": "ba7981f3c7b1e061f7c46e104bb1223c67d500ffa1f41a8b7944cfc7b8d65599",
+      "total": 572701
+    },
+    {
+      "edits": [
+        [
+          19,
+          41172
+        ]
+      ],
+      "digits": 102,
+      "packed": 12842,
+      "packet": "5d473d5b1cd76cbe14625f7789bf3ee1e447d0cc82061b5bd82482a939cc939a",
+      "total": 572705
+    },
+    {
+      "edits": [
+        [
+          19,
+          15608
+        ]
+      ],
+      "digits": 102,
+      "packed": 12849,
+      "packet": "0f0172ab8a61d2a1fb81f110d073d346b3665314e8620baf425e994cb8913680",
+      "total": 572712
+    },
+    {
+      "edits": [
+        [
+          20,
+          0
+        ]
+      ],
+      "digits": 98,
+      "packed": 12866,
+      "packet": "90f656c4f2e986700fbdb40d7cc1a16c0132648145837f3457cb6e475ddcba70",
+      "total": 572725
+    },
+    {
+      "edits": [
+        [
+          20,
+          41152
+        ]
+      ],
+      "digits": 100,
+      "packed": 12848,
+      "packet": "f8efd53171f01cb4e28e0456f3fd33e0b44e8a02d9a0ded996b79221d5e1e1b4",
+      "total": 572709
+    },
+    {
+      "edits": [
+        [
+          20,
+          41172
+        ]
+      ],
+      "digits": 100,
+      "packed": 12850,
+      "packet": "ae339e607fe4a157a1206a5637d264889a5d98070e60d1539f93b519d3a56ef5",
+      "total": 572711
+    },
+    {
+      "edits": [
+        [
+          20,
+          15608
+        ]
+      ],
+      "digits": 100,
+      "packed": 12859,
+      "packet": "5381c64161649263e7c325594522fcc9a7aa9015488c7c5b71abb3fc6ed6f76a",
+      "total": 572720
+    },
+    {
+      "edits": [
+        [
+          21,
+          0
+        ]
+      ],
+      "digits": 98,
+      "packed": 12877,
+      "packet": "5ba87efd158d586c6b6bc2c5c34f9c204279d98c7e0fb98992cc49ecfdd172ab",
+      "total": 572736
+    },
+    {
+      "edits": [
+        [
+          21,
+          41152
+        ]
+      ],
+      "digits": 100,
+      "packed": 12854,
+      "packet": "54f07d5b80db88ad430bd5101aea256e17f0b03993ae935f21caa980a1fe97e7",
+      "total": 572715
+    },
+    {
+      "edits": [
+        [
+          21,
+          41172
+        ]
+      ],
+      "digits": 100,
+      "packed": 12861,
+      "packet": "0d78733a7e94e36bcc118ba7dc17ee3a5c883bfa26f6e6657f63d8ce0fabe605",
+      "total": 572722
+    },
+    {
+      "edits": [
+        [
+          21,
+          15608
+        ]
+      ],
+      "digits": 100,
+      "packed": 12866,
+      "packet": "a3091b3b5080bc5ea7a98ab7669e224a6a5879df0e93c187e0908066d7e0210a",
+      "total": 572727
+    },
+    {
+      "edits": [
+        [
+          22,
+          0
+        ]
+      ],
+      "digits": 98,
+      "packed": 12870,
+      "packet": "720166658a31b3bca3127bd7d4646aca270dcd76089718906fa2da4ada40d436",
+      "total": 572729
+    },
+    {
+      "edits": [
+        [
+          22,
+          41152
+        ]
+      ],
+      "digits": 100,
+      "packed": 12852,
+      "packet": "d3c07512baff1618ea46de95ef33a6a5482564cbd43544320119556426a3951f",
+      "total": 572713
+    },
+    {
+      "edits": [
+        [
+          22,
+          41172
+        ]
+      ],
+      "digits": 100,
+      "packed": 12855,
+      "packet": "8573da5395c7f502dde9fe05dbc68a70bd721357f37933a2d62c3a254b07eb6a",
+      "total": 572716
+    },
+    {
+      "edits": [
+        [
+          22,
+          15608
+        ]
+      ],
+      "digits": 100,
+      "packed": 12856,
+      "packet": "a7d906779b5336a5749499bb47a629db332828af90a6cd1399e7b65cb616d42a",
+      "total": 572717
+    },
+    {
+      "edits": [
+        [
+          23,
+          0
+        ]
+      ],
+      "digits": 96,
+      "packed": 12891,
+      "packet": "bb9997da33c4bbd42742c5cf6c40115b7187156f855f337ec0de95f528b15c3d",
+      "total": 572748
+    },
+    {
+      "edits": [
+        [
+          23,
+          41152
+        ]
+      ],
+      "digits": 98,
+      "packed": 12872,
+      "packet": "7f21e5bd91dc03de844127bab1feece5c45e9108209cae77e9f1de67ad99b133",
+      "total": 572731
+    },
+    {
+      "edits": [
+        [
+          23,
+          41172
+        ]
+      ],
+      "digits": 98,
+      "packed": 12876,
+      "packet": "0cfc666053912f2869ae2f1240849580c3c850fb5bd6edf12a1a290b2adff8e0",
+      "total": 572735
+    },
+    {
+      "edits": [
+        [
+          23,
+          15608
+        ]
+      ],
+      "digits": 98,
+      "packed": 12881,
+      "packet": "657d8e93f55d6aa299839ca7d3fbc2d452a1f4d708702fa8ccc271e294dec279",
+      "total": 572740
+    },
+    {
+      "edits": [
+        [
+          24,
+          0
+        ]
+      ],
+      "digits": 97,
+      "packed": 12882,
+      "packet": "536a4529768db7fe64744b6fef7d9b0c132b2554e916f9e1ae8e88def96a5e4c",
+      "total": 572740
+    },
+    {
+      "edits": [
+        [
+          24,
+          41152
+        ]
+      ],
+      "digits": 99,
+      "packed": 12863,
+      "packet": "86effee088cddce3137b4da3927239c2779b76c8759a48564a7f6077b9c4ca1c",
+      "total": 572723
+    },
+    {
+      "edits": [
+        [
+          24,
+          41172
+        ]
+      ],
+      "digits": 99,
+      "packed": 12868,
+      "packet": "30f9d4678f04c0cf87a28a3443cd21393b28aff27348bb68d22067050e64817f",
+      "total": 572728
+    },
+    {
+      "edits": [
+        [
+          24,
+          15608
+        ]
+      ],
+      "digits": 99,
+      "packed": 12868,
+      "packet": "dd2a3fbbc8b7069800c3b1254286074ef2c2f356871d688a6bcd0ebfd50459b9",
+      "total": 572728
+    },
+    {
+      "edits": [
+        [
+          25,
+          0
+        ]
+      ],
+      "digits": 98,
+      "packed": 12878,
+      "packet": "006c5b2f1717504304b98bcc5921e05973211fd090bfbb8ab8e617c69dcf7fdc",
+      "total": 572737
+    },
+    {
+      "edits": [
+        [
+          25,
+          41152
+        ]
+      ],
+      "digits": 100,
+      "packed": 12860,
+      "packet": "4ebb096bd6981cf30643132aaec7d1fd3bcb41c247fe8a776ce1aafe560cec3b",
+      "total": 572721
+    },
+    {
+      "edits": [
+        [
+          25,
+          41172
+        ]
+      ],
+      "digits": 100,
+      "packed": 12860,
+      "packet": "95d17ef22dbb4e26ebef00235f8fe49e02b46b8dc565b6c5f708d7f6a2caed91",
+      "total": 572721
+    },
+    {
+      "edits": [
+        [
+          25,
+          15608
+        ]
+      ],
+      "digits": 100,
+      "packed": 12868,
+      "packet": "90e8653a58c22dcbdedbd41123121fb04477f2f277c2d48b1caebd15695b30c1",
+      "total": 572729
+    },
+    {
+      "edits": [
+        [
+          26,
+          0
+        ]
+      ],
+      "digits": 98,
+      "packed": 12893,
+      "packet": "4fa841260527dd90beb3f124fe7f60384b595b26717677ed68a0ed8bd24d6f5d",
+      "total": 572752
+    },
+    {
+      "edits": [
+        [
+          26,
+          41152
+        ]
+      ],
+      "digits": 100,
+      "packed": 12873,
+      "packet": "bd9d87345a2e7e6b31e8a17519d59fbba7a0fe02067c3ec2b9bef8f6e03a8d29",
+      "total": 572734
+    },
+    {
+      "edits": [
+        [
+          26,
+          41172
+        ]
+      ],
+      "digits": 100,
+      "packed": 12877,
+      "packet": "3f3fae0507c7a5317c054d6b41d9d31bd6555675ca52230084009369380af816",
+      "total": 572738
+    },
+    {
+      "edits": [
+        [
+          26,
+          15608
+        ]
+      ],
+      "digits": 100,
+      "packed": 12887,
+      "packet": "a7908653115ad19987d28f1f18cc0191cee36a138463a1ec442d252d65b76080",
+      "total": 572748
+    },
+    {
+      "edits": [
+        [
+          27,
+          41152
+        ]
+      ],
+      "digits": 102,
+      "packed": 12838,
+      "packet": "16da54c049b69d11710d8205aff47f1801770e1f8681ca8dcbc0e5d51a33b73e",
+      "total": 572701
+    },
+    {
+      "edits": [
+        [
+          27,
+          41172
+        ]
+      ],
+      "digits": 102,
+      "packed": 12843,
+      "packet": "866efb3d811ab7bd2b754eebc235d4a5d312dcc7ad6e2e9ec4d59e52fcc65fc7",
+      "total": 572706
+    },
+    {
+      "edits": [
+        [
+          27,
+          15608
+        ]
+      ],
+      "digits": 102,
+      "packed": 12851,
+      "packet": "b38cbe350d60bb2e351c2b575746bd9f554b4555ef357fe6a72707a92d1becdd",
+      "total": 572714
+    },
+    {
+      "edits": [
+        [
+          28,
+          0
+        ]
+      ],
+      "digits": 98,
+      "packed": 12885,
+      "packet": "ad306f55f8ac56651b38dabde3668e0cb8e26e181a0310f63a93f1455754b5ff",
+      "total": 572744
+    },
+    {
+      "edits": [
+        [
+          28,
+          41152
+        ]
+      ],
+      "digits": 100,
+      "packed": 12866,
+      "packet": "b93146fd0d84696d0d05f247266e9aa523153aac2dee78498d6289dba95ef1e2",
+      "total": 572727
+    },
+    {
+      "edits": [
+        [
+          28,
+          41172
+        ]
+      ],
+      "digits": 100,
+      "packed": 12867,
+      "packet": "ad114e2a61a3300defb58bf1cc6f5784ceaf08f36608e12221e31158b878eebd",
+      "total": 572728
+    },
+    {
+      "edits": [
+        [
+          28,
+          15608
+        ]
+      ],
+      "digits": 100,
+      "packed": 12873,
+      "packet": "851ca2237b3a7a66b575a1a529af513b3f411cd89f8c2f377466dfe2f7a94e0d",
+      "total": 572734
+    },
+    {
+      "edits": [
+        [
+          29,
+          0
+        ]
+      ],
+      "digits": 96,
+      "packed": 12889,
+      "packet": "c8f80bb9e562835038ff6fece461200767a8285e18f14640e4f0bc5227bc8b40",
+      "total": 572746
+    },
+    {
+      "edits": [
+        [
+          29,
+          41152
+        ]
+      ],
+      "digits": 98,
+      "packed": 12868,
+      "packet": "f1069cf8b7e450a4643d03c374389e2a26d953f4922a1f73fd1aa9d50a52f6b9",
+      "total": 572727
+    },
+    {
+      "edits": [
+        [
+          29,
+          41172
+        ]
+      ],
+      "digits": 98,
+      "packed": 12873,
+      "packet": "f50edae95971f68579664fca0ef1f3814bf3a0cf4fcc13b16da732f02822fa65",
+      "total": 572732
+    },
+    {
+      "edits": [
+        [
+          29,
+          15608
+        ]
+      ],
+      "digits": 98,
+      "packed": 12882,
+      "packet": "5f6e16a1273711812369af3c63ba7e9d4b9abe17bc07f3e1ee395e95d75b30e0",
+      "total": 572741
+    },
+    {
+      "edits": [
+        [
+          30,
+          41152
+        ]
+      ],
+      "digits": 102,
+      "packed": 12838,
+      "packet": "b4d6d82be758e10c60b660672ecfad32f5daba229ded238506e7962f962a41c3",
+      "total": 572701
+    },
+    {
+      "edits": [
+        [
+          30,
+          41172
+        ]
+      ],
+      "digits": 102,
+      "packed": 12842,
+      "packet": "7e893224e36f7820a3c5954933e4fc5cfc2456f3324444d80801b8b9f46d216d",
+      "total": 572705
+    },
+    {
+      "edits": [
+        [
+          30,
+          15608
+        ]
+      ],
+      "digits": 102,
+      "packed": 12849,
+      "packet": "83d2cd4f9c38e40d6162587af9c56d851243c0e22daadc324e080fc215505683",
+      "total": 572712
+    },
+    {
+      "edits": [
+        [
+          31,
+          41152
+        ]
+      ],
+      "digits": 102,
+      "packed": 12838,
+      "packet": "9c5038327e2f360f35e7286a0d92ca47f7c37d872e60db4cb3bc49930efda7f2",
+      "total": 572701
+    },
+    {
+      "edits": [
+        [
+          31,
+          41172
+        ]
+      ],
+      "digits": 102,
+      "packed": 12841,
+      "packet": "e02b2d15e9c4f6340ee6efe1402521e9fc242b1a496ca423eeea425a42ed3055",
+      "total": 572704
+    },
+    {
+      "edits": [
+        [
+          31,
+          15608
+        ]
+      ],
+      "digits": 102,
+      "packed": 12851,
+      "packet": "9cd6f4a4d219b28b4a1278fb2f3b7eb83b1ed18e9d22021392c0c7c26ace83b6",
+      "total": 572714
+    },
+    {
+      "edits": [
+        [
+          0,
+          41152
+        ],
+        [
+          19,
+          41152
+        ]
+      ],
+      "digits": 104,
+      "packed": 12835,
+      "packet": "f2e330475e091816cb5a65e1b4a5b6299b97f3f17fb87befcc3e3466615d012f",
+      "total": 572700
+    },
+    {
+      "edits": [
+        [
+          0,
+          41152
+        ],
+        [
+          27,
+          41152
+        ]
+      ],
+      "digits": 104,
+      "packed": 12836,
+      "packet": "a0e7b9ab75d5c687720d958b231bd70b7a9ed22bbfff4d74ea5fb3473d589f59",
+      "total": 572701
+    },
+    {
+      "edits": [
+        [
+          19,
+          41152
+        ],
+        [
+          27,
+          41152
+        ]
+      ],
+      "digits": 104,
+      "packed": 12836,
+      "packet": "e535f1bd1fb4e02a528399fd099d7f27e57cca1fa42c52ca38bb2312c196494e",
+      "total": 572701
+    },
+    {
+      "edits": [
+        [
+          0,
+          41152
+        ],
+        [
+          19,
+          41152
+        ],
+        [
+          27,
+          41152
+        ]
+      ],
+      "digits": 106,
+      "packed": 12842,
+      "packet": "f277b75c8fdbe5e5d02d285051d654d041890737716eb6bfe040b82a0b3cea50",
+      "total": 572709
+    }
+  ],
+  "chosen": {
+    "edits": [
+      [
+        0,
+        41152
+      ],
+      [
+        19,
+        41152
+      ]
+    ],
+    "digits": 104,
+    "packed": 12835,
+    "packet": "f2e330475e091816cb5a65e1b4a5b6299b97f3f17fb87befcc3e3466615d012f",
+    "total": 572700
+  },
+  "winner": {
+    "front": 24680,
+    "main": 497026,
+    "packed": 12835,
+    "digits": 104,
+    "total": 572700,
+    "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+    "sha": "0a696f83c294cc861874dd87e9b68dc02eb4bb3da8a72d6dd4549efd39462979",
+    "outer_exact": true
+  },
+  "jobs": 2,
+  "time": {
+    "wall": 304.614334,
+    "user": 176.340816,
+    "system": 36.055872,
+    "cpu": 212.396688,
+    "max_process_KiB": 34176
+  }
+}

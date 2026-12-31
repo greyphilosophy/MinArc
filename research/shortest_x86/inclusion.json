@@ -1,0 +1,247 @@
+{
+  "layout": {
+    "header": 131,
+    "streams": [
+      444324,
+      7467,
+      40443,
+      37361,
+      17944
+    ],
+    "decoded": [
+      2257688,
+      26432,
+      246814,
+      97472,
+      513216
+    ],
+    "hashes": [
+      "1e6a10b42320ba69f1e0cae45a88ab5e985d9dec8be6d63acb039ab70d00dd95",
+      "cbd41c0ff6400377f70c5eb3d366ccc917e29dd52aa4d1803a8c25c0f86f9413",
+      "bc9c403821aa132d93b9a41e878f029ac4b01c2b72abe3263938c844558cad43",
+      "766c95ba312027c3e98976f459a1cdbeca7ef045a33638b059c7139111893923",
+      "ef3e9b41924f3d4f0272230cba456f7f8e85bc242d6a0653d135b06af3c96e59"
+    ],
+    "moved": 4928,
+    "delta": "4de58c25592c6a750ce4304e977f8d56e1f1305d26b509f3cb41110c214c4866"
+  },
+  "graph": {
+    "fragments": [
+      {
+        "symbol": "prelude",
+        "bytes": 2806,
+        "hash": "d2cbdefafac178bd33855242cd00dafd883e622fd9d0f2e6bb8bcf8f7cab2b48"
+      },
+      {
+        "symbol": "CD",
+        "bytes": 326,
+        "hash": "5940094426157bbc6fd84f37735d310dde6c4ec07a3c634ca9935ddc23aaf612"
+      },
+      {
+        "symbol": "CH",
+        "bytes": 701,
+        "hash": "cb2a728baae3eec7418ce4c2eb89a00a6ade6e1eca28bf8b34f809a4b51cee9c"
+      },
+      {
+        "symbol": "CL",
+        "bytes": 770,
+        "hash": "a8291e80a007676e75cfb576e10eceefb6c90111fa07d473f009611455366ba8"
+      },
+      {
+        "symbol": "DB",
+        "bytes": 990,
+        "hash": "35793d50b03af582a67cad88f4d91e85c5e670b6bf593fe760bc93f37e229503"
+      },
+      {
+        "symbol": "DG",
+        "bytes": 27,
+        "hash": "af16a82545c3347658dc5a8fc52b49a7dfb2193e4f98e6af77b072e5a663503d"
+      },
+      {
+        "symbol": "DK",
+        "bytes": 25,
+        "hash": "15476b2e9cd0c552db42c50cbf6cbfcbcfae66b192a2235a1f6ab3103f330d92"
+      },
+      {
+        "symbol": "DM",
+        "bytes": 1834,
+        "hash": "a2a5ea874d0a5424b33c7eefb7d60beb45a77b7cc134e4662d3685da1df79906"
+      },
+      {
+        "symbol": "EA",
+        "bytes": 27,
+        "hash": "f6a6820da8a214530e09037c2a6a324de8a653c66b6ea9d6b24348bc982ea3c8"
+      },
+      {
+        "symbol": "EC",
+        "bytes": 257,
+        "hash": "dd5c64ba97d6d4ef095bb22df4b42d916ccf4996b8bbac743a8426e9336489cc"
+      },
+      {
+        "symbol": "KK",
+        "bytes": 3747,
+        "hash": "b40b7fb59a3f44e719b7d4d36c8357fe55e68a29fc71dd6785aa9ee0e13671c5"
+      },
+      {
+        "symbol": "EJ",
+        "bytes": 10,
+        "hash": "e2a22f7299895fbb5498fb33ae9e9421cbafb29221f085a07f3ea3acd93e6bf8"
+      },
+      {
+        "symbol": "JA",
+        "bytes": 38,
+        "hash": "9b890ae5eef5b27bb13b624d9c6dfbdbd08f6a2ecd0a67f6754c70c034eb0618"
+      },
+      {
+        "symbol": "JB",
+        "bytes": 109,
+        "hash": "af771433beaeaa28bec7f01d04609699ba2c15f0d5c94e101eec505488fcd416"
+      },
+      {
+        "symbol": "JH",
+        "bytes": 6380,
+        "hash": "1b162043ab6568dffe6201b0d564cb7142a11f3e1e240e94765b5e2ce27fe1e4"
+      },
+      {
+        "symbol": "GA",
+        "bytes": 271,
+        "hash": "15cc55eb33214dd8b7112d4fb7d7191c90c9d8fcfc8468b1b10a2a9afa345661"
+      },
+      {
+        "symbol": "GD",
+        "bytes": 33,
+        "hash": "6bb819a2c406f522dd348757bb4f13c7ee666c1f43159a3a639e30cb339061cd"
+      },
+      {
+        "symbol": "JD",
+        "bytes": 3568,
+        "hash": "d4ae70d6b5f6c497677713d64cca0231ae4f51f8261f612670f65c1ece59fb82"
+      },
+      {
+        "symbol": "HB",
+        "bytes": 2782,
+        "hash": "b096c8914c5a82c7bd017cf6b6b5951145fbaba6e441d369f91245749169d70f"
+      },
+      {
+        "symbol": "HI",
+        "bytes": 4333,
+        "hash": "5e8da306d17841d4cd99a0a3c6fdcc6a025a531d35a670a56180169ba79ac3b6"
+      },
+      {
+        "symbol": "HK",
+        "bytes": 2049,
+        "hash": "9e3d3bb8d079b7cf5b42a6f4d50cfa47116e029819cd7b825619e77df1a8bf0f"
+      },
+      {
+        "symbol": "IC",
+        "bytes": 1698,
+        "hash": "e56cd40349e3f82c16fe7452670669f55400ef8b3ffbfd08b59a03ae198881b2"
+      },
+      {
+        "symbol": "IE",
+        "bytes": 1153,
+        "hash": "f66b0d6513bb5bf4f6152b0981b71f81892f52e4bdd3e4522e7f0c460146445d"
+      },
+      {
+        "symbol": "IG",
+        "bytes": 40,
+        "hash": "ae0530bd48274afd80958ed1dd1a020c4ce87e4449b85853a29361c41a70418b"
+      },
+      {
+        "symbol": "IK",
+        "bytes": 12951,
+        "hash": "129fc4e3517748013821fb73fb88ae3f77680ba6d152d7ab4481f4c8e4fbcb48"
+      }
+    ],
+    "profiles": [
+      [
+        0,
+        0,
+        1,
+        384,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        160,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        320,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "driver": "a6514e1791891f8a70a9d86859169509f6073c6eb702d9fe0b9c4bb7a1328db4",
+    "source": "2bb734dde4ceae1eef4c047c9a817f7c0a555c7b036b6ca26b4b3a7461facb60"
+  },
+  "source_packages": [
+    {
+      "label": "original",
+      "decoder": 13796,
+      "hash": "10c918ad87ee6069ad3b291a2a60cb30227f2eafd4484211e969756b6ef618d1",
+      "price": 561481
+    },
+    {
+      "label": "size",
+      "decoder": 13781,
+      "hash": "000ca83f9916447e951e73032a7bdc9310f270653bdf47e1ba0be6fa18df28ff",
+      "price": 561466
+    },
+    {
+      "label": "empty",
+      "decoder": 13776,
+      "hash": "f2825e83aaf6bcd6ade56fd2cad60a76f82fb8630b47220c054b01aa1ee76371",
+      "price": 561461
+    }
+  ],
+  "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "imported": "32b9a9bce83cae01285e3793ca2d1145eb915ef04eb3941ab171f6c8c23dd476",
+  "model": "8713fe6a37da62528794acea61e38f76a13fb03ff6bee91a0c6273176240c92d",
+  "import_cost": {
+    "wall_s": 33.902942,
+    "cpu_s": 13.652162,
+    "peak_process_KiB": 33844
+  },
+  "regenerated": "10c918ad87ee6069ad3b291a2a60cb30227f2eafd4484211e969756b6ef618d1",
+  "pack_cost": {
+    "wall_s": 41.912894,
+    "cpu_s": 11.304158,
+    "peak_process_KiB": 33152
+  },
+  "native": {
+    "size": 80352,
+    "xz": 37200,
+    "sha": "a051768f46ba5ee498c4014a539dc9d07a8121ec83b2ee5f94235882112ad88d",
+    "cost": {
+      "cpu_s": 78.004303,
+      "wall_s": 241.962727
+    }
+  },
+  "result": {
+    "profile": "linux-source",
+    "price": 561461,
+    "standalone": null,
+    "fixed_payload_budget": 13811,
+    "independent_encoder": false,
+    "fresh_replay": false
+  }
+}

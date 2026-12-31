@@ -12,14 +12,21 @@ jobs:
           persist-credentials: false
       - run: bash core/build.sh
       - run: python3 selftest.py
+      - name: Check archived decoder sources and optimizer batches
+        working-directory: research/shortest_x86/rate_synthesis
+        run: python3 -m unittest -v test_synthesis test_experiment
       - name: Install pinned Lean toolchain
         run: |
           sudo apt-get update
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
       - run: lean proofs/Optimal.lean
-      - run: python3 -m unittest -v test_sfx test_structured
+      - run: python3 -m unittest -v test_sfx test_structured test_archive_dispatch
       - run: python3 test_optimal.py
       - run: python3 test_online.py
       - run: lean -DwarningAsError=true proofs/OCM1Selection.lean
       - run: python3 test_trace.py
+      - run: lean -DwarningAsError=true proofs/JXModes.lean
+      - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_gradient
+      - run: lean -DwarningAsError=true proofs/LearningDynamics.lean
+      - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_dynamics

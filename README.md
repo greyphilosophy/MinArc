@@ -8,6 +8,82 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## Automatic selection in General
+
+Run `python3 minarc.py compress input.bin archive.min` for automatic selection.
+After comparing the usual candidates, General screens each chunk using its
+contents. It tries prefix alphabet packing for small alphabets and indexed
+targets for sparse or dense bits in chunks up to 4096 bytes. Concentrated
+lag differences, XORs or a shared high bit can trigger the portable version
+of the x86 search below. It retains the first-page search (at most 198 evaluations) and
+can reuse its program on later pages. For chunks larger than one page,
+the [controller](proofs/CONTROLLER.md) samples up to eight positions and
+can automatically run deeper searches there. It also checks the cost of
+allowing each page to choose its own single instruction. Sampling can miss improvements, especially after a
+change in data type. Every new winner must replay exactly and strictly
+reduce the complete member size. Automatic wins can require MNA7–MNA9.
+
+The JSON `auto` section reports attempts, skips, winners, transform
+evaluations, selection CPU nanoseconds and both archive sizes including
+framing. Use top-level `cpu_s` for the complete job. See the
+[five synthetic comparisons](evidence/automatic-general.json).
+`--no-auto` restores the earlier selection policy. Explicit member codec and
+model flags also bypass this screen. Thread and chunk settings still
+allow automatic selection. Running the emulation-backed beam on every page,
+persistent predictor banks and whole-file search remain opt-in. Slim
+is unchanged.
+
+## Optional masked arithmetic search
+
+Use `python3 minarc.py compress input archive --walsh` to compare a compact
+15-bit adaptive coder against the complete General archive on inputs from
+one byte through 8 MiB. The existing result wins ties and remains the only
+candidate on larger inputs. MNW1 archives require this updated reader.
+This whole-file comparison runs after member selection. Use
+`--no-auto --walsh` to compare against the earlier member policy.
+See [measurements and wire format](proofs/WALSH.md). The
+[Calgary standalone search](research/shortest_x86/dequant/stream/README.md)
+prices the full Linux executable separately.
+
+## Optional x86 search in General
+
+After building General, you can ask the encoder to search byte transforms
+and lag predictors. The standard encoder, decoder and Slim need no extra
+packages. Install the optional packages in your Python environment to run
+this search.
+
+```sh
+python3 -m pip install -r research/shortest_x86/requirements-search.txt
+python3 minarc.py compress input.bin archive.min --x86-search
+python3 minarc.py decompress archive.min recovered.bin
+cmp input.bin recovered.bin
+python3 -m unittest test_x86_general
+```
+
+The encoder emulates fixed x86-64 kernels over the entire one-byte and
+two-byte input domains. It matches their outputs to the 22 existing V
+operations. Per 4 KiB page it explores up to three operations, retaining
+four distinct results per depth. This is a heuristic search. Its [shared
+frontier](optimization/semantic.py) merges identical intermediate bytes.
+A candidate must beat the incumbent member including control and payload
+bytes and replay exactly before selection. Ties preserve the old member.
+The [Lean result](proofs/X86General.lean) covers this selection step under
+unchanged framing. Whole-archive optimizations run afterwards.
+
+The JSON field `x86_search` reports prior, proposed and selected bytes
+including headers and frames, plus pages, evaluations, aliases and winning
+members. A win can select MNA7 or a later compatible container. No x86
+instructions, emulators or external weights are embedded. The portable
+V decoder handles recovery.
+
+The [five synthetic regression cases](evidence/x86-general.json) record complete archive sizes, CPU and wall times, memory use and recovery hashes.
+
+The [standalone optimizer](research/shortest_x86/DISCOVERY_ENGINE.md)
+also supports bounded raw program search, Z3 checks and Calgary research
+through `python3 -m optimization.x86 --help`. Those experiments stay
+separate from routine compression. Their bounds apply to their stated
+machine profiles.
+
 ## Smallest standalone executable
 
 On Linux x86-64, ask General to compare complete, statically linked
@@ -67,6 +143,11 @@ The page audit can also check if a particular representation is reachable.
 It compares adaptive recurrences and dependency-checked block schedules against
 the current encoder. Only a strictly smaller winning member requires MNA6.
 
+[Shared reconstruction](proofs/STEINER.md) adds `--steiner` to General.
+It retains the normal selection and compares the legacy graph pages with
+a bounded shared predictor search. New G page mode 3 needs an updated
+General reader. The search is opt-in and uses no trained model.
+
 [Witnesses and certificates](proofs/WITNESS.md) formalizes five bounds and compares complete Calgary packages.
 
 [Optimal local switching](proofs/SWITCH.md) adds a packet with an exact minimum over four forecasts on five fixed grids. New switched archives use MNA5.
@@ -108,9 +189,32 @@ The wrapper stores a single repeat byte for long constant chunks, stores tiny in
 
 General can restore General and Slim MNA1 archives and the exact historical enwik9 FlexFeedback archive. It does not use the fitted enwik9 preset to encode. The historical Joint 2 archive was fit globally. Its 168,610,780-byte result does not predict the size obtained with independent MNA1 chunks. The native research reader under core also understands trusted legacy PT02, MS05, MR03 and FJ family streams. Legacy literal streams lack integrity checks, so use the public CLI for new files.
 
+### Whole-file fitting and adaptive feedback
+
+Use `--global-tree` or `--feedback` to compare [whole-file Joint 2 and adaptive tree offers](proofs/FLEX_FEEDBACK.md) with the existing archive, including OCM1. The latter flag includes both searches.
+
 ### Online context mixing
 
-Standard compression tries OCM1 on each nonconstant chunk of at least 4,096 bytes. The original search still runs. The encoder replaces its result only for a strictly smaller complete member, including the OCM1 header. Ties and optional encoder failures retain the original candidate. There is no new selector byte. Use `python3 minarc.py compress input old.min --general-only` for readers predating OCM1. Rebuild with `bash core/build.sh` before decoding new archives.
+Standard compression tries OCM1 and [OCX1](proofs/GENERAL_EXPERTS.md) together for each nonconstant chunk of at least 4,096 bytes. The encoder compares complete packets against the ordinary Joint 2 result and the literal fallback. At 32 KiB and above, [JX01](proofs/JOINT_GENERAL.md) also searches reversible representations and predictors by region. The [adaptive search](proofs/ADAPTIVE_GENERAL.md) refines image boundaries, screens predictors, and tests a move-to-front word dictionary. The [weight search](proofs/GENERAL_WEIGHTS.md) prices ten causal weight recipes against OCX1 on ordinary groups of at least 32 KiB. General also [searches weight programs](proofs/WEIGHT_DISCOVERY.md) and prices two finalists including their descriptors. The [arithmetic optimizer](proofs/ARITHMETIC_FIT.md) adds residual-guided calibration and sensitivity-based model pricing. [Mode 17](proofs/DECODED_GRADIENT.md) learns six tables from decoded bits and uses derivatives to tune their update rates. The [joint rate search](proofs/WEIGHT_GEOMETRY.md) also tests interactions between all six tables and prices sparse, rank-one and mixed-precision rate descriptions. Route 7 and prediction modes 5–17 and 64 require a compatible reader. This adds substantial CPU time. Use `--no-joint` to retain OCX1 without this search, `--no-experts` for OCM1 compatibility or `--general-only` to disable all online candidates. Rebuild with `bash core/build.sh` before decoding new archives.
+
+[Cross-channel image prediction](proofs/COLOR_CHANNELS.md) adds JX01 modes 31–40
+for compatible baseline and progressive JPEGs, indexed BMPs and true-color
+BMPs. General selects them by full member cost. Run `bash core/build.sh` to
+update both native helpers before decoding archives that use these modes.
+
+[Progressive JPEG and screen prediction](proofs/IMAGE_REFINEMENT.md) extends
+the default image search with progressive scans, reversible palette ranks
+and pixel copies for CAD and other graphics. Rebuild both native helpers
+to decode JX01 modes 28–30.
+
+The [image competition](proofs/IMAGE_MODELS.md) uses JX01 modes 18–40 for
+whole images and [41 for raster patches](proofs/JX_MODES.md). The reader
+also accepts legacy raster mode 17. Ordinary mode 17 still selects the
+six-rate learner. Rebuild before exchanging new mode 41 archives.
+General can use causal patch matches for one-bit regions, spatial and color
+models for BMPs, and coefficient contexts for baseline JPEGs. Each new
+candidate must beat the prior complete member. Rebuild the reader for these
+modes. The existing opt-outs also disable image search.
 
 An OCM1 member starts with ASCII OCM1, uint32 raw length, uint32 CRC-32 of the original bytes (both little-endian), then one terminated arithmetic stream. The predictor resets for each member. Twenty-three hashed count predictors and one match predictor feed four adaptive weight sets. Extra encoding work and the decoder binary are outside the stored-byte objective. The direct whole-file research tool below still produces native Flex Joint packets.
 
@@ -163,7 +267,7 @@ python3 minarc.py decompress research.min research.md
 cmp README.md research.md
 ```
 
-Use new destinations. This experiment writes MNP1 and a separate proof file. Ordinary `minarc.py compress` continues to produce MNA1. The proof concerns the recorded candidate sizes. It establishes neither the correctness of the native codec nor a minimum across all possible compressors.
+Use new destinations. This experiment writes MNP1 and a separate proof file. Ordinary `minarc.py compress` uses fixed chunk boundaries. The proof concerns the recorded candidate sizes. It establishes neither the correctness of the native codec nor a minimum across all possible compressors.
 
 General also supports [named computations and bounded iteration](proofs/ABSTRACTION.md) in the optional MAB1 format.
 
@@ -192,3 +296,18 @@ python3 research/portfolio.py /path/to/calgary new-results-directory
 See [the experiment and proof scope](proofs/PORTFOLIO.md) for price and
 replay details. The executable outputs concatenated bytes on standard output.
 The MFD1 archive benchmark additionally preserves filenames and lengths.
+### Adaptive memory search
+
+General also tests [confidence-dependent learning and retention](proofs/LEARNING_DYNAMICS.md)
+on the same ordinary groups as the joint rate search. Rebuild the native
+reader with `bash core/build.sh` before decoding JX01 mode 65. The
+new reader continues to decode previous modes. Slim is unchanged.
+
+### Optional PAQ-inspired models
+
+Build with `bash core/build.sh`, then use
+`python3 minarc.py compress input output.mna --paq` in General. This adds an
+online structural predictor and reversible file filters to the existing member
+competition. Old packets win ties. Compression takes an extra online pass.
+Readers predating this option cannot read winning OCP1 or OCF1 packets.
+Omit the flag for legacy output. See [the comparison and measurements](PAQ.md).

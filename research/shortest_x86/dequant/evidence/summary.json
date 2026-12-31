@@ -1,0 +1,63 @@
+{
+  "bytes": {
+    "loader": 1086,
+    "packed": 12944,
+    "main": 497061,
+    "seismic": 37781,
+    "side": 5702,
+    "picture": 18275
+  },
+  "total_bytes": 572849,
+  "saving": 15,
+  "winner": "2bf7ab2536e1bb7208ddba74e08592caae5bd2bf03a2a2eabc62dc22791bfa1a",
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "phases": {
+    "search": {
+      "wall": 439.505442,
+      "user": 467.034394,
+      "system": 110.230773,
+      "cpu": 577.265167,
+      "max_process_KiB": 34176
+    },
+    "ledger": {
+      "wall": 17.603105,
+      "user": 6.522634,
+      "system": 3.017603,
+      "cpu": 9.540237,
+      "max_process_KiB": 34048
+    },
+    "coefficients": {
+      "wall": 10.72992,
+      "user": 5.349588,
+      "system": 1.595861,
+      "cpu": 6.945449,
+      "max_process_KiB": 33792
+    },
+    "lean": {
+      "wall": 122.978666,
+      "user": 64.262381,
+      "system": 10.059582,
+      "cpu": 74.321963,
+      "max_process_KiB": 509268
+    },
+    "replay_and_compare": {
+      "wall": 3996.008697,
+      "user": 3398.976196,
+      "system": 43.281798,
+      "cpu": 3442.257994,
+      "max_process_KiB": 757528
+    }
+  },
+  "seconds": {
+    "user": 3942.145193,
+    "system": 168.185617,
+    "cpu": 4110.33081
+  },
+  "native_included": {
+    "wall": 3995.664088,
+    "user": 3398.886754,
+    "system": 43.190346,
+    "cpu": 3442.0771,
+    "max_process_KiB": 757528
+  }
+}

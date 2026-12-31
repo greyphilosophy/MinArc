@@ -13,3 +13,10 @@ __pycache__/
 /core/outcomes
 *.min.lean
 /core/online
+/core/feedback/measure
+/core/feedback/propose
+/core/feedback/charge
+/core/feedback/replay
+/core/feedback/select
+/core/joint
+/core/joint_read

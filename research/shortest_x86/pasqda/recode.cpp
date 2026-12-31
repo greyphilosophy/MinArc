@@ -48,6 +48,7 @@ struct Coder {
     }
 };
 
+#ifndef MINARC_CODER_ONLY
 int main() {
     Coder coders[5];
     const char *names[]={"rh.bin","quarter.bin","half.bin","sk.bin","text.bin"};
@@ -65,3 +66,4 @@ int main() {
     if (std::getc(stdin)!=EOF) return 3;
     for (int j=0;j<5;++j) coders[j].finish(names[j]);
 }
+#endif

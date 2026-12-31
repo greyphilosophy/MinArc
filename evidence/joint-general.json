@@ -1,0 +1,328 @@
+{
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "gcc": "14.2.0",
+  "base": "294c57c63409182c12799ed6b0284d65a348abf5",
+  "prior_install": {
+    "components": {
+      "core/online": 51776,
+      "core/restore": 76512,
+      "core/fit": 55992,
+      "core/mix": 27312,
+      "core/payload": 64336,
+      "core/tree": 31400,
+      "core/run": 64280,
+      "core/costs": 8399,
+      "core/pack.py": 5448,
+      "minarc.py": 30319,
+      "bank_codec.py": 1937
+    },
+    "online_reader": 84032,
+    "default_reader": 160544,
+    "default_install": 417711
+  },
+  "new_install": {
+    "components": {
+      "core/online": 51776,
+      "core/restore": 76512,
+      "core/fit": 55992,
+      "core/mix": 27312,
+      "core/payload": 64336,
+      "core/tree": 31400,
+      "core/run": 64280,
+      "core/costs": 8399,
+      "core/pack.py": 5448,
+      "minarc.py": 31287,
+      "bank_codec.py": 1937,
+      "core/joint": 141936,
+      "core/joint_read": 47696
+    },
+    "online_reader": 80920,
+    "default_reader": 157432,
+    "default_install": 608311
+  },
+  "build": {
+    "cpu": 55.724667000000004,
+    "wall": 56.0389924580013,
+    "rss": 304092
+  },
+  "lean": {
+    "cpu": 16.895867,
+    "wall": 25.516976261998934,
+    "rss": 462320
+  },
+  "corpora": {
+    "Calgary": {
+      "control": {
+        "input_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "exact": true,
+        "method": "OCX1",
+        "header": 48,
+        "frame": 40,
+        "packet_header": 12,
+        "arithmetic_with_termination": 635148,
+        "encode": {
+          "edition": "General",
+          "operation": "compress",
+          "format": "MNA1",
+          "input_bytes": 3141622,
+          "output_bytes": 635248,
+          "output_sha256": "a7c295dc78b2cf46679c5a01e53e288034508e394d8d58c9aa93848fc79a2bc9",
+          "member_offers": [
+            {
+              "packet": 811327,
+              "online": 654269,
+              "expert": 635160,
+              "literal": 3141623
+            }
+          ],
+          "wall_s": 586.6063,
+          "cpu_s": 520.5264,
+          "peak_process_KiB": 274560,
+          "process_cpu_s": 520.7226,
+          "process_wall_s": 587.4625
+        },
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 635248,
+          "output_bytes": 3141622,
+          "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "wall_s": 223.9969,
+          "cpu_s": 223.3933,
+          "peak_process_KiB": 162176,
+          "process_cpu_s": 223.43711,
+          "process_wall_s": 224.40603
+        }
+      },
+      "challenger": {
+        "raw_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "archive_sha256": "c0ea20b680a54a2ae78a03304ee0e31ca0c736dd4009152f7d447a7ad381acff",
+        "bytes": 624552,
+        "encode": {
+          "cpu": 915.97777,
+          "wall": 1010.54368,
+          "peak_kib": 232064
+        },
+        "frame_cpu": 0.20244147099999993,
+        "decode": {
+          "cpu": 160.16696,
+          "wall": 164.31655,
+          "peak_kib": 168668
+        },
+        "compare_cpu": 0.03129959800000004,
+        "exact": true,
+        "ledger": [
+          "span 0 1490944 0",
+          "span 1490944 1593344 1",
+          "span 1593344 2424832 0",
+          "span 2424832 2654008 216",
+          "span 2654008 2662400 0",
+          "span 2662400 2719640 216",
+          "span 2719640 2736128 0",
+          "span 2736128 2809784 216",
+          "span 2809784 2818048 0",
+          "span 2818048 2850664 216",
+          "span 2850664 3141622 0",
+          "group 1 102400",
+          "screen 0 10570",
+          "screen 1 9556",
+          "screen 2 9544",
+          "screen 3 10192",
+          "price 0 0 44985",
+          "price 0 1 61126",
+          "price 0 2 45102",
+          "price 2 0 42086",
+          "price 2 1 54023",
+          "price 2 2 42438",
+          "winner 2 0 42086",
+          "group 216 229176",
+          "price 0 4 12659",
+          "price 0 0 17352",
+          "price 0 1 32841",
+          "price 0 2 18975",
+          "winner 0 4 12659",
+          "group 216 57240",
+          "price 0 4 2555",
+          "price 0 0 3702",
+          "price 0 1 6533",
+          "price 0 2 4064",
+          "winner 0 4 2555",
+          "group 216 73656",
+          "price 0 4 2846",
+          "price 0 0 4104",
+          "price 0 1 7493",
+          "price 0 2 4478",
+          "winner 0 4 2846",
+          "group 216 32616",
+          "price 0 4 1480",
+          "price 0 0 2213",
+          "price 0 1 3459",
+          "price 0 2 2482",
+          "winner 0 4 1480",
+          "group 0 2646534",
+          "screen 0 5374",
+          "screen 4 5350",
+          "screen 5 5353",
+          "screen 6 5366",
+          "price 0 0 562677",
+          "price 0 1 721671",
+          "price 0 2 564253",
+          "price 4 0 565873",
+          "price 4 1 720369",
+          "price 4 2 567215",
+          "winner 0 0 562677",
+          "cpu_s 915.946 rss_KiB 232064"
+        ]
+      },
+      "reader": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 624552,
+        "output_bytes": 3141622,
+        "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "wall_s": 163.6877,
+        "cpu_s": 160.0731,
+        "peak_process_KiB": 168668
+      },
+      "overhead": 249,
+      "streams": [
+        42086,
+        12659,
+        2555,
+        2846,
+        1480,
+        562677
+      ],
+      "selected_sha256": "c0ea20b680a54a2ae78a03304ee0e31ca0c736dd4009152f7d447a7ad381acff",
+      "cached_replay_cpu": 0.04036261499999999,
+      "staged_encode_cpu": 1436.902811471
+    },
+    "Canterbury": {
+      "control": {
+        "input_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+        "exact": true,
+        "method": "OCX1",
+        "header": 48,
+        "frame": 40,
+        "packet_header": 12,
+        "arithmetic_with_termination": 336780,
+        "encode": {
+          "edition": "General",
+          "operation": "compress",
+          "format": "MNA1",
+          "input_bytes": 2810784,
+          "output_bytes": 336880,
+          "output_sha256": "330bb07fe33b367bcd881704681bf168d63dcf2cc9884594b694bcbde307ab67",
+          "member_offers": [
+            {
+              "packet": 439928,
+              "online": 362380,
+              "expert": 336792,
+              "literal": 2810785
+            }
+          ],
+          "wall_s": 492.7974,
+          "cpu_s": 424.3107,
+          "peak_process_KiB": 274304,
+          "process_cpu_s": 424.43827,
+          "process_wall_s": 493.62951
+        },
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 336880,
+          "output_bytes": 2810784,
+          "output_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+          "wall_s": 158.0489,
+          "cpu_s": 151.1434,
+          "peak_process_KiB": 161536,
+          "process_cpu_s": 151.38446,
+          "process_wall_s": 159.67452
+        }
+      },
+      "challenger": {
+        "raw_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+        "archive_sha256": "e2c08f0792feab9fc75dcb62ed60b483e0eae25744d1d3b9cb80c74db6238468",
+        "bytes": 330145,
+        "encode": {
+          "cpu": 790.70568,
+          "wall": 879.75825,
+          "peak_kib": 243072
+        },
+        "frame_cpu": 0.08102776500000003,
+        "decode": {
+          "cpu": 207.92813,
+          "wall": 230.45192,
+          "peak_kib": 168020
+        },
+        "compare_cpu": 0.05221102,
+        "exact": true,
+        "ledger": [
+          "span 0 2301952 0",
+          "span 2301952 2523136 216",
+          "span 2523136 2531328 0",
+          "span 2531328 2613192 216",
+          "span 2613192 2629632 0",
+          "span 2629632 2736120 216",
+          "span 2736120 2810784 0",
+          "group 216 221184",
+          "price 0 4 12423",
+          "price 0 0 17055",
+          "price 0 1 32164",
+          "price 0 2 18559",
+          "winner 0 4 12423",
+          "group 216 81864",
+          "price 0 4 2930",
+          "price 0 0 4214",
+          "price 0 1 7737",
+          "price 0 2 4693",
+          "winner 0 4 2930",
+          "group 216 106488",
+          "price 0 4 4280",
+          "price 0 0 6106",
+          "price 0 1 11132",
+          "price 0 2 6782",
+          "winner 0 4 4280",
+          "group 0 2401248",
+          "screen 0 5952",
+          "screen 4 5878",
+          "screen 5 5900",
+          "screen 6 5953",
+          "price 0 0 310315",
+          "price 0 1 582681",
+          "price 0 2 310367",
+          "price 4 0 314493",
+          "price 4 1 580056",
+          "price 4 2 314317",
+          "winner 0 0 310315",
+          "cpu_s 790.702 rss_KiB 243072"
+        ]
+      },
+      "reader": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 330145,
+        "output_bytes": 2810784,
+        "output_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+        "wall_s": 229.4151,
+        "cpu_s": 207.3441,
+        "peak_process_KiB": 168020
+      },
+      "overhead": 197,
+      "streams": [
+        12423,
+        2930,
+        4280,
+        310315
+      ],
+      "selected_sha256": "e2c08f0792feab9fc75dcb62ed60b483e0eae25744d1d3b9cb80c74db6238468",
+      "cached_replay_cpu": 0.06476960600000004,
+      "staged_encode_cpu": 1215.2249777650002
+    }
+  }
+}

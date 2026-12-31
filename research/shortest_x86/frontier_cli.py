@@ -1,0 +1,244 @@
+"""Check published minima, or rebuild a full Calgary round and replay its winner."""
+import argparse
+import json
+from pathlib import Path
+import tempfile
+
+
+def bench(root,args):
+    import frontier as f
+    from frontier import r
+    setup={}
+    trace=args.trace
+    if trace is None:
+        t=r.clock()
+        folder=root/'reference'
+        folder.mkdir()
+        src,_=r.rec.unpack(args.archive,folder)
+        r.rec.capture(folder,src,dict(r.cases(args.calgary))['calgary-solid'])
+        trace=folder/'bits'
+        setup['trace']=r.elapsed(t)
+    if 2<=args.stage<=9:
+        folder=root/'base'
+        folder.mkdir()
+        if args.signals:
+            (folder/'signals').symlink_to(args.signals.resolve(strict=True))
+        else:
+            setup['capture']=f.capture(folder,args.archive,args.calgary,trace)
+    w=root/'search'
+    w.mkdir()
+    extra=[args.incumbent] if args.stage==10 else []
+    data,image,target=getattr(f,f'search{args.stage}')(w,args.archive,args.calgary,trace,*extra)
+    data['index']=min(range(len(data['rows'])),key=lambda i:data['rows'][i]['total'])
+    f.finish(data,image,target)
+    if setup:
+        data['one_time_setup']=setup
+    r.s.write(args.output,image)
+    return data
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    subs=parser.add_subparsers(dest='command',required=True)
+    architecture=subs.add_parser('architecture',help='synthesize and price Calgary predictive graphs')
+    architecture.add_argument('paths',type=Path,nargs='*',metavar='PATH',
+                              help='CONTROL CALGARY CACHE NEW_DIRECTORY (omit to audit)')
+    check=subs.add_parser('check')
+    check.add_argument('stage',type=int)
+    check.add_argument('--receipt',type=Path)
+    run=subs.add_parser('bench')
+    run.add_argument('stage',type=int)
+    run.add_argument('archive',type=Path)
+    run.add_argument('calgary',type=Path)
+    run.add_argument('--trace',type=Path)
+    run.add_argument('--signals',type=Path)
+    run.add_argument('--incumbent',type=Path)
+    run.add_argument('--output',type=Path,required=True)
+    dq=subs.add_parser('dequant',help='repack the pinned Calgary checkpoint and certify the minimum')
+    dq.add_argument('calgary',type=Path)
+    dq.add_argument('control',type=Path)
+    dq.add_argument('directory',type=Path)
+    dq.add_argument('--jobs',type=int,default=1)
+    dq.add_argument('--verify-existing',action='store_true',help='check a completed search with a fresh replay')
+    stream=subs.add_parser('arithmetic',help='optimize the Calgary arithmetic stream and verify the ELF')
+    stream.add_argument('calgary',type=Path)
+    stream.add_argument('control',type=Path,help='pinned 572849-byte checkpoint')
+    stream.add_argument('directory',type=Path,help='fresh result directory')
+    stream.add_argument('--checkpoint',type=Path,required=True,
+                        help='local stream-synthesis ZIP with the key 5 reader and counter table')
+    stream.add_argument('--jobs',type=int,default=1)
+    stream.add_argument('--cache',type=Path,help='reuse the pinned signals and levels')
+    stream.add_argument('--rebuild-only',action='store_true',
+                        help='rebuild the published winner and compare its digest, skipping native replay')
+    structures=subs.add_parser('structures',help='screen five predictors and price their joint Calgary readers')
+    structures.add_argument('calgary',type=Path,nargs='?')
+    structures.add_argument('control',type=Path,nargs='?',help='pinned 572716-byte Calgary executable')
+    structures.add_argument('directory',type=Path,nargs='?',help='fresh directory for evidence and winner.run')
+    structures.add_argument('--cache',type=Path,help='verified arithmetic signals and levels')
+    structures.add_argument('--checkpoint',type=Path,help='stream-synthesis ZIP with the local key 5 source')
+    structures.add_argument('--line-control',type=Path,help='pinned 572220-byte line-break checkpoint')
+    structures.add_argument('--jobs',type=int,default=1)
+    modes=structures.add_mutually_exclusive_group()
+    modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
+    modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
+    branches=subs.add_parser('branches',help='prune Calgary predictor and transform choices')
+    gain=subs.add_parser('gain',help='screen residual features and price Calgary branches')
+    gain.add_argument('--audit',action='store_true')
+    for arg in ['cache','calgary','image','directory']:
+        gain.add_argument(arg,type=Path,nargs='?')
+    mode=branches.add_mutually_exclusive_group()
+    mode.add_argument('--audit',action='store_true')
+    mode.add_argument('--compare',action='store_true',help='also replay the full grid')
+    for arg in ['inputs','calgary','directory']:
+        branches.add_argument(arg,type=Path,nargs='?')
+    ir=subs.add_parser('intermediate',help='compare complete Calgary paths through decoded events')
+    ir.add_argument('--prune',action='store_true',help='bound equivalent loader branches before emission')
+    ir.add_argument('--compare',action='store_true',help='also rebuild all 80 images with --prune')
+    ir.add_argument('--audit',action='store_true')
+    for arg in ['inputs','calgary','directory']:
+        ir.add_argument(arg,type=Path,nargs='?')
+    sharing=subs.add_parser('shared-corrections', help='discover grouped second-stage updates')
+    sharing.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        sharing.add_argument(arg,type=Path,nargs='?')
+    pos=subs.add_parser("positional",help="discover Calgary mask bases and verify cached traces")
+    for arg in ("control","cache","directory"):
+        pos.add_argument(arg,type=Path)
+    rank=subs.add_parser('context-rank',help='optimize 32 Calgary masks and replay the ELF')
+    rank.add_argument('calgary',type=Path)
+    rank.add_argument('control',type=Path)
+    rank.add_argument('directory',type=Path,help='fresh result directory')
+    residual=subs.add_parser('conditional',help='check or replay the conditional Calgary frontier')
+    residual.add_argument('directory',type=Path,nargs='?',help='linked build directory or winning ELF')
+    residual.add_argument('--calgary',type=Path,help='replay selected ELF on full concatenation')
+    weighted=subs.add_parser('weighted-masks',help='synthesize Calgary mask arithmetic')
+    weighted.add_argument('control',type=Path)
+    weighted.add_argument('output',type=Path)
+    weighted.add_argument('--replay',action='store_true')
+    args=parser.parse_args()
+    if args.command=='weighted-masks':
+        from synth.search import benchmark
+        benchmark(args.control,args.output,args.replay)
+        return
+    if args.command=='conditional':
+        from conditional import optimizer
+        if args.calgary and not args.directory:
+            parser.error('native replay needs a build directory or winning ELF')
+        print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
+                         else optimizer.check(),indent=2))
+        return
+    if args.command=='shared-corrections':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.sharing import run, verify
+        if args.mode=='audit':
+            data=json.loads((run.HERE/'report.json').read_text())
+            run.check(verify.certificate(data)==(run.HERE/'Ledger.lean').read_text())
+            print(verify.audit(data)[0])
+            return
+        if not args.directory or not args.corpus:
+            sharing.error('provide DIRECTORY CALGARY')
+        if args.mode=='bench':
+            if not args.cache or not args.control:
+                sharing.error('provide NEW_DIRECTORY CALGARY CONTROL CACHE')
+            return run.benchmark(args.directory.resolve(),args.cache.resolve(),
+                                 args.control.resolve(),args.corpus.resolve())
+        return verify.verify(args.directory.resolve(),args.corpus.resolve(),args.mode=='native')
+    if args.command=="positional":
+        from positional.bench import bench as positional_bench
+        return positional_bench(args.control,args.cache,args.directory)
+    if args.command=='context-rank':
+        from context_rank.search import benchmark
+        return benchmark(args.control,args.calgary,args.directory)
+    if args.command=='gain':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import gain_search
+        if not args.audit and not args.directory:
+            gain.error('expected --audit or CACHE CALGARY IMAGE DIRECTORY')
+        print(json.dumps(gain_search.run(args),indent=2))
+        return
+    if args.command=='branches':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import branch_search
+        if (args.audit and args.inputs) or (not args.audit and not args.directory):
+            branches.error('expected --audit or INPUTS CALGARY NEW_DIRECTORY')
+        print(json.dumps(branch_search.run(args)))
+        return
+    if args.command=='intermediate':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        if args.compare and (args.audit or not args.prune):
+            ir.error('--compare requires --prune and live inputs')
+        if args.prune:
+            import pruning as intermediate
+        else:
+            import intermediate
+        ledger='pruning_results.json' if args.prune else 'intermediate_results.json'
+        if args.audit:
+            if args.inputs:ir.error('--audit takes no positional arguments')
+            report=json.loads((intermediate.HERE/ledger).read_text())
+        else:
+            if not args.directory:ir.error('expected INPUTS CALGARY NEW_DIRECTORY')
+            args.directory.mkdir()
+            report=intermediate.benchmark(args.inputs,args.calgary,args.directory/'winner.run')
+            (args.directory/'ledger.json').write_text(json.dumps(report,indent=2))
+        if args.compare:
+            import subprocess
+            subprocess.run([sys.executable,intermediate.HERE/'pruning.py',args.inputs,
+                            args.calgary,args.directory],check=True)
+            full=json.loads((args.directory/'full.json').read_text())
+            print(json.dumps(intermediate.audit(report,full)))
+        else:
+            print(json.dumps(intermediate.audit(report)))
+        return
+    if args.command=='structures':
+        from dequant.structures.runner import run as structures_search
+        if not args.audit and not all((args.calgary,args.control,args.directory,args.cache,args.checkpoint,args.line_control)):
+            structures.error('a native run requires CALGARY CONTROL DIRECTORY --cache DIR --checkpoint ZIP --line-control ELF')
+        print(json.dumps(structures_search(args),indent=2))
+        return
+    if args.command=='arithmetic':
+        from dequant.stream.runner import run as arithmetic
+        print(json.dumps(arithmetic(args),indent=2))
+        return
+    if args.command=='dequant':
+        from dequant.search import search, replay
+        from dequant.certify import verify_receipt, prove
+        if not args.verify_existing:
+            search(args.directory,args.control,args.calgary,args.jobs)
+        verify_receipt(args.directory,args.control,args.calgary)
+        prove(args.directory)
+        replay(args.directory,args.calgary)
+        from dequant.summary import summarize
+        print(json.dumps(summarize(args.directory),indent=2))
+        return
+    if args.command=='architecture':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'architecture'))
+        from audit import check_published
+        from runner import benchmark
+        if len(args.paths) not in (0,4):
+            architecture.error('supply CONTROL CALGARY CACHE NEW_DIRECTORY or no arguments')
+        print(json.dumps(benchmark(args.paths[3],*args.paths[:3]) if args.paths
+                         else check_published(),indent=2))
+        return
+    import frontier as f
+    if args.stage<1 or not hasattr(f,f'grid{args.stage}'):
+        parser.error('unknown stage')
+    if args.command=='bench' and args.stage==10 and not args.incumbent:
+        parser.error('stage 10 needs --incumbent from stage 9')
+    if args.command=='check':
+        data=json.loads(args.receipt.read_text()) if args.receipt else f.receipt(args.stage)
+        if data['stage']!=args.stage:
+            raise ValueError('stage mismatch')
+        f.validate_replay(data)
+        print(f.prove(data))
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            print(json.dumps(bench(Path(tmp).resolve(),args),separators=(',',':')))
+
+
+if __name__=='__main__':
+    main()

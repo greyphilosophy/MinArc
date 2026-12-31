@@ -1,0 +1,19 @@
+{
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "signals": "c704aaea42d9c0d1a942f47640ebb527c97667b6a61132ec86b13e8baee6eb0b",
+  "levels": "38ccad621d98dc275826ac2b9ead14cfb58625bfd6eed5af7d4c2956e1cddd8a",
+  "build": {
+    "wall": 14.908498,
+    "user": 7.545094,
+    "system": 1.20614,
+    "cpu": 8.751234,
+    "max_process_KiB": 39300
+  },
+  "time": {
+    "wall": 2152.040684,
+    "user": 1682.821832,
+    "system": 53.514727,
+    "cpu": 1736.336559,
+    "max_process_KiB": 758008
+  }
+}

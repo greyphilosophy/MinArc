@@ -1,0 +1,239 @@
+{
+  "rows": [
+    {
+      "mode": 1,
+      "fix": 3,
+      "size": 1320446,
+      "packet": 1319275,
+      "reader": 1171,
+      "hash": "986caa76011633f57febee20b7da89050b4fd8053c6288fb1eed4967398d6e8d",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 19510,
+      "corrections": 2551,
+      "host": {
+        "wall": 2.389234,
+        "user": 0.881752,
+        "system": 0.192923,
+        "cpu": 1.074675,
+        "max_process_KiB": 20800
+      },
+      "encode": {
+        "wall": 5.648438,
+        "user": 2.424425,
+        "system": 0.15122,
+        "cpu": 2.575645,
+        "max_process_KiB": 20800
+      },
+      "link": {
+        "wall": 0.426569,
+        "user": 0.125569,
+        "system": 0.063896,
+        "cpu": 0.189465,
+        "max_process_KiB": 20800
+      },
+      "decode": {
+        "wall": 1.547869,
+        "user": 0.618214,
+        "system": 0.082417,
+        "cpu": 0.700631,
+        "max_process_KiB": 26056
+      }
+    },
+    {
+      "mode": 1,
+      "fix": 4,
+      "size": 1319115,
+      "packet": 1317999,
+      "reader": 1116,
+      "hash": "9de437e1d24dc1b981b954f04d15e857fc30b367072db490d0715fd2b6134035",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 19510,
+      "corrections": 2551,
+      "host": {
+        "wall": 1.678648,
+        "user": 0.559249,
+        "system": 0.19273,
+        "cpu": 0.751979,
+        "max_process_KiB": 26056
+      },
+      "encode": {
+        "wall": 1.28699,
+        "user": 0.552582,
+        "system": 0.075632,
+        "cpu": 0.628214,
+        "max_process_KiB": 26056
+      },
+      "link": {
+        "wall": 0.407841,
+        "user": 0.09305,
+        "system": 0.084129,
+        "cpu": 0.177179,
+        "max_process_KiB": 26056
+      },
+      "decode": {
+        "wall": 1.55048,
+        "user": 0.639362,
+        "system": 0.058443,
+        "cpu": 0.697805,
+        "max_process_KiB": 26056
+      }
+    },
+    {
+      "mode": 5,
+      "fix": 3,
+      "size": 1329888,
+      "packet": 1328527,
+      "reader": 1361,
+      "hash": "1ca13daf02c67d006bee4a33c385c87b957592317a501bf8e0c3c184b258f7d6",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 19510,
+      "corrections": 2551,
+      "host": {
+        "wall": 0.536927,
+        "user": 0.166292,
+        "system": 0.072061,
+        "cpu": 0.238353,
+        "max_process_KiB": 26056
+      },
+      "encode": {
+        "wall": 66.186532,
+        "user": 28.529939,
+        "system": 0.48774,
+        "cpu": 29.017679,
+        "max_process_KiB": 26056
+      },
+      "link": {
+        "wall": 2.244432,
+        "user": 0.794682,
+        "system": 0.198313,
+        "cpu": 0.992995,
+        "max_process_KiB": 26056
+      },
+      "decode": {
+        "wall": 50.363702,
+        "user": 28.775437,
+        "system": 0.447177,
+        "cpu": 29.222614,
+        "max_process_KiB": 26056
+      }
+    },
+    {
+      "mode": 5,
+      "fix": 4,
+      "size": 1328508,
+      "packet": 1327251,
+      "reader": 1257,
+      "hash": "3543432dd27ff417e7469c4c413bfd506c29e7936fd3828f3c2719faee8c1665",
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "blocks": 19510,
+      "corrections": 2551,
+      "host": {
+        "wall": 0.917634,
+        "user": 0.678587,
+        "system": 0.142789,
+        "cpu": 0.821376,
+        "max_process_KiB": 26056
+      },
+      "encode": {
+        "wall": 24.772022,
+        "user": 21.518283,
+        "system": 0.302622,
+        "cpu": 21.820905,
+        "max_process_KiB": 26056
+      },
+      "link": {
+        "wall": 0.149921,
+        "user": 0.107253,
+        "system": 0.029177,
+        "cpu": 0.13643,
+        "max_process_KiB": 26056
+      },
+      "decode": {
+        "wall": 9.709309,
+        "user": 7.769964,
+        "system": 0.277155,
+        "cpu": 8.047119,
+        "max_process_KiB": 26056
+      }
+    }
+  ],
+  "total": {
+    "wall": 170.526538,
+    "user": 94.45459,
+    "system": 2.965613,
+    "cpu": 97.420203,
+    "max_process_KiB": 26056
+  },
+  "manifest": [
+    [
+      "bib",
+      111261,
+      "0f1a13936e358191533aca4a32ff42906d1b7f641f3afb0a90458b2410419fcf"
+    ],
+    [
+      "book1",
+      768771,
+      "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951"
+    ],
+    [
+      "book2",
+      610856,
+      "c8538730cf2ce6a243acf3eb299c43d619b5c695d892f4884df796c13081fdf8"
+    ],
+    [
+      "geo",
+      102400,
+      "913ff6f45610599020c02f543a0d5a1f46cf772412e25a568b683d23db8c447d"
+    ],
+    [
+      "news",
+      377109,
+      "7f0482f9774681429eb7021050c17966f6acf19450e170de6611e1ed953d42e8"
+    ],
+    [
+      "obj1",
+      21504,
+      "8c06109caffd7e794516e4ed10095b0238ea8df63ed66840907cd4dd23e2cf72"
+    ],
+    [
+      "obj2",
+      246814,
+      "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984"
+    ],
+    [
+      "paper1",
+      53161,
+      "8d9c42d9fa58b5bce1a8b5fae3cc27c9eb7cc7a032bc12a633d44e816497e143"
+    ],
+    [
+      "paper2",
+      82199,
+      "dc4b9cf68094c632a920f4e76d0a0a8b9617b624c36928ca46a5d29798c5bbbe"
+    ],
+    [
+      "pic",
+      513216,
+      "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650"
+    ],
+    [
+      "progc",
+      39611,
+      "151377a9d6aa9b7e872000269707a15e2b038c826340628e6f4d8b4db9ec3c19"
+    ],
+    [
+      "progl",
+      71646,
+      "9388db0cfb71ffbe5687d381819a5ff69cdd992d6931e0cf81a310a1caed0ba0"
+    ],
+    [
+      "progp",
+      49379,
+      "d0cd70ab5f7381a8584b25fa73b3608571a17ee1042cc5c546f63b904614d1bc"
+    ],
+    [
+      "trans",
+      93695,
+      "117a00c6af3e1c57f20013a8f1b468158f70634f685a348bedb7e4069cdd576a"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "sha": "ccf2a821d0654b3fcd5089df818aee6ac2a10d9a6c13362db8fdeeb8dc513d36",
+  "size": 587167,
+  "wall": 0.5905636090028565,
+  "child_cpu": 0.556199,
+  "parent_cpu": 0.433923506,
+  "peak_child": 34048,
+  "peak_parent": 15308
+}

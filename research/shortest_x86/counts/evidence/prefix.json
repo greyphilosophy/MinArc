@@ -1,0 +1,2929 @@
+{
+  "setup": {
+    "wall": 6.445298,
+    "user": 2.315043,
+    "system": 0.381106,
+    "cpu": 2.696149,
+    "max_process_KiB": 34048
+  },
+  "manifest": [
+    [
+      "bib",
+      111261,
+      "0f1a13936e358191533aca4a32ff42906d1b7f641f3afb0a90458b2410419fcf"
+    ],
+    [
+      "book1",
+      768771,
+      "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951"
+    ],
+    [
+      "book2",
+      610856,
+      "c8538730cf2ce6a243acf3eb299c43d619b5c695d892f4884df796c13081fdf8"
+    ],
+    [
+      "geo",
+      102400,
+      "913ff6f45610599020c02f543a0d5a1f46cf772412e25a568b683d23db8c447d"
+    ],
+    [
+      "news",
+      377109,
+      "7f0482f9774681429eb7021050c17966f6acf19450e170de6611e1ed953d42e8"
+    ],
+    [
+      "obj1",
+      21504,
+      "8c06109caffd7e794516e4ed10095b0238ea8df63ed66840907cd4dd23e2cf72"
+    ],
+    [
+      "obj2",
+      246814,
+      "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984"
+    ],
+    [
+      "paper1",
+      53161,
+      "8d9c42d9fa58b5bce1a8b5fae3cc27c9eb7cc7a032bc12a633d44e816497e143"
+    ],
+    [
+      "paper2",
+      82199,
+      "dc4b9cf68094c632a920f4e76d0a0a8b9617b624c36928ca46a5d29798c5bbbe"
+    ],
+    [
+      "pic",
+      513216,
+      "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650"
+    ],
+    [
+      "progc",
+      39611,
+      "151377a9d6aa9b7e872000269707a15e2b038c826340628e6f4d8b4db9ec3c19"
+    ],
+    [
+      "progl",
+      71646,
+      "9388db0cfb71ffbe5687d381819a5ff69cdd992d6931e0cf81a310a1caed0ba0"
+    ],
+    [
+      "progp",
+      49379,
+      "d0cd70ab5f7381a8584b25fa73b3608571a17ee1042cc5c546f63b904614d1bc"
+    ],
+    [
+      "trans",
+      93695,
+      "117a00c6af3e1c57f20013a8f1b468158f70634f685a348bedb7e4069cdd576a"
+    ]
+  ],
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "inner": "4a6cbca5373fb847474f5f7a698e89f5cc10c49a307cf2f6318ee9dc63126430",
+  "tail": 557441,
+  "rows": [
+    {
+      "name": "control",
+      "size": 571670,
+      "packet": 13127,
+      "digits": 104,
+      "reader": 998,
+      "hash": "fc138ee18ab8029e550e33daad0ed94e3516fafa86c00f16be6dc6e098017eaa",
+      "cost": {
+        "wall": 4.942383,
+        "user": 1.847285,
+        "system": 0.345005,
+        "cpu": 2.19229,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.0",
+      "size": 571685,
+      "packet": 13131,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "dd5e46569b25db585d39d36fcde96045be471803ba188fb0ace1ac3f89c0748b",
+      "cost": {
+        "wall": 8.226289,
+        "user": 2.867812,
+        "system": 0.719751,
+        "cpu": 3.587563,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.0",
+      "size": 571688,
+      "packet": 13133,
+      "digits": 106,
+      "reader": 1008,
+      "hash": "3de02095ad1843a247ca703ab555c0fc5eb2f90e9b2a2d3463442b135de229c1",
+      "cost": {
+        "wall": 4.739071,
+        "user": 1.706315,
+        "system": 0.380306,
+        "cpu": 2.086621,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.0",
+      "size": 571697,
+      "packet": 13131,
+      "digits": 106,
+      "reader": 1019,
+      "hash": "3def62059de4f33b22edb3fd486f9a34a7384f96a2f44729a765f68fefe3e5b3",
+      "cost": {
+        "wall": 7.199412,
+        "user": 2.651802,
+        "system": 0.524034,
+        "cpu": 3.175836,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.0",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "35db8482c59ebcb14239fcaa23f10fdfea0337498cecd95d3b52a23fbef3edca",
+      "cost": {
+        "wall": 7.036828,
+        "user": 2.290734,
+        "system": 0.944849,
+        "cpu": 3.235583,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.0",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "d69e36bf51d8ce7cdf562080844c9d883f7ff9d3de52cf684e66f7989df5f3fb",
+      "cost": {
+        "wall": 6.06233,
+        "user": 2.253304,
+        "system": 0.458824,
+        "cpu": 2.712128,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.1",
+      "size": 571687,
+      "packet": 13134,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "6adb341f7a20e17e407d31cef0f41ac19ca98dfb43ccdbc0cc537e8d4cab92ca",
+      "cost": {
+        "wall": 5.794219,
+        "user": 2.278762,
+        "system": 0.493397,
+        "cpu": 2.772159,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.1",
+      "size": 571691,
+      "packet": 13137,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "6e2487376e43a9b9e2ec86d5f573390e57465a9afd446c32a2c2c3b389287f86",
+      "cost": {
+        "wall": 5.197778,
+        "user": 1.961609,
+        "system": 0.392163,
+        "cpu": 2.353772,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.1",
+      "size": 571700,
+      "packet": 13135,
+      "digits": 105,
+      "reader": 1019,
+      "hash": "796c89ea8dcedfa21d098abf9f4a5b5267b5aad6e91408b139cd9bf3dcc34464",
+      "cost": {
+        "wall": 7.610942,
+        "user": 4.680252,
+        "system": 1.200658,
+        "cpu": 5.88091,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.1",
+      "size": 571672,
+      "packet": 13128,
+      "digits": 105,
+      "reader": 998,
+      "hash": "f0f3fc2fb4ea368d10989a81b19965de44cd7ce3856a587611b2c8abb3e8b392",
+      "cost": {
+        "wall": 6.428116,
+        "user": 2.386962,
+        "system": 0.810516,
+        "cpu": 3.197478,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.1",
+      "size": 571672,
+      "packet": 13129,
+      "digits": 104,
+      "reader": 998,
+      "hash": "21dba1cb4fcb6f303c6f57fa40318dfc5b0cdc4be57a0d1998e7ad1aa575ed17",
+      "cost": {
+        "wall": 5.887861,
+        "user": 1.886452,
+        "system": 0.736374,
+        "cpu": 2.622826,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.1",
+      "size": 571677,
+      "packet": 13135,
+      "digits": 103,
+      "reader": 998,
+      "hash": "63e307d08a34e0b1e1d0b34d9c6baa15638b3e995ec2309ad05bd120322e3544",
+      "cost": {
+        "wall": 4.399153,
+        "user": 1.91493,
+        "system": 0.375478,
+        "cpu": 2.290408,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.2",
+      "size": 571699,
+      "packet": 13147,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "5f53a46610afc7e42ad85dd8357aa48e688fabf10ce5a00ddb945fa318068e5c",
+      "cost": {
+        "wall": 7.107059,
+        "user": 3.391753,
+        "system": 1.100842,
+        "cpu": 4.492595,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.2",
+      "size": 571702,
+      "packet": 13149,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "88b74d7d0ef60423a06e802dc3e6f18c18bc07941f9dccf9c0b49729e649ead1",
+      "cost": {
+        "wall": 3.03775,
+        "user": 2.096909,
+        "system": 0.520738,
+        "cpu": 2.617647,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.2",
+      "size": 571710,
+      "packet": 13146,
+      "digits": 104,
+      "reader": 1019,
+      "hash": "25f268d5e54be0ed2894d33b3daa70fe5248db42868b2ce946e2eecaa7ce822f",
+      "cost": {
+        "wall": 5.317507,
+        "user": 2.311688,
+        "system": 0.539371,
+        "cpu": 2.851059,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.2",
+      "size": 571682,
+      "packet": 13139,
+      "digits": 104,
+      "reader": 998,
+      "hash": "59adc7c9497de4b0edfb533819c5713710991418f0dd5dc2a43ee98f6bc87c6d",
+      "cost": {
+        "wall": 8.598863,
+        "user": 3.013989,
+        "system": 0.680722,
+        "cpu": 3.694711,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.2",
+      "size": 571683,
+      "packet": 13141,
+      "digits": 103,
+      "reader": 998,
+      "hash": "f29101ca888692b399da802e341419371677b6b0620e1e8ed9dacfe194314d7a",
+      "cost": {
+        "wall": 4.926754,
+        "user": 1.776209,
+        "system": 0.377521,
+        "cpu": 2.15373,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.2",
+      "size": 571687,
+      "packet": 13146,
+      "digits": 102,
+      "reader": 998,
+      "hash": "e2fde7971c034e686e48d61d6e8accfbd5cb9e83a7b31a63729ab92b397beaaa",
+      "cost": {
+        "wall": 8.080773,
+        "user": 2.940179,
+        "system": 0.536312,
+        "cpu": 3.476491,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.3",
+      "size": 571698,
+      "packet": 13146,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "2b2b5ce726ad3f5a55759eb4f63841ec7651e4f9c2d708fc1b1ca3347cce04fd",
+      "cost": {
+        "wall": 5.772595,
+        "user": 1.825774,
+        "system": 0.794562,
+        "cpu": 2.620336,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.3",
+      "size": 571700,
+      "packet": 13147,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "1c6bf4077c738a36f10097e455a253a92996da233f8d38902ac7b4c2dbfd3548",
+      "cost": {
+        "wall": 7.583934,
+        "user": 2.624327,
+        "system": 0.727925,
+        "cpu": 3.352252,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.3",
+      "size": 571710,
+      "packet": 13146,
+      "digits": 104,
+      "reader": 1019,
+      "hash": "b1b6ccb2f962da5f6f123334897829cf5aa575c86d4687a4c73c068f8eece4f0",
+      "cost": {
+        "wall": 6.941147,
+        "user": 2.525479,
+        "system": 0.50175,
+        "cpu": 3.027229,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.3",
+      "size": 571681,
+      "packet": 13138,
+      "digits": 104,
+      "reader": 998,
+      "hash": "a3ed7702ab231086ca2a4a44b6ff35be771e928765e9169a9cdce91685e9493e",
+      "cost": {
+        "wall": 7.811449,
+        "user": 2.79571,
+        "system": 0.492728,
+        "cpu": 3.288438,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.3",
+      "size": 571682,
+      "packet": 13140,
+      "digits": 103,
+      "reader": 998,
+      "hash": "7f71416ef501b49ff044626b3b6d8066ff45f41925c207a7f9e934b0545a2aa4",
+      "cost": {
+        "wall": 5.525238,
+        "user": 1.944013,
+        "system": 0.544017,
+        "cpu": 2.48803,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.3",
+      "size": 571686,
+      "packet": 13145,
+      "digits": 102,
+      "reader": 998,
+      "hash": "15e05532cb308e9d7e735decf631ae7d636fdf729a2ad855afe882cbafe18514",
+      "cost": {
+        "wall": 6.568255,
+        "user": 2.364346,
+        "system": 0.489627,
+        "cpu": 2.853973,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.4",
+      "size": 571690,
+      "packet": 13137,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "95b39899e366e76a47c718a01308554b05e32074c727939493c7f8dbd790e0e1",
+      "cost": {
+        "wall": 7.71729,
+        "user": 2.841295,
+        "system": 0.684363,
+        "cpu": 3.525658,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.4",
+      "size": 571692,
+      "packet": 13138,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "af497dc62e3864e7f5aa7c107c8359d882844eab4f20e0ef1bb53485056902be",
+      "cost": {
+        "wall": 8.63541,
+        "user": 2.886242,
+        "system": 0.785856,
+        "cpu": 3.672098,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.4",
+      "size": 571701,
+      "packet": 13136,
+      "digits": 105,
+      "reader": 1019,
+      "hash": "30969b230802e4f099ef88021201c32ab45546c7290a69e91f21bcc87f54658a",
+      "cost": {
+        "wall": 2.622185,
+        "user": 0.710836,
+        "system": 0.311732,
+        "cpu": 1.022568,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.4",
+      "size": 571672,
+      "packet": 13128,
+      "digits": 105,
+      "reader": 998,
+      "hash": "3580508a35ec1196f9ad166ea5c8c77b354b3e75f923c8164592a048ea0614e6",
+      "cost": {
+        "wall": 8.103662,
+        "user": 3.383967,
+        "system": 0.973143,
+        "cpu": 4.35711,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.4",
+      "size": 571673,
+      "packet": 13130,
+      "digits": 104,
+      "reader": 998,
+      "hash": "47a296bf58db96d01786b79bfc7b8ce2aa13f6a78a9cc611cc74711c423f88da",
+      "cost": {
+        "wall": 3.823492,
+        "user": 2.022826,
+        "system": 0.360055,
+        "cpu": 2.382881,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.4",
+      "size": 571678,
+      "packet": 13136,
+      "digits": 103,
+      "reader": 998,
+      "hash": "e652d581bdca09de86229a2ac61d993e5d481787917bb352027f7a4be1900717",
+      "cost": {
+        "wall": 6.57236,
+        "user": 2.494586,
+        "system": 0.466119,
+        "cpu": 2.960705,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.5",
+      "size": 571694,
+      "packet": 13143,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "7379c70c45717697a6d726931892b4480495c6b2616cc5153199a6a608c1f3da",
+      "cost": {
+        "wall": 5.933441,
+        "user": 1.701707,
+        "system": 0.875276,
+        "cpu": 2.576983,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.5",
+      "size": 571697,
+      "packet": 13145,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "192df1a13da9f1772bf06ecba119a36d6eace2f517207467102174090efa71a0",
+      "cost": {
+        "wall": 2.78227,
+        "user": 0.719779,
+        "system": 0.50253,
+        "cpu": 1.222309,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.5",
+      "size": 571705,
+      "packet": 13142,
+      "digits": 103,
+      "reader": 1019,
+      "hash": "5b8c5b4334a4526ccb78dfa531774b76446ffa9b6302ba1dbf32105bb194a889",
+      "cost": {
+        "wall": 6.199235,
+        "user": 1.905835,
+        "system": 0.676964,
+        "cpu": 2.582799,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.5",
+      "size": 571677,
+      "packet": 13135,
+      "digits": 103,
+      "reader": 998,
+      "hash": "8f0c7f87e68119aa7923a209aafc409e0427d8bc0f875a88de873832b0b9cb03",
+      "cost": {
+        "wall": 4.28089,
+        "user": 2.402137,
+        "system": 0.95632,
+        "cpu": 3.358457,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.5",
+      "size": 571678,
+      "packet": 13137,
+      "digits": 102,
+      "reader": 998,
+      "hash": "d9ac9fb05defd12e0549ed691fb9646fd7fafb3309c7ea664ee68ce0b3f339fa",
+      "cost": {
+        "wall": 3.499459,
+        "user": 2.425223,
+        "system": 0.489759,
+        "cpu": 2.914982,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.5",
+      "size": 571682,
+      "packet": 13142,
+      "digits": 101,
+      "reader": 998,
+      "hash": "aaf6238c92d4cb6bf07fd8e53f3f5fbfb9ef5e98845ed8a56a6edb805f838611",
+      "cost": {
+        "wall": 2.819067,
+        "user": 1.922959,
+        "system": 0.422251,
+        "cpu": 2.34521,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.6",
+      "size": 571695,
+      "packet": 13144,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "236712335b15aded22a9f1b34991c7b2b6c9a0e3163e8765b1c33bdf92e01842",
+      "cost": {
+        "wall": 5.747203,
+        "user": 1.985194,
+        "system": 0.573603,
+        "cpu": 2.558797,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.6",
+      "size": 571697,
+      "packet": 13145,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "bb7c3c13656471df041d57da8d64b9c07c4201cfdaf4f97d955c9ccfce39c70d",
+      "cost": {
+        "wall": 5.776744,
+        "user": 1.894889,
+        "system": 0.794113,
+        "cpu": 2.689002,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.6",
+      "size": 571709,
+      "packet": 13146,
+      "digits": 103,
+      "reader": 1019,
+      "hash": "7c523e3cf8f8961d7dc6151ad57d08972d22a37f03c0496e04f5c187fb3b631d",
+      "cost": {
+        "wall": 4.295968,
+        "user": 2.31213,
+        "system": 0.591003,
+        "cpu": 2.903133,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.6",
+      "size": 571679,
+      "packet": 13137,
+      "digits": 103,
+      "reader": 998,
+      "hash": "7e3a37d5ee8f6e600ddc405ea44d2c957836920a646bd102a24001c122487d23",
+      "cost": {
+        "wall": 2.758711,
+        "user": 1.752792,
+        "system": 0.553114,
+        "cpu": 2.305906,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.6",
+      "size": 571679,
+      "packet": 13138,
+      "digits": 102,
+      "reader": 998,
+      "hash": "d4630da03f2dfe7a453c45eba4d5d6aec9c35e331d8990d61965429cd9b0fad2",
+      "cost": {
+        "wall": 4.896795,
+        "user": 2.778446,
+        "system": 0.465481,
+        "cpu": 3.243927,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.6",
+      "size": 571683,
+      "packet": 13143,
+      "digits": 101,
+      "reader": 998,
+      "hash": "b683b316ed8e440f3a5913576f4bbbfe0fdc933b836794b1a39e03e07986e929",
+      "cost": {
+        "wall": 3.739223,
+        "user": 2.538802,
+        "system": 0.520192,
+        "cpu": 3.058994,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.7",
+      "size": 571691,
+      "packet": 13141,
+      "digits": 101,
+      "reader": 1008,
+      "hash": "b003bc56183c6c36497db082a753e71778844cceb948efbb24a91832d5ba5a71",
+      "cost": {
+        "wall": 3.912204,
+        "user": 2.601942,
+        "system": 0.599507,
+        "cpu": 3.201449,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.7",
+      "size": 571693,
+      "packet": 13142,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "835fc6b7821b34736de6cb1988157c7b6b95b54c78dbd2d875f4c7b3e0528122",
+      "cost": {
+        "wall": 3.603178,
+        "user": 2.498173,
+        "system": 0.426684,
+        "cpu": 2.924857,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.7",
+      "size": 571703,
+      "packet": 13141,
+      "digits": 102,
+      "reader": 1019,
+      "hash": "3ed33144576f8a5cbc8d88ccd7377d8ed4de3d2707e5e24390006d3f36517de3",
+      "cost": {
+        "wall": 3.925752,
+        "user": 2.365752,
+        "system": 0.567311,
+        "cpu": 2.933063,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.7",
+      "size": 571675,
+      "packet": 13134,
+      "digits": 102,
+      "reader": 998,
+      "hash": "d1053e59c31b5875bab17e9dfe643de3bb1c2befb745ce97790d56a6460c1eee",
+      "cost": {
+        "wall": 5.553922,
+        "user": 2.715268,
+        "system": 0.461147,
+        "cpu": 3.176415,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.7",
+      "size": 571675,
+      "packet": 13135,
+      "digits": 101,
+      "reader": 998,
+      "hash": "7f519f9ad0ff89a61c64c1ede80d300433ac2c10cdc0fa06e8d983366c1532dc",
+      "cost": {
+        "wall": 4.784512,
+        "user": 1.994829,
+        "system": 0.463505,
+        "cpu": 2.458334,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.7",
+      "size": 571679,
+      "packet": 13140,
+      "digits": 100,
+      "reader": 998,
+      "hash": "d27813b3622f0ccc21ffe070742c9afba51c1c90d2dfd60fd1c5b88b368031e8",
+      "cost": {
+        "wall": 3.117553,
+        "user": 2.122378,
+        "system": 0.501237,
+        "cpu": 2.623615,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.8",
+      "size": 571724,
+      "packet": 13175,
+      "digits": 100,
+      "reader": 1008,
+      "hash": "c66ca80e83dd5d8fdf4bfe1f3528e2cda0483375ee87417c577b9472cc7969c2",
+      "cost": {
+        "wall": 3.0175,
+        "user": 2.069852,
+        "system": 0.476879,
+        "cpu": 2.546731,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.8",
+      "size": 571726,
+      "packet": 13176,
+      "digits": 101,
+      "reader": 1008,
+      "hash": "e2b10d0768c064dbb667f5e479be882a7bac72f1d176f24f9944897fad982af6",
+      "cost": {
+        "wall": 2.976251,
+        "user": 2.019241,
+        "system": 0.430787,
+        "cpu": 2.450028,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.8",
+      "size": 571737,
+      "packet": 13176,
+      "digits": 101,
+      "reader": 1019,
+      "hash": "1dac1c618f258a0c0891ab1bff2e4d18d5f84d374ff615fdbebea4c989218c81",
+      "cost": {
+        "wall": 7.611026,
+        "user": 2.92722,
+        "system": 0.967798,
+        "cpu": 3.895018,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.8",
+      "size": 571709,
+      "packet": 13169,
+      "digits": 101,
+      "reader": 998,
+      "hash": "3cb4930aeb09b5523f37e4fc3033a55bf34c816f3dc5866e0ca0187143c44450",
+      "cost": {
+        "wall": 6.134074,
+        "user": 1.87828,
+        "system": 0.841705,
+        "cpu": 2.719985,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.8",
+      "size": 571709,
+      "packet": 13170,
+      "digits": 100,
+      "reader": 998,
+      "hash": "c608b16ce3cfe14617d74558bb557157e5956273c5fcda112b3da067933d6ea2",
+      "cost": {
+        "wall": 6.684641,
+        "user": 1.602812,
+        "system": 0.919228,
+        "cpu": 2.52204,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.8",
+      "size": 571713,
+      "packet": 13175,
+      "digits": 99,
+      "reader": 998,
+      "hash": "2e410799f801df46cba4fbf8823d3ab73316c37f5a16c36cdaaa5e0f355dab2d",
+      "cost": {
+        "wall": 6.078185,
+        "user": 2.134966,
+        "system": 0.569061,
+        "cpu": 2.704027,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.9",
+      "size": 571705,
+      "packet": 13155,
+      "digits": 101,
+      "reader": 1008,
+      "hash": "15ee0f8f2c3f2fc95800cdbf2bfa98b157f3a290896f0aeb62236d52f60d77ff",
+      "cost": {
+        "wall": 8.32333,
+        "user": 2.839072,
+        "system": 0.734179,
+        "cpu": 3.573251,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.9",
+      "size": 571709,
+      "packet": 13158,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "c6494cb06196ff158c113eb3e1f666245bce9ee3d964dcf233f2f4c0e5ebe66c",
+      "cost": {
+        "wall": 5.269376,
+        "user": 1.932415,
+        "system": 0.444707,
+        "cpu": 2.377122,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.9",
+      "size": 571717,
+      "packet": 13155,
+      "digits": 102,
+      "reader": 1019,
+      "hash": "2c57afef3f85a8d490cc562c168ce01410349b450c24eb684782508c6168e8b4",
+      "cost": {
+        "wall": 6.322743,
+        "user": 1.871969,
+        "system": 0.934939,
+        "cpu": 2.806908,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.9",
+      "size": 571690,
+      "packet": 13149,
+      "digits": 102,
+      "reader": 998,
+      "hash": "dceb79f90450e37939bd567c1657200160ce5c1b49046590b6bcc42c70b3556f",
+      "cost": {
+        "wall": 5.885101,
+        "user": 1.917302,
+        "system": 0.703606,
+        "cpu": 2.620908,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.9",
+      "size": 571689,
+      "packet": 13149,
+      "digits": 101,
+      "reader": 998,
+      "hash": "247b92b240a34080f96611357da1214486e88d584d9ef68fbdf4f6e7ead80ea5",
+      "cost": {
+        "wall": 7.982539,
+        "user": 2.802579,
+        "system": 0.722025,
+        "cpu": 3.524604,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.9",
+      "size": 571694,
+      "packet": 13155,
+      "digits": 100,
+      "reader": 998,
+      "hash": "f3f0953369858a22e9ba77ad9903858daf694d8ca7d0e15bf7cc0d09e673b2cb",
+      "cost": {
+        "wall": 5.103935,
+        "user": 1.532449,
+        "system": 0.723589,
+        "cpu": 2.256038,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.10",
+      "size": 571684,
+      "packet": 13130,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "275bf3cc6ab7f557fb0c5d4e75fd00e631f46a40b6ee258276c5eb042d5e3e65",
+      "cost": {
+        "wall": 3.968257,
+        "user": 1.355964,
+        "system": 0.534274,
+        "cpu": 1.890238,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.10",
+      "size": 571687,
+      "packet": 13132,
+      "digits": 106,
+      "reader": 1008,
+      "hash": "11fc5acbc0c6a2e737105046549f50152d8c03eb027e537e7030c5a21bb144a6",
+      "cost": {
+        "wall": 10.898154,
+        "user": 3.603273,
+        "system": 1.264219,
+        "cpu": 4.867492,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.10",
+      "size": 571698,
+      "packet": 13132,
+      "digits": 106,
+      "reader": 1019,
+      "hash": "0a5f78702b3299d7985758b41fc2cd93a3c79aaef61c0e8a08de92755b8b016b",
+      "cost": {
+        "wall": 10.485186,
+        "user": 3.885983,
+        "system": 0.641019,
+        "cpu": 4.527002,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.10",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "752e13c2b150337e1b36909b80a99d6f58d848939a8a4e8f566050bfa4504679",
+      "cost": {
+        "wall": 10.450497,
+        "user": 3.571047,
+        "system": 1.325373,
+        "cpu": 4.89642,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.10",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "72f76ccdeeca35d668ae0482c888bedbe3571d379ecf0bbf1dd8e5dbba8b5d61",
+      "cost": {
+        "wall": 8.361193,
+        "user": 2.996235,
+        "system": 0.538049,
+        "cpu": 3.534284,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.11",
+      "size": 571707,
+      "packet": 13160,
+      "digits": 98,
+      "reader": 1008,
+      "hash": "f544b24b0af46435a337db57fa5cdb449b3528934305ff944ba4fdb6aad1daf7",
+      "cost": {
+        "wall": 7.533384,
+        "user": 2.274514,
+        "system": 1.19447,
+        "cpu": 3.468984,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.11",
+      "size": 571709,
+      "packet": 13161,
+      "digits": 99,
+      "reader": 1008,
+      "hash": "b5a78bc490749ff3cc4609eedad46796ded6b29b72a87403b4e451da0c449398",
+      "cost": {
+        "wall": 4.620259,
+        "user": 3.173832,
+        "system": 0.943283,
+        "cpu": 4.117115,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.11",
+      "size": 571719,
+      "packet": 13160,
+      "digits": 99,
+      "reader": 1019,
+      "hash": "2bca00d5e86121e253cf91eb4c4f156cebe72c402f0214a3b25fb449d798b9a3",
+      "cost": {
+        "wall": 4.253545,
+        "user": 3.293946,
+        "system": 0.54591,
+        "cpu": 3.839856,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.11",
+      "size": 571691,
+      "packet": 13153,
+      "digits": 99,
+      "reader": 998,
+      "hash": "03b555bb97350dfdc3142b9a1183c2ff0c0913f41f177b84bf4f2d92998b1bf6",
+      "cost": {
+        "wall": 4.326743,
+        "user": 2.995301,
+        "system": 0.814726,
+        "cpu": 3.810027,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.11",
+      "size": 571692,
+      "packet": 13155,
+      "digits": 98,
+      "reader": 998,
+      "hash": "e051984c304cd4f26a8536e72df6df07e870a702f83fc27500173b66cf2de317",
+      "cost": {
+        "wall": 4.099215,
+        "user": 2.650353,
+        "system": 0.63103,
+        "cpu": 3.281383,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.11",
+      "size": 571695,
+      "packet": 13159,
+      "digits": 97,
+      "reader": 998,
+      "hash": "16244494888bc62a86ffc8d2e61ec121cebc70abcacfe56d56b8a53f3d1f476d",
+      "cost": {
+        "wall": 10.143058,
+        "user": 3.269648,
+        "system": 1.16636,
+        "cpu": 4.436008,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.12",
+      "size": 571705,
+      "packet": 13153,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "06481ecddbcdab3d8e180b2eca6897552c785e22f9b5d201d6efc756888c25e8",
+      "cost": {
+        "wall": 3.335026,
+        "user": 0.917381,
+        "system": 0.584424,
+        "cpu": 1.501805,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.12",
+      "size": 571706,
+      "packet": 13153,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "65302e54353629ae8fd791df03904f1d9cafdb9fbdc9e6f19726ebf4c3b90b21",
+      "cost": {
+        "wall": 1.578858,
+        "user": 0.499848,
+        "system": 0.218293,
+        "cpu": 0.718141,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.12",
+      "size": 571716,
+      "packet": 13152,
+      "digits": 104,
+      "reader": 1019,
+      "hash": "abf4b2fb93b57107897ac6daae98c1d3a93bda1ae2ea77a4602817509a3a185e",
+      "cost": {
+        "wall": 6.327835,
+        "user": 2.018562,
+        "system": 1.028748,
+        "cpu": 3.04731,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.12",
+      "size": 571688,
+      "packet": 13145,
+      "digits": 104,
+      "reader": 998,
+      "hash": "e0ebef5ae5a87cb78231cf74174b835509f63adc520a249d6f1e2bac04789f49",
+      "cost": {
+        "wall": 5.270487,
+        "user": 2.967297,
+        "system": 1.261923,
+        "cpu": 4.22922,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.12",
+      "size": 571690,
+      "packet": 13148,
+      "digits": 103,
+      "reader": 998,
+      "hash": "3ab26847771c690a94dd2038aadb85dd151005694a7fc276c5511b3400db0d2d",
+      "cost": {
+        "wall": 4.194558,
+        "user": 3.143253,
+        "system": 0.520767,
+        "cpu": 3.66402,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.12",
+      "size": 571694,
+      "packet": 13153,
+      "digits": 102,
+      "reader": 998,
+      "hash": "a3d85c4eec18f887f4b710c7204784c845fcdde2593bc6b8e71a5456cc8a82b9",
+      "cost": {
+        "wall": 6.309027,
+        "user": 3.422361,
+        "system": 1.313931,
+        "cpu": 4.736292,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.13",
+      "size": 571694,
+      "packet": 13141,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "7e4a799697b67dfa37540e590cf31bf46792743a95669edb042480990bc4b010",
+      "cost": {
+        "wall": 5.196889,
+        "user": 4.088691,
+        "system": 0.528766,
+        "cpu": 4.617457,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.13",
+      "size": 571698,
+      "packet": 13144,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "4a39f02cc0249d0a3a7c872e300725f5dd732145c23dcb5ceff8a521aba12490",
+      "cost": {
+        "wall": 6.746702,
+        "user": 4.659664,
+        "system": 1.343073,
+        "cpu": 6.002737,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.13",
+      "size": 571708,
+      "packet": 13143,
+      "digits": 105,
+      "reader": 1019,
+      "hash": "d3c0e42a0a8410865b67d58b311cc24e65b6b788f7c4487aa48b34d71ab35ad6",
+      "cost": {
+        "wall": 3.058706,
+        "user": 2.042386,
+        "system": 0.518452,
+        "cpu": 2.560838,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.13",
+      "size": 571679,
+      "packet": 13135,
+      "digits": 105,
+      "reader": 998,
+      "hash": "ea88c1c4c03adaa78bed8710d66fcc9ddce3ebb8f8547f469166f66d87585996",
+      "cost": {
+        "wall": 4.149564,
+        "user": 3.312381,
+        "system": 0.457131,
+        "cpu": 3.769512,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.13",
+      "size": 571679,
+      "packet": 13136,
+      "digits": 104,
+      "reader": 998,
+      "hash": "ac8d3c86adb7320c130ec46b7ceb0e398ab05fb7953ac7e9a62ea6147aaf37bc",
+      "cost": {
+        "wall": 2.995769,
+        "user": 2.180292,
+        "system": 0.456601,
+        "cpu": 2.636893,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.13",
+      "size": 571684,
+      "packet": 13142,
+      "digits": 103,
+      "reader": 998,
+      "hash": "471ec60f8a5af8996756e5aedbcd67e3a9ceae7500557f57db1cee11698f1bf8",
+      "cost": {
+        "wall": 3.255395,
+        "user": 2.501937,
+        "system": 0.444342,
+        "cpu": 2.946279,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.14",
+      "size": 571688,
+      "packet": 13137,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "66bc90ad693d81209176cb02f9b1bad36abe3bb4409736d6332e38f72eb5bb2f",
+      "cost": {
+        "wall": 3.846961,
+        "user": 2.518667,
+        "system": 0.739057,
+        "cpu": 3.257724,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.14",
+      "size": 571692,
+      "packet": 13140,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "c8dfea94fb13209da7468dd00fa3bce3b73628d9145fa04b6b094adf6f6c5e5a",
+      "cost": {
+        "wall": 4.411851,
+        "user": 3.206536,
+        "system": 0.692852,
+        "cpu": 3.899388,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.14",
+      "size": 571702,
+      "packet": 13139,
+      "digits": 103,
+      "reader": 1019,
+      "hash": "040d575dd09a8b91baa5b2802ad18bc55ad1efd8a998729a8a34d032dac63e40",
+      "cost": {
+        "wall": 3.104508,
+        "user": 2.450219,
+        "system": 0.335033,
+        "cpu": 2.785252,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.14",
+      "size": 571672,
+      "packet": 13130,
+      "digits": 103,
+      "reader": 998,
+      "hash": "eba7ad7b443bb11685d92a63c9c533ad6ca4ce945ce2c12442637a5810de140c",
+      "cost": {
+        "wall": 3.263185,
+        "user": 2.328112,
+        "system": 0.474289,
+        "cpu": 2.802401,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.14",
+      "size": 571672,
+      "packet": 13131,
+      "digits": 102,
+      "reader": 998,
+      "hash": "c46fdbda389cca9b00c58f149b2d6998292fbf04db9d37b649e9b77eaacc9fdc",
+      "cost": {
+        "wall": 3.737621,
+        "user": 2.536338,
+        "system": 0.814726,
+        "cpu": 3.351064,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.14",
+      "size": 571677,
+      "packet": 13137,
+      "digits": 101,
+      "reader": 998,
+      "hash": "e06e4d3c9eb8311b57938fdc72777b061177a22c94a5a522d1c1d5ffedc40090",
+      "cost": {
+        "wall": 5.581531,
+        "user": 4.294055,
+        "system": 0.699379,
+        "cpu": 4.993434,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.15",
+      "size": 571685,
+      "packet": 13131,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "9fee0a24d78aaec02e0921f0849b1a3033be8a8610bf5eeb22801d6fb770c807",
+      "cost": {
+        "wall": 1.67241,
+        "user": 1.337722,
+        "system": 0.160227,
+        "cpu": 1.497949,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.15",
+      "size": 571689,
+      "packet": 13134,
+      "digits": 106,
+      "reader": 1008,
+      "hash": "342f34329644a422a0ddbe1797e730fd9c0543a29c9f952c5ea0d4c723ec04de",
+      "cost": {
+        "wall": 1.063643,
+        "user": 0.841119,
+        "system": 0.115798,
+        "cpu": 0.956917,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.15",
+      "size": 571697,
+      "packet": 13131,
+      "digits": 106,
+      "reader": 1019,
+      "hash": "adc2670f54d50e15faa47cd14850bdd7261a4e2eae58468e4a8fe2358625bb12",
+      "cost": {
+        "wall": 1.176274,
+        "user": 0.871046,
+        "system": 0.152194,
+        "cpu": 1.02324,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.15",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "c3b7c6b76fe24d03909f4e8c4b25e433042e9902eced4339db5d4c29be025898",
+      "cost": {
+        "wall": 1.583727,
+        "user": 1.282316,
+        "system": 0.134057,
+        "cpu": 1.416373,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.15",
+      "size": 571668,
+      "packet": 13124,
+      "digits": 105,
+      "reader": 998,
+      "hash": "33e8dc61a4888cec0bd51485f25ab91682091cc1a758f1e64d4d7a800cf27ae5",
+      "cost": {
+        "wall": 0.931388,
+        "user": 0.678983,
+        "system": 0.144823,
+        "cpu": 0.823806,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.16",
+      "size": 571692,
+      "packet": 13141,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "b40629bf0b23ffdd41e520214f2f6aed7db5fd4406d88bd6cd3d7f4753d3d2b4",
+      "cost": {
+        "wall": 1.908412,
+        "user": 1.48272,
+        "system": 0.187319,
+        "cpu": 1.670039,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.16",
+      "size": 571695,
+      "packet": 13143,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "c97942038c369eff3b2decac63f7481786486ea58239b505a3ee94a6042ec89b",
+      "cost": {
+        "wall": 10.474298,
+        "user": 7.897473,
+        "system": 1.081429,
+        "cpu": 8.978902,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.16",
+      "size": 571705,
+      "packet": 13142,
+      "digits": 103,
+      "reader": 1019,
+      "hash": "91301d135f6d6a4a962e84ee86814bac63d456373e1b1876a91e35a3fbdefe0b",
+      "cost": {
+        "wall": 0.893825,
+        "user": 0.67891,
+        "system": 0.124896,
+        "cpu": 0.803806,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.16",
+      "size": 571676,
+      "packet": 13134,
+      "digits": 103,
+      "reader": 998,
+      "hash": "81892741c5241ce8cabdd04d9c8d37287f9b38c48a7960fa9f80ccbc88f90d30",
+      "cost": {
+        "wall": 1.483404,
+        "user": 1.155063,
+        "system": 0.168764,
+        "cpu": 1.323827,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.16",
+      "size": 571677,
+      "packet": 13136,
+      "digits": 102,
+      "reader": 998,
+      "hash": "c3f8fd1ed05f6cf71c75cbedaea5111978663bcbac0f6e56a185617ff9223d95",
+      "cost": {
+        "wall": 1.482165,
+        "user": 1.05246,
+        "system": 0.276076,
+        "cpu": 1.328536,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.16",
+      "size": 571681,
+      "packet": 13141,
+      "digits": 101,
+      "reader": 998,
+      "hash": "59716b290a1a70a8b912919a4d7eb26aa6ed416ef3f4190a5d461c93919e7da6",
+      "cost": {
+        "wall": 2.109538,
+        "user": 1.61679,
+        "system": 0.239603,
+        "cpu": 1.856393,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.17",
+      "size": 571685,
+      "packet": 13132,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "da9c79ea944dc5ab1178b18f083703696bf8d77ff63a87a1c7251dfe502f212f",
+      "cost": {
+        "wall": 0.873053,
+        "user": 0.670212,
+        "system": 0.106971,
+        "cpu": 0.777183,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.17",
+      "size": 571689,
+      "packet": 13135,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "b7537421a57916875b3b066b91a09817dce84dedf0e3cf8d6426914a0b332275",
+      "cost": {
+        "wall": 1.176269,
+        "user": 0.870904,
+        "system": 0.117653,
+        "cpu": 0.988557,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.17",
+      "size": 571698,
+      "packet": 13133,
+      "digits": 105,
+      "reader": 1019,
+      "hash": "f6623febe258d9b1423ddc8fc0f9ea8dc265a96dd5603b935675b9ed6ae15205",
+      "cost": {
+        "wall": 1.204263,
+        "user": 0.880175,
+        "system": 0.130181,
+        "cpu": 1.010356,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.17",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "990d4d35707210b3e7ec94d3fee943817e1cc8bde5ce6018317396d7a4cd7936",
+      "cost": {
+        "wall": 0.856716,
+        "user": 0.638883,
+        "system": 0.120775,
+        "cpu": 0.759658,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.17",
+      "size": 571670,
+      "packet": 13127,
+      "digits": 104,
+      "reader": 998,
+      "hash": "307d84b9e71b241e482f820774dd4d756776b770021075157627e951401c55ae",
+      "cost": {
+        "wall": 1.616724,
+        "user": 0.971032,
+        "system": 0.228908,
+        "cpu": 1.19994,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.17",
+      "size": 571675,
+      "packet": 13133,
+      "digits": 103,
+      "reader": 998,
+      "hash": "5325ce7fef60f6b92c0fce0fb192370655be59d2d64aca0e9ce5992714e0dd13",
+      "cost": {
+        "wall": 0.95348,
+        "user": 0.710992,
+        "system": 0.130483,
+        "cpu": 0.841475,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.18",
+      "size": 571704,
+      "packet": 13153,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "2d142ee80e5ea8472b9d043aa953f688ba2e5a3dac268073f360e1eeb8e4d5fc",
+      "cost": {
+        "wall": 1.23063,
+        "user": 0.861407,
+        "system": 0.13259,
+        "cpu": 0.993997,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.18",
+      "size": 571707,
+      "packet": 13155,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "5bc9cef56d3e87ae8d7c3efb736978bdb8386a3a81c4b4b8c7b2ff88edd990eb",
+      "cost": {
+        "wall": 1.138666,
+        "user": 0.741277,
+        "system": 0.223363,
+        "cpu": 0.96464,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.18",
+      "size": 571718,
+      "packet": 13155,
+      "digits": 103,
+      "reader": 1019,
+      "hash": "717ab3043c149f298f0316e148c0d8846a797ef2d60a5aba63b83bdd783bc52b",
+      "cost": {
+        "wall": 0.903496,
+        "user": 0.6449,
+        "system": 0.146301,
+        "cpu": 0.791201,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.18",
+      "size": 571689,
+      "packet": 13147,
+      "digits": 103,
+      "reader": 998,
+      "hash": "693d4488a4b60307afb87a6e047de19e50f41989ff70952ec012553c5fc45c6f",
+      "cost": {
+        "wall": 1.425072,
+        "user": 0.941705,
+        "system": 0.210662,
+        "cpu": 1.152367,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.18",
+      "size": 571690,
+      "packet": 13149,
+      "digits": 102,
+      "reader": 998,
+      "hash": "669ec1794a0e5aafbb33e5c60448f782991450d54b66a5df1def6d8899a0a8ba",
+      "cost": {
+        "wall": 1.323231,
+        "user": 0.913682,
+        "system": 0.200215,
+        "cpu": 1.113897,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.18",
+      "size": 571693,
+      "packet": 13153,
+      "digits": 101,
+      "reader": 998,
+      "hash": "fb28a93feebba4e9ddc0c46bf717417e6d0bc03d71a03137eab8d2ecc0c3b5a4",
+      "cost": {
+        "wall": 1.684774,
+        "user": 1.160566,
+        "system": 0.187437,
+        "cpu": 1.348003,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.19",
+      "size": 571684,
+      "packet": 13130,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "6542dcbbfd7a78ba7215d476614f14d6a4ccf0bf59cd5c7a02dd461c9a0bcdf2",
+      "cost": {
+        "wall": 1.100651,
+        "user": 0.794024,
+        "system": 0.16862,
+        "cpu": 0.962644,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.19",
+      "size": 571689,
+      "packet": 13134,
+      "digits": 106,
+      "reader": 1008,
+      "hash": "dc9fee6ffc74fcf9672ec01ecef8b557dede7d5a32bba001f839529271be1095",
+      "cost": {
+        "wall": 1.642056,
+        "user": 1.139195,
+        "system": 0.165324,
+        "cpu": 1.304519,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.19",
+      "size": 571698,
+      "packet": 13132,
+      "digits": 106,
+      "reader": 1019,
+      "hash": "0b3091374e03055620283bf73650bb384657a55e2a9b16e307411f0645c13016",
+      "cost": {
+        "wall": 1.057075,
+        "user": 0.784335,
+        "system": 0.148147,
+        "cpu": 0.932482,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.19",
+      "size": 571668,
+      "packet": 13123,
+      "digits": 106,
+      "reader": 998,
+      "hash": "fb45cb49c61fea8a796a607bba425fe9462b6ca103015b0d2f7ffac3c7567b76",
+      "cost": {
+        "wall": 1.302408,
+        "user": 0.89158,
+        "system": 0.132569,
+        "cpu": 1.024149,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.19",
+      "size": 571669,
+      "packet": 13125,
+      "digits": 105,
+      "reader": 998,
+      "hash": "1afe041c26143519daacb2c052bfdd60f1fbd075ebf4788cb01a894f8f60808b",
+      "cost": {
+        "wall": 0.942908,
+        "user": 0.724885,
+        "system": 0.135313,
+        "cpu": 0.860198,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.20",
+      "size": 571695,
+      "packet": 13143,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "92260c4b5d94d3c4f54d39c95e50998572a2c9ba08d24d586635a5b71ee9924b",
+      "cost": {
+        "wall": 1.281788,
+        "user": 0.882787,
+        "system": 0.155213,
+        "cpu": 1.038,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.20",
+      "size": 571697,
+      "packet": 13144,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "25f27ebdba02b89b7bc3c26f921237c7e77f5e295989ef253e9a30b105f0e9a4",
+      "cost": {
+        "wall": 0.877601,
+        "user": 0.626934,
+        "system": 0.121904,
+        "cpu": 0.748838,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.20",
+      "size": 571708,
+      "packet": 13144,
+      "digits": 104,
+      "reader": 1019,
+      "hash": "82306a7e4c5bd61d9c6bf56f6c091a63e1e8ff7519fbb188bab527457ebd97ee",
+      "cost": {
+        "wall": 0.879266,
+        "user": 0.662315,
+        "system": 0.120153,
+        "cpu": 0.782468,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.20",
+      "size": 571679,
+      "packet": 13136,
+      "digits": 104,
+      "reader": 998,
+      "hash": "be302b776573d35ae36f593e5f694ce32c9bfc88642d58943cb526378df08a5d",
+      "cost": {
+        "wall": 1.313887,
+        "user": 0.848241,
+        "system": 0.177436,
+        "cpu": 1.025677,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.20",
+      "size": 571680,
+      "packet": 13138,
+      "digits": 103,
+      "reader": 998,
+      "hash": "200faba90b96bceb7ab5df868e161a5ece82698f8804bddbaeda286bdd2b7078",
+      "cost": {
+        "wall": 0.826476,
+        "user": 0.61846,
+        "system": 0.123149,
+        "cpu": 0.741609,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.20",
+      "size": 571685,
+      "packet": 13144,
+      "digits": 102,
+      "reader": 998,
+      "hash": "0d19e368ce1d51efef183c8e3c697f39a4f0ac2368d8ca8c62c83ec0d25208bb",
+      "cost": {
+        "wall": 0.940308,
+        "user": 0.721684,
+        "system": 0.125706,
+        "cpu": 0.84739,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.21",
+      "size": 571693,
+      "packet": 13141,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "a823fd61bd86e04f215d92ef04aa1152bbd3da19ab57ce54bd00ec927164501b",
+      "cost": {
+        "wall": 1.191673,
+        "user": 0.838318,
+        "system": 0.223102,
+        "cpu": 1.06142,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.21",
+      "size": 571695,
+      "packet": 13142,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "a46a0b744ecec6d9954faa02c4f3d3ed4c7cc9f7be3efbc744c9bd1ff4db50c9",
+      "cost": {
+        "wall": 0.846413,
+        "user": 0.626007,
+        "system": 0.124887,
+        "cpu": 0.750894,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.21",
+      "size": 571706,
+      "packet": 13142,
+      "digits": 104,
+      "reader": 1019,
+      "hash": "5a73817d1d52a9bd1bac4460dc53374da3a7a4b2a3bece5be45eaae8b799e7a1",
+      "cost": {
+        "wall": 0.996809,
+        "user": 0.722617,
+        "system": 0.133403,
+        "cpu": 0.85602,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.21",
+      "size": 571675,
+      "packet": 13132,
+      "digits": 104,
+      "reader": 998,
+      "hash": "655c16c6cbe2251bfb41655d02a65388a72d05761565f340ccaa81387ea4ade6",
+      "cost": {
+        "wall": 0.894775,
+        "user": 0.698989,
+        "system": 0.092626,
+        "cpu": 0.791615,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.21",
+      "size": 571676,
+      "packet": 13134,
+      "digits": 103,
+      "reader": 998,
+      "hash": "f4729ac4eeb758515c4110cc2e48fb4da2c70a42abc30085157a6fa7247cf083",
+      "cost": {
+        "wall": 0.901373,
+        "user": 0.677869,
+        "system": 0.138013,
+        "cpu": 0.815882,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.21",
+      "size": 571680,
+      "packet": 13139,
+      "digits": 102,
+      "reader": 998,
+      "hash": "0d3c427545dc281b8c2af3b16a086b37e6dcb373d854cb9c2d00f3154e75a5de",
+      "cost": {
+        "wall": 0.84818,
+        "user": 0.582058,
+        "system": 0.156783,
+        "cpu": 0.738841,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.22",
+      "size": 571684,
+      "packet": 13131,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "0f9868fd758e81d5adee668c4c77474edeb1f7d7e600a3461dfe98cc25f36670",
+      "cost": {
+        "wall": 0.876455,
+        "user": 0.632249,
+        "system": 0.139554,
+        "cpu": 0.771803,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.22",
+      "size": 571688,
+      "packet": 13134,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "f87b71b09cfc45b95dc0dcb985ff2288c195f730a550aa3a332b95d689ec47ab",
+      "cost": {
+        "wall": 1.10718,
+        "user": 0.87403,
+        "system": 0.134665,
+        "cpu": 1.008695,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.22",
+      "size": 571698,
+      "packet": 13133,
+      "digits": 105,
+      "reader": 1019,
+      "hash": "09dff42495b37d9b5c3e92c90e7479e90099645272199c331d6f58098788d4c2",
+      "cost": {
+        "wall": 1.294101,
+        "user": 0.985888,
+        "system": 0.193205,
+        "cpu": 1.179093,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.22",
+      "size": 571670,
+      "packet": 13126,
+      "digits": 105,
+      "reader": 998,
+      "hash": "ccefc1f4b9acb365ebfa98776787d1c5bedc45166e00e488d61d05eaa01d6732",
+      "cost": {
+        "wall": 0.927916,
+        "user": 0.632231,
+        "system": 0.142233,
+        "cpu": 0.774464,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.22",
+      "size": 571668,
+      "packet": 13125,
+      "digits": 104,
+      "reader": 998,
+      "hash": "9f712f3dc372244b2ebb2aec2a571638b4b1a87e89c24260b327c5236af22122",
+      "cost": {
+        "wall": 0.871752,
+        "user": 0.639705,
+        "system": 0.116482,
+        "cpu": 0.756187,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.22",
+      "size": 571675,
+      "packet": 13133,
+      "digits": 103,
+      "reader": 998,
+      "hash": "488c2ecdbef81f45f2f41c6f5d6c37ae9c3bb0e71fcec8ff08e0a1b64d25f124",
+      "cost": {
+        "wall": 0.936672,
+        "user": 0.67011,
+        "system": 0.187961,
+        "cpu": 0.858071,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.23",
+      "size": 571708,
+      "packet": 13158,
+      "digits": 101,
+      "reader": 1008,
+      "hash": "6d65fdd339321a980d42e216d329f8c797da26bd4c379e81992c3af394ed6f03",
+      "cost": {
+        "wall": 0.892634,
+        "user": 0.644374,
+        "system": 0.123283,
+        "cpu": 0.767657,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.23",
+      "size": 571709,
+      "packet": 13158,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "abc3e0a6b5be964506608a4d129b7aed5ab8a372668d867a25f3894548f85b4e",
+      "cost": {
+        "wall": 0.945388,
+        "user": 0.681946,
+        "system": 0.12617,
+        "cpu": 0.808116,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.23",
+      "size": 571720,
+      "packet": 13158,
+      "digits": 102,
+      "reader": 1019,
+      "hash": "84c26efaae564ddf29205520059ac632d60ef58bf924e2f0b598c1d2f073dafb",
+      "cost": {
+        "wall": 0.940825,
+        "user": 0.720534,
+        "system": 0.110739,
+        "cpu": 0.831273,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.23",
+      "size": 571692,
+      "packet": 13151,
+      "digits": 102,
+      "reader": 998,
+      "hash": "0057c6bf7a4957a09f595dc2be6ae38f3a44bac529c77a027454b60a687dde5b",
+      "cost": {
+        "wall": 0.823566,
+        "user": 0.599369,
+        "system": 0.129884,
+        "cpu": 0.729253,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.23",
+      "size": 571693,
+      "packet": 13153,
+      "digits": 101,
+      "reader": 998,
+      "hash": "284aa6f94dbc359a94ba74abfc15a479ba641d773dafa922ed5fb6bd2cb6d1fb",
+      "cost": {
+        "wall": 1.210773,
+        "user": 0.86748,
+        "system": 0.130286,
+        "cpu": 0.997766,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.23",
+      "size": 571697,
+      "packet": 13158,
+      "digits": 100,
+      "reader": 998,
+      "hash": "5451f00014c1c8ca3d2c8dc31118ef905829596e0b2788d418551a5e6bf485cf",
+      "cost": {
+        "wall": 1.089431,
+        "user": 0.701956,
+        "system": 0.207005,
+        "cpu": 0.908961,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.24",
+      "size": 571701,
+      "packet": 13150,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "04d151b60d382264e5718d373c862f010ec6b88631a544047786acd4ad6f0389",
+      "cost": {
+        "wall": 0.919251,
+        "user": 0.689618,
+        "system": 0.105404,
+        "cpu": 0.795022,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.24",
+      "size": 571703,
+      "packet": 13151,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "022bd49eaa67225537f44f5ced2d4e9f0e0b5e9ecf49238a369d80c446ca0094",
+      "cost": {
+        "wall": 1.282272,
+        "user": 0.883883,
+        "system": 0.159066,
+        "cpu": 1.042949,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.24",
+      "size": 571714,
+      "packet": 13151,
+      "digits": 103,
+      "reader": 1019,
+      "hash": "a76be9036625e2b0062e91dca0013e42ac980faefca18e863572350ba17d38a9",
+      "cost": {
+        "wall": 0.980159,
+        "user": 0.718618,
+        "system": 0.151756,
+        "cpu": 0.870374,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.24",
+      "size": 571685,
+      "packet": 13143,
+      "digits": 103,
+      "reader": 998,
+      "hash": "a0d3b3bb201873156819a7566c92a183b55a57d33aec3ee6b9e8b15a1af66029",
+      "cost": {
+        "wall": 1.140347,
+        "user": 0.808483,
+        "system": 0.132338,
+        "cpu": 0.940821,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.24",
+      "size": 571685,
+      "packet": 13144,
+      "digits": 102,
+      "reader": 998,
+      "hash": "91ee4635c229e9d9d09b0ad94643c336c905b44bbd0c9e9ef01f48425eb91edd",
+      "cost": {
+        "wall": 1.674748,
+        "user": 1.165799,
+        "system": 0.293095,
+        "cpu": 1.458894,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.24",
+      "size": 571690,
+      "packet": 13150,
+      "digits": 101,
+      "reader": 998,
+      "hash": "a45cd46b021504e051543ec87b061015cf5ccf3e5d84b993233632662acd4543",
+      "cost": {
+        "wall": 1.379782,
+        "user": 0.928006,
+        "system": 0.208261,
+        "cpu": 1.136267,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.25",
+      "size": 571693,
+      "packet": 13141,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "11dd831d12370f0a02304e94c4827203f3d1d257da69e7cdc37b9bf8daaa3d16",
+      "cost": {
+        "wall": 1.027338,
+        "user": 0.785474,
+        "system": 0.125372,
+        "cpu": 0.910846,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.25",
+      "size": 571696,
+      "packet": 13143,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "5ec69bee68aaece4fd73ff1e17c3805f6664f8b237a512ffe0d96717f1f1d3d0",
+      "cost": {
+        "wall": 0.96576,
+        "user": 0.739257,
+        "system": 0.139296,
+        "cpu": 0.878553,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.25",
+      "size": 571706,
+      "packet": 13142,
+      "digits": 104,
+      "reader": 1019,
+      "hash": "d84e7cf8aaa63febd8648af132c4b6f0d063128b4bf84cf2948933966d24b81d",
+      "cost": {
+        "wall": 1.004029,
+        "user": 0.762615,
+        "system": 0.139933,
+        "cpu": 0.902548,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.25",
+      "size": 571676,
+      "packet": 13133,
+      "digits": 104,
+      "reader": 998,
+      "hash": "46a507ef11b06e86a070065f05f76b0e4a9d6839ceddf829fe904be5ae84ee91",
+      "cost": {
+        "wall": 0.893823,
+        "user": 0.658994,
+        "system": 0.128296,
+        "cpu": 0.78729,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.25",
+      "size": 571677,
+      "packet": 13135,
+      "digits": 103,
+      "reader": 998,
+      "hash": "5eabf17f5bd790a680e4444c8355ffb0ffafcb8b8bf67d27245059b6a0a1eb3f",
+      "cost": {
+        "wall": 0.883933,
+        "user": 0.67314,
+        "system": 0.115173,
+        "cpu": 0.788313,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.25",
+      "size": 571681,
+      "packet": 13140,
+      "digits": 102,
+      "reader": 998,
+      "hash": "1e3c329dff40a38501531a2f9f07e60fb227477e62e87ad670f1fa4e08f3b99c",
+      "cost": {
+        "wall": 1.012721,
+        "user": 0.800988,
+        "system": 0.113935,
+        "cpu": 0.914923,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.26",
+      "size": 571704,
+      "packet": 13152,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "05ed87d7f300af03339f9bc03dbeebd1d6502fed338333514f950b38f2bf11ac",
+      "cost": {
+        "wall": 0.997922,
+        "user": 0.773588,
+        "system": 0.130064,
+        "cpu": 0.903652,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.26",
+      "size": 571705,
+      "packet": 13152,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "d7b33fbac9d0b2f7af3b2fe1de2a1d82d6bc39277f77f95c5502e6847a90688b",
+      "cost": {
+        "wall": 0.906189,
+        "user": 0.681926,
+        "system": 0.116385,
+        "cpu": 0.798311,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.26",
+      "size": 571715,
+      "packet": 13151,
+      "digits": 104,
+      "reader": 1019,
+      "hash": "75418e9224fb472af9ab51c7a4ca404afab74bbb7bd14197871d9bb39e475f3d",
+      "cost": {
+        "wall": 1.510924,
+        "user": 0.874487,
+        "system": 0.508639,
+        "cpu": 1.383126,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.26",
+      "size": 571685,
+      "packet": 13142,
+      "digits": 104,
+      "reader": 998,
+      "hash": "9072daea8d54e2948968c244b669d7bdd18a7e0eca06e7da94593fc049b7300a",
+      "cost": {
+        "wall": 1.038921,
+        "user": 0.761655,
+        "system": 0.171793,
+        "cpu": 0.933448,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.26",
+      "size": 571688,
+      "packet": 13146,
+      "digits": 103,
+      "reader": 998,
+      "hash": "611cff9bedc9c577c5981c90576e145627706b699033efed287837f084ec6917",
+      "cost": {
+        "wall": 1.755801,
+        "user": 1.288715,
+        "system": 0.301334,
+        "cpu": 1.590049,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.26",
+      "size": 571693,
+      "packet": 13152,
+      "digits": 102,
+      "reader": 998,
+      "hash": "17728cd88011bff6ac18de9f8ba1869d0a05cec1a9fa6f8cebb4e827daf34f83",
+      "cost": {
+        "wall": 0.876482,
+        "user": 0.66069,
+        "system": 0.114334,
+        "cpu": 0.775024,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.27",
+      "size": 571687,
+      "packet": 13134,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "e622562280ad88e880b1c938155fb70984228df27fa3a0ed34f232dac450605d",
+      "cost": {
+        "wall": 0.840604,
+        "user": 0.67456,
+        "system": 0.123174,
+        "cpu": 0.797734,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.27",
+      "size": 571691,
+      "packet": 13137,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "1e85c96afa26bcbb93186eeabbf4853b4e6e7b523f4a05d5b9a9e6344cf6b1b7",
+      "cost": {
+        "wall": 1.189093,
+        "user": 0.915769,
+        "system": 0.148857,
+        "cpu": 1.064626,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.27",
+      "size": 571703,
+      "packet": 13138,
+      "digits": 105,
+      "reader": 1019,
+      "hash": "0cf573342d1c0c18a35c89592862883a6f93c94a9f8ac1fd373ae0c122309ca9",
+      "cost": {
+        "wall": 1.053549,
+        "user": 0.770821,
+        "system": 0.157306,
+        "cpu": 0.928127,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.27",
+      "size": 571671,
+      "packet": 13127,
+      "digits": 105,
+      "reader": 998,
+      "hash": "4d166327f9b4e51a83e539a91bb059fcd54d71905e6f0891e14eb72a4e66241c",
+      "cost": {
+        "wall": 0.941089,
+        "user": 0.704317,
+        "system": 0.137517,
+        "cpu": 0.841834,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.27",
+      "size": 571671,
+      "packet": 13128,
+      "digits": 104,
+      "reader": 998,
+      "hash": "8f18e10fce1c5c03e2c564392992d1b7c1c604353c564e2596417d8b38bf5169",
+      "cost": {
+        "wall": 0.967481,
+        "user": 0.710494,
+        "system": 0.159727,
+        "cpu": 0.870221,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.27",
+      "size": 571678,
+      "packet": 13136,
+      "digits": 103,
+      "reader": 998,
+      "hash": "8a72d0c0bdc6e931168ef96dc63ec9acb930b9aedfada9cb971aad96c07c5aa7",
+      "cost": {
+        "wall": 0.87978,
+        "user": 0.674171,
+        "system": 0.096632,
+        "cpu": 0.770803,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.28",
+      "size": 571705,
+      "packet": 13153,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "411d0d75f79b1ff60791c7bb76c2ab705b01a4a045161516000fe47842b00994",
+      "cost": {
+        "wall": 0.852323,
+        "user": 0.644455,
+        "system": 0.116684,
+        "cpu": 0.761139,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.28",
+      "size": 571709,
+      "packet": 13156,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "63fbd9e3b7350407c27a82872796e1c4603cbb322201852072c32fd8f067ecec",
+      "cost": {
+        "wall": 0.998847,
+        "user": 0.775295,
+        "system": 0.132212,
+        "cpu": 0.907507,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.28",
+      "size": 571718,
+      "packet": 13154,
+      "digits": 104,
+      "reader": 1019,
+      "hash": "36f500d21f23aac74eed5a10484fa072156a779ab6ed7174797e1446435a1aa6",
+      "cost": {
+        "wall": 1.103099,
+        "user": 0.79918,
+        "system": 0.135764,
+        "cpu": 0.934944,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.28",
+      "size": 571689,
+      "packet": 13146,
+      "digits": 104,
+      "reader": 998,
+      "hash": "c6b8f87163ebe4560aae6881a9d47fba6a5ec1cb33a5e75268980a61606e7325",
+      "cost": {
+        "wall": 0.858616,
+        "user": 0.637523,
+        "system": 0.121548,
+        "cpu": 0.759071,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.28",
+      "size": 571689,
+      "packet": 13147,
+      "digits": 103,
+      "reader": 998,
+      "hash": "d7a1e148181d41381e99a8ed2bd0e0c3474603aa4c8f4f97366367d1a4b67659",
+      "cost": {
+        "wall": 1.046593,
+        "user": 0.728345,
+        "system": 0.162336,
+        "cpu": 0.890681,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.28",
+      "size": 571693,
+      "packet": 13152,
+      "digits": 102,
+      "reader": 998,
+      "hash": "7a706d387e8d08cd3bf8284de19aabd6a5335bf2c48ed57f872e4b75efe6acc0",
+      "cost": {
+        "wall": 2.488661,
+        "user": 1.408739,
+        "system": 1.060453,
+        "cpu": 2.469192,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.29",
+      "size": 571690,
+      "packet": 13139,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "ab6ae8d906ce6169d4755fb8a7a0fbbf1c02fc2312ac839968af4143c9269e62",
+      "cost": {
+        "wall": 6.574514,
+        "user": 4.031097,
+        "system": 2.392506,
+        "cpu": 6.423603,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.29",
+      "size": 571693,
+      "packet": 13141,
+      "digits": 103,
+      "reader": 1008,
+      "hash": "e2ef705dc27fd3f6d5d4b94901d5ebd486c959941eab05aa7e036207eec66ee8",
+      "cost": {
+        "wall": 6.362943,
+        "user": 4.2709,
+        "system": 1.973321,
+        "cpu": 6.244221,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.29",
+      "size": 571703,
+      "packet": 13140,
+      "digits": 103,
+      "reader": 1019,
+      "hash": "f5b38ddf9f369e350ffc7ee13b442556c00eb870b469659cbc9581b1eae13097",
+      "cost": {
+        "wall": 3.34492,
+        "user": 2.822499,
+        "system": 0.461849,
+        "cpu": 3.284348,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.29",
+      "size": 571674,
+      "packet": 13132,
+      "digits": 103,
+      "reader": 998,
+      "hash": "792009ffe37a880f19c9c744419e4f5f2b036ee8da01a9bee50ac9c97269cd36",
+      "cost": {
+        "wall": 8.449767,
+        "user": 7.121977,
+        "system": 1.249459,
+        "cpu": 8.371436,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.29",
+      "size": 571675,
+      "packet": 13134,
+      "digits": 102,
+      "reader": 998,
+      "hash": "b5e8f0cb9c5335e885e71e29190c1cbf0fef0240b3a8eb15c07fa3b1e1608e60",
+      "cost": {
+        "wall": 1.354723,
+        "user": 0.881199,
+        "system": 0.379103,
+        "cpu": 1.260302,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.29",
+      "size": 571679,
+      "packet": 13139,
+      "digits": 101,
+      "reader": 998,
+      "hash": "1fee4c9e80cedec950282478bc811effbe952e1438c37ce18877dfbb9503226f",
+      "cost": {
+        "wall": 2.0863,
+        "user": 1.641646,
+        "system": 0.336707,
+        "cpu": 1.978353,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.30",
+      "size": 571709,
+      "packet": 13159,
+      "digits": 101,
+      "reader": 1008,
+      "hash": "47d9bf1d83cc23ee5087b9752f27453813310379f2fe7d5911dc9c00ae1e8585",
+      "cost": {
+        "wall": 5.050217,
+        "user": 4.250147,
+        "system": 0.575478,
+        "cpu": 4.825625,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.30",
+      "size": 571711,
+      "packet": 13160,
+      "digits": 102,
+      "reader": 1008,
+      "hash": "1c867824903f69668b55747b7acb955af240b111cdc43fef55ea3a98207148e6",
+      "cost": {
+        "wall": 3.248357,
+        "user": 2.444248,
+        "system": 0.458128,
+        "cpu": 2.902376,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.30",
+      "size": 571720,
+      "packet": 13158,
+      "digits": 102,
+      "reader": 1019,
+      "hash": "c4c963e519ae1c2a8a4c3ea3dc2a9250f1b207e12ffd7734c1540e2e26e52274",
+      "cost": {
+        "wall": 5.888231,
+        "user": 4.524782,
+        "system": 0.87883,
+        "cpu": 5.403612,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.30",
+      "size": 571693,
+      "packet": 13152,
+      "digits": 102,
+      "reader": 998,
+      "hash": "436e662f0f4d0a4cd650c1ccd3ee41b61dc4f66a7a88e32e56eadf129f1ea44d",
+      "cost": {
+        "wall": 4.605988,
+        "user": 3.729522,
+        "system": 0.6976,
+        "cpu": 4.427122,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.30",
+      "size": 571694,
+      "packet": 13154,
+      "digits": 101,
+      "reader": 998,
+      "hash": "13781b388cadfab61cee65255bf02e26099559590088219e5fe5dca7ad4952dd",
+      "cost": {
+        "wall": 1.413366,
+        "user": 0.974981,
+        "system": 0.38399,
+        "cpu": 1.358971,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.30",
+      "size": 571698,
+      "packet": 13159,
+      "digits": 100,
+      "reader": 998,
+      "hash": "e981333e4a3dd50a33ffe67ade15e0f4df3912c8daf38d9f83ad2d6e51eb17fb",
+      "cost": {
+        "wall": 1.829559,
+        "user": 1.513694,
+        "system": 0.281421,
+        "cpu": 1.795115,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count8.31",
+      "size": 571692,
+      "packet": 13139,
+      "digits": 104,
+      "reader": 1008,
+      "hash": "2299c30b5febf732ea58faf40df890eca943318d59c7d769ba3756c2704dd82e",
+      "cost": {
+        "wall": 1.334605,
+        "user": 0.856409,
+        "system": 0.439114,
+        "cpu": 1.295523,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "count16.31",
+      "size": 571695,
+      "packet": 13141,
+      "digits": 105,
+      "reader": 1008,
+      "hash": "cd38b449816bd72a5df6e7d0a4ded4db4b171f230b7a960bbb4d1402db4d0c5b",
+      "cost": {
+        "wall": 3.556969,
+        "user": 3.082555,
+        "system": 0.426192,
+        "cpu": 3.508747,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "delta8.31",
+      "size": 571705,
+      "packet": 13140,
+      "digits": 105,
+      "reader": 1019,
+      "hash": "b04ee9fc2a5c61e745588395ae9b3dd9bfd6b74b80aca3ad7ba08d6965ec0b2a",
+      "cost": {
+        "wall": 3.278206,
+        "user": 2.650178,
+        "system": 0.569184,
+        "cpu": 3.219362,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints8.31",
+      "size": 571676,
+      "packet": 13132,
+      "digits": 105,
+      "reader": 998,
+      "hash": "386abd8d3be9b523c97636f2a23ff271c4296f865ae2a07a4289f4e503e01ffd",
+      "cost": {
+        "wall": 5.880664,
+        "user": 4.320536,
+        "system": 1.32728,
+        "cpu": 5.647816,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "endpoints4.31",
+      "size": 571676,
+      "packet": 13133,
+      "digits": 104,
+      "reader": 998,
+      "hash": "2ba51983751fa5efe5c475fa564b82926a13100076b39dc02a5724e1c25a27fb",
+      "cost": {
+        "wall": 0.705277,
+        "user": 0.51494,
+        "system": 0.185641,
+        "cpu": 0.700581,
+        "max_process_KiB": 34048
+      }
+    },
+    {
+      "name": "drop.31",
+      "size": 571681,
+      "packet": 13139,
+      "digits": 103,
+      "reader": 998,
+      "hash": "228714454caf17cd917a0c4a4eadb084c6fe537d6d746f19072baf1b0a632b10",
+      "cost": {
+        "wall": 2.434038,
+        "user": 2.07195,
+        "system": 0.318003,
+        "cpu": 2.389953,
+        "max_process_KiB": 34048
+      }
+    }
+  ],
+  "winner": 4,
+  "total": {
+    "wall": 669.519709,
+    "user": 347.744932,
+    "system": 87.634011,
+    "cpu": 435.378943,
+    "max_process_KiB": 34048
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "menus": [
+    {
+      "signed": true,
+      "rank": 32,
+      "classes": 15,
+      "free": 113,
+      "obligatory": 9,
+      "minimum": 85,
+      "shortest": 113,
+      "alternatives": 17234457244714613604352
+    },
+    {
+      "signed": false,
+      "rank": 32,
+      "classes": 6,
+      "free": 122,
+      "obligatory": 54,
+      "minimum": 130,
+      "shortest": 122,
+      "alternatives": 522190880
+    }
+  ],
+  "conflicts": [
+    0,
+    1,
+    248,
+    240,
+    224,
+    192,
+    56,
+    0
+  ],
+  "symbols": [
+    0,
+    1,
+    3,
+    15,
+    56,
+    120,
+    128,
+    192,
+    199,
+    216,
+    224,
+    231,
+    240,
+    248,
+    252,
+    254,
+    255
+  ],
+  "digits": 85,
+  "code": 28,
+  "size": 571341,
+  "search_cpu": 0.005821735999999994,
+  "original": "42ff42ff0042ffc742c742e700c04278ffe042c0c7c0ff42ff008080fc42c78080ff424280fce0e000e0e042f8c042f842d800004242ff80c742e042c7fe004242ffff42388042f042fee7008042c0c7f84203fe42c701420f42c0ff42ff000042ff00000042ff42",
+  "reference": "e9428e167754d4bf410501e739cb187721fa7e63b4ab526a5ff82f4e3a0e6faf",
+  "winner": "05837fb605d4fa305a7e347b47bdee2dc2b1ee9f8f493c58fb44bdca0ddba156"
+}

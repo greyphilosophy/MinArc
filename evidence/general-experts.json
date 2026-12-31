@@ -1,0 +1,232 @@
+{
+  "platform": "x86_64",
+  "python": "3.12.16",
+  "gcc": "14.2.0",
+  "base": "cba6ec91a57a77470c90b2c326c4a83ae4797b24",
+  "prior_install": {
+    "components": {
+      "core/online": 35360,
+      "core/restore": 76512,
+      "core/fit": 55992,
+      "core/mix": 27312,
+      "core/payload": 64336,
+      "core/tree": 31400,
+      "core/run": 64280,
+      "core/costs": 8399,
+      "core/pack.py": 5448,
+      "minarc.py": 29143,
+      "bank_codec.py": 1937
+    },
+    "online_reader": 66440,
+    "default_reader": 142952,
+    "default_install": 400119
+  },
+  "new_install": {
+    "components": {
+      "core/online": 51776,
+      "core/restore": 76512,
+      "core/fit": 55992,
+      "core/mix": 27312,
+      "core/payload": 64336,
+      "core/tree": 31400,
+      "core/run": 64280,
+      "core/costs": 8399,
+      "core/pack.py": 5448,
+      "minarc.py": 30319,
+      "bank_codec.py": 1937
+    },
+    "online_reader": 84032,
+    "default_reader": 160544,
+    "default_install": 417711
+  },
+  "build": {
+    "cpu_s": 293.26097100000004,
+    "wall_s": 298.59513461700044,
+    "peak_kib": 298444
+  },
+  "proof": {
+    "cpu_s": 10.273154,
+    "wall_s": 9.752315658000953,
+    "peak_kib": 455372
+  },
+  "corpora": {
+    "Calgary": {
+      "control": {
+        "input_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "exact": true,
+        "method": "OCM1",
+        "header": 48,
+        "frame": 40,
+        "packet_header": 12,
+        "arithmetic_with_termination": 654257,
+        "encode": {
+          "edition": "General",
+          "operation": "compress",
+          "format": "MNA1",
+          "input_bytes": 3141622,
+          "output_bytes": 654357,
+          "output_sha256": "07191397e18fc426f2fd2af33dc451750b34b625f67d7cb16981586b6e9e1ec6",
+          "member_offers": [
+            {
+              "packet": 811327,
+              "online": 654269,
+              "literal": 3141623
+            }
+          ],
+          "wall_s": 376.2249,
+          "cpu_s": 371.97,
+          "peak_process_KiB": 274688,
+          "process_cpu_s": 372.02454,
+          "process_wall_s": 376.61855
+        },
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 654357,
+          "output_bytes": 3141622,
+          "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "wall_s": 67.3914,
+          "cpu_s": 67.5108,
+          "peak_process_KiB": 144640,
+          "process_cpu_s": 67.56209,
+          "process_wall_s": 67.83661
+        },
+        "archive_and_matching_reader": 720797
+      },
+      "default": {
+        "input_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "exact": true,
+        "method": "OCX1",
+        "header": 48,
+        "frame": 40,
+        "packet_header": 12,
+        "arithmetic_with_termination": 635148,
+        "encode": {
+          "edition": "General",
+          "operation": "compress",
+          "format": "MNA1",
+          "input_bytes": 3141622,
+          "output_bytes": 635248,
+          "output_sha256": "a7c295dc78b2cf46679c5a01e53e288034508e394d8d58c9aa93848fc79a2bc9",
+          "member_offers": [
+            {
+              "packet": 811327,
+              "online": 654269,
+              "expert": 635160,
+              "literal": 3141623
+            }
+          ],
+          "wall_s": 432.0189,
+          "cpu_s": 426.4086,
+          "peak_process_KiB": 274560,
+          "process_cpu_s": 426.43638,
+          "process_wall_s": 432.51201
+        },
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 635248,
+          "output_bytes": 3141622,
+          "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "wall_s": 78.631,
+          "cpu_s": 78.6195,
+          "peak_process_KiB": 162048,
+          "process_cpu_s": 78.65057,
+          "process_wall_s": 78.80617
+        },
+        "archive_and_matching_reader": 719280
+      }
+    },
+    "Canterbury": {
+      "control": {
+        "input_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+        "exact": true,
+        "method": "OCM1",
+        "header": 48,
+        "frame": 40,
+        "packet_header": 12,
+        "arithmetic_with_termination": 362368,
+        "encode": {
+          "edition": "General",
+          "operation": "compress",
+          "format": "MNA1",
+          "input_bytes": 2810784,
+          "output_bytes": 362468,
+          "output_sha256": "5f4935270aefbfa8704d6b364a1b0f925e4c8c57753de1f0583f8749f45f9754",
+          "member_offers": [
+            {
+              "packet": 439928,
+              "online": 362380,
+              "literal": 2810785
+            }
+          ],
+          "wall_s": 276.2359,
+          "cpu_s": 271.6036,
+          "peak_process_KiB": 274304,
+          "process_cpu_s": 271.67998,
+          "process_wall_s": 276.72814
+        },
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 362468,
+          "output_bytes": 2810784,
+          "output_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+          "wall_s": 80.2017,
+          "cpu_s": 80.1922,
+          "peak_process_KiB": 144000,
+          "process_cpu_s": 80.30596,
+          "process_wall_s": 80.66443
+        },
+        "archive_and_matching_reader": 428908
+      },
+      "default": {
+        "input_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+        "exact": true,
+        "method": "OCX1",
+        "header": 48,
+        "frame": 40,
+        "packet_header": 12,
+        "arithmetic_with_termination": 336780,
+        "encode": {
+          "edition": "General",
+          "operation": "compress",
+          "format": "MNA1",
+          "input_bytes": 2810784,
+          "output_bytes": 336880,
+          "output_sha256": "330bb07fe33b367bcd881704681bf168d63dcf2cc9884594b694bcbde307ab67",
+          "member_offers": [
+            {
+              "packet": 439928,
+              "online": 362380,
+              "expert": 336792,
+              "literal": 2810785
+            }
+          ],
+          "wall_s": 318.0631,
+          "cpu_s": 312.6202,
+          "peak_process_KiB": 274176,
+          "process_cpu_s": 312.68442,
+          "process_wall_s": 318.50624
+        },
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 336880,
+          "output_bytes": 2810784,
+          "output_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+          "wall_s": 100.3745,
+          "cpu_s": 100.3613,
+          "peak_process_KiB": 161536,
+          "process_cpu_s": 100.39885,
+          "process_wall_s": 100.51649
+        },
+        "archive_and_matching_reader": 420912
+      }
+    }
+  }
+}

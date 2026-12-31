@@ -1,0 +1,42 @@
+{
+  "winner": {
+    "id": 164,
+    "stream": "d1d21eb7801c5f261a86d9c2aee188cfdfdfbe1ec422850d0c5fdb42812dcd93",
+    "front": 24808,
+    "main": 497009,
+    "packed": 12801,
+    "digits": 106,
+    "total": 572205,
+    "inner": "171285f2213e6b77af5928aa1eef7b40eda09b01b48ac578fffd10b067ebe82a",
+    "sha": "05110a8278c310fe7baa33c2a4ae113c12849b21213bf4077450230c4e5ba34c",
+    "outer_exact": true
+  },
+  "fit": {
+    "wall": 5.074341,
+    "user": 3.281199,
+    "system": 1.318422,
+    "cpu": 4.599621,
+    "max_process_KiB": 44416
+  },
+  "loader": {
+    "wall": 1.703846,
+    "user": 0.979752,
+    "system": 0.717838,
+    "cpu": 1.69759,
+    "max_process_KiB": 44416
+  },
+  "build": {
+    "wall": 81.715555,
+    "user": 74.427352,
+    "system": 4.642847,
+    "cpu": 79.070199,
+    "max_process_KiB": 63784
+  },
+  "full_process": {
+    "wall": 89.200849,
+    "user": 79.164177,
+    "system": 6.901839,
+    "cpu": 86.066016,
+    "max_process_KiB": 63784
+  }
+}

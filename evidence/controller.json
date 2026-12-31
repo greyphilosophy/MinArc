@@ -1,0 +1,384 @@
+{
+  "base": "fea88cb60974643caadd2d91faaab724677c097c",
+  "platform": "Linux x86-64, GCC 14.2.0, CPython 3.12.16, Lean 4.19.0",
+  "chunk": 8388608,
+  "decode_threads": 1,
+  "scope": "Each full stream separately. Six cached offers, all alphabet prefix splits, 23 choices independently per 4096-byte V page. Heuristically skipped multi-op paths excluded.",
+  "accounting": "Seconds. Native costs reused once, including unsuccessful native fits. Each replay includes cache reads, checks, selector CPU and framing. Final replay compared byte for byte against the fresh decode run. Timers are process counters on a shared host, not a single cold wall run. Screen and independent verifier are offline. RSS is per-process in KiB.",
+  "screen": {
+    "events": 20202864,
+    "group_bytes": 2525358,
+    "label_match": true,
+    "trace_sha256": "fd88c93a138cb610666d7cfac6a7125346145646a224f47758b369143f5751d7",
+    "forecast_bits": 4485803.654183754,
+    "estimated_V_bytes": 2214621,
+    "projected_gain": -1653895,
+    "probes": 8,
+    "cpu_s": 2.779030816,
+    "wall_s": 2.331017657998018,
+    "peak_kib": 194892
+  },
+  "components": {
+    "core/joint_read": 76424,
+    "core/restore": 76512,
+    "minarc.py": 34889,
+    "bank_codec.py": 1937,
+    "core/joint": 301792,
+    "core/online": 51776,
+    "core/fit": 55992,
+    "core/mix": 27312,
+    "core/payload": 64336,
+    "core/tree": 31400,
+    "core/run": 64280,
+    "core/costs": 8399,
+    "core/pack.py": 5448,
+    "optimization/__init__.py": 53,
+    "optimization/automatic.py": 3489,
+    "optimization/bitpack.py": 5893,
+    "optimization/controller.py": 4149,
+    "optimization/semantic.py": 1319,
+    "optimization/splice.py": 2639,
+    "optimization/targets.py": 13815,
+    "optimization/transforms.py": 4304,
+    "optimization/x86_general.py": 4934
+  },
+  "reader_bytes": 189762,
+  "automatic_install_bytes": 841092,
+  "added_encoder_bytes": 4425,
+  "native_hashes": {
+    "core/joint_read": "9559b8eb288e852430e10162073d21ab08d72d71bb94b7314285ab77317942ca",
+    "core/restore": "9c195fc3599872bda97eb980bd074c237e6fdc600d9f1f6722f31ec8d1c63bf6",
+    "core/joint": "2ef393365f202a92e00d326b4a0bddf2914f3fb838b736d429d4ee8fe26d7ff8",
+    "core/online": "a4bd6df1bab74aba82021f210036a647a5417aa0f4ad1dc3fd28f4c9c19e9fe8",
+    "core/fit": "69e48bb88c090dd20ba6a1efe578a51840e5b1ef9a755fc34580df3d883c41c6",
+    "core/mix": "02fb5dfbf911c4c4f20cb2535829b27fd132056498a008b262439ca238e7ee64",
+    "core/payload": "ecf9bc09e93a80fcc19b0ccde3548a4d952f3e2db6c9102c0ebbcf7f44a522d3",
+    "core/tree": "9b10ee7d188c15db75edef5d1eb21723bfbdb5fdd8bbd279a4df1f3fe7ba3ce4",
+    "core/run": "e49606f893e3af1a39814f9ccd34f9fe01dbad4c62d2800c37617061c956e7a4",
+    "core/costs": "ff093ecf6ac0b5e257a4bcae792498f6c560603b8936100e480f9b72ee04cb7d",
+    "core/pack.py": "a294a1d5f0c14e7afb953319fc39c27d926a233cb36258375ec682e54bc49371"
+  },
+  "results": [
+    {
+      "source": "Calgary",
+      "raw_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "input_bytes": 3141622,
+      "archive_sha256": "93fea64496504964fa600efbe660eb83f4b91acac330c6d9f6e1baf400232b69",
+      "bytes": 622288,
+      "offers": {
+        "packet": 811327,
+        "online": 654269,
+        "expert": 635160,
+        "joint": 622698,
+        "images": 622200,
+        "literal": 3141623
+      },
+      "header": 48,
+      "frame": 40,
+      "member_sha256": {
+        "packet": "8e8f808b675293666b6368b6b3ce50e0639fb0c97913ef56e6f38e87d6df4941",
+        "online": "1e99a37c9f185c8287a4748cae8264dd18f4d824627ee590f3fc90476065940e",
+        "expert": "7220cdfae5cc125e697abb019f0cc4dff0b2f4be87300868f8fa81f32ad37da3",
+        "joint": "cbdb1611f20be057e42cdf47db5437de20d8285d26a154e05a43c7a52ebd60de",
+        "images": "d8cf0abe2e63a170b72b06c128bcada81e445e6b7abbcef1391335a61b5c012b",
+        "literal": "47c796b41d553a3afa6f67db14ae6de2de81335edc1573b25914673dde520e73"
+      },
+      "splice_min": 2955364,
+      "auto": {
+        "prior_bytes": 622288,
+        "selected_bytes": 622288,
+        "cpu_ns": 2680386137,
+        "attempts": {
+          "splice": 1,
+          "transform": 1,
+          "controller": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198,
+        "controller": [
+          {
+            "estimate": 2498112,
+            "predicted_gain": -1875912,
+            "signatures": [
+              [
+                656,
+                912,
+                ""
+              ],
+              [
+                0,
+                3592,
+                ""
+              ],
+              [
+                109,
+                3592,
+                ""
+              ],
+              [
+                218,
+                3592,
+                ""
+              ],
+              [
+                328,
+                3592,
+                ""
+              ],
+              [
+                437,
+                3592,
+                ""
+              ],
+              [
+                547,
+                3592,
+                ""
+              ],
+              [
+                766,
+                3592,
+                ""
+              ]
+            ],
+            "heavy_pages": 0,
+            "reused": 0,
+            "aliases": 0,
+            "page_aliases": 0,
+            "evaluated": 0,
+            "deeper_skipped": true,
+            "lower": 623481,
+            "priced_pages": 0,
+            "cut": "shallow_floor"
+          }
+        ]
+      },
+      "prior_cpu": 1163.1917970000002,
+      "native_stages": [
+        {
+          "cpu": 330.62423,
+          "wall": 577.346198,
+          "process_peak_kib": 274560,
+          "sizes": {
+            "packet": 811327
+          }
+        },
+        {
+          "cpu": 225.975021,
+          "wall": 327.228931,
+          "process_peak_kib": 163132,
+          "sizes": {
+            "online": 654269,
+            "expert": 635160
+          }
+        },
+        {
+          "cpu": 578.17325,
+          "wall": 1243.90633,
+          "process_peak_kib": 269788,
+          "sizes": {
+            "joint": 622698
+          }
+        },
+        {
+          "cpu": 28.419296,
+          "wall": 57.741157,
+          "peak_kib": 29904
+        }
+      ],
+      "cpu_replay": 7.690464294,
+      "wall_replay": 4.285808737993648,
+      "peak_replay_kib": 35632,
+      "decode_cpu": 251.98192000600002,
+      "decode_wall": 281.8637180750011,
+      "peak_child_kib": 169048,
+      "compare_cpu": 0.05226546299999768,
+      "exact": true,
+      "restored_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "verification_decode_run_replay": {
+        "cpu_replay": 2.366531292,
+        "wall_replay": 2.795703471005254,
+        "peak_replay_kib": 35596
+      },
+      "independent": {
+        "pages": 767,
+        "choices": 17641,
+        "shallow_member": 2413109,
+        "shallow_sha256": "e6f3dee5cffd5bc121ed78171a6a27f8db1700f345e8dc040f60c3567215914d",
+        "replayed": true,
+        "cpu": 20.20119629,
+        "wall": 29.364157867996255,
+        "peak_kib": 23296
+      },
+      "encode_charged": 1170.8822612940003,
+      "pipeline_cpu": 1422.9164467630003,
+      "including_check_cpu": 1443.1176430530004
+    },
+    {
+      "source": "Canterbury",
+      "raw_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "input_bytes": 2810784,
+      "archive_sha256": "60b7f2559cd56179dfe9eb1228b3cda75974ce33799403cd8ecaf1fa1ffaa80e",
+      "bytes": 328858,
+      "offers": {
+        "packet": 439928,
+        "online": 362380,
+        "expert": 336792,
+        "joint": 329269,
+        "images": 328770,
+        "literal": 2810785
+      },
+      "header": 48,
+      "frame": 40,
+      "member_sha256": {
+        "packet": "6e6e3bf67ea346cd7711a712c0bf5c91cf74cca2500e1e281127db701244e77f",
+        "online": "d73b3d689051919cc18b791c262956df77ed83cee0aa84c12304b6363ec92da8",
+        "expert": "30eab7c84f66da2f287331f415b4ae555df45a66b36c7031956377d7c3d6698a",
+        "joint": "1b6c0733d62004efc5325e9e51647f9e66612fe9c3507e0efe7fb5a90ec8bb75",
+        "images": "37d58d7eb5a61c42121093ceb22a8f60e12f7192c466f569cbb7459740b21113",
+        "literal": "31f97885c0147dbbdd738b4228fd94cc05fb818d6fb12f7d4c89ff6ebb21ff66"
+      },
+      "splice_min": 2771290,
+      "auto": {
+        "prior_bytes": 328858,
+        "selected_bytes": 328858,
+        "cpu_ns": 652609508,
+        "attempts": {
+          "splice": 1,
+          "transform": 1,
+          "controller": 1
+        },
+        "winners": {
+          "prior": 1
+        },
+        "skips": {
+          "weak_sample": 1
+        },
+        "evaluated": 198,
+        "controller": [
+          {
+            "estimate": 2062798,
+            "predicted_gain": -1734028,
+            "signatures": [
+              [
+                588,
+                1432,
+                "00"
+              ],
+              [
+                98,
+                2712,
+                ""
+              ],
+              [
+                196,
+                2728,
+                ""
+              ],
+              [
+                294,
+                2808,
+                ""
+              ],
+              [
+                0,
+                3592,
+                ""
+              ],
+              [
+                392,
+                3592,
+                ""
+              ],
+              [
+                490,
+                3592,
+                ""
+              ],
+              [
+                686,
+                3592,
+                ""
+              ]
+            ],
+            "heavy_pages": 0,
+            "reused": 0,
+            "aliases": 0,
+            "page_aliases": 0,
+            "evaluated": 0,
+            "deeper_skipped": true,
+            "lower": 329576,
+            "priced_pages": 0,
+            "cut": "shallow_floor"
+          }
+        ]
+      },
+      "prior_cpu": 951.4581000000001,
+      "native_stages": [
+        {
+          "cpu": 256.348047,
+          "wall": 473.398292,
+          "process_peak_kib": 274176,
+          "sizes": {
+            "packet": 439928
+          }
+        },
+        {
+          "cpu": 174.791504,
+          "wall": 260.740595,
+          "process_peak_kib": 162128,
+          "sizes": {
+            "online": 362380,
+            "expert": 336792
+          }
+        },
+        {
+          "cpu": 487.061858,
+          "wall": 1111.179928,
+          "process_peak_kib": 254948,
+          "sizes": {
+            "joint": 329269
+          }
+        },
+        {
+          "cpu": 33.256691,
+          "wall": 53.560469,
+          "peak_kib": 28588
+        }
+      ],
+      "cpu_replay": 2.693896678,
+      "wall_replay": 1.0976545730009093,
+      "peak_replay_kib": 32612,
+      "decode_cpu": 190.160779054,
+      "decode_wall": 227.43595878299675,
+      "peak_child_kib": 167992,
+      "compare_cpu": 0.08308267099999966,
+      "exact": true,
+      "restored_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "verification_decode_run_replay": {
+        "cpu_replay": 1.963885426,
+        "wall_replay": 1.9109690969999065,
+        "peak_replay_kib": 32572
+      },
+      "independent": {
+        "pages": 687,
+        "choices": 15801,
+        "shallow_member": 1898396,
+        "shallow_sha256": "1958de671392cf6c3a145e0227885ce737a8389ce4147a76ce196a7c5facfa38",
+        "replayed": true,
+        "cpu": 18.325188394,
+        "wall": 20.622071104000497,
+        "peak_kib": 21888
+      },
+      "encode_charged": 954.151996678,
+      "pipeline_cpu": 1144.3958584030001,
+      "including_check_cpu": 1162.721046797
+    }
+  ],
+  "pipeline_plus_screen_and_check_cpu": 2608.6177206660004
+}

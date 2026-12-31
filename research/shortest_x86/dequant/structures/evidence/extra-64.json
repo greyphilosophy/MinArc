@@ -1,0 +1,21 @@
+{
+  "winner": "1f70139938a24aefd2c3edd36e392e9b505b223abe17147f248ebebd26476b13",
+  "bytes": 572615,
+  "raw_bytes": 3141622,
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "files": 14,
+  "native": {
+    "wall": 1469.748033,
+    "user": 1358.980424,
+    "system": 14.766012,
+    "cpu": 1373.746436,
+    "max_process_KiB": 757504
+  },
+  "with_comparison": {
+    "wall": 1470.162213,
+    "user": 1359.107539,
+    "system": 14.992316,
+    "cpu": 1374.099855,
+    "max_process_KiB": 757504
+  }
+}
