@@ -125,27 +125,21 @@ static void encode(const Bytes &src){
 
 static Bytes getGroup(istream &in,U n,U w){
     U route=in.get(),mode=in.get(),length=rd(in),size=rd(in);
-    require(in && route<=7 && (mode<=image::lastMode || mode==calibration::geometry::mode || mode==calibration::dynamics::mode) && size && size<=n);
+    require(in && route<=7 && size && size<=n);
+    mode=jx::canonical(mode,w);
+    bool imageGroup=mode==jx::patch || jx::wholeImage(mode);
+    bool learned=(mode>=calibration::first && mode<=jx::gradient) ||
+                 mode==jx::geometry || mode==jx::dynamics;
+    require(mode<=4 || imageGroup || learned);
+    if(imageGroup || learned)
+        require(!route && (mode==jx::patch ? jx::raster(n,w) : !w));
     require(length && length<=2*n && (route==7 || length>=n));
     if(route!=4 && route!=5 && route!=7)require(length==n);
     Bytes buf(size);require(bool(in.read((char*)buf.data(),size)));
-    static_assert(image::lastMode<calibration::geometry::mode);
-    if(mode==calibration::geometry::mode || mode==calibration::dynamics::mode){
-        require(!route && !w);
-        return calibration::restore(move(buf),n,mode);
-    }
-    // Mode 17 uses the existing span width to distinguish raster and ordinary groups.
-    static_assert(image::patchMode==calibration::gradient::mode);
-    if(mode>image::patchMode || (mode==image::patchMode && w)){
-        require(!route && length==n);
-        return image::restore(move(buf),n,w,mode);
-    }
-    if(mode>=calibration::first){
-        require(!route && !w);
-        return calibration::restore(move(buf),n,mode);
-    }
+    if(imageGroup)return image::restore(move(buf),n,w,mode);
+    if(learned)return calibration::restore(move(buf),n,mode);
     if(mode==4){
-        require(!route&&w>=8&&w<=1024&&n%w==0);
+        require(!route&&jx::raster(n,w));
         Bytes out(n),empty;
         readPage::raster::run(out.data(),n,w,buf.data(),buf.data()+size,empty);
         return out;
@@ -164,7 +158,7 @@ static void decode(istream &in){
     vector<Span> plan;U end=0,plain=0;
     for(U i=0;i<count;i++){
         U len=rd(in),w=rd(in);
-        require(in&&len&&len<=n-end&&(w<=1||(w>=8&&w<=1024&&len%w==0)));
+        require(in&&len&&len<=n-end&&(w<=1||jx::raster(len,w)));
         plan.push_back({end,end+len,w});end+=len;
         if(!w)plain+=len;
     }

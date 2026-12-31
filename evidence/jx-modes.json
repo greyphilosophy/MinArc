@@ -1,0 +1,196 @@
+{
+  "base": "c5c9ea63056e58d5fa5fe94a80cf12f12c6c00b8",
+  "compiler": "g++ 14.2.0, core/build.sh flags, x86-64",
+  "threads": 1,
+  "chunk": 8388608,
+  "components": {
+    "main": {
+      "joint": 400112,
+      "joint_read": 0,
+      "reader": 115414,
+      "install": 824469
+    },
+    "patched": {
+      "joint": 404208,
+      "joint_read": 92808,
+      "reader": 208222,
+      "install": 921373
+    }
+  },
+  "corpora": {
+    "Calgary": {
+      "input_bytes": 3141622,
+      "input_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "prior_sha256": "356e7f11a294f475321e8aedb2b4286bd692f25b5aaeed3a6df311b1c8215380",
+      "inherited_cpu": 1040.743602104,
+      "main": {
+        "archive_bytes": 622288,
+        "archive_sha256": "93fea64496504964fa600efbe660eb83f4b91acac330c6d9f6e1baf400232b69",
+        "groups": [
+          [
+            2,
+            0,
+            102400,
+            42086
+          ],
+          [
+            0,
+            17,
+            513864,
+            19511
+          ],
+          [
+            0,
+            17,
+            2525358,
+            560520
+          ]
+        ],
+        "jx_framing": 83,
+        "added_cpu": 58.268569,
+        "added_wall": 112.487924,
+        "added_peak_kib": 29216,
+        "staged_cpu": 1099.012171,
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 622288,
+          "output_bytes": 3141622,
+          "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "wall_s": 187.0497,
+          "cpu_s": 101.7507,
+          "peak_process_KiB": 168976
+        },
+        "compare_cpu": 0.012373,
+        "exact": true,
+        "separate_native_check_cpu": 60.3014
+      },
+      "patched": {
+        "archive_bytes": 622288,
+        "archive_sha256": "b2bf9a9d34c5c18eb08fbff0d75df634ecc151d8ce9f11c76947aaebb664c704",
+        "groups": [
+          [
+            2,
+            0,
+            102400,
+            42086
+          ],
+          [
+            0,
+            41,
+            513864,
+            19511
+          ],
+          [
+            0,
+            17,
+            2525358,
+            560520
+          ]
+        ],
+        "jx_framing": 83,
+        "added_cpu": 47.769675,
+        "added_wall": 85.83666,
+        "added_peak_kib": 29212,
+        "staged_cpu": 1088.513277,
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 622288,
+          "output_bytes": 3141622,
+          "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "wall_s": 563.2045,
+          "cpu_s": 287.844,
+          "peak_process_KiB": 168696
+        },
+        "compare_cpu": 0.12996,
+        "exact": true,
+        "separate_native_check_cpu": 23.9371
+      },
+      "mode_offset": 42238
+    },
+    "Canterbury": {
+      "input_bytes": 2810784,
+      "input_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "prior_sha256": "1666620732bb33577c7fb412178b278022666df664a29ccdcfe64e385875ef23",
+      "inherited_cpu": 885.3832627080001,
+      "main": {
+        "archive_bytes": 328858,
+        "archive_sha256": "60b7f2559cd56179dfe9eb1228b3cda75974ce33799403cd8ecaf1fa1ffaa80e",
+        "groups": [
+          [
+            0,
+            17,
+            514944,
+            19714
+          ],
+          [
+            0,
+            17,
+            2295840,
+            308999
+          ]
+        ],
+        "jx_framing": 57,
+        "added_cpu": 68.739997,
+        "added_wall": 95.228179,
+        "added_peak_kib": 27948,
+        "staged_cpu": 954.12326,
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 328858,
+          "output_bytes": 2810784,
+          "output_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+          "wall_s": 294.0826,
+          "cpu_s": 141.7544,
+          "peak_process_KiB": 168048
+        },
+        "compare_cpu": 0.032771,
+        "exact": true,
+        "separate_native_check_cpu": 11.8484
+      },
+      "patched": {
+        "archive_bytes": 328858,
+        "archive_sha256": "315e2d75078a524fcbc06aed1f73fd1980e0f2f400e46859ae52ba19f08adeb2",
+        "groups": [
+          [
+            0,
+            41,
+            514944,
+            19714
+          ],
+          [
+            0,
+            17,
+            2295840,
+            308999
+          ]
+        ],
+        "jx_framing": 57,
+        "added_cpu": 33.861131,
+        "added_wall": 44.414796,
+        "added_peak_kib": 27944,
+        "staged_cpu": 919.244394,
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 328858,
+          "output_bytes": 2810784,
+          "output_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+          "wall_s": 605.3158,
+          "cpu_s": 305.7419,
+          "peak_process_KiB": 168200
+        },
+        "compare_cpu": 0.021542,
+        "exact": true,
+        "separate_native_check_cpu": 40.9033
+      },
+      "mode_offset": 126
+    }
+  }
+}
