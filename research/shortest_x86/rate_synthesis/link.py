@@ -56,6 +56,18 @@ def filter_bytes(data, undo=False):
         i += 1
     return bytes(a)
 
+PREFIX_BYTES = 42581
+
+
+def for_stream(source, main_bytes):
+    """Relocate the one side-stream pointer after the arithmetic stream."""
+    pointer = f"bbStart=packet+{PREFIX_BYTES + main_bytes};"
+    result, count = re.subn(r"bbStart=packet[+][0-9]+;", pointer, source)
+    if count != 1:
+        raise ValueError("expected one side-stream pointer")
+    return result
+
+
 def build(folder, expert_text, decoder_text, trial_bytes, newer=False):
     """Use the 572820 loader parameters, or 572771 with newer=True.
 
@@ -63,9 +75,7 @@ def build(folder, expert_text, decoder_text, trial_bytes, newer=False):
     side-stream pointer in the template if the main stream has changed.
     """
     alpha, rate = ('0.05', '9e-11') if newer else ('0.1', '1e-10')
-    decoder_text, n = re.subn(r'bbStart=packet[+][0-9]+;',f'bbStart=packet+{42581+len(trial_bytes)};',decoder_text)
-    if n!=1:
-        raise ValueError('expected one side-stream pointer')
+    decoder_text = for_stream(decoder_text, len(trial_bytes))
 
     d = Path(folder).resolve()
     if d in (ROOT, SRC, REF, ROOT/'newer'):
@@ -76,7 +86,7 @@ def build(folder, expert_text, decoder_text, trial_bytes, newer=False):
     base = (SRC/'inner').read_bytes()
     if sha(base) != '320c7b9315e8db240eeab689df8a9eb35afae6c41c530c65caf5a8f5484449f7':
         raise ValueError('Calgary source image mismatch')
-    packet = base[24744:24744+42581] + trial_bytes + base[-23977:]
+    packet = base[24744:24744+PREFIX_BYTES] + trial_bytes + base[-23977:]
     (d/'expert.h').write_text(expert_text)
     (d/'decoder.cpp').write_text(decoder_text)
     (d/'payload').write_bytes(packet)

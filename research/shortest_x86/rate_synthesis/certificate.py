@@ -1,18 +1,16 @@
 """Cross-check the evidence and emit the Lean 4.19 certificate."""
 from synth import *
-from fit import generate
-from palette import candidates
+from experiment import records
+from link import for_stream
 
 def load(file):
     return json.loads(P(file).read_text())
 
 def assemble():
-    rows=sum((load(D/(k+'.json'))['rows'] for k in ('control','learned','shared')),[])
-    plans=[dict(name='base')]+generate()+list(candidates())
-    require(len(rows)==len(plans)==11)
+    rows = records(load, D)
     require(load('check_gradient.json')['difference']<1e-6)
-    for r,p in zip(rows,plans,strict=True):
-        require(r['plan']==p)
+    for r in rows:
+        p = r["plan"]
         d=D/p['name']
         require(load(d/'row.json')==r)
         w=(d/'winner.run').read_bytes()
@@ -22,7 +20,7 @@ def assemble():
         require(sha(x[r['front']+42581:-23977])==r['stream'] and w.endswith(x[r['front']+4800:]))
         require(r['other']==61758 and r['loader']==1086 and r['handoff']['cpu_s']>0)
         s,b=model(p)
-        require(s==(d/'expert.h').read_text() and b.replace('packet+539607;',f"packet+{42581+r['main']};")==(d/'decoder.cpp').read_text())
+        require(s==(d/'expert.h').read_text() and for_stream(b, r['main'])==(d/'decoder.cpp').read_text())
     require(rows[0]['sha']==load(A/'verified.json')['winner'])
     return rows
 

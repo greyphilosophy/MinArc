@@ -11,9 +11,7 @@ python3 capture.py "$1"
 python3 reverse.py "$1"
 python3 check_gradient.py "$1"
 python3 -m unittest -v test_synthesis
-python3 control.py "$1" "$2"
-python3 fit.py "$1" "$2"
-python3 palette.py "$1" "$2"
+python3 experiment.py "$1" "$2"
 python3 certificate.py
 winner=$(python3 -c "from certificate import *; print(min(assemble(),key=lambda r:r['total'])['plan']['name'])")
 python3 tracecheck.py "out/$winner" "$1" "$2" --out rerun-trace.json
