@@ -116,6 +116,10 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    layout=subs.add_parser('row-layout',help='minimize the packed seven-bank decoder')
+    layout.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        layout.add_argument(arg,type=Path,nargs='?')
     rowbank=subs.add_parser('rowbank',help='search seven shared rows on projected inputs')
     rowbank.add_argument('mode',choices=['audit','bench','cached','native'])
     for arg in ('directory','corpus','control','cache'):
@@ -171,6 +175,11 @@ def main():
         else:
             tempering.error('audit takes no paths, build/native need NEW_DIRECTORY SEED CALGARY, bench also needs CACHE')
         return
+    if args.command=='row-layout':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.rowbank.compact import main as layout_main
+        return layout_main(args)
     if args.command == 'causal-experts':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
