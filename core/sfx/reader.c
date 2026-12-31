@@ -4,7 +4,15 @@
 #include "guild.h"
 #endif
 extern const byte packet[];
-static byte output[LENGTH];
+#ifdef NUM_WIDTH
+#define BODY (LENGTH+8*NUM_WIDTH)
+#else
+#define BODY LENGTH
+#endif
+static byte output[BODY];
+#ifdef NUM_WIDTH
+#include "numerical.h"
+#endif
 
 __attribute__((noreturn)) void start(void) {
     const byte *data=output;
@@ -14,7 +22,7 @@ __attribute__((noreturn)) void start(void) {
     for (word i=0;i<LENGTH;i++) output[i]=packet[i%PERIOD];
 #elif defined(LZ)
     const byte *p=packet;
-    for (word i=0;i<LENGTH;) {
+    for (word i=0;i<BODY;) {
         word tag=*p++;
         if (tag<128) {
             for (word j=0;j<=tag;j++,i++) output[i]=*p++;
@@ -25,12 +33,16 @@ __attribute__((noreturn)) void start(void) {
         }
     }
 #else
-    model(output,LENGTH,packet,MASK,DELTA);
+    model(output,BODY,packet,MASK,DELTA);
 #endif
 #ifdef GUILD
     for (word pos=0;pos+8192<=LENGTH;pos+=8192) {
         GUILD
     }
+#endif
+#ifdef NUM_WIDTH
+    numerical(output+8*NUM_WIDTH);
+    data=restored;
 #endif
     emit_bytes(data);
 }

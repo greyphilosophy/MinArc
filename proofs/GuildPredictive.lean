@@ -60,3 +60,34 @@ theorem refit (value : BitVec w → Int) (word : Int → BitVec w)
   equivalent_recovery _ _ _ _
 
 end MinArc.Guild.Predictive
+
+namespace MinArc.Guild.Predictive
+
+-- Zigzag is applied to the full modular error, before separating bytes.
+-- Inverting it restores the exact error used in the recovery theorem above.
+theorem fold8 (e : UInt8) :
+    let z := (e <<< 1) ^^^ ((0 : UInt8) - (e >>> 7))
+    (z >>> 1) ^^^ ((0 : UInt8) - (z &&& 1)) = e := by bv_decide
+
+theorem fold16 (e : UInt16) :
+    let z := (e <<< 1) ^^^ ((0 : UInt16) - (e >>> 15))
+    (z >>> 1) ^^^ ((0 : UInt16) - (z &&& 1)) = e := by bv_decide
+
+theorem fold32 (e : UInt32) :
+    let z := (e <<< 1) ^^^ ((0 : UInt32) - (e >>> 31))
+    (z >>> 1) ^^^ ((0 : UInt32) - (z &&& 1)) = e := by bv_decide
+
+-- The smaller implementation need only agree on visited histories.
+def agreesOn (p q : Predictor w) (h : Words w) : Words w → Prop
+  | [] => True
+  | x :: xs => p h = q h ∧ agreesOn p q (x :: h) xs
+
+theorem specialized (p q : Predictor w) (h xs : Words w)
+    (same : agreesOn p q h xs) : decode q h (encode p h xs) = xs := by
+  induction xs generalizing h with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [agreesOn] at same
+    simp only [encode, decode, same.1, BitVec.sub_add_cancel, ih _ same.2]
+
+end MinArc.Guild.Predictive

@@ -180,11 +180,29 @@ def guild_candidates(data, work):
         yield name, payload, flags, dict(program=program, sample_payload=sample_bytes)
 
 
+def numerical_candidates(data, work):
+    from . import numerical as num
+
+    layout, weights, refined = num.nominate(data)
+    side = b''.join(struct.pack('<ii', *pair) for pair in weights)
+    for fold in (False, True):
+        errors, compact = num.residual(data, layout, weights, check_compact=True, fold=fold)
+        stream = side + errors
+        prefix = 'numericalFold' if fold else 'numerical'
+        for suffix, mode, flag in [('Lz', 'lz', '-DLZ'), ('Order0', '0', '-DMASK=0u'),
+                                   ('Order1', '255', '-DMASK=255u')]:
+            coded = tool(work, './encode', str(len(stream)), mode, '0', data=stream)
+            flags = [flag, '-DDELTA=0', *num.flags(layout, compact, fold)]
+            audit = dict(layout=vars(layout), refined=refined, coefficient_bytes_raw=len(side),
+                         compact=compact, folded=fold)
+            yield prefix + suffix, coded, flags, audit
+
+
 def statement(n, rows, index, structured=False, causal=False, guild=False):
     check = 'checkCausal' if causal else 'checkStructured' if structured else 'check'
     if guild:
         base = 'causalRoutes' if causal else 'structuredRoutes' if structured else 'routes'
-        check = 'checkGuild MinArc.SFX.' + base
+        check = 'checkNumerical MinArc.SFX.' + base
     entries = ', '.join(f'⟨.{r["name"]}, {r["reader"]}, {r["payload"]}⟩' for r in rows)
     return (f'example : MinArc.SFX.{check} {n} [{entries}] {index} '
             f'{rows[index]["bytes"]} = true := by decide')
@@ -244,11 +262,12 @@ def build(src, target, work, outcomes, verify=False, lean=False, regions=None, c
             trial(name, costs)
     guild = 8192 <= len(data) <= 1 << 26
     if guild:
-        profile += '-guild'
-        for name, payload, flags, audit in guild_candidates(data, work):
-            (work/'payload').write_bytes(payload)
-            tiny(work, len(data), flags)
-            trial(name, dict(payload=len(payload), **audit))
+        profile += '-guild-numerical'
+        for search in (guild_candidates, numerical_candidates):
+            for name, payload, flags, audit in search(data, work):
+                (work/'payload').write_bytes(payload)
+                tiny(work, len(data), flags)
+                trial(name, dict(payload=len(payload), **audit))
     i = choose([r['bytes'] for r in rows])
     winner = rows[i]
     claim = statement(len(data), rows, i, regions is not None, causal, guild)

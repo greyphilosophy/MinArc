@@ -49,9 +49,9 @@ upgrade for MNAB. Existing V programs retain their 4096-byte page format.
 `GuildOptimization.lean` proves the packet and archive cost inequalities
 for a retained incumbent with equal framing. The Python optimizer is tested
 against the specified operations. It is not extracted from Lean.
-The experimental codec does not include numerical fitting, Astrolabe table
-generation, Zstandard or DCP. The terminal and prediction theorems below
-state the obligations for those future ports.
+The archive codec excludes numerical fitting, Astrolabe table generation,
+Zstandard and DCP. [Standalone executables](SFX.md#numerical-inference)
+also compete with a fitted two-tap numerical reader.
 
 ## Which results transfer
 

@@ -9,6 +9,8 @@ inductive Kind where
   | sharedOrder | adaptiveNumbers | records | spatial | recursive
   | failureHistory | hierarchical | markov | implicitRecords | formatStream
   | guildLz | guildOrder0 | guildOrder1
+  | numericalLz | numericalOrder0 | numericalOrder1
+  | numericalFoldLz | numericalFoldOrder0 | numericalFoldOrder1
   deriving DecidableEq
 
 def priorRoutes (n : Nat) : List Kind :=
@@ -82,6 +84,21 @@ theorem guildNoRegression {base : Nat → List Kind} {n i bytes : Nat} {rows : L
     (ok : checkGuild base n rows i bytes = true)
     (size : Kind → Nat) (measured : ∀ r ∈ rows, size r.kind = price r)
     {k : Kind} (old : k ∈ base n) : bytes ≤ size k := by
+  have h := optimalTable ok size (fun _ => True) measured (by simp)
+  exact h.2 k (List.mem_append.mpr (.inl old))
+
+def numericalRoutes (n : Nat) : List Kind :=
+  if 8192 ≤ n ∧ n ≤ 67108864 then
+    [.numericalLz, .numericalOrder0, .numericalOrder1,
+     .numericalFoldLz, .numericalFoldOrder0, .numericalFoldOrder1] else []
+
+def checkNumerical (base : Nat → List Kind) (n : Nat) :=
+  checkTable ((base n ++ guildRoutes n) ++ numericalRoutes n)
+
+theorem numericalNoRegression {base : Nat → List Kind} {n i bytes : Nat} {rows : List Row}
+    (ok : checkNumerical base n rows i bytes = true)
+    (size : Kind → Nat) (measured : ∀ r ∈ rows, size r.kind = price r)
+    {k : Kind} (old : k ∈ base n ++ guildRoutes n) : bytes ≤ size k := by
   have h := optimalTable ok size (fun _ => True) measured (by simp)
   exact h.2 k (List.mem_append.mpr (.inl old))
 

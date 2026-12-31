@@ -25,7 +25,7 @@ when dependencies are missing. Output is always Linux x86-64.
 ## Automatic Guild search
 
 For 8,192 through 67,108,864 bytes, standard, structured and causal searches
-append three builds after their existing candidates. Smaller and larger
+append three transform builds and then six numerical builds. Smaller and larger
 inputs retain the previous profile. The separate fixed `--portfolio` contest
 is unchanged. The archive command's `--guild` switch does not apply to SFX.
 
@@ -41,14 +41,14 @@ one inverse index calculation per byte. `MinArc.Guild.Planes.inverseIndex` in
 [GuildPlanes.lean](GuildPlanes.lean) establishes the rotation formula for
 all 13 residues. There is no transform interpreter or external dictionary
 in the image. The measured reader includes any code for this particular
-inverse. A prior winner on a tie incurs no added bytes. The `-guild`
+inverse. A prior winner on a tie incurs no added bytes. The `-guild-numerical`
 profile suffix identifies the expanded search. `--verify` compares against
 the current minimum, which may have changed since a previous release.
 
 Run `python3 -m research.bench_guild_sfx` after the core build. It uses the
 same inputs as the archive comparison, checks Lean, deletes the input and
 runs the chosen image from an unrelated directory with an empty environment.
-The [recorded run](../evidence/guild-sfx.jsonl) used ARM64 Ubuntu, GCC
+The [initial transform-only run](../evidence/guild-sfx.jsonl) used ARM64 Ubuntu, GCC
 13.3.0 targeting x86-64, QEMU 8.2.2 and Lean 4.19.0. Timings include
 emulation. Each row contains the tested image prices, input and output
 hashes, encoder search times, replay times, peak process KiB and claim.
@@ -66,6 +66,66 @@ hashes, encoder search times, replay times, peak process KiB and claim.
 The two structured diagnostics account for all 10,719 bytes saved. The
 mixed case illustrates the effect of charging the reader. Its 18,424-byte
 payload looked competitive, but its 18,891-byte image lost by 48 bytes.
+
+## Numerical inference
+
+This is a standalone implementation of the Guild two-tap predictor.
+The encoder searches on the first 8192 bytes, then uses one fitted model
+continuously over the full input. It tests signed 8-, 16- and 32-bit words
+and binary32 with both byte orders where applicable. For each alignment,
+a correlation screen nominates three row widths up to 128. Each column is
+predicted from its previous value and either the same column two rows back
+or an adjacent column in the preceding row. Least squares fits two signed
+Q28 coefficients per column. The encoder also tests the Blacksmith
+refinement that clears twelve low bits of each coefficient. A zlib estimate
+on the sample ranks layouts. This is a heuristic for selecting a single
+model, and zlib is not needed to run the resulting executable.
+
+The first two rows use prediction zero. Errors are differences between
+word bit patterns modulo the word width. Compare ordinary errors with a
+zigzag representation of signed errors. Each variant transposes errors
+into byte planes while preserving unaligned prefix and tail bytes. Prepend
+the coefficient pairs as little-endian int32 values, then compress this
+entire stream with each of LZ, order zero and order one. The layout and
+inverse are compiled into the reader. The reported coefficient count is
+the size before coding and is already included in the measured payload.
+
+The binary32 reference uses exact integer units of 2^-149. A five-limb
+accumulator covers the full finite range, with exceptional words valued
+at zero for future predictions. The original words survive in the errors.
+The smaller floating-point reader is eligible only if binary64 evaluation
+followed by binary32 rounding agrees bit for bit with every reference
+prediction in the file, without negative zero or exceptional inputs.
+Contraction is disabled. The ordinary SFX build executes each candidate
+and compares its entire output with the source.
+
+[GuildPredictive.lean](GuildPredictive.lean) establishes modular recovery,
+zigzag inversion and the sufficiency of agreement on the encountered
+histories. [SFX.lean](SFX.lean) checks the expanded price table against the
+previous menu. These proofs do not certify fitting, the C implementation,
+floating-point hardware or the compiler.
+
+### Measured numerical results
+
+Run `python3 -m research.bench_guild_sfx` after the core build. The
+[recorded comparison](../evidence/numerical-sfx.jsonl) uses the previous
+transform-inclusive SFX minimum as its baseline. The same ARM64 and QEMU
+setup described above was used, with no external reader or data files.
+
+| Input | Prior ELF | Best numerical ELF | Selected ELF |
+|---|---:|---:|---:|
+| Text | 6,841 | 20,508 | 6,841 |
+| Binary | 6,607 | 7,637 | 6,607 |
+| Mixed | 18,843 | 23,237 | 18,843 |
+| Repetition | 338 | 844 | 338 |
+| Noise | 16,619 | 17,240 | 16,619 |
+| Interleaved columns | 1,203 | 9,128 | 1,203 |
+| Float32 waves | 10,124 | 2,224 | 2,224 |
+
+Only the sine-wave diagnostic improved. Its winner used 784 reader bytes
+and 1,440 payload bytes including the coefficients. The aggregate reduction
+from 60,575 to 52,675 bytes reflects this particular input mix. The search
+costs extra time even when the original winner is retained.
 
 ## Claim and trust boundary
 
