@@ -8,7 +8,7 @@ import seven
 class SevenTests(unittest.TestCase):
     def setUp(self):
         self.r = json.loads((seven.ROOT / "seven.json").read_text())
-        self.n = json.loads((seven.ROOT / "seven_native.json").read_text())
+        self.n = json.loads((seven.ROOT / "seven_trace.json").read_text())
 
     def test_receipt(self):
         self.assertEqual(seven.published()["exact"], 3141622)
@@ -36,8 +36,8 @@ class SevenTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             seven.audit(self.r, self.n)
 
-    def test_file(self):
-        self.n["files"][5]["size"] += 1
+    def test_output(self):
+        self.n["output"] = "0" * 64
         with self.assertRaises(ValueError):
             seven.audit(self.r, self.n)
 

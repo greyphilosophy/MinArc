@@ -119,3 +119,11 @@ against the trace. It also checked side-stream consumption and the
 complete output. It took 111.031 CPU s, 112.581 wall. Reproduce with
 `python3 architecture/seven_trace.py NEW_DIRECTORY CACHE CALGARY` after
 the benchmark. This extra check is independent of the standalone replay.
+
+**Verification status.** The published audit uses the trace receipt.
+The unmodified standalone reader remains unverified. Three attempts
+ended in SIGKILL during memory pressure. The first used approximately
+129.824 CPU s after subtracting the completed build stages from the
+combined process clock. The others used 110.279 and 670.885 CPU s.
+The rebuild command still requires a successful native replay to return
+a native result. The 571,239-byte design in PR #99 is outside this grid.

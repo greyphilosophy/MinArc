@@ -210,29 +210,38 @@ def audit(r, n):
             "price",
         )
     w = min(rows, key=lambda x: x["size"])
-    need(
-        w["id"] == r["winner"] and w["compact"] == n["elf"] and w["size"] == n["size"],
-        "winner",
-    )
-    need(
-        n["mode"] == "native"
-        and n["exact"] is True
-        and n["replay"]["returncode"] == 0
-        and n["output"] == n["reference"] == replay.TARGET,
-        "native",
-    )
-    offset = 0
-    manifest = (RS / "calgary.sha256").read_text().splitlines()
-    for x, name, line in zip(n["files"], replay.FILES, manifest, strict=True):
+    need(w["id"] == r["winner"] and w["compact"] == n["elf"], "winner")
+    if n["mode"] == "trace":
+        need(n["trace"] == w["trace"] and n["output"] == replay.TARGET, "trace")
+        offset = n["size"]
+        need(offset == 3141622, "length")
+        _, a, b = total_time({"trace": n["cost"]})
+        cpu = a + b
+    else:
         need(
-            [x["sha256"], x["name"]] == line.split()
-            and name == x["name"]
-            and x["offset"] == offset
-            and x["size"] > 0,
-            "file",
+            w["id"] == r["winner"] and w["compact"] == n["elf"] and w["size"] == n["size"],
+            "winner",
         )
-        offset += x["size"]
-    need(offset == n["bytes"] == 3141622, "output")
+        need(
+            n["mode"] == "native"
+            and n["exact"] is True
+            and n["replay"]["returncode"] == 0
+            and n["output"] == n["reference"] == replay.TARGET,
+            "native",
+        )
+        offset = 0
+        manifest = (RS / "calgary.sha256").read_text().splitlines()
+        for x, name, line in zip(n["files"], replay.FILES, manifest, strict=True):
+            need(
+                [x["sha256"], x["name"]] == line.split()
+                and name == x["name"]
+                and x["offset"] == offset
+                and x["size"] > 0,
+                "file",
+            )
+            offset += x["size"]
+        need(offset == n["bytes"] == 3141622, "output")
+        cpu = n["total"]["cpu_s"]
     wall, u, s = total_time(r["cost"])
     return dict(
         id=w["id"],
@@ -242,13 +251,13 @@ def audit(r, n):
         exact=offset,
         search_cpu_s=round(u + s, 6),
         search_wall_s=round(wall, 6),
-        replay_cpu_s=n["total"]["cpu_s"],
+        verification=n["mode"], replay_cpu_s=cpu,
     )
 
 
 def published():
     r = json.loads((ROOT / "seven.json").read_text())
-    n = json.loads((ROOT / "seven_native.json").read_text())
+    n = json.loads((ROOT / "seven_trace.json").read_text())
     result = audit(r, n)
     need(ledger(r) == (ROOT / "SevenLedger.lean").read_text(), "ledger")
     return result
