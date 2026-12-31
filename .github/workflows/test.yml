@@ -60,3 +60,6 @@ jobs:
           lean -DwarningAsError=true Learned.lean
           lean -DwarningAsError=true LearnedPrice.lean
           python3 -m unittest test_overlap test_learned
+          lean -DwarningAsError=true Levin.lean
+          lean -DwarningAsError=true LevinPrice.lean
+          python3 -m unittest test_levin

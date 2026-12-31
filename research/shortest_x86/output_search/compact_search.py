@@ -38,7 +38,9 @@ def run_case(data, out, augment, compact, *, overlap=None):
     rows = []
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         w = Path(tmp)
-        if overlap:
+        if overlap in (8,9,10):
+            flags.append(f"-DDEPTH={overlap-7}")
+        elif overlap:
             flags.append(f'-DOVERLAP={overlap}')
         objects = []
         if compact:
