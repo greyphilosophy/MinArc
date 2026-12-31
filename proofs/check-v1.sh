@@ -2,6 +2,8 @@
 set -eu
 cd -- "$(dirname -- "$0")/.."
 bash optimization/check_guild.sh
+lean -DwarningAsError=true research/shortest_x86/association/Association.lean
+python3 -m unittest research.shortest_x86.association.test_association
 python3 research/shortest_x86/double_audit.py
 lean -DwarningAsError=true research/shortest_x86/DoubleBase.lean
 lean -DwarningAsError=true research/shortest_x86/DoublePrices.lean
