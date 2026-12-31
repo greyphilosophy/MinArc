@@ -67,7 +67,11 @@ theorem minimum : measured.length = {len(pairs)} ∧
 """
 
 
-def verify(w, corpus, native=False):
+def selected_model(report, case):
+    return generate(*report["rows"][case["index"]]["plan"][1:])
+
+
+def verify(w, corpus, native=False, *, audit=audit, here=HERE, model_for=selected_model):
     started = clock()
     sys.path.insert(0, str(X / "classes"))
     from verify_native import corpus as reference
@@ -79,7 +83,7 @@ def verify(w, corpus, native=False):
     blob = path.read_bytes()
     check(sha256(blob).hexdigest() == best["sha"] and len(blob) == best["total"])
     # Pin replay to the reviewed checkpoint when using saved outputs.
-    trusted = json.loads((HERE / "report.json").read_text())
+    trusted = json.loads((here / "report.json").read_text())
     check(best["sha"] == audit(trusted)[0]["sha"])
     if native:
         before = resource.getrusage(-1)
@@ -106,7 +110,7 @@ def verify(w, corpus, native=False):
             reader_inputs(root)
             shutil.copy(w / "best-forecast", root / "forecast")
             check(sha256((root / "forecast").read_bytes()).hexdigest() == case["trace"])
-            model = generate(*report["rows"][case["index"]]["plan"][1:])
+            model = model_for(report, case)
             (root / "adaptive_expert.h").write_text(model)
             src = decoder(root, best["main"], best["transpose"])
             packet = inner[-(42581 + best["main"] + 4573 + 18253) :]

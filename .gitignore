@@ -20,3 +20,4 @@ __pycache__/
 /core/feedback/select
 /core/joint
 /core/joint_read
+/core/spatial

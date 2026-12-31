@@ -12,13 +12,13 @@ struct CloneGraph {
         auto &n=nodes[state];
         return logs[min(255u,n.count[1])]-logs[min(255u,n.count[0])];
     }
-    void observe(int bit){
+    void observe(int bit,U threshold=8,U decay=256){
         auto &from=nodes[state];
         U dest=from.next[bit], visits=from.count[bit];
         auto &to=nodes[dest];
         U total=to.count[0]+to.count[1];
         // Split a well-supported inbound edge off a shared successor.
-        if(state!=dest && visits>=8 && total>=visits+16
+        if(state!=dest && visits>=threshold && total>=visits+2*threshold
            && nodes.size()<(1u<<18)){
             Node copy=to;
             for(int k=0;k<2;k++){
@@ -29,7 +29,7 @@ struct CloneGraph {
             dest=from.next[bit]=nodes.size();
             nodes.push_back(copy);
         }
-        if(++from.count[bit]>=256)
+        if(++from.count[bit]>=decay)
             for(auto &n:from.count)n=(n+1)/2;
         state=dest;
     }

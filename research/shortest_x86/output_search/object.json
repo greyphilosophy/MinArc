@@ -1,0 +1,118 @@
+{
+  "start": 1991901,
+  "size": 246814,
+  "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "sample": "d690c18cb7a42ebca2a61edee3d50515e7eaf9501d127cd346408b7cfcef02c5",
+  "prices": [
+    11902,
+    11987,
+    11919,
+    12001,
+    11867,
+    11868,
+    11879,
+    11882
+  ],
+  "screen": {
+    "wall": 39.40938333799568,
+    "user": 30.958871,
+    "system": 6.657756
+  },
+  "rows": [
+    {
+      "index": 9,
+      "tokens": false,
+      "source": 3141622,
+      "packet": 699292,
+      "overhead": 2212,
+      "bytes": 701504,
+      "sha": "35e35daed6e2bffe671e9b31003ca98348ac8a9b0f73e097e575268fd2bf34f3",
+      "encode_with_compile": {
+        "wall": 70.28383388499788,
+        "user": 57.82082700000001,
+        "system": 1.8134100000000002
+      },
+      "native": {
+        "wall": 232.40725306199602,
+        "user": 173.423611,
+        "system": 3.9635360000000013
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 306.8405824099973,
+        "user": 232.76671100000002,
+        "system": 6.095557
+      },
+      "plan": null
+    },
+    {
+      "index": 9,
+      "tokens": false,
+      "source": 3141622,
+      "packet": 696940,
+      "overhead": 2548,
+      "bytes": 699488,
+      "sha": "5fddfedccc5d76e527ea2544e0550c87da970fd5d0eea253960f4c5256973620",
+      "encode_with_compile": {
+        "wall": 22.73325389099773,
+        "user": 21.074821000000043,
+        "system": 0.7972970000000004
+      },
+      "native": {
+        "wall": 23.1633580120033,
+        "user": 22.11743800000005,
+        "system": 0.15603300000000075
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 46.10124271499808,
+        "user": 43.33758000000006,
+        "system": 0.9825590000000002
+      },
+      "plan": [
+        2,
+        0
+      ]
+    },
+    {
+      "index": 9,
+      "tokens": false,
+      "source": 3141622,
+      "packet": 697357,
+      "overhead": 2555,
+      "bytes": 699912,
+      "sha": "4438560205c9b8179022ae95aafb6cc2db13bca76ce1e306cf7e2612ec40d827",
+      "encode_with_compile": {
+        "wall": 17.82601015099499,
+        "user": 17.027399999999943,
+        "system": 0.26611399999999996
+      },
+      "native": {
+        "wall": 107.42976561500109,
+        "user": 99.99953500000004,
+        "system": 1.3871559999999992
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 125.49661466999532,
+        "user": 117.16826499999996,
+        "system": 1.7311689999999995
+      },
+      "plan": [
+        4,
+        0
+      ]
+    }
+  ],
+  "bytes": 699488,
+  "winner": "5fddfedccc5d76e527ea2544e0550c87da970fd5d0eea253960f4c5256973620",
+  "total": {
+    "wall": 517.8629709889938,
+    "user": 424.238018,
+    "system": 15.473991999999999
+  },
+  "peak": [
+    24364,
+    73344
+  ]
+}

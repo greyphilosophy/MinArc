@@ -40,6 +40,12 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    experts = subs.add_parser('causal-experts', help='price online Calgary expert graphs and layouts')
+    experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
+    for arg in ('directory', 'corpus', 'control', 'cache'):
+        experts.add_argument(arg, type=Path, nargs='?')
+    factor=subs.add_parser('factor99',help='price shared calculations on the PR 99 reader')
+    factor.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     plan_share=subs.add_parser('sharing',help='saturate Plan 26 sharing rewrites')
     plan_share.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     architecture=subs.add_parser('architecture',help='synthesize and price Calgary predictive graphs')
@@ -104,6 +110,17 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    rowbank=subs.add_parser('rowbank',help='search seven shared rows on projected inputs')
+    rowbank.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        rowbank.add_argument(arg,type=Path,nargs='?')
+    derivative=subs.add_parser('derivative-mixer', help='price causal two-layer mixer designs')
+    derivative.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        derivative.add_argument(arg,type=Path,nargs='?')
+    joint=subs.add_parser('joint-hidden',help='cross shared projections and positional bases')
+    for arg in ('directory','seed','cache','calgary'):
+        joint.add_argument(arg,type=Path)
     sharing=subs.add_parser('shared-corrections', help='discover grouped second-stage updates')
     sharing.add_argument('mode',choices=['joint','joint-audit','audit','bench','cached','native'])
     for arg in ('directory','corpus','control','cache'):
@@ -123,6 +140,24 @@ def main():
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
+    if args.command == 'causal-experts':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.sharing import experts as ex
+        if args.mode == 'bench':
+            inputs = (args.directory, args.corpus, args.control, args.cache)
+            if not all(inputs):
+                experts.error('provide NEW_DIRECTORY CALGARY CONTROL CACHE')
+            ex.bench(*(p.resolve() for p in inputs))
+        elif args.mode in ('native', 'cached'):
+            if not args.directory or not args.corpus:
+                experts.error('provide DIRECTORY CALGARY')
+            ex.replay(args.directory, args.corpus, args.mode == 'native')
+        else:
+            report = json.loads((ex.HERE / 'experts.json').read_text())
+            ex.check(ex.certificate(report) == (ex.HERE / 'ExpertLedger.lean').read_text())
+            print(ex.audit(report))
+        return
     if args.command=='weighted-masks':
         from synth.search import benchmark
         benchmark(args.control,args.output,args.replay)
@@ -134,10 +169,22 @@ def main():
         print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
                          else optimizer.check(),indent=2))
         return
-    if args.command=='shared-corrections':
+    if args.command=='joint-hidden':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from shortest_x86.positional.joint import bench as joint_search
+        return joint_search(*(getattr(args,k).resolve() for k in ('directory','seed','cache','calgary')))
+    if args.command in ('shared-corrections','derivative-mixer','rowbank'):
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-        from research.shortest_x86.sharing import run, verify
+        if args.command=='rowbank':
+            from research.shortest_x86.rowbank import search as run, verify
+            sharing=rowbank
+        elif args.command=='derivative-mixer':
+            from research.shortest_x86.derivative import search as run, verify
+            sharing=derivative
+        else:
+            from research.shortest_x86.sharing import run, verify
         if args.mode in ('joint','joint-audit'):
             from research.shortest_x86.sharing import joint
             if args.mode=='joint-audit':
@@ -236,6 +283,14 @@ def main():
         replay(args.directory,args.calgary)
         from dequant.summary import summarize
         print(json.dumps(summarize(args.directory),indent=2))
+        return
+    if args.command=='factor99':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.sharing import factor as engine
+        if len(args.paths) not in (0,3):
+            factor.error('supply CONTROL CALGARY NEW_DIRECTORY or no arguments')
+        print(json.dumps(engine.benchmark(*args.paths) if args.paths else engine.published()))
         return
     if args.command=='sharing':
         import sys
