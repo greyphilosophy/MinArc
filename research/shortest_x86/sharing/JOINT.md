@@ -53,3 +53,20 @@ python3 research/shortest_x86/frontier_cli.py shared-corrections joint NEW_DIREC
 Use trusted inputs. The last command executes generated code and expects
 the 571259-byte control and the signals and levels cache. It writes
 winner.run and joint.json before the independent native replay.
+
+## Standalone verification
+
+The rebuilt winning ELF matched the measured SHA-256. The unmodified
+executable ran in a fresh directory with empty environment and stdin
+from /dev/null, without a trace. It exited zero with empty stderr.
+All 3,141,622 bytes matched the pinned concatenation SHA-256 and each
+of 14 slices matched its file digest using the offsets and lengths in
+rate_synthesis/native.json. See joint_native.json for the receipt.
+
+The successful child used 994.178 CPU s, 999.522 wall s and 758,552 KiB
+peak RSS. Including the verifier and process startup, the run used
+994.781 CPU s and 1000.154 wall s. Extracting the saved cache and rebuilding
+only the winner used 40.391 CPU s. The CLI audit and 15 regression tests
+used 1.964 CPU s. Seven earlier SIGKILL attempts plus initial orchestration
+used approximately 1675.854 CPU s outside the successful benchmark.
+The executable remains local.
