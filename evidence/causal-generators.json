@@ -1,0 +1,1039 @@
+{
+  "components": {
+    "core/joint_read": 88712,
+    "core/restore": 76512,
+    "minarc.py": 38595,
+    "bank_codec.py": 1937,
+    "core/joint": 396016,
+    "core/online": 51776,
+    "core/fit": 55992,
+    "core/mix": 27312,
+    "core/payload": 64336,
+    "core/tree": 31400,
+    "core/run": 64280,
+    "core/costs": 8399,
+    "core/pack.py": 5448,
+    "optimization/__init__.py": 53,
+    "optimization/automatic.py": 3489,
+    "optimization/bitpack.py": 5893,
+    "optimization/controller.py": 4149,
+    "optimization/semantic.py": 1319,
+    "optimization/splice.py": 2639,
+    "optimization/targets.py": 13815,
+    "optimization/transforms.py": 4304,
+    "optimization/x86_general.py": 4934,
+    "optimization/graph_codec.py": 7921,
+    "optimization/segments.py": 6191,
+    "optimization/reconstruction.py": 5914,
+    "optimization/steiner.py": 5865,
+    "optimization/generators.py": 4999
+  },
+  "install": 982200,
+  "reader": 205756,
+  "reader_with_generated": 230834,
+  "replay_native": "f43cbc552840dc210f5581a8d91fc62b674878f236e925726ab56f3274022739",
+  "screen": {
+    "trace": "fd88c93a138cb610666d7cfac6a7125346145646a224f47758b369143f5751d7",
+    "events": 20202864,
+    "train": {
+      "active_bits": 6387738,
+      "slope_bytes": 7969.728217184133,
+      "gross_bytes": {
+        "0": 0.0,
+        "1": 15.155495387148417,
+        "4": 0.30166309458711804,
+        "16": -475.8220907285999,
+        "64": -6840.264875235825,
+        "128": -27368.77467392981
+      }
+    },
+    "k_over_256": 1,
+    "test": {
+      "active_bits": 6381896,
+      "slope_bytes": 10110.640877377858,
+      "gross_bytes": {
+        "0": 0.0,
+        "1": 27.263241631851177,
+        "4": 51.737982937376046,
+        "16": -203.53335783750035,
+        "64": -4382.385392007738,
+        "128": -17974.804861456894
+      }
+    },
+    "held_out_after_selector": 26.263241631851177,
+    "cpu": 30.902946967,
+    "wall": 69.68847332400037,
+    "peak_kib": 121824
+  },
+  "corpora": {
+    "Calgary": {
+      "source": "Calgary",
+      "n": 3141622,
+      "raw": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "archive": "2e90abcc2654d13fd22cd18b281fedf47c6604706870fe227269cc322583b870",
+      "selected": 622250,
+      "stats": {
+        "generators": {
+          "prior_bytes": 622250,
+          "selected_bytes": 622250,
+          "candidate_bytes": 1022574,
+          "uses": {
+            "deflate": 3,
+            "dictionary": 70,
+            "period8": 2
+          },
+          "pages": 48,
+          "edges": 8031,
+          "wins": 0,
+          "cpu_ns": 77405726893,
+          "promoted": 46,
+          "legacy_bytes": 1065552
+        },
+        "auto": {
+          "prior_bytes": 622250,
+          "selected_bytes": 622250,
+          "cpu_ns": 1485351609,
+          "attempts": {
+            "splice": 1,
+            "transform": 1,
+            "controller": 1
+          },
+          "winners": {
+            "prior": 1
+          },
+          "skips": {
+            "weak_sample": 1
+          },
+          "evaluated": 198,
+          "controller": [
+            {
+              "estimate": 2498112,
+              "predicted_gain": -1875950,
+              "signatures": [
+                [
+                  656,
+                  912,
+                  ""
+                ],
+                [
+                  0,
+                  3592,
+                  ""
+                ],
+                [
+                  109,
+                  3592,
+                  ""
+                ],
+                [
+                  218,
+                  3592,
+                  ""
+                ],
+                [
+                  328,
+                  3592,
+                  ""
+                ],
+                [
+                  437,
+                  3592,
+                  ""
+                ],
+                [
+                  547,
+                  3592,
+                  ""
+                ],
+                [
+                  766,
+                  3592,
+                  ""
+                ]
+              ],
+              "heavy_pages": 0,
+              "reused": 0,
+              "aliases": 0,
+              "page_aliases": 0,
+              "evaluated": 0,
+              "deeper_skipped": true,
+              "lower": 623481,
+              "priced_pages": 0,
+              "cut": "shallow_floor"
+            }
+          ]
+        }
+      },
+      "page_prices": [
+        [
+          21317,
+          21232,
+          21232
+        ],
+        [
+          24773,
+          22887,
+          22887
+        ],
+        [
+          27966,
+          26742,
+          26742
+        ],
+        [
+          27796,
+          26499,
+          26499
+        ],
+        [
+          28389,
+          27038,
+          27038
+        ],
+        [
+          28162,
+          26950,
+          26950
+        ],
+        [
+          28332,
+          26955,
+          26955
+        ],
+        [
+          28052,
+          26689,
+          26689
+        ],
+        [
+          27777,
+          26509,
+          26509
+        ],
+        [
+          27985,
+          26674,
+          26674
+        ],
+        [
+          27640,
+          26280,
+          26280
+        ],
+        [
+          27840,
+          26486,
+          26486
+        ],
+        [
+          27505,
+          26164,
+          26164
+        ],
+        [
+          26038,
+          24794,
+          24794
+        ],
+        [
+          24029,
+          22891,
+          22891
+        ],
+        [
+          22466,
+          21357,
+          21357
+        ],
+        [
+          22727,
+          21415,
+          21415
+        ],
+        [
+          21066,
+          19744,
+          19744
+        ],
+        [
+          23246,
+          22066,
+          22066
+        ],
+        [
+          23200,
+          21684,
+          21684
+        ],
+        [
+          23787,
+          22436,
+          22436
+        ],
+        [
+          25188,
+          24111,
+          24111
+        ],
+        [
+          29323,
+          28188,
+          28188
+        ],
+        [
+          43132,
+          43728,
+          43132
+        ],
+        [
+          32948,
+          32211,
+          32211
+        ],
+        [
+          27046,
+          25982,
+          25982
+        ],
+        [
+          25214,
+          24166,
+          24166
+        ],
+        [
+          26616,
+          25605,
+          25605
+        ],
+        [
+          26815,
+          25534,
+          25534
+        ],
+        [
+          24443,
+          23724,
+          23724
+        ],
+        [
+          29246,
+          28757,
+          28757
+        ],
+        [
+          23267,
+          23098,
+          23098
+        ],
+        [
+          17124,
+          16453,
+          16453
+        ],
+        [
+          20324,
+          19790,
+          19790
+        ],
+        [
+          25158,
+          24374,
+          24374
+        ],
+        [
+          24228,
+          23288,
+          23288
+        ],
+        [
+          5685,
+          4833,
+          4833
+        ],
+        [
+          8002,
+          8000,
+          8000
+        ],
+        [
+          12162,
+          12149,
+          12149
+        ],
+        [
+          13529,
+          13492,
+          13492
+        ],
+        [
+          6212,
+          6138,
+          6138
+        ],
+        [
+          4172,
+          4156,
+          4156
+        ],
+        [
+          8281,
+          8277,
+          8277
+        ],
+        [
+          3848,
+          3855,
+          3848
+        ],
+        [
+          18086,
+          18063,
+          18063
+        ],
+        [
+          16474,
+          15918,
+          15918
+        ],
+        [
+          15777,
+          15297,
+          15297
+        ],
+        [
+          12926,
+          10265,
+          10265
+        ]
+      ],
+      "without": {
+        "deflate": 1022668,
+        "repeat": 1022574,
+        "xor": 1022574,
+        "majority": 1022574,
+        "linear": 1022574,
+        "dictionary": 1065441,
+        "affine": 1022574,
+        "period8": 1022623
+      },
+      "prior_encode": 1236.898964982,
+      "replaced_frame": {
+        "cpu": 1.6853729819999996,
+        "wall": 5.27361615299742,
+        "peak_kib": 118728
+      },
+      "encode": {
+        "cpu": 79.038636045,
+        "wall": 117.24593283500144
+      },
+      "charged_encode": 1314.252228045,
+      "cached_decode": {
+        "cpu": 480.739371877,
+        "wall": 1310.7119324910018,
+        "peak_kib": 169348
+      },
+      "replay": {
+        "cpu": 0.04880650100000139,
+        "wall": 0.05083901200123364
+      },
+      "price_audit": {
+        "cpu": 0.019033532999998215,
+        "wall": 0.02140160400449531
+      },
+      "charged_total": 1795.059439956,
+      "peak_replay_kib": 43780,
+      "exact": true,
+      "pilot": {
+        "encode": {
+          "cpu": 11.082437786,
+          "wall": 25.08029057800013
+        },
+        "replay": {
+          "cpu": 0.028464030999998613,
+          "wall": 0.07047583800158463
+        },
+        "price_audit": {
+          "cpu": 0.01565813700000085,
+          "wall": 0.030671854998217896
+        },
+        "peak_replay_kib": 43636,
+        "bytes": 1023177
+      },
+      "objective": {
+        "local_saved": 42978,
+        "archive_saved": 0,
+        "further_bytes_to_win": 400325,
+        "minimum_pages_to_change": 15,
+        "floor_if_promoted_bodies_free": 47213,
+        "family_removal": {
+          "deflate": {
+            "graph": 94,
+            "archive": 0
+          },
+          "repeat": {
+            "graph": 0,
+            "archive": 0
+          },
+          "xor": {
+            "graph": 0,
+            "archive": 0
+          },
+          "majority": {
+            "graph": 0,
+            "archive": 0
+          },
+          "linear": {
+            "graph": 0,
+            "archive": 0
+          },
+          "dictionary": {
+            "graph": 42867,
+            "archive": 0
+          },
+          "affine": {
+            "graph": 0,
+            "archive": 0
+          },
+          "period8": {
+            "graph": 49,
+            "archive": 0
+          }
+        }
+      },
+      "updated": {
+        "archive": "98c237ea118712d11cbb8a24dc16b5cb15eefb5e1e4df30f5db59839979e60a4",
+        "exact": true,
+        "minimum": 621806,
+        "objective": {
+          "local_saved": 42978,
+          "archive_saved": 0,
+          "further_bytes_to_win": 400769,
+          "minimum_pages_to_change": 15,
+          "floor_if_promoted_bodies_free": 47213,
+          "family_removal": {
+            "deflate": {
+              "graph": 94,
+              "archive": 0
+            },
+            "repeat": {
+              "graph": 0,
+              "archive": 0
+            },
+            "xor": {
+              "graph": 0,
+              "archive": 0
+            },
+            "majority": {
+              "graph": 0,
+              "archive": 0
+            },
+            "linear": {
+              "graph": 0,
+              "archive": 0
+            },
+            "dictionary": {
+              "graph": 42867,
+              "archive": 0
+            },
+            "affine": {
+              "graph": 0,
+              "archive": 0
+            },
+            "period8": {
+              "graph": 49,
+              "archive": 0
+            }
+          }
+        },
+        "encode_cpu": 1366.808636485,
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 621806,
+          "output_bytes": 3141622,
+          "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "wall_s": 305.2628,
+          "cpu_s": 285.9548,
+          "peak_process_KiB": 169196
+        },
+        "graph_audit_cpu": 0.019033532999998215,
+        "compare_cpu": 0.021698016,
+        "native_audit_cpu": 32.7909,
+        "total_cpu": 1685.5950680340002
+      }
+    },
+    "Canterbury": {
+      "source": "Canterbury",
+      "n": 2810784,
+      "raw": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+      "archive": "8688530899f9646268a5deed736d572ca0094a41d4aab6da2529ccdd2185440a",
+      "selected": 328784,
+      "stats": {
+        "generators": {
+          "prior_bytes": 328784,
+          "selected_bytes": 328784,
+          "candidate_bytes": 576684,
+          "uses": {
+            "deflate": 8,
+            "dictionary": 39,
+            "period8": 1
+          },
+          "pages": 43,
+          "edges": 7192,
+          "wins": 0,
+          "cpu_ns": 61374735661,
+          "promoted": 25,
+          "legacy_bytes": 600087
+        },
+        "auto": {
+          "prior_bytes": 328784,
+          "selected_bytes": 328784,
+          "cpu_ns": 120810360,
+          "attempts": {
+            "splice": 1,
+            "transform": 1,
+            "controller": 1
+          },
+          "winners": {
+            "prior": 1
+          },
+          "skips": {
+            "weak_sample": 1
+          },
+          "evaluated": 198,
+          "controller": [
+            {
+              "estimate": 2062798,
+              "predicted_gain": -1734102,
+              "signatures": [
+                [
+                  588,
+                  1432,
+                  "00"
+                ],
+                [
+                  98,
+                  2712,
+                  ""
+                ],
+                [
+                  196,
+                  2728,
+                  ""
+                ],
+                [
+                  294,
+                  2808,
+                  ""
+                ],
+                [
+                  0,
+                  3592,
+                  ""
+                ],
+                [
+                  392,
+                  3592,
+                  ""
+                ],
+                [
+                  490,
+                  3592,
+                  ""
+                ],
+                [
+                  686,
+                  3592,
+                  ""
+                ]
+              ],
+              "heavy_pages": 0,
+              "reused": 0,
+              "aliases": 0,
+              "page_aliases": 0,
+              "evaluated": 0,
+              "deeper_skipped": true,
+              "lower": 329576,
+              "priced_pages": 0,
+              "cut": "shallow_floor"
+            }
+          ]
+        }
+      },
+      "page_prices": [
+        [
+          24616,
+          24452,
+          24452
+        ],
+        [
+          23700,
+          22432,
+          22432
+        ],
+        [
+          26076,
+          24944,
+          24944
+        ],
+        [
+          26577,
+          25262,
+          25262
+        ],
+        [
+          22081,
+          20901,
+          20901
+        ],
+        [
+          3159,
+          12425,
+          3159
+        ],
+        [
+          3027,
+          12339,
+          3027
+        ],
+        [
+          3133,
+          12441,
+          3133
+        ],
+        [
+          3010,
+          12284,
+          3010
+        ],
+        [
+          3123,
+          12368,
+          3123
+        ],
+        [
+          3156,
+          12476,
+          3156
+        ],
+        [
+          3179,
+          12378,
+          3179
+        ],
+        [
+          3015,
+          12334,
+          3015
+        ],
+        [
+          2979,
+          12290,
+          2979
+        ],
+        [
+          2941,
+          12389,
+          2941
+        ],
+        [
+          3056,
+          12255,
+          3056
+        ],
+        [
+          2914,
+          12359,
+          2914
+        ],
+        [
+          3017,
+          12332,
+          3017
+        ],
+        [
+          3056,
+          12337,
+          3056
+        ],
+        [
+          2719,
+          12220,
+          2719
+        ],
+        [
+          14014,
+          18359,
+          14014
+        ],
+        [
+          23064,
+          21556,
+          21556
+        ],
+        [
+          23395,
+          22055,
+          22055
+        ],
+        [
+          23449,
+          22003,
+          22003
+        ],
+        [
+          23074,
+          21860,
+          21860
+        ],
+        [
+          23696,
+          22360,
+          22360
+        ],
+        [
+          23721,
+          22316,
+          22316
+        ],
+        [
+          28182,
+          27325,
+          27325
+        ],
+        [
+          27939,
+          26602,
+          26602
+        ],
+        [
+          27853,
+          26598,
+          26598
+        ],
+        [
+          27277,
+          25996,
+          25996
+        ],
+        [
+          27314,
+          26030,
+          26030
+        ],
+        [
+          27696,
+          26393,
+          26393
+        ],
+        [
+          27826,
+          26553,
+          26553
+        ],
+        [
+          11785,
+          10579,
+          10579
+        ],
+        [
+          7009,
+          7043,
+          7009
+        ],
+        [
+          10813,
+          10780,
+          10780
+        ],
+        [
+          15375,
+          15343,
+          15343
+        ],
+        [
+          4037,
+          4028,
+          4028
+        ],
+        [
+          6406,
+          6344,
+          6344
+        ],
+        [
+          6923,
+          6906,
+          6906
+        ],
+        [
+          5691,
+          5695,
+          5691
+        ],
+        [
+          14796,
+          14650,
+          14650
+        ]
+      ],
+      "without": {
+        "deflate": 576858,
+        "repeat": 576684,
+        "xor": 576684,
+        "majority": 576684,
+        "linear": 576684,
+        "dictionary": 599999,
+        "affine": 576684,
+        "period8": 576732
+      },
+      "prior_encode": 1015.597458451,
+      "replaced_frame": {
+        "cpu": 0.9645664509999996,
+        "wall": 5.683944880998752,
+        "peak_kib": 110532
+      },
+      "encode": {
+        "cpu": 61.52084749800001,
+        "wall": 87.65448668899626
+      },
+      "charged_encode": 1076.153739498,
+      "cached_decode": {
+        "cpu": 414.09292552299996,
+        "wall": 1228.6681756100006,
+        "peak_kib": 168912
+      },
+      "replay": {
+        "cpu": 0.07731053199998428,
+        "wall": 0.09134799599996768
+      },
+      "price_audit": {
+        "cpu": 0.07320537399999694,
+        "wall": 0.09071654499712167
+      },
+      "charged_total": 1490.397180927,
+      "peak_replay_kib": 52236,
+      "exact": true,
+      "pilot": {
+        "encode": {
+          "cpu": 10.84990606,
+          "wall": 20.829121355003736
+        },
+        "replay": {
+          "cpu": 0.02436931100000095,
+          "wall": 0.026769349999085534
+        },
+        "price_audit": {
+          "cpu": 0.013503461999999189,
+          "wall": 0.025596554005460348
+        },
+        "peak_replay_kib": 52768,
+        "bytes": 720810
+      },
+      "objective": {
+        "local_saved": 23403,
+        "archive_saved": 0,
+        "further_bytes_to_win": 247901,
+        "minimum_pages_to_change": 10,
+        "floor_if_promoted_bodies_free": 72416,
+        "family_removal": {
+          "deflate": {
+            "graph": 174,
+            "archive": 0
+          },
+          "repeat": {
+            "graph": 0,
+            "archive": 0
+          },
+          "xor": {
+            "graph": 0,
+            "archive": 0
+          },
+          "majority": {
+            "graph": 0,
+            "archive": 0
+          },
+          "linear": {
+            "graph": 0,
+            "archive": 0
+          },
+          "dictionary": {
+            "graph": 23315,
+            "archive": 0
+          },
+          "affine": {
+            "graph": 0,
+            "archive": 0
+          },
+          "period8": {
+            "graph": 48,
+            "archive": 0
+          }
+        }
+      },
+      "updated": {
+        "archive": "00ca5533dc735bbad23c822c8ab47155d2abf1013c06548dbc50f655fadda875",
+        "exact": true,
+        "minimum": 328243,
+        "objective": {
+          "local_saved": 23403,
+          "archive_saved": 0,
+          "further_bytes_to_win": 248442,
+          "minimum_pages_to_change": 10,
+          "floor_if_promoted_bodies_free": 72416,
+          "family_removal": {
+            "deflate": {
+              "graph": 174,
+              "archive": 0
+            },
+            "repeat": {
+              "graph": 0,
+              "archive": 0
+            },
+            "xor": {
+              "graph": 0,
+              "archive": 0
+            },
+            "majority": {
+              "graph": 0,
+              "archive": 0
+            },
+            "linear": {
+              "graph": 0,
+              "archive": 0
+            },
+            "dictionary": {
+              "graph": 23315,
+              "archive": 0
+            },
+            "affine": {
+              "graph": 0,
+              "archive": 0
+            },
+            "period8": {
+              "graph": 48,
+              "archive": 0
+            }
+          }
+        },
+        "encode_cpu": 1115.280476945,
+        "decode": {
+          "edition": "General",
+          "operation": "decompress",
+          "format": "MNA1",
+          "input_bytes": 328243,
+          "output_bytes": 2810784,
+          "output_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+          "wall_s": 103.4632,
+          "cpu_s": 90.4342,
+          "peak_process_KiB": 168560
+        },
+        "graph_audit_cpu": 0.07320537399999694,
+        "compare_cpu": 0.016896291000000008,
+        "native_audit_cpu": 3.87854,
+        "total_cpu": 1209.6833186099998
+      }
+    }
+  }
+}

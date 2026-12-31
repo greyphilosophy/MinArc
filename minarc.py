@@ -176,7 +176,14 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False):
+    if causal:
+        from collections import Counter
+        from optimization import generators, graph_codec
+        gen=dict(prior_bytes=HEADER.size,selected_bytes=HEADER.size,candidate_bytes=HEADER.size,
+                 uses=Counter(),pages=0,edges=0,wins=0,cpu_ns=0,promoted=0,legacy_bytes=HEADER.size)
+        if stats is not None:
+            stats['generators']=gen
     if automatic:
         from optimization import automatic as router
         audit=router.ledger(HEADER.size)
@@ -316,6 +323,21 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     metrics['wins']+=1
                     buf=graph
                 metrics['cpu_ns']+=time.process_time_ns()-started
+            if causal:
+                started=time.process_time_ns()
+                candidate=generators.encode(data,gen)
+                gen['legacy_bytes']+=FRAME.size+1
+                gen['prior_bytes']+=FRAME.size+len(buf)
+                gen['candidate_bytes']+=FRAME.size+len(candidate)
+                check(graph_codec.decode(candidate,len(data))==data,"generator replay failed")
+                if len(candidate)<len(buf):
+                    required.add(MEMBER_REVISION[b"G"])
+                    gen['wins']+=1
+                    buf=candidate
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1]['generators']=len(buf)
+                gen['selected_bytes']+=FRAME.size+len(buf)
+                gen['cpu_ns']+=time.process_time_ns()-started
             if sets and buf[:1]==b'S':
                 required.add(MEMBER_REVISION[b"S"])
             if targets and buf[:1]==b'Y':
@@ -517,6 +539,8 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--generators",action="store_true",
+                               help="compare causal shared predictors (G page mode 4)")
                 p.add_argument("--paq",action="store_true",
                                help="offer structural models and filters (requires OCP1/OCF1 reader)")
                 p.add_argument("--steiner",action="store_true",
@@ -649,14 +673,15 @@ def main():
             flex=not SLIM and (args.global_tree or args.feedback)
             automatic=not SLIM and not (
                 args.no_auto or args.general_only or args.no_experts or args.no_joint or flex
-                or args.residual or args.bank or args.reconstruct or args.frontier is not None
+                or args.residual or args.bank or args.generators or args.reconstruct or args.frontier is not None
                 or args.splice or args.targets or args.sets or args.x86_search or args.expand
                 or args.abstract or args.discover or args.functions)
             fmt=pack(src,out,temp,args.chunk_mib*MIB,cache,args.residual,args.bank,stats,args.reconstruct,
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
-                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,paq=not SLIM and args.paq)
+                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,
+                     paq=not SLIM and args.paq,causal=not SLIM and args.generators)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -716,6 +741,10 @@ def main():
         if "paq_saved" in stats:
             report["paq_saved"] = stats.pop("paq_saved")
             incumbent += report["paq_saved"]
+        if 'generators' in stats:
+            report['generators']=stats.pop('generators')
+            check(report['generators']['selected_bytes']==incumbent,"generator price mismatch")
+            incumbent=report['generators']['prior_bytes']
         if 'reconstruction' in stats and 'plans' in stats['reconstruction']:
             stats['reconstruction']['selected_bytes']=incumbent
             incumbent=stats['reconstruction']['prior_bytes']

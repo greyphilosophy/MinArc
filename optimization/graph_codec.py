@@ -13,7 +13,7 @@ from .reconstruction import Action, arborescence, bounded
 
 PAGE = struct.Struct("<BH")  # page mode, stored bytes minus one
 RECORD = struct.Struct("<BBBH")  # target index, parent mask, mode, stored bytes
-RAW, SEGMENTS, GRAPH, STEINER = range(4)
+RAW, SEGMENTS, GRAPH, STEINER, GENERATED = range(5)
 LITERAL, DEFLATE, LOCAL, COPY, REVERSE, PATCH, BACKPATCH = range(7)
 
 
@@ -190,6 +190,9 @@ def decode(packet, expected):
             out.extend(body)
         elif mode == SEGMENTS:
             out.extend(segments.decode(body, n))
+        elif mode == GENERATED:
+            from .generators import decode_page
+            out.extend(decode_page(bytes(out[-32768:]),body,n))
         elif mode == STEINER:
             from .steiner import read
             out.extend(read(body,n))
