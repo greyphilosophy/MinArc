@@ -26,7 +26,9 @@ def minima(entries):
 def safe(start,end):
     return 0<=start<=end<2**32 and start>>16==end>>16
 
-def rewrite(blob,mask,trim):
+def rewrite(blob,mask,trim,bias=0):
+    # The compact mask loop from context_rank inserts ten bytes after 0xf6.
+    require(bias in (0,10))
     require(0<=mask<8 and trim in (0,4))
     d=bytearray(blob)
     def u(i):
@@ -37,21 +39,21 @@ def rewrite(blob,mask,trim):
         return unpack_from('<Q',blob,i)[0]
     require(q(96)==len(blob) and q(104)-len(blob) in (0,4))
     require(not trim or (q(104)==len(blob) and blob.endswith(bytes(trim))))
-    sites=(0x143,0x31a,0x355)
+    sites=tuple(i+bias for i in (0x143,0x31a,0x355))
     boundary,end,limit=[u(i+2) for i in sites]
-    start=boundary- (u(0x36c if blob[0x36b]==0xba else 0x36d)-4800)
-    require(start==u(0x349)+5 and limit==boundary-4 and end==boundary+4800)
+    start=boundary- (u(bias+(0x36c if blob[bias+0x36b]==0xba else 0x36d))-4800)
+    require(start==u(bias+0x349)+5 and limit==boundary-4 and end==boundary+4800)
     require(safe(start,end))
     # All three comparisons are consumed by unsigned JB. The filter
     # advances at most 5 from limit-1, so even its overshoot is covered.
     a,b,c=(mask>>i&1 for i in range(3))
     shift=a+b+c
     change(0xea,-shift)                 # masks
-    change(0x322,a+b)                   # byte loop back edge
-    change(0x329,-shift)                # packet end
-    d[0x32e]-=c                         # .fail
-    d[0x35c]+=c                         # filter back edge
-    name=0x388 if blob[0x388]==0x68 else 0x389
+    change(bias+0x322,a+b)                   # byte loop back edge
+    change(bias+0x329,-shift)                # packet end
+    d[bias+0x32e]-=c                         # .fail
+    d[bias+0x35c]+=c                         # filter back edge
+    name=bias+(0x388 if blob[bias+0x388]==0x68 else 0x389)
     require(blob[name]==0x68)
     change(name+1,-shift)
     for i,pos in reversed(list(enumerate(sites))):

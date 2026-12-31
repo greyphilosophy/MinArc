@@ -78,6 +78,10 @@ def main():
     modes=structures.add_mutually_exclusive_group()
     modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
     modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
+    ir=subs.add_parser('intermediate',help='compare complete Calgary paths through decoded events')
+    ir.add_argument('--audit',action='store_true')
+    for arg in ['inputs','calgary','directory']:
+        ir.add_argument(arg,type=Path,nargs='?')
     rank=subs.add_parser('context-rank',help='optimize 32 Calgary masks and replay the ELF')
     rank.add_argument('calgary',type=Path)
     rank.add_argument('control',type=Path)
@@ -86,6 +90,20 @@ def main():
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)
+    if args.command=='intermediate':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import intermediate
+        if args.audit:
+            if args.inputs:ir.error('--audit takes no positional arguments')
+            report=json.loads((intermediate.HERE/'intermediate_results.json').read_text())
+        else:
+            if not args.directory:ir.error('expected INPUTS CALGARY NEW_DIRECTORY')
+            args.directory.mkdir()
+            report=intermediate.benchmark(args.inputs,args.calgary,args.directory/'winner.run')
+            (args.directory/'ledger.json').write_text(json.dumps(report,indent=2))
+        print(json.dumps(intermediate.audit(report)))
+        return
     if args.command=='structures':
         from dequant.structures.runner import run as structures_search
         if not args.audit and not all((args.calgary,args.control,args.directory,args.cache,args.checkpoint,args.line_control)):

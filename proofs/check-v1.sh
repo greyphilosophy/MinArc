@@ -109,8 +109,10 @@ lean -DwarningAsError=true proofs/SFXTests.lean
 lean -DwarningAsError=true proofs/Structured.lean
 (
   cd research/shortest_x86/classes
-  lean -DwarningAsError=true TransformClasses.lean
-  python3 -m unittest test_classes
+  lean -DwarningAsError=true -o "$build/TransformClasses.olean" TransformClasses.lean
+  lean -DwarningAsError=true Intermediate.lean
+  python3 -m unittest test_classes test_intermediate
+  python3 ../frontier_cli.py intermediate --audit
 )
 lean -DwarningAsError=true proofs/Causal.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean

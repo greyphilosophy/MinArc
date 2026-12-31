@@ -17,7 +17,11 @@ if __name__=='__main__':
     image,cal,out=map(Path,sys.argv[1:])
     target=corpus(cal)
     sha=digest(image.read_bytes())
-    require(sha=='b06d03dbc1fabfc8c3477220b129314d9d7ed7587daf9e2dda94345f23dc8316')
+    require(sha in {
+        'b06d03dbc1fabfc8c3477220b129314d9d7ed7587daf9e2dda94345f23dc8316',
+        'f23aad02ef4ae1211453a3f315be8a83f05a48ab4a0c5393fc95eb77a6583e32',
+        'f779da06709b976cfaa068b9f84e912fc7c622319e11b6ac6f212c3ce68ead03',
+    })
     start=time.monotonic()
     run=subprocess.run([image.resolve()],stdout=subprocess.PIPE)
     u=resource.getrusage(-1)
