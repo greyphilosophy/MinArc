@@ -52,7 +52,11 @@ class Spatial(unittest.TestCase):
 
     def test_prices(self):
         import json
-        receipt = json.loads((minarc.ROOT/'evidence/spatial.json').read_text())
+        prior = json.loads((minarc.ROOT/'evidence/spatial.json').read_text())
+        receipt = json.loads((minarc.ROOT/'evidence/pixel.json').read_text())
+        self.assertEqual(prior['sha'],receipt['sha'])
+        self.assertEqual([r['sha'] for r in prior['rows']],
+                         [r['sha'] for r in receipt['rows'] if r['mode']<32])
         rows = receipt['rows']
         self.assertEqual(tuple(r['mode'] for r in rows), minarc.SPATIAL_MODES)
         overhead = minarc.HEADER.size + minarc.FRAME.size
@@ -60,3 +64,21 @@ class Spatial(unittest.TestCase):
             self.assertEqual(r['total'], overhead + 17 + r['payload'])
         self.assertEqual(receipt['minimum'], min([receipt['raw']+overhead+1] +
                                                   [r['total'] for r in rows]))
+
+    def test_pixel_edges(self):
+        import random
+        rng = random.Random(271)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src, packet = root/'src',root/'packet'
+            exe = minarc.CORE/'spatial'
+            # Two-byte rows exercise the smallest possible causal stride.
+            for raw in [bytes(4096), b'\xff'*4096, rng.randbytes(2*2053)]:
+                src.write_bytes(raw)
+                for mode in (33,37):
+                    wire = subprocess.check_output([exe,'c',src,str(mode)])
+                    self.assertEqual(wire[16],mode)
+                    packet.write_bytes(wire)
+                    self.assertEqual(subprocess.check_output([exe,'d',packet]),raw)
+                    packet.write_bytes(wire[:16]+bytes([40])+wire[17:])
+                    self.assertNotEqual(subprocess.run([exe,'d',packet],capture_output=True).returncode,0)

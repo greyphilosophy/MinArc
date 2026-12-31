@@ -65,3 +65,64 @@ theorem measured :
   decide
 
 end Spatial
+
+namespace Pixel
+
+-- Centred offsets for the seven paths through eight completed rows.
+theorem path_causal (stride r : Int) (h : 16 ≤ stride) (hr : 1 ≤ r)
+    (shift : Int) (hs : -12 ≤ shift) :
+    0 < stride*r + shift := by
+  have := Int.mul_le_mul_of_nonneg_left hr (by omega : 0 ≤ stride)
+  omega
+
+-- Local / wide patch signatures fit one machine word apiece.
+theorem patchBits : 4 + 6*9 ≤ 64 ∧ 8 + 4*13 ≤ 64 := by decide
+
+def bounded (limit value : Int) := max (-limit) (min limit value)
+theorem saturated (limit v : Int) (h : 0 ≤ limit) :
+    -limit ≤ bounded limit v ∧ bounded limit v ≤ limit := by
+  unfold bounded
+  omega
+
+def unit (s : Int) := max 0 (min 8192 s)
+theorem gate (s : Int) (h : 0 < s) (u : s < 8192) : unit s = s := by
+  unfold unit
+  omega
+
+def adjust (old delta : Int) := bounded 4096 (old + delta)
+theorem update (old delta : Int) (h : -4096 ≤ old) (u : old ≤ 4096)
+    (p : 0 ≤ delta) : old ≤ adjust old delta ∧ adjust old delta ≤ 4096 := by
+  unfold adjust bounded
+  omega
+
+-- Prediction precedes observation. Equal decoded prefixes determine the
+-- same next probability and identical state after learning that symbol.
+def replay {S : Type} (learn : S → Bool → S) (start : S) (xs : List Bool) :=
+  xs.foldl learn start
+
+theorem sync {S : Type} (learn : S → Bool → S) (predict : S → Nat)
+    (s : S) (xs ys : List Bool) (h : xs = ys) (b : Bool) :
+    predict (replay learn s xs) = predict (replay learn s ys) ∧
+    replay learn s (xs ++ [b]) = learn (replay learn s ys) b := by
+  subst ys
+  simp [replay, List.foldl_append]
+
+-- The scalar product uses 167 features. Even the distance difference
+-- (32 * 128) multiplied by a bounded expert weight fits the wide sum.
+theorem dotRange :
+    (167 : Nat)*4096*4096 < 2^63 ∧ 12*8192*2304 < 2^63 ∧
+    65536*4096 < 2^31 := by decide
+
+def offers : List Nat :=
+  [19634,19363,19597,19579,19513,19363,18461,18671].map Spatial.price
+
+theorem measured :
+    offers.foldl Spatial.keep (88+1+513216) = 18566 := by decide
+
+theorem certificate :
+    18566 ∈ offers ∧ 18566 ≤ 513305 ∧ ∀ x ∈ offers, 18566 ≤ x := by
+  have h := Spatial.minimum (88+1+513216) offers
+  rw [measured] at h
+  exact ⟨h.1.resolve_left (by decide), h.2⟩
+
+end Pixel

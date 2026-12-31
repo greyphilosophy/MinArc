@@ -181,7 +181,7 @@ def read_outcome(data,temp):
         run("outcomes",["decode",packet],root,raw)
         return raw.read_bytes()
 
-SPATIAL_MODES = (4, 5, 6, 7, 9, 21)
+SPATIAL_MODES = (4, 5, 6, 7, 9, 21, 33, 37)
 
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
