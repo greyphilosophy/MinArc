@@ -50,6 +50,15 @@ theorem bounded (n : Nat) (h : n < 256) (a b c d : Bool) :
     context n a b c d < 4096 := by
   cases a <;> cases b <;> cases c <;> cases d <;> simp [context] <;> omega
 
+-- Scaled correction, with the learning-rate denominator absorbed into the state.
+def update (old : Int) (target forecast : Nat) : Int :=
+  old + (target : Int) - (forecast : Int)
+
+theorem error_direction (old : Int) (t p : Nat) :
+    (old < update old t p ↔ p < t) ∧ (update old t p < old ↔ t < p) := by
+  unfold update
+  omega
+
 def cost (row : Nat × Nat) := 61369 + row.1 + row.2
 
 theorem minimum (rows : List (Nat × Nat)) (winner : Nat × Nat)
