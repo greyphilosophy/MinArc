@@ -17,7 +17,7 @@ class Wire(unittest.TestCase):
             def run(*args):
                 return subprocess.check_output(args, cwd=work, text=True)
 
-            for name in ("discover", "wire", "compare"):
+            for name in ("discover", "wire", "compare", "overlap"):
                 run(
                     "g++",
                     "-std=c++17",
@@ -27,6 +27,7 @@ class Wire(unittest.TestCase):
                     "-o",
                     name,
                 )
+            run("./overlap", "--test")
             trials = run("./discover", raw).splitlines()
             chosen = (work / "policy").read_text().split()
             self.assertEqual(
