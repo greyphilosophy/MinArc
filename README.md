@@ -257,3 +257,10 @@ cmp README.md research.md
 Use new destinations. This experiment writes MNP1 and a separate proof file. Ordinary `minarc.py compress` uses fixed chunk boundaries. The proof concerns the recorded candidate sizes. It establishes neither the correctness of the native codec nor a minimum across all possible compressors.
 
 General also supports [named computations and bounded iteration](proofs/ABSTRACTION.md) in the optional MAB1 format.
+
+### Adaptive memory search
+
+General also tests [confidence-dependent learning and retention](proofs/LEARNING_DYNAMICS.md)
+on the same ordinary groups as the joint rate search. Rebuild the native
+reader with `bash core/build.sh` before decoding JX01 mode 65. The
+new reader continues to decode previous modes. Slim is unchanged.
