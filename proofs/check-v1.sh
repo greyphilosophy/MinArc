@@ -309,7 +309,7 @@ python3 -m optimization.x86 admission audit
   LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
 )
 python3 -m unittest research.shortest_x86.word_retention.test_word_retention
-python3 research/shortest_x86/frontier_cli.py word_retention audit
+python3 research/shortest_x86/frontier_cli.py word-retention audit
 (
   cd research/shortest_x86/vocabulary
   lean -DwarningAsError=true -o "$build/Vocabulary.olean" Vocabulary.lean
