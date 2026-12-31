@@ -16,10 +16,16 @@ class RateTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for key, name in enumerate(POLICIES):
                 with self.subTest(name=name):
-                    image, row = build(Path(tmp), target, target, 9, False, policy=key)
+                    image, row = build(Path(tmp), target, target, 9, False, policy=key,
+                                       gains=[9,6,3] if key==9 else None)
                     self.assertEqual(len(image), row['packet']+row['overhead'])
                     seen.add(row['sha'])
         self.assertEqual(len(seen),len(POLICIES))
+
+    def test_prefix_search(self):
+        from specialize import screen
+        s = screen(b'abc123' * 128, [(3,6,6),(9,3,6)])
+        self.assertEqual(s['best'],min(s['rows'],key=lambda row:row['packet'])['gains'])
 
     def test_invalid_combinations(self):
         for model, tokenized, policy in [(9,True,1),(3,False,1),(9,False,9)]:

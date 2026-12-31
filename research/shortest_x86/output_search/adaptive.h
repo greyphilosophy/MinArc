@@ -7,11 +7,22 @@ typedef struct {
 } RateState;
 static RateState rates[512];
 
+#if POLICY == 9
+#ifdef SCREEN
+#include <stdlib.h>
+static int selected[3];
+#else
+static const int selected[3]={GLOBAL_GAIN,LOCAL_GAIN,CONTEXT_GAIN};
+#endif
+#endif
+
 static void adaptive_learn(U row, int *x, int n, int error) {
     RateState *r=&rates[row];
     int *w=weights[row];
     int gain=8;
-#if POLICY == 1
+#if POLICY == 9
+    gain = r->visits++ < 64 ? 16 : selected[row==0 ? 0 : row<256 ? 1 : 2];
+#elif POLICY == 1
     // A newly encountered function learns faster.
     gain = r->visits < 64 ? 16 : r->visits < 1024 ? 10 : 6;
     ++r->visits;

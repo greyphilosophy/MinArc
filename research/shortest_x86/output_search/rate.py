@@ -5,9 +5,10 @@ from pathlib import Path
 import resource
 import tempfile
 
+from specialize import screen
 from predict import build, calgary, clock, digest, elapsed
 
-POLICIES = ('fixed', 'age', 'energy', 'error', 'agreement', 'warm', 'specialize', 'competition', 'blend')
+POLICIES = ('fixed', 'age', 'energy', 'error', 'agreement', 'warm', 'specialize', 'competition', 'blend', 'screened')
 
 
 def main():
@@ -24,7 +25,11 @@ def main():
     report = dict(target=digest(target), size=len(target), rows=rows)
     with tempfile.TemporaryDirectory() as tmp:
         for policy, name in enumerate(POLICIES):
-            blob, row = build(Path(tmp), target, target, 9, False, policy=policy)
+            gains = None
+            if name == 'screened':
+                report['screen'] = screen(target)
+                gains = report['screen']['best']
+            blob, row = build(Path(tmp), target, target, 9, False, policy=policy, gains=gains)
             rows.append(dict(row, policy=policy, name=name))
             if len(blob) < report.get('bytes', 1<<40):
                 (args.out/'winner.run').write_bytes(blob)

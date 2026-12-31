@@ -106,4 +106,40 @@ theorem saturated (c d : Int) (hc : -64 ≤ c ∧ c ≤ 64) :
   unfold credit bound
   split <;> first | omega | (split <;> omega)
 
+-- After 64 observations of a row, use its compiled gain.
+def screened (visits : Nat) (selected : Nat) :=
+  if visits < 64 then 16 else selected
+
+theorem screenedBound (n s : Nat) (ok : 1 ≤ s ∧ s ≤ 16) :
+    1 ≤ screened n s ∧ screened n s ≤ 16 := by
+  unfold screened
+  split <;> omega
+
+-- The screen is allowed to use all sampled target bytes. Only the selected
+-- constants are compiled. This lemma makes no extrapolation to unseen bytes.
+theorem screenBest (cost : Nat → Nat) (first : Nat) (xs : List Nat) :
+    let w := xs.foldl (pick cost) first
+    w ∈ first::xs ∧ ∀ i ∈ first::xs, cost w ≤ cost i := by
+  induction xs generalizing first with
+  | nil => simp
+  | cons a xs ih =>
+    have h := ih (pick cost first a)
+    simp only [List.foldl_cons, List.mem_cons] at h ⊢
+    unfold pick at *
+    split at h <;> rename_i e <;> simp only [e, if_true, if_false]
+    · constructor
+      · exact Or.inr h.1
+      · intro i hi
+        rcases hi with rfl | hi
+        · exact Nat.le_trans (h.2 a (Or.inl rfl)) (Nat.le_of_lt e)
+        · exact h.2 i hi
+    · constructor
+      · exact h.1.imp_right Or.inr
+      · intro i hi
+        rcases hi with eq | eq | hi
+        · exact h.2 i (Or.inl eq)
+        · subst i
+          exact Nat.le_trans (h.2 first (Or.inl rfl)) (Nat.le_of_not_gt e)
+        · exact h.2 i (Or.inr hi)
+
 end AdaptiveRate

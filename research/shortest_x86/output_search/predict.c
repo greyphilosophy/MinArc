@@ -82,7 +82,7 @@ static int score(int *w, int *x, int n) {
     return z;
 }
 
-#if POLICY >= 7
+#if POLICY == 7 || POLICY == 8
 #include "competition.h"
 #elif defined(POLICY)
 #include "adaptive.h"
@@ -138,7 +138,7 @@ static void transform(void) {
             int m=n;
             if (EXTRA) x[m++]=match ? (((candidate>>k)&1) ? 1 : -1)*
                 (64+logit[match>255 ? 255 : match]) : 0;
-#if POLICY >= 7
+#if POLICY == 7 || POLICY == 8
             p=choose(prefix,256+a,x,m);
 #else
             int *local=weights[prefix], *context=weights[256+a];
@@ -151,7 +151,7 @@ static void transform(void) {
 #endif
             unsigned y=bit(p,(data[i]>>k)&1);
             if (MIX) {
-#if POLICY >= 7
+#if POLICY == 7 || POLICY == 8
                 compete(prefix,256+a,x,m,(int)y);
 #else
                 int err=(int)y*4096-p;
@@ -180,7 +180,16 @@ static void transform(void) {
 }
 
 #ifdef ENCODE
+#ifdef SCREEN
+int main(int argc, char **argv) {
+    if (argc!=4) return 2;
+    for (int i=0; i<3; ++i) {
+        selected[i]=atoi(argv[i+1]);
+        if (selected[i]<1 || selected[i]>16) return 2;
+    }
+#else
 int main(void) {
+#endif
     if (fread(data,1,SIZE,stdin)!=SIZE) return 1;
     transform();
     for (int k=24; k>=0; k-=8) WRITE(lo>>k);
