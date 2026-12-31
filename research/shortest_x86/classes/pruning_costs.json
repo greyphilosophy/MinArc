@@ -1,0 +1,37 @@
+{
+  "initial": {
+    "pruned": {
+      "wall": 56.90035452099983,
+      "parent_cpu": 21.295721999999998,
+      "child_user": 21.367162,
+      "child_system": 5.587168,
+      "peak_child_kib": 268844,
+      "peak_parent_kib": 268844
+    },
+    "exhaustive": {
+      "wall": 141.89494590100367,
+      "parent_cpu": 36.175086,
+      "child_user": 79.551041,
+      "child_system": 18.425335,
+      "peak_child_kib": 229376,
+      "peak_parent_kib": 229376
+    }
+  },
+  "comparison": {
+    "user": 169.319645,
+    "system": 61.304009,
+    "peak_KiB": 270052,
+    "wall": 256.508314368999
+  },
+  "interrupted": {
+    "image": "ab7d5d9c859dccf906bbea8feffc439a6ec2524353cefdabc7d8ffd41200e193",
+    "exit": -9,
+    "wall": 536.9432235109998,
+    "user": 477.062131,
+    "system": 16.244767,
+    "peak_KiB": 617040,
+    "size": 0,
+    "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exact": false
+  }
+}
