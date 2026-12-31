@@ -2,6 +2,7 @@
 import ast
 import collections
 import json
+from optimality import incumbent
 import random
 import resource
 import numpy as np
@@ -147,6 +148,7 @@ def extend(data, screen, base, previous, out, report, start, memory=None):
     report['next_bytes'] = next_path.stat().st_size
     report.update(winner=winner['sha'], bytes=winner['bytes'], total=elapsed(start),
                   peak_kib=[resource.getrusage(i).ru_maxrss for i in (0,-1)])
+    report['optimality'] = incumbent(report)
     (out/'inherit.json').write_text(json.dumps(report,indent=2)+'\n')
 
 

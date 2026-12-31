@@ -1,6 +1,7 @@
 """Synthesize byte expressions from previously discovered failed lags."""
 import argparse
 import json
+from optimality import incumbent
 import resource
 import tempfile
 from pathlib import Path
@@ -108,6 +109,7 @@ def main():
                 (args.out/'winner.run').write_bytes(image)
             report.update(total=elapsed(begin), peak_kib=[
                 resource.getrusage(i).ru_maxrss for i in (0,-1)])
+            report['optimality'] = incumbent(report)
             (args.out/'invent.json').write_text(json.dumps(report, indent=2)+'\n')
             print(name, len(image), flush=True)
 

@@ -1,6 +1,7 @@
 """Build and compare complete x86-64 predictive programs, including the reader."""
 import argparse
 import json
+from optimality import incumbent
 from pathlib import Path
 import resource
 import subprocess as sp
@@ -92,6 +93,7 @@ def main():
                     report.update(winner=row['sha'], bytes=len(image))
                 report['total'] = elapsed(start)
                 report['peak_KiB_self_child'] = [resource.getrusage(j).ru_maxrss for j in (0,-1)]
+                report['optimality'] = incumbent(report)
                 (args.out/'prediction.json').write_text(json.dumps(report,indent=2)+'\n')
                 print(tokenized, i, len(image), row['total'], flush=True)
 

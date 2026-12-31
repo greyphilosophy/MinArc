@@ -46,6 +46,6 @@ Ideal coding cost on obj2 fell from 56,544.45 bytes in object_loss.json
 to 55,502.96. Whole-corpus packet savings were 975 bytes. The decoder
 grew 391 bytes. State can affect later files. No per-file isolation is
 assumed. Lean checks abstract state bounds, arithmetic, indexed reuse,
-slot limits and the finite price minima. The C semantics, native output
+slot limits and the measured price rankings. The C semantics, native output
 and measured prices are external evidence. The six unpromoted full
-programs and other grammars are outside the minimum claim.
+programs and other grammars are outside the comparison.

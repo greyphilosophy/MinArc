@@ -49,5 +49,5 @@ theorem rescue (s p b l : Nat) (loss : s ≤ p) (gain : l < b) :
 end Residual
 
 -- Each summand is packet plus all remaining ELF bytes, in ledger order.
-theorem measuredResidualMinimum :
+theorem residualIncumbent :
     min (695965 + 2939) (min (677587 + 3125) (min (679004 + 3268) ((682003 + 3101)))) = 680712 := by decide

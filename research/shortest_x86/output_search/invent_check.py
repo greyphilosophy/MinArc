@@ -1,12 +1,14 @@
 """Regenerate programs and check the external prices. No execution of ledger data."""
 import argparse
 import json
+from optimality import check_claim
 from pathlib import Path
 
 from invent import HERE, calgary, check, digest, generate, specialize
 
 
 def audit(data, receipt):
+    check_claim(receipt)
     prior = json.loads((HERE/'residual.json').read_text())
     check(prior)
     if digest(data) != receipt['target'] or receipt['target'] != prior['target']:
@@ -28,7 +30,7 @@ def audit(data, receipt):
             raise ValueError('inconsistent program or cost')
     best = min(rows, key=lambda row: row['bytes'])
     if (receipt['winner'], receipt['bytes']) != (best['sha'], best['bytes']):
-        raise ValueError('invalid minimum')
+        raise ValueError('invalid incumbent')
     return best
 
 

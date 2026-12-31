@@ -42,7 +42,7 @@ bytes exactly. The search used 439.712 CPU seconds, including 37.617 for
 input and screening, plus compilation, encoding, linking and native checks.
 Peak child RSS was 73,344 KiB. Shared-host single-run times do not
 establish a speedup. Lean checks group bounds, modular arithmetic,
-exchange and the measured sample and full minima. Native semantics and
+exchange and the sample and full price rankings. Native semantics and
 prices are external evidence. The six other sample programs have no
 full-corpus lower bound.
 

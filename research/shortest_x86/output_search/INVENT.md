@@ -32,7 +32,7 @@ external model is needed at decode time. All ELF file bytes count.
 The reader emits the concatenation in manifest order with no names.
 
 Lean establishes that evaluation depends only on the local past and the
-exact finite minimum given measured lengths. The Python audit regenerates
+ranking of the measured lengths. The Python audit regenerates
 the ranking and headers. Compiler behavior, timings, measured lengths and
 native verification are external evidence. Only three linked programs are
 priced, with ties retained by the control. The experiment does not certify

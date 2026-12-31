@@ -35,7 +35,7 @@ theorem lagSet (w d : Nat) (hw : 2 ≤ w)
 
 def choose (a b : Nat) := if b < a then b else a
 
-theorem minimum (a b : Nat) :
+theorem bestMeasured (a b : Nat) :
     choose a b ≤ a ∧ choose a b ≤ b ∧ (choose a b = a ∨ choose a b = b) := by
   unfold choose
   split <;> omega

@@ -11,7 +11,7 @@ theorem prefixMin1 : 11444 ∈ sample1 ∧ (∀ x ∈ sample1, 11444 ≤ x) := b
   simp [sample1]
 
 def full : List Nat := [695965 + 2939, 696268 + 3148, 695682 + 3486]
-theorem minimum : 698904 ∈ full ∧ (∀ x ∈ full, 698904 ≤ x) := by
+theorem bestMeasured : 698904 ∈ full ∧ (∀ x ∈ full, 698904 ≤ x) := by
   simp [full]
 
 end GrammarPrice
