@@ -1,0 +1,30 @@
+[
+  {
+    "exit": -9,
+    "stdout": 0,
+    "stderr": 0,
+    "user": 272.865147,
+    "system": 6.789161
+  },
+  {
+    "exit": -9,
+    "stdout": 0,
+    "stderr": 0,
+    "user": 97.77208,
+    "system": 4.748469
+  },
+  {
+    "exit": -9,
+    "stdout": 0,
+    "stderr": 0,
+    "user": 82.45178,
+    "system": 3.583468
+  },
+  {
+    "exit": -9,
+    "stdout": 0,
+    "stderr": 0,
+    "user": 226.077734,
+    "system": 10.876062
+  }
+]
