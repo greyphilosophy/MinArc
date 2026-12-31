@@ -78,6 +78,9 @@ class MassTests(unittest.TestCase):
             floor = len(raw)-1
             proof,r = alternative.stateful(raw,floor)
             self.assertIn('statePrefixCut',proof)
+            import shutil
+            if shutil.which('lean'):
+                m.s.lean(m.s.proof_text()+proof)
             self.assertEqual(r['status'],'excluded')
             self.assertEqual(r['priced_members'],0)
             self.assertEqual(alternative.stateful(raw,floor+1)[1]['status'],'open')

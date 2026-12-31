@@ -114,6 +114,17 @@ theorem tableValues (p : Program) (s : Registers) (n elapsed : Nat)
         · subst x; exact loaded p s u t d limit body h
         · exact ih u v rest x tail
 
+-- Linear check for the sorted distinct-byte evidence, even for all 256 values.
+theorem distinctValues (xs : List UInt8)
+    (h : rising 0 (xs.map fun x => [x]) = true) : xs.Nodup := by
+  have nd := (unique _ _ h).1
+  clear h
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons,List.nodup_cons] at nd ⊢
+    exact ⟨fun m => nd.1 (List.mem_map.mpr ⟨x,m,rfl⟩),ih nd.2⟩
+
 theorem tableFloor (p : Program) (s : Registers) (n elapsed : Nat)
     (d : UInt8) (limit : Option UInt8) (body : p.body = lookupBody d limit)
     (ok : time p s n = some elapsed)

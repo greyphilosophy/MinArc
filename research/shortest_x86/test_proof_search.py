@@ -264,7 +264,7 @@ class StatefulTests(unittest.TestCase):
 
     @unittest.skipUnless(os.getenv("PROOF_LEAN"), "set PROOF_LEAN to Lean executable")
     def test_certificates(self):
-        examples = list(state_examples().values())
+        examples = list(state_examples().values()) + [bytes(range(256))]
         examples += [b"".join(bytes((255,i//256,i%256)) for i in range(257))]
         proofs = ""
         for i,data in enumerate(examples):

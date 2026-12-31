@@ -50,6 +50,7 @@ def stateful(inner, incumbent, *, shared=False):
     lower = n+3+tail
     facts, args = state.window_evidence(prefix, hit, 'statePrefix')
     proof = facts + f'''
+set_option maxRecDepth 8192 in
 theorem statePrefixBound (xs code : List UInt8) (fuel extra : Nat)
     (len : xs.length = {n}) {args} (run : Produces fuel code xs) :
     {lower} ≤ {tail} + code.length + extra := by

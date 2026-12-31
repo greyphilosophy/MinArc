@@ -85,6 +85,6 @@ theorem {name}Memory (p : Program) (s : Registers) (n elapsed : Nat)
     (ok : time p s n = some elapsed)
     (obs : ∀ v ∈ {name}Values, v ∈ stream p s n) :
     {row['lower']} ≤ (image p).length :=
-  tableFloor p s n elapsed d limit body ok {name}Values (by decide) (by decide) obs
+  tableFloor p s n elapsed d limit body ok {name}Values (distinctValues _ (by decide)) (by decide) obs
 """
     return proof
