@@ -14,6 +14,8 @@ jobs:
           persist-credentials: false
       - name: Verify complete Calgary manifest
         run: |
+          uname -m
+          free -m
           python3 -u - <<'PY'
           from pathlib import Path
           import resource, subprocess, tempfile, time, base64, hashlib, json
