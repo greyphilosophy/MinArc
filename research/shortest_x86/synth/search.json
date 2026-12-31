@@ -1,0 +1,23 @@
+{
+  "bytes": 571335,
+  "sha256": "7de021d8cce136ff796767e7baa7787640f54272a3c5f32601380f51c5b33ee5",
+  "mode": "unsigned",
+  "scale": 1,
+  "bias": 185,
+  "op": "8d40b9",
+  "loop": 22,
+  "digits": 85,
+  "expressions": 1049601,
+  "maps": 2304,
+  "priced": 1409,
+  "pruned": 0,
+  "defect": 12,
+  "min_misses": {
+    "19": 26,
+    "22": 9,
+    "23": 21,
+    "26": 14
+  },
+  "cpu": 1.7563543879999999,
+  "wall": 1.7624842479999643
+}

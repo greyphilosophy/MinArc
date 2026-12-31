@@ -82,7 +82,15 @@ def main():
     rank.add_argument('calgary',type=Path)
     rank.add_argument('control',type=Path)
     rank.add_argument('directory',type=Path,help='fresh result directory')
+    weighted=subs.add_parser('weighted-masks',help='synthesize Calgary mask arithmetic')
+    weighted.add_argument('control',type=Path)
+    weighted.add_argument('output',type=Path)
+    weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
+    if args.command=='weighted-masks':
+        from synth.search import benchmark
+        benchmark(args.control,args.output,args.replay)
+        return
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)
