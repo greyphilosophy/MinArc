@@ -1,0 +1,831 @@
+{
+  "profile": {
+    "resources": [
+      {
+        "kind": "CDKS",
+        "id": 0,
+        "start": 256,
+        "end": 284,
+        "cost": 19.1973
+      },
+      {
+        "kind": "BNDL",
+        "id": 1100,
+        "start": 284,
+        "end": 332,
+        "cost": 24.0815
+      },
+      {
+        "kind": "FREF",
+        "id": 1100,
+        "start": 332,
+        "end": 343,
+        "cost": 3.4695
+      },
+      {
+        "kind": "FREF",
+        "id": 1101,
+        "start": 343,
+        "end": 354,
+        "cost": 5.3512
+      },
+      {
+        "kind": "FREF",
+        "id": 1102,
+        "start": 354,
+        "end": 365,
+        "cost": 5.5641
+      },
+      {
+        "kind": "STR#",
+        "id": 1000,
+        "start": 365,
+        "end": 783,
+        "cost": 169.5143
+      },
+      {
+        "kind": "STR#",
+        "id": 1001,
+        "start": 783,
+        "end": 856,
+        "cost": 26.1696
+      },
+      {
+        "kind": "STR#",
+        "id": 1002,
+        "start": 856,
+        "end": 1161,
+        "cost": 161.5903
+      },
+      {
+        "kind": "STR#",
+        "id": 1003,
+        "start": 1161,
+        "end": 1263,
+        "cost": 58.6656
+      },
+      {
+        "kind": "STR#",
+        "id": 1005,
+        "start": 1263,
+        "end": 1275,
+        "cost": 6.5472
+      },
+      {
+        "kind": "STR#",
+        "id": 1006,
+        "start": 1275,
+        "end": 2230,
+        "cost": 308.2527
+      },
+      {
+        "kind": "STR#",
+        "id": 1007,
+        "start": 2230,
+        "end": 2347,
+        "cost": 43.347
+      },
+      {
+        "kind": "STR#",
+        "id": 1008,
+        "start": 2347,
+        "end": 2654,
+        "cost": 83.4264
+      },
+      {
+        "kind": "STR#",
+        "id": 1009,
+        "start": 2654,
+        "end": 3087,
+        "cost": 106.5361
+      },
+      {
+        "kind": "STR#",
+        "id": 1010,
+        "start": 3087,
+        "end": 3340,
+        "cost": 45.0767
+      },
+      {
+        "kind": "STR#",
+        "id": 1011,
+        "start": 3340,
+        "end": 4616,
+        "cost": 306.6305
+      },
+      {
+        "kind": "STR#",
+        "id": 1012,
+        "start": 4616,
+        "end": 4742,
+        "cost": 38.252
+      },
+      {
+        "kind": "STR#",
+        "id": 1013,
+        "start": 4742,
+        "end": 4893,
+        "cost": 9.7221
+      },
+      {
+        "kind": "STR#",
+        "id": 1014,
+        "start": 4893,
+        "end": 5043,
+        "cost": 7.5853
+      },
+      {
+        "kind": "STR#",
+        "id": 1015,
+        "start": 5043,
+        "end": 5194,
+        "cost": 4.7859
+      },
+      {
+        "kind": "MENU",
+        "id": 1000,
+        "start": 5194,
+        "end": 5239,
+        "cost": 19.5093
+      },
+      {
+        "kind": "MENU",
+        "id": 1001,
+        "start": 5239,
+        "end": 5414,
+        "cost": 64.0804
+      },
+      {
+        "kind": "MENU",
+        "id": 1002,
+        "start": 5414,
+        "end": 5505,
+        "cost": 35.4401
+      },
+      {
+        "kind": "MENU",
+        "id": 1003,
+        "start": 5505,
+        "end": 5529,
+        "cost": 8.3203
+      },
+      {
+        "kind": "MENU",
+        "id": 1004,
+        "start": 5529,
+        "end": 5604,
+        "cost": 19.7088
+      },
+      {
+        "kind": "MENU",
+        "id": 1005,
+        "start": 5604,
+        "end": 5750,
+        "cost": 28.9954
+      },
+      {
+        "kind": "MENU",
+        "id": 1006,
+        "start": 5750,
+        "end": 5875,
+        "cost": 20.3804
+      },
+      {
+        "kind": "DLOG",
+        "id": 1000,
+        "start": 5875,
+        "end": 5910,
+        "cost": 17.9249
+      },
+      {
+        "kind": "DLOG",
+        "id": 1001,
+        "start": 6092,
+        "end": 6117,
+        "cost": 8.4417
+      },
+      {
+        "kind": "DLOG",
+        "id": 1002,
+        "start": 6279,
+        "end": 6304,
+        "cost": 7.8638
+      },
+      {
+        "kind": "DLOG",
+        "id": 1003,
+        "start": 6630,
+        "end": 6655,
+        "cost": 6.0042
+      },
+      {
+        "kind": "DLOG",
+        "id": 1004,
+        "start": 6851,
+        "end": 6876,
+        "cost": 8.2314
+      },
+      {
+        "kind": "DLOG",
+        "id": 1005,
+        "start": 7012,
+        "end": 7037,
+        "cost": 7.8328
+      },
+      {
+        "kind": "DLOG",
+        "id": 1006,
+        "start": 7225,
+        "end": 7250,
+        "cost": 6.7099
+      },
+      {
+        "kind": "DLOG",
+        "id": 1100,
+        "start": 7938,
+        "end": 7963,
+        "cost": 5.5872
+      },
+      {
+        "kind": "DLOG",
+        "id": 1101,
+        "start": 8423,
+        "end": 8448,
+        "cost": 3.2018
+      },
+      {
+        "kind": "DLOG",
+        "id": 1102,
+        "start": 9158,
+        "end": 9183,
+        "cost": 2.6353
+      },
+      {
+        "kind": "DLOG",
+        "id": 1103,
+        "start": 9669,
+        "end": 9694,
+        "cost": 3.8634
+      },
+      {
+        "kind": "DLOG",
+        "id": 1104,
+        "start": 9930,
+        "end": 9955,
+        "cost": 5.6081
+      },
+      {
+        "kind": "DLOG",
+        "id": 1904,
+        "start": 10179,
+        "end": 10204,
+        "cost": 9.453
+      },
+      {
+        "kind": "DLOG",
+        "id": 1105,
+        "start": 10426,
+        "end": 10451,
+        "cost": 3.7642
+      },
+      {
+        "kind": "DLOG",
+        "id": 1106,
+        "start": 11069,
+        "end": 11094,
+        "cost": 2.7403
+      },
+      {
+        "kind": "DLOG",
+        "id": 1107,
+        "start": 11428,
+        "end": 11453,
+        "cost": 1.2986
+      },
+      {
+        "kind": "DLOG",
+        "id": 1108,
+        "start": 11939,
+        "end": 11964,
+        "cost": 1.5768
+      },
+      {
+        "kind": "DLOG",
+        "id": 1109,
+        "start": 12450,
+        "end": 12475,
+        "cost": 1.0675
+      },
+      {
+        "kind": "DLOG",
+        "id": 1200,
+        "start": 12961,
+        "end": 12994,
+        "cost": 15.8965
+      },
+      {
+        "kind": "DLOG",
+        "id": 1201,
+        "start": 13296,
+        "end": 13329,
+        "cost": 4.7553
+      },
+      {
+        "kind": "DITL",
+        "id": 1000,
+        "start": 5910,
+        "end": 6092,
+        "cost": 65.1008
+      },
+      {
+        "kind": "DITL",
+        "id": 1001,
+        "start": 6117,
+        "end": 6279,
+        "cost": 62.5388
+      },
+      {
+        "kind": "DITL",
+        "id": 1002,
+        "start": 6304,
+        "end": 6630,
+        "cost": 128.7402
+      },
+      {
+        "kind": "DITL",
+        "id": 1003,
+        "start": 6655,
+        "end": 6851,
+        "cost": 53.9737
+      },
+      {
+        "kind": "DITL",
+        "id": 1004,
+        "start": 6876,
+        "end": 7012,
+        "cost": 48.5166
+      },
+      {
+        "kind": "DITL",
+        "id": 1005,
+        "start": 7037,
+        "end": 7225,
+        "cost": 66.0258
+      },
+      {
+        "kind": "DITL",
+        "id": 1006,
+        "start": 7250,
+        "end": 7938,
+        "cost": 147.1518
+      },
+      {
+        "kind": "DITL",
+        "id": 1100,
+        "start": 7963,
+        "end": 8423,
+        "cost": 122.3878
+      },
+      {
+        "kind": "DITL",
+        "id": 1101,
+        "start": 8448,
+        "end": 9158,
+        "cost": 130.8334
+      },
+      {
+        "kind": "DITL",
+        "id": 1102,
+        "start": 9183,
+        "end": 9669,
+        "cost": 67.4924
+      },
+      {
+        "kind": "DITL",
+        "id": 1103,
+        "start": 9694,
+        "end": 9930,
+        "cost": 14.6012
+      },
+      {
+        "kind": "DITL",
+        "id": 1104,
+        "start": 9955,
+        "end": 10179,
+        "cost": 44.4747
+      },
+      {
+        "kind": "DITL",
+        "id": 1904,
+        "start": 10204,
+        "end": 10426,
+        "cost": 80.9528
+      },
+      {
+        "kind": "DITL",
+        "id": 1105,
+        "start": 10451,
+        "end": 11069,
+        "cost": 61.5022
+      },
+      {
+        "kind": "DITL",
+        "id": 1106,
+        "start": 11094,
+        "end": 11428,
+        "cost": 29.1159
+      },
+      {
+        "kind": "DITL",
+        "id": 1107,
+        "start": 11453,
+        "end": 11939,
+        "cost": 67.4194
+      },
+      {
+        "kind": "DITL",
+        "id": 1108,
+        "start": 11964,
+        "end": 12450,
+        "cost": 1.8372
+      },
+      {
+        "kind": "DITL",
+        "id": 1109,
+        "start": 12475,
+        "end": 12961,
+        "cost": 0.4018
+      },
+      {
+        "kind": "DITL",
+        "id": 1200,
+        "start": 12994,
+        "end": 13296,
+        "cost": 106.9451
+      },
+      {
+        "kind": "DITL",
+        "id": 1201,
+        "start": 13329,
+        "end": 13729,
+        "cost": 89.2301
+      },
+      {
+        "kind": "PAT#",
+        "id": 1000,
+        "start": 13729,
+        "end": 13783,
+        "cost": 25.49
+      },
+      {
+        "kind": "CURS",
+        "id": 1000,
+        "start": 13783,
+        "end": 13855,
+        "cost": 36.4501
+      },
+      {
+        "kind": "CURS",
+        "id": 1001,
+        "start": 13855,
+        "end": 13927,
+        "cost": 12.5886
+      },
+      {
+        "kind": "CURS",
+        "id": 1002,
+        "start": 13927,
+        "end": 13999,
+        "cost": 4.8371
+      },
+      {
+        "kind": "CURS",
+        "id": 1003,
+        "start": 13999,
+        "end": 14071,
+        "cost": 4.5859
+      },
+      {
+        "kind": "ICON",
+        "id": 1100,
+        "start": 14071,
+        "end": 14203,
+        "cost": 103.3547
+      },
+      {
+        "kind": "ICN#",
+        "id": 1100,
+        "start": 14203,
+        "end": 14463,
+        "cost": 7.7593
+      },
+      {
+        "kind": "ICN#",
+        "id": 1101,
+        "start": 14463,
+        "end": 14723,
+        "cost": 65.929
+      },
+      {
+        "kind": "ICN#",
+        "id": 1102,
+        "start": 14723,
+        "end": 14983,
+        "cost": 25.0216
+      },
+      {
+        "kind": "PICT",
+        "id": -25622,
+        "start": 14983,
+        "end": 17130,
+        "cost": 770.8517
+      },
+      {
+        "kind": "PICT",
+        "id": -25622,
+        "start": 17130,
+        "end": 19227,
+        "cost": 278.338
+      },
+      {
+        "kind": "PICT",
+        "id": -25622,
+        "start": 19227,
+        "end": 22182,
+        "cost": 485.9761
+      },
+      {
+        "kind": "FOND",
+        "id": 5,
+        "start": 22182,
+        "end": 22246,
+        "cost": 11.841
+      },
+      {
+        "kind": "FONT",
+        "id": 654,
+        "start": 22246,
+        "end": 25854,
+        "cost": 1572.4837
+      },
+      {
+        "kind": "CODE",
+        "id": 0,
+        "start": 25854,
+        "end": 29474,
+        "cost": 692.6623
+      },
+      {
+        "kind": "CODE",
+        "id": 1,
+        "start": 29474,
+        "end": 39444,
+        "cost": 4557.886
+      },
+      {
+        "kind": "CODE",
+        "id": 2,
+        "start": 39444,
+        "end": 62874,
+        "cost": 5859.9744
+      },
+      {
+        "kind": "CODE",
+        "id": 3,
+        "start": 62874,
+        "end": 75542,
+        "cost": 2428.1223
+      },
+      {
+        "kind": "CODE",
+        "id": 4,
+        "start": 75542,
+        "end": 97938,
+        "cost": 3757.0957
+      },
+      {
+        "kind": "CODE",
+        "id": 5,
+        "start": 97938,
+        "end": 109836,
+        "cost": 1591.0333
+      },
+      {
+        "kind": "CODE",
+        "id": 6,
+        "start": 109836,
+        "end": 136916,
+        "cost": 2770.8326
+      },
+      {
+        "kind": "CODE",
+        "id": 7,
+        "start": 136916,
+        "end": 156774,
+        "cost": 2525.298
+      },
+      {
+        "kind": "CODE",
+        "id": 8,
+        "start": 156774,
+        "end": 181138,
+        "cost": 2975.9241
+      },
+      {
+        "kind": "CODE",
+        "id": 9,
+        "start": 181138,
+        "end": 204212,
+        "cost": 2719.4567
+      },
+      {
+        "kind": "CODE",
+        "id": 10,
+        "start": 204212,
+        "end": 211674,
+        "cost": 1288.1093
+      },
+      {
+        "kind": "CODE",
+        "id": 11,
+        "start": 211674,
+        "end": 220486,
+        "cost": 1460.9959
+      },
+      {
+        "kind": "CODE",
+        "id": 12,
+        "start": 220486,
+        "end": 230758,
+        "cost": 781.9162
+      },
+      {
+        "kind": "CODE",
+        "id": 13,
+        "start": 230758,
+        "end": 235144,
+        "cost": 488.2235
+      },
+      {
+        "kind": "CODE",
+        "id": 14,
+        "start": 235144,
+        "end": 245484,
+        "cost": 2284.053
+      }
+    ],
+    "entry_count": 360,
+    "words": {
+      "0x4ead": {
+        "count": 7979,
+        "following": 1508.15,
+        "low_three_bits": 37.35
+      },
+      "0x486e": {
+        "count": 7917,
+        "following": 2209.17
+      },
+      "0x487a": {
+        "count": 642,
+        "following": 768.16
+      },
+      "0x6000": {
+        "count": 662,
+        "following": 585.89
+      },
+      "0x6700": {
+        "count": 826,
+        "following": 708.45
+      },
+      "0x6d00": {
+        "count": 469,
+        "following": 499.42
+      }
+    },
+    "code_cost": 36181.58,
+    "map_cost": 387.32,
+    "object_cost": 43219.05
+  },
+  "linked": [
+    {
+      "sha": "93d78c583738e1de81eb05140618f64fa7cdf909f29f9366f7d180497aebdd0d",
+      "inner": "a1189b0d9298173aa415032d0142c72355eac2cfb579f190c368f6d68d85fe9c",
+      "total": 571685,
+      "loader": 1102,
+      "packed": 13045,
+      "main": 496854,
+      "side": 4628,
+      "geo": 37781,
+      "pic": 18275,
+      "cost": {
+        "wall_s": 7.773024,
+        "cpu_s": 4.059028,
+        "peak_process_KiB": 40288
+      },
+      "variant": 0,
+      "stage": {
+        "wall_s": 11.838741,
+        "cpu_s": 5.819534,
+        "peak_process_KiB": 40288
+      }
+    },
+    {
+      "sha": "7daec749e0c9e43bc9379968702f8bf82f184596e1349ff9d81247834a577941",
+      "inner": "755b0843dc7c383a670473424d94b1d72f0e59b3ff6567448ca693859d834eea",
+      "total": 571678,
+      "loader": 1102,
+      "packed": 13038,
+      "main": 496854,
+      "side": 4628,
+      "geo": 37781,
+      "pic": 18275,
+      "cost": {
+        "wall_s": 19.83389,
+        "cpu_s": 9.414584,
+        "peak_process_KiB": 40020
+      },
+      "variant": 1,
+      "stage": {
+        "wall_s": 24.001195,
+        "cpu_s": 11.309861,
+        "peak_process_KiB": 40020
+      }
+    },
+    {
+      "sha": "e58d3dc3a9bcf1879618fac96de695aa18453149fb061319260165f970e7c62b",
+      "inner": "e8afa14cc0b9073406841751a5a92f94e6781002fa758b9964057bba3fb1fc15",
+      "total": 571689,
+      "loader": 1102,
+      "packed": 13146,
+      "main": 496757,
+      "side": 4628,
+      "geo": 37781,
+      "pic": 18275,
+      "cost": {
+        "wall_s": 16.743935,
+        "cpu_s": 7.691488,
+        "peak_process_KiB": 40448
+      },
+      "variant": 2,
+      "stage": {
+        "wall_s": 24.321357,
+        "cpu_s": 11.152423,
+        "peak_process_KiB": 40448
+      }
+    },
+    {
+      "sha": "fc138ee18ab8029e550e33daad0ed94e3516fafa86c00f16be6dc6e098017eaa",
+      "inner": "4a6cbca5373fb847474f5f7a698e89f5cc10c49a307cf2f6318ee9dc63126430",
+      "total": 571670,
+      "loader": 1102,
+      "packed": 13127,
+      "main": 496757,
+      "side": 4628,
+      "geo": 37781,
+      "pic": 18275,
+      "cost": {
+        "wall_s": 9.590895,
+        "cpu_s": 5.133335,
+        "peak_process_KiB": 40360
+      },
+      "variant": 3,
+      "stage": {
+        "wall_s": 31.178355,
+        "cpu_s": 14.739083,
+        "peak_process_KiB": 40360
+      }
+    }
+  ],
+  "replay": [
+    {
+      "sha": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "size": 3141622,
+      "cached": true,
+      "variant": 1,
+      "stage": {
+        "wall_s": 81.067027,
+        "cpu_s": 51.575077,
+        "peak_process_KiB": 163168
+      }
+    },
+    {
+      "sha": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "size": 3141622,
+      "cached": true,
+      "variant": 3,
+      "stage": {
+        "wall_s": 286.010321,
+        "cpu_s": 168.80441,
+        "peak_process_KiB": 163164
+      }
+    }
+  ],
+  "streams": [
+    "f896ed159192b9f2f9cc39e8d53969161398f48e798aa42db1c3ab27d4a09755",
+    "c68b49f2925003ae26065b35bd5fa6e25203436d7c049569232a6db7acbb5575"
+  ],
+  "encode_cpu_s": [
+    0.942,
+    1.622
+  ]
+}

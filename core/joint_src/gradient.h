@@ -1,6 +1,6 @@
 #pragma once
 namespace gradient {
-constexpr U mode=17,N=6;
+constexpr U mode=jx::gradient,N=6;
 using Keys=array<U,N>;
 using Rates=array<B,N>;
 // Disjoint banks. Share evidence between contexts at different resolutions.

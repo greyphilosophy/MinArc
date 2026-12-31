@@ -1,0 +1,13 @@
+{
+  "image": "6276048f2113d68554a544f7d98c96d5dbeac514644613365d21c3c12b74896f",
+  "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "size": 0,
+  "files_expected": 14,
+  "exact": false,
+  "status": -9,
+  "user": 894.998126,
+  "system": 12.401257,
+  "wall": 942.6028184679963,
+  "peak_KiB": 671640,
+  "parent": 0.12180361100000003
+}

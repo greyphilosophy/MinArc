@@ -1,6 +1,7 @@
 # Image models in MinArc General
 
-The merged reader dispatches mode 17 by span width. Width zero selects
+New raster patches use [mode 41](JX_MODES.md). The reader still dispatches
+historical mode 17 by span width. Width zero selects
 the [six-rate learner](DECODED_GRADIENT.md), while a valid raster width
 selects the image patch. Both groups can occur in the same JX01 packet.
 The measurements below use the indicated pre-integration baseline.
@@ -70,7 +71,7 @@ independent camera collections.
    with deterministic integer log odds, a sigmoid table and bounded
    updates after the decoded bit. Both sides recreate the same weights.
    There is no transmitted network or training set.
-5. Mode 17 replaces an existing packed raster group only on a strict win.
+5. Mode 41 (originally 17) replaces a packed raster group only on a strict win.
    A 13-bit key indexes up to 256 past eight-row strips. Weighted Hamming
    distance supplies two extra features to the raster mixer. Mode 24 uses
    the model on one-bit BI_RGB rows with stride at least eight bytes.

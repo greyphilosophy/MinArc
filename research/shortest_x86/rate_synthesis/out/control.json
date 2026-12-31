@@ -1,0 +1,50 @@
+{
+ "rows": [
+  {
+   "main": 497026,
+   "packed": 12901,
+   "loader": 1086,
+   "other": 61758,
+   "total": 572771,
+   "front": 24680,
+   "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+   "sha": "65df374b44e096adeef5de080cd5f7e80ffd280674f15429f01a448c3e672b71",
+   "stream": "f532345d8038e2c8f9375c9586c19fe4eab0a869de5d12b76dd5f0d76be44d9c",
+   "plan": {
+    "name": "base"
+   },
+   "encode": {
+    "wall": 105.721487,
+    "user": 43.739039,
+    "system": 5.413407,
+    "maxrss_KiB": 74048
+   },
+   "build": {
+    "wall": 21.413425,
+    "user": 8.778339,
+    "system": 1.111449,
+    "maxrss_KiB": 74048
+   },
+   "handoff": {
+    "user_s": 1.028049,
+    "system_s": 0.28447199999999995,
+    "cpu_s": 1.3125209999999998,
+    "wall_s": 2.903810080999392,
+    "parent_peak_kib": 17708,
+    "child_peak_kib": 34048
+   },
+   "time": {
+    "wall": 130.050825,
+    "user": 53.545466,
+    "system": 6.81219,
+    "maxrss_KiB": 74048
+   }
+  }
+ ],
+ "timing": {
+  "wall": 131.198436,
+  "user": 53.879028,
+  "system": 7.025368,
+  "maxrss_KiB": 74048
+ }
+}

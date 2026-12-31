@@ -1,4 +1,5 @@
 #pragma once
+#include "modes.h"
 #include "image_bitmap.h"
 #include "image_progressive.h"
 
@@ -36,10 +37,10 @@ inline bool transcode(Bytes &file,Bytes &side,Bytes &stream,U mode,bool dec){
 }
 
 inline Bytes restore(Bytes packet,U n,U w,U mode){
-    require(n && n<=limit && mode>=patchMode && mode<=lastMode);
+    require(n && n<=limit && (mode==patchMode || jx::wholeImage(mode)));
     Bytes out(n);
     if(mode==patchMode){
-        require(w>=8 && w<=1024 && n%w==0 && packet.size()>=4);
+        require(jx::raster(n,w) && packet.size()>=4);
         Bytes empty;
         readPage::raster::run(out.data(),n,w,packet.data(),packet.data()+packet.size(),empty,true);
     }else{
@@ -101,7 +102,7 @@ struct Search {
             U next=cursor+10+size;
             bool use=false;
             if(width>=8 && n<=limit){
-                require(width<=1024 && n%width==0);
+                require(jx::raster(n,width));
                 Bytes group(raw.begin()+start,raw.begin()+offset),page=group,trial;
                 writePage::raster::run(page.data(),n,width,nullptr,nullptr,trial,true);
                 verify(group,trial,width,patchMode);

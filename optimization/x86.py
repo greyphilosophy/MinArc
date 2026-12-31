@@ -6,7 +6,11 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
-    tools={'raw':'general_x86.py','fallthrough':'fallthrough.py','elf-frontier':'elf_frontier.py'}
+    tools={
+        'output-predict': 'output_search/predict.py',
+        'output-mutate': 'output_search/mutate.py',
+        'output-search': 'output_search/search.py',
+        'raw':'general_x86.py','fallthrough':'fallthrough.py','elf-frontier':'elf_frontier.py'}
     discover=('prepare-discovery','discover','audit-discovery','replay-discovery','bound-calgary','bound-file')
     if args and args[0] in tools:
         driver=root/tools[args.pop(0)]

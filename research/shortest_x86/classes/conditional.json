@@ -1,0 +1,12 @@
+{
+  "name": "conditional",
+  "sha": "f906c8121ae1c97c67afceec0ce25e9a9e4238f830e0678b37e66a9b6822b0d1",
+  "size": 571332,
+  "inner": "bb401fc0512fd5e8737e8108a1edce4c87772617a9387cc04a224320c9e2c4bc",
+  "trace": "fa168df3329aa00afa18c006b8a45cf99bb41a546704ddff8ffc6d87dbacb55f",
+  "main": 496410,
+  "side": 4573,
+  "packed": 13208,
+  "loader": 1089,
+  "zeros": 4
+}
