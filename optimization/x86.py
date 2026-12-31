@@ -6,6 +6,8 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args and args[0]=='quant':
+        sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.quant.search', *args[1:]]))
     tools={
         'output-inherit': 'output_search/inherit.py',
         'output-invent': 'output_search/invent.py',
@@ -33,5 +35,5 @@ if __name__=='__main__':
     else:
         driver=root/'unified.py'
         if args and args[0] in ('-h','--help'):
-            print('Additional search commands:',', '.join([*tools,*discover,'applicability','recurrence','calibration']),flush=True)
+            print('Additional search commands:',', '.join([*tools,*discover,'applicability','recurrence','calibration','quant']),flush=True)
     raise SystemExit(subprocess.call([sys.executable,driver,*args]))

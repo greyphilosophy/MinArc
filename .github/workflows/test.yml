@@ -21,6 +21,9 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
       - run: lean proofs/Optimal.lean
+      - run: lean -DwarningAsError=true research/shortest_x86/quant/Quant.lean
+      - run: lean -DwarningAsError=true research/shortest_x86/quant/Prices.lean
+      - run: python3 -m unittest research.shortest_x86.quant.test_quant
       - run: lean -DwarningAsError=true proofs/Spatial.lean
       - run: python3 -m unittest -v test_sfx test_structured test_archive_dispatch test_spatial
       - run: python3 test_optimal.py
