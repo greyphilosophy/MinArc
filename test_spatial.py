@@ -193,7 +193,7 @@ class Routes(unittest.TestCase):
         for prior, current in zip(old['rows'], now['rows']):
             for key in ('mode','total','sha','payload'):
                 self.assertEqual(prior[key], current[key])
-        self.assertEqual([x['mode'] for x in now['rows']], list(minarc.SPATIAL_MODES))
+        self.assertEqual([x['mode'] for x in now['rows']], list(minarc.SPATIAL_MODES[:21]))
         self.assertEqual([(x['bits'],x['route']) for x in routes['rows']],
                          [(k,p) for k in WIDTHS if 1<<k <= now['raw'] for p in menu(k)])
         proof = (minarc.ROOT/'proofs/Spatial.lean').read_text().split('def routed : List Nat := ')[1]

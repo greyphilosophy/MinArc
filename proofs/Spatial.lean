@@ -504,3 +504,106 @@ theorem certificate :
   rw [measured] at h
   exact ⟨h.1.resolve_left (by decide), h.2⟩
 end SpatialRoutes
+
+namespace PartialShapes
+
+-- A target-centred mask takes six pixels to the right at most. The
+-- current scanline contributes only a suffix strictly left of the bit.
+theorem causal (i stride r right left : Nat) (hs : 16 ≤ stride)
+    (hr : 1 ≤ r) (h : right ≤ 6) (l : 0 < left) (room : left ≤ i) :
+    i + right < i + r*stride ∧ i-left < i :=
+  ⟨Spatial.causal i stride r right hs hr (by omega), by omega⟩
+
+def localKey (suffix first second : Nat) := suffix + 16*first + 2048*second
+def gapKey (gap anchor suffix : Nat) := 8192 + 512*(gap-1) + 8*anchor + suffix
+
+theorem indices (suffix first second gap anchor tail : Nat)
+    (s : suffix < 16) (f : first < 128) (t : second < 4)
+    (g : 1 ≤ gap) (u : gap < 8) (a : anchor < 64) (b : tail < 8) :
+    localKey suffix first second < 8192 ∧
+    8192 ≤ gapKey gap anchor tail ∧ gapKey gap anchor tail < 11776 ∧
+    (gapKey gap anchor tail - 8192)/512 + 1 = gap := by
+  unfold localKey gapKey
+  omega
+
+-- A single preceding row or even a current-row run suffices for admission.
+def eligible (above suffix : Nat) : Prop := above ≠ 0 ∨ suffix ≠ 0
+theorem early (ink : Nat) (nonempty : ink ≠ 0) :
+    eligible ink 0 ∧ eligible 0 ink ∧ ¬eligible 0 0 := by
+  simp [eligible, nonempty]
+
+-- Samples are labelled after coding. Model the ring in creation order,
+-- newest first. Overwrites cannot introduce a future label.
+def insert (i : Nat) (xs : List Nat) := (i :: xs).take 64
+theorem ring (i : Nat) (xs : List Nat) (past : ∀ j ∈ xs, j < i) :
+    (insert i xs).length ≤ 64 ∧ ∀ j ∈ insert i xs, j < i+1 := by
+  constructor
+  · simp [insert] <;> omega
+  · intro j hj
+    have h : j ∈ i :: xs := List.mem_of_mem_take hj
+    rcases List.mem_cons.mp h with rfl | old
+    · omega
+    · have := past j old
+      omega
+
+-- Downweight unreliable votes, allowing reversal when misses dominate.
+def update (c w : Nat) (hit : Bool) :=
+  let a := c + if hit then 1 else 0
+  let b := w + if hit then 0 else 1
+  if a+b ≥ 256 then (a/2,b/2) else (a,b)
+
+theorem bounded (c w : Nat) (hit : Bool) (h : c+w < 256) :
+    (update c w hit).1 + (update c w hit).2 < 256 := by
+  cases hit <;> simp [update] <;> split <;> simp <;> omega
+
+theorem confidence (c w magnitude : Nat) :
+    magnitude * (c-w + (w-c)) / (c+w+4) ≤ magnitude := by
+  have h := Nat.mul_le_mul_left magnitude (show c-w + (w-c) ≤ c+w+4 by omega)
+  apply Nat.div_le_of_le_mul
+  rw [Nat.mul_comm (c+w+4)]
+  exact h
+
+theorem dimensions : 4*13 ≤ 64 ∧ 8*7 ≤ 64 ∧
+    1 + 64 * (2:Nat)^18 < 2^32 ∧ 223*65536*4096 < 2^63 := by decide
+
+theorem retention (prior body : Nat) : Spatial.keep prior (Spatial.price body) ≤ prior :=
+  Spatial.nonincrease prior body
+
+-- Hamming counts in the left run, the two four-row halves and the
+-- narrow stem. These are the four distance expressions used by the reader.
+def distances (l h t v : Nat) := [2*l+h, l+v, l+h+t, 2*l+v+h]
+theorem distancesBounded (l h t v : Nat) (a : l ≤ 12) (b : h ≤ 52)
+    (c : t ≤ 52) (d : v ≤ 56) :
+    ∀ k ∈ distances l h t v, k ≤ 132 := by
+  simp [distances]
+  omega
+
+theorem exactNearest (l h t v : Nat) :
+    distances l h t v = [0,0,0,0] ↔ l=0 ∧ h=0 ∧ t=0 ∧ v=0 := by
+  simp [distances]
+  omega
+
+-- Confidence vanishes for unobserved or equally reliable groups.
+def trust (c w vote : Int) := Int.tdiv (vote * (c-w)) (c+w+4)
+theorem abstain (n vote : Int) : trust n n vote = 0 := by simp [trust]
+
+-- Index entries can never receive evidence from another gap length.
+theorem distinct (g h a b x y : Nat) (g1 : 0 < g) (h1 : 0 < h)
+    (pa : a < 64) (pb : b < 64) (px : x < 8) (py : y < 8)
+    (eq : gapKey g a x = gapKey h b y) : g=h ∧ a=b ∧ x=y := by
+  unfold gapKey at eq
+  omega
+
+-- Measured lengths are premises, including the old selector set.
+def body : Nat := 16938
+def offers := SpatialRoutes.candidates ++ [Spatial.price body]
+set_option maxRecDepth 8192 in
+theorem measured :
+    offers.foldl Spatial.keep (88+1+513216) = 17043 := by decide
+theorem certificate :
+    17043 ∈ offers ∧ 17043 ≤ 513305 ∧ ∀ x ∈ offers, 17043 ≤ x := by
+  have h := Spatial.minimum (88+1+513216) offers
+  rw [measured] at h
+  exact ⟨h.1.resolve_left (by decide), h.2⟩
+
+end PartialShapes
