@@ -1,0 +1,1922 @@
+{
+  "phases": {
+    "grid": {
+      "rows": [
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12855,
+          "total": 572716,
+          "sha": "49099546e4b8726823aa870ccfc70dee9e80137f6bfd7e0c1ecf38c78a3d4a2f",
+          "handoff": {
+            "wall": 4.055188301004819,
+            "cpu": 1.5136529999999997,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 10.69935920900025,
+            "cpu": 4.325365,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12860,
+          "total": 572721,
+          "sha": "6a6c192eb3a500df161f523abbd115fb1ac4918edc38921db91e4fb614b6a0cc",
+          "handoff": {
+            "wall": 3.7623468349993345,
+            "cpu": 1.565601,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 8.530161340997438,
+            "cpu": 3.006392,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 1,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12902,
+          "total": 572787,
+          "sha": "e5b482174a85d67b580c3caa7be1b930698932cb0bd9a5a4c227ecaeeb718393",
+          "handoff": {
+            "wall": 4.137282764997508,
+            "cpu": 1.5880150000000022,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 9.627951062997454,
+            "cpu": 3.363152000000003,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 1,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12906,
+          "total": 572791,
+          "sha": "61067c12318512d6d4230f98078f28038e20bf4a1b5cad0cf5c95bedcf5922f6",
+          "handoff": {
+            "wall": 3.349361045002297,
+            "cpu": 1.4268400000000003,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 8.036562774999766,
+            "cpu": 3.213317,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 25,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12905,
+          "total": 572790,
+          "sha": "94396e243cf48d2a0d3ce45734d4d8c974a58751e5f7c7fed6db7f31d3a15808",
+          "handoff": {
+            "wall": 3.931107106000127,
+            "cpu": 1.6406379999999992,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 7.898981976002688,
+            "cpu": 3.3716009999999983,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 25,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12909,
+          "total": 572794,
+          "sha": "50784f58df72d41227f6924ff2317f8a7584314a242cfa6d6f47bdd045b0df56",
+          "handoff": {
+            "wall": 6.276874176997808,
+            "cpu": 2.1733259999999994,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 11.593568880998646,
+            "cpu": 4.339684999999999,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": true,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1079,
+          "packed": 12909,
+          "total": 572772,
+          "sha": "b233804dcc552eb3c816a4912364d824fe0acf342edb7cce0069aed55c2d8cea",
+          "handoff": {
+            "wall": 3.4776464230017154,
+            "cpu": 1.455137999999998,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 19.63684818299953,
+            "cpu": 6.065728,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": true,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1079,
+          "packed": 12913,
+          "total": 572776,
+          "sha": "a0cee6d54ffdaa269379769db62a87ef79a891592f98e59ab5d5f807f3435d91",
+          "handoff": {
+            "wall": 5.570479478999914,
+            "cpu": 1.587308999999994,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 11.558164993999526,
+            "cpu": 3.4916519999999984,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": true,
+          "stride": 1,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 12956,
+          "total": 572843,
+          "sha": "755c86dbf045662f42f83b75d999e48874d918808a1c1f0873d94b5ffa154e4b",
+          "handoff": {
+            "wall": 3.5173149170004763,
+            "cpu": 1.2113700000000094,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 8.56182701799844,
+            "cpu": 3.034466000000002,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": true,
+          "stride": 1,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 12960,
+          "total": 572847,
+          "sha": "bb66e9a217a4c0b565bc69a479c7163d84e77580be1641904705fdf8855c5d66",
+          "handoff": {
+            "wall": 3.1667094959993847,
+            "cpu": 1.098604999999992,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 6.731011780000699,
+            "cpu": 2.4716809999999967,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": true,
+          "stride": 25,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 12957,
+          "total": 572844,
+          "sha": "f1bdf222723aebfdb194f5159254b3e4b24941eea98e758e321feff16a019082",
+          "handoff": {
+            "wall": 5.9418894029950025,
+            "cpu": 1.5627879999999976,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 9.889721835999808,
+            "cpu": 3.271537000000002,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": true,
+          "stride": 25,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 12961,
+          "total": 572848,
+          "sha": "907ba7cebf8d0e49ee6b6c9c08e1d78ec89658e1259bdfd627d67ea005f7e5d8",
+          "handoff": {
+            "wall": 5.414959950001503,
+            "cpu": 1.699861999999996,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 14.087249252996116,
+            "cpu": 3.529514000000006,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12898,
+          "total": 572759,
+          "sha": "c07f6a9591ff9463008086e0cbbfc01bd8fcc5ead62c180f0f34346f31e930a9",
+          "handoff": {
+            "wall": 9.211281506999512,
+            "cpu": 2.008051000000002,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 26.796662726999784,
+            "cpu": 6.971503999999996,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12908,
+          "total": 572769,
+          "sha": "f341568843bbb0b5c5a9f45aa6a8b17915427749e854fffb8b7f10169a0243df",
+          "handoff": {
+            "wall": 3.549927187996218,
+            "cpu": 1.468157000000005,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 15.062850606998836,
+            "cpu": 3.9390180000000043,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": false,
+          "stride": 1,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12951,
+          "total": 572836,
+          "sha": "d3739d355bb955af0a4066db7817124b443e96ce77bee5f55647ac0f7de5c404",
+          "handoff": {
+            "wall": 5.8335456480053836,
+            "cpu": 1.469686000000003,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 10.765582589003316,
+            "cpu": 3.3947140000000005,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": false,
+          "stride": 1,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12959,
+          "total": 572844,
+          "sha": "6b6b82c5e1baf6b8b9e5ff99561dcc8ce901a8f4239207332fe082c47a92a1ff",
+          "handoff": {
+            "wall": 5.630868571999599,
+            "cpu": 1.7118989999999954,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 13.639964918002079,
+            "cpu": 3.982911999999999,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": false,
+          "stride": 25,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12948,
+          "total": 572833,
+          "sha": "0d2e6d100e462163ec35b11167679b8788d7476e0815053f5e64be5ce0769afb",
+          "handoff": {
+            "wall": 7.410742790001677,
+            "cpu": 2.321291000000002,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 15.867321252997499,
+            "cpu": 4.4093230000000005,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": false,
+          "stride": 25,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12956,
+          "total": 572841,
+          "sha": "087316ccd13418ffa9d257b3026b90cfdc83e6324a3271d17a8b7ac8264e6222",
+          "handoff": {
+            "wall": 3.6958741920025204,
+            "cpu": 1.2783040000000199,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 8.707036485997378,
+            "cpu": 3.0818350000000123,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": true,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1079,
+          "packed": 12936,
+          "total": 572799,
+          "sha": "6a04e5a482d987b457788f006859d6253d5f5337c881df54165ab297c8525d5b",
+          "handoff": {
+            "wall": 6.476409882998269,
+            "cpu": 1.4534979999999962,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 22.649808451002173,
+            "cpu": 5.922963999999993,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": true,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1079,
+          "packed": 12943,
+          "total": 572806,
+          "sha": "500e21c49ade67eae5fec1a16e9961ea1759b9f51289ccc24d8cc70b28ee1074",
+          "handoff": {
+            "wall": 6.789823211001931,
+            "cpu": 1.664841999999993,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 11.303926382002828,
+            "cpu": 3.6798979999999943,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": true,
+          "stride": 1,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 12991,
+          "total": 572878,
+          "sha": "2b5bc85b7adf7a97fd391fe2e7991aa72af9b26c36aa026a1607447b263a2aff",
+          "handoff": {
+            "wall": 5.605029035999905,
+            "cpu": 1.3002629999999868,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 13.660902387004171,
+            "cpu": 3.1367560000000054,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": true,
+          "stride": 1,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 12996,
+          "total": 572883,
+          "sha": "8b104b3d77a879d0a0e2be023a0e80d462ba6a5e311f057ce2017323a7fa7f3d",
+          "handoff": {
+            "wall": 6.709512084002199,
+            "cpu": 1.5104989999999958,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 11.864512853004271,
+            "cpu": 2.8265379999999993,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": true,
+          "stride": 25,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 12985,
+          "total": 572872,
+          "sha": "642a5ed46635ebf8614119554bcd15f2a79764c303c5620ff667b1d0ca8fdc98",
+          "handoff": {
+            "wall": 8.221334531001048,
+            "cpu": 1.7917779999999937,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 16.279553707994637,
+            "cpu": 3.581743000000003,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 4,
+          "share": true,
+          "stride": 25,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 12989,
+          "total": 572876,
+          "sha": "bd68c07236a64a03e090acff9c6af5da237734333ce2909dc153ea21aa695af3",
+          "handoff": {
+            "wall": 7.361691149999388,
+            "cpu": 1.5301690000000008,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 14.256795324996347,
+            "cpu": 3.4859129999999965,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12918,
+          "total": 572779,
+          "sha": "c611835293270c8b534e8e5a346dfacac25313cafb808d76425c60afb50fbcc5",
+          "handoff": {
+            "wall": 5.843295557999227,
+            "cpu": 1.277604999999994,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 19.35955307599943,
+            "cpu": 5.375001999999995,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12926,
+          "total": 572787,
+          "sha": "114e62f80f37259d16cd5668cabd70c9b0324e6ed4c4870c9f07d2b383cab40f",
+          "handoff": {
+            "wall": 5.4553159220013185,
+            "cpu": 1.8174949999999939,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 9.145089955003641,
+            "cpu": 3.4226349999999996,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": false,
+          "stride": 1,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12965,
+          "total": 572850,
+          "sha": "ca50ccddfcb741febbefb879a5ba35ecf88812ac96395a617398084009c0875e",
+          "handoff": {
+            "wall": 4.7305108530053985,
+            "cpu": 1.4377489999999966,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 10.187092163003399,
+            "cpu": 3.266204999999985,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": false,
+          "stride": 1,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12972,
+          "total": 572857,
+          "sha": "94f6191b00fc489319907f0eefa27df4a3a05146a6a6e1df7f3c6e01e64c3f2e",
+          "handoff": {
+            "wall": 6.452207638998516,
+            "cpu": 1.9111630000000162,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 14.785116385006404,
+            "cpu": 4.412016000000023,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": false,
+          "stride": 25,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12968,
+          "total": 572853,
+          "sha": "fa54c46c153965f3b8b9b09d8e00a14d16e89ba7872793c5f5ec656114be7a2e",
+          "handoff": {
+            "wall": 4.737890091004374,
+            "cpu": 1.7406209999999902,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 12.077305940998485,
+            "cpu": 4.2391919999999885,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": false,
+          "stride": 25,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1101,
+          "packed": 12976,
+          "total": 572861,
+          "sha": "5e459929ed6c2b02d0ede3e3460ffaa5a76fc80cb709c9204758fb2849e01787",
+          "handoff": {
+            "wall": 7.4851832179992925,
+            "cpu": 2.4250219999999985,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 15.847426904001622,
+            "cpu": 4.639662999999999,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": true,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1079,
+          "packed": 12963,
+          "total": 572826,
+          "sha": "b7c5743ae402f50387cd7b86c8ec27ab1e411c100778836c003e117d998bbdf1",
+          "handoff": {
+            "wall": 7.307259018001787,
+            "cpu": 2.101134000000002,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 17.73486464600137,
+            "cpu": 5.925801000000007,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": true,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1079,
+          "packed": 12970,
+          "total": 572833,
+          "sha": "cdedec0580b6b815c72bfdeb8fe3c35197083ff8fdd163da553d92e7303b6934",
+          "handoff": {
+            "wall": 4.817497238000215,
+            "cpu": 1.5888339999999772,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 11.79182068999944,
+            "cpu": 4.049153999999987,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": true,
+          "stride": 1,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 13010,
+          "total": 572897,
+          "sha": "e70c3794c301742c22f0f789a9627eaa36c7018332a96c2c935b91f39b12af13",
+          "handoff": {
+            "wall": 15.045496990001993,
+            "cpu": 4.266214999999988,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 23.895227819004504,
+            "cpu": 6.646571999999992,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": true,
+          "stride": 1,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 13016,
+          "total": 572903,
+          "sha": "9fa0a45d13c1f1cfbb7c796537165bf618c3dd701fac6e19f81bc42463d3f07a",
+          "handoff": {
+            "wall": 6.392380791003234,
+            "cpu": 1.9332140000000209,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 11.798037134001788,
+            "cpu": 4.104641000000015,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": true,
+          "stride": 25,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 13012,
+          "total": 572899,
+          "sha": "98016f43d22075cee091d64aa333e7dcef9f8a416c0255ad341802f0407bdc08",
+          "handoff": {
+            "wall": 4.33961304800323,
+            "cpu": 1.5492060000000265,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 8.494322824000847,
+            "cpu": 3.309592000000009,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 12,
+          "share": true,
+          "stride": 25,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1103,
+          "packed": 13019,
+          "total": 572906,
+          "sha": "4f9c7537446ca045856e95375fc9f7a9582d6a916d0db33510ef2ddd1d27773f",
+          "handoff": {
+            "wall": 7.159719199997198,
+            "cpu": 2.675686999999982,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 21.55608959699748,
+            "cpu": 6.173595000000006,
+            "peak_process_KiB": 34048
+          }
+        }
+      ],
+      "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+      "corpus": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "phase": "grid",
+      "best": {
+        "shift": 8,
+        "share": false,
+        "stride": 0,
+        "policy": 0,
+        "cut": 0,
+        "salt": 11400714819323198485,
+        "tail": 558784,
+        "loader": 1077,
+        "packed": 12855,
+        "total": 572716,
+        "sha": "49099546e4b8726823aa870ccfc70dee9e80137f6bfd7e0c1ecf38c78a3d4a2f",
+        "handoff": {
+          "wall": 4.055188301004819,
+          "cpu": 1.5136529999999997,
+          "peak_process_KiB": 34048
+        },
+        "cost": {
+          "wall": 10.69935920900025,
+          "cpu": 4.325365,
+          "peak_process_KiB": 34048
+        }
+      },
+      "cost": {
+        "wall": 489.80554588499945,
+        "cpu": 149.26954300000003,
+        "peak_process_KiB": 34048
+      },
+      "contest": "unresolved"
+    },
+    "boundary": {
+      "rows": [
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12855,
+          "total": 572716,
+          "sha": "49099546e4b8726823aa870ccfc70dee9e80137f6bfd7e0c1ecf38c78a3d4a2f",
+          "handoff": {
+            "wall": 2.839834181002516,
+            "cpu": 1.21448,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 10.808600554002624,
+            "cpu": 4.410363,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12860,
+          "total": 572721,
+          "sha": "6a6c192eb3a500df161f523abbd115fb1ac4918edc38921db91e4fb614b6a0cc",
+          "handoff": {
+            "wall": 4.346142827998847,
+            "cpu": 1.4339199999999988,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 8.612357097998029,
+            "cpu": 3.033424,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": -8,
+          "salt": 11400714819323198485,
+          "tail": 558792,
+          "loader": 1077,
+          "packed": 12855,
+          "total": 572724,
+          "sha": "a0f1d2cb3f154c7f698f1cfb65ff45b29bf5da87febc9d3a3131443c3d3ad676",
+          "handoff": {
+            "wall": 5.472179472999414,
+            "cpu": 1.9695040000000006,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 15.749742107000202,
+            "cpu": 5.741467,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": -8,
+          "salt": 11400714819323198485,
+          "tail": 558792,
+          "loader": 1077,
+          "packed": 12860,
+          "total": 572729,
+          "sha": "38addfd84868fe6171cf4957363317edded736a9f64dfd3783703afecb0c15af",
+          "handoff": {
+            "wall": 3.760871402999328,
+            "cpu": 1.7075829999999996,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 8.210336615004053,
+            "cpu": 3.652898999999998,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": -32,
+          "salt": 11400714819323198485,
+          "tail": 558816,
+          "loader": 1077,
+          "packed": 12855,
+          "total": 572748,
+          "sha": "61d688fcf50277af7c1c9ef5483247d488af9d9f3803948edc19fb003e455811",
+          "handoff": {
+            "wall": 4.726334941005916,
+            "cpu": 1.4006599999999985,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 15.848299730998406,
+            "cpu": 5.913818999999997,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": -32,
+          "salt": 11400714819323198485,
+          "tail": 558816,
+          "loader": 1077,
+          "packed": 12860,
+          "total": 572753,
+          "sha": "788a5fd155731332d315656a4eaea62accc38893c932eec60d2069e0c4ab9276",
+          "handoff": {
+            "wall": 3.446161995001603,
+            "cpu": 1.4982950000000024,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 6.916481988999294,
+            "cpu": 2.965493000000002,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 8,
+          "salt": 11400714819323198485,
+          "tail": 558776,
+          "loader": 1077,
+          "packed": 12868,
+          "total": 572721,
+          "sha": "9d24dff7e346168a914de52eebbc03603959e502ee2419c8f300b7357b4570cc",
+          "handoff": {
+            "wall": 4.145958845001587,
+            "cpu": 1.6789190000000005,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 11.091774049993546,
+            "cpu": 4.678664999999995,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 8,
+          "salt": 11400714819323198485,
+          "tail": 558776,
+          "loader": 1077,
+          "packed": 12872,
+          "total": 572725,
+          "sha": "0f9c0359c92323ee36a4eac6b9a3e5866d0738b8ba09a0187c8f19641c70e52b",
+          "handoff": {
+            "wall": 4.090197167999577,
+            "cpu": 1.622085999999996,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 7.74393524700281,
+            "cpu": 3.0571780000000004,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 32,
+          "salt": 11400714819323198485,
+          "tail": 558752,
+          "loader": 1077,
+          "packed": 12900,
+          "total": 572729,
+          "sha": "d88469fea31a74b848ad70d06fb5dd7f45515629479f89e7b5ce2d68d9c0d72e",
+          "handoff": {
+            "wall": 3.0404068150019157,
+            "cpu": 1.284963999999988,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 12.780617769996752,
+            "cpu": 4.984210999999995,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 32,
+          "salt": 11400714819323198485,
+          "tail": 558752,
+          "loader": 1077,
+          "packed": 12904,
+          "total": 572733,
+          "sha": "d6a07a3b3dbfd539397a56cf88c82a145edf1914adbcdedbaf7a8c25d48db251",
+          "handoff": {
+            "wall": 2.606196180000552,
+            "cpu": 1.1646979999999942,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 6.814436281005328,
+            "cpu": 2.8174789999999987,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 128,
+          "salt": 11400714819323198485,
+          "tail": 558656,
+          "loader": 1077,
+          "packed": 13015,
+          "total": 572748,
+          "sha": "5e05c2b2f05dc4d9a2cb591c798718d39915a7e698f576d05a7feb9518a5aa96",
+          "handoff": {
+            "wall": 3.912762861000374,
+            "cpu": 1.6801229999999947,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 13.45951347299706,
+            "cpu": 5.815456999999995,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 128,
+          "salt": 11400714819323198485,
+          "tail": 558656,
+          "loader": 1077,
+          "packed": 13019,
+          "total": 572752,
+          "sha": "b9006fbd82519631e42d441e2a0cd7ee1cbd874a07f9bc82ab7fda9ae75bbd8b",
+          "handoff": {
+            "wall": 3.9205846580007346,
+            "cpu": 1.3452819999999974,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 16.245743473999028,
+            "cpu": 4.2542060000000035,
+            "peak_process_KiB": 34048
+          }
+        }
+      ],
+      "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+      "corpus": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "phase": "boundary",
+      "best": {
+        "shift": 8,
+        "share": false,
+        "stride": 0,
+        "policy": 0,
+        "cut": 0,
+        "salt": 11400714819323198485,
+        "tail": 558784,
+        "loader": 1077,
+        "packed": 12855,
+        "total": 572716,
+        "sha": "49099546e4b8726823aa870ccfc70dee9e80137f6bfd7e0c1ecf38c78a3d4a2f",
+        "handoff": {
+          "wall": 2.839834181002516,
+          "cpu": 1.21448,
+          "peak_process_KiB": 34048
+        },
+        "cost": {
+          "wall": 10.808600554002624,
+          "cpu": 4.410363,
+          "peak_process_KiB": 34048
+        }
+      },
+      "cost": {
+        "wall": 137.6227504760027,
+        "cpu": 53.149045,
+        "peak_process_KiB": 34048
+      },
+      "contest": "unresolved"
+    },
+    "address": {
+      "rows": [
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12855,
+          "total": 572716,
+          "sha": "49099546e4b8726823aa870ccfc70dee9e80137f6bfd7e0c1ecf38c78a3d4a2f",
+          "handoff": {
+            "wall": 4.338645963005547,
+            "cpu": 1.5176610000000004,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 16.948174885998014,
+            "cpu": 5.140867,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198487,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12855,
+          "total": 572716,
+          "sha": "8904ab8b14516628af05601c7042fe3e716ebba37031f9dc148e96465936d03c",
+          "handoff": {
+            "wall": 5.264146219997201,
+            "cpu": 1.3139890000000012,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 17.50381096699857,
+            "cpu": 4.814002,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198489,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12858,
+          "total": 572719,
+          "sha": "2050798f19c06c45635ac4d7769b2dd8f59d368080645006ce80257bedd289d3",
+          "handoff": {
+            "wall": 9.598387849000574,
+            "cpu": 2.035586000000002,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 21.197307166999963,
+            "cpu": 5.709284,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198491,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12846,
+          "total": 572707,
+          "sha": "d8c724839dcb3c38f2bcf6fff98792c76394a00b9d19d0196dfd323f47a1700b",
+          "handoff": {
+            "wall": 8.17628443799913,
+            "cpu": 1.8002010000000048,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 27.720352381998964,
+            "cpu": 7.342307000000002,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198493,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12854,
+          "total": 572715,
+          "sha": "edec296b01ef5d882861c4263a8b653f301bf573edc0053837ea736541859095",
+          "handoff": {
+            "wall": 4.277838175999932,
+            "cpu": 1.6244630000000022,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 12.17799209200166,
+            "cpu": 4.9754000000000005,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198495,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12865,
+          "total": 572726,
+          "sha": "8127fb570a3ef861677445c0db0beac4f6dff733cdbccc186821f30bf220335b",
+          "handoff": {
+            "wall": 5.265686014005041,
+            "cpu": 1.714621000000001,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 20.116405464999843,
+            "cpu": 6.256727999999999,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198497,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12853,
+          "total": 572714,
+          "sha": "26242ebf3f46f8a5e976f4bc30eb773b7c1c455dc7cb86a404afc21ba8156bc7",
+          "handoff": {
+            "wall": 8.402114908996737,
+            "cpu": 1.8944280000000049,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 30.45727033000003,
+            "cpu": 6.457425000000001,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198499,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12857,
+          "total": 572718,
+          "sha": "754c9f1ff30814bea96e9e9a66f094110e20b06284e88e09292bbb525994ed17",
+          "handoff": {
+            "wall": 8.887492982001277,
+            "cpu": 1.4639600000000002,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 24.274720915003854,
+            "cpu": 5.215556999999997,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198501,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12855,
+          "total": 572716,
+          "sha": "d8fdb69ff7ec143eed3aa442d8a128bd4ee2bade4b37c8dcd61631d686dd4930",
+          "handoff": {
+            "wall": 5.313427283996134,
+            "cpu": 1.5271199999999965,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 20.38480144299683,
+            "cpu": 5.279144000000002,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198503,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12878,
+          "total": 572739,
+          "sha": "43a879d24eb937bed9b14463d9ffa49ee0466e9968bebf382e800b5011d5a36b",
+          "handoff": {
+            "wall": 6.3328030060001765,
+            "cpu": 1.401132000000004,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 25.19910563799931,
+            "cpu": 5.470148000000002,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198505,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12852,
+          "total": 572713,
+          "sha": "2ea9181ebb680d042cfd43147c14d4d1fa78c48972fa2ae2fe3c2181612d5134",
+          "handoff": {
+            "wall": 5.4806336740002735,
+            "cpu": 1.7530140000000003,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 22.19455615199695,
+            "cpu": 5.532415,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198507,
+          "tail": 558784,
+          "loader": 1077,
+          "packed": 12862,
+          "total": 572723,
+          "sha": "e789f2387b9ad5e97edcaaaea8b47ae98cac06cc430490e8d2f4effd7374c7f1",
+          "handoff": {
+            "wall": 6.1461716550038545,
+            "cpu": 1.8558719999999909,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 18.244720276001317,
+            "cpu": 5.653298000000007,
+            "peak_process_KiB": 34048
+          }
+        }
+      ],
+      "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+      "corpus": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "phase": "address",
+      "best": {
+        "shift": 8,
+        "share": false,
+        "stride": 0,
+        "policy": 0,
+        "cut": 0,
+        "salt": 11400714819323198491,
+        "tail": 558784,
+        "loader": 1077,
+        "packed": 12846,
+        "total": 572707,
+        "sha": "d8c724839dcb3c38f2bcf6fff98792c76394a00b9d19d0196dfd323f47a1700b",
+        "handoff": {
+          "wall": 8.17628443799913,
+          "cpu": 1.8002010000000048,
+          "peak_process_KiB": 34048
+        },
+        "cost": {
+          "wall": 27.720352381998964,
+          "cpu": 7.342307000000002,
+          "peak_process_KiB": 34048
+        }
+      },
+      "cost": {
+        "wall": 262.93532241499634,
+        "cpu": 70.195644,
+        "peak_process_KiB": 34048
+      },
+      "contest": "unresolved"
+    },
+    "shared": {
+      "rows": [
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12736,
+          "total": 572622,
+          "sha": "b601794d4dc6614f0877403a172a1d521ae6edf6209c5947ddcaf7d40d7768ac",
+          "handoff": {
+            "wall": 4.631952991003345,
+            "cpu": 1.3916839999999997,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 27.47445627900015,
+            "cpu": 6.3739680000000005,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198485,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12740,
+          "total": 572626,
+          "sha": "e1732b2357b3d10c819abc537df90f2f8812f5e66453c350fa6ceefe762258e8",
+          "handoff": {
+            "wall": 4.215932794999389,
+            "cpu": 1.4439119999999992,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 9.152067276001617,
+            "cpu": 3.057377999999998,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198487,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12744,
+          "total": 572630,
+          "sha": "e99dff7e0163a96a72d7c5af72c930f8db8ad4174fdbcc4ed0654e7d9b4c63e8",
+          "handoff": {
+            "wall": 4.092856244002178,
+            "cpu": 1.3416530000000009,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 18.765971824999724,
+            "cpu": 5.626935000000001,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198487,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12748,
+          "total": 572634,
+          "sha": "95cff76aac4832cd0f08bec8203fcef9035b18de34597d8280ef175d4b8a9eb2",
+          "handoff": {
+            "wall": 5.793233270000201,
+            "cpu": 1.677500000000002,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 13.452134243001638,
+            "cpu": 3.438831999999998,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198489,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12747,
+          "total": 572633,
+          "sha": "cbb2c66061267ff9fd6db11ae6546feffaefa1630baab4714e1a2b276e04a8f3",
+          "handoff": {
+            "wall": 5.801957951000077,
+            "cpu": 1.974418,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 29.524709496996365,
+            "cpu": 8.955772,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198489,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12750,
+          "total": 572636,
+          "sha": "f93b265ad72697855a8308cd757ff14e1dccab8ac1fe89b279d4a1a1ba4bb5e9",
+          "handoff": {
+            "wall": 3.5471463819994824,
+            "cpu": 1.5733040000000003,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 9.986315217000083,
+            "cpu": 4.034163000000003,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198491,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12746,
+          "total": 572632,
+          "sha": "6c28e106251878c9bbd250c8f65420fa426c6165d0e5645060adce0d64d79b1c",
+          "handoff": {
+            "wall": 8.90173761999904,
+            "cpu": 1.9254509999999883,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 24.97301359899575,
+            "cpu": 6.167079000000001,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198491,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12749,
+          "total": 572635,
+          "sha": "1a72d2a51d8cfb8bf277c951eb068885758940dc689d07c8584ede3c2110c5bb",
+          "handoff": {
+            "wall": 4.785600003997388,
+            "cpu": 1.6714780000000005,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 12.552863930999592,
+            "cpu": 3.7406420000000082,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198493,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12743,
+          "total": 572629,
+          "sha": "e87be5fcf2627f1e24d2aaad304c9c3a14fdb9036a315f123ddbafcb53503344",
+          "handoff": {
+            "wall": 6.845795442997769,
+            "cpu": 1.908881000000001,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 26.642442454001866,
+            "cpu": 7.0410090000000025,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198493,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12746,
+          "total": 572632,
+          "sha": "921cdb0328e6a12d0fa93368565ab675318a5cc82d3ac7e82a2a3e5ffed2a8df",
+          "handoff": {
+            "wall": 4.656556047993945,
+            "cpu": 1.502886999999994,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 12.162128017000214,
+            "cpu": 3.399362999999994,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198495,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12751,
+          "total": 572637,
+          "sha": "633058bf74eb84ba2028fdab9459e3615594d6cd661e71e9d6b4cdf0f85c27b0",
+          "handoff": {
+            "wall": 5.734569433996512,
+            "cpu": 1.6667670000000072,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 19.82811145699816,
+            "cpu": 5.915373000000002,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198495,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12755,
+          "total": 572641,
+          "sha": "cafade6c17384c1e5a097608af236f2481bc7e1901ad52ffeb2d2aafc0215bfa",
+          "handoff": {
+            "wall": 7.498776710999664,
+            "cpu": 1.7293430000000072,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 15.298864027005038,
+            "cpu": 3.1487470000000073,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198497,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12741,
+          "total": 572627,
+          "sha": "6e48e270ede80259f1edd0a1463c400eee78a5791fbd28911180437f0beb4f3c",
+          "handoff": {
+            "wall": 5.687903965001169,
+            "cpu": 1.779365999999996,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 22.316806988994358,
+            "cpu": 6.036623999999989,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198497,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12745,
+          "total": 572631,
+          "sha": "8f3bfad2a117221e9fa4563f112cc19cfb74b381ae2f78ee4473deb1b44d8c10",
+          "handoff": {
+            "wall": 5.735988157997781,
+            "cpu": 1.6308870000000013,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 12.494537891994696,
+            "cpu": 3.4988600000000076,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 0,
+          "cut": 0,
+          "salt": 11400714819323198499,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12748,
+          "total": 572634,
+          "sha": "2a795e7981cecc0c43233594bf635fa903f64e2344d35b059da6a4fa37dc96e7",
+          "handoff": {
+            "wall": 3.9656861340044998,
+            "cpu": 1.6884660000000054,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 17.70802483100124,
+            "cpu": 5.99539,
+            "peak_process_KiB": 34048
+          }
+        },
+        {
+          "shift": 8,
+          "share": false,
+          "stride": 0,
+          "policy": 1,
+          "cut": 0,
+          "salt": 11400714819323198499,
+          "tail": 558784,
+          "loader": 1102,
+          "packed": 12751,
+          "total": 572637,
+          "sha": "34067e24bb4d1ee3c61bf7aab01d914ea19189aae26a2da335c8463ae6187a6d",
+          "handoff": {
+            "wall": 2.829924145997211,
+            "cpu": 1.581194999999994,
+            "peak_process_KiB": 34048
+          },
+          "cost": {
+            "wall": 7.277901326000574,
+            "cpu": 3.3922900000000027,
+            "peak_process_KiB": 34048
+          }
+        }
+      ],
+      "inner": "a42726c6e7a0d44ad273ce086f817af142b54bf52c767cd6371b883fda6d96ee",
+      "corpus": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "phase": "shared",
+      "best": {
+        "shift": 8,
+        "share": false,
+        "stride": 0,
+        "policy": 0,
+        "cut": 0,
+        "salt": 11400714819323198485,
+        "tail": 558784,
+        "loader": 1102,
+        "packed": 12736,
+        "total": 572622,
+        "sha": "b601794d4dc6614f0877403a172a1d521ae6edf6209c5947ddcaf7d40d7768ac",
+        "handoff": {
+          "wall": 4.631952991003345,
+          "cpu": 1.3916839999999997,
+          "peak_process_KiB": 34048
+        },
+        "cost": {
+          "wall": 27.47445627900015,
+          "cpu": 6.3739680000000005,
+          "peak_process_KiB": 34048
+        }
+      },
+      "cost": {
+        "wall": 287.10366720800084,
+        "cpu": 82.90545000000002,
+        "peak_process_KiB": 34048
+      },
+      "contest": "unresolved"
+    }
+  },
+  "final": {
+    "parent": "b601794d4dc6614f0877403a172a1d521ae6edf6209c5947ddcaf7d40d7768ac",
+    "packed": 12736,
+    "tail": 558784,
+    "loader": 1095,
+    "total": 572615,
+    "sha": "1f70139938a24aefd2c3edd36e392e9b505b223abe17147f248ebebd26476b13",
+    "cost": {
+      "wall": 10.641359200002626,
+      "cpu": 3.417462,
+      "peak_process_KiB": 33920
+    }
+  },
+  "certificate": {
+    "id": 76,
+    "sha": "1f70139938a24aefd2c3edd36e392e9b505b223abe17147f248ebebd26476b13",
+    "bytes": 572615,
+    "trials": 77,
+    "distinct": 74,
+    "proof": "e15ab9a8d9abffa6a2aa1be37d2b7aed42cdc68c2cdfca6061b4d573e2ed994d"
+  },
+  "verification": {
+    "wall": 229.86395622800046,
+    "cpu": 144.80732700000002,
+    "peak_process_KiB": 444352
+  }
+}
