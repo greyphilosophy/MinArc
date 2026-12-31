@@ -1,0 +1,23 @@
+{
+  "winner": "1f70139938a24aefd2c3edd36e392e9b505b223abe17147f248ebebd26476b13",
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "size": 3141622,
+  "files": 14,
+  "native": {
+    "wall": 3225.0640176679954,
+    "cpu": 2346.0078790000002,
+    "peak_process_KiB": 757656
+  },
+  "including_checks": {
+    "wall": 3225.3264336379943,
+    "cpu": 2346.1774859999996,
+    "peak_process_KiB": 757656
+  },
+  "cpu_seconds": {
+    "search_and_link": 358.93714400000005,
+    "certification": 144.80732700000002,
+    "replay_and_comparison": 2346.1774859999996,
+    "total": 2849.9219569999996
+  },
+  "scope": "Successful benchmark stages only. Excludes development retries and a separate interrupted control replay (SIGKILL after 2720.49 wall seconds, child CPU unavailable)."
+}
