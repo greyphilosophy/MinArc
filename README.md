@@ -277,3 +277,12 @@ General also tests [confidence-dependent learning and retention](proofs/LEARNING
 on the same ordinary groups as the joint rate search. Rebuild the native
 reader with `bash core/build.sh` before decoding JX01 mode 65. The
 new reader continues to decode previous modes. Slim is unchanged.
+
+### Optional PAQ-inspired models
+
+Build with `bash core/build.sh`, then use
+`python3 minarc.py compress input output.mna --paq` in General. This adds an
+online structural predictor and reversible file filters to the existing member
+competition. Old packets win ties. Compression takes an extra online pass.
+Readers predating this option cannot read winning OCP1 or OCF1 packets.
+Omit the flag for legacy output. See [the comparison and measurements](PAQ.md).

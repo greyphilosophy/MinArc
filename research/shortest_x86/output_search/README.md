@@ -1,5 +1,8 @@
 # Output-driven x86-64 search
 
+See [independent arithmetic synthesis](PREDICTION.md) for the 702,488-byte
+Calgary reader and the 21-program comparison.
+
 These commands are opt-in. Run from the repository root on Linux x86-64
 with Python 3.11+, GNU C++17, binutils and Lean 4.19. Use fresh output
 directories. A target file needs no prior compressor. A directory selects
