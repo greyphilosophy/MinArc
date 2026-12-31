@@ -20,6 +20,8 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
+lean -DwarningAsError=true -o "$build/Shannon.olean" proofs/Shannon.lean
+lean -DwarningAsError=true proofs/ShannonTests.lean
 lean -DwarningAsError=true proofs/Portfolio.lean
 (
   cd research/shortest_x86/recursive_contexts
