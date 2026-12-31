@@ -104,7 +104,13 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    speed=subs.add_parser('forecast-speed',help='compare serial, SIMD and parallel forecasts')
+    for arg in ('directory','seed','cache'):
+        speed.add_argument(arg,type=Path)
+    speed.add_argument('--workers',type=int,default=2)
     joint=subs.add_parser('joint-hidden',help='cross shared projections and positional bases')
+    joint.add_argument('--workers',type=int,default=0,help='enable bounded batched forecast workers')
+    joint.add_argument('--simd',action='store_true',help='share SIMD updates across banks')
     for arg in ('directory','seed','cache','calgary'):
         joint.add_argument(arg,type=Path)
     sharing=subs.add_parser('shared-corrections', help='discover grouped second-stage updates')
@@ -137,11 +143,16 @@ def main():
         print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
                          else optimizer.check(),indent=2))
         return
+    if args.command=='forecast-speed':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from shortest_x86.positional.parallel import bench as compare_speed
+        return compare_speed(args.directory.resolve(),args.seed.resolve(),args.cache.resolve(),args.workers)
     if args.command=='joint-hidden':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
         from shortest_x86.positional.joint import bench as joint_search
-        return joint_search(*(getattr(args,k).resolve() for k in ('directory','seed','cache','calgary')))
+        return joint_search(*(getattr(args,k).resolve() for k in ('directory','seed','cache','calgary')),workers=args.workers or int(args.simd),simd=args.simd)
     if args.command=='shared-corrections':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))

@@ -1,0 +1,37 @@
+{
+  "rows": [
+    {
+      "name": "reference",
+      "packed": 13243,
+      "total": 571248,
+      "sha": "15183dcab0d77feb8cec43ce00fadae4ad1cb9433c587fbfd558e4312ec6d89c",
+      "timing": {
+        "wall": 25.014275,
+        "user": 9.906374,
+        "system": 1.44302,
+        "cpu": 11.349394,
+        "max_process_KiB": 40704
+      }
+    },
+    {
+      "name": "simd",
+      "packed": 13283,
+      "total": 571288,
+      "sha": "8a4eb8ea62331b8ebe1642d7db5a1229f63b07fe5ea1841ad49050445898dfcd",
+      "timing": {
+        "wall": 2.449504,
+        "user": 1.786379,
+        "system": 0.300294,
+        "cpu": 2.086673,
+        "max_process_KiB": 40876
+      }
+    }
+  ],
+  "total": {
+    "wall": 27.668759,
+    "user": 11.717734,
+    "system": 1.822043,
+    "cpu": 13.539777,
+    "max_process_KiB": 40876
+  }
+}

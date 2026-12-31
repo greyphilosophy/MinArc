@@ -1,5 +1,7 @@
 # Positional discovery for the Calgary mask reader
 
+See [parallel forecasts](Speed.md) for SIMD and worker options.
+
 See the [joint hidden-unit and positional search](Joint.md) for the 571,248-byte program.
 
 **Follow-up minimum: 571304 bytes.** See the joint layout experiment below. The first experiment holds the predictor table layout fixed.

@@ -32,7 +32,7 @@ def model(src, name):
     return compile_graph(src, (2, 0, 1))
 
 
-def bench(root, seed, cache, cal):
+def bench(root, seed, cache, cal, workers=0, simd=False):
     t = clock()
     root.mkdir()
     raw, _ = target(cal)
@@ -66,8 +66,20 @@ def bench(root, seed, cache, cal):
     ledger = dict(
         plan=plan, admitted=sum(r[-1] <= 107 for r in rows), setup=elapsed(t), rows=[]
     )
+    if workers:
+        from .parallel import prepare
+
+        ledger["precompute"] = []
     packet = (seed / "packet").read_bytes()
-    for name in ["control", "loop1", "fanout", "scale", "loop0", "loop2"]:
+    names = ["control", "loop1", "fanout", "scale", "loop0", "loop2"]
+    for index, name in enumerate(names):
+        if workers and index % workers == 0:
+            batch = root / f"batch-{index}"
+            ledger["precompute"].append(
+                prepare(
+                    batch, seed, cache, workers, names[index : index + workers], simd
+                )
+            )
         start = clock()
         d = root / name
         d.mkdir()
@@ -76,18 +88,23 @@ def bench(root, seed, cache, cal):
         (d / "adaptive_expert.h").write_text(
             model((seed / "adaptive_expert.h").read_text(), name)
         )
-        run(
-            d,
-            "g++",
-            "-O3",
-            "-ffp-contract=off",
-            "-I",
-            d,
-            X / "architecture/forecast.cpp",
-            "-o",
-            "forecast",
-        )
-        tape = run(d, "./forecast", cache / "signals", cache / "levels", "18022496")
+        if workers:
+            source = batch / name / "tape"
+            tape = source.read_bytes()
+            source.unlink()
+        else:
+            run(
+                d,
+                "g++",
+                "-O3",
+                "-ffp-contract=off",
+                "-I",
+                d,
+                X / "architecture/forecast.cpp",
+                "-o",
+                "forecast",
+            )
+            tape = run(d, "./forecast", cache / "signals", cache / "levels", "18022496")
         (d / "side").write_bytes(packet[-22848:-18275])
         run(d, root / "trace", "0", "8", input=tape)
         main = (d / "main").read_bytes()
@@ -142,7 +159,7 @@ def bench(root, seed, cache, cal):
     d, code, payload = winner
     stamp = clock()
     (d / "c").write_text((root / "table").read_text())
-    (d / "forecast").unlink()
+    (d / "forecast").unlink(missing_ok=True)
     shutil.move(root / "forecast", d / "forecast")
     image(d, code, payload, True)
     decoded = run(d, "./image")

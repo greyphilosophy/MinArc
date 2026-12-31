@@ -1,0 +1,225 @@
+{
+  "baseline": {
+    "peak": 1,
+    "rows": [
+      {
+        "name": "control",
+        "wall": 57.912334491004,
+        "child_cpu": 51.79534,
+        "trace": "42f5db56d716e07915e770b7dc5389a02139f99d38fb380d6b575d23d4431347",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop1",
+        "wall": 49.432808131001366,
+        "child_cpu": 35.23521,
+        "trace": "063483d3c4b49918b20c8a57c9a821a498460ca0a094c6f8d5a4015ecfe45a53",
+        "host_bytes": 20632
+      },
+      {
+        "name": "fanout",
+        "wall": 17.43652830999781,
+        "child_cpu": 13.59489,
+        "trace": "d92676c60b73e2c67c8dafad37ab4274d5b5199daedda2cdf870e7cd41faa65f",
+        "host_bytes": 20632
+      },
+      {
+        "name": "scale",
+        "wall": 77.30237557899818,
+        "child_cpu": 59.65946,
+        "trace": "1aae9f89f16bba0c972af976a11c0d603e0fef040d9bfc16bda5e5527780aa76",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop0",
+        "wall": 19.323835408999003,
+        "child_cpu": 17.73032,
+        "trace": "f11bb749d44df6372c4f89622745be592563975c9b92750adcc1758427521a83",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop2",
+        "wall": 70.0208311420065,
+        "child_cpu": 49.49129,
+        "trace": "4bc12c5277c3b5d8cbea65aa4f21462a5cd1ddeade525987d96b072a4b94b7ab",
+        "host_bytes": 20632
+      }
+    ],
+    "timing": {
+      "wall": 291.585413,
+      "user": 218.217059,
+      "system": 16.011562,
+      "cpu": 234.228621,
+      "max_process_KiB": 36864
+    }
+  },
+  "vector": {
+    "peak": 1,
+    "rows": [
+      {
+        "name": "control",
+        "wall": 19.364317343999573,
+        "child_cpu": 11.9673,
+        "trace": "42f5db56d716e07915e770b7dc5389a02139f99d38fb380d6b575d23d4431347",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop1",
+        "wall": 16.035100765999232,
+        "child_cpu": 11.81066,
+        "trace": "063483d3c4b49918b20c8a57c9a821a498460ca0a094c6f8d5a4015ecfe45a53",
+        "host_bytes": 20632
+      },
+      {
+        "name": "fanout",
+        "wall": 12.793334957998013,
+        "child_cpu": 10.35856,
+        "trace": "d92676c60b73e2c67c8dafad37ab4274d5b5199daedda2cdf870e7cd41faa65f",
+        "host_bytes": 20632
+      },
+      {
+        "name": "scale",
+        "wall": 11.742843440995784,
+        "child_cpu": 10.04085,
+        "trace": "1aae9f89f16bba0c972af976a11c0d603e0fef040d9bfc16bda5e5527780aa76",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop0",
+        "wall": 11.936726161002298,
+        "child_cpu": 10.09025,
+        "trace": "f11bb749d44df6372c4f89622745be592563975c9b92750adcc1758427521a83",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop2",
+        "wall": 12.01903890199901,
+        "child_cpu": 10.287,
+        "trace": "4bc12c5277c3b5d8cbea65aa4f21462a5cd1ddeade525987d96b072a4b94b7ab",
+        "host_bytes": 20632
+      }
+    ],
+    "timing": {
+      "wall": 83.919202,
+      "user": 61.762528,
+      "system": 5.264164,
+      "cpu": 67.026692,
+      "max_process_KiB": 37120
+    }
+  },
+  "parallel": {
+    "peak": 2,
+    "rows": [
+      {
+        "name": "control",
+        "wall": 11.16137493000133,
+        "child_cpu": 9.29034,
+        "trace": "42f5db56d716e07915e770b7dc5389a02139f99d38fb380d6b575d23d4431347",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop1",
+        "wall": 123.3996831359982,
+        "child_cpu": 79.43702,
+        "trace": "063483d3c4b49918b20c8a57c9a821a498460ca0a094c6f8d5a4015ecfe45a53",
+        "host_bytes": 20632
+      },
+      {
+        "name": "fanout",
+        "wall": 12.75216300500324,
+        "child_cpu": 10.70798,
+        "trace": "d92676c60b73e2c67c8dafad37ab4274d5b5199daedda2cdf870e7cd41faa65f",
+        "host_bytes": 20632
+      },
+      {
+        "name": "scale",
+        "wall": 11.455132723000133,
+        "child_cpu": 9.80842,
+        "trace": "1aae9f89f16bba0c972af976a11c0d603e0fef040d9bfc16bda5e5527780aa76",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop0",
+        "wall": 11.61434793099761,
+        "child_cpu": 9.92308,
+        "trace": "f11bb749d44df6372c4f89622745be592563975c9b92750adcc1758427521a83",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop2",
+        "wall": 12.298982373999024,
+        "child_cpu": 10.28275,
+        "trace": "4bc12c5277c3b5d8cbea65aa4f21462a5cd1ddeade525987d96b072a4b94b7ab",
+        "host_bytes": 20632
+      }
+    ],
+    "timing": {
+      "wall": 123.41072,
+      "user": 118.481433,
+      "system": 14.98864,
+      "cpu": 133.470073,
+      "max_process_KiB": 37120
+    }
+  },
+  "parallel_base": {
+    "peak": 2,
+    "rows": [
+      {
+        "name": "control",
+        "wall": 55.528475649996835,
+        "child_cpu": 49.62519,
+        "trace": "42f5db56d716e07915e770b7dc5389a02139f99d38fb380d6b575d23d4431347",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop1",
+        "wall": 42.21140566899703,
+        "child_cpu": 39.6688,
+        "trace": "063483d3c4b49918b20c8a57c9a821a498460ca0a094c6f8d5a4015ecfe45a53",
+        "host_bytes": 20632
+      },
+      {
+        "name": "fanout",
+        "wall": 86.37286113199661,
+        "child_cpu": 78.43979,
+        "trace": "d92676c60b73e2c67c8dafad37ab4274d5b5199daedda2cdf870e7cd41faa65f",
+        "host_bytes": 20632
+      },
+      {
+        "name": "scale",
+        "wall": 22.19963481799641,
+        "child_cpu": 17.6831,
+        "trace": "1aae9f89f16bba0c972af976a11c0d603e0fef040d9bfc16bda5e5527780aa76",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop0",
+        "wall": 35.69602431900421,
+        "child_cpu": 31.54297,
+        "trace": "f11bb749d44df6372c4f89622745be592563975c9b92750adcc1758427521a83",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop2",
+        "wall": 52.03006069200637,
+        "child_cpu": 50.33796,
+        "trace": "4bc12c5277c3b5d8cbea65aa4f21462a5cd1ddeade525987d96b072a4b94b7ab",
+        "host_bytes": 20632
+      }
+    ],
+    "timing": {
+      "wall": 193.971815,
+      "user": 253.30161,
+      "system": 21.29077,
+      "cpu": 274.59238,
+      "max_process_KiB": 37120
+    }
+  },
+  "total": {
+    "wall": 692.901439,
+    "user": 651.770053,
+    "system": 57.562718,
+    "cpu": 709.332771,
+    "max_process_KiB": 37120
+  }
+}

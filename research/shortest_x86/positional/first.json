@@ -1,0 +1,192 @@
+{
+  "setup": {
+    "wall": 1.198831,
+    "user": 0.705644,
+    "system": 0.334247,
+    "cpu": 1.039891,
+    "max_process_KiB": 14592
+  },
+  "base_build": {
+    "wall": 6.294415,
+    "user": 4.430355,
+    "system": 1.005307,
+    "cpu": 5.435662,
+    "max_process_KiB": 65452
+  },
+  "simd_build": {
+    "wall": 5.683417,
+    "user": 4.295007,
+    "system": 0.69338,
+    "cpu": 4.988387,
+    "max_process_KiB": 65964
+  },
+  "baseline": {
+    "peak": 1,
+    "rows": [
+      {
+        "name": "control",
+        "wall": 20.716619515995262,
+        "child_cpu": 17.80159,
+        "trace": "42f5db56d716e07915e770b7dc5389a02139f99d38fb380d6b575d23d4431347",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop1",
+        "wall": 23.54063866299839,
+        "child_cpu": 20.22192,
+        "trace": "063483d3c4b49918b20c8a57c9a821a498460ca0a094c6f8d5a4015ecfe45a53",
+        "host_bytes": 20632
+      },
+      {
+        "name": "fanout",
+        "wall": 22.10554329599836,
+        "child_cpu": 19.05708,
+        "trace": "d92676c60b73e2c67c8dafad37ab4274d5b5199daedda2cdf870e7cd41faa65f",
+        "host_bytes": 20632
+      },
+      {
+        "name": "scale",
+        "wall": 21.50540878299944,
+        "child_cpu": 18.38154,
+        "trace": "1aae9f89f16bba0c972af976a11c0d603e0fef040d9bfc16bda5e5527780aa76",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop0",
+        "wall": 21.306691261997912,
+        "child_cpu": 18.05112,
+        "trace": "f11bb749d44df6372c4f89622745be592563975c9b92750adcc1758427521a83",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop2",
+        "wall": 20.112177318005706,
+        "child_cpu": 17.47699,
+        "trace": "4bc12c5277c3b5d8cbea65aa4f21462a5cd1ddeade525987d96b072a4b94b7ab",
+        "host_bytes": 20632
+      }
+    ],
+    "timing": {
+      "wall": 129.292659,
+      "user": 109.524149,
+      "system": 3.323279,
+      "cpu": 112.847428,
+      "max_process_KiB": 65964
+    }
+  },
+  "total": {
+    "wall": 451.125586,
+    "user": 408.165697,
+    "system": 37.324936,
+    "cpu": 445.490633,
+    "max_process_KiB": 65964
+  },
+  "vector": {
+    "peak": 1,
+    "rows": [
+      {
+        "name": "control",
+        "wall": 85.73322943099629,
+        "child_cpu": 73.49165,
+        "trace": "42f5db56d716e07915e770b7dc5389a02139f99d38fb380d6b575d23d4431347",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop1",
+        "wall": 54.2485211739986,
+        "child_cpu": 48.54783,
+        "trace": "063483d3c4b49918b20c8a57c9a821a498460ca0a094c6f8d5a4015ecfe45a53",
+        "host_bytes": 20632
+      },
+      {
+        "name": "fanout",
+        "wall": 13.28473269600363,
+        "child_cpu": 12.16328,
+        "trace": "d92676c60b73e2c67c8dafad37ab4274d5b5199daedda2cdf870e7cd41faa65f",
+        "host_bytes": 20632
+      },
+      {
+        "name": "scale",
+        "wall": 14.69645101900096,
+        "child_cpu": 12.36963,
+        "trace": "1aae9f89f16bba0c972af976a11c0d603e0fef040d9bfc16bda5e5527780aa76",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop0",
+        "wall": 13.705513476001215,
+        "child_cpu": 11.23986,
+        "trace": "f11bb749d44df6372c4f89622745be592563975c9b92750adcc1758427521a83",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop2",
+        "wall": 13.296832792002533,
+        "child_cpu": 10.85448,
+        "trace": "4bc12c5277c3b5d8cbea65aa4f21462a5cd1ddeade525987d96b072a4b94b7ab",
+        "host_bytes": 20632
+      }
+    ],
+    "timing": {
+      "wall": 194.982291,
+      "user": 160.117269,
+      "system": 15.179001,
+      "cpu": 175.29627,
+      "max_process_KiB": 65964
+    }
+  },
+  "parallel": {
+    "peak": 2,
+    "rows": [
+      {
+        "name": "control",
+        "wall": 19.79793141099799,
+        "child_cpu": 12.5646,
+        "trace": "42f5db56d716e07915e770b7dc5389a02139f99d38fb380d6b575d23d4431347",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop1",
+        "wall": 25.443796057006693,
+        "child_cpu": 18.11541,
+        "trace": "063483d3c4b49918b20c8a57c9a821a498460ca0a094c6f8d5a4015ecfe45a53",
+        "host_bytes": 20632
+      },
+      {
+        "name": "fanout",
+        "wall": 55.80627768399427,
+        "child_cpu": 45.94986,
+        "trace": "d92676c60b73e2c67c8dafad37ab4274d5b5199daedda2cdf870e7cd41faa65f",
+        "host_bytes": 20632
+      },
+      {
+        "name": "scale",
+        "wall": 11.240750912002113,
+        "child_cpu": 9.22219,
+        "trace": "1aae9f89f16bba0c972af976a11c0d603e0fef040d9bfc16bda5e5527780aa76",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop0",
+        "wall": 32.216452107000805,
+        "child_cpu": 18.56677,
+        "trace": "f11bb749d44df6372c4f89622745be592563975c9b92750adcc1758427521a83",
+        "host_bytes": 20632
+      },
+      {
+        "name": "loop2",
+        "wall": 44.74373051900329,
+        "child_cpu": 36.85201,
+        "trace": "4bc12c5277c3b5d8cbea65aa4f21462a5cd1ddeade525987d96b072a4b94b7ab",
+        "host_bytes": 20632
+      }
+    ],
+    "timing": {
+      "wall": 113.665847,
+      "user": 129.089494,
+      "system": 16.788292,
+      "cpu": 145.877786,
+      "max_process_KiB": 65964
+    }
+  }
+}
