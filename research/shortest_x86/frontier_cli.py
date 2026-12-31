@@ -78,6 +78,12 @@ def main():
     modes=structures.add_mutually_exclusive_group()
     modes.add_argument('--audit',action='store_true',help='check frozen ledgers and Lean without Calgary')
     modes.add_argument('--rebuild-only',action='store_true',help='rebuild the published winner and compare its digest, skipping native replay')
+    branches=subs.add_parser('branches',help='prune Calgary predictor and transform choices')
+    mode=branches.add_mutually_exclusive_group()
+    mode.add_argument('--audit',action='store_true')
+    mode.add_argument('--compare',action='store_true',help='also replay the full grid')
+    for arg in ['inputs','calgary','directory']:
+        branches.add_argument(arg,type=Path,nargs='?')
     ir=subs.add_parser('intermediate',help='compare complete Calgary paths through decoded events')
     ir.add_argument('--prune',action='store_true',help='bound equivalent loader branches before emission')
     ir.add_argument('--compare',action='store_true',help='also rebuild all 80 images with --prune')
@@ -110,6 +116,14 @@ def main():
     if args.command=='context-rank':
         from context_rank.search import benchmark
         return benchmark(args.control,args.calgary,args.directory)
+    if args.command=='branches':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
+        import branch_search
+        if (args.audit and args.inputs) or (not args.audit and not args.directory):
+            branches.error('expected --audit or INPUTS CALGARY NEW_DIRECTORY')
+        print(json.dumps(branch_search.run(args)))
+        return
     if args.command=='intermediate':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parent/'classes'))
