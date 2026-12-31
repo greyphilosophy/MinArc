@@ -123,3 +123,12 @@ generation, the historical archive comparison, transfer and CI. The
 warm-cache benchmark includes its Python orchestration and child processes
 from input checks through selection. Startup imports and final JSON writing
 fall outside that timer.
+
+The selected ELF passed a separate unmodified native replay in an empty
+working directory, with closed input and an empty environment. The
+replay harness checked all 3,141,622 output bytes and the 14 individual
+member hashes. The child used 1,063.248 CPU seconds and 757,688 KiB peak
+RSS. Including verification, native.json records 1,063.434 CPU and
+1,110.847 wall seconds. The measured search, winning replay and Lean
+checks total 1,985.874 CPU seconds. Exploratory work and the separate
+571,516-byte pilot replay are outside that figure.
