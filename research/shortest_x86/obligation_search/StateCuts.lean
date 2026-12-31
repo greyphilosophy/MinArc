@@ -58,7 +58,15 @@ theorem incompatible (d v a b c e f g : UInt8)
     (outputs : b ≠ e ∧ b ≠ g ∧ e ≠ g)
     (deltas : b-a ≠ e-c ∧ b-a ≠ g-f ∧ e-c ≠ g-f) : False := by
   unfold edge at *
-  rcases ab with h|h <;> rcases ce with j|j <;> rcases fg with k|k <;> grind
+  rcases ab with h|h <;> rcases ce with j|j
+  · exact deltas.1 (h.trans j.symm)
+  · rcases fg with k|k
+    · exact deltas.2.1 (h.trans k.symm)
+    · exact outputs.2.2 (j.trans k.symm)
+  · rcases fg with k|k
+    · exact deltas.2.2 (j.trans k.symm)
+    · exact outputs.2.1 (h.trans k.symm)
+  · exact outputs.1 (h.trans j.symm)
 
 -- A successful indexed load determines AL until the implicit store.
 -- The optional compare and reset only affect the next address.
