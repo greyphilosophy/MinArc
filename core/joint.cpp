@@ -180,10 +180,11 @@ static void decode(istream &in){
 }
 
 #ifdef JX_READ
+#include "paq_contexts.h"
 // A decoder-only installation can omit core/online and retain OCM1/OCX1.
 static void legacy(istream &in,U size){
     char magic[4];require(size>=17 && size<=block+12 && in.read(magic,4) &&
-                          (!memcmp(magic,"OCM1",4)||!memcmp(magic,"OCX1",4)));
+                          (!memcmp(magic,"OCM1",4)||!memcmp(magic,"OCX1",4)||!memcmp(magic,"OCP1",4)));
     U n=rd(in),crc=rd(in);
     require(n&&n<=block);
     Bytes packet(size-12);
@@ -194,7 +195,10 @@ static void legacy(istream &in,U size){
         AC ac;init(ac,move(packet));
         out.resize(pad+n);
         vector<Cell> cells(1<<25);vector<U> last(1<<21);
-        online_model<true>(out,ac,cells,last);
+        if(magic[2]=='P'){
+            auto context=make_unique<PaqContexts>();
+            online_model<true>(out,ac,cells,last,context.get());
+        }else online_model<true>(out,ac,cells,last);
         ac.check_end();out.erase(out.begin(),out.begin()+pad);
     }
     require(crc32(0,out.data(),n)==crc);

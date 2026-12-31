@@ -95,6 +95,10 @@ def image_upgrade(data, src, prior, temp, sizes):
     sizes["images"]=len(packet)
     return packet if len(packet)<len(prior) else prior
 
+def paq_choice(old, new):
+    return new if len(new) < len(old) else old
+
+
 def member(data, temp, online=True, retain=None, experts=True, ledger=None, joint=True):
     if len(data) <= 80:
         return b'\0'+data
@@ -172,7 +176,7 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False):
     if automatic:
         from optimization import automatic as router
         audit=router.ledger(HEADER.size)
@@ -320,6 +324,25 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 required.add(MEMBER_REVISION[b"A"])
             if bank and buf[0] in TAGS:
                 bank_used=True
+            if paq and 4096 <= len(data) <= 64*MIB:
+                old_size = len(buf)
+                with tempfile.TemporaryDirectory(dir=temp) as td:
+                    source, trial = Path(td)/"source", Path(td)/"trial"
+                    source.write_bytes(data)
+                    run("online", ["paq", source], td, trial)
+                    packet = trial.read_bytes()
+                    check(len(packet)>=17 and packet[:4]==b"OCP1" and
+                          int.from_bytes(packet[4:8],"little")==len(data), "invalid OCP1")
+                    buf = paq_choice(buf, packet)
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1]["paq"]=len(packet)
+                from optimization import paq_filters
+                for packet in paq_filters.offers(data):
+                    buf = paq_choice(buf, packet)
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1]["filter_"+str(packet[4])]=len(packet)
+                if stats is not None:
+                    stats["paq_saved"] = stats.get("paq_saved", 0) + old_size - len(buf)
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
@@ -340,7 +363,7 @@ def uncode(src,temp,out,cache=()):
             signature=f.read(4)
         if signature==b"JX01":
             run("joint_read",["d",src],temp,out)
-        elif signature in (b"OCM1",b"OCX1"):
+        elif signature in (b"OCM1",b"OCX1",b"OCP1"):
             run("online" if (CORE/"online").is_file() else "joint_read",["d",src],temp,out)
         else:
             run("restore",[src],temp,out)
@@ -356,6 +379,9 @@ def decode_member(data, n, size, magic, members, temp):
         return restore_layout(data, n, lambda pkt: read_outcome(pkt, temp))
     if magic in FLAGGED_BANK and data[0] in TAGS:
         raise ValueError("missing bank flag")
+    if data[:4] == b"OCF1" and not SLIM:
+        from optimization import paq_filters
+        return paq_filters.restore(data, n)
     if tag == b"R":
         check(len(data) == 2, "invalid repeat")
         return data[1:] * n
@@ -491,6 +517,8 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--paq",action="store_true",
+                               help="offer structural models and filters (requires OCP1/OCF1 reader)")
                 p.add_argument("--steiner",action="store_true",
                                help="compare shared-predictor and legacy reconstruction pages (MNA6)")
                 p.add_argument("--no-auto",action="store_true",
@@ -544,6 +572,8 @@ def main():
         p.add_argument("--cache",type=Path)
         p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
     args=parser.parse_args()
+    if getattr(args,"paq",False) and (args.general_only or args.no_experts):
+        parser.error("--paq requires online experts")
     if getattr(args,"function_depth",None) is not None:
         check(args.functions and 1<=args.function_depth<=32,
               "--function-depth requires --functions and a depth of 1..32")
@@ -626,7 +656,7 @@ def main():
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
-                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner)
+                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,paq=not SLIM and args.paq)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -683,6 +713,9 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if "paq_saved" in stats:
+            report["paq_saved"] = stats.pop("paq_saved")
+            incumbent += report["paq_saved"]
         if 'reconstruction' in stats and 'plans' in stats['reconstruction']:
             stats['reconstruction']['selected_bytes']=incumbent
             incumbent=stats['reconstruction']['prior_bytes']
