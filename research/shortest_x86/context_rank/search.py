@@ -49,6 +49,11 @@ def schedule(rows,signed):
 
 def solve(b):
     require(sha256(b).hexdigest()==BASE)
+    return repack(b)
+
+def repack(b):
+    """Apply to sibling builds. Callers must verify the full inner handoff."""
+    require(len(b)>1098 and b[1097]==66)
     masks=b[994:1098].split(b'B')[:-1]
     require(len(masks)==32)
     # A zero mask needs one explicit last byte. Every other mask is big endian.

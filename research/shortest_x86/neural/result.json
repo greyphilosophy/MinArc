@@ -1,0 +1,206 @@
+{
+  "rows": [
+    {
+      "total": 571341,
+      "sha": "134c3108ff846a345b00c46ff29b67d8ecce6c48b66392114842a01dc7d49e96",
+      "inner": "ccf2a821d0654b3fcd5089df818aee6ac2a10d9a6c13362db8fdeeb8dc513d36",
+      "main": 496418,
+      "packed": 13209,
+      "name": "control",
+      "timing": {
+        "wall": 74.589735,
+        "user": 47.573773,
+        "system": 26.431347,
+        "cpu": 74.00512,
+        "max_process_KiB": 601600
+      }
+    },
+    {
+      "total": 571555,
+      "sha": "04585a9ad58c95ad4d42f5f05b92c58419dad70ad8c5ee3210931037badd273b",
+      "inner": "732bfdec40d0ed41d832384b0c2bc82338d098a14a9806c86fcfa8d3ed7391c4",
+      "main": 496260,
+      "packed": 13581,
+      "name": "full",
+      "contexts": 12,
+      "weights": [
+        6,
+        3,
+        2,
+        6,
+        7,
+        7,
+        5,
+        2,
+        6,
+        1,
+        -2,
+        4,
+        -2,
+        -7,
+        -2,
+        -18
+      ],
+      "estimated_bytes": 158.73248597576554,
+      "timing": {
+        "wall": 35.767978,
+        "user": 33.173589,
+        "system": 1.859282,
+        "cpu": 35.032871,
+        "max_process_KiB": 601600
+      }
+    },
+    {
+      "total": 571492,
+      "sha": "f4a39260548118c4446315ca9f7dede56a0f292534eac608bf32082f0af0269f",
+      "inner": "55cbaf7d9357d3fab676ebe1dcaa5166553d65bc714b3088bff81bd310819f16",
+      "main": 496296,
+      "packed": 13482,
+      "name": "pruned4",
+      "contexts": 4,
+      "weights": [
+        7,
+        11,
+        7,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "estimated_bytes": 118.60605264063238,
+      "timing": {
+        "wall": 41.91405,
+        "user": 37.922528,
+        "system": 3.165084,
+        "cpu": 41.087612,
+        "max_process_KiB": 601600
+      }
+    },
+    {
+      "total": 571508,
+      "sha": "8d73c744be18ca941198bfe3b1b75c4f4077921ca5cd0286723afe93bec563a3",
+      "inner": "24e41befacfe0c0a424cf017fcab5d14754e6cb78d8232ecb37cb6ea4cd148d9",
+      "main": 496411,
+      "packed": 13383,
+      "name": "pruned0",
+      "contexts": 0,
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -11,
+        0,
+        0
+      ],
+      "estimated_bytes": 6.829348361570327,
+      "timing": {
+        "wall": 34.987963,
+        "user": 21.293539,
+        "system": 3.183034,
+        "cpu": 24.476573,
+        "max_process_KiB": 601600
+      }
+    }
+  ],
+  "fit": {
+    "wall": 20.105608,
+    "user": 19.353315,
+    "system": 0.956421,
+    "cpu": 20.309736,
+    "max_process_KiB": 601600
+  },
+  "selected": "control",
+  "trace": "c93140997ff5d35bca5f024c4f2d7783ad64289c9b0bf257b2b0b78c1508d58c",
+  "cached": {
+    "sha": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "size": 3141622,
+    "timing": {
+      "wall": 239.196384,
+      "user": 109.039976,
+      "system": 7.399652,
+      "cpu": 116.439628,
+      "max_process_KiB": 601600
+    }
+  },
+  "total": {
+    "wall": 456.249181,
+    "user": 269.165134,
+    "system": 45.509361,
+    "cpu": 314.674495,
+    "max_process_KiB": 601600
+  },
+  "validation": {
+    "build": {
+      "total": 571555,
+      "sha": "04585a9ad58c95ad4d42f5f05b92c58419dad70ad8c5ee3210931037badd273b",
+      "inner": "732bfdec40d0ed41d832384b0c2bc82338d098a14a9806c86fcfa8d3ed7391c4",
+      "main": 496260,
+      "packed": 13581,
+      "name": "full",
+      "contexts": 12,
+      "weights": [
+        6,
+        3,
+        2,
+        6,
+        7,
+        7,
+        5,
+        2,
+        6,
+        1,
+        -2,
+        4,
+        -2,
+        -7,
+        -2,
+        -18
+      ],
+      "estimated_bytes": 158.73248597576554,
+      "timing": {
+        "wall": 81.503226,
+        "user": 61.47683,
+        "system": 4.178099,
+        "cpu": 65.654929,
+        "max_process_KiB": 77724
+      }
+    },
+    "check": {
+      "sha": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "size": 3141622,
+      "timing": {
+        "wall": 810.147005,
+        "user": 437.565769,
+        "system": 18.062221,
+        "cpu": 455.62799,
+        "max_process_KiB": 241648
+      }
+    },
+    "total": {
+      "wall": 894.333881,
+      "user": 501.15239,
+      "system": 23.10111,
+      "cpu": 524.2535,
+      "max_process_KiB": 241648
+    }
+  }
+}
