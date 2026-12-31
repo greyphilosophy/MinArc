@@ -27,6 +27,9 @@ jobs:
       - run: python3 research/shortest_x86/frontier_cli.py followers obligations
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Quant.lean
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Prices.lean
+      - run: lean -DwarningAsError=true research/shortest_x86/quant/Region.lean
+      - run: python3 -m research.shortest_x86.quant.evidence suffix-envelope.json followers-envelope.json
+      - run: python3 -m unittest research.shortest_x86.quant.test_region research.shortest_x86.quant.test_envelope
       - run: python3 -m unittest research.shortest_x86.quant.test_quant
       - run: lean -DwarningAsError=true proofs/Spatial.lean
       - run: python3 -m unittest -v test_sfx test_structured test_archive_dispatch test_spatial test_partial

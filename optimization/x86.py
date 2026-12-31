@@ -14,6 +14,8 @@ if __name__=='__main__':
         from research.shortest_x86.successors.cli import main
         main(args[1:])
         raise SystemExit(0)
+    if args and args[0]=='quant-envelope':
+        sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.quant.envelope', *args[1:]]))
     if args and args[0]=='quant':
         sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.quant.search', *args[1:]]))
     tools={
