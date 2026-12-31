@@ -163,6 +163,14 @@ lean -DwarningAsError=true research/shortest_x86/positional/Positional.lean
 (cd research/shortest_x86 && python3 -m unittest positional.test_search)
 
 (
+  cd research/shortest_x86/derivative
+  lean -DwarningAsError=true -o "$build/Learning.olean" Learning.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
+)
+python3 -m unittest research.shortest_x86.derivative.test_search
+python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
+
+(
   cd research/shortest_x86/sharing
   lean -DwarningAsError=true -o "$build/Shared.olean" Shared.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
