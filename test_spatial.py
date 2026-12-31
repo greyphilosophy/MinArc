@@ -61,7 +61,7 @@ class Spatial(unittest.TestCase):
         self.assertEqual([r["payload"] for r in rows[8:12]], [18046,17629,17472,17363])
         self.assertEqual([r["payload"] for r in rows[12:]], [17250,17312,17353,17281,17338,17139])
         self.assertEqual(receipt["minimum"],17244)
-        self.assertEqual(tuple(r['mode'] for r in rows), minarc.SPATIAL_MODES)
+        self.assertEqual(tuple(r["mode"] for r in rows), minarc.SPATIAL_MODES[:18])
         overhead = minarc.HEADER.size + minarc.FRAME.size
         for r in rows:
             self.assertEqual(r['total'], overhead + 17 + r['payload'])
@@ -125,7 +125,8 @@ class Spatial(unittest.TestCase):
             self.assertEqual(subprocess.check_output([exe,'d',packet]),raw)
 
     def test_five_offers(self):
-        self.assertEqual(minarc.SPATIAL_MODES[-6:], (65,66,68,72,80,95))
+        self.assertEqual(minarc.SPATIAL_MODES[12:18], (65,66,68,72,80,95))
+        self.assertIn(97, minarc.SPATIAL_MODES)
         import random
         with tempfile.TemporaryDirectory() as td:
             src = Path(td)/'source'
@@ -134,7 +135,7 @@ class Spatial(unittest.TestCase):
             for raw in (bytes(4096), random.Random(31).randbytes(4106),
                         bytes([0x88,0xf0,0x11,0x33])*1024):
                 src.write_bytes(raw)
-                for mode in (65,66,68,72,80,95):
+                for mode in minarc.SPATIAL_MODES[12:]:
                     wire = subprocess.check_output([exe,'c',src,str(mode)])
                     self.assertEqual(wire[16],mode)
                     packet.write_bytes(wire)
@@ -142,3 +143,63 @@ class Spatial(unittest.TestCase):
                 for mode in (56,64,67,94,96,255):
                     packet.write_bytes(wire[:16]+bytes([mode])+wire[17:])
                     self.assertNotEqual(subprocess.run([exe,'d',packet],capture_output=True).returncode,0)
+
+
+class Routes(unittest.TestCase):
+    def test_normal_forms(self):
+        from itertools import product
+        from optimization.spatial_routes import normalize, WIDTHS, run
+        from optimization.frontier_check import verify_spatial
+        shortest = {}
+        for n in range(5):
+            for ops in product('gGfF', repeat=n):
+                p = ''.join(ops)
+                q = normalize(p, 13)
+                self.assertEqual(len(q), shortest.setdefault(q, n))
+                self.assertEqual(normalize(q, 13), q)
+        self.assertEqual(len(shortest), 8)
+        for k in WIDTHS:
+            cycle = '8'*(k//3) + ('','2','4')[k%3]
+            self.assertEqual(normalize(cycle, k), '')
+            self.assertEqual(normalize('g2G2', k), '4')
+            for bad in ('g', '8', 'd', '2x2'):
+                with self.assertRaises(ValueError):
+                    verify_spatial(bad, '', k)
+            data = bytes(range(251))*((1<<k)//251+1)
+            a = run(data, k, 'g2G2')
+            self.assertEqual(a, run(data, k, '4'))
+            self.assertEqual(data, run(a, k, '4', True))
+
+    def test_reader(self):
+        from optimization.spatial_routes import candidates, decode
+        raw = bytes(range(251))*33
+        for p in candidates(raw):
+            self.assertEqual(decode(p,len(raw)), raw)
+        for bad in (p[:-1], p+b'x', b'\x02\x0b'+p[2:], b'\x02\x0c\x01x'+p[3:]):
+            with self.assertRaises(ValueError):
+                decode(bad,len(raw))
+
+    def test_certificate(self):
+        import json
+        import re
+        from optimization.spatial_routes import WIDTHS, menu
+        def read(name):
+            return json.loads((minarc.ROOT/'evidence'/name).read_text())
+        old = read('experts.json')
+        now = read('votes.json')
+        routes = read('routes.json')
+        self.assertEqual(old['sha'], now['sha'])
+        self.assertEqual(routes['sha'], now['sha'])
+        for prior, current in zip(old['rows'], now['rows']):
+            for key in ('mode','total','sha','payload'):
+                self.assertEqual(prior[key], current[key])
+        self.assertEqual([x['mode'] for x in now['rows']], list(minarc.SPATIAL_MODES))
+        self.assertEqual([(x['bits'],x['route']) for x in routes['rows']],
+                         [(k,p) for k in WIDTHS if 1<<k <= now['raw'] for p in menu(k)])
+        proof = (minarc.ROOT/'proofs/Spatial.lean').read_text().split('def routed : List Nat := ')[1]
+        arrays = re.findall(r'\[[\d,\s]+\]', proof)
+        self.assertEqual(json.loads(arrays[0]), [x['total'] for x in routes['rows']])
+        self.assertEqual(json.loads(arrays[1]), [x['payload'] for x in now['rows'][18:]])
+        self.assertTrue(all(x['payload']+105 == x['total'] for x in now['rows']))
+        self.assertEqual(min([89+now['raw']] +
+                             [x['total'] for x in now['rows']+routes['rows']]), 17225)

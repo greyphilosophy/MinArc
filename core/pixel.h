@@ -14,7 +14,16 @@ struct Pixel {
             }
         }
         int used,shift;
-        int forward(U *rows,U length,U height,int *x,U mode){
+        bool paired=false;
+        static U rotate(U x){return ((x<<3)&255)|(x>>5);}
+        // Store the combined contribution in table 14, retaining table 7
+        // so each component can still saturate independently.
+        void pairTables(){
+            for(U x=0;x<256;x++)for(int i=0;i<H;i++)
+                w[14][rotate(x)][i]+=w[7][x][i];
+            paired=true;
+        }
+        int forward(U *rows,U length,U height,int *x,U mode,U column){
             features[0]=rows[0]&255;
             for(int j=1;j<=6;j++)features[j]=(rows[j]>>8)&255;
             features[7]=length+32*(rows[0]&7);
@@ -25,9 +34,8 @@ struct Pixel {
             features[11]=band(x[1])+16*band(x[5]);
             features[12]=((rows[1]^rows[2])>>8)&255;
             features[13]=(rows[0]&7)+8*((rows[1]>>11)&7)+64*((rows[2]>>12)&3);
-            features[14]=(rows[0]&7)+8*length;
-            features[15]=0;
-            for(int j=1;j<=8;j++)features[15]=2*features[15]+((rows[j]>>12)&1);
+            features[14]=rotate(features[7]);
+            features[15]=column;
             features[16]=(rows[1]>>5)&255;
             features[17]=(rows[1]>>11)&255;
             // Multi-scale, overlapping views of nearby strokes.
@@ -38,8 +46,9 @@ struct Pixel {
             }
             used=mode>=48?F:10;
             shift=mode>=48?11:9;
+            if(used==F&&!paired)pairTables();
             fill_n(hidden,H,0);
-            for(int j=0;j<used;j++)for(int i=0;i<H;i++)hidden[i]+=w[j][features[j]][i];
+            for(int j=0;j<used;j++)if(!paired||j!=7)for(int i=0;i<H;i++)hidden[i]+=w[j][features[j]][i];
             int sum=0;
             for(int i=0;i<H;i++)sum+=(i&1?1:-1)*clamp(hidden[i],0,8192);
             return clamp(sum/128,-2048,2048);
@@ -48,9 +57,15 @@ struct Pixel {
             int step=rounded(error,shift);
             for(int i=0;i<H;i++)
                 hidden[i]=(hidden[i]>0&&hidden[i]<8192)?(i&1?step:-step):0;
-            for(int j=0;j<used;j++)for(int i=0;i<H;i++){
+            for(int j=0;j<used;j++)if(!paired||(j!=7&&j!=14))for(int i=0;i<H;i++){
                 int &v=w[j][features[j]][i];
                 v=clamp(v+hidden[i],-8192,8192);
+            }
+            if(paired)for(int i=0;i<H;i++){
+                int &a=w[7][features[7]][i], &sum=w[14][features[14]][i];
+                int b=sum-a;
+                a=clamp(a+hidden[i],-8192,8192);
+                sum=a+clamp(b+hidden[i],-8192,8192);
             }
         }
     };
