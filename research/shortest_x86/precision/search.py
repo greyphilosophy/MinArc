@@ -40,7 +40,7 @@ def prepare(w):
     (w/'fork.h').write_text(src[src.index('static inline unsigned word('):src.index('class Der{')])
     return src
 
-def image(w,src,payload,fast=False):
+def image(w,src,payload,fast=False,*, extra_flags=()):
     if fast:
         src=src.replace('class Der{','extern "C" const U8 trace[]; unsigned ti;\nclass Der{')
         src=src.replace('post.forecast(pr)','(trace[ti]+trace[ti+1]*256)')
@@ -54,6 +54,7 @@ def image(w,src,payload,fast=False):
            '-fpermissive -fno-strict-aliasing -fno-threadsafe-statics -fwrapv -nostdlib '
            '-ffreestanding -static -fno-stack-protector -fno-asynchronous-unwind-tables '
            '-fno-exceptions -fno-rtti -fno-pie -no-pie').split()
+    flags.extend(extra_flags)
     if fast: flags.append('-O3')
     run(w,'g++','-I',HERE,'-I',X,'-I',X/'dequant/stream/src','-DPOLICY=0',*flags,
         '-c','decoder.cpp','-o','decoder.o')
@@ -66,12 +67,15 @@ def image(w,src,payload,fast=False):
     require(b[:end].endswith(payload),'payload layout')
     return bytes(b[:end])
 
-def outer(w,inner,tail,masks):
+def outer(w,inner,tail,masks,limit=None):
     n=len(inner)-len(tail)
     require(inner[n:]==tail and tail.endswith(bytes(4)),'fixed tail')
     front=n-4800
     data=normalize(inner[:front])+inner[front:n]
     host=(X/'counts/host.c').read_text().replace('30024',str(n)).replace('25224',str(front))
+    if limit is not None:
+        require(type(limit) is int and limit > 0, 'packing bound')
+        host = f'#define PACK_LIMIT {limit}\n' + host
     (w/'host.c').write_text(host)
     run(w,'gcc','-O3','-mpopcnt','-ffp-contract=off','-I',X/'counts','host.c','-o','host')
     packed=pack(w,data,masks,1.15e-10,32,0)

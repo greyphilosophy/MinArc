@@ -1,0 +1,50 @@
+{
+  "winner": {
+    "geo": 42267,
+    "columns": true,
+    "main": 493761,
+    "packed": 14449,
+    "total": 569579,
+    "sha": "890a64362b1ccd19ab3d6341a4e75b4f43386a9ee9835e7627648bc82bfba1bb",
+    "name": "cross4096",
+    "forecast": "c6e69220287a8d8a1e2e95fdbd03bb273c713347e26594acb00ee683bb51602d",
+    "groups": [
+      {
+        "coded": 15875936,
+        "ideal_bytes": 443764.61034,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "coded": 2138496,
+        "ideal_bytes": 49996.30284,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "cost": {
+    "wall": 208.67252143299993,
+    "parent": 11.511609218,
+    "child_user": 70.232991,
+    "child_system": 10.755859
+  },
+  "parent_peak_kib": 187092,
+  "child_peak_kib": 187092
+}

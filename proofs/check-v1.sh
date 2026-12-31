@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -eu
 cd -- "$(dirname -- "$0")/.."
+bash optimization/check_guild.sh
+python3 research/shortest_x86/double_audit.py
+lean -DwarningAsError=true research/shortest_x86/DoubleBase.lean
+lean -DwarningAsError=true research/shortest_x86/DoublePrices.lean
+python3 -m unittest optimization.test_guild_search
 lean -DwarningAsError=true proofs/X86General.lean
 lean -DwarningAsError=true proofs/WalshOffer.lean
 python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
@@ -15,6 +20,12 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
 export LEAN_PATH="$build"
+lean -DwarningAsError=true proofs/Portfolio.lean
+(
+  cd research/shortest_x86/recursive_contexts
+  lean -o "$build/Joint.olean" Joint.lean
+  lean -DwarningAsError=true State.lean
+)
 for unit in Frontier TransformBytes Expansion; do
   lean -DwarningAsError=true -o "$build/proofs/$unit.olean" "proofs/$unit.lean"
   lean -DwarningAsError=true "proofs/${unit}Tests.lean"
@@ -52,6 +63,8 @@ check_schedule Alphabet Recursive "Verified 192 descriptors, 839 bits, 3141622 b
 check_schedule Derived Predictor "Verified 192 schedules, 1342 bits, 3141622 bytes"
 python3 -m unittest optimization.test_splice
 lean -DwarningAsError=true -o "$build/proofs/Primitives.olean" proofs/Primitives.lean
+lean -DwarningAsError=true proofs/Capacity.lean
+python3 -m unittest research.shortest_x86.applicability.test_primitive
 lean -DwarningAsError=true -o "$build/proofs/Length.olean" proofs/Length.lean
 lean -DwarningAsError=true proofs/LengthTests.lean
 lean -DwarningAsError=true -o "$build/proofs/ChampionBudget.olean" proofs/ChampionBudget.lean
@@ -87,6 +100,8 @@ for unit in Segments Reconstruction; do
 done
 lean -DwarningAsError=true proofs/Steiner.lean
 lean -DwarningAsError=true proofs/SteinerResults.lean
+lean -DwarningAsError=true proofs/CausalGenerators.lean
+python3 -m unittest optimization.test_generators
 python3 -m unittest optimization.test_steiner
 python3 -m optimization.graph_proof > "$build/proofs/MeasuredGraph.lean"
 lean --root="$build" -DwarningAsError=true "$build/proofs/MeasuredGraph.lean"
@@ -105,6 +120,7 @@ python3 proofs/search_costs.py
 lean -DwarningAsError=true -o "$build/proofs/Mixer.olean" proofs/Mixer.lean
 lean -DwarningAsError=true proofs/MixerTests.lean
 lean -DwarningAsError=true -o "$build/proofs/SFX.olean" proofs/SFX.lean
+lean -DwarningAsError=true research/shortest_x86/guild/Direct.lean
 lean -DwarningAsError=true proofs/SFXTests.lean
 lean -DwarningAsError=true proofs/Structured.lean
 (
@@ -114,6 +130,7 @@ lean -DwarningAsError=true proofs/Structured.lean
   lean -DwarningAsError=true -o "$build/Pruning.olean" Pruning.lean
   lean -DwarningAsError=true BranchSearch.lean
   lean -DwarningAsError=true Gain.lean
+  lean -DwarningAsError=true Replay.lean
   lean -DwarningAsError=true gain_evidence/Ledger.lean
   python3 -m unittest test_gain
   python3 ../frontier_cli.py gain --audit
@@ -121,8 +138,11 @@ lean -DwarningAsError=true proofs/Structured.lean
   python3 ../frontier_cli.py intermediate --audit
   python3 ../frontier_cli.py intermediate --prune --audit
   python3 ../frontier_cli.py branches --audit
+  python3 -m unittest test_shtuka
+  python3 ../frontier_cli.py shtuka --audit
 )
 lean -DwarningAsError=true proofs/Causal.lean
+python3 -m unittest research.gap.test_ledger
 lean -DwarningAsError=true -o "$build/proofs/PayloadGap.olean" proofs/PayloadGap.lean
 lean -DwarningAsError=true proofs/ArithmeticFit.lean
 lean -DwarningAsError=true proofs/DecodedGradient.lean
@@ -150,6 +170,7 @@ PY
   lean --run proofs/Trace.lean "$build/input" "$build/trace"
   echo "ffecab4e819cc1653a4c4cf22c46673d13623b88e226cbc6fedf593b78db45f2  $build/trace" | sha256sum -c -
 fi
+python3 -c 'import json; from optimization.portfolio import check_lean; check_lean(json.load(open("evidence/portfolio.json"))["rows"])'
 
 lean -DwarningAsError=true research/shortest_x86/context_rank/ContextRank.lean
 python3 research/shortest_x86/context_rank/check.py
@@ -160,12 +181,108 @@ python3 research/shortest_x86/conditional/test_receipt.py
 python3 research/shortest_x86/frontier_cli.py conditional
 
 lean -DwarningAsError=true research/shortest_x86/positional/Positional.lean
-(cd research/shortest_x86 && python3 -m unittest positional.test_search)
+lean -DwarningAsError=true research/shortest_x86/positional/Joint.lean
+(cd research/shortest_x86 && python3 -m unittest positional.test_search positional.test_joint)
+
+(
+  cd research/shortest_x86/derivative
+  lean -DwarningAsError=true -o "$build/Learning.olean" Learning.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true ../rowbank/Rows.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true ../rowbank/Ledger.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
+)
+(
+  cd research/shortest_x86/champions
+  lean -DwarningAsError=true -o "$build/Champions.olean" Champions.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
+)
+python3 -m unittest research.shortest_x86.champions.test_universe
+python3 -m research.shortest_x86.champions.audit
+
+python3 -m unittest research.shortest_x86.derivative.test_search
+lean -DwarningAsError=true research/shortest_x86/recurrence/Recurrence.lean
+lean -DwarningAsError=true research/shortest_x86/recurrence/Prices.lean
+python3 -m unittest research.shortest_x86.recurrence.test_search
+python3 -m optimization.x86 recurrence audit
+lean -DwarningAsError=true research/shortest_x86/recurrence/calibration/Screening.lean
+lean -DwarningAsError=true research/shortest_x86/recurrence/calibration/Prices.lean
+python3 -m unittest research.shortest_x86.recurrence.calibration.test_calibration
+python3 -m optimization.x86 calibration audit
+lean -DwarningAsError=true research/shortest_x86/applicability/Applicability.lean
+lean -DwarningAsError=true research/shortest_x86/applicability/Prices.lean
+python3 -m unittest research.shortest_x86.applicability.test_policy
+python3 -m optimization.x86 applicability audit
+(
+  cd research/shortest_x86/rowbank/compact
+  lean -DwarningAsError=true -o "$build/Layout.olean" Layout.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
+)
+python3 -m unittest research.shortest_x86.rowbank.test_compact
+python3 research/shortest_x86/frontier_cli.py row-layout audit
+python3 -m unittest research.shortest_x86.rowbank.test_search
+python3 research/shortest_x86/frontier_cli.py rowbank audit
+python3 research/shortest_x86/frontier_cli.py derivative-mixer audit
 
 (
   cd research/shortest_x86/sharing
+  lean -DwarningAsError=true -o "$build/Experts.olean" Experts.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true ExpertLedger.lean
   lean -DwarningAsError=true -o "$build/Shared.olean" Shared.lean
+  lean -DwarningAsError=true Specialization.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
 )
+python3 -m unittest research.shortest_x86.sharing.test_experts
+python3 research/shortest_x86/frontier_cli.py causal-experts audit
 python3 -m unittest research.shortest_x86.sharing.test_shared
 python3 research/shortest_x86/frontier_cli.py shared-corrections audit
+(
+  cd research/shortest_x86/architecture
+  lean -DwarningAsError=true Sharing.lean
+  python3 -m unittest test_sharing
+  python3 ../frontier_cli.py sharing
+)
+
+lean -DwarningAsError=true research/shortest_x86/sharing/Factor.lean
+python3 -m unittest research.shortest_x86.sharing.test_factor
+python3 research/shortest_x86/frontier_cli.py factor99
+(
+  cd research/shortest_x86/tempering
+  lean -DwarningAsError=true -o "$build/Tempering.olean" Tempering.lean
+  lean -DwarningAsError=true Minimum.lean
+)
+python3 -m unittest research.shortest_x86.tempering.test_tempering
+(
+  cd research/shortest_x86/suffix
+  lean -DwarningAsError=true -o "$build/Suffix.olean" Suffix.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.suffix.test_suffix
+python3 research/shortest_x86/frontier_cli.py suffix audit
+(
+  cd research/shortest_x86/guild
+  lean -DwarningAsError=true Archive.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Minimum.lean
+)
+python3 -m unittest research.shortest_x86.guild.test_search
+python3 -m optimization.x86 guild audit
+(
+  cd research/shortest_x86/followers
+  lean -DwarningAsError=true -o "$build/Followers.olean" Followers.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.followers.test_followers
+python3 research/shortest_x86/frontier_cli.py followers audit
+(
+  cd research/shortest_x86/successors
+  lean -DwarningAsError=true Successors.lean
+  lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.successors.test_successors
+python3 -m optimization.x86 successors audit
+(
+  cd research/shortest_x86/vocabulary
+  lean -DwarningAsError=true -o "$build/Vocabulary.olean" Vocabulary.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.vocabulary.test_vocabulary
+python3 research/shortest_x86/frontier_cli.py vocabulary audit

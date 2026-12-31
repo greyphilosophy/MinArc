@@ -47,25 +47,51 @@ class SegmentTests(unittest.TestCase):
             self.assertEqual(s.HEADER.unpack_from(packet)[2], mode)
             self.assertEqual(packet[5], 27)
 
+    def test_shift(self):
+        raw = random.Random(44).randbytes(1379) + b"abcd" * 620
+        old = s._plan(raw, s._cuts(raw))
+        self.assertLess(len(self.check_round_trip(raw)), len(old))
+
+    def test_equal_histograms_and_tie(self):
+        ramp = bytes(range(256)) * 6
+        raw = ramp + ramp[::-1]
+        self.assertIn(len(ramp), s._changes(raw))
+        old = s._plan(raw, s._cuts(raw))
+        self.assertEqual(len(old), len(s._plan(raw, s._changes(raw))))
+        self.assertEqual(self.check_round_trip(raw), old)
+
+    def test_legacy_wins(self):
+        raw = b"".join(bytes([v])*512 for v in range(4))
+        old = s._plan(raw, s._cuts(raw))
+        self.assertLess(len(old), len(s._plan(raw, s._changes(raw))))
+        self.assertEqual(self.check_round_trip(raw), old)
+
     def test_all_partitions(self):
         # Independently enumerate each complete partition of the menu and
         # charge all of its record headers, including the unsegmented case.
         for raw in (random.Random(9).randbytes(513), _sequence(512, 7, 2),
                     _sequence(500, 8, 3) + bytes(105) + _sequence(400, 3, 2)):
-            cuts = s._cuts(raw)
-            cells = [s._probe(raw[i:j]) for i, j in zip(cuts, cuts[1:])]
-            weights = {}
-            for i, j in itertools.combinations(range(len(cuts)), 2):
-                menu = set.union(*cells[i:j])
-                if i == 0 and j == len(cells):
-                    menu.update(s._probe(raw))
-                weights[i,j] = len(s._record(raw[cuts[i]:cuts[j]], menu))
-            best = len(raw) + 5
-            for mask in range(1 << (len(cuts)-2)):
-                path = [0] + [i+1 for i in range(len(cuts)-2) if mask >> i & 1]
-                path.append(len(cuts)-1)
-                best = min(best, sum(weights[i,j] for i, j in zip(path, path[1:])))
-            self.assertEqual(len(self.check_round_trip(raw)), best)
+            menus = [s._cuts(raw)]
+            changes = s._changes(raw)
+            if len(changes) > 2:
+                menus.append(changes)
+            expected = min(self.enumerate_menu(raw, cuts) for cuts in menus)
+            self.assertEqual(len(self.check_round_trip(raw)), expected)
+
+    def enumerate_menu(self, raw, cuts):
+        cells = [s._probe(raw[i:j]) for i, j in zip(cuts, cuts[1:])]
+        weights = {}
+        for i, j in itertools.combinations(range(len(cuts)), 2):
+            menu = set.union(*cells[i:j])
+            if i == 0 and j == len(cells):
+                menu.update(s._probe(raw))
+            weights[i,j] = len(s._record(raw[cuts[i]:cuts[j]], menu))
+        best = len(raw) + 5
+        for mask in range(1 << (len(cuts)-2)):
+            path = [0] + [i+1 for i in range(len(cuts)-2) if mask >> i & 1]
+            path.append(len(cuts)-1)
+            best = min(best, sum(weights[i,j] for i, j in zip(path, path[1:])))
+        return best
 
     def test_lanes_and_modes(self):
         for order, lag in itertools.product((1,2,3), (1,27,255)):
@@ -107,6 +133,54 @@ class SegmentTests(unittest.TestCase):
             frame = s.HEADER.pack(511, len(body)-1, mode) + body
             with self.assertRaises(ValueError):
                 s.decode(frame, 512)
+
+
+class DiscoveryTests(unittest.TestCase):
+    def test_nested_transition(self):
+        raw = (random.Random(9).randbytes(1200) + bytes(600) + b"abc"*800
+               + bytes([255])*900 + random.Random(8).randbytes(700))
+        packet = s._recursive(raw, 2)
+        self.assertLess(len(packet), len(s._recursive(raw, 1)))
+        self.assertEqual(s.decode(packet, len(raw)), raw)
+
+    def test_distant_reuse(self):
+        rng = random.Random(2026)
+        chunks = [rng.randbytes(4096) for _ in range(8)]
+        raw = b"".join(chunks * 2)
+        packet = s.discover(raw)
+        self.assertLess(len(packet), len(s.encode(raw)))
+        self.assertEqual(s.decode(packet, len(raw)), raw)
+
+    def test_group_schedule(self):
+        raw = b"abcd"*1024 + b"tail!"
+        packet = s._group(raw)
+        self.assertEqual(s.decode(packet, len(raw)), raw)
+        i = s.HEADER.size
+        for bad in (packet[:i]+bytes(8)+packet[i+8:], packet[:-1]):
+            with self.assertRaises(ValueError):
+                s.decode(bad, len(raw))
+
+    def test_portfolio(self):
+        for raw in (b"0", bytes(1024), random.Random(5).randbytes(1537),
+                    bytes(777) + b"abc"*500 + bytes(888)):
+            packet = s.discover(raw)
+            self.assertLessEqual(len(packet), len(s.encode(raw)))
+            self.assertEqual(s.decode(packet, len(raw)), raw)
+
+
+
+class PredictorTests(unittest.TestCase):
+    def test_signatures(self):
+        ramp = bytes(range(256))*4
+        zig = bytes([0, 1])*512
+        self.assertNotEqual(s._signature(ramp), s._signature(zig))
+
+    def test_schedules(self):
+        raw = random.Random(10).randbytes(4099)
+        for schedule, reordered in s.arrangements(raw, True):
+            self.assertEqual(s._ungroup(schedule+zlib.compress(reordered, 6, -15),
+                                        len(raw)), raw)
+        self.assertTrue(list(s.arrangements(raw, True)))
 
 
 if __name__ == "__main__":

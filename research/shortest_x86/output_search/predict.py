@@ -1,6 +1,7 @@
 """Build and compare complete x86-64 predictive programs, including the reader."""
 import argparse
 import json
+from optimality import incumbent
 from pathlib import Path
 import resource
 import subprocess as sp
@@ -37,12 +38,13 @@ def tokens(folder, target):
     return (folder/'stream3').read_bytes()
 
 
-def build(folder, target, source, index, tokenized):
+def build(folder, target, source, index, tokenized, *, definitions=()):
     start = clock()
     orders, functions, extra, shift, bits = MODELS[index]
     flags = ['gcc', '-std=c11', '-Wall', '-Werror', '-fno-pie',
              f'-DSIZE={len(source)}', f'-DORDER={sum(1<<i for i in orders)}',
              f'-DMIX={functions}', f'-DEXTRA={extra}', f'-DRATE={shift}', f'-DBITS={bits}']
+    flags.extend(definitions)
     command(folder, *flags, '-O3', '-DENCODE', '-no-pie', HERE/'predict.c', '-o', 'encode')
     packet = command(folder, './encode', data=source)
     (folder/'packet').write_bytes(packet)
@@ -91,6 +93,7 @@ def main():
                     report.update(winner=row['sha'], bytes=len(image))
                 report['total'] = elapsed(start)
                 report['peak_KiB_self_child'] = [resource.getrusage(j).ru_maxrss for j in (0,-1)]
+                report['optimality'] = incumbent(report)
                 (args.out/'prediction.json').write_text(json.dumps(report,indent=2)+'\n')
                 print(tokenized, i, len(image), row['total'], flush=True)
 

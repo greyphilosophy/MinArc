@@ -32,7 +32,7 @@ def delta(data, stride, inverse):
     return bytes(result)
 
 
-def transforms(data):
+def transforms(data, *, wave=None):
     if b'\r\n' in data and data.count(b'\n') == data.count(b'\r\n'):
         yield 0, data.replace(b'\r\n', b'\n')
     # Python's base85 routines allocate one object per group. Bound scratch use.
@@ -48,7 +48,7 @@ def transforms(data):
         yield 4, branches(data, 1)
     if data.startswith(b'RIFF') and data[8:12] == b'WAVE':
         for mode, stride in enumerate((1, 2, 4), 5):
-            yield mode, delta(data, stride, False)
+            yield mode, (delta(data, stride, False) if wave is None else wave[mode][:len(data)])
 
 
 def offers(data):

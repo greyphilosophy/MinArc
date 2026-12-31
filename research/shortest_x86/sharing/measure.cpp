@@ -15,11 +15,12 @@ static unsigned cursorPPM,order,fnu;
 #include "adaptive_expert.h"
 
 int main(int argc,char** argv){
-    assert(argc==4);
+    assert(argc==4 || argc==5);
     unsigned n=atoi(argv[3]);
     auto f=fopen(argv[1],"rb"), g=fopen(argv[2],"rb");
     assert(n && n<=N && f && g && fread(levels,2,n,g)==n);
     Expert model{};
+    unsigned output[4096];
     double grad[64][16]={},loss=0;
     for(unsigned i=0;i<n;i++){
         if(i%4096==0){
@@ -34,11 +35,15 @@ int main(int argc,char** argv){
         auto q=model.forecast(v);
         if(n==N){
             unsigned record=q|(fnu<<16)|(y<<24);
-            assert(fwrite(&record,4,1,stdout)==1);
+            output[i%4096]=record;
+            if(i%4096==4095 || i+1==n){
+                unsigned count=i%4096+1;
+                if(fwrite(output,4,count,stdout)!=count)return 4;
+            }
         }else{
             loss-=log2(((y?q:32767-q)+.5)/32768.);
             for(int j=0;j<16;j++)
-                grad[i*64/n][j]+=(y-model.finalP)*model.hidden[j];
+                grad[argc==5 ? (model.fails&7) : i*64/n][j]+=(y-model.finalP)*model.hidden[j];
         }
         model.learn(y);
     }

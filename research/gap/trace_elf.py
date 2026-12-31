@@ -55,7 +55,7 @@ def run(image, originals, alternative=None):
         (w/'trace.cpp').write_text(s)
         subprocess.run(['g++','-O3','-std=c++17','-DMINARC_SWITCH_ELF','-DLEVEL=3','-DCAUSAL=1','-DRESULT_LENGTH=3141622','-DLENGTH=3141622','-DPLAN_SIZE=332','-ffp-contract=off','-I',core/'outcome','-I',core/'sfx','trace.cpp',core/'sfx/packet.S','-o','trace'],cwd=w,check=True)
         x=subprocess.check_output([w/'trace'],cwd=w)
-        assert x==b''.join(files.values())
+        if x != b''.join(files.values()): raise ValueError('trace reconstruction failed')
         print('verified',hashlib.sha256(x).hexdigest())
 if __name__=='__main__':
     run(*map(Path,sys.argv[1:]))

@@ -1,0 +1,791 @@
+{
+  "profile": "linux-x86_64-static-v2-guild-numerical",
+  "input_bytes": 24576,
+  "input_sha256": "898d2086de92b27366f85efc5afaeda3636a2936aa96ac4149bbcc4e69dc0bc6",
+  "output_bytes": 2289,
+  "output_sha256": "2f1c5464a6678e1f97b7f7f492ce4175b8eb01fd9f29f3e7023ba4a463ca0e62",
+  "winner": "numericalFoldOrder1",
+  "candidates": [
+    {
+      "name": "literal",
+      "bytes": 24807,
+      "reader": 231,
+      "payload": 24576,
+      "sha256": "3708e0747fd6e51892c1f92cf8b3ba5b14dbad9d4eb885bdba6e148e28fb457e",
+      "decode_wall_s": 0.003113,
+      "decode_cpu_s": 0.003112
+    },
+    {
+      "name": "period",
+      "bytes": 24884,
+      "reader": 308,
+      "payload": 24576,
+      "sha256": "1424c8752e7744aa13dde8f0e34971466cd89f78e1b5130a1d55bdec37eb6f4c",
+      "decode_wall_s": 0.000544,
+      "decode_cpu_s": 0.000541
+    },
+    {
+      "name": "lz",
+      "bytes": 15876,
+      "reader": 415,
+      "payload": 15461,
+      "sha256": "149480beedf866bc883f84a96ca5d8d9ddf169041f336d78690a193553f294b5",
+      "decode_wall_s": 0.005654,
+      "decode_cpu_s": 0.005628
+    },
+    {
+      "name": "order0",
+      "bytes": 15742,
+      "reader": 521,
+      "payload": 15221,
+      "sha256": "d7dff324b26296b4723b10cf95b1d5873f5604328c681e07ab6d545423e2131e",
+      "decode_wall_s": 0.016398,
+      "decode_cpu_s": 0.007726
+    },
+    {
+      "name": "order1",
+      "bytes": 15962,
+      "reader": 544,
+      "payload": 15418,
+      "sha256": "2d5e6e7536a4682ffc9302530f17ecb68c83e26be78469163df292d3c1dab929",
+      "decode_wall_s": 0.016113,
+      "decode_cpu_s": 0.015768
+    },
+    {
+      "name": "order2",
+      "bytes": 16588,
+      "reader": 562,
+      "payload": 16026,
+      "sha256": "7ca42265b2bf5818eb00e488cfbb3853e43a5678fcffd101be4c39679b1e2b77",
+      "decode_wall_s": 0.220003,
+      "decode_cpu_s": 0.152125
+    },
+    {
+      "name": "order4",
+      "bytes": 16483,
+      "reader": 558,
+      "payload": 15925,
+      "sha256": "a2949ca9603a65e69ac83e271e6436ad090459aa75edac68637cb3f012a679c9",
+      "decode_wall_s": 0.01556,
+      "decode_cpu_s": 0.015564
+    },
+    {
+      "name": "delta0",
+      "bytes": 17050,
+      "reader": 533,
+      "payload": 16517,
+      "sha256": "9f82b9d7514fe43b95f83534449bb3913c496c8819f92142d028865919cc9e55",
+      "decode_wall_s": 0.022085,
+      "decode_cpu_s": 0.009959
+    },
+    {
+      "name": "delta1",
+      "bytes": 17443,
+      "reader": 561,
+      "payload": 16882,
+      "sha256": "b48a13b2d7585bc1de6d737562936eae3662115610b1359a54def61fe776d3a4",
+      "decode_wall_s": 0.003852,
+      "decode_cpu_s": 0.003854
+    },
+    {
+      "name": "delta2",
+      "bytes": 16592,
+      "reader": 573,
+      "payload": 16019,
+      "sha256": "dfc1e33db02c35ac9b54980c9b50ae6f2822962037a417359b31fb4d314a6b1f",
+      "decode_wall_s": 0.057859,
+      "decode_cpu_s": 0.027957
+    },
+    {
+      "name": "delta4",
+      "bytes": 16607,
+      "reader": 569,
+      "payload": 16038,
+      "sha256": "d213e1245272ac499f502ee115664226cbc191dc44f47c7e2eee14d63ad9e67e",
+      "decode_wall_s": 0.04199,
+      "decode_cpu_s": 0.029907
+    },
+    {
+      "name": "OCM1",
+      "bytes": 13583,
+      "reader": 2374,
+      "payload": 11209,
+      "sha256": "c5c3bede9e0b4062f231a336ad00314ff8e39ffc637e9bf148721671c3574627",
+      "decode_wall_s": 0.704275,
+      "decode_cpu_s": 0.661102
+    },
+    {
+      "name": "guildLz",
+      "bytes": 10983,
+      "reader": 594,
+      "offers": [
+        {
+          "bytes": 15920,
+          "reader": 497,
+          "payload": 15423,
+          "program": "2",
+          "sample_payload": 192,
+          "offsets": [
+            0,
+            8192,
+            16384
+          ],
+          "sample_bits": [
+            1536,
+            60360,
+            65984
+          ],
+          "score": 13947.666666666666
+        },
+        {
+          "bytes": 11040,
+          "reader": 654,
+          "payload": 10386,
+          "program": "84s4dd",
+          "sample_payload": 192,
+          "offsets": [
+            0,
+            8192,
+            16384
+          ],
+          "sample_bits": [
+            1536,
+            45136,
+            39368
+          ],
+          "score": 6.0
+        },
+        {
+          "bytes": 10983,
+          "reader": 594,
+          "payload": 10389,
+          "program": "882ddd",
+          "sample_payload": 192,
+          "offsets": [
+            0,
+            8192,
+            16384
+          ],
+          "sample_bits": [
+            1536,
+            45160,
+            39368
+          ],
+          "score": 14.0
+        }
+      ],
+      "payload": 10389,
+      "program": "882ddd",
+      "sample_payload": 192,
+      "offsets": [
+        0,
+        8192,
+        16384
+      ],
+      "sample_bits": [
+        1536,
+        45160,
+        39368
+      ],
+      "score": 14.0,
+      "sha256": "47d43be830be89edd35b81efb6d998fafcc2a9803bca7a2654b85332480acaf6",
+      "decode_wall_s": 0.005564,
+      "decode_cpu_s": 0.00104
+    },
+    {
+      "name": "guildOrder0",
+      "bytes": 11423,
+      "reader": 700,
+      "offers": [
+        {
+          "bytes": 15566,
+          "reader": 603,
+          "payload": 14963,
+          "program": "2",
+          "sample_payload": 74,
+          "offsets": [
+            0,
+            8192,
+            16384
+          ],
+          "sample_bits": [
+            592,
+            59528,
+            59400
+          ],
+          "score": 11345.0
+        },
+        {
+          "bytes": 11483,
+          "reader": 762,
+          "payload": 10721,
+          "program": "84s4dd",
+          "sample_payload": 74,
+          "offsets": [
+            0,
+            8192,
+            16384
+          ],
+          "sample_bits": [
+            592,
+            45272,
+            39624
+          ],
+          "score": 6.0
+        },
+        {
+          "bytes": 11423,
+          "reader": 700,
+          "payload": 10723,
+          "program": "882ddd",
+          "sample_payload": 74,
+          "offsets": [
+            0,
+            8192,
+            16384
+          ],
+          "sample_bits": [
+            592,
+            45288,
+            39624
+          ],
+          "score": 11.333333333333332
+        }
+      ],
+      "payload": 10723,
+      "program": "882ddd",
+      "sample_payload": 74,
+      "offsets": [
+        0,
+        8192,
+        16384
+      ],
+      "sample_bits": [
+        592,
+        45288,
+        39624
+      ],
+      "score": 11.333333333333332,
+      "sha256": "15aef599ac474b36a23ddfb8e1711c755bc2046ce607c219b786e5040a7ab225",
+      "decode_wall_s": 0.012411,
+      "decode_cpu_s": 0.012294
+    },
+    {
+      "name": "guildOrder1",
+      "bytes": 10132,
+      "reader": 723,
+      "offers": [
+        {
+          "bytes": 16290,
+          "reader": 626,
+          "payload": 15664,
+          "program": "2",
+          "sample_payload": 74,
+          "offsets": [
+            0,
+            8192,
+            16384
+          ],
+          "sample_bits": [
+            592,
+            62520,
+            64024
+          ],
+          "score": 17083.666666666668
+        },
+        {
+          "bytes": 10191,
+          "reader": 785,
+          "payload": 9406,
+          "program": "84s4dd",
+          "sample_payload": 74,
+          "offsets": [
+            0,
+            8192,
+            16384
+          ],
+          "sample_bits": [
+            592,
+            40104,
+            35192
+          ],
+          "score": 6.0
+        },
+        {
+          "bytes": 10132,
+          "reader": 723,
+          "payload": 9409,
+          "program": "882ddd",
+          "sample_payload": 74,
+          "offsets": [
+            0,
+            8192,
+            16384
+          ],
+          "sample_bits": [
+            592,
+            40120,
+            35200
+          ],
+          "score": 14.0
+        }
+      ],
+      "payload": 9409,
+      "program": "882ddd",
+      "sample_payload": 74,
+      "offsets": [
+        0,
+        8192,
+        16384
+      ],
+      "sample_bits": [
+        592,
+        40120,
+        35200
+      ],
+      "score": 14.0,
+      "sha256": "de24546e4197507ac63224c59a42a89c81e03b5e7b3f85183728f86ef1bd21b6",
+      "decode_wall_s": 0.062602,
+      "decode_cpu_s": 0.05425
+    },
+    {
+      "name": "numericalLz",
+      "bytes": 4366,
+      "reader": 632,
+      "offers": [
+        {
+          "bytes": 12664,
+          "reader": 928,
+          "payload": 11736,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 1,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 8,
+          "compact": false,
+          "folded": false,
+          "fit_offset": 0
+        },
+        {
+          "bytes": 4366,
+          "reader": 632,
+          "payload": 3734,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": false,
+          "fit_offset": 8192
+        },
+        {
+          "bytes": 4565,
+          "reader": 632,
+          "payload": 3933,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": false,
+          "fit_offset": 16384
+        }
+      ],
+      "payload": 3734,
+      "layout": {
+        "kind": "<f",
+        "skip": 0,
+        "width": 32,
+        "mode": 0
+      },
+      "refined": false,
+      "coefficient_bytes_raw": 256,
+      "compact": true,
+      "folded": false,
+      "fit_offset": 8192,
+      "sha256": "4b91fc6c166abeae896253714b08a080a1d28aded2d64dbb62b06d93ec9c90e9",
+      "decode_wall_s": 0.015322,
+      "decode_cpu_s": 0.00156
+    },
+    {
+      "name": "numericalOrder0",
+      "bytes": 3584,
+      "reader": 744,
+      "offers": [
+        {
+          "bytes": 15671,
+          "reader": 1032,
+          "payload": 14639,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 1,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 8,
+          "compact": false,
+          "folded": false,
+          "fit_offset": 0
+        },
+        {
+          "bytes": 3584,
+          "reader": 744,
+          "payload": 2840,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": false,
+          "fit_offset": 8192
+        },
+        {
+          "bytes": 3753,
+          "reader": 744,
+          "payload": 3009,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": false,
+          "fit_offset": 16384
+        }
+      ],
+      "payload": 2840,
+      "layout": {
+        "kind": "<f",
+        "skip": 0,
+        "width": 32,
+        "mode": 0
+      },
+      "refined": false,
+      "coefficient_bytes_raw": 256,
+      "compact": true,
+      "folded": false,
+      "fit_offset": 8192,
+      "sha256": "af624c3f50558418586bcaf5ebd44e4e5860fa49060fc8c585e4abf01c4ea0d4",
+      "decode_wall_s": 0.031262,
+      "decode_cpu_s": 0.02515
+    },
+    {
+      "name": "numericalOrder1",
+      "bytes": 3579,
+      "reader": 768,
+      "offers": [
+        {
+          "bytes": 13915,
+          "reader": 1053,
+          "payload": 12862,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 1,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 8,
+          "compact": false,
+          "folded": false,
+          "fit_offset": 0
+        },
+        {
+          "bytes": 3579,
+          "reader": 768,
+          "payload": 2811,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": false,
+          "fit_offset": 8192
+        },
+        {
+          "bytes": 3749,
+          "reader": 768,
+          "payload": 2981,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": false,
+          "fit_offset": 16384
+        }
+      ],
+      "payload": 2811,
+      "layout": {
+        "kind": "<f",
+        "skip": 0,
+        "width": 32,
+        "mode": 0
+      },
+      "refined": false,
+      "coefficient_bytes_raw": 256,
+      "compact": true,
+      "folded": false,
+      "fit_offset": 8192,
+      "sha256": "7237547bb956b7662ebd664c3410ed97d7e8ea08e466aac91649276672de3b4c",
+      "decode_wall_s": 0.055564,
+      "decode_cpu_s": 0.06534
+    },
+    {
+      "name": "numericalFoldLz",
+      "bytes": 3603,
+      "reader": 648,
+      "offers": [
+        {
+          "bytes": 12979,
+          "reader": 940,
+          "payload": 12039,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 1,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 8,
+          "compact": false,
+          "folded": true,
+          "fit_offset": 0
+        },
+        {
+          "bytes": 3603,
+          "reader": 648,
+          "payload": 2955,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": true,
+          "fit_offset": 8192
+        },
+        {
+          "bytes": 3781,
+          "reader": 648,
+          "payload": 3133,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": true,
+          "fit_offset": 16384
+        }
+      ],
+      "payload": 2955,
+      "layout": {
+        "kind": "<f",
+        "skip": 0,
+        "width": 32,
+        "mode": 0
+      },
+      "refined": false,
+      "coefficient_bytes_raw": 256,
+      "compact": true,
+      "folded": true,
+      "fit_offset": 8192,
+      "sha256": "66397a0adb7321d2c119eac2474a331ac3ba4222a45dde43c6a6f0a19d86f8be",
+      "decode_wall_s": 0.004235,
+      "decode_cpu_s": 0.000795
+    },
+    {
+      "name": "numericalFoldOrder0",
+      "bytes": 2337,
+      "reader": 752,
+      "offers": [
+        {
+          "bytes": 15999,
+          "reader": 1044,
+          "payload": 14955,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 1,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 8,
+          "compact": false,
+          "folded": true,
+          "fit_offset": 0
+        },
+        {
+          "bytes": 2337,
+          "reader": 752,
+          "payload": 1585,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": true,
+          "fit_offset": 8192
+        },
+        {
+          "bytes": 2466,
+          "reader": 752,
+          "payload": 1714,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": true,
+          "fit_offset": 16384
+        }
+      ],
+      "payload": 1585,
+      "layout": {
+        "kind": "<f",
+        "skip": 0,
+        "width": 32,
+        "mode": 0
+      },
+      "refined": false,
+      "coefficient_bytes_raw": 256,
+      "compact": true,
+      "folded": true,
+      "fit_offset": 8192,
+      "sha256": "f83b7ea5acfd0ce7099b288ceb36b8343dc596b8e0317ea029905d63ca4b6074",
+      "decode_wall_s": 0.013846,
+      "decode_cpu_s": 0.012849
+    },
+    {
+      "name": "numericalFoldOrder1",
+      "bytes": 2289,
+      "reader": 776,
+      "offers": [
+        {
+          "bytes": 14409,
+          "reader": 1065,
+          "payload": 13344,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 1,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 8,
+          "compact": false,
+          "folded": true,
+          "fit_offset": 0
+        },
+        {
+          "bytes": 2289,
+          "reader": 776,
+          "payload": 1513,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": true,
+          "fit_offset": 8192
+        },
+        {
+          "bytes": 2421,
+          "reader": 776,
+          "payload": 1645,
+          "layout": {
+            "kind": "<f",
+            "skip": 0,
+            "width": 32,
+            "mode": 0
+          },
+          "refined": false,
+          "coefficient_bytes_raw": 256,
+          "compact": true,
+          "folded": true,
+          "fit_offset": 16384
+        }
+      ],
+      "payload": 1513,
+      "layout": {
+        "kind": "<f",
+        "skip": 0,
+        "width": 32,
+        "mode": 0
+      },
+      "refined": false,
+      "coefficient_bytes_raw": 256,
+      "compact": true,
+      "folded": true,
+      "fit_offset": 8192,
+      "sha256": "2f1c5464a6678e1f97b7f7f492ce4175b8eb01fd9f29f3e7023ba4a463ca0e62",
+      "decode_wall_s": 0.004853,
+      "decode_cpu_s": 0.004855
+    }
+  ],
+  "lean_checked": true,
+  "claim": "example : 10983 \u2208 ([497 + 15423, 654 + 10386, 594 + 10389] : List Nat) \u2227 ([497 + 15423, 654 + 10386, 594 + 10389] : List Nat).all (fun x => decide (10983 \u2264 x)) = true := by decide\nexample : 11423 \u2208 ([603 + 14963, 762 + 10721, 700 + 10723] : List Nat) \u2227 ([603 + 14963, 762 + 10721, 700 + 10723] : List Nat).all (fun x => decide (11423 \u2264 x)) = true := by decide\nexample : 10132 \u2208 ([626 + 15664, 785 + 9406, 723 + 9409] : List Nat) \u2227 ([626 + 15664, 785 + 9406, 723 + 9409] : List Nat).all (fun x => decide (10132 \u2264 x)) = true := by decide\nexample : 4366 \u2208 ([928 + 11736, 632 + 3734, 632 + 3933] : List Nat) \u2227 ([928 + 11736, 632 + 3734, 632 + 3933] : List Nat).all (fun x => decide (4366 \u2264 x)) = true := by decide\nexample : 3584 \u2208 ([1032 + 14639, 744 + 2840, 744 + 3009] : List Nat) \u2227 ([1032 + 14639, 744 + 2840, 744 + 3009] : List Nat).all (fun x => decide (3584 \u2264 x)) = true := by decide\nexample : 3579 \u2208 ([1053 + 12862, 768 + 2811, 768 + 2981] : List Nat) \u2227 ([1053 + 12862, 768 + 2811, 768 + 2981] : List Nat).all (fun x => decide (3579 \u2264 x)) = true := by decide\nexample : 3603 \u2208 ([940 + 12039, 648 + 2955, 648 + 3133] : List Nat) \u2227 ([940 + 12039, 648 + 2955, 648 + 3133] : List Nat).all (fun x => decide (3603 \u2264 x)) = true := by decide\nexample : 2337 \u2208 ([1044 + 14955, 752 + 1585, 752 + 1714] : List Nat) \u2227 ([1044 + 14955, 752 + 1585, 752 + 1714] : List Nat).all (fun x => decide (2337 \u2264 x)) = true := by decide\nexample : 2289 \u2208 ([1065 + 13344, 776 + 1513, 776 + 1645] : List Nat) \u2227 ([1065 + 13344, 776 + 1513, 776 + 1645] : List Nat).all (fun x => decide (2289 \u2264 x)) = true := by decide\nexample : MinArc.SFX.checkNumerical MinArc.SFX.routes 24576 [\u27e8.literal, 231, 24576\u27e9, \u27e8.period, 308, 24576\u27e9, \u27e8.lz, 415, 15461\u27e9, \u27e8.order0, 521, 15221\u27e9, \u27e8.order1, 544, 15418\u27e9, \u27e8.order2, 562, 16026\u27e9, \u27e8.order4, 558, 15925\u27e9, \u27e8.delta0, 533, 16517\u27e9, \u27e8.delta1, 561, 16882\u27e9, \u27e8.delta2, 573, 16019\u27e9, \u27e8.delta4, 569, 16038\u27e9, \u27e8.OCM1, 2374, 11209\u27e9, \u27e8.guildLz, 594, 10389\u27e9, \u27e8.guildOrder0, 700, 10723\u27e9, \u27e8.guildOrder1, 723, 9409\u27e9, \u27e8.numericalLz, 632, 3734\u27e9, \u27e8.numericalOrder0, 744, 2840\u27e9, \u27e8.numericalOrder1, 768, 2811\u27e9, \u27e8.numericalFoldLz, 648, 2955\u27e9, \u27e8.numericalFoldOrder0, 752, 1585\u27e9, \u27e8.numericalFoldOrder1, 776, 1513\u27e9] 20 2289 = true := by decide",
+  "verified_existing": false,
+  "wall_s": 25.376638,
+  "cpu_s": 23.400591,
+  "peak_process_KiB": 477468,
+  "replay": {
+    "wall": 0.00658152500000142,
+    "parent": 0.0010625690000000132,
+    "child_user": 0.00503699999999796,
+    "child_system": 0.0
+  },
+  "inclusive": {
+    "wall": 25.6878588139989,
+    "parent": 0.004717730999999947,
+    "child_user": 17.264260999999998,
+    "child_system": 6.424212000000001
+  },
+  "child_peak_kib": 477468
+}

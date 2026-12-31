@@ -35,7 +35,7 @@ def champ(lines,order):
     cpu=0.
     def part(expected):
         nonlocal offset,decisions,cpu
-        label,end,count,t,wall,rss=next(it).split()
+        label,end,count,t,wall,rss=next(it,"").split()
         require(label==expected)
         n=int(end)-offset
         d=int(count)-decisions
@@ -59,6 +59,7 @@ def champ(lines,order):
 
 def analyze(raw):
     alt=raw['ablation']
+    require(alt["recovered"] == REF["input_sha256"])
     names=alt['order']
     m,mf=minarc(raw['original'],REF['coding_order'],616052)
     a,af=minarc(raw['alternate'],names,alt['payload'])

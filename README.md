@@ -8,6 +8,15 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## Optional Guild search
+
+Run `python3 minarc.py compress input.bin archive.min --guild` to compare
+the normal General result with an additional menu of reversible 8 KiB
+transforms and zlib. The optimizer simplifies recipes before compression
+and retains the existing member on ties. A win requires the new MNAB
+reader. Earlier archives retain their original interpretation. See
+[the rules, wire format and measured results](proofs/GUILD.md).
+
 ## Automatic selection in General
 
 Run `python3 minarc.py compress input.bin archive.min` for automatic selection.
@@ -86,8 +95,13 @@ machine profiles.
 
 ## Smallest standalone executable
 
-On Linux x86-64, ask General to compare complete, statically linked
-self-extractors. Each prints the original file to standard output.
+General compares complete, statically linked Linux x86-64 self-extractors.
+Each prints the original file to standard output. For inputs from 8 KiB
+through 64 MiB the standard SFX search automatically tries three [Guild transform
+finalists](proofs/SFX.md#automatic-guild-search) and six [numerical prediction
+finalists](proofs/SFX.md#numerical-inference). The executable price includes
+the decoder, coefficients and compressed errors. No Guild flag, database or installed reader is needed.
+ARM64 Linux builders can use the x86-64 cross toolchain and QEMU.
 
 ```sh
 bash core/build.sh
@@ -114,6 +128,14 @@ It enables structured search, treating a nonempty input of up to 64 MiB as
 one region unless you supply lengths. Use the same flags for verification.
 
 ## Formal research
+
+[Lean-generated arithmetic transforms](research/gln/README.md) adds the opt-in
+`python3 minarc.py gln input.bin restore.run` experiment for compact OCM1.
+Add [`--mixer`](research/gln/MIXER.md) to predict the original data with
+extra causal contexts. This saved 637 bytes on the Calgary OCM1 test.
+Use [`--switch`](research/gln/SWITCH.md) to compare all 32 context subsets
+in compact OCSW. [`--decoder`](research/gln/DECODER.md) also searches six reader
+profiles per subset and reached 631,641 bytes on full Calgary.
 
 [Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental
 alphabet grammars, continuous training and five final predictor fits.
@@ -142,6 +164,11 @@ The page audit can also check if a particular representation is reachable.
 [Reconstruction plans](proofs/RECONSTRUCTION.md) adds `--reconstruct` to General.
 It compares adaptive recurrences and dependency-checked block schedules against
 the current encoder. Only a strictly smaller winning member requires MNA6.
+
+[Causal generators](proofs/CAUSAL_GENERATORS.md) add `--generators`
+to General. The optional search uses decoded history and paid parameters
+to generate predictors shared across blocks. A winning G page in mode 4
+requires the updated reader.
 
 [Shared reconstruction](proofs/STEINER.md) adds `--steiner` to General.
 It retains the normal selection and compares the legacy graph pages with
@@ -271,6 +298,31 @@ Use new destinations. This experiment writes MNP1 and a separate proof file. Ord
 
 General also supports [named computations and bounded iteration](proofs/ABSTRACTION.md) in the optional MAB1 format.
 
+## Alphabet and executable portfolio search
+
+Build with `bash core/build.sh`. On arbitrary input, `compress --alphabets`
+adds the [recursive alphabet](proofs/ALPHABET.md) to the predictor bank.
+`compress --derived-alphabets` also tests [causal supports](proofs/DERIVED.md).
+The MNAA wrapper identifies either winning extension. MNA9 keeps its existing
+target-family meaning. Old packets win ties. These options require the updated
+reader only when a new member wins.
+
+On Linux x86-64, the optional portfolio compares complete executable sizes.
+The unstructured search builds seven readers. Supplying region lengths adds
+five more readers using the existing record transforms. Every product has
+three layout choices. This profile is separate from the wider `--causal`
+search and accepts nonempty inputs up to 64 MiB.
+
+```sh
+python3 minarc.py sfx input.bin restore --portfolio --lean
+python3 minarc.py sfx input.bin restore --portfolio --lean --verify
+python3 minarc.py sfx input.bin structured --portfolio --regions lengths.json --lean
+python3 research/portfolio.py /path/to/calgary new-results-directory
+```
+
+See [the experiment and proof scope](proofs/PORTFOLIO.md) for price and
+replay details. The executable outputs concatenated bytes on standard output.
+The MFD1 archive benchmark additionally preserves filenames and lengths.
 ### Adaptive memory search
 
 General also tests [confidence-dependent learning and retention](proofs/LEARNING_DYNAMICS.md)
@@ -286,3 +338,25 @@ online structural predictor and reversible file filters to the existing member
 competition. Old packets win ties. Compression takes an extra online pass.
 Readers predating this option cannot read winning OCP1 or OCF1 packets.
 Omit the flag for legacy output. See [the comparison and measurements](PAQ.md).
+
+### Gated forest and recursive formats
+
+General's optional `--forest` flag compares two more complete packets on
+members of at least 4096 bytes. OCF2 adds a three-graph dynamic Markov
+forest, three quantized recurrent cells, sparse substitution-tolerant
+matches and context-specific readouts. OFT1 recursively compares format
+filters, byte-class splits and leaf compressors. Use `--paq --forest` to
+also keep all standalone PAQ-inspired offers. Both flags require updated
+readers when new packets win. Earlier archives retain their decoding rules.
+
+Build with `bash core/build.sh`, then try
+`python3 minarc.py compress input output.mna --forest` and
+`python3 minarc.py decompress output.mna restored`.
+The [benchmark driver](research/bench_forest.py) compares these offers
+against a saved one-member incumbent and a separately installed PAQ8PX.
+
+### Inferred bilevel images
+
+After rebuilding with `bash core/build.sh`, use `python3 minarc.py compress INPUT OUTPUT --spatial`
+to compare eighteen spatial models, including five optional pixel predictors and their combination, against the incumbent for eligible General chunks.
+Older readers need an update for SPB1. See [geometry discovery, costs and proof scope](proofs/SPATIAL.md).

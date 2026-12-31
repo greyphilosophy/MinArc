@@ -1,0 +1,188 @@
+{
+  "setup": {
+    "wall": 4.751779450999493,
+    "parent": 0.977125409,
+    "child_user": 2.879678,
+    "child_system": 0.8948349999999999
+  },
+  "rows": [
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 495399,
+      "packed": 13628,
+      "total": 570396,
+      "sha": "956d576aef440ea1d60ae89c33791aec55ae3f2d12586961aaeef2140456ce75",
+      "name": "state",
+      "forecast": "cdb3537e51e7a2ce0fd1ca904f8f80c3d3ad3985ff42598fa55a2a7a54da68fb",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 445403.22991,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49995.57414,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 495399,
+      "packed": 13644,
+      "total": 570412,
+      "sha": "a7950a28444692a56b68dbb6f88bb7d736c2fe3795de073bfd5e00dff3bc5cb5",
+      "name": "state",
+      "forecast": "cdb3537e51e7a2ce0fd1ca904f8f80c3d3ad3985ff42598fa55a2a7a54da68fb",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 445403.22991,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49995.57414,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pair_cost": {
+        "wall": 134.46944510899993,
+        "parent": 0.58697128,
+        "child_user": 126.021856,
+        "child_system": 5.620195000000001
+      }
+    },
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 494900,
+      "packed": 13938,
+      "total": 570207,
+      "sha": "d3c3f4e33b47fe4a7ffa22f934395b8f70d26c18563b9475a6d226970d7264cd",
+      "name": "recall",
+      "forecast": "80ea9cc5074778221974e89c7700993fdc94dc53a9339a9b9627eb2f3c558ef8",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 444974.94869,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49924.8233,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 494900,
+      "packed": 13932,
+      "total": 570201,
+      "sha": "b0a4765a263c41e5c4e712111f6cb25f5adce450a6f2546298914187d8ae5924",
+      "name": "recall",
+      "forecast": "80ea9cc5074778221974e89c7700993fdc94dc53a9339a9b9627eb2f3c558ef8",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 444974.94869,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49924.8233,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pair_cost": {
+        "wall": 211.05582658800085,
+        "parent": 0.6771422359999999,
+        "child_user": 199.510295,
+        "child_system": 6.572734
+      }
+    }
+  ],
+  "cost": {
+    "wall": 350.27772588599964,
+    "parent": 2.241906465,
+    "child_user": 328.411829,
+    "child_system": 13.087764
+  }
+}

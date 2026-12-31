@@ -65,22 +65,21 @@ def setup(w, cache, control, corpus):
     return packet, target
 
 
-def measure(w, cache, model, n):
+def measure(w, cache, model, n, builds=None, *, conditional=False):
     (w / "adaptive_expert.h").write_text(model)
-    subprocess.run(
-        [
-            "g++",
-            "-O3",
-            "-ffp-contract=off",
-            "-I",
-            w,
-            HERE / "measure.cpp",
-            "-o",
-            w / "measure",
-        ],
-        check=True,
-    )
-    cmd = [w / "measure", cache / "signals", cache / "levels", str(n)]
+    # One private benchmark directory and fixed translation unit/toolchain
+    # per invocation. Never look up executables in previous work directories.
+    if builds is None:
+        builds = {}
+    if model not in builds:
+        binary = w / f"measure-{len(builds)}"
+        subprocess.run(["g++", "-O3", "-ffp-contract=off", "-I", w,
+                        HERE / "measure.cpp", "-o", binary], check=True)
+        builds[model] = binary
+    cmd = [builds[model], cache / "signals", cache / "levels", str(n)]
+    if conditional:
+        check(n != N)
+        cmd.append("by-misses")
     if n != N:
         scores = list(map(float, subprocess.check_output(cmd).split()))
         return scores[0], [scores[1 + j :: 16] for j in range(16)]
@@ -102,16 +101,18 @@ def decoder(w, length, transpose):
     return src
 
 
-def link(w, packet, transpose):
+def link(w, packet, transpose, adjust=None, limit=None, *, extra_flags=()):
     main = (w / "main").read_bytes()
     payload = packet[:42581] + main + packet[-22826:]
     src = decoder(w, len(main), transpose)
-    inner = image(w, src, payload)
+    if adjust is not None:
+        src = adjust(src)
+    inner = image(w, src, payload, extra_flags=extra_flags)
     digits = min(
         json.loads((X / "shared.json").read_text())["rows"], key=lambda r: r["total"]
     )
     masks = parse_masks(bytes.fromhex(digits["digits"]))
-    elf, packed, count = outer(w, inner, payload[4800:], masks)
+    elf, packed, count = outer(w, inner, payload[4800:], masks, limit)
     final = compact(elf, masks, count)
     check(handoff(final) == inner)
     return final, dict(
@@ -132,7 +133,7 @@ def cluster(grad):
         return [x / norm for x in row]
 
     vectors = list(map(unit, grad))
-    remaining = set(range(16))
+    remaining = set(range(len(vectors)))
     order = []
     while remaining:
         a, b = min(
@@ -212,14 +213,14 @@ def proposals(order):
         yield "cross", order, 1, key, False, 256
 
 
-def screen(w, cache):
-    loss, grad = measure(w, cache, BASE, 262144)
+def screen(w, cache, builds=None):
+    loss, grad = measure(w, cache, BASE, 262144, builds)
     (w / "gradient.json").write_text(json.dumps(grad))
     order = cluster(grad)
     rows = []
     for i, plan in enumerate(proposals(order)):
         source = generate(*plan[1:])
-        score = measure(w, cache, source, 262144)[0] if i else loss
+        score = measure(w, cache, source, 262144, builds)[0] if i else loss
         rows.append(
             dict(plan=plan, score=score, source=sha256(source.encode()).hexdigest())
         )
@@ -248,24 +249,25 @@ def benchmark(w, cache, control, corpus):
     packet, _ = setup(w, cache, control, corpus)
     report = dict(setup=elapsed(start))
     t = clock()
-    rows = screen(w, cache)
+    builds = {}
+    rows = screen(w, cache, builds)
     ids = select(rows)
     report.update(screen=elapsed(t), rows=rows, selected=ids, full=[])
     path = w / "report.json"
     path.write_text(json.dumps(report, indent=2))
-    price(w, cache, packet, control, report, ids)
+    price(w, cache, packet, control, report, ids, builds)
     report["total"] = elapsed(start)
     path.write_text(json.dumps(report, indent=2) + "\n")
 
 
-def price(w, cache, packet, control, report, ids):
+def price(w, cache, packet, control, report, ids, builds=None):
     rows = report["rows"]
     path = w / "report.json"
     best = len(control.read_bytes()) + 1
     for i in ids:
         t = clock()
         model = generate(*rows[i]["plan"][1:])
-        measure(w, cache, model, N)
+        measure(w, cache, model, N, builds)
         trace = sha256((w / "forecast").read_bytes()).hexdigest()
         if i == 0:
             check(

@@ -65,13 +65,27 @@ extern "C" __attribute__((noreturn,force_align_arg_pointer)) void start(){
     cfg.g=packet[0]+256*packet[1];
     for(int j=0;j<4;j++)cfg.delta[j]=int16_t(packet[2+2*j]+256*packet[3+2*j]);
     constexpr U guide=(LENGTH+32767)/32768;
+#ifdef GLN_FIXED
+    for(U j=0;j<size(cfg.actions);++j)
+        cfg.actions[j]=(packet[10+j/4]>>(6-2*(j%4)))&3;
+    reader.choice=4;
+    reader.width=GLN_FIXED;
+    const B* stream=packet+10+guide;
+#else
     Bits actions{packet+10,guide};
     for(auto &a:cfg.actions)a=actions.get(2);
     U grid=packet[10+guide];
     if(grid>=size(widths))reject();
+#ifdef COMPACT_ALPHA
+    if(widths[grid]!=alphabet::spanBytes)reject();
+#endif
     reader.choice=4;
     reader.width=widths[grid];
     const B* stream=packet+11+guide;
+#endif
+#if defined(GLN_GENERATE) && (GLN_CONTEXT & 12)
+    make_coefficients();
+#endif
     AC ac{{stream,U(uintptr_t(packet_end)-uintptr_t(stream))},0,0,0};
     process<true>(output,ac);
     reader.finish(ac);
@@ -99,3 +113,11 @@ extern "C" void *memmove(void *dst,const void *src,size_t n){
     return dst;
 }
 extern "C" void *memcpy(void *dst,const void *src,size_t n){return memmove(dst,src,n);}
+
+#ifdef COMPACT_ALPHA
+extern "C" const char *find_char(const char *s,int c) asm("strchr");
+extern "C" const char *find_char(const char *s,int c){
+    while(*s && *s!=c)++s;
+    return *s==c?s:nullptr;
+}
+#endif

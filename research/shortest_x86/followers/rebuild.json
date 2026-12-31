@@ -1,0 +1,48 @@
+{
+  "winner": {
+    "geo": 42267,
+    "columns": true,
+    "main": 493831,
+    "packed": 14432,
+    "total": 569632,
+    "sha": "c778063fd48e59e57c89a3daf4258e14a263fb001a72838577d2abfe371e12aa",
+    "name": "large",
+    "forecast": "451f20fd27cb94895a533fff75429fdc78d1274062dbf294fc32ad651dd626af",
+    "groups": [
+      {
+        "coded": 15875936,
+        "ideal_bytes": 443834.10997,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "coded": 2138496,
+        "ideal_bytes": 49996.27954,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "cost": {
+    "wall": 343.86972186599996,
+    "parent": 2.727098098,
+    "child_user": 330.19843,
+    "child_system": 8.995375
+  }
+}

@@ -40,8 +40,9 @@ with tempfile.TemporaryDirectory() as work:
 print("PASS • six round trips, archive verification, overwrite and corruption checks")
 
 if not (root/"core/slim").exists():
-    subprocess.run([sys.executable, "-m", "unittest", "-v", "test_template", "test_bank", "test_outcomes",
+    subprocess.run([sys.executable, "-m", "unittest", "-v", "test_template", "test_bank", "test_outcomes", "test_alphabet", "test_derived", "test_portfolio",
                     "test_image_models", "test_image_refinement", "test_color_channels",
+                    "optimization.test_guild_codec", "optimization.test_guild_proofs",
                     "optimization.test_segments", "optimization.test_reconstruction",
                     "optimization.test_bitpack", "optimization.test_frontier", "optimization.test_targets",
                     "optimization.test_sets", "optimization.test_insufficiency",

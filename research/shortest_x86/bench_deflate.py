@@ -10,7 +10,10 @@ import tempfile
 import time
 import zlib
 
-import standalone as s
+if __package__:
+    from . import standalone as s
+else:
+    import standalone as s
 
 
 def digest(x):

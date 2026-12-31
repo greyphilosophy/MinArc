@@ -1,0 +1,283 @@
+{
+  "plan": [
+    256,
+    1,
+    185,
+    false,
+    22,
+    85
+  ],
+  "admitted": 583,
+  "setup": {
+    "wall": 16.124246,
+    "user": 13.083892,
+    "system": 2.65228,
+    "cpu": 15.736172,
+    "max_process_KiB": 67724
+  },
+  "rows": [
+    {
+      "name": "control",
+      "layout": "control",
+      "main": 496335,
+      "packed": 13241,
+      "total": 571259,
+      "sha": "f37872f0baf3e2709290c0047d0f100d2c91998a329e247ced208d6a36b9ba88",
+      "trace": "42f5db56d716e07915e770b7dc5389a02139f99d38fb380d6b575d23d4431347",
+      "forecast": {
+        "wall": 29.411645,
+        "user": 26.681369,
+        "system": 2.84033,
+        "cpu": 29.521699,
+        "max_process_KiB": 95800
+      },
+      "link": {
+        "wall": 15.011186,
+        "user": 12.803438,
+        "system": 1.686494,
+        "cpu": 14.489932,
+        "max_process_KiB": 95800
+      }
+    },
+    {
+      "name": "control",
+      "layout": "columns",
+      "main": 496335,
+      "packed": 13239,
+      "total": 571257,
+      "sha": "2e254a76ea043f6ae4e015930d4dca2203e4e1ecca3d42232349bb9644689dd2",
+      "trace": "42f5db56d716e07915e770b7dc5389a02139f99d38fb380d6b575d23d4431347",
+      "forecast": null,
+      "link": {
+        "wall": 9.766507,
+        "user": 7.402022,
+        "system": 2.335974,
+        "cpu": 9.737996,
+        "max_process_KiB": 95800
+      }
+    },
+    {
+      "name": "loop1",
+      "layout": "control",
+      "main": 496322,
+      "packed": 13247,
+      "total": 571252,
+      "sha": "620cc4820f4e4e0f8a75210a3c3bf2c5a0475624d4346456f8e8cad8bcbc42fb",
+      "trace": "063483d3c4b49918b20c8a57c9a821a498460ca0a094c6f8d5a4015ecfe45a53",
+      "forecast": {
+        "wall": 36.673558,
+        "user": 29.759515,
+        "system": 2.999716,
+        "cpu": 32.759231,
+        "max_process_KiB": 169016
+      },
+      "link": {
+        "wall": 5.335341,
+        "user": 2.895187,
+        "system": 0.347803,
+        "cpu": 3.24299,
+        "max_process_KiB": 169016
+      }
+    },
+    {
+      "name": "loop1",
+      "layout": "columns",
+      "main": 496322,
+      "packed": 13243,
+      "total": 571248,
+      "sha": "15183dcab0d77feb8cec43ce00fadae4ad1cb9433c587fbfd558e4312ec6d89c",
+      "trace": "063483d3c4b49918b20c8a57c9a821a498460ca0a094c6f8d5a4015ecfe45a53",
+      "forecast": null,
+      "link": {
+        "wall": 5.516803,
+        "user": 3.531253,
+        "system": 0.762521,
+        "cpu": 4.293774,
+        "max_process_KiB": 169016
+      }
+    },
+    {
+      "name": "fanout",
+      "layout": "control",
+      "main": 496322,
+      "packed": 13276,
+      "total": 571281,
+      "sha": "c6b8f5d95005e42c04886c390e78e0d973328416073c4435f2727313c1775a61",
+      "trace": "d92676c60b73e2c67c8dafad37ab4274d5b5199daedda2cdf870e7cd41faa65f",
+      "forecast": {
+        "wall": 26.717887,
+        "user": 23.216713,
+        "system": 2.549176,
+        "cpu": 25.765889,
+        "max_process_KiB": 169204
+      },
+      "link": {
+        "wall": 8.936457,
+        "user": 7.415194,
+        "system": 1.010979,
+        "cpu": 8.426173,
+        "max_process_KiB": 169204
+      }
+    },
+    {
+      "name": "fanout",
+      "layout": "columns",
+      "main": 496322,
+      "packed": 13259,
+      "total": 571264,
+      "sha": "f3cc7831453b9cef20133104a0cffb2a0114debb80c112dfb7c146897304de70",
+      "trace": "d92676c60b73e2c67c8dafad37ab4274d5b5199daedda2cdf870e7cd41faa65f",
+      "forecast": null,
+      "link": {
+        "wall": 5.397713,
+        "user": 3.824201,
+        "system": 0.54653,
+        "cpu": 4.370731,
+        "max_process_KiB": 169204
+      }
+    },
+    {
+      "name": "scale",
+      "layout": "control",
+      "main": 496324,
+      "packed": 13290,
+      "total": 571297,
+      "sha": "065ba79c25118eee01e2efc875ddc262df69e64e25d45dfd5911f4e350d341de",
+      "trace": "1aae9f89f16bba0c972af976a11c0d603e0fef040d9bfc16bda5e5527780aa76",
+      "forecast": {
+        "wall": 112.995279,
+        "user": 66.165952,
+        "system": 9.568188,
+        "cpu": 75.73414,
+        "max_process_KiB": 172464
+      },
+      "link": {
+        "wall": 36.304588,
+        "user": 15.187974,
+        "system": 1.936098,
+        "cpu": 17.124072,
+        "max_process_KiB": 172464
+      }
+    },
+    {
+      "name": "scale",
+      "layout": "columns",
+      "main": 496324,
+      "packed": 13282,
+      "total": 571289,
+      "sha": "b83f3b23e2a467cc10fe1b77b9c4a5a30f7379d559aa9f2b482a038eb8b26c22",
+      "trace": "1aae9f89f16bba0c972af976a11c0d603e0fef040d9bfc16bda5e5527780aa76",
+      "forecast": null,
+      "link": {
+        "wall": 18.539017,
+        "user": 7.947204,
+        "system": 1.484158,
+        "cpu": 9.431362,
+        "max_process_KiB": 172464
+      }
+    },
+    {
+      "name": "loop0",
+      "layout": "control",
+      "main": 496351,
+      "packed": 13243,
+      "total": 571277,
+      "sha": "bc7e9dbe49193114962b1375b1f214159569d8045339f39f376ce1f65a43bfe3",
+      "trace": "f11bb749d44df6372c4f89622745be592563975c9b92750adcc1758427521a83",
+      "forecast": {
+        "wall": 100.118179,
+        "user": 62.721697,
+        "system": 8.990943,
+        "cpu": 71.71264,
+        "max_process_KiB": 172464
+      },
+      "link": {
+        "wall": 22.739722,
+        "user": 12.730482,
+        "system": 1.712731,
+        "cpu": 14.443213,
+        "max_process_KiB": 172464
+      }
+    },
+    {
+      "name": "loop0",
+      "layout": "columns",
+      "main": 496351,
+      "packed": 13249,
+      "total": 571283,
+      "sha": "84d56cb1a8aafe22b7e982be52cf9cfae81c73194fc71b299cb8488734d6c42d",
+      "trace": "f11bb749d44df6372c4f89622745be592563975c9b92750adcc1758427521a83",
+      "forecast": null,
+      "link": {
+        "wall": 21.392637,
+        "user": 8.777216,
+        "system": 2.682279,
+        "cpu": 11.459495,
+        "max_process_KiB": 172464
+      }
+    },
+    {
+      "name": "loop2",
+      "layout": "control",
+      "main": 496352,
+      "packed": 13255,
+      "total": 571290,
+      "sha": "d697128c20911abf07b2a517968a60d32510dfcb8616c9ef32aa5af381a990e7",
+      "trace": "4bc12c5277c3b5d8cbea65aa4f21462a5cd1ddeade525987d96b072a4b94b7ab",
+      "forecast": {
+        "wall": 52.961895,
+        "user": 42.843549,
+        "system": 4.98064,
+        "cpu": 47.824189,
+        "max_process_KiB": 172464
+      },
+      "link": {
+        "wall": 2.90498,
+        "user": 2.466429,
+        "system": 0.310793,
+        "cpu": 2.777222,
+        "max_process_KiB": 172464
+      }
+    },
+    {
+      "name": "loop2",
+      "layout": "columns",
+      "main": 496352,
+      "packed": 13254,
+      "total": 571289,
+      "sha": "fa758cfe130cfb8e1e6a8b2a7f33e4d354bd066f618b6ddbbabc41d43ebf42d5",
+      "trace": "4bc12c5277c3b5d8cbea65aa4f21462a5cd1ddeade525987d96b072a4b94b7ab",
+      "forecast": null,
+      "link": {
+        "wall": 5.850979,
+        "user": 5.112648,
+        "system": 0.598322,
+        "cpu": 5.71097,
+        "max_process_KiB": 172464
+      }
+    }
+  ],
+  "search": {
+    "wall": 533.414412,
+    "user": 354.675827,
+    "system": 50.470758,
+    "cpu": 405.146585,
+    "max_process_KiB": 172464
+  },
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "size": 3141622,
+  "cached": {
+    "wall": 154.424171,
+    "user": 137.220327,
+    "system": 12.452393,
+    "cpu": 149.67272,
+    "max_process_KiB": 314812
+  },
+  "total": {
+    "wall": 687.864021,
+    "user": 491.929088,
+    "system": 62.935712,
+    "cpu": 554.8648,
+    "max_process_KiB": 314812
+  }
+}
