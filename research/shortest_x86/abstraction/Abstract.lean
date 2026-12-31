@@ -47,7 +47,8 @@ theorem projection (raw n r : Nat) : raw % (n*r) % n = raw % n :=
   Nat.mod_mod_of_dvd raw ⟨r,rfl⟩
 
 -- Single-context corrections have the same key across every tap.
-theorem singleton (h p t : Nat) : key h p t % 1 = key h p 0 % 1 := by simp
+theorem singleton (h p t : Nat) : key h p t % 1 = key h p 0 % 1 := by
+  rw [Nat.mod_one, Nat.mod_one]
 
 -- Charging each child at a fraction of its parent's price is valid even
 -- when repeated assignments share a single serialized weight.
