@@ -30,6 +30,7 @@ jobs:
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Quant.lean
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Prices.lean
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Region.lean
+      - run: PROOF_LEAN=lean python3 -m unittest research.shortest_x86.test_proof_search
       - run: python3 -m research.shortest_x86.quant.evidence suffix-envelope.json followers-envelope.json
       - run: python3 -m unittest research.shortest_x86.quant.test_region research.shortest_x86.quant.test_envelope
       - run: python3 -m unittest research.shortest_x86.quant.test_quant
