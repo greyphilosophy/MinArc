@@ -1,4 +1,5 @@
 #pragma once
+#include "warp.h"
 
 // Incremental 8-connected components. Only finished components enter the
 // dictionary. A match is a probability feature, never a replacement bitmap.
@@ -23,17 +24,19 @@ struct Symbols {
             return v;
         }
     };
-    struct Match { int cost; W row; };
+    struct Match { int cost; W row; int index,shift; };
     struct Prediction {
         int start;
         vector<Match> matches;
+        Warp warp;
     };
     vector<int> above,owner;
     vector<Shape> active;
     vector<vector<W>> book;
     vector<Prediction> predictions;
     U learned=0,votes=0,remaining=0;
-    explicit Symbols(int width):above(width,-1),owner(width,-1){}
+    U mode,warped=0;
+    explicit Symbols(int width,U m=41):above(width,-1),owner(width,-1),mode(m){}
     void match(const Shape &s){
         if(!remaining||!s.fits()||s.bottom-s.top<2||s.points.size()<6)return;
         auto image=s.bitmap();
@@ -51,13 +54,13 @@ struct Symbols {
                 for(int r=h-1;r>=0 && cost<=limit;r--)
                     cost+=__builtin_popcountll(image[r]^align(v[r]));
                 if(cost>limit)continue;
-                best.push_back({cost,int(v.size())==h?0:align(v[h])});
+                best.push_back({cost,int(v.size())==h?0:align(v[h]),int(&v-book.data()),shift});
                 limit=min(limit,cost+12);
             }
         }
         if(best.empty())return;
         sort(best.begin(),best.end(),[](Match a,Match b){
-            return tie(a.cost,a.row)<tie(b.cost,b.row);
+            return tie(a.cost,a.row,a.index,a.shift)<tie(b.cost,b.row,b.index,b.shift);
         });
         best.resize(min<size_t>(best.size(),32));
         int start=s.left-6,stop=min(int(owner.size()),s.right+4);
@@ -66,7 +69,12 @@ struct Symbols {
             if(prev<0||predictions[prev].matches[0].cost>best[0].cost)
                 owner[x]=int(predictions.size());
         }
-        predictions.push_back({start,move(best)});
+        Warp warp;
+        if(mode>=48 && !(mode&4)){
+            for(auto m:best)warp.consider(image,book[m.index],m.shift);
+            warp.select();
+        }
+        predictions.push_back({start,move(best),move(warp)});
     }
     void scan(const B *row,int y){
         predictions.clear();
@@ -123,6 +131,10 @@ struct Symbols {
         int n=min({x,bit,8});
         for(int j=1;j<=n;j++)prefix|=W((left>>(j-1))&1)<<(bit-j);
         W mask=((W(1)<<n)-1)<<(bit-n);
+        if(mode>=48 && !(mode&4)){
+            p.warp.vote(bit,mask,prefix,out+4);
+            warped++;
+        }
         int base=p.matches[0].cost,dist[2]={32,32};
         U freq[2]={1,1};
         for(auto m:p.matches){

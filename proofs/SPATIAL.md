@@ -145,7 +145,7 @@ portfolio, CI and environment setup. They are specific to this shared host.
 ## Online symbol discovery in General
 
 Use `python3 minarc.py compress INPUT OUTPUT --spatial` after rebuilding.
-The current competition retains all eight earlier packets and adds modes
+The initial symbol competition retained all eight earlier packets and adds modes
 45 and 41. The earlier measurements above are historical. Both new modes
 use the existing 17-byte SPB1 prefix, including its one-byte selector.
 Versions before this change reject modes above 39. The reader still
@@ -250,3 +250,130 @@ above the supplied 16,908 PAQ8PX target, which was not rerun.
 Search totals include Python startup and exit, unlike the inner receipt.
 All candidates are replayed here. Normal compression only replays strict
 improvements. The two new offers consumed 118.79 CPU seconds combined.
+
+## Distortion-tolerant symbols
+
+Rebuild the reader before using the new `--spatial` offers. Modes 0–47
+retain the prior bitstream. SPB1 modes 48–55 use bits 0 and 1 for
+reflection as before. General tries two bottom-up variants after the ten
+existing ones. Mode 53 uses the enhanced predictor with the rigid
+dictionary. Mode 49 adds flexible alignment. The existing selector byte
+pays for the mode. There is no separate displacement map, dictionary,
+network checkpoint or training file.
+
+### Matching rule
+
+The rigid search supplies up to 32 horizontally registered candidates.
+For each, the encoder and decoder compare the visible prefix under five
+horizontal stroke operations. They can leave each row unchanged, expand
+it one pixel in either direction, or erode it from either direction.
+Changing stroke width costs three score units. A changed pixel costs
+one unit at a contour and two if there is no corresponding ink at that
+position or immediately to either side. These units rank hypotheses
+and never enter the archive directly.
+
+A dynamic program keeps three costs for each operation. One alignment
+is straight. The other two allow one skipped or repeated scan line,
+charging four units at the transition. Each displaced path can continue
+at that offset or switch from the straight path. References outside the
+glyph are blank. At most 480 next-row hypotheses are generated and at
+most 64 retained. The decoded left prefix rescores them at each pixel.
+The old vote remains available, and all pixels are coded individually.
+Rigid shortlisting limits recall. This does not search arbitrary warps.
+
+Both variants use 26 categorical inputs for the 128-unit online network,
+including quantized symbol votes, overlapping strips and stroke changes.
+A separate mixer context uses the signs of both votes, with zero for
+abstention. The new update shift is 11. All selections depend on the
+bitstream and decoded prefix. No filename, hash, fixed raster geometry
+or corpus lookup participates in prediction.
+
+### Verification and accounting
+
+[Lean](Spatial.lean) proves the recurrence attains the least cost over
+all permitted transition positions for a fixed stroke and offset. It
+also bounds vote counts, mixer indices and accumulators. The archive
+certificate compares measured lengths supplied as inputs. Native replay
+checks reconstruction separately. Neither proof establishes global
+optimality or correctness of the compiled implementation.
+
+The [native test](../research/symbol_check.cpp) checks the dynamic
+program against exhaustive split enumeration for all 40 supported heights,
+five stroke operations and three offsets on deterministic random row pairs.
+It also stress-tests component processing. Run from the repository root:
+
+```sh
+g++ -std=c++17 -Icore -O2 -fopenmp research/symbol_check.cpp -o /tmp/check-symbols
+/tmp/check-symbols
+lean -DwarningAsError=true proofs/Spatial.lean
+python3 -m unittest test_spatial test_archive_dispatch
+python3 research/bench_spatial.py /path/to/pic /tmp/fresh-distortion-directory
+PYTHONPATH=research python3 -c 'from check_symbols import controls; import json; print(json.dumps(controls((41,53,49)),indent=2))'
+```
+
+[Release receipt](../evidence/distortion.json) and
+[synthetic controls](../evidence/distortion-controls.json) use the same
+timing conventions as above. GCC 14.2.0, C++17, -O3 -fopenmp -s,
+one thread per codec, zlib, one 8 MiB General chunk. This is a spatial
+competition, isolated from unrelated General encoders. The installed
+helper grew from 88,704 to 96,896 bytes (+8,192). The Python mode list
+grew by eight source bytes. The one-time release build used 14.41 CPU
+seconds. The helper includes both encoder and decoder and depends on
+the installed driver and runtime. These sizes are separate from per-file
+framing.
+
+The tuning input was pic itself. Seventeen native-optimized exploratory
+encodes used 514.02 CPU seconds, with another 65.38 for builds including a
+failed trial build. Pilot packet sizes before the 88-byte outer framing:
+
+| Experiment | Packet bytes |
+| --- | --- |
+| Flexible votes | 17615 |
+| Agreement mixing and update normalization variants | 17576, 17980, 18012, 18189 |
+| Neural inputs and rate variants | 17434, 17409, 17475, 17433 |
+| Local shifts and recency variants | 17396, 17389, 17391, 17387 |
+| Overlapping strip variants | 17381, 17427, 17380, 17406 |
+
+Pilot packets do not enter the archive minimum. The release keeps the
+26-input variant with a single vertical transition and no recency discount.
+The random component stress test passed ASan and UBSan with leak checking
+disabled (9.51 CPU seconds build, 32.43 run). The independent exhaustive
+comparison and stress test used 12.13 CPU seconds to build and 3.90 to run.
+
+The five synthetic controls were held out of tuning. All fifteen packets
+decoded exactly. The table compares the old symbol offer with the two
+new offers and literal storage. Expansion is priced hypothetically with
+the same framing and checked through native replay. Controls used 28.35
+CPU seconds. The twelve dispatch and spatial tests excluding the final
+price check took 106.60 CPU seconds.
+
+| Input | Previous 41 | Rigid 53 | Flexible 49 | Minimum with literal |
+| --- | ---: | ---: | ---: | ---: |
+| Text | 161 | 161 | 161 | 161 |
+| Binary | 336 | 336 | 336 | 336 |
+| Mixed | 464 | 465 | 465 | 464 |
+| Repetitive | 116 | 116 | 116 | 116 |
+| Noise | 4210 | 4211 | 4211 | 4185 |
+
+### Result on Calgary pic
+
+All twelve public replays restored 513,216 bytes. All ten previous archives
+were byte-identical. The minimum over those twelve prices and the literal
+is 17,468 bytes, including 17,363 bytes of arithmetic stream, 17 packet
+bytes and 88 outer bytes. No alignment decisions travel separately.
+
+| Configuration | Archive bytes | Savings versus previous row |
+| --- | ---: | ---: |
+| Previous best | 17,734 | |
+| Updated predictor with rigid symbols | 17,577 | 157 |
+| Same predictor with distortion tolerance | 17,468 | 109 |
+
+The matcher contributed at 358,694 positions from 1,353 completed symbols.
+The result remains 560 bytes above the supplied PAQ8PX target of 16,908.
+PAQ8PX was not rerun. The full spatial search with all twelve replays took
+233.29 encode and 237.65 decode CPU seconds, 471.37 CPU and 475.89 wall
+including startup and exit. Peak RSS was 50,624 KiB. The two new offers
+accounted for 155.84 CPU seconds. The winning offer alone took 46.41 CPU
+seconds to encode and 50.04 to replay. Host load varied, so these times
+describe this run and are unsuitable for comparing CPU speed across builds.
+The final Lean check used 10.14 CPU seconds. CI and host setup are excluded.
