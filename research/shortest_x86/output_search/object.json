@@ -114,5 +114,15 @@
   "peak": [
     24364,
     73344
-  ]
+  ],
+  "optimality": {
+    "status": "incumbent",
+    "universe": "standalone-linux-x86_64-stdout-v1",
+    "target_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "image_sha256": "5fddfedccc5d76e527ea2544e0550c87da970fd5d0eea253960f4c5256973620",
+    "measured_count": 3,
+    "upper_bound_bytes": 699488,
+    "lower_bound_bytes": null,
+    "optimality_gap_bytes": null
+  }
 }

@@ -1,0 +1,56 @@
+{
+  "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "input_bytes": 3141622,
+  "v1_whole_floor": 24,
+  "framed_lower": 10107,
+  "elf": 176,
+  "reader": 719,
+  "packet_length": 8,
+  "frames": 1534,
+  "programs": 2768265,
+  "counts": {
+    "searched": 5721,
+    "excluded": 992
+  },
+  "primitive_min": 2770702,
+  "primitive_sha": "23c82ab2843071809ffe5af47699b63a8c1741a6555520d9d98386b3b0a9adec",
+  "validated": false,
+  "build": {
+    "wall_s": 58.328414,
+    "cpu_s": 31.535628,
+    "peak_process_KiB": 27648
+  },
+  "legacy": {
+    "selected": "deflate",
+    "input_bytes": 3141622,
+    "deflate_payload": 1020745,
+    "literal_elf": 3141863,
+    "deflate_elf": 1022532,
+    "period_elf": null,
+    "output_bytes": 1022532
+  },
+  "legacy_build": {
+    "wall_s": 5.147621,
+    "cpu_s": 2.015329,
+    "peak_process_KiB": 22620
+  },
+  "legacy_size": 1022532,
+  "primitive_decode": {
+    "wall_s": 0.265944,
+    "cpu_s": 0.089524,
+    "peak_process_KiB": 30720
+  },
+  "legacy_decode": {
+    "wall_s": 0.505913,
+    "cpu_s": 0.216672,
+    "peak_process_KiB": 30720
+  },
+  "total": 1022532,
+  "combined": {
+    "wall_s": 64.260815,
+    "cpu_s": 33.86206,
+    "peak_process_KiB": 30720
+  },
+  "python": "3.12.16",
+  "gcc": "14.2.0"
+}

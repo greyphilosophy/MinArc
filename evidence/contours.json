@@ -1,0 +1,110 @@
+{
+  "raw": 513216,
+  "sha": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+  "rows": [
+    {
+      "mode": 114,
+      "width": 216,
+      "expanded": false,
+      "payload": 16935,
+      "total": 17040,
+      "sha": "8f979a5f51eac9eab3a330336482c507ed1ee4ff5f21258a776acd83d41a269d",
+      "encode": [
+        240.71145,
+        100.682748
+      ],
+      "decode": [
+        136.655261,
+        69.555265
+      ]
+    },
+    {
+      "mode": 120,
+      "width": 216,
+      "expanded": false,
+      "payload": 16769,
+      "total": 16874,
+      "sha": "0dea511ac3740aad7d921e0bb0d7f7145c1c3579a38e1ba17d9fc360cdfe6c9e",
+      "encode": [
+        238.335367,
+        99.893281
+      ],
+      "decode": [
+        153.682949,
+        81.482342
+      ]
+    },
+    {
+      "mode": 121,
+      "width": 216,
+      "expanded": false,
+      "payload": 16802,
+      "total": 16907,
+      "sha": "d02ae8bed7d4630eae678ed891c07a90a5f33765a32fb93c40c6411e358ef190",
+      "encode": [
+        169.950412,
+        91.657146
+      ],
+      "decode": [
+        243.880116,
+        119.972865
+      ]
+    },
+    {
+      "mode": 122,
+      "width": 216,
+      "expanded": false,
+      "payload": 16628,
+      "total": 16733,
+      "sha": "5392ee2aaf93d4c4ccb95ba9c22c8da2fbe9a311f039733d080b588d848229e1",
+      "encode": [
+        121.305843,
+        83.550052
+      ],
+      "decode": [
+        158.93641,
+        105.297317
+      ]
+    },
+    {
+      "mode": 123,
+      "width": 216,
+      "expanded": false,
+      "payload": 16627,
+      "total": 16732,
+      "sha": "4635ae4a8320af1a93bb82548701283e5b83659ddd8f0cfd0498f0bacbbd2bf3",
+      "encode": [
+        172.106462,
+        92.827789
+      ],
+      "decode": [
+        188.761668,
+        125.638669
+      ]
+    },
+    {
+      "mode": 124,
+      "width": 216,
+      "expanded": false,
+      "payload": 16499,
+      "total": 16604,
+      "sha": "1969463262ab80c9afdba0fd5ba03a7d6b5fc153885ac4d75e51dffcd524039e",
+      "encode": [
+        271.937705,
+        127.164523
+      ],
+      "decode": [
+        180.560893,
+        110.488492
+      ]
+    }
+  ],
+  "workers": 3,
+  "minimum": 16604,
+  "reader": 146048,
+  "peak_kib": 80076,
+  "total": [
+    830.098836,
+    1208.382799
+  ]
+}

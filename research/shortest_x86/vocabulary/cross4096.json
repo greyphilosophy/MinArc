@@ -1,0 +1,102 @@
+{
+  "setup": {
+    "wall": 22.077837647000706,
+    "parent": 2.9552697289999994,
+    "child_user": 7.054462,
+    "child_system": 1.835242
+  },
+  "rows": [
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493761,
+      "packed": 14449,
+      "total": 569579,
+      "sha": "890a64362b1ccd19ab3d6341a4e75b4f43386a9ee9835e7627648bc82bfba1bb",
+      "name": "cross4096",
+      "forecast": "c6e69220287a8d8a1e2e95fdbd03bb273c713347e26594acb00ee683bb51602d",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443764.61034,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49996.30284,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493761,
+      "packed": 14462,
+      "total": 569592,
+      "sha": "a977ba2aced31dadc2afa6647992ee92b710e64574147a4573896e842a0cecb8",
+      "name": "cross4096",
+      "forecast": "c6e69220287a8d8a1e2e95fdbd03bb273c713347e26594acb00ee683bb51602d",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443764.61034,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49996.30284,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pair_cost": {
+        "wall": 946.278944767997,
+        "parent": 0.45669433199999965,
+        "child_user": 539.5799870000001,
+        "child_system": 11.732365999999999
+      }
+    }
+  ],
+  "cost": {
+    "wall": 968.3568150339997,
+    "parent": 3.411991962,
+    "child_user": 546.634449,
+    "child_system": 13.567608
+  }
+}

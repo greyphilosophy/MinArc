@@ -1,0 +1,231 @@
+{
+  "rows": [
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493831,
+      "packed": 14432,
+      "total": 569632,
+      "sha": "c778063fd48e59e57c89a3daf4258e14a263fb001a72838577d2abfe371e12aa",
+      "forecast": "451f20fd27cb94895a533fff75429fdc78d1274062dbf294fc32ad651dd626af",
+      "mask": 0,
+      "raster": 18253
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493831,
+      "packed": 14447,
+      "total": 569647,
+      "sha": "2553c77dd84aef2801d53ddd3e5beb941b266228c0ba7492c01449a7c463dc60",
+      "forecast": "451f20fd27cb94895a533fff75429fdc78d1274062dbf294fc32ad651dd626af",
+      "mask": 0,
+      "raster": 18253
+    },
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493838,
+      "packed": 14627,
+      "total": 569834,
+      "sha": "c4f0b1e4da22ba19a99ec3ebdd6e68d9ebc31b8f8a3642499f8762efe810a511",
+      "forecast": "ec23cc503bbc7d4af76fcb0057e8fb9f05642333a708f3ed5786935db3e51551",
+      "mask": 1,
+      "raster": 18253
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493838,
+      "packed": 14634,
+      "total": 569841,
+      "sha": "baa7e1b242a3fe24fcb22961553fd703cad83dd0149ee02e225c7660cea1914d",
+      "forecast": "ec23cc503bbc7d4af76fcb0057e8fb9f05642333a708f3ed5786935db3e51551",
+      "mask": 1,
+      "raster": 18253
+    },
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493830,
+      "packed": 14472,
+      "total": 569671,
+      "sha": "1a1095efb6a2636696d1d687bb1a4bf646cc4f5ec5315e5625be2deb274fa902",
+      "forecast": "c3ee8c2f1fe254e7a896b1ab91b7d1b66f1f2321f43f85d388ab9dc558060cf5",
+      "mask": 2,
+      "raster": 18253
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493830,
+      "packed": 14475,
+      "total": 569674,
+      "sha": "d9a8e3cf7d2ff259bac093e7a9aea98831c527c92a35cdb40202bc54582aeae7",
+      "forecast": "c3ee8c2f1fe254e7a896b1ab91b7d1b66f1f2321f43f85d388ab9dc558060cf5",
+      "mask": 2,
+      "raster": 18253
+    },
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493838,
+      "packed": 14658,
+      "total": 569865,
+      "sha": "6f4d70d7db347758eec7159d2c5bf45392b68424fe262f72874b29512379edf1",
+      "forecast": "dd814176ac318c09c35459e301a89038a3179ac096b52cccf15ed82f0d88db4e",
+      "mask": 3,
+      "raster": 18253
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493838,
+      "packed": 14664,
+      "total": 569871,
+      "sha": "a2fd01dd0db8e536c99ead3008d1bf5ec36c3523f368b91aed9892cddff71713",
+      "forecast": "dd814176ac318c09c35459e301a89038a3179ac096b52cccf15ed82f0d88db4e",
+      "mask": 3,
+      "raster": 18253
+    },
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493831,
+      "packed": 14619,
+      "total": 569915,
+      "sha": "abc6891c3ddaad456d21e8276ebe6edcedde254cfab832f61efe67412d828f1e",
+      "mask": 4,
+      "raster": 18349,
+      "forecast": "451f20fd27cb94895a533fff75429fdc78d1274062dbf294fc32ad651dd626af"
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493831,
+      "packed": 14624,
+      "total": 569920,
+      "sha": "14297943380a5adfbd6cbdca32730bec751b03b5572b0ae11e35c8659bfd8cdc",
+      "mask": 4,
+      "raster": 18349,
+      "forecast": "451f20fd27cb94895a533fff75429fdc78d1274062dbf294fc32ad651dd626af"
+    },
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493838,
+      "packed": 14802,
+      "total": 570105,
+      "sha": "a1afbd6163cab309bf324ca19fcdce511bf8032177e1a8dd7811c4fbbbfc44f5",
+      "mask": 5,
+      "raster": 18349,
+      "forecast": "ec23cc503bbc7d4af76fcb0057e8fb9f05642333a708f3ed5786935db3e51551"
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493838,
+      "packed": 14775,
+      "total": 570078,
+      "sha": "026db75f5fbec2401fbba96df8459e8eaad1823178fa57c4ebdb0a4e99588778",
+      "mask": 5,
+      "raster": 18349,
+      "forecast": "ec23cc503bbc7d4af76fcb0057e8fb9f05642333a708f3ed5786935db3e51551"
+    },
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493830,
+      "packed": 14665,
+      "total": 569960,
+      "sha": "dc1abb67101deec705250356dd671ce364207f9998b857a7e3f31dfb19462105",
+      "mask": 6,
+      "raster": 18349,
+      "forecast": "c3ee8c2f1fe254e7a896b1ab91b7d1b66f1f2321f43f85d388ab9dc558060cf5"
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493830,
+      "packed": 14627,
+      "total": 569922,
+      "sha": "9c176bbda074da040ccf2214409da24c07748ae38dec9c489fd3d52d1bce946e",
+      "mask": 6,
+      "raster": 18349,
+      "forecast": "c3ee8c2f1fe254e7a896b1ab91b7d1b66f1f2321f43f85d388ab9dc558060cf5"
+    },
+    {
+      "geo": 42267,
+      "columns": true,
+      "main": 493838,
+      "packed": 14822,
+      "total": 570125,
+      "sha": "86fc0bc85254f9574a879d4f1638ce4f2a97682fc4575e25629bcf3448f8f772",
+      "mask": 7,
+      "raster": 18349,
+      "forecast": "dd814176ac318c09c35459e301a89038a3179ac096b52cccf15ed82f0d88db4e"
+    },
+    {
+      "geo": 42267,
+      "columns": false,
+      "main": 493838,
+      "packed": 14843,
+      "total": 570146,
+      "sha": "fe139ea68bfb5653c590cef01a2bd40731583a7d741a08819b889038e7e54feb",
+      "mask": 7,
+      "raster": 18349,
+      "forecast": "dd814176ac318c09c35459e301a89038a3179ac096b52cccf15ed82f0d88db4e"
+    }
+  ],
+  "winner": "c778063fd48e59e57c89a3daf4258e14a263fb001a72838577d2abfe371e12aa",
+  "costs": [
+    {
+      "wall": 919.2165083379987,
+      "parent": 2.143017987,
+      "child_user": 574.047198,
+      "child_system": 13.447681
+    },
+    {
+      "wall": 8.024328940999112,
+      "parent": 0.162185099,
+      "child_user": 7.003834,
+      "child_system": 0.630664
+    },
+    {
+      "wall": 871.4197254680003,
+      "parent": 1.794029151,
+      "child_user": 515.196177,
+      "child_system": 11.406217
+    },
+    {
+      "wall": 9.296023097002035,
+      "parent": 0.39961480399999993,
+      "child_user": 8.333986,
+      "child_system": 0.827902
+    },
+    {
+      "wall": 862.8268640230017,
+      "parent": 1.664080967,
+      "child_user": 512.339939,
+      "child_system": 10.554397999999999
+    },
+    {
+      "wall": 9.228724437998608,
+      "parent": 0.3066504929999999,
+      "child_user": 8.06633,
+      "child_system": 0.943878
+    },
+    {
+      "wall": 817.3911397880001,
+      "parent": 1.542333347,
+      "child_user": 526.724851,
+      "child_system": 12.668576999999999
+    },
+    {
+      "wall": 7.398746353999741,
+      "parent": 0.192568372,
+      "child_user": 6.6332299999999975,
+      "child_system": 0.6684060000000001
+    }
+  ]
+}

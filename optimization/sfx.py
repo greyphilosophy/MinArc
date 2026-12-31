@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import platform
 import resource
+import shutil
 import struct
 import subprocess
 import time
@@ -35,7 +36,7 @@ def tool(work, *args, data=None):
     result = subprocess.run(args, cwd=work, input=data, stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE)
     if result.returncode:
-        raise RuntimeError(f'{args[0]} failed: ' +
+        raise RuntimeError(f'{args[0]} failed (return code {result.returncode}): ' +
                            (result.stdout+result.stderr)[-700:].decode(errors='replace'))
     return result.stdout
 
@@ -57,6 +58,15 @@ def strip_sections(image):
     image.write_bytes(buf[:end])
 
 
+def image_compiler(driver):
+    # Encoders run on the host. Only the final ELF targets x86-64.
+    if platform.machine() == 'aarch64':
+        driver = 'x86_64-linux-gnu-' + driver
+        if not shutil.which(driver):
+            raise ValueError(f'sfx cross-build requires {driver}')
+    return driver
+
+
 def tiny(work, n, flags):
     script = (BASE/'image.ld').read_text()
     if '-DLITERAL' in flags:
@@ -68,18 +78,18 @@ def tiny(work, n, flags):
         source = 'switch.cpp'
         libraries = ['-lgcc']  # static popcount helper on baseline x86-64
         flags = [*flags, '-Oz', '-fno-inline-small-functions', '-fno-exceptions', '-fno-rtti']
-    tool(work, 'gcc', '-Os', '-nostdlib', '-static', '-no-pie', '-fno-pie',
+    tool(work, image_compiler('gcc'), '-Os', '-nostdlib', '-static', '-no-pie', '-fno-pie',
          '-fno-stack-protector', '-ffreestanding', '-fno-asynchronous-unwind-tables',
          '-Wl,--build-id=none,-T,image.ld', f'-DLENGTH={n}', *flags,
          BASE/source, BASE/'packet.S', *libraries, '-o', 'image')
     strip_sections(work/'image')
 
 
-def native(work):
+def native(work, compiler='g++'):
     if not (work/'reader.o').exists():
-        tool(work, 'g++', '-std=c++17', '-Os', '-DMINARC_SFX', '-ffunction-sections',
+        tool(work, compiler, '-std=c++17', '-Os', '-DMINARC_SFX', '-ffunction-sections',
              '-fdata-sections', '-c', CORE/'outcome/main.cpp', '-o', 'reader.o')
-    tool(work, 'g++', '-static', '-s', '-Wl,--gc-sections,--build-id=none',
+    tool(work, compiler, '-static', '-s', '-Wl,--gc-sections,--build-id=none',
          'reader.o', BASE/'packet.S', '-lz', '-o', 'image')
     strip_sections(work/'image')
 
@@ -128,16 +138,113 @@ def candidates(data, work, outcomes):
                 yield 'compactSwitch', *compact_switch(packet, n)
 
 
-def statement(n, rows, index, structured=False, causal=False):
+def guild_flags(program):
+    # Only internally selected, normalized programs reach the compiler.
+    if not program or any(op not in '248sdxptqgGfF' for op in program):
+        raise ValueError('invalid Guild inverse')
+    from itertools import groupby
+    code = []
+    for planes, group in groupby(reversed(program), key=lambda op: op in '248'):
+        if planes:
+            # One gather with the summed rotation instead of multiple passes.
+            bits = sum({'2': 1, '4': 2, '8': 3}[op] for op in group) % 13
+            if bits:
+                code.append(f'ungather(output+pos,{1 << bits});')
+        else:
+            code.extend(f'undo_guild(output+pos,{ord(op)});' for op in group)
+    return ['-DGUILD=' + ''.join(code)]
+
+
+def guild_candidates(data, work):
+    """Retain the old nomination plus distributed and synthesized proposals."""
+    from . import guild_codec as guild
+    from .guild_search import windows, rank
+    from .optimizer import simplify_guild
+
+    terminals = [('guildLz', 'lz', '-DLZ'), ('guildOrder0', '0', '-DMASK=0u'),
+                 ('guildOrder1', '255', '-DMASK=255u')]
+    prior = list(dict.fromkeys(simplify_guild(p) for p in guild.PROGRAMS if p))
+    offsets = windows(len(data), guild.WIDTH)
+    samples = [data[i:i+guild.WIDTH] for i in offsets]
+    transformed = {p: [guild.block(x,p) for x in samples] for p in guild.menu() if p}
+    for name, mode, flag in terminals:
+        def price(x):
+            return len(tool(work, './encode', str(len(x)), mode, '0', data=x))
+        losses = {p:[8*price(x) for x in blocks] for p,blocks in transformed.items()}
+        scores = rank(losses, {p:len(p) for p in losses})
+        original = min(prior, key=lambda p:(losses[p][0],len(p),p))
+        for program in dict.fromkeys([original,*sorted(scores,key=scores.get)[:2]]):
+            payload = tool(work, './encode', str(len(data)), mode, '0',
+                           data=guild.run(data, program))
+            flags = [flag, '-DDELTA=0', *guild_flags(program)]
+            yield name, payload, flags, dict(program=program, sample_payload=losses[program][0]//8,
+                offsets=offsets, sample_bits=losses[program], score=scores[program])
+
+
+def numerical_candidates(data, work):
+    from . import numerical as num
+    from .guild_search import windows
+
+    models = {}
+    for i in windows(len(data), num.SAMPLE):
+        # SAMPLE is divisible by all word sizes, preserving byte alignment.
+        layout, weights, refined = num.nominate(data[i:i+num.SAMPLE])
+        models.setdefault((layout,weights), (i,refined))
+    for (layout,weights),(offset,refined) in models.items():
+        side = b''.join(struct.pack('<ii', *pair) for pair in weights)
+        for fold in (False, True):
+            errors, compact = num.residual(data, layout, weights, check_compact=True, fold=fold)
+            stream = side + errors
+            prefix = 'numericalFold' if fold else 'numerical'
+            for suffix, mode, flag in [('Lz', 'lz', '-DLZ'), ('Order0', '0', '-DMASK=0u'),
+                                       ('Order1', '255', '-DMASK=255u')]:
+                coded = tool(work, './encode', str(len(stream)), mode, '0', data=stream)
+                flags = [flag, '-DDELTA=0', *num.flags(layout, compact, fold)]
+                audit = dict(layout=vars(layout), refined=refined, coefficient_bytes_raw=len(side),
+                             compact=compact, folded=fold, fit_offset=offset)
+                yield prefix + suffix, coded, flags, audit
+
+
+def finalists(data, work, search):
+    """Stream provisional builds to disk. Keep the first smallest per route."""
+    offers, winners = {}, {}
+    for name, payload, flags, audit in search(data, work):
+        (work/'payload').write_bytes(payload)
+        tiny(work, len(data), flags)
+        image = work/'image'
+        size = image.stat().st_size
+        row = dict(bytes=size, reader=size-len(payload), payload=len(payload), **audit)
+        offers.setdefault(name, []).append(row)
+        if name not in winners or size < winners[name]['bytes']:
+            winners[name] = row
+            image.replace(work/name)
+    for name, winner in winners.items():
+        (work/name).replace(work/'image')
+        yield name, {k:v for k,v in winner.items() if k not in ('bytes','reader')}, offers[name]
+
+
+def statement(n, rows, index, structured=False, causal=False, guild=False, *, guild_only=False):
     check = 'checkCausal' if causal else 'checkStructured' if structured else 'check'
+    if guild:
+        base = 'causalRoutes' if causal else 'structuredRoutes' if structured else 'routes'
+        check = 'checkNumerical MinArc.SFX.' + base
+    if guild_only:
+        check = 'checkNumerical (fun _ => [])'
     entries = ', '.join(f'⟨.{r["name"]}, {r["reader"]}, {r["payload"]}⟩' for r in rows)
-    return (f'example : MinArc.SFX.{check} {n} [{entries}] {index} '
-            f'{rows[index]["bytes"]} = true := by decide')
+    claims = []
+    for row in rows:
+        if 'offers' in row:
+            totals = ', '.join(f"{o['reader']} + {o['payload']}" for o in row['offers'])
+            nbytes = row['bytes']
+            claims.append(f'example : {nbytes} ∈ ([{totals}] : List Nat) ∧ '
+                          f'([{totals}] : List Nat).all (fun x => decide ({nbytes} ≤ x)) = true := by decide')
+    return '\n'.join([*claims, (f'example : MinArc.SFX.{check} {n} [{entries}] {index} '
+            f'{rows[index]["bytes"]} = true := by decide')])
 
 
 def build(src, target, work, outcomes, verify=False, lean=False, regions=None, causal=False, *, prune=False):
-    if platform.system() != 'Linux' or platform.machine() != 'x86_64':
-        raise ValueError('sfx requires Linux x86-64')
+    if platform.system() != 'Linux' or platform.machine() not in ('x86_64', 'aarch64'):
+        raise ValueError('sfx requires Linux x86-64 or an ARM64 Linux cross-build host')
     if not verify and os.path.lexists(target):
         raise ValueError('destination exists')
     if src.stat().st_size > 1 << 30:
@@ -167,7 +274,11 @@ def build(src, target, work, outcomes, verify=False, lean=False, regions=None, c
                              skipped_at_bytes=best.stat().st_size))
             return
         before, charged = time.monotonic(), cpu()
-        if tool(work, './image', data=b'') != data:
+        try:
+            restored = tool(work, './image', data=b'')
+        except RuntimeError as exc:
+            raise RuntimeError(f'{name} replay failed, {exc}') from exc
+        if restored != data:
             raise ValueError(f'{name} failed exact recovery')
         elapsed, decode_cpu = time.monotonic()-before, cpu()-charged
         size = image.stat().st_size
@@ -180,16 +291,22 @@ def build(src, target, work, outcomes, verify=False, lean=False, regions=None, c
     for name, payload, flags in candidates(data, work, outcomes):
         (work/'payload').write_bytes(payload)
         if flags is None:
-            native(work)
+            native(work, image_compiler('g++'))
         else:
             tiny(work, len(data), flags)
         trial(name, dict(payload=len(payload)))
     if regions is not None:
         for name, costs in structured.variants(data, regions, work, outcomes, causal):
             trial(name, costs)
+    guild = 8192 <= len(data) <= 1 << 26
+    if guild:
+        profile += '-guild-numerical'
+        for search in (guild_candidates, numerical_candidates):
+            for name, costs, offers in finalists(data, work, search):
+                trial(name, dict(offers=offers, **costs))
     i = choose([r['bytes'] for r in rows])
     winner = rows[i]
-    claim = statement(len(data), rows, i, regions is not None, causal)
+    claim = statement(len(data), rows, i, regions is not None, causal, guild)
     if lean:
         source = (ROOT/'proofs/SFX.lean').read_text()+'\n'+claim+'\n'
         tool(ROOT, 'lean', '-DwarningAsError=true', '--stdin', data=source.encode())

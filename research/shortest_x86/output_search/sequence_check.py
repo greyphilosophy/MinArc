@@ -1,5 +1,6 @@
 """Bind the measured packet and ELF prices to the Lean table."""
 import json
+from optimality import check_claim
 import sys
 from pathlib import Path
 from audit import require
@@ -9,6 +10,7 @@ HERE=Path(__file__).resolve().parent
 
 
 def check(r, control='5fddfedccc5d76e527ea2544e0550c87da970fd5d0eea253960f4c5256973620'):
+    check_claim(r)
     require(r['size']==246814 and r['target']=='3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124','target')
     prices=r['prices']
     rows=r['rows']
@@ -34,7 +36,7 @@ theorem prefixMin{i} : {value} ∈ sample{i} ∧ (∀ x ∈ sample{i}, {value} �
     terms=', '.join(f"{x['packet']} + {x['overhead']}" for x in rows)
     return out+f'''
 def full : List Nat := [{terms}]
-theorem minimum : {n} ∈ full ∧ (∀ x ∈ full, {n} ≤ x) := by
+theorem bestMeasured : {n} ∈ full ∧ (∀ x ∈ full, {n} ≤ x) := by
   simp [full]
 
 end SequencePrice

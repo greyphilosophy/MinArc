@@ -1,0 +1,173 @@
+{
+  "scores": {
+    "f141": {
+      "prefix": -416.14384228848877,
+      "stratified": 49.259255695,
+      "cautious": -24.264263969999995,
+      "prefix_cost": -570.1438422884887,
+      "stratified_cost": -104.74074430499999,
+      "combined": -178.26426397
+    },
+    "f261": {
+      "prefix": -114.26218532515992,
+      "stratified": 53.6332300525,
+      "cautious": -51.78136796,
+      "prefix_cost": -259.2621853251599,
+      "stratified_cost": -91.3667699475,
+      "combined": -196.78136796
+    },
+    "f286": {
+      "prefix": -40.843965906329956,
+      "stratified": 11.546948485,
+      "cautious": 1.6586570500000004,
+      "prefix_cost": -194.84396590632997,
+      "stratified_cost": -142.453051515,
+      "combined": -152.34134295
+    },
+    "f348": {
+      "prefix": 114.3730016341925,
+      "stratified": 46.5799766775,
+      "cautious": 3.4013583050000022,
+      "prefix_cost": -43.626998365807495,
+      "stratified_cost": -111.4200233225,
+      "combined": -154.598641695
+    },
+    "f411": {
+      "prefix": 108.98445827491699,
+      "stratified": 15.77185898,
+      "cautious": -17.816531310000002,
+      "prefix_cost": -48.01554172508301,
+      "stratified_cost": -141.22814102,
+      "combined": -174.81653131000002
+    },
+    "f420": {
+      "prefix": 139.48709619009156,
+      "stratified": 48.5982647625,
+      "cautious": -11.265217694999997,
+      "prefix_cost": -16.512903809908437,
+      "stratified_cost": -107.40173523749999,
+      "combined": -167.265217695
+    },
+    "f430": {
+      "prefix": -40.72844019721192,
+      "stratified": 13.219983045,
+      "cautious": 1.72182074,
+      "prefix_cost": -192.7284401972119,
+      "stratified_cost": -138.780016955,
+      "combined": -150.27817926
+    },
+    "m0": {
+      "prefix": 0.09152542891420956,
+      "stratified": -0.323562955,
+      "cautious": -1.19364574,
+      "prefix_cost": -6.90847457108579,
+      "stratified_cost": -7.323562955,
+      "combined": -8.193645740000001
+    },
+    "m1": {
+      "prefix": -0.2742680702612532,
+      "stratified": -0.2332843425,
+      "cautious": -0.781260355,
+      "prefix_cost": -14.274268070261254,
+      "stratified_cost": -14.2332843425,
+      "combined": -14.781260355
+    },
+    "m2": {
+      "prefix": 4.284093261326779,
+      "stratified": -0.8233495325,
+      "cautious": -1.751364965,
+      "prefix_cost": -2.7159067386732207,
+      "stratified_cost": -7.8233495325,
+      "combined": -8.751364965
+    },
+    "m3": {
+      "prefix": -2.5166178115179827,
+      "stratified": -0.36360292,
+      "cautious": -0.8675504300000001,
+      "prefix_cost": -10.516617811517982,
+      "stratified_cost": -8.36360292,
+      "combined": -8.86755043
+    },
+    "m4": {
+      "prefix": 2.905299381782279,
+      "stratified": -0.823594105,
+      "cautious": -1.80364792,
+      "prefix_cost": -5.094700618217721,
+      "stratified_cost": -8.823594105,
+      "combined": -9.80364792
+    },
+    "m5": {
+      "prefix": 1.5416461805553203,
+      "stratified": -0.357131005,
+      "cautious": -1.34634364,
+      "prefix_cost": -5.45835381944468,
+      "stratified_cost": -7.357131005,
+      "combined": -8.34634364
+    },
+    "m6": {
+      "prefix": 3.0393786663538496,
+      "stratified": -0.3029785025,
+      "cautious": -0.962834225,
+      "prefix_cost": -11.96062133364615,
+      "stratified_cost": -15.3029785025,
+      "combined": -15.962834225
+    },
+    "m7": {
+      "prefix": 5.655624352207156,
+      "stratified": -0.7994587,
+      "cautious": -1.6610462099999999,
+      "prefix_cost": -1.3443756477928437,
+      "stratified_cost": -7.7994587,
+      "combined": -8.66104621
+    },
+    "m8": {
+      "prefix": -0.013128827769980589,
+      "stratified": -0.4266475575,
+      "cautious": -1.066161005,
+      "prefix_cost": -8.01312882776998,
+      "stratified_cost": -8.4266475575,
+      "combined": -9.066161005
+    },
+    "m9": {
+      "prefix": 3.4874230841647686,
+      "stratified": -0.9257021525,
+      "cautious": -2.024716915,
+      "prefix_cost": -4.512576915835231,
+      "stratified_cost": -8.9257021525,
+      "combined": -10.024716914999999
+    }
+  },
+  "picks": {
+    "f": {
+      "prefix": "f420",
+      "stratified": "f261",
+      "cautious": "f348",
+      "prefix_cost": "base",
+      "stratified_cost": "base",
+      "combined": "base"
+    },
+    "m": {
+      "prefix": "m7",
+      "stratified": "base",
+      "cautious": "base",
+      "prefix_cost": "base",
+      "stratified_cost": "base",
+      "combined": "base"
+    },
+    "both": {
+      "prefix": "f420",
+      "stratified": "f261",
+      "cautious": "f348",
+      "prefix_cost": "base",
+      "stratified_cost": "base",
+      "combined": "base"
+    }
+  },
+  "cost": {
+    "wall": 0.006842569999207626,
+    "parent": 0.006842986999999995,
+    "child_user": 0.0,
+    "child_system": 0.0
+  },
+  "peak_child_kib": 0
+}

@@ -1,4 +1,4 @@
-"""Check both promotion families and the full grammar minimum."""
+"""Check both promotion families and the full grammar incumbent."""
 from sequence_check import check as checked_prices, HERE, require, digest
 import json
 from pathlib import Path

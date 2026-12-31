@@ -1,0 +1,12 @@
+{
+  "sha": "6d297695157829fd31af21f1dc111c5c36ec288273107422c2eca29046adf6ef",
+  "cached": true,
+  "exact": true,
+  "cost": {
+    "wall": 387.1047052979993,
+    "parent": 2.035132064,
+    "child_user": 173.682189,
+    "child_system": 3.71524
+  },
+  "size": 3141622
+}
