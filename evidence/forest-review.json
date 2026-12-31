@@ -1,0 +1,83 @@
+{
+  "commit": "cc0a84995b51d4e2493cc1876c6c22af2fe95196",
+  "options": "--forest --no-joint -j 1",
+  "chunk_bytes": 8388608,
+  "framing_bytes": 88,
+  "scope": "Minimum among listed complete member offers plus fixed framing. Shared decoder excluded. No PAQ8PX comparison. Times cover completed CLI runs only.",
+  "corpora": {
+    "Calgary": {
+      "encode": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 3141622,
+        "output_bytes": 635248,
+        "output_sha256": "a7c295dc78b2cf46679c5a01e53e288034508e394d8d58c9aa93848fc79a2bc9",
+        "member_offers": [
+          {
+            "packet": 811327,
+            "online": 654269,
+            "expert": 635160,
+            "literal": 3141623,
+            "forest": 645260,
+            "format_tree": 847358
+          }
+        ],
+        "forest_saved": 0,
+        "wall_s": 1345.1183,
+        "cpu_s": 620.5868,
+        "peak_process_KiB": 274560
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 635248,
+        "output_bytes": 3141622,
+        "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "wall_s": 190.946,
+        "cpu_s": 138.6498,
+        "peak_process_KiB": 162668
+      },
+      "byte_equal": true,
+      "winner": "OCX1"
+    },
+    "Canterbury": {
+      "encode": {
+        "edition": "General",
+        "operation": "compress",
+        "format": "MNA1",
+        "input_bytes": 2810784,
+        "output_bytes": 336880,
+        "output_sha256": "330bb07fe33b367bcd881704681bf168d63dcf2cc9884594b694bcbde307ab67",
+        "member_offers": [
+          {
+            "packet": 439928,
+            "online": 362380,
+            "expert": 336792,
+            "literal": 2810785,
+            "forest": 351506,
+            "format_tree": 540642
+          }
+        ],
+        "forest_saved": 0,
+        "wall_s": 826.662,
+        "cpu_s": 401.4325,
+        "peak_process_KiB": 274176
+      },
+      "decode": {
+        "edition": "General",
+        "operation": "decompress",
+        "format": "MNA1",
+        "input_bytes": 336880,
+        "output_bytes": 2810784,
+        "output_sha256": "0737d6c25a3337923a1429471546118448f07133e55c8f43fadde7984384982c",
+        "wall_s": 302.2489,
+        "cpu_s": 114.2909,
+        "peak_process_KiB": 162200
+      },
+      "byte_equal": true,
+      "winner": "OCX1"
+    }
+  }
+}
