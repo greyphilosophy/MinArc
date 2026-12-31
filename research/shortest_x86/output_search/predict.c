@@ -124,6 +124,35 @@ static void transform(void) {
         h[n++]=shared;
         h[n++]=shared^(word*257);
 #endif
+#ifdef OBJECT
+        U active=(i-START)<SPAN;
+        if (active) {
+            // Positions are relative to the detected segment, never absolute.
+            U pos=i-START, phase=pos&(WIDTH-1);
+            U at=i-phase;
+            U op=pos>=WIDTH ? data[at-WIDTH] : 0;
+            U arg=pos>=WIDTH ? data[at-WIDTH+1] : 0;
+            U prev=pos>=2*WIDTH ? data[at-2*WIDTH] : 0;
+            U field=(op<<8)|arg;
+            U lane=pos>=WIDTH ? data[i-WIDTH] : 0;
+            U older=pos>=2*WIDTH ? data[i-2*WIDTH] : 0;
+            U tag=phase<<24;
+            h[9]=tag|lane;
+            h[10]=tag|(older<<8)|lane;
+            h[16]=tag|(a<<8)|op;
+            h[n++]=tag|field;
+#if OBJECT & 1
+            h[n++]=tag|(field&0xf1f8)|(prev<<16);
+#else
+            h[n++]=tag|(prev<<8)|op;
+#endif
+#if OBJECT & 2
+            h[n++]=tag|((field+pos-phase)&65535);
+#else
+            h[n++]=tag|(a<<16)|(b<<8)|lane;
+#endif
+        }
+#endif
         if (!match && last[key]) {
             distance=i+1-last[key];
             match=4;
@@ -144,6 +173,12 @@ static void transform(void) {
             int m=n;
             if (EXTRA) x[m++]=match ? (((candidate>>k)&1) ? 1 : -1)*
                 (64+logit[match>255 ? 255 : match]) : 0;
+#ifdef OBJECT
+            // The original match coefficient stays at index 17.
+            if (active) {
+                int tmp=x[17]; x[17]=x[20]; x[20]=tmp;
+            }
+#endif
             int *local=weights[prefix], *context=weights[256+a];
 #ifdef ROUTE
             static int bank[256][24];
