@@ -1,0 +1,15 @@
+{
+  "decisions": 65536,
+  "hashes": {
+    "4": "f9b90c534db7397aaa38e049d4426c40d5774ffc60b1be2e3f1781022fd05b48",
+    "5": "25e5c87ca189daf582289138172e5e3a1e27b130e187a06fa6cd3f786dfcfd6e",
+    "6": "f9b56c2f39a2b326fa1f55ae5c039b6a7538fb1b16e3c200a45b725383d304fa",
+    "7": "de0a77174f3896e65be5aee3a1ba712d0fb9c0940bde1f5090c5532eac7413ef"
+  },
+  "cost": {
+    "wall": 21.287313136002922,
+    "parent": 2.218064715,
+    "child_user": 10.065532,
+    "child_system": 1.43629
+  }
+}

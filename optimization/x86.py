@@ -6,6 +6,8 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args and args[0]=='neural-routes':
+        sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.neural_routes.search',*args[1:]]))
     if args and args[0]=='primitive':
         sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.applicability.primitive',*args[1:]]))
     if args and args[0]=='derived':
@@ -56,5 +58,5 @@ if __name__=='__main__':
     else:
         driver=root/'unified.py'
         if args and args[0] in ('-h','--help'):
-            print('Additional search commands:',', '.join([*tools,*discover,'primitive','derived','applicability','recurrence','calibration','quant','guild','successors','forum-port']),flush=True)
+            print('Additional search commands:',', '.join([*tools,*discover,'primitive','derived','applicability','recurrence','calibration','quant','neural-routes','guild','successors','forum-port']),flush=True)
     raise SystemExit(subprocess.call([sys.executable,driver,*args]))
