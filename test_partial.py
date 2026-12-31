@@ -59,7 +59,7 @@ class PartialShapes(unittest.TestCase):
             if r['mode'] in rows:
                 self.assertEqual(rows[r['mode']]['sha'],r['sha'])
             rows[r['mode']]=r
-        self.assertEqual(tuple(rows),minarc.SPATIAL_MODES)
+        self.assertEqual(tuple(rows),minarc.SPATIAL_MODES[:22])
         overhead = minarc.HEADER.size+minarc.FRAME.size
         for r in rows.values():
             self.assertEqual(r['total'],overhead+17+r['payload'])

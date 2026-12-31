@@ -127,6 +127,7 @@ class Spatial(unittest.TestCase):
     def test_five_offers(self):
         self.assertEqual(minarc.SPATIAL_MODES[12:18], (65,66,68,72,80,95))
         self.assertIn(97, minarc.SPATIAL_MODES)
+        self.assertEqual(minarc.SPATIAL_MODES[22:], tuple(range(110,116)))
         import random
         with tempfile.TemporaryDirectory() as td:
             src = Path(td)/'source'
@@ -140,7 +141,7 @@ class Spatial(unittest.TestCase):
                     self.assertEqual(wire[16],mode)
                     packet.write_bytes(wire)
                     self.assertEqual(subprocess.check_output([exe,'d',packet]),raw)
-                for mode in (56,64,67,94,96,255):
+                for mode in (56,64,67,94,96,109,116,255):
                     packet.write_bytes(wire[:16]+bytes([mode])+wire[17:])
                     self.assertNotEqual(subprocess.run([exe,'d',packet],capture_output=True).returncode,0)
 
@@ -203,3 +204,30 @@ class Routes(unittest.TestCase):
         self.assertTrue(all(x['payload']+105 == x['total'] for x in now['rows']))
         self.assertEqual(min([89+now['raw']] +
                              [x['total'] for x in now['rows']+routes['rows']]), 17225)
+
+    def test_credit_certificate(self):
+        import json
+        import re
+        root = minarc.ROOT/'evidence'
+        bench = json.loads((root/'credit.json').read_text())
+        reference = json.loads((root/'credit-paq.jsonl').read_text())
+        old = json.loads((root/'partial.json').read_text())
+        self.assertEqual(reference['sha'], bench['sha'])
+        self.assertEqual(old['sha'], bench['sha'])
+        self.assertEqual(bench['rows'][0]['sha'], old["rows"][1]['sha'])
+        rows = bench['rows'][1:]
+        self.assertEqual([r['mode'] for r in rows], list(minarc.SPATIAL_MODES[22:]))
+        screen = [tuple(map(int, line.split())) for line in
+                  (root/'credit-screen.txt').read_text().splitlines()]
+        self.assertEqual(screen[0], (0, 0, old['minimum']))
+        self.assertEqual([(m,s) for m,s,n in screen[1:]],
+                         [(m,s) for m in (1,2,4,8,16,31) for s in (1,4,16,64)])
+        proof = (minarc.ROOT/'proofs/Spatial.lean').read_text().split('namespace SpatialCredit')[1]
+        grid = json.loads(proof.split("def grid : List (List Nat) :=")[1].split("def bodies")[0])
+        self.assertEqual([n for _,_,n in screen[1:]], sum(grid, []))
+        bodies = json.loads(re.search(r'def bodies : List Nat := (\[.*\])',proof)[1])
+        self.assertEqual(bodies,[r['payload'] for r in rows])
+        for r,mask,rate in zip(rows,(1,2,4,8,16,31),(64,16,4,64,64,16)):
+            self.assertEqual(min((n,s) for m,s,n in screen if m==mask),(r['total'],rate))
+            self.assertEqual(r['total'],105+r['payload'])
+        self.assertEqual(min([old['minimum']]+[r['total'] for r in rows]),17040)

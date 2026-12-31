@@ -842,3 +842,129 @@ listed in the cost ledger. The final mode's encoder-only suppression
 comparison used 57.03 CPU seconds before the integration, where the full
 mode produced the same archive bytes. No external service was used for
 encoding or decoding.
+
+## Causal expert credit (General --spatial)
+
+Modes 110–115 start from mode 101. When at least one local logit is
+positive and one is negative, remove each of the 12 weighted contributions
+in turn and recalibrate the resulting sum. These are one-step alternatives
+with the same history. Restore the original calibration knots before
+learning. Only the coding probability changes. Keep the mode 101 forecast
+for the base model's training and history, so trace replay stays valid.
+
+For expert j the influence is (probability without j minus baseline)/64,
+truncated toward zero. The five groups each supply twelve features:
+
+| Mode | Group | Learning rate numerator |
+| --- | --- | ---: |
+| 110 | Change in influence since the preceding conflict | 64 |
+| 111 | Neighborhood-conditioned running cross-products of centered leave-one-out errors applied to other influences | 16 |
+| 112 | Leave-one-out errors immediately left and above, zero for missing neighbors | 4 |
+| 113 | Online gradient on each expert's counterfactual influence | 64 |
+| 114 | Guild-style search over pairwise sums and differences, ranked by past signed correlation with coding residuals | 64 |
+| 115 | All five groups, jointly trained | 16 |
+
+All active coordinates learn clipped integer weights after the bit is
+known. The correction multiplies the odds by (4096+z)/(4096-z), with z
+clamped to ±3072. No noncausal selector, trained weights, hardcoded dimensions,
+file identifiers or cached data enter the reader. The mode byte covers
+the rate and feature choice. A newer reader is needed for these modes.
+
+### Reproduction
+
+Use the release build from core/build.sh. For a trusted local input set
+SRC to its path and TMP to a new empty directory. The trace build is
+encode-only. Its native 32-bit int layout retains unused slots for the
+earlier symbol oracle. Keep traces and corpus-bearing archives local.
+
+```sh
+g++ -O3 -fopenmp -DCREDIT_TRACE core/spatial.cpp -lz -o "$TMP/trace"
+CREDIT_OUTPUT="$TMP/data" "$TMP/trace" c "$SRC" 101 > "$TMP/control"
+g++ -O3 research/credit_screen.cpp -o "$TMP/screen"
+read stride bits < <(python3 -c 'import sys,struct; n,w=struct.unpack("<II",open(sys.argv[1],"rb").read(12)[4:]);print(8*w,8*n)' "$TMP/control")
+"$TMP/screen" "$stride" "$bits" < "$TMP/data"
+PYTHONPATH=research python3 -c 'from bench_experts import *
+m.SPATIAL_MODES=(101,110,111,112,113,114,115)
+compare(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve(),4)' "$SRC" "$TMP/offers"
+PYTHONPATH=research python3 -c 'from bench_reference import *
+print(json.dumps(compare(Path(sys.argv[1]).resolve(),Path(sys.argv[2]),"-7")))' "$PAQ" "$SRC"
+lean -DwarningAsError=true proofs/Spatial.lean
+python3 -m unittest test_spatial test_archive_dispatch test_partial
+```
+
+The [screen](../evidence/credit-screen.txt) is mask, rate and bytes.
+It replays all pixels through the arithmetic coder. Only conflict events
+update the side model. Rank by bytes, then smaller rate. For the pilot a fresh trace
+matched the cached mode 98 packet and all 25 prices. For mode 101 the fresh trace was cached for the grid and checked against all seven live prices.
+The rate grid was screened on pic, so these are in-sample results.
+Screened alternatives without integrated decoders and the hindsight
+oracle are excluded from the certificate.
+
+SpatialCredit in Lean models the five feature rules, symmetry, spatial
+boundaries, gradient clipping, maximal correlation selection, neutral
+odds, probability bounds and synchronized state. The measured minimum
+adds six replayed offers to the earlier 66-member comparison (including
+the literal). This proof is conditional on the recorded sizes. It does
+not prove a global minimum, compiler correctness or the feasibility of
+the oracle. The public decoder and byte comparisons check reconstruction.
+
+### Cost and provenance
+
+The original [mode 98 screen](../evidence/credit-screen-98.txt) used
+49,705 conflicts. Its experimental build reproduced 17,220 bytes with all
+five groups (5 saved), with all seven replays exact. Those local pilot
+packets were never published. The integrated modes use the stronger
+partial-shape baseline merged during this experiment. This changed the
+conflict count to 38,106. Its trace control matched the archived mode
+101 hash. Neither the pilot nor the original oracle adds a wire format.
+
+These are separate CPU costs in seconds, including system time:
+
+| Phase | CPU seconds | Wall seconds |
+| --- | ---: | ---: |
+| Cached 98 screen build and pass | 11.80 | 15.36 |
+| Regenerate 98 trace, rebuild both tools and verify screen | 106.61 | 154.28 |
+| Pilot release build | 18.19 | 18.51 |
+| Pilot 98 plus six offers, encode and replay | 1,068.84 | 686.49 |
+| Trace 101 build | 27.13 | 39.16 |
+| Trace 101 generation | 85.62 | 172.95 |
+| Screen 101, control and 24 trials | 5.77 | 13.05 |
+| Final release build | 34.66 | 91.62 |
+| Final Lean check | 27.44 | 32.41 |
+| Stock PAQ8PX v218 -7 harness | 158.52 | 185.98 |
+
+Each 4,105,728-record trace uses 558,379,008 local bytes and is never
+transmitted. The original cached oracle trace predates this run. Host
+setup, development retries and CI are outside these benchmark timings.
+Durations overlap. Per-offer pairs are elapsed then CPU seconds. The
+[stock reference](../evidence/credit-paq.jsonl) extracted the original
+513,216 bytes, using 70.22 CPU seconds to encode, 88.14 to decode,
+692,848 KiB peak RSS and an 818,096-byte installed executable.
+
+### Final comparison on pic
+
+| Mode | Archive bytes | Saved vs 101 |
+| --- | ---: | ---: |
+| 101 control | 17,043 | 0 |
+| 110 derivative | 17,041 | 2 |
+| 111 covariance | 17,043 | 0 |
+| 112 spatial | 17,041 | 2 |
+| 113 gradient | 17,041 | 2 |
+| 114 signed expressions | 17,040 | 3 |
+| 115 joint | 17,040 | 3 |
+| PAQ8PX v218 -7 | 16,906 | 137 |
+
+All seven [release packets](../evidence/credit.json) reconstructed exactly.
+Mode 114 wins the tie by order. It took 73.08 CPU seconds to encode and
+73.95 to decode, compared with 73.56 and 82.75 for mode 115. Both include
+16,935 arithmetic bytes, 17 SPB1 bytes and 88 framing bytes, leaving a
+134-byte gap. The installed helper grew from 125,568 to 141,952 bytes.
+Sharing an installed reader matters here. Charging its entire increase
+to this one file would cost 16,381 extra bytes net.
+
+The seven-way run used 1,034.78 CPU seconds and 616.32 elapsed across four
+workers, with peak RSS 66,660 KiB per process. The pilot tests used 555.35
+CPU seconds and the final targeted regression and receipt checks 10.48.
+The measurements isolate spatial candidates. Earlier offers use the linked
+receipts. A complete General search includes other portfolios and extra
+improvement checks, whose cost is outside these figures.
