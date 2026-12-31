@@ -1,0 +1,198 @@
+{
+  "target": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "rows": [
+    {
+      "name": "overlap-0",
+      "sha": "a88a8eee43522dd679fef91a38a56a55a7f8a07bf30d65900a6b21a16fc591e9",
+      "bytes": 698472,
+      "packet": 695682,
+      "overhead": 2790,
+      "headers": 232,
+      "code": 2558,
+      "trailer": 0,
+      "bss": 76974224,
+      "native": {
+        "wall": 68.25862380399849,
+        "user": 55.15965099999999,
+        "system": 0.9447380000000005
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 68.62639119999949,
+        "user": 55.35377499999999,
+        "system": 1.0401510000000003
+      },
+      "mode": 0,
+      "costs": {
+        "augment": true,
+        "compact": true,
+        "setup": {
+          "wall": 117.79212147399812,
+          "user": 54.311995,
+          "system": 1.9708800000000002
+        },
+        "packet_sha": "1b40156e32d4fc71103147b66502bbfd4e96250fccaaeca8f40bd7e56a79b949",
+        "trace_sha": "bd4d24fd42820457bd3c9088f943d2c6fd64ef225a31bd367b51fbeadc874f90",
+        "predictions": 25132976,
+        "peak_KiB": [
+          74556,
+          75520
+        ],
+        "total": {
+          "wall": 186.4786754199995,
+          "user": 109.69640199999999,
+          "system": 3.011048
+        }
+      }
+    },
+    {
+      "name": "overlap-1",
+      "sha": "4cd715c9f59fa87f374b99b93868e53da2247ec46a90a0296d5a6d34b00bca90",
+      "bytes": 698865,
+      "packet": 696044,
+      "overhead": 2821,
+      "headers": 232,
+      "code": 2589,
+      "trailer": 0,
+      "bss": 76974224,
+      "native": {
+        "wall": 63.460443759002374,
+        "user": 51.976842000000005,
+        "system": 0.9609180000000004
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 64.08528122899952,
+        "user": 52.448577000000014,
+        "system": 1.0456950000000003
+      },
+      "mode": 1,
+      "costs": {
+        "augment": true,
+        "compact": true,
+        "setup": {
+          "wall": 123.98489617700034,
+          "user": 60.842471,
+          "system": 2.3008599999999997
+        },
+        "packet_sha": "69014ac48971353acd976be7039a72d17bb2edd219c771282fe290951bfb7a03",
+        "trace_sha": "1d5fe0b59a81e9bee94c89b7922bbcb3b1c2f04817684d579d8221500783a76f",
+        "predictions": 25132976,
+        "peak_KiB": [
+          74428,
+          75520
+        ],
+        "total": {
+          "wall": 188.2168085700032,
+          "user": 113.404252,
+          "system": 3.3795780000000004
+        }
+      }
+    },
+    {
+      "name": "overlap-2",
+      "sha": "5cbdec16ad7b78da377dac070fbeb7c273888b3568cb0ab0dedf9ac01be59141",
+      "bytes": 867303,
+      "packet": 864470,
+      "overhead": 2833,
+      "headers": 232,
+      "code": 2601,
+      "trailer": 0,
+      "bss": 76974224,
+      "native": {
+        "wall": 68.30480027799786,
+        "user": 51.76069699999999,
+        "system": 1.3384610000000001
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 69.67244371900233,
+        "user": 52.225237,
+        "system": 1.477525
+      },
+      "mode": 2,
+      "costs": {
+        "augment": true,
+        "compact": true,
+        "setup": {
+          "wall": 121.10566094400201,
+          "user": 61.564476000000006,
+          "system": 2.995591
+        },
+        "packet_sha": "c7018454f202a10539933f79abfadaa1fad21920125a7b59aaa8f3c0cc538049",
+        "trace_sha": "c2c493efa146605a69a604d878642ad251fd4dd8e431a786222d8a1f953909ca",
+        "predictions": 25132976,
+        "peak_KiB": [
+          74944,
+          75392
+        ],
+        "total": {
+          "wall": 190.81711924200135,
+          "user": 113.828715,
+          "system": 4.473137
+        }
+      }
+    },
+    {
+      "name": "overlap-3",
+      "sha": "f7f9bbfcabe4e8a7d7b0ac84d0676efcf7f13c473445bf95f1074a8f45c9e336",
+      "bytes": 859067,
+      "packet": 856218,
+      "overhead": 2849,
+      "headers": 232,
+      "code": 2617,
+      "trailer": 0,
+      "bss": 76974224,
+      "native": {
+        "wall": 70.17526383100267,
+        "user": 57.705967,
+        "system": 0.9985200000000001
+      },
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "total": {
+        "wall": 70.43194871000014,
+        "user": 57.878237999999996,
+        "system": 1.0423
+      },
+      "mode": 3,
+      "costs": {
+        "augment": true,
+        "compact": true,
+        "setup": {
+          "wall": 115.43270601099721,
+          "user": 53.472889,
+          "system": 1.633995
+        },
+        "packet_sha": "10a19d28300cd8e3354eda8507cc4c55e663301d71f1b6e63874e1bf1f9742cf",
+        "trace_sha": "96fcd46ac598ae8763953112fa172bed8676c18f0a9d269290468b84cb866c59",
+        "predictions": 25132976,
+        "peak_KiB": [
+          74944,
+          75392
+        ],
+        "total": {
+          "wall": 185.92852280199804,
+          "user": 111.40904800000001,
+          "system": 2.677518
+        }
+      }
+    }
+  ],
+  "winner": "a88a8eee43522dd679fef91a38a56a55a7f8a07bf30d65900a6b21a16fc591e9",
+  "elapsed": {
+    "wall": 191.4332527200022,
+    "user": 448.56472,
+    "system": 13.880089
+  },
+  "bytes": 698472,
+  "optimality": {
+    "status": "incumbent",
+    "universe": "standalone-linux-x86_64-stdout-v1",
+    "target_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "image_sha256": "a88a8eee43522dd679fef91a38a56a55a7f8a07bf30d65900a6b21a16fc591e9",
+    "measured_count": 4,
+    "upper_bound_bytes": 698472,
+    "lower_bound_bytes": null,
+    "optimality_gap_bytes": null
+  }
+}

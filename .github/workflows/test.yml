@@ -38,3 +38,9 @@ jobs:
       - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_gradient
       - run: lean -DwarningAsError=true proofs/LearningDynamics.lean
       - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_dynamics
+      - name: Verify overlapping sets and measured prices
+        working-directory: research/shortest_x86/output_search
+        run: |
+          lean -DwarningAsError=true Overlap.lean
+          lean -DwarningAsError=true OverlapPrice.lean
+          python3 -m unittest test_overlap
