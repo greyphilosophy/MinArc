@@ -7,6 +7,7 @@ if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
     tools={
+        'output-invent': 'output_search/invent.py',
         'output-residual': 'output_search/residual_search.py',
         'output-predict': 'output_search/predict.py',
         'output-discover': 'output_search/discover.py',
@@ -19,7 +20,7 @@ if __name__=='__main__':
     discover=('prepare-discovery','discover','audit-discovery','replay-discovery','bound-calgary','bound-file')
     if args and args[0]=='quant':
         sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.quant.search', *args[1:]]))
-    if args and args[0]=='recurrence':
+    if args and args[0] in ('recurrence','calibration'):
         driver=root/'frontier_cli.py'
     elif args and args[0] in tools:
         driver=root/tools[args.pop(0)]
@@ -28,5 +29,5 @@ if __name__=='__main__':
     else:
         driver=root/'unified.py'
         if args and args[0] in ('-h','--help'):
-            print('Additional search commands:',', '.join([*tools,*discover,'recurrence']),flush=True)
+            print('Additional search commands:',', '.join([*tools,*discover,'recurrence','calibration','quant']),flush=True)
     raise SystemExit(subprocess.call([sys.executable,driver,*args]))

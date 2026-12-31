@@ -44,6 +44,10 @@ def main():
     experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
     for arg in ('directory', 'corpus', 'control', 'cache'):
         experts.add_argument(arg, type=Path, nargs='?')
+    calibration=subs.add_parser('calibration',help='compare stratified, uncertainty and packed reader screens')
+    calibration.add_argument('mode', choices=('audit','prescreen','screen','bench'))
+    calibration.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    calibration.add_argument('--cache',type=Path,help='reuse pinned forecast and levels from a previous run')
     recurrence=subs.add_parser('recurrence',help='synthesize periodic residual filters and mixer routes')
     recurrence.add_argument('mode',choices=('audit','bench'))
     recurrence.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -153,6 +157,20 @@ def main():
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
+    if args.command=='calibration':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.recurrence.calibration import audit, experiment
+        if args.mode=='audit' and not args.paths and not args.cache:
+            print(json.dumps(audit.verify()))
+        elif args.mode=='prescreen' and len(args.paths)==3:
+            print(json.dumps(experiment.prescreen(*(p.resolve() for p in args.paths),cache=args.cache)))
+        elif args.mode in ('screen','bench') and len(args.paths)==4:
+            print(json.dumps(experiment.run(*(p.resolve() for p in args.paths),
+                                            bench=args.mode=='bench',cache=args.cache)))
+        else:
+            calibration.error('audit takes no paths, prescreen needs NEW_DIRECTORY INCUMBENT SIGNALS, screen and bench also need CALGARY')
+        return
     if args.command=='recurrence':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
