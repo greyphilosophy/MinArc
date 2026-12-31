@@ -7,6 +7,78 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Sharing the mask predictor across x86 and seismic data
+
+[Optimizer](shared.py) · [Lean](Shared.lean) · [Measurements](shared.json)
+
+The 572,716-byte control already runs a single arithmetic coder across
+24,680 normalized decoder bytes and 4,800 seismic header bytes. This
+search gives the two data types different history inputs to the same
+32 masks, count table, four mixer inputs and update loop. All state
+is reconstructed at runtime. The winner keeps three recent bytes in
+the low part of its history and fills the next five bytes from the
+window starting 25 bytes back for seismic data. The first 25 positions
+can read the end of the normalized decoder. The shift pair implements
+this splice before the next byte is predicted.
+
+The first 32 linked programs cross separate or tied lag banks, four
+restart choices (neither table, counts, weights, both), and local
+history or one to three local bytes plus lagged history. Four smaller
+count tables are tried for the best combination. In the original table
+size, keeping separate lag banks and carrying state into the seismic
+rows gives 572,679 bytes with three local bytes. Resetting both tables
+cuts the seismic contribution from 212 to 200 bytes but raises the
+complete size to 572,706. Tying the lag banks with continuous state
+costs 573,090. The program/seismic split uses bytes emitted before
+the boundary, assigning pending interval bytes and termination to the
+second part.
+
+The compact routing family uses separate banks, continuous state and
+three local bytes. It screens eight replacements per mask in descending
+slot order, holding slot zero fixed. Screening ranks dictionary plus
+stream length, then links the starting point and every strict improvement
+and measures actual instruction widths. The five changes replace masks
+in slots 31, 30, 29, 27 and 22. The search is greedy and the minimum
+covers only the linked programs. The Lean checker proves the routing
+identity, causal access, bank bounds and minimum on supplied costs.
+It relies on the host measurements and does not verify machine code.
+
+Every linked program was stopped at execveat and checked against the
+same inner ELF. The winner was also compared byte for byte in Lean.
+This carries forward [PR #59's full replay](adaptive_reference.json)
+under the same launch conditions. The corpus is checked against the
+14-file manifest. The experiment does not time a new full decode.
+No masks, learned weights, external models or launch scripts need to
+be supplied alongside the output ELF. The target is solid stdout.
+
+For Linux x86-64 with seccomp user notification, GNU GCC, Lean 4.19
+and the existing research Python dependencies, use the following
+commands from this directory. The first checks the recorded ledger.
+The last rebuilds from the previous executable and a Calgary directory
+and writes NEW_DIR/final/winner.run and NEW_DIR/final/shared.json.
+
+```sh
+python3 shared.py
+python3 -m unittest test_shared test_adaptive test_indicators test_partition test_parsons test_carry test_boot
+python3 shared.py NEW_DIR MinArc-Calgary-572716.run CALGARY
+```
+
+The certified minimum across 42 linked programs is 572,622 bytes.
+Loader and instructions cost 998, mask digits 104, normalized x86
+12,527, seismic headers with termination 209, and unchanged streams
+37,781 seismic, 497,026 main, 5,702 side and 18,275 picture.
+The 248 mask proposals are screening observations only.
+
+The completed search and validation took 651.319 CPU seconds and
+633.535 summed stage wall seconds, with the screen and grid overlapping.
+CPU includes grid builds and handoffs (140.697 s), mask screening
+(467.419 s), finalists and Lean handoff comparison (35.094 s), and
+certificate validation (8.110 s). Excludes driver startup, regression
+tests, development and an aborted exploratory grid with unrecorded CPU
+that attempted an oversized count table. Both the Python and host
+encoder now reject unsupported sizes. Prior native replay took
+1,682.341 CPU seconds separately.
+
 ## Reusing predictor state and shortening the loader
 
 [Search](adaptive.py) · [Policies](adaptive_expert.h) · [Lean](Adaptive.lean) · [Measurements](adaptive.json)
