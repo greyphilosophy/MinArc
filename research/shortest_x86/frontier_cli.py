@@ -40,6 +40,10 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    experts = subs.add_parser('causal-experts', help='price online Calgary expert graphs and layouts')
+    experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
+    for arg in ('directory', 'corpus', 'control', 'cache'):
+        experts.add_argument(arg, type=Path, nargs='?')
     plan_share=subs.add_parser('sharing',help='saturate Plan 26 sharing rewrites')
     plan_share.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     architecture=subs.add_parser('architecture',help='synthesize and price Calgary predictive graphs')
@@ -104,13 +108,13 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    derivative=subs.add_parser('derivative-mixer', help='price causal two-layer mixer designs')
+    derivative.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        derivative.add_argument(arg,type=Path,nargs='?')
     joint=subs.add_parser('joint-hidden',help='cross shared projections and positional bases')
     for arg in ('directory','seed','cache','calgary'):
         joint.add_argument(arg,type=Path)
-    experts = subs.add_parser('causal-experts', help='price online Calgary expert graphs and layouts')
-    experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
-    for arg in ('directory', 'corpus', 'control', 'cache'):
-        experts.add_argument(arg, type=Path, nargs='?')
     sharing=subs.add_parser('shared-corrections', help='discover grouped second-stage updates')
     sharing.add_argument('mode',choices=['audit','bench','cached','native'])
     for arg in ('directory','corpus','control','cache'):
@@ -130,22 +134,6 @@ def main():
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
-    if args.command=='weighted-masks':
-        from synth.search import benchmark
-        benchmark(args.control,args.output,args.replay)
-        return
-    if args.command=='conditional':
-        from conditional import optimizer
-        if args.calgary and not args.directory:
-            parser.error('native replay needs a build directory or winning ELF')
-        print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
-                         else optimizer.check(),indent=2))
-        return
-    if args.command=='joint-hidden':
-        import sys
-        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-        from shortest_x86.positional.joint import bench as joint_search
-        return joint_search(*(getattr(args,k).resolve() for k in ('directory','seed','cache','calgary')))
     if args.command == 'causal-experts':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -164,10 +152,30 @@ def main():
             ex.check(ex.certificate(report) == (ex.HERE / 'ExpertLedger.lean').read_text())
             print(ex.audit(report))
         return
-    if args.command=='shared-corrections':
+    if args.command=='weighted-masks':
+        from synth.search import benchmark
+        benchmark(args.control,args.output,args.replay)
+        return
+    if args.command=='conditional':
+        from conditional import optimizer
+        if args.calgary and not args.directory:
+            parser.error('native replay needs a build directory or winning ELF')
+        print(json.dumps(optimizer.run(args.directory,args.calgary) if args.directory
+                         else optimizer.check(),indent=2))
+        return
+    if args.command=='joint-hidden':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from shortest_x86.positional.joint import bench as joint_search
+        return joint_search(*(getattr(args,k).resolve() for k in ('directory','seed','cache','calgary')))
+    if args.command in ('shared-corrections','derivative-mixer'):
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-        from research.shortest_x86.sharing import run, verify
+        if args.command=='derivative-mixer':
+            from research.shortest_x86.derivative import search as run, verify
+            sharing=derivative
+        else:
+            from research.shortest_x86.sharing import run, verify
         if args.mode=='audit':
             data=json.loads((run.HERE/'report.json').read_text())
             run.check(verify.certificate(data)==(run.HERE/'Ledger.lean').read_text())

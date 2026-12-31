@@ -15,7 +15,7 @@ static unsigned cursorPPM,order,fnu;
 #include "adaptive_expert.h"
 
 int main(int argc,char** argv){
-    assert(argc==4);
+    assert(argc==4 || argc==5);
     unsigned n=atoi(argv[3]);
     auto f=fopen(argv[1],"rb"), g=fopen(argv[2],"rb");
     assert(n && n<=N && f && g && fread(levels,2,n,g)==n);
@@ -43,7 +43,7 @@ int main(int argc,char** argv){
         }else{
             loss-=log2(((y?q:32767-q)+.5)/32768.);
             for(int j=0;j<16;j++)
-                grad[i*64/n][j]+=(y-model.finalP)*model.hidden[j];
+                grad[argc==5 ? (model.fails&7) : i*64/n][j]+=(y-model.finalP)*model.hidden[j];
         }
         model.learn(y);
     }
