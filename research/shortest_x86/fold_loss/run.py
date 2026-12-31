@@ -116,6 +116,7 @@ def validate(data):
             r.check(all(type(x[k]) is int and x[k]>0 for k in ('main','packed','total')))
             r.check(x['total']==x['main']+x['packed']+61369)
             r.check(x['source']==r.sha256(generate(name)[0].encode()).hexdigest())
+            r.check(isinstance(x['forecast'],str) and isinstance(x['sha'],str))
             r.check(len(bytes.fromhex(x['forecast']))==len(bytes.fromhex(x['sha']))==32)
             rows[name,x['columns']]=x
     for name in PLANS:
