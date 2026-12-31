@@ -131,3 +131,94 @@ class SFX(unittest.TestCase):
         self.assertTrue(r['lean_checked'])
         self.assertGreater(r['candidates'][-1]['side_bytes'], 4)
         self.assertEqual(subprocess.check_output([exe], cwd='/', env={}), src.read_bytes())
+
+    def test_guild_default(self):
+        import random
+        rng = random.Random(73021)
+        columns = [(rng.randbytes(p)*64)[:1024] for p in (17,23,31,37,43,47,53,59)]
+        raw = bytes(x for row in zip(*columns) for x in row) + b'tail'
+        src, exe = self.tmp/'in', self.tmp/'out'
+        src.write_bytes(raw)
+        report = self.invoke(src, exe, '--lean')
+        rows = report['candidates']
+        self.assertEqual([r['name'] for r in rows[-9:-6]],
+                         ['guildLz', 'guildOrder0', 'guildOrder1'])
+        self.assertLess(exe.stat().st_size, min(r['bytes'] for r in rows[:-9]))
+        self.assertTrue(all(r['bytes'] == r['reader']+r['payload'] for r in rows))
+        self.assertEqual(self.invoke(src, exe, '--verify')['output_sha256'],
+                         report['output_sha256'])
+        src.unlink()
+        self.assertEqual(subprocess.check_output([exe], cwd='/', env={}), raw)
+
+    def test_guild_inverse_programs(self):
+        from optimization import guild_codec as guild, sfx
+        from optimization.optimizer import simplify_guild
+        raw = hashlib.shake_256(b'Guild replay').digest(2*8192 + 33)
+        sfx.tool(self.tmp, 'gcc', '-O3', sfx.BASE/'encode.c', '-o', 'encode')
+        programs = {simplify_guild(p) for p in guild.PROGRAMS if p}
+        programs.update('2'*n for n in range(1, 14))
+        for program in sorted(programs):
+            with self.subTest(program=program):
+                encoded = guild.run(raw, program)
+                packet = sfx.tool(self.tmp, './encode', str(len(raw)), '0', '0', data=encoded)
+                (self.tmp/'payload').write_bytes(packet)
+                sfx.tiny(self.tmp, len(raw), ['-DMASK=0', '-DDELTA=0', *sfx.guild_flags(program)])
+                self.assertEqual(sfx.tool(self.tmp, './image'), raw)
+        with self.assertRaises(ValueError):
+            sfx.guild_flags('!')
+
+    def test_guild_retains_old_winner(self):
+        src, exe = self.tmp/'input', self.tmp/'out'
+        src.write_bytes(b'xy'*4096)
+        report = self.invoke(src, exe)
+        self.assertEqual(report['winner'], 'period')
+        self.assertEqual(report['output_sha256'], report['candidates'][1]['sha256'])
+
+    def test_numerical_waves(self):
+        from research.bench_guild import samples
+        data = dict(samples())['waves']
+        src, exe = self.tmp/'source', self.tmp/'restore'
+        src.write_bytes(data)
+        report = self.invoke(src, exe, '--lean')
+        rows = report['candidates']
+        self.assertIn('numerical', report['winner'])
+        self.assertLess(report['output_bytes'], min(r['bytes'] for r in rows
+                                                   if not r['name'].startswith('numerical')))
+        src.unlink()
+        self.assertEqual(subprocess.check_output([exe], cwd='/', env={}), data)
+
+    def test_numerical_readers(self):
+        import struct
+        from optimization import numerical as num, sfx
+        sfx.tool(self.tmp, 'gcc', '-O3', sfx.BASE/'encode.c', '-o', 'encode')
+        raw = hashlib.shake_256(b'Q28').digest(8211)
+        for kind in num.TYPES:
+            for mode in range(3):
+                with self.subTest(kind=kind, mode=mode):
+                    layout = num.Layout(kind, struct.calcsize(kind)-1, 3, mode)
+                    data = raw
+                    if layout.floating:
+                        # Both zero signs, both extremes, subnormals, infinity and NaN.
+                        words = (0, 1 << 31, 1, 0x7f7fffff, 0xff7fffff, 0x7f800000, 0x7fc12345)
+                        data = raw[:3] + struct.pack(kind[0]+'7I', *words) + raw[31:]
+                    weights = ((7*num.SCALE, -7*num.SCALE),
+                               (-num.SCALE, num.SCALE // 2), (1, -1))
+                    folded = mode != 1
+                    errors, compact = num.residual(data, layout, weights,
+                                                    check_compact=True, fold=folded)
+                    self.assertFalse(compact)
+                    stream = b''.join(struct.pack('<ii', *w) for w in weights) + errors
+                    packet = sfx.tool(self.tmp, './encode', str(len(stream)), '0', '0', data=stream)
+                    (self.tmp/'payload').write_bytes(packet)
+                    flags = ['-DMASK=0', '-DDELTA=0', *num.flags(layout, compact, folded)]
+                    sfx.tiny(self.tmp, len(data), flags)
+                    self.assertEqual(sfx.tool(self.tmp, './image'), data)
+
+    def test_numerical_halfway(self):
+        import struct
+        from optimization import numerical as num
+        # Half of the smallest subnormal rounds up in Q28 and to even in IEEE.
+        raw = struct.pack('<III', 0, 1, 0)
+        _, compact = num.residual(raw, num.Layout('<f', 0, 1, 0),
+                                  [(num.SCALE//2, 0)], check_compact=True)
+        self.assertFalse(compact)
