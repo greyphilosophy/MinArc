@@ -96,12 +96,19 @@ static int score(int *w, int *x, int n) {
     return z;
 }
 
+#if POLICY == 7 || POLICY == 8
+#include "competition.h"
+#elif defined(POLICY)
+#include "adaptive.h"
+#else
 static void learn(int *w, int *x, int n, int error) {
     for (int j=0; j<n; ++j) {
         int step = (x[j]*error)/(1<<RATE);
         w[j] = clip(w[j]+step,32767);
     }
 }
+
+#endif
 
 #ifdef BOUNDARY
 #ifdef COMPACT_GRAMMAR
@@ -223,6 +230,9 @@ static void transform(void) {
             int m=n;
             if (EXTRA) x[m++]=match ? (((candidate>>k)&1) ? 1 : -1)*
                 (64+logit[match>255 ? 255 : match]) : 0;
+#if POLICY == 7 || POLICY == 8
+            p=choose(prefix,256+a,x,m);
+#else
 #ifdef OBJECT
             // The original match coefficient stays at index 17.
             if (active) {
@@ -250,6 +260,7 @@ static void transform(void) {
                 p=refine(z, prefix, k, local, context, x, m);
 #endif
             }
+#endif
 #if defined(OVERLAP) && OVERLAP >= 4
             // Two overlapping routes: learned base and a calibration cell.
             // Condition on base confidence and agreement with causal copies.
@@ -296,7 +307,15 @@ static void transform(void) {
             p=base; // Train the base expert on its own errors.
 #endif
             if (MIX) {
+#if POLICY == 7 || POLICY == 8
+                compete(prefix,256+a,x,m,(int)y);
+#else
                 int err=(int)y*4096-p;
+#ifdef POLICY
+                adaptive_learn(0,x,m,err);
+                adaptive_learn(prefix,x,m,err);
+                adaptive_learn(256+a,x,m,err);
+#else
 #ifdef FORUM
                 feedback(prefix, err);
 #endif
@@ -306,6 +325,8 @@ static void transform(void) {
                 learn(weights[0],x,m,err);
                 if (MIX>=2) learn(local,x,m,err);
                 if (MIX>=3) learn(context,x,m,err);
+#endif
+#endif
             }
             for (int j=0; j<n; ++j) adapt(s[j],y);
             if (y!=((candidate>>k)&1)) match=0;
@@ -321,7 +342,16 @@ static void transform(void) {
 }
 
 #ifdef ENCODE
+#ifdef SCREEN
+int main(int argc, char **argv) {
+    if (argc!=4) return 2;
+    for (int i=0; i<3; ++i) {
+        selected[i]=atoi(argv[i+1]);
+        if (selected[i]<1 || selected[i]>16) return 2;
+    }
+#else
 int main(void) {
+#endif
     if (fread(data,1,SIZE,stdin)!=SIZE) return 1;
     transform();
     for (int k=24; k>=0; k-=8) WRITE(lo>>k);

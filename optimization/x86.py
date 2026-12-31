@@ -30,6 +30,7 @@ if __name__=='__main__':
         'output-invent': 'output_search/invent.py',
         'output-residual': 'output_search/residual_search.py',
         'output-predict': 'output_search/predict.py',
+        'output-rate': 'output_search/rate.py',
         'output-discover': 'output_search/discover.py',
         'output-object': 'output_search/object_search.py',
         'output-sequence': 'output_search/sequence_search.py',
