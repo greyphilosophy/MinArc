@@ -143,6 +143,11 @@ The page audit can also check if a particular representation is reachable.
 It compares adaptive recurrences and dependency-checked block schedules against
 the current encoder. Only a strictly smaller winning member requires MNA6.
 
+[Shared reconstruction](proofs/STEINER.md) adds `--steiner` to General.
+It retains the normal selection and compares the legacy graph pages with
+a bounded shared predictor search. New G page mode 3 needs an updated
+General reader. The search is opt-in and uses no trained model.
+
 [Witnesses and certificates](proofs/WITNESS.md) formalizes five bounds and compares complete Calgary packages.
 
 [Optimal local switching](proofs/SWITCH.md) adds a packet with an exact minimum over four forecasts on five fixed grids. New switched archives use MNA5.

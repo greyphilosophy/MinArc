@@ -147,7 +147,7 @@ def read_outcome(data,temp):
         return raw.read_bytes()
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False):
     if automatic:
         from optimization import automatic as router
         audit=router.ledger(HEADER.size)
@@ -182,11 +182,13 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
     graph_used=False
     bank_used=False
     metrics=None
-    if reconstruct:
+    if reconstruct or steiner:
         from optimization import graph_codec
         metrics=dict(prior_bytes=HEADER.size, candidate_bytes=HEADER.size,
                      wins=0, pages=[0,0,0], trees=0, subset_dp=0,
                      graph_seeds=0, pair_savings_in_graph=0)
+        if steiner:
+            metrics.update(pages=[0]*4,plans=[],cpu_ns=0)
         if stats is not None:
             stats['reconstruction']=metrics
     size=src.stat().st_size
@@ -246,7 +248,7 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 elif choice==1 and magic not in (b"MNA4",b"MNA5"):
                     magic=b"MNA3"
                 buf=choices[choice]
-            if reconstruct:
+            if reconstruct and not steiner:
                 graph=graph_codec.encode(data,metrics)
                 metrics['prior_bytes']+=FRAME.size+len(buf)
                 metrics['candidate_bytes']+=FRAME.size+len(graph)
@@ -282,6 +284,17 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     transform_used |= buf[:1]==b'V'
                     target_used |= buf[:1]==b'Y'
                     splice_used |= buf[:1]==b'A'
+            if steiner:
+                started=time.process_time_ns()
+                graph=graph_codec.encode(data,metrics,shared=True)
+                metrics['prior_bytes']+=FRAME.size+len(buf)
+                metrics['candidate_bytes']+=FRAME.size+len(graph)
+                check(graph_codec.decode(graph,len(data))==data,"Steiner member replay failed")
+                if len(graph)<len(buf):
+                    graph_used=True
+                    metrics['wins']+=1
+                    buf=graph
+                metrics['cpu_ns']+=time.process_time_ns()-started
             if sets and buf[:1]==b'S':
                 set_used=True
             if targets and buf[:1]==b'Y':
@@ -457,6 +470,8 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--steiner",action="store_true",
+                               help="compare shared-predictor and legacy reconstruction pages (MNA6)")
                 p.add_argument("--no-auto",action="store_true",
                                help="skip automatic screening of optional member codecs")
                 p.add_argument("--walsh",action="store_true",
@@ -590,7 +605,7 @@ def main():
                      args.frontier,args.frontier_limit,args.splice,args.targets,args.sets,online=not args.general_only,
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
-                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic)
+                     joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -647,6 +662,9 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if 'reconstruction' in stats and 'plans' in stats['reconstruction']:
+            stats['reconstruction']['selected_bytes']=incumbent
+            incumbent=stats['reconstruction']['prior_bytes']
         if 'auto' in stats:
             report['auto']=stats.pop('auto')
             check(report['auto']['selected_bytes']==incumbent,"automatic price mismatch")
