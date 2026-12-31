@@ -84,11 +84,18 @@ def audit():
     require(cert(rows) == (HERE / "Prices.lean").read_text())
     learned = min((x for x in rows if x["plan"] in ids[::2]), key=lambda x: x["total"])
     require(learned["sha"] == read("rebuild")["sha"])
-    receipt = json.loads((HERE.parent / "recurrence/evidence/native.json").read_text())
-    require(receipt["files"] == 14 and receipt["stderr_bytes"] == 0)
-    require(receipt["exact"] and receipt["status"] == 0)
-    require(receipt["sha"] == rows[0]["sha"] and receipt["size"] == 3141622)
-    require(
-        receipt["output"]
-        == "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
-    )
+    for name, target in [("control", rows[0]), ("native", learned)]:
+        if name == "control":
+            receipt = json.loads(
+                (HERE.parent / "recurrence/evidence/native.json").read_text()
+            )
+            require(receipt["files"] == 14 and receipt["stderr_bytes"] == 0)
+        else:
+            receipt = read(name)
+            require(receipt["native"])
+        require(receipt["exact"] and receipt["status"] == 0)
+        require(receipt["sha"] == target["sha"] and receipt["size"] == 3141622)
+        require(
+            receipt["output"]
+            == "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124"
+        )

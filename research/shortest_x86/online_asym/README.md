@@ -90,7 +90,10 @@ The winning executable matches the previously verified control at every
 byte. Its existing recurrence receipt covers all 14 files and 3141622
 output bytes (1150.884 CPU s and 1166.754 wall s for decoding).
 The new separate reader rebuilt to the same digest independently.
-Native execution of that reader is pending. Seven interrupted runs
+The standalone learned reader reproduced all 3141622 bytes in an empty
+directory with empty environment and null input (1006.84 wall s,
+937.26 CPU s, 757656 KiB peak RSS). Seven interrupted runs
 including the supplemental static comparison and fresh control consumed
 3471.43 CPU s. All returned signal 9 with no output. These attempts are
 recorded separately and provide no evidence of reconstruction.
+The measured search, rebuild and all new native attempts total 4619.20 CPU s.
