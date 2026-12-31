@@ -123,6 +123,9 @@ extern void compact_grammar(U *, U, U, U);
 #else
 #define SLOTS 20
 #endif
+#ifdef FORUM
+#include "forum.h"
+#endif
 static void transform(void) {
     U word=0, previous=0, cls=0, match=0, distance=0;
     init();
@@ -204,6 +207,9 @@ static void transform(void) {
         last[key]=i+1;
         U candidate=match ? data[i-distance] : 0;
         U prefix=1;
+#ifdef FORUM
+        prepare(i);
+#endif
         for (int k=7; k>=0; --k) {
             int x[DIM], p=2048;
             Counts *s[SLOTS];
@@ -240,6 +246,9 @@ static void transform(void) {
                 z+=score(extra,x,m);
 #endif
                 p=prob[512+clip(z/4096,512)];
+#ifdef FORUM
+                p=refine(z, prefix, k, local, context, x, m);
+#endif
             }
 #ifdef TRACE
             static FILE *trace;
@@ -249,6 +258,9 @@ static void transform(void) {
             unsigned y=bit(p,(data[i]>>k)&1);
             if (MIX) {
                 int err=(int)y*4096-p;
+#ifdef FORUM
+                feedback(prefix, err);
+#endif
 #ifdef ROUTE
                 learn(extra,x,m,err);
 #endif
