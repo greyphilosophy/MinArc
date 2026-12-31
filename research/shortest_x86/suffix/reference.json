@@ -1,0 +1,16 @@
+{
+  "bits": 16626856,
+  "different": 0,
+  "max_delta": 0,
+  "first": 0,
+  "nodes": 8099989,
+  "reference_loss": 4668479.351013902,
+  "local_loss": 4668479.351013902,
+  "source": "41ef3da33f688146739e7b64b906b9f2072298b63571802ed8d7eb678d0458e2",
+  "cost": {
+    "wall": 118.46881591200008,
+    "parent": 0.781658315,
+    "child_user": 114.776192,
+    "child_system": 2.459702
+  }
+}

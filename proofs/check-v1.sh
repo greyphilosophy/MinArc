@@ -222,3 +222,10 @@ python3 research/shortest_x86/frontier_cli.py factor99
   lean -DwarningAsError=true Minimum.lean
 )
 python3 -m unittest research.shortest_x86.tempering.test_tempering
+(
+  cd research/shortest_x86/suffix
+  lean -DwarningAsError=true -o "$build/Suffix.olean" Suffix.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.suffix.test_suffix
+python3 research/shortest_x86/frontier_cli.py suffix audit

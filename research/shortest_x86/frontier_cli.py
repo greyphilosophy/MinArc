@@ -44,6 +44,9 @@ def main():
     experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
     for arg in ('directory', 'corpus', 'control', 'cache'):
         experts.add_argument(arg, type=Path, nargs='?')
+    suffix=subs.add_parser('suffix',help='reprice overlapping PPM suffixes on the PR 121 decoder')
+    suffix.add_argument('mode',choices=('audit','bench','build','native'))
+    suffix.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     tempering=subs.add_parser('tempering',help='audit or reproduce the Calgary annealing search')
     tempering.add_argument('mode',choices=('audit','bench','native','build'))
     tempering.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -143,6 +146,17 @@ def main():
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
+    if args.command=='suffix':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.suffix import audit, runner
+        if args.mode=='audit' and not args.paths:
+            print(json.dumps(dict(winner=audit.verify(),cpu=runner.ledger())))
+        elif args.mode!='audit' and len(args.paths)==4:
+            print(json.dumps(runner.run(*(p.resolve() for p in args.paths),mode=args.mode)))
+        else:
+            suffix.error('audit takes no paths, other modes need NEW_DIRECTORY SEED CALGARY SIGNALS')
+        return
     if args.command=='tempering':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
