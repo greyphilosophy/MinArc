@@ -68,6 +68,8 @@ def main():
     vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
     vocab.add_argument('mode',choices=('audit','bench','build','native'))
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    fold=subs.add_parser('fold-loss',help='reuse the final prediction error in the neural mixer')
+    fold.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     loss=subs.add_parser('final-loss',help='audit or measure integer residual updates on final probabilities')
     loss.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     recipes=subs.add_parser('recipe-proof',help='search recursive prefix edits or certify the archived Calgary run')
@@ -311,6 +313,14 @@ def main():
             print(json.dumps(runner.run(*(p.resolve() for p in args.paths))))
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
+        return
+    if args.command=='fold-loss':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.fold_loss import run
+        if len(args.paths) not in (0,4):
+            fold.error('supply no paths or NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(run.rebuild(*(p.resolve() for p in args.paths)) if args.paths else run.audit()))
         return
     if args.command=='final-loss':
         import sys
