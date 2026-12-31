@@ -44,6 +44,9 @@ def main():
     experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
     for arg in ('directory', 'corpus', 'control', 'cache'):
         experts.add_argument(arg, type=Path, nargs='?')
+    guild=subs.add_parser('guild',help='synthesize and price Guild forecasts in the Calgary mixer')
+    guild.add_argument('mode',choices=('audit','bench','native'))
+    guild.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     suffix=subs.add_parser('suffix',help='reprice overlapping PPM suffixes on the PR 121 decoder')
     suffix.add_argument('mode',choices=('audit','bench','build','native'))
     suffix.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -150,6 +153,28 @@ def main():
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
+    if args.command=='guild':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.guild import search, feedback, check
+        from research.shortest_x86.champions.native import verify_pinned
+        if args.mode=='audit' and not args.paths:
+            print(json.dumps(check.verify()))
+            return
+        if args.mode=='audit' or len(args.paths)!=4:
+            guild.error('audit takes no paths, otherwise supply NEW_DIRECTORY SEED CALGARY SIGNALS')
+        args4=[p.resolve() for p in args.paths]
+        w,_,cal,_=args4
+        search.run(*args4)
+        winner=feedback.extend(*args4)
+        rows,_=check.validate(*(json.loads((w/name).read_text()) for name in ('report.json','feedback.json')))
+        (w/'Minimum.lean').write_text(check.certificate(rows))
+        if args.mode=='native':
+            pinned=check.verify()['winner']
+            search.r.check(winner['sha']==pinned['sha'])
+            verify_pinned(w/'winner.run',cal,w/'native.json',pinned['total'],pinned['sha'])
+        print(json.dumps(winner))
+        return
     if args.command=='suffix':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))

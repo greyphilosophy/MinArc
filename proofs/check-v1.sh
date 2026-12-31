@@ -238,3 +238,10 @@ python3 -m unittest research.shortest_x86.tempering.test_tempering
 )
 python3 -m unittest research.shortest_x86.suffix.test_suffix
 python3 research/shortest_x86/frontier_cli.py suffix audit
+(
+  cd research/shortest_x86/guild
+  lean -DwarningAsError=true Archive.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Minimum.lean
+)
+python3 -m unittest research.shortest_x86.guild.test_search
+python3 research/shortest_x86/frontier_cli.py guild audit

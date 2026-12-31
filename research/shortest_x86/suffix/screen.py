@@ -14,8 +14,8 @@ def signals(path):
         r.check(hashlib.file_digest(f,'sha256').hexdigest()==PIN)
 
 
-def compile_model(w,name):
-    src,trie=generate(name)
+def compile_model(w,name,generator=generate):
+    src,trie=generator(name)
     (w/'backoff.h').write_text(trie)
     (w/'adaptive_expert.h').write_text(src)
     subprocess.run(['g++','-O3','-ffp-contract=off','-I',w,HERE/'probe.cpp','-o',w/'probe'],check=True)

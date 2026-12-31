@@ -10,7 +10,7 @@ from ..tempering.global_fit import configure
 from ..tempering.build import setup, bank, link
 
 
-def run(w,seed,cal,path,names):
+def run(w,seed,cal,path,names, *, compiler=compile_model):
     start=r.clock()
     w.mkdir()
     signals(path)
@@ -24,7 +24,7 @@ def run(w,seed,cal,path,names):
     best=float('inf')
     for name in names:
         t=r.clock()
-        src=compile_model(w,name)
+        src=compiler(w,name)
         with (w/'forecast').open('wb') as f:
             subprocess.run([w/'probe',path,str(r.N)],stdout=f,check=True)
         digest=r.sha256((w/'forecast').read_bytes()).hexdigest()
