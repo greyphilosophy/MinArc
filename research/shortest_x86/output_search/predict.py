@@ -37,12 +37,13 @@ def tokens(folder, target):
     return (folder/'stream3').read_bytes()
 
 
-def build(folder, target, source, index, tokenized):
+def build(folder, target, source, index, tokenized, *, definitions=()):
     start = clock()
     orders, functions, extra, shift, bits = MODELS[index]
     flags = ['gcc', '-std=c11', '-Wall', '-Werror', '-fno-pie',
              f'-DSIZE={len(source)}', f'-DORDER={sum(1<<i for i in orders)}',
              f'-DMIX={functions}', f'-DEXTRA={extra}', f'-DRATE={shift}', f'-DBITS={bits}']
+    flags.extend(definitions)
     command(folder, *flags, '-O3', '-DENCODE', '-no-pie', HERE/'predict.c', '-o', 'encode')
     packet = command(folder, './encode', data=source)
     (folder/'packet').write_bytes(packet)
