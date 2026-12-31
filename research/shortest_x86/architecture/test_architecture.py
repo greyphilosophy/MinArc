@@ -38,14 +38,15 @@ class ArchitectureTests(unittest.TestCase):
             with self.subTest(path=path):
                 r = json.loads((ROOT / "report.json").read_text())
                 n = json.loads((ROOT / "native.json").read_text())
-                d = dict(r, native=n)
+                d = r
+                d["native"] = n
                 keys = path.split(".")
                 for k in keys[:-1]:
                     d = d[int(k) if k.isdigit() else k]
                 k = keys[-1]
                 d[int(k) if k.isdigit() else k] = -1
                 with self.assertRaises(ValueError):
-                    audit(d, n)
+                    audit(r, n)
 
     def test_coverage(self):
         r = json.loads((ROOT / "report.json").read_text())

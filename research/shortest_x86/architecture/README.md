@@ -147,3 +147,11 @@ environment setup, CI and development. Four exploratory links outside
 the grid used 42.622 CPU s. An interrupted pilot and a SIGKILL during
 an initial native run have no complete CPU receipts. These numbers do
 not represent all development CPU time.
+
+The successful native replay matched 3,141,622 bytes and all 14 files
+(native.json). The child used 1470.911 CPU s and peaked at 757,696 KiB.
+With verification it cost 1471.126 CPU s and 1490.177 wall s. Search plus
+verified replay cost 3261.093 CPU s. Final local regression and CLI audit
+used 1.059 CPU s. A second killed replay consumed another 837.292 CPU s,
+excluded from the successful run. The winning executable SHA-256 is
+`c5f33fe172bc865ff6cf925c3897791903b96aa89ead0b5996e52cf278d64c5e`.
