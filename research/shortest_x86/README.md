@@ -7,6 +7,66 @@ It leaves all General encoders, readers and archive prices unchanged.
 The [standalone builder](standalone.py) tries both MinArc readers automatically.
 The tiny64 experiment below has its own instruction grammar and prices.
 
+## Predict line breaks by character width
+
+[Search](typeset.py) · [Width grid](width_screen.cpp) ·
+[Object contexts](obj_lanes.h) · [Mixer trials](bank_screen.cpp) ·
+[Lean](Typeset.lean) · [Measurements](typeset.json)
+
+The 571,740-byte Calgary executable saves 480 bytes against the
+572,220-byte control. The ten text/code and two object files still
+use the original 497,026-byte main stream. The line-break stream falls
+from 5,242 to 4,628 bytes. The packed reader grows by 134 bytes to
+12,928, including the width table and seismic headers. The loader,
+seismic payload and picture cost 1,102, 37,781 and 18,275 bytes.
+
+For book1, fit a regularized least squares model to character counts
+before a break plus 72% of the next word's counts. Five rounds reject
+outliers beyond 2.5 standard deviations. Round the widths to integers
+in [1,26] and store them in the reader. Screen 189 combinations of
+width quantization, word contribution, bin width and learning rate.
+The winning model uses the current line width plus three quarters
+of the next word's width, divided by 13. A marker, LF and a space
+all terminate the lookahead. Other files retain their previous rules.
+This is a corpus-specific fit. No training files or fonts ship.
+
+| Candidate | Main | Packed reader | Complete ELF |
+|---|---:|---:|---:|
+| Prior reader and side stream | 497,026 | 12,794 | 572,220 |
+| Widths | 497,026 | 12,928 | 571,740 |
+| Widths and one object lag | 496,945 | 13,085 | 571,816 |
+| Widths and four object lags | 496,903 | 13,147 | 571,836 |
+| Widths and reassigned mixer row | 497,004 | 12,959 | 571,749 |
+
+Text and object residual screens report idealized log losses in bytes.
+Eleven lag combinations and eight mixer changes plus the control were
+then priced with complete arithmetic coding. The two linked lag trials
+passed separate interval decoding, as did every mixer trial. Replacing
+one context in obj2 with a 16-bit word phase and eight earlier bits
+saved 22 main bytes at a 31-byte decoder cost. The control reproduces
+the original stream exactly.
+
+Lean checks lookahead stability, index bounds, the savings and the
+minimum over the five supplied prices. The linked sizes are measurements.
+The winner's loader emitted the expected inner ELF byte for byte.
+The full cached-forecast replay matched all 3,141,622 output bytes.
+The new native predictor has not been run end to end. The replay
+cost 115.877 CPU seconds, setup 6.494 and four reader builds including
+packaging 52.819. Those stages exclude screening, original forecast
+capture, exploratory runs and tests.
+
+Use the same b0, Linux environment and Calgary directory as the
+direct-stream experiment below, plus NumPy. PRIOR is the completed
+stream_attack.py output directory. The last command creates a fresh
+search and writes the winning image to NEW_DIR/a/pack/packed.
+
+```sh
+lean -DwarningAsError=true Typeset.lean
+python3 typeset.py
+python3 -m unittest test_typeset test_stream_attack test_shared test_adaptive
+OPENBLAS_NUM_THREADS=1 python3 typeset.py NEW_DIR PRIOR PATH_TO_b0 CALGARY
+```
+
 ## Direct main, object and line-break stream search
 
 [Optimizer](stream_attack.py) · [Line contexts](line_screen.cpp) ·

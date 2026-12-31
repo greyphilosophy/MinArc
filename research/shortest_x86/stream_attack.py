@@ -66,7 +66,7 @@ def capture(w,cal,signals):
     require(data==target)
     print('verified',r.digest(data),flush=True)
 
-def side_encode(w,cal):
+def side_encode(w,cal,widths=None,step=13):
     target=dict(r.cases(cal))['calgary-solid']
     starts=[111261,880032,2238715,2291876,1593288]
     low=0
@@ -86,6 +86,12 @@ def side_encode(w,cal):
         require(target[d+1]==c and target[d]==(10 if y else 32))
         key=2*((p-97)//3)+(c<97) if f<2 else 0
         idx=min(100,col+word*(3 if not f else 2 if f==1 else 4)//4)//(2 if not f else 5 if f==1 else 3)*32+key
+        if widths is not None and f==0:
+            # Earlier breaks are available. The next word is visible because
+            # every undecided marker is also a word boundary.
+            left=sum(widths[b] for b in target[d-col:d])
+            right=sum(widths[b] for b in target[d+1:d+1+word])
+            idx=min(63,(left+right*3//4)//step)*32+key
         cnt=counts[idx]
         span//=sum(cnt)
         low+=cnt[0]*span*y
