@@ -128,3 +128,26 @@ of 14415 bytes. Lean proves any improvement must fall in that list and
 generates the remaining sufficient hypotheses. All 124 cuts give 128,
 strictly below 256, closing the archived 569445-byte result at key 87.
 Unpriced ties can still exist.
+
+### Unpriced alternative family
+
+```sh
+python3 -m optimization.x86 universe-mass --alu-prefix PRIVATE_INNER_ELF --lean-out Combined.lean
+```
+
+This opts into a separate family alongside the 128 compact arithmetic settings.
+It replaces the packed prefix with any WideALU.Produces program emitting
+the raw first 32712 bytes of the pinned inner ELF. The 553954 remaining
+bytes are carried verbatim, allowing the same four implicit trailing zeros.
+The code and tail occupy disjoint storage. Loader and header charges can
+be any nonnegative amount. No candidate in this family is built or timed.
+
+The audit checks the private inner digest, discovers conflicting successors
+at offsets 5 and 6 and instantiates collisionFloor for every fuel below
+2^64. Thus code costs at least 32715 bytes and total cost is at least
+586665, exceeding 569445 by 17220. A missing contradiction or insufficient
+floor keeps the alternative open. Numeric evidence is checked against
+the private bytes in Python, while Lean checks the conditional bound.
+The syntax weights and residual histogram still describe only the original
+recipe tree. This cut cannot close missing arithmetic settings or exclude
+other ways of reconstructing the inner image.

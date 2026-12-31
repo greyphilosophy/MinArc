@@ -5,8 +5,10 @@ from itertools import combinations
 from pathlib import Path
 
 if __package__:
+    from . import orbit_bounds
     from .search import COPY, RET, STORE, MOV, replay
 else:
+    import orbit_bounds
     from search import COPY, RET, STORE, MOV, replay
 
 IMMEDIATE = {
@@ -44,31 +46,32 @@ def discover(data, fuel=None):
     if not n+2 <= fuel < 2**64:
         raise ValueError("require n+2 <= fuel < 2^64")
     best = COPY+data
-    coeffs = orbit_cover()
+    # Semantic cuts precede instruction enumeration, including orbit_cover.
     events = []
     nz = next((i for i,v in enumerate(data) if v), None)
     lower = min(n+1, 4) if nz is None else min(n+3, 6)
     rule = "zero" if nz is None else "nonzero"
-    if n >= 3 and data[0] != data[1]:
-        x,y,z = data[:3]
-        def related(a,b):
-            return any(b == (a*c)%256 for c in coeffs)
-        if fuel < 3*n+1:
-            lower,rule = n+3,"fuel"
-        elif not ((x == 0 and related(y,z)) or related(x,y)):
-            lower,rule = min(n+3, 8),"orbit"
-    events.append(dict(rule=rule, lower=lower, coefficients=coeffs))
+    conflict = orbit_bounds.collision(data)
+    if conflict:
+        events.append(conflict)
+        lower = conflict["lower"]
 
-    if rule in ("orbit","nonzero") and n >= 3 and data[0] != data[1] and lower < n+3:
-        seen = {}
-        for i in range(n-1):
-            v,w = data[i],data[i+1]
-            j,u = seen.setdefault(v,(i,w))
-            if u != w:
-                lower = n+3
-                events.append(dict(rule="successor",lower=lower,indices=(j,i),
-                                   values=(v,u,w),coefficients=coeffs))
-                break
+    windows = None if events else orbit_bounds.discover(data)
+    if windows:
+        lower = n+3 if fuel < 4*n+1 else min(n+3, 8)
+        events.append(dict(rule="semantic", windows=windows, lower=lower,
+                           minimum_ticks=4*n+1, eliminated="zero or one update per active iteration"))
+    if not events:
+        coeffs = orbit_cover()
+        if n >= 3 and data[0] != data[1]:
+            x,y,z = data[:3]
+            def related(a,b):
+                return any(b == (a*c)%256 for c in coeffs)
+            if fuel < 3*n+1:
+                lower,rule = n+3,"fuel"
+            elif not ((x == 0 and related(y,z)) or related(x,y)):
+                lower,rule = min(n+3, 8),"orbit"
+        events.append(dict(rule=rule, lower=lower, coefficients=coeffs))
 
     def offer(code):
         nonlocal best
@@ -84,10 +87,11 @@ def discover(data, fuel=None):
         if len(best) > n+1:
             offer(STORE*n+RET)
     elif n and lower < len(best):
-        loop(MOV[data[0]],STORE)
+        if not windows:
+            loop(MOV[data[0]],STORE)
         # Try both store phases, then a paid initial value. Filter on
         # consecutive output pairs before replaying a full candidate.
-        for op,f in OPS.items():
+        for op,f in (() if windows else OPS.items()):
             if len(best) == lower:
                 break
             if f(data[0]) != data[1] or f(data[1]) != data[2]:
@@ -133,10 +137,19 @@ def certificate(data, code, report, name="bound"):
     n,f,low = report["n"],report["fuel"],report["lower"]
     event = report["events"][-1]
     rule = event["rule"]
-    expressions = ["0","x","x+x","x+x+x","x+x+x+x"]
-    relation = " ∨ ".join("y = "+expressions[c] for c in event["coefficients"])
+
     args,finish = "", "  omega"
-    if rule in ("orbit","fuel","successor"):
+    if rule == "semantic":
+        args,finish = orbit_bounds.certificate(event["windows"], f)
+    elif rule == "successor":
+        j,i = event["indices"]
+        v,u,w = event["values"]
+        args = f"""(p : xs[{j}]? = some {v}) (q : xs[{j+1}]? = some {u})
+    (s : xs[{i}]? = some {v}) (t : xs[{i+1}]? = some {w})"""
+        finish = f"""  have h := collisionFloor xs code {f} {j} {i} {v} {u} {w}
+    (by rw [len]; decide) (by decide) p q s t (by decide) run
+  omega"""
+    elif rule in ("orbit","fuel"):
         x,y,z = data[:3]
         args = f"(rest : List UInt8) (obs : xs = {x}::{y}::{z}::rest)"
         finish = f"""  have h := window _ _ _ _ obs (by decide)
@@ -148,30 +161,27 @@ def certificate(data, code, report, name="bound"):
   · omega
   · exact (reject bad).elim""" if rule == "orbit" else """  have h := window _ _ _ _ obs (by decide)
   omega"""
-        if rule == "successor":
-            j,i = event["indices"]
-            v,u,w = event["values"]
-            args += f"""
-    (p : xs[{j}]? = some {v}) (q : xs[{j+1}]? = some {u})
-    (s : xs[{i}]? = some {v}) (t : xs[{i+1}]? = some {w})"""
-            finish = f"""  rcases window _ _ _ _ obs (by decide) with lit | ⟨_,⟨g,h⟩,_⟩
-  · omega
-  · have bad := (h {j} _ _ p q).symm.trans (h {i} _ _ s t)
-    exact (show ({u} : UInt8) ≠ {w} by decide) bad |>.elim"""
     elif rule == "nonzero":
         i = next(k for k,v in enumerate(data) if v)
         args = f"(obs : xs[{i}]? = some {data[i]})"
         finish = f"""  have h := nz ⟨{data[i]},List.mem_of_getElem? obs,by decide⟩
   omega"""
-    proof = f"""
+    prelude = setup = ""
+    if "coefficients" in event:
+        expressions = ["0","x","x+x","x+x+x","x+x+x+x"]
+        relation = " ∨ ".join("y = "+expressions[c] for c in event["coefficients"])
+        setup = f"  obtain ⟨base,nz,window⟩ := bounds _ {name}Cover xs code {f} (by omega) (by decide) run"
+        prelude = f"""
 def {name}Rel (x y : UInt8) := {relation}
 theorem {name}Cover : Covers {name}Rel := by
   intro op
   cases op <;> simp [{name}Rel,step,UInt8.sub_eq_add_neg] <;> decide
 
+"""
+    proof = prelude + f"""
 theorem {name} (xs code : List UInt8) (len : xs.length = {n}) {args}
     (run : Produces {f} code xs) : {low} ≤ code.length := by
-  obtain ⟨base,nz,window⟩ := bounds _ {name}Cover xs code {f} (by omega) (by decide) run
+{setup}
 {finish}
 """
     if code.startswith(COPY):
@@ -202,6 +212,7 @@ theorem {name}Witness : Produces {f} {list(code)} {list(data)} ∧
 
 def source(proofs):
     root = Path(__file__).with_name("obligation_search")
-    return ((root/"Model.lean").read_text()+"\n"+
+    return ("import Std.Tactic.BVDecide\n"+(root/"Model.lean").read_text()+"\n"+
             (root/"ALU.lean").read_text().replace("import Model\n","")+
+            (root/"Semantic.lean").read_text().split("import Std.Tactic.BVDecide",1)[1]+
             "\nnamespace WideALU\n"+proofs+"\nend WideALU\n")

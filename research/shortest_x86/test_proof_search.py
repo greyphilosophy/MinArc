@@ -137,6 +137,30 @@ class ExtendedALU(unittest.TestCase):
         for bad in ("d0d0","d0d8","f6f0","0480e2fd","d0"):
             self.assertIsNone(replay(bytes.fromhex(bad)+alu.RET,1,10,alu=alu.OPS))
 
+    def test_semantic_cuts(self):
+        from unittest.mock import patch
+        data = bytes([0,1,2,4,8,16])
+        with patch.object(alu, 'orbit_cover', side_effect=AssertionError), \
+             patch.object(alu, 'OPS', {}):
+            code,r = alu.discover(data,24)
+            self.assertEqual(code, alu.COPY+data)
+            self.assertEqual(r["lower"],9)
+            windows = r["events"][0]["windows"]
+            self.assertEqual([w["survives"] for w in windows], [1,40])
+            self.assertIsNone(alu.orbit_bounds.discover(data[:3]))
+            self.assertIsNone(alu.orbit_bounds.discover(data[1:]))
+            _,repeat = alu.discover(b"AAABBB",100)
+            self.assertEqual(repeat["lower"],9)
+        _,r = alu.discover(data,25)
+        self.assertEqual(r["lower"],8)
+        self.assertTrue(r["open"])
+
+    def test_actual_orbits_survive(self):
+        for f in alu.OPS.values():
+            for x in (0,1,127,128,255):
+                y = f(x)
+                self.assertTrue(alu.orbit_bounds.compatible(x,y,f(y)))
+
     def test_wider_minima(self):
         ramp = bytes(range(0,60,3))
         self.assertEqual(discover(ramp,101)[1]["lower"],10)
@@ -158,7 +182,8 @@ class ExtendedALU(unittest.TestCase):
     def test_wide_proofs(self):
         proofs = ""
         for i,(data,fuel) in enumerate([
-            (bytes(range(0,60,3)),61), (rotate_xor(),97),
+            (bytes([0,1,2,4,8,16]),24), (bytes([0,1,2,4,8,16]),25),
+            (b"AAABBB",100), (bytes(range(0,60,3)),61), (rotate_xor(),97),
             (bytes(range(42,74)),96), (bytes(5),11), (b"abcxyzdef",60), (b"ABACABAC",60),
         ]):
             code,report = alu.discover(data,fuel)
