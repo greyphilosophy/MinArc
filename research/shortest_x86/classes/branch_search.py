@@ -64,7 +64,7 @@ def replay(folder, tmp, row):
     model = (folder / f"{row['id']}.h").read_bytes()
     require(digest(model) == row['model'])
     (tmp / 'model.h').write_bytes(model)
-    subprocess.run(['g++', '-std=c++17', '-O3', '-ffp-contract=off', '-I', tmp,
+    subprocess.run(['g++', '-std=c++17', '-O3', '-ffp-contract=off', '-DTRACE_ONLY', '-I', tmp,
                     HERE.parent / 'conditional/emit.cpp', '-o', tmp / 'predict'], check=True)
     with (tmp / 'trace').open('wb') as f:
         subprocess.run(['./predict', folder / 'signals', folder / 'levels'],
@@ -73,7 +73,7 @@ def replay(folder, tmp, row):
         require(hashlib.file_digest(f, 'sha256').hexdigest() == row['trace'])
 
 
-def restore(folder, tmp, row, picture, basis):
+def restore(folder, tmp, row, picture, basis, checked=None):
     packed, sha, inner_sha = row['pictures'][picture]
     raw = (folder / f"{row['id']}-{picture+2}.run").read_bytes()
     require(digest(raw) == sha)
@@ -84,22 +84,30 @@ def restore(folder, tmp, row, picture, basis):
     tail = inner[-size:]
     require(tail[4800:] == image[1086 - basis*6 + packed + 4800:] + bytes(4))
     main = tail[37781:37781+row['main']]
+    # The reader consumes only four side bytes. Reuse the success of the
+    # previous arithmetic check for this trace, never the linked image.
+    key = (row['trace'], main, tail[37781+row['main']:][:4])
+    if checked is not None and checked.get('verified') == key:
+        return image, inner
     (tmp / 'main').write_bytes(main)
     (tmp / 'side').write_bytes(tail[37781+row['main']:][:4573])
     with (tmp / 'trace').open('rb') as f:
         skipped = subprocess.check_output(['./events', '1'], cwd=tmp, stdin=f)
     require(int(skipped) == 8064 and (tmp / 'roundtrip').read_bytes() == main)
+    if checked is not None:
+        checked['verified'] = key
     return image, inner
 
 
 def exhaustive(folder, tmp, rows):
     leaves = []
     best = None
+    checked = {}
     for row in rows:
         replay(folder, tmp, row)
         for picture in range(2):
             for basis in range(2):
-                image, inner = restore(folder, tmp, row, picture, basis)
+                image, inner = restore(folder, tmp, row, picture, basis, checked)
                 if not basis:
                     original = inner
                 else:
@@ -148,13 +156,26 @@ def children(rows, start, count, depth):
     return [(start, count // 2), (start + count // 2, count // 2)]
 
 
-def search(rows, emit):
+def lane_prices(row):
+    """Four independent 32-bit lanes, in picture then loader order."""
+    base = row['main'] + 37781 + 4573 - 4
+    a, b = (pic[0] + size for pic, size in zip(row['pictures'], PIC, strict=True))
+    require(0 <= min(a, b, base) and base + max(a, b) + 1086 < 1 << 32)
+    pair = 1 + (1 << 32)
+    packed = (base * pair * (1 + (1 << 64))
+              + (a + (b << 64)) * pair
+              + (1086 + (1080 << 32)) * (1 + (1 << 64)))
+    return [(packed >> shift) & 0xffffffff for shift in range(0, 128, 32)]
+
+
+def search(rows, emit, priority=None):
+    prices = [price for row in rows for price in lane_prices(row)]
     cuts, built = [], []
     best = None
 
     def visit(start, count, depth):
         nonlocal best
-        bound = floor(rows, start, count)
+        bound = prices[start] if count == 1 else floor(rows, start, count)
         if best is not None and best <= (bound, start):
             cuts.append([depth, start, count, bound, best[1]])
             return
@@ -166,14 +187,20 @@ def search(rows, emit):
             built.append([start, length, sha])
             return
         nodes = children(rows, start, count, depth)
-        for child, size in sorted(nodes, key=lambda x: (floor(rows, *x), x[0])):
+        def order(node):
+            i, n = node
+            bound = prices[i] if n == 1 else floor(rows, i, n)
+            if priority is None:
+                return (bound, i)
+            return (min(priority[i:i+n]), bound, i)
+        for child, size in sorted(nodes, key=order):
             visit(child, size, depth + 1)
 
     visit(0, len(rows)*4, 0)
     return dict(cuts=cuts, built=built, winner=best[1])
 
 
-def pruned(folder, tmp, rows):
+def pruned(folder, tmp, rows, priority=None):
     current = None
     winner = None
     replays = []
@@ -188,7 +215,7 @@ def pruned(folder, tmp, rows):
         winner, _ = restore(folder, tmp, row, index // 2 % 2, index % 2)
         return len(winner), digest(winner)
 
-    report = search(rows, emit)
+    report = search(rows, emit, priority)
     report['replays'] = replays
     return winner, report
 

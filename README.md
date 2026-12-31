@@ -115,6 +115,14 @@ one region unless you supply lengths. Use the same flags for verification.
 
 ## Formal research
 
+[Lean-generated arithmetic transforms](research/gln/README.md) adds the opt-in
+`python3 minarc.py gln input.bin restore.run` experiment for compact OCM1.
+Add [`--mixer`](research/gln/MIXER.md) to predict the original data with
+extra causal contexts. This saved 637 bytes on the Calgary OCM1 test.
+Use [`--switch`](research/gln/SWITCH.md) to compare all 32 context subsets
+in compact OCSW. [`--decoder`](research/gln/DECODER.md) also searches six reader
+profiles per subset and reached 631,641 bytes on full Calgary.
+
 [Learning and alphabet proofs](proofs/LEARNING.md) covers the experimental
 alphabet grammars, continuous training and five final predictor fits.
 
@@ -142,6 +150,11 @@ The page audit can also check if a particular representation is reachable.
 [Reconstruction plans](proofs/RECONSTRUCTION.md) adds `--reconstruct` to General.
 It compares adaptive recurrences and dependency-checked block schedules against
 the current encoder. Only a strictly smaller winning member requires MNA6.
+
+[Causal generators](proofs/CAUSAL_GENERATORS.md) add `--generators`
+to General. The optional search uses decoded history and paid parameters
+to generate predictors shared across blocks. A winning G page in mode 4
+requires the updated reader.
 
 [Shared reconstruction](proofs/STEINER.md) adds `--steiner` to General.
 It retains the normal selection and compares the legacy graph pages with
@@ -277,3 +290,12 @@ General also tests [confidence-dependent learning and retention](proofs/LEARNING
 on the same ordinary groups as the joint rate search. Rebuild the native
 reader with `bash core/build.sh` before decoding JX01 mode 65. The
 new reader continues to decode previous modes. Slim is unchanged.
+
+### Optional PAQ-inspired models
+
+Build with `bash core/build.sh`, then use
+`python3 minarc.py compress input output.mna --paq` in General. This adds an
+online structural predictor and reversible file filters to the existing member
+competition. Old packets win ties. Compression takes an extra online pass.
+Readers predating this option cannot read winning OCP1 or OCF1 packets.
+Omit the flag for legacy output. See [the comparison and measurements](PAQ.md).
