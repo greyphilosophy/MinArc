@@ -195,7 +195,9 @@ def main():
             from research.shortest_x86.followers import audit, runner
             if args.mode=='obligations' and not args.paths:
                 from research.shortest_x86.followers import obligations
-                print(json.dumps(obligations.run()))
+                result = obligations.run()
+                print(json.dumps(result))
+                obligations.require_closed(result)
                 return
         else:
             from research.shortest_x86.suffix import audit, runner

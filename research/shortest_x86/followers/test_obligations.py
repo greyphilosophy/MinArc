@@ -28,3 +28,13 @@ class Adversarial(unittest.TestCase):
         result = o.discover(list(self.table), self.table, {start, 'large:columns'}, start)
         self.assertEqual(result['witnesses'], [[start, 'large:columns']])
         self.assertEqual(result['bytes'], 569632)
+
+    def test_ci_requires_closure(self):
+        with self.assertRaisesRegex(ValueError, 'unresolved obligations'):
+            o.require_closed(dict(status='unresolved', unresolved=['large:columns']))
+
+    def test_lean_rejects_false_minimum(self):
+        with self.assertRaisesRegex(ValueError, 'is false'):
+            o.lean('''def badPrice (k : Key) : Nat := if k == (9,true) then 1 else 2
+example : pending badPrice (badPrice (0,true)) = [] := by decide
+''')
