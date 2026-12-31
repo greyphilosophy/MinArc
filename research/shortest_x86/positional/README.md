@@ -1,5 +1,7 @@
 # Positional discovery for the Calgary mask reader
 
+**Follow-up minimum: 571304 bytes.** See the joint layout experiment below. The first experiment holds the predictor table layout fixed.
+
 The optional frontier changes the 32 unsigned predictor masks in one pinned
 Linux x86-64 executable. It re-encodes the same mask values and changes
 the instructions that reconstruct them. The predictor and arithmetic
@@ -150,3 +152,59 @@ and output matched exactly. The failure-path regression test uses a mock
 child and took 2.640 CPU seconds including interpreter startup. The
 second attempt uses the same image after all replay helpers have exited.
 Its status and timing are reported on PR #88.
+
+## Joint layout experiment
+
+The 224-entry dictionary contains lowercase letters and one zero per
+word. Encoding five base-27 digits in three bytes removed 451 raw bytes,
+but the packed decoder grew by 260 bytes. The measured winner instead
+changes the place value of the state and field indices. For state s and
+field f, offset 4s+f becomes 256f+s. Accesses are transposed too. This
+puts related transition and count bytes next to one another for the
+existing prefix compressor without a runtime unpack loop.
+
+| Representation | Packed prefix | Complete executable |
+|---|---:|---:|
+| Original state layout | 13218 | 571314 |
+| State columns | 13208 | **571304** |
+| Five base-27 digits | 13478 | 571574 |
+| Three base-27 digits | 13442 | 571538 |
+| Three base-32 digits | 13403 | 571499 |
+
+Each row includes its decoder. The unchanged packet costs 557016 bytes
+after zero elision. The loader costs 973 fixed bytes plus the previously
+certified minimum of 107 reader and token bytes. The winning overhead
+outside the 496391-byte main stream is 74913 bytes. Lean checks the
+minimum for these measured layouts and the common reader lower bound.
+Every loader reached its own byte-identical compiled inner image.
+Only the winning layout and control were selected for full trace-assisted
+replay. The minimum excludes untested joint dictionary/table changes.
+
+The preliminary block screen tried 24 layouts per target with a one-byte
+selector and two bytes per block, including an origin and radix minus
+one. Block width, stride and differencing are selected once per target.
+All 72 streams round-tripped. Even before adding inverse instructions
+the main stream grew from 496391 to 500250 and the side stream from 4573
+to 4608 bytes. The state table fell from 1024 to 738 raw bytes, motivating
+the separate compiler experiment above. These block estimates are not
+credited as executable savings.
+
+Run from the repository root using the same sources and caches as above.
+
+```sh
+python3 -m research.shortest_x86.positional.screen "$SOURCES"
+python3 -m research.shortest_x86.positional.align "$CONTROL" "$SOURCES" "$NEW_DIR"
+python3 -m research.shortest_x86.positional.cached "$NEW_DIR/columns.run" "$SOURCES" "$SIGNALS_CACHE" "$CALGARY"
+```
+
+Including process startup the screen took 12.243 CPU seconds, a first
+prefix pricing pass 22.045, and full layout builds with handoffs 41.264.
+The failed standalone retry on the original layout used 907.399 child
+CPU seconds, 942.603 wall seconds and 671640 KiB peak RSS (native.json).
+No standalone success is claimed for either layout.
+
+The column winner's trace-assisted replay matched all 14 files and
+3141622 bytes. It used 170.519 CPU seconds including startup, with
+167.423 inside the instrumented check (columns.json). The updated Lean
+check took 57.654 CPU seconds. No previous measurement is subtracted.
+The six-test local regression run used 3.838 CPU seconds.

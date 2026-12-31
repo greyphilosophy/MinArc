@@ -168,3 +168,27 @@ theorem multiplyFloor (b : Nat) (hb : b ≤ 255) (rows : List (List Nat))
   omega
 
 end Positional
+
+namespace Positional
+
+def columns (t : Fin 256 → Fin 4 → UInt8) (field : Fin 4) (state : Fin 256) :=
+  t state field
+
+theorem sameTransition (t : Fin 256 → Fin 4 → UInt8) (s : Fin 256) (f : Fin 4) :
+    columns t f s = t s f := rfl
+
+def layouts : List Nat := [13218, 13208, 13478, 13442, 13403]
+
+-- Prefix measurements are external inputs. All layouts retain the same
+-- masks, fixed packet and feasible cursor bounds.
+theorem alignedMinimum :
+    cheapest (layouts.map (fun prefixBytes => 1080 + prefixBytes + 557016)) 571320 =
+      571304 := by decide
+
+theorem combinedFloor (prefixBytes readerAndTokens : Nat)
+    (hp : prefixBytes ∈ layouts) (hr : 107 ≤ readerAndTokens) :
+    571304 ≤ 973 + readerAndTokens + prefixBytes + 557016 := by
+  simp [layouts] at hp
+  omega
+
+end Positional

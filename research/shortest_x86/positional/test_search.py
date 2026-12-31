@@ -79,3 +79,14 @@ class BasisTests(unittest.TestCase):
                 self.assertEqual(result['status'], -9)
                 self.assertEqual(result['size'], 7)
                 self.assertGreaterEqual(result['user'], 0)
+
+    def test_layout_prices(self):
+        result = json.loads((HERE / 'align.json').read_text())
+        rows = result['rows']
+        self.assertEqual([r['packed'] for r in rows], [13218, 13208, 13478, 13442, 13403])
+        for row in rows:
+            self.assertEqual(row['total'], row['packed'] + 1080 + 557016)
+        winner = min(rows, key=lambda row: row['total'])
+        self.assertEqual(result['winner'], winner['name'])
+        self.assertEqual(winner['total'], 571304)
+        self.assertEqual(winner['inner'], json.loads((HERE / 'columns.json').read_text())['inner'])

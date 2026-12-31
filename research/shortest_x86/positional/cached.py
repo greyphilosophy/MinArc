@@ -15,7 +15,8 @@ def verify(program, sources, cache, calgary):
     from transform_classes import handoff, digest
     from verify_native import corpus
     blob = program.read_bytes()
-    check(digest(blob) == '6276048f2113d68554a544f7d98c96d5dbeac514644613365d21c3c12b74896f')
+    columns = digest(blob) == '5a77454fbc09d429dddb41a12ae1cf2ba7ad481bcd09a9590675349dc1d5a689'
+    check(columns or digest(blob) == '6276048f2113d68554a544f7d98c96d5dbeac514644613365d21c3c12b74896f')
     inner = handoff(blob)
     with tempfile.TemporaryDirectory() as td:
         w = Path(td)
@@ -26,6 +27,11 @@ def verify(program, sources, cache, calgary):
             check(digest(data) == expected)
             (w / name).write_bytes(data)
         src = (w / 'reader').read_text()
+        if columns:
+            from .align import variants
+            _, src, table, _ = next(v for v in variants(src, (w/'c').read_text())
+                                    if v[0] == 'columns')
+            (w/'c').write_text(table)
         packet = (w / 'packet').read_bytes()
         check(image(w, src, packet) == inner)
         run(w, 'g++', '-O3', '-ffp-contract=off', '-I', w,

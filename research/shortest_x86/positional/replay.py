@@ -21,7 +21,8 @@ def replay(image, corpus):
     target = b''.join(files)
     check(len(files) == 14 and len(target) == 3141622)
     digest = sha256(image.read_bytes()).hexdigest()
-    check(digest == '6276048f2113d68554a544f7d98c96d5dbeac514644613365d21c3c12b74896f')
+    check(digest == '5a77454fbc09d429dddb41a12ae1cf2ba7ad481bcd09a9590675349dc1d5a689' or
+          digest == '6276048f2113d68554a544f7d98c96d5dbeac514644613365d21c3c12b74896f')
     before = resource.getrusage(-1)
     start = time.monotonic()
     child = subprocess.run([image.resolve()], env={}, stdin=subprocess.DEVNULL,
