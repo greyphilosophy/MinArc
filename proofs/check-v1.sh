@@ -6,9 +6,10 @@ lean -DwarningAsError=true proofs/WalshOffer.lean
 python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
 (
   cd research/shortest_x86
-  python3 -m unittest dequant.test_dequant dequant.test_certificate dequant.stream.test_stream
+  python3 -m unittest dequant.test_dequant dequant.test_certificate dequant.stream.test_stream dequant.structures.test_structures
   python3 -c 'from dequant.certify import prove,HERE; prove(HERE/"evidence",check_only=True)'
   python3 -c 'from dequant.stream.runner import prove,EVIDENCE; prove(EVIDENCE,frozen=True)'
+  python3 frontier_cli.py structures --audit
 )
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT

@@ -1,0 +1,37 @@
+{
+  "wall": 1578.132065,
+  "user": 733.958138,
+  "system": 227.32431,
+  "cpu": 961.282448,
+  "max_process_KiB": 716572,
+  "checks": {
+    "core": {
+      "wall": 474.47958,
+      "user": 243.490043,
+      "system": 32.297043,
+      "cpu": 275.787086,
+      "max_process_KiB": 439736
+    },
+    "selftest": {
+      "wall": 999.702156,
+      "user": 386.897994,
+      "system": 183.193535,
+      "cpu": 570.091529,
+      "max_process_KiB": 716572
+    },
+    "models": {
+      "wall": 8.63353,
+      "user": 6.975044,
+      "system": 1.17335,
+      "cpu": 8.148394,
+      "max_process_KiB": 18176
+    },
+    "audit": {
+      "wall": 95.283684,
+      "user": 96.581742,
+      "system": 10.658154,
+      "cpu": 107.239896,
+      "max_process_KiB": 668132
+    }
+  }
+}

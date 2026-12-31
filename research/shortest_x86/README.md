@@ -26,6 +26,14 @@ It compares 20 predictors with seven coding and implementation choices each.
 The compiled winner is 572,771 bytes. See the
 [byte and CPU ledger](dequant/stream/BENCHMARK.md) for the exact scope.
 
+The [structures command](dequant/structures/README.md) takes the compact
+572,716-byte control and screens five causal predictors on cached decisions.
+It builds all 32 subsets with six reader configurations, including the
+compact 572,615-byte checkpoint and the line-break model from the
+572,220-byte checkpoint. The
+[full Calgary results](dequant/structures/BENCHMARK.md) separate the
+stream and decoder costs and include the finite Lean certificate.
+
 ## Calgary predictor extensions
 
 [Round 14](APPROXIMATE.md) reuses match pointers in the main predictor
