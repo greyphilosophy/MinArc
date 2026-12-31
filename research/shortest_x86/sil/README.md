@@ -117,3 +117,7 @@ the earlier 397.207-second control build. Pair costs above are included
 in batch totals. Wall intervals overlap. These are incremental search
 costs given the pinned seed and cached teacher. Historical input
 production, development, unit tests, proof checking and CI are excluded.
+
+The separately merged [vocabulary study](../vocabulary/README.md)
+reports a 569579-byte cross4096 executable with native verification.
+That model is outside this 14-layout certificate and remains smaller.
