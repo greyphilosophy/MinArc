@@ -69,6 +69,13 @@ class ProofSearch(unittest.TestCase):
                 self.assertEqual(last["rule"], "nonlinear" if f < threshold else "signed")
                 if f < threshold:
                     self.assertEqual(last["synthesis"]["required"], threshold)
+        # Reflection alone aliases 128 with zero. Large radii must also
+        # challenge affine guesses that fit only the small sample grid.
+        for start in (128, 236):
+            seq = bytes((start+7*i)%256 for i in range(32))
+            for f,expected in ((289,35),(290,20)):
+                _,r = discover(seq,f)
+                self.assertEqual((r["lower"],r["upper"]), (expected,expected))
         _,r = discover(bytes([7])+bytes(range(31)), 100)
         self.assertEqual(r["events"][-1]["rule"], "recurrence")
         self.assertEqual(r["lower"], 35)
@@ -96,6 +103,10 @@ class ProofSearch(unittest.TestCase):
             data = bytes([z])+bytes(range(31))
             code, report = discover(data, f)
             proofs += certificate(data, code, report, f"extra{i}")
+        for f in (289,290):
+            data = bytes((128+7*i)%256 for i in range(32))
+            code, report = discover(data, f)
+            proofs += certificate(data, code, report, f"alias{f}")
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/"Example.lean"
             path.write_text(source(proofs))

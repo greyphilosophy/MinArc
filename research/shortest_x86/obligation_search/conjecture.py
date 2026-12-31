@@ -16,7 +16,8 @@ def price(coeffs, j, r):
 def counterexample(guard, coeffs):
     # Probe the relaxation, not just realizable programs. For fixed j,r
     # larger body/prologue costs cannot falsify a lower inequality.
-    for j, r in product(range(9), repeat=2):
+    probes = (*range(9), 16, 64, 127, 128)
+    for j, r in product(probes, repeat=2):
         if holds(guard, j, r):
             for pre in (0, 2):
                 body = max(1+2*j, 1+2*r if not pre else 0)
@@ -80,7 +81,10 @@ def extensions(z, x, y, n, fuel, lower, upper):
         if any(abs(t+c*k) > abs(t) for t in range(-8,9)
                for k in range(min(t,0),max(t,0)+1)):
             continue
-        if not j < (d+c*z)%256 < 256-j:
+        # Reflection aliases starts separated by 128. Use the independent
+        # unsigned prefix bound when it already excludes a free start.
+        radial = min(z,256-z) > j
+        if not radial and not j < (d+c*z)%256 < 256-j:
             continue
         # Learn the strongest polynomial a*n*j + b*n + c0 over the
         # cheapest remaining prologue and extra-iteration alternatives.
@@ -95,7 +99,7 @@ def extensions(z, x, y, n, fuel, lower, upper):
         poly = max(pool, key=lambda co: value(co,n,j))
         minimum = value(poly,n,j)
         if minimum > fuel:
-            return dict(kind="nonlinear", coefficient=c, polynomial=poly,
+            return dict(kind="nonlinear", coefficient=None if radial else c, polynomial=poly,
                         required=minimum, proposed=n+3)
         if lower < 6+2*j <= upper:
             return dict(kind="signed", coefficient=c, proposed=6+2*j)
@@ -106,7 +110,7 @@ def extended_proof(name, proposal, z, x, y, j, f, n, proof):
     start = f"""  have h := constraints xs {f} _ {z} {x} {y} space limit (by decide)
     (by decide) (by decide) (by decide) h0 h1 h2 run
   rw [show jump {x} {y} = {j} by decide] at h
-  rcases h with literal | ⟨pre,body,total,_,_,a,t,ph,ep,eb,steps,time⟩
+  rcases h with literal | ⟨pre,body,total,_,reachFact,a,t,ph,ep,eb,steps,time⟩
   · omega
 """
     if proposal["kind"] == "recurrence":
@@ -121,7 +125,13 @@ theorem {name}Recurrence (z x y a t : Nat) (p : Phase z x y a t) :
   omega
 """
     c = proposal["coefficient"]
-    result = f"""
+    if c is None:
+        result = ""
+        tail = start + f"""  rw [show jump 0 {z} = {min(z,256-z)} by decide] at reachFact
+  have split : 1 ≤ a ∨ 2+{j} ≤ t := by omega
+"""
+    else:
+        result = f"""
 theorem {name}Signed (z x y a t j : Nat) (p : Phase z x y a t)
     (lo : (j:Int) < ((y:Int)-x+({c})*z)%256)
     (hi : ((y:Int)-x+({c})*z)%256 < 256-(j:Int)) :
@@ -132,7 +142,7 @@ theorem {name}Signed (z x y a t j : Nat) (p : Phase z x y a t)
   have e : ((y:Int)-x+({c})*z)%256 = (d-2*k)%256 := by omega
   omega
 """
-    tail = start + f"""  have split := {name}Signed _ _ _ _ _ {j} ph (by decide) (by decide)
+        tail = start + f"""  have split := {name}Signed _ _ _ _ _ {j} ph (by decide) (by decide)
 """
     if proposal["kind"] == "nonlinear":
         a,b,h = proposal["polynomial"]

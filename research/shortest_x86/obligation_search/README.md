@@ -51,7 +51,7 @@ improve the outstanding bound without exceeding the replayed witness.
 This is a restricted mathematical language, not general lemma invention.
 
 For each conjecture it tries to falsify the claim using j,r from 0 through
-8 and the cheapest body for each of two prologue cases. Each counterexample
+8 plus 16, 64, 127 and 128 and the cheapest body for each of two prologue cases. Each counterexample
 eliminates all candidates it contradicts. These are points in a relaxation.
 They need not correspond to programs. Passing this screen proves nothing.
 The surviving guard and coefficients become a universally quantified Lean
