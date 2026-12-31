@@ -1,0 +1,2293 @@
+{
+  "capture": {
+    "wall": 310.5211937480017,
+    "parent": 0.9066636629999999,
+    "child_user": 299.920142,
+    "child_system": 6.22785
+  },
+  "cache": "03d099535391edc8220bb83e4ecf94082e1319694bc41f1abe267caeb4426090",
+  "direct": "57607fee5cfc11c165b3832445df3fbfe63b39cc9ef26f9abafa411b34d9efdd",
+  "seed": "3be3af5fc6eaaa64bd358ddc53f10caba3681b7099b3ad666a8b6ff59e0932d3",
+  "rows": [
+    {
+      "key": 0,
+      "gains": [
+        10,
+        12,
+        4
+      ],
+      "forecast": "aa3b77c2c080873d60ede3124d2d20e78fdf880387c26e09148a9b3070f2cde8",
+      "main": 493661,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443670.48051,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49989.59487,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "574d1a29e3c0642416f7916762823de0b6006eeca994198ba1dd8bdcc54ce912",
+        "86a70cfd7bfb4bff0156a396722403e95ccb5b0504da3d3e998584f565e62af2"
+      ],
+      "layouts": [
+        {
+          "lower": 14415,
+          "cut": false,
+          "sha": "3be3af5fc6eaaa64bd358ddc53f10caba3681b7099b3ad666a8b6ff59e0932d3"
+        },
+        {
+          "lower": 14415,
+          "cut": true
+        },
+        {
+          "lower": 14415,
+          "cut": true
+        },
+        {
+          "lower": 14415,
+          "cut": true
+        },
+        {
+          "lower": 14402,
+          "cut": false,
+          "sha": "b48f7d303913c1348bb23bdb0a57001616ff91eec288f692745fc3822a89c60d"
+        },
+        {
+          "lower": 14402,
+          "cut": true
+        },
+        {
+          "lower": 14402,
+          "cut": true
+        },
+        {
+          "lower": 14402,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 52.89035639500071,
+        "parent": 0.6585199940000002,
+        "child_user": 44.204865,
+        "child_system": 4.171825
+      }
+    },
+    {
+      "key": 1,
+      "gains": [
+        8,
+        12,
+        4
+      ],
+      "forecast": "e4b7dda3ceace36b1e4538c6cee4977cb1ea6a81fbdd40997e7c44c4b31164f9",
+      "main": 493666,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443678.12989,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49987.52129,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "b6ef8afbb409671e5e9018d085ca0c8a6c49eee968d0a91e0060e34882e55012",
+        "1105a71335b4c2dc156e386af781a3cf926f713057a0c9cf9dd824dbb044b9cc"
+      ],
+      "layouts": [
+        {
+          "lower": 14397,
+          "cut": true
+        },
+        {
+          "lower": 14397,
+          "cut": true
+        },
+        {
+          "lower": 14397,
+          "cut": true
+        },
+        {
+          "lower": 14397,
+          "cut": true
+        },
+        {
+          "lower": 14397,
+          "cut": true
+        },
+        {
+          "lower": 14397,
+          "cut": true
+        },
+        {
+          "lower": 14397,
+          "cut": true
+        },
+        {
+          "lower": 14397,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 61.28873780899812,
+        "parent": 0.40318481699999964,
+        "child_user": 48.227512000000004,
+        "child_system": 5.328671
+      }
+    },
+    {
+      "key": 2,
+      "gains": [
+        12,
+        12,
+        4
+      ],
+      "forecast": "060eef1d90440e45ff36ff25a63aadd0472bdf79cdb3410c0fdf48c63b310ced",
+      "main": 493674,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443678.11661,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49995.47288,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "95ddf389ceff6cc10aabe8f992b4b98ba5915f41099b0e568452676167cb157b",
+        "6c84d924da10cceaaae5a5b7c0f0c7304e4cb42be58b8f0341fa4e7e8690783e"
+      ],
+      "layouts": [
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 36.95404361399778,
+        "parent": 0.24463729999999995,
+        "child_user": 33.546221,
+        "child_system": 2.895494000000001
+      }
+    },
+    {
+      "key": 3,
+      "gains": [
+        10,
+        10,
+        4
+      ],
+      "forecast": "7798cbe119b2281ded895685d3f78e390479dec78975cff4bc685aa6225cf0f2",
+      "main": 493664,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443673.91631,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49989.76274,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "f2b01b66a99f58c061dbbcaf7a09fd5493242b88044506721f4a4a33612d7867",
+        "afc8dddebd47de80434de07dc3a09e9241f04c8909c810c02bfd09e9e6c6692e"
+      ],
+      "layouts": [
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 44.97009181500107,
+        "parent": 0.323033573,
+        "child_user": 41.316066000000006,
+        "child_system": 3.044986999999999
+      }
+    },
+    {
+      "key": 6,
+      "gains": [
+        10,
+        14,
+        4
+      ],
+      "forecast": "51f0b04ad88754c57fe7f0a75a8035c9b0d44943a4c60c188df6dfeb2c6ffb24",
+      "main": 493674,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443683.51685,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49989.48298,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "b0ef0a07a3f6347083bd046d0f83b39112368fa795713eba4b480fae303f965b",
+        "dc44640f479429aa3777370364fac83b5e5cd77500ce1333eebfb6ea48c11a4d"
+      ],
+      "layouts": [
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 38.13314882800114,
+        "parent": 0.4498533990000002,
+        "child_user": 34.877892,
+        "child_system": 2.8454580000000007
+      }
+    },
+    {
+      "key": 9,
+      "gains": [
+        10,
+        12,
+        3
+      ],
+      "forecast": "a22b30583f017254ce1d00337e7fe1d90b44e1e5db938a621f681a1afdb93807",
+      "main": 493665,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443673.68947,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49991.24061,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "55014ba3b3bee21ab246ebf21c62b4854f1309787c3d93bc252ba100becde5f3",
+        "3d0b23d9aaf42306d27f56f420265f06eb79378427a56165151fa4ae16823ddf"
+      ],
+      "layouts": [
+        {
+          "lower": 14398,
+          "cut": true
+        },
+        {
+          "lower": 14398,
+          "cut": true
+        },
+        {
+          "lower": 14398,
+          "cut": true
+        },
+        {
+          "lower": 14398,
+          "cut": true
+        },
+        {
+          "lower": 14398,
+          "cut": true
+        },
+        {
+          "lower": 14398,
+          "cut": true
+        },
+        {
+          "lower": 14398,
+          "cut": true
+        },
+        {
+          "lower": 14398,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 48.79074512800071,
+        "parent": 0.34513970500000024,
+        "child_user": 45.29958399999998,
+        "child_system": 3.098265999999999
+      }
+    },
+    {
+      "key": 18,
+      "gains": [
+        10,
+        12,
+        5
+      ],
+      "forecast": "036f52ed60b9399e31ca6802827e93aab0b9a04f4620e22d405ea87ca91d39b1",
+      "main": 493659,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443669.58664,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49988.45282,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "b4b187cd8ef744012ed4ceb13d8a3051dd18699e5d90edfadaa4bd654a4d9641",
+        "b40a30966d22da1251348915ee9d594695688619939e6afde1d68222a8925925"
+      ],
+      "layouts": [
+        {
+          "lower": 14404,
+          "cut": true
+        },
+        {
+          "lower": 14404,
+          "cut": true
+        },
+        {
+          "lower": 14404,
+          "cut": true
+        },
+        {
+          "lower": 14404,
+          "cut": true
+        },
+        {
+          "lower": 14402,
+          "cut": false,
+          "sha": "5f5fdb3ff603aa0607b712d75423805aeabdf3eebd5624b6243ca97d47959090"
+        },
+        {
+          "lower": 14402,
+          "cut": true
+        },
+        {
+          "lower": 14402,
+          "cut": true
+        },
+        {
+          "lower": 14402,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 49.621640625999134,
+        "parent": 0.56738424,
+        "child_user": 45.719232000000034,
+        "child_system": 3.415421000000002
+      }
+    },
+    {
+      "key": 19,
+      "gains": [
+        8,
+        12,
+        5
+      ],
+      "forecast": "90395217dcf5ea7894abdfa54807ddc10792e4808c89169666ff04d18f219897",
+      "main": 493665,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443677.45067,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49986.54935,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "4a25cf0addbe9eb0319be8c19b832f58f4948807059aeeb96e7e9052718fc6b7",
+        "0c32903d4938812504d52ca808f6eb7396da835bc87af181366d731bf7a46073"
+      ],
+      "layouts": [
+        {
+          "lower": 14396,
+          "cut": true
+        },
+        {
+          "lower": 14396,
+          "cut": true
+        },
+        {
+          "lower": 14396,
+          "cut": true
+        },
+        {
+          "lower": 14396,
+          "cut": true
+        },
+        {
+          "lower": 14396,
+          "cut": true
+        },
+        {
+          "lower": 14396,
+          "cut": true
+        },
+        {
+          "lower": 14396,
+          "cut": true
+        },
+        {
+          "lower": 14396,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 42.95114772300076,
+        "parent": 0.29308553400000026,
+        "child_user": 39.43954599999995,
+        "child_system": 3.229993999999998
+      }
+    },
+    {
+      "key": 20,
+      "gains": [
+        12,
+        12,
+        5
+      ],
+      "forecast": "ee2d8d6a5f117fbf1a9fb76a9bac47bdac337eabe20784b52a43a9fb9b51694c",
+      "main": 493672,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443676.80607,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49994.21705,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "5581c8785e8d831cf34400e2027712cfbf01e2a5bc04b779e655f8d853d9c1dd",
+        "2c99e9ba333dabbadde3ee0667ec1a640acc4f6e3a3100545f84c871021d48da"
+      ],
+      "layouts": [
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        },
+        {
+          "lower": 14389,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 40.90374621000228,
+        "parent": 0.383634625,
+        "child_user": 37.55471300000005,
+        "child_system": 2.8440109999999983
+      }
+    },
+    {
+      "key": 21,
+      "gains": [
+        10,
+        10,
+        5
+      ],
+      "forecast": "4f8b0746d80e254253b578ba27895fd33cec4679318f40dffc54b35ba2d3eb17",
+      "main": 493662,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443673.09284,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49988.63709,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "bfdfb3d4cdb100e3d61bc3acd05a8c208bd28d658ed7412d6d981cd316e8782c",
+        "86c356615e387518e83318cd27cabc40eb459ecfe98e7242e262385116159d5d"
+      ],
+      "layouts": [
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        },
+        {
+          "lower": 14399,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 49.87440868599879,
+        "parent": 0.41317646099999994,
+        "child_user": 45.51786499999997,
+        "child_system": 3.796321000000006
+      }
+    },
+    {
+      "key": 24,
+      "gains": [
+        10,
+        14,
+        5
+      ],
+      "forecast": "d01fc1cdc9a018dc88d681f6a8b97869f24fa6168fd9c90bf6154d2a14a6323c",
+      "main": 493671,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443682.0577,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49988.30066,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "565bb92dd89aec742c3dd7f9d53f0df3d7eff872c63466356ff1912d4520b1a0",
+        "6db1e3b523f6634c37342589b2b3e39027cad2a83e41e2f2cd87566f12e09e09"
+      ],
+      "layouts": [
+        {
+          "lower": 14390,
+          "cut": true
+        },
+        {
+          "lower": 14390,
+          "cut": true
+        },
+        {
+          "lower": 14390,
+          "cut": true
+        },
+        {
+          "lower": 14390,
+          "cut": true
+        },
+        {
+          "lower": 14390,
+          "cut": true
+        },
+        {
+          "lower": 14390,
+          "cut": true
+        },
+        {
+          "lower": 14390,
+          "cut": true
+        },
+        {
+          "lower": 14390,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 48.5574315949998,
+        "parent": 0.8473552700000004,
+        "child_user": 44.03362099999998,
+        "child_system": 3.7422699999999978
+      }
+    },
+    {
+      "key": 10,
+      "gains": [
+        8,
+        12,
+        3
+      ],
+      "forecast": "b473382d7d318b221e125aaf7906fd0ad795e889e601e4f5af4edab5d8e563e0",
+      "main": 493670,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443680.94745,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49988.76718,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "048dfe5795c508d55a7cf152c48637a6a9caf77e337358a128e6e9e44cda3c7c",
+        "b81b68b537ba53faa8c1e866147585537e9c0e8a2a8833e86002b52f4e734188"
+      ],
+      "layouts": [
+        {
+          "lower": 14391,
+          "cut": true
+        },
+        {
+          "lower": 14391,
+          "cut": true
+        },
+        {
+          "lower": 14391,
+          "cut": true
+        },
+        {
+          "lower": 14391,
+          "cut": true
+        },
+        {
+          "lower": 14391,
+          "cut": true
+        },
+        {
+          "lower": 14391,
+          "cut": true
+        },
+        {
+          "lower": 14391,
+          "cut": true
+        },
+        {
+          "lower": 14391,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 46.903036432999215,
+        "parent": 0.6730565080000002,
+        "child_user": 41.841788000000065,
+        "child_system": 4.229424000000002
+      }
+    },
+    {
+      "key": 11,
+      "gains": [
+        12,
+        12,
+        3
+      ],
+      "forecast": "288857f0049baa38982d2a153f7c6740e9d343c633a9d286f27b8d6c05a17df0",
+      "main": 493679,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443681.36438,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49997.42701,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "2ef37f544a438514b347520085aba3a63942122b9e4628f4c3b4cdbcf7ac78e6",
+        "19e2c9f814d4bd089204c2b3a1a38d1dfdf74de1a794464cd61dc76b922c6136"
+      ],
+      "layouts": [
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 32.0526799299987,
+        "parent": 0.2862891540000003,
+        "child_user": 28.79276399999992,
+        "child_system": 2.9605399999999946
+      }
+    },
+    {
+      "key": 12,
+      "gains": [
+        10,
+        10,
+        3
+      ],
+      "forecast": "ba270437808031fe1f87e96bb46ea97889e3139550cb336df4e25e122ca2a54d",
+      "main": 493669,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443676.76394,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49991.54309,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "6e3700e70a105e614200e8acf026e8b651fa01f9b3014394174a8310c61787f5",
+        "b40b875e084cf3bfce2fd03c211eae48e7bb8a800414f6017ae13dc829c19b6b"
+      ],
+      "layouts": [
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 36.061832839001,
+        "parent": 0.39953169200000005,
+        "child_user": 32.64476300000001,
+        "child_system": 2.839515000000006
+      }
+    },
+    {
+      "key": 15,
+      "gains": [
+        10,
+        14,
+        3
+      ],
+      "forecast": "d07710b9bacc8388117453b6c0da70e983a7911c68a3bc3fb80a2ae9e061a877",
+      "main": 493678,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443686.57388,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49990.91521,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "7ec60ca2e2e34e5908eb7dec1e39a7747f122c1f5fe0fc376d66920c4403ccdf",
+        "cff7229c43582bb8a0bf250ee4954a006ab55ceb383d2c65716c29fa0e2c5990"
+      ],
+      "layouts": [
+        {
+          "lower": 14383,
+          "cut": true
+        },
+        {
+          "lower": 14383,
+          "cut": true
+        },
+        {
+          "lower": 14383,
+          "cut": true
+        },
+        {
+          "lower": 14383,
+          "cut": true
+        },
+        {
+          "lower": 14383,
+          "cut": true
+        },
+        {
+          "lower": 14383,
+          "cut": true
+        },
+        {
+          "lower": 14383,
+          "cut": true
+        },
+        {
+          "lower": 14383,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 33.059158938998735,
+        "parent": 0.49090430800000107,
+        "child_user": 29.349753000000078,
+        "child_system": 3.1453829999999954
+      }
+    },
+    {
+      "key": 22,
+      "gains": [
+        8,
+        10,
+        5
+      ],
+      "forecast": "8675d3f1a193b8f886f71d6325ccb0db34e091b2aa2f38eedfb1a0cdde584cd1",
+      "main": 493668,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443680.33857,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49986.74031,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "e0e887f821be14f3da15e18cbb5a992f498dab3425aa09c941e74bea23dd9c6f",
+        "9f961896eef24a666f9d09b8112141dc5e0d6a7eec8a1da447365da077587e2f"
+      ],
+      "layouts": [
+        {
+          "lower": 14393,
+          "cut": true
+        },
+        {
+          "lower": 14393,
+          "cut": true
+        },
+        {
+          "lower": 14393,
+          "cut": true
+        },
+        {
+          "lower": 14393,
+          "cut": true
+        },
+        {
+          "lower": 14393,
+          "cut": true
+        },
+        {
+          "lower": 14393,
+          "cut": true
+        },
+        {
+          "lower": 14393,
+          "cut": true
+        },
+        {
+          "lower": 14393,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 35.342442534998554,
+        "parent": 0.2270654529999998,
+        "child_user": 31.864914,
+        "child_system": 3.129273000000005
+      }
+    },
+    {
+      "key": 23,
+      "gains": [
+        12,
+        10,
+        5
+      ],
+      "forecast": "2412e239d2e5cd1fdc750dd4c5ca4bbdd2bd6b1c693ca58e8fefb61120abddab",
+      "main": 493676,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443680.94899,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49994.46363,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "f6c63c0da90618489ecb9a8940d10c92a3a80076d4dc31b5b3b928b03bd57309",
+        "690c132395f4f5a6ff260f0958a8642939f0c63bd0dc654b58024191b7727bfc"
+      ],
+      "layouts": [
+        {
+          "lower": 14385,
+          "cut": true
+        },
+        {
+          "lower": 14385,
+          "cut": true
+        },
+        {
+          "lower": 14385,
+          "cut": true
+        },
+        {
+          "lower": 14385,
+          "cut": true
+        },
+        {
+          "lower": 14385,
+          "cut": true
+        },
+        {
+          "lower": 14385,
+          "cut": true
+        },
+        {
+          "lower": 14385,
+          "cut": true
+        },
+        {
+          "lower": 14385,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 38.49917553200066,
+        "parent": 0.3217676780000005,
+        "child_user": 34.45325799999989,
+        "child_system": 3.7179489999999973
+      }
+    },
+    {
+      "key": 25,
+      "gains": [
+        8,
+        14,
+        5
+      ],
+      "forecast": "ac87b201ba34450f7adc2528435f02b73481b24ca201fae2bb08df638783f068",
+      "main": 493677,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443689.98401,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49986.54668,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "725d8e8b2e66574221605ca30d8fe521cd8f844d9a093898d7cfee560d4d0e6b",
+        "2c570b7acc8c474546046e8d8ea346cd12b707dfa746a26fe07abc78b46bc79f"
+      ],
+      "layouts": [
+        {
+          "lower": 14384,
+          "cut": true
+        },
+        {
+          "lower": 14384,
+          "cut": true
+        },
+        {
+          "lower": 14384,
+          "cut": true
+        },
+        {
+          "lower": 14384,
+          "cut": true
+        },
+        {
+          "lower": 14384,
+          "cut": true
+        },
+        {
+          "lower": 14384,
+          "cut": true
+        },
+        {
+          "lower": 14384,
+          "cut": true
+        },
+        {
+          "lower": 14384,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 42.69964814099876,
+        "parent": 0.3950780689999984,
+        "child_user": 38.28127600000005,
+        "child_system": 3.898019000000005
+      }
+    },
+    {
+      "key": 26,
+      "gains": [
+        12,
+        14,
+        5
+      ],
+      "forecast": "ce40903ef2a681937c0cfe0639affcdfa1ff7e0e7510e9d335f5a7bcd9bb010b",
+      "main": 493682,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443687.68262,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49993.99894,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "6fdc2d2fb4f0d77a84c756c7359ec4eeb2a4e5408f1e3585416c0ebe599e5884",
+        "6d20e62b8629572753b86730ebda49c4703158db579a06762ebc6f85c46ee21f"
+      ],
+      "layouts": [
+        {
+          "lower": 14379,
+          "cut": true
+        },
+        {
+          "lower": 14379,
+          "cut": true
+        },
+        {
+          "lower": 14379,
+          "cut": true
+        },
+        {
+          "lower": 14379,
+          "cut": true
+        },
+        {
+          "lower": 14379,
+          "cut": true
+        },
+        {
+          "lower": 14379,
+          "cut": true
+        },
+        {
+          "lower": 14379,
+          "cut": true
+        },
+        {
+          "lower": 14379,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 36.940461158999824,
+        "parent": 0.5034251660000013,
+        "child_user": 32.95994399999995,
+        "child_system": 3.485279999999989
+      }
+    },
+    {
+      "key": 4,
+      "gains": [
+        8,
+        10,
+        4
+      ],
+      "forecast": "7e5c13bf5a4e7789ab410a8bb7a3af3f0d0758043232f68f535f5d7195ca9e5e",
+      "main": 493669,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443681.21552,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49987.64364,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "c47eaac9fbbd0fbb503484e52d77257db01d732f56c99a1eae580c60aa9c31d9",
+        "4157bcfc4ac931b8e71f1d7ae4fa8612baf825b57bf115c2f1918488dd4158da"
+      ],
+      "layouts": [
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        },
+        {
+          "lower": 14392,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 39.75833312500254,
+        "parent": 0.3497420179999988,
+        "child_user": 36.87131800000009,
+        "child_system": 2.608201000000008
+      }
+    },
+    {
+      "key": 5,
+      "gains": [
+        12,
+        10,
+        4
+      ],
+      "forecast": "0a28d31c7e67fdec15de213d6a6ae46c3f6a0fe79dd6568033b76e39dfcd3608",
+      "main": 493679,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443682.35095,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49995.8601,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "0e5e721b3c6a0b290c63c0a49ac0dcf553828ad4bc3b94e5de7f2be5737e9229",
+        "bd970edfcaf2ad6346df5a5b3af60d9a7abaa0e2d65c51c7b22e6146bdc4178a"
+      ],
+      "layouts": [
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 47.35018649000267,
+        "parent": 0.4796265900000005,
+        "child_user": 43.246745999999916,
+        "child_system": 3.4021029999999968
+      }
+    },
+    {
+      "key": 7,
+      "gains": [
+        8,
+        14,
+        4
+      ],
+      "forecast": "87a72e2c0a09a8e6ee9bd2adeb7b939d065fcf75d14049458cf53897c5df5ce7",
+      "main": 493679,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443691.3523,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49987.43764,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "0262dabfc76a7348de865c7240aa377f2199b1fdcc90a3dc2cd622adbe419979",
+        "4c2c817356921ff3998944d89a027a100b5f033aa5e7cdb14794b96464281346"
+      ],
+      "layouts": [
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        },
+        {
+          "lower": 14382,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 50.6859586899991,
+        "parent": 0.6505890469999986,
+        "child_user": 45.39068600000007,
+        "child_system": 3.517325999999997
+      }
+    },
+    {
+      "key": 8,
+      "gains": [
+        12,
+        14,
+        4
+      ],
+      "forecast": "67207e99313009da0717bbfbeea6d19be16dbde6123ea92453639cba904f01ab",
+      "main": 493685,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443689.48504,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49995.23436,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "dce9f415ce208b7cc3639927f1aad2b94ffdc4d0207bbb3193d6d18d126c703a",
+        "3fdad8dd8052fa32a153d407df3d6a048414e1a17fea77db69a42fcf1b196910"
+      ],
+      "layouts": [
+        {
+          "lower": 14376,
+          "cut": true
+        },
+        {
+          "lower": 14376,
+          "cut": true
+        },
+        {
+          "lower": 14376,
+          "cut": true
+        },
+        {
+          "lower": 14376,
+          "cut": true
+        },
+        {
+          "lower": 14376,
+          "cut": true
+        },
+        {
+          "lower": 14376,
+          "cut": true
+        },
+        {
+          "lower": 14376,
+          "cut": true
+        },
+        {
+          "lower": 14376,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 32.131973438001296,
+        "parent": 0.25937011299999924,
+        "child_user": 29.26679200000001,
+        "child_system": 2.3013290000000097
+      }
+    },
+    {
+      "key": 13,
+      "gains": [
+        8,
+        10,
+        3
+      ],
+      "forecast": "7a5e6c7f4c772116a09ffb65100411e62aedf3bd500aab65ae7f8bbb1e905f5f",
+      "main": 493673,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443683.62751,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49988.91509,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "4373df32810d6994904e2755ede060375c5858cb4124bad4472803405f48dd37",
+        "b11579867e10b7cdcaf9920c7bc06b5355249d0615d3155dd9ed4306ff648aed"
+      ],
+      "layouts": [
+        {
+          "lower": 14388,
+          "cut": true
+        },
+        {
+          "lower": 14388,
+          "cut": true
+        },
+        {
+          "lower": 14388,
+          "cut": true
+        },
+        {
+          "lower": 14388,
+          "cut": true
+        },
+        {
+          "lower": 14388,
+          "cut": true
+        },
+        {
+          "lower": 14388,
+          "cut": true
+        },
+        {
+          "lower": 14388,
+          "cut": true
+        },
+        {
+          "lower": 14388,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 54.006262618997425,
+        "parent": 0.5888713929999998,
+        "child_user": 39.36344599999995,
+        "child_system": 3.7031729999999925
+      }
+    },
+    {
+      "key": 14,
+      "gains": [
+        12,
+        10,
+        3
+      ],
+      "forecast": "68a20b08b45ed08fdba26c9ff49c3149925369dd69e3afab11a871e418270814",
+      "main": 493684,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443684.98137,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49997.94873,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "b6e226ae87e1d7bc75b6709f85ab0f02d9b1059af7052c85f49e31efc6201c76",
+        "28bfb1840a15bc440c2a4878ba57fbfe222f6f1e17935f3bab8fe7955bd280d0"
+      ],
+      "layouts": [
+        {
+          "lower": 14377,
+          "cut": true
+        },
+        {
+          "lower": 14377,
+          "cut": true
+        },
+        {
+          "lower": 14377,
+          "cut": true
+        },
+        {
+          "lower": 14377,
+          "cut": true
+        },
+        {
+          "lower": 14377,
+          "cut": true
+        },
+        {
+          "lower": 14377,
+          "cut": true
+        },
+        {
+          "lower": 14377,
+          "cut": true
+        },
+        {
+          "lower": 14377,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 58.450057981997816,
+        "parent": 0.40886594499999873,
+        "child_user": 46.904315,
+        "child_system": 5.048186999999999
+      }
+    },
+    {
+      "key": 16,
+      "gains": [
+        8,
+        14,
+        3
+      ],
+      "forecast": "e1a0c02ab27a04aa90b37092437390992f6dd7c0e5909a4b47a89cc235210110",
+      "main": 493683,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443693.80223,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49988.61965,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "15d81329138c4d49a4dfc24f1a0b047551f82c66ed1db92cc1809230a6dc483a",
+        "62da7f3b72429d85fa8ad5738180df7dea300560a3797ebbf419ae066541482e"
+      ],
+      "layouts": [
+        {
+          "lower": 14378,
+          "cut": true
+        },
+        {
+          "lower": 14378,
+          "cut": true
+        },
+        {
+          "lower": 14378,
+          "cut": true
+        },
+        {
+          "lower": 14378,
+          "cut": true
+        },
+        {
+          "lower": 14378,
+          "cut": true
+        },
+        {
+          "lower": 14378,
+          "cut": true
+        },
+        {
+          "lower": 14378,
+          "cut": true
+        },
+        {
+          "lower": 14378,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 52.66535468499933,
+        "parent": 0.7167289340000007,
+        "child_user": 40.035932000000116,
+        "child_system": 7.472567999999995
+      }
+    },
+    {
+      "key": 17,
+      "gains": [
+        12,
+        14,
+        3
+      ],
+      "forecast": "f0f2de675e76c414648e275fd933b7f34d07efffc4446edda59e1b2d4ac81730",
+      "main": 493691,
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 443693.28979,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49997.02832,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sources": [
+        "afc92bb0641004af9bb64b73bf0cb0ed7970067323dd966700837669137e6795",
+        "278f725ea9f7c79b7cf5c12de959fcbd61dbc6cee67680adec4a165660e0d26a"
+      ],
+      "layouts": [
+        {
+          "lower": 14370,
+          "cut": true
+        },
+        {
+          "lower": 14370,
+          "cut": true
+        },
+        {
+          "lower": 14370,
+          "cut": true
+        },
+        {
+          "lower": 14370,
+          "cut": true
+        },
+        {
+          "lower": 14370,
+          "cut": true
+        },
+        {
+          "lower": 14370,
+          "cut": true
+        },
+        {
+          "lower": 14370,
+          "cut": true
+        },
+        {
+          "lower": 14370,
+          "cut": true
+        }
+      ],
+      "cost": {
+        "wall": 49.57348175300285,
+        "parent": 0.6248847299999998,
+        "child_user": 37.03312499999993,
+        "child_system": 6.353028000000009
+      }
+    }
+  ],
+  "winner": 18,
+  "layout": 4,
+  "total": 569430,
+  "search": {
+    "wall": 1241.3044498160016,
+    "parent": 15.266055126000001,
+    "child_user": 1078.313165,
+    "child_system": 102.658996
+  }
+}

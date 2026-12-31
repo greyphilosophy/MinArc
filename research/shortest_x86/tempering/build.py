@@ -32,7 +32,7 @@ def estimate_packed(w, packet, columns, src, old_main):
     return _pack(w, packet, columns, src, old_main)[2]['packed']
 
 
-def _pack(w, packet, columns, src, old_main, raster=None):
+def compile_inner(w, packet, columns, src, old_main, raster=None):
     (w/'adaptive_expert.h').write_text(src)
     main = (w/'main').read_bytes()
     geo = len(packet) - old_main - 22826
@@ -45,7 +45,13 @@ def _pack(w, packet, columns, src, old_main, raster=None):
                        ('packet+'+str(42581+len(main)), 'packet+'+str(geo+len(main)))]:
         r.check(reader.count(key)==1)
         reader = reader.replace(key,value)
-    inner = r.image(w,reader,payload)
+    return r.image(w,reader,payload), payload
+
+
+def _pack(w, packet, columns, src, old_main, raster=None):
+    inner, payload = compile_inner(w, packet, columns, src, old_main, raster)
+    main = (w/'main').read_bytes()
+    geo = len(packet) - old_main - 22826
     best = min(json.loads((r.X/'shared.json').read_text())['rows'],key=lambda d:d['total'])
     masks = r.parse_masks(bytes.fromhex(best['digits']))
     elf,packed,count = r.outer(w,inner,payload[4800:],masks)
