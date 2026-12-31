@@ -40,6 +40,8 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    port=subs.add_parser('forum-port',help='cross three forum features on the followers reader')
+    port.add_argument('paths',type=Path,nargs=4,metavar='PATH')
     experts = subs.add_parser('causal-experts', help='price online Calgary expert graphs and layouts')
     experts.add_argument('mode', choices=['audit', 'bench', 'native', 'cached'])
     for arg in ('directory', 'corpus', 'control', 'cache'):
@@ -54,8 +56,9 @@ def main():
     vocab=subs.add_parser('vocabulary',help='compare word capacity, retention and ranking on Calgary')
     vocab.add_argument('mode',choices=('audit','bench','build','native'))
     vocab.add_argument('paths',type=Path,nargs='*',metavar='PATH')
-    port=subs.add_parser('forum-port',help='cross three forum features on the followers reader')
-    port.add_argument('paths',type=Path,nargs=4,metavar='PATH')
+    sil=subs.add_parser('sil',help='test five causal extensions to followers.large')
+    sil.add_argument('mode',choices=('audit','bench','build','native'))
+    sil.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     followers=subs.add_parser('followers',help='benchmark neural retrieval and word prediction')
     followers.add_argument('mode',choices=('audit','obligations','bench','build','native','joint'))
     followers.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -168,6 +171,12 @@ def main():
     weighted.add_argument('output',type=Path)
     weighted.add_argument('--replay',action='store_true')
     args=parser.parse_args()
+    if args.command=='forum-port':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.forum_port.portfolio import run
+        run(*(p.resolve() for p in args.paths))
+        return
     if args.command=='calibration':
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -193,17 +202,13 @@ def main():
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
         return
-    if args.command=='forum-port':
-        import sys
-        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-        from research.shortest_x86.forum_port.portfolio import run
-        run(*(p.resolve() for p in args.paths))
-        return
-    if args.command in ('suffix','followers','vocabulary'):
+    if args.command in ('suffix','followers','vocabulary','sil'):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         if args.command=='vocabulary':
             from research.shortest_x86.vocabulary import audit, runner
+        elif args.command=='sil':
+            from research.shortest_x86.sil import audit, runner
         elif args.command=='followers':
             from research.shortest_x86.followers import audit, runner
             if args.mode=='obligations' and not args.paths:
