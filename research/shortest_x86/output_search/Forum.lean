@@ -51,3 +51,18 @@ def minimum (rows : List (Nat × Nat × Nat)) (winner : Nat) : Bool :=
   rows.all (fun r => winner ≤ r.2.1 + r.2.2)
 
 end Forum
+
+namespace Forum
+
+-- A true certificate supplies both an attaining row and a bound for every row.
+theorem sound (rs : List (Nat × Nat × Nat)) (n : Nat)
+    (h : minimum rs n = true) :
+    (∃ r ∈ rs, r.2.1 + r.2.2 = n) ∧
+    (∀ r ∈ rs, n ≤ r.2.1 + r.2.2) := by
+  simp [minimum] at h ⊢
+  exact ⟨h.1.2, h.2⟩
+
+end Forum
+
+example : Forum.minimum [(0, 700403, 2085), (1, 699776, 2512), (2, 703813, 2299), (4, 699985, 2231), (8, 695383, 2681), (16, 700029, 2515), (31, 698286, 3490)] 698064 = true := by decide
+
