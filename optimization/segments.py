@@ -229,18 +229,52 @@ def _recursive(data, depth=2):
     return min(leaf, parts, key=len)
 
 
-def _group(data):
-    """Sort equal-width blocks by byte frequency or exact contents."""
+def _signature(block):
+    """Byte costs of DEFLATE on raw and lag-prediction errors."""
+    return (len(zlib.compress(block, 1, -15)),) + tuple(
+        len(zlib.compress(_residual(block, 1, lag), 1, -15))
+        for lag in (1, 2, 4, 8, 16, 32))
+
+
+def _orders(blocks, predictors):
+    if not predictors:
+        for key in (lambda b: b, lambda b: tuple(Counter(b).most_common(3))):
+            yield sorted(range(16), key=lambda i: key(blocks[i]))
+        return
+    scores = list(map(_signature, blocks))
+    # Absolute cost groups blocks of similar difficulty. Centering removes
+    # that component to expose relative strengths of different predictors.
+    for vectors in (scores, [tuple(x-v[0] for x in v) for v in scores]):
+        yield sorted(range(16), key=lambda i: (vectors[i].index(min(vectors[i])), vectors[i]))
+        left = set(range(16))
+        order = [min(left, key=lambda i: (vectors[i], i))]
+        left.remove(order[0])
+        while left:
+            last = vectors[order[-1]]
+            def distance(i):
+                return sum(abs(x-y) for x, y in zip(last, vectors[i])), i
+            order.append(min(left, key=distance))
+            left.remove(order[-1])
+        yield order
+
+
+def arrangements(data, predictors):
+    """Yield complete schedule and reordered bytes, leaving the tail last."""
     if len(data) < 512:
-        return None
+        return
     width = len(data)//16
     blocks = [data[i*width:(i+1)*width] for i in range(16)]
-    tail = data[16*width:]
-    best = None
-    for key in (lambda b: b, lambda b: tuple(Counter(b).most_common(3))):
-        order = sorted(range(16), key=lambda i: key(blocks[i]))
+    seen = set()
+    for order in _orders(blocks, predictors):
         schedule = bytes(a*16+b for a,b in zip(order[::2], order[1::2]))
-        stream = b''.join(blocks[i] for i in order) + tail
+        if schedule not in seen:
+            seen.add(schedule)
+            yield schedule, b''.join(blocks[i] for i in order) + data[16*width:]
+
+
+def _group(data, predictors=False):
+    best = None
+    for schedule, stream in arrangements(data, predictors):
         body = schedule + zlib.compress(stream, 6, -15)
         if len(body) < len(data) and (best is None or len(body) < len(best)):
             best = body
@@ -263,4 +297,5 @@ def _ungroup(body, n):
 def discover(data):
     """Opt-in extended packet. Mode 10 requires an upgraded reader."""
     old = encode(data)
-    return min(old, _recursive(data), _group(data) or old, key=len)
+    return min(old, _recursive(data), _group(data) or old,
+               _group(data, True) or old, key=len)

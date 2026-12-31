@@ -127,4 +127,29 @@ theorem scatterGather {α : Type} (blocks : Fin 16 → α)
   funext i
   simp [valid]
 
+-- Scores only propose permutations. A schedule is charged even if the
+-- identity order is selected for some pages in the grouped reader.
+def elfCost (reader pages payload : Nat) : Nat :=
+  176 + 8 + reader + (4 + 8 * pages) + payload
+
+theorem groupedBreakEven (oldReader newReader pages oldPayload newPayload : Nat) :
+    elfCost newReader pages newPayload < 176 + 8 + oldReader + oldPayload ↔
+    newReader + 4 + 8 * pages + newPayload < oldReader + oldPayload := by
+  unfold elfCost
+  omega
+
+-- This holds for any predictor ranking, including a poor one.
+theorem extendMenu (old byte predictor : Nat) :
+    min (min old byte) predictor ≤ min old byte := Nat.min_le_left _ _
+
+-- Complete measured x86-64 menu in evidence/predictor-elf.json. No short
+-- period was applicable. These are measurements, not an ELF semantics proof.
+def measured : List Nat :=
+  [3141863, 176 + 8 + 1603 + 1020745, elfCost 1907 48 1020019,
+   elfCost 1907 48 1019598]
+
+theorem measuredMinimum :
+    1022077 ∈ measured ∧ ∀ cost ∈ measured, 1022077 ≤ cost := by
+  decide
+
 end PartitionGain

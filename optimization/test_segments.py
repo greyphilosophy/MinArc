@@ -168,5 +168,20 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(s.decode(packet, len(raw)), raw)
 
 
+
+class PredictorTests(unittest.TestCase):
+    def test_signatures(self):
+        ramp = bytes(range(256))*4
+        zig = bytes([0, 1])*512
+        self.assertNotEqual(s._signature(ramp), s._signature(zig))
+
+    def test_schedules(self):
+        raw = random.Random(10).randbytes(4099)
+        for schedule, reordered in s.arrangements(raw, True):
+            self.assertEqual(s._ungroup(schedule+zlib.compress(reordered, 6, -15),
+                                        len(raw)), raw)
+        self.assertTrue(list(s.arrangements(raw, True)))
+
+
 if __name__ == "__main__":
     unittest.main()

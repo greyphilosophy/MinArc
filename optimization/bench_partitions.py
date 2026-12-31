@@ -9,6 +9,10 @@ from pathlib import Path
 from . import segments as s
 
 
+def predictor(raw):
+    return s._group(raw, True)
+
+
 def run(root):
     names = 'bib book1 book2 geo news obj1 obj2 paper1 paper2 pic progc progl progp trans'
     data = b''.join((root/name).read_bytes() for name in names.split())
@@ -18,14 +22,15 @@ def run(root):
         raw = data[start:start+s.LIMIT]
         row = dict(start=start)
         packets = []
-        for fn in (s.encode, s._recursive, s._group):
+        for fn in (s.encode, s._recursive, s._group, predictor):
             t = time.process_time()
             packet = fn(raw)
             row[fn.__name__+'_cpu'] = time.process_time()-t
             packets.append(packet)
-        old, tree, group = packets
+        old, tree, group, pred = packets
         for label, options in [('base', [old]), ('recursive', [old, tree]),
-                               ('grouped', [old, group]), ('combined', packets)]:
+                               ('grouped', [old, group]), ('combined', packets[:3]),
+                               ('predictor_only', [old, pred]), ('extended', packets)]:
             winner = min(filter(None, options), key=len)
             row[label] = len(winner)
             t = time.process_time()
