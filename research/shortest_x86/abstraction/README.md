@@ -80,5 +80,5 @@ The winning breakdown is 493,661 main + 37,467 seismic + 4,573 breaks +
 decoder, constants and shared data). Four trailing zeros are free.
 Corrections replace that prefix and add ten framing bytes and either
 ceil(width/2) bytes or three bytes per nonzero. No external model file.
-The interrupted first standalone attempt is reported separately.
-The audit currently reuses the prior standalone receipt for the identical binary.
+Two interrupted standalone attempts are reported separately.
+The audit verifies the prior standalone receipt against the identical binary hash and target digest.

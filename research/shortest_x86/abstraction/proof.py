@@ -163,7 +163,7 @@ end NeuralAbstraction
 """)
 
 
-def audit(report,native,prices,attempt=None):
+def audit(report,native,prices,*attempts):
     import subprocess
     import tempfile
     from ..suffix.audit import verify_native
@@ -177,9 +177,9 @@ def audit(report,native,prices,attempt=None):
         path.write_text(source)
         subprocess.run(["lean","-j2","-DwarningAsError=true",path],check=True)
     costs = dict(prefix=cpu(prices["cost"]),scan=cpu(report["cost"]),native=cpu(native["cost"]))
-    if attempt is not None:
+    for i,attempt in enumerate(attempts,1):
         check(attempt["sha"]==WIN_SHA and attempt["status"]==-9 and attempt["exact"] is False)
-        costs["failed_replay"]=cpu(attempt["cost"])
+        costs[f"failed_replay_{i}"]=cpu(attempt["cost"])
     check(min(costs.values())>0 and native["peak"]>0)
     threshold = strongest(report["readers"])
     check(threshold==569688)
