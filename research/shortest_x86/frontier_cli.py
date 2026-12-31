@@ -108,6 +108,10 @@ def main():
     ir.add_argument('--audit',action='store_true')
     for arg in ['inputs','calgary','directory']:
         ir.add_argument(arg,type=Path,nargs='?')
+    rowbank=subs.add_parser('rowbank',help='search seven shared rows on projected inputs')
+    rowbank.add_argument('mode',choices=['audit','bench','cached','native'])
+    for arg in ('directory','corpus','control','cache'):
+        rowbank.add_argument(arg,type=Path,nargs='?')
     derivative=subs.add_parser('derivative-mixer', help='price causal two-layer mixer designs')
     derivative.add_argument('mode',choices=['audit','bench','cached','native'])
     for arg in ('directory','corpus','control','cache'):
@@ -168,10 +172,13 @@ def main():
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
         from shortest_x86.positional.joint import bench as joint_search
         return joint_search(*(getattr(args,k).resolve() for k in ('directory','seed','cache','calgary')))
-    if args.command in ('shared-corrections','derivative-mixer'):
+    if args.command in ('shared-corrections','derivative-mixer','rowbank'):
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-        if args.command=='derivative-mixer':
+        if args.command=='rowbank':
+            from research.shortest_x86.rowbank import search as run, verify
+            sharing=rowbank
+        elif args.command=='derivative-mixer':
             from research.shortest_x86.derivative import search as run, verify
             sharing=derivative
         else:
