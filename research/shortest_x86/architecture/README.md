@@ -155,3 +155,5 @@ verified replay cost 3261.093 CPU s. Final local regression and CLI audit
 used 1.059 CPU s. A second killed replay consumed another 837.292 CPU s,
 excluded from the successful run. The winning executable SHA-256 is
 `c5f33fe172bc865ff6cf925c3897791903b96aa89ead0b5996e52cf278d64c5e`.
+
+See [Plan 26 expression sharing](SHARING.md) for linked cost extraction and a cutoff during packing.

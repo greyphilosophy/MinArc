@@ -40,7 +40,10 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    plan_share=subs.add_parser('sharing',help='saturate Plan 26 sharing rewrites')
+    plan_share.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     architecture=subs.add_parser('architecture',help='synthesize and price Calgary predictive graphs')
+    architecture.add_argument('--seven',action='store_true',help='search compact seven-bank residuals')
     architecture.add_argument('paths',type=Path,nargs='*',metavar='PATH',
                               help='CONTROL CALGARY CACHE NEW_DIRECTORY (omit to audit)')
     check=subs.add_parser('check')
@@ -248,6 +251,14 @@ def main():
         from dequant.summary import summarize
         print(json.dumps(summarize(args.directory),indent=2))
         return
+    if args.command=='sharing':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent/'architecture'))
+        import sharing as engine
+        if len(args.paths) not in (0,4):
+            plan_share.error('supply CONTROL CALGARY CACHE NEW_DIRECTORY or no arguments')
+        print(json.dumps(engine.benchmark(*args.paths) if args.paths else engine.audit()))
+        return
     if args.command=='architecture':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parent/'architecture'))
@@ -255,6 +266,10 @@ def main():
         from runner import benchmark
         if len(args.paths) not in (0,4):
             architecture.error('supply CONTROL CALGARY CACHE NEW_DIRECTORY or no arguments')
+        if args.seven:
+            import seven
+            print(json.dumps(seven.benchmark(*args.paths) if args.paths else seven.published(),indent=2))
+            return
         print(json.dumps(benchmark(args.paths[3],*args.paths[:3]) if args.paths
                          else check_published(),indent=2))
         return

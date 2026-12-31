@@ -7,7 +7,14 @@ typedef unsigned long Z;
 #include <stdio.h>
 #include <stdlib.h>
 #define READ() ((B)getchar())
+#ifdef PACK_LIMIT
+// A byte already emitted cannot be recovered by a later suffix.
+static unsigned committed;
+#define WRITE(x) do { if (putchar((B)(x)) == EOF) exit(1); \
+    if (++committed >= PACK_LIMIT) exit(73); } while (0)
+#else
 #define WRITE(x) putchar((B)(x))
+#endif
 #else
 extern const B packet[], packet_end[];
 static B recovered[LENGTH];

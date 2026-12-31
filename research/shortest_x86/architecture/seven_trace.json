@@ -1,0 +1,12 @@
+{
+  "mode": "trace",
+  "elf": "b2a43a5780d88dadf1ef00b4e3aa9a4c7e006f800f8f9cd5bbff32d17a745387",
+  "trace": "9304d5fd7b95f224b3e516895cf1f684fc61cc711ad4c0c1aba8684b87ad1a53",
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "size": 3141622,
+  "cost": [
+    112.58126,
+    104.457981,
+    6.573105
+  ]
+}
