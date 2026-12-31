@@ -89,3 +89,49 @@ The instrumented decoder reads the forecast trace to accelerate validation.
 Native replay runs with empty environment, closed input and an otherwise
 empty temporary directory. The target is the concatenation of file contents
 in manifest order, with no directory or metadata.
+
+## Full Calgary measurements
+
+Both builds of each of the seven programs produced identical ELF, inner
+image and trace hashes. The joint program ran unmodified to completion
+with status zero. It reconstructed 3,141,622 bytes, compared byte for byte
+for all 14 files. The shared-rate tie has an instrumented reconstruction
+and handoff check only. It was not chosen for the independent native run.
+
+- ELF SHA-256 `183b88a7b83dac121c5ac428f3bfc51044ad1bc84d8435438b134a32bc5bd65a`
+- Output SHA-256 `3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124`
+
+| Measured scope | CPU seconds | Wall seconds | Peak KiB |
+|---|---:|---:|---:|
+| Fresh serial screen, seven builds and proofs | 988.375 | 1,108.170 | 465,912 |
+| Native verification process including Python | 1,224.901 | 1,348.047 | 757,712 |
+| Of which, selected ELF alone | 1,224.057 | 1,346.296 | 757,712 |
+
+The benchmark costs **2,213.276 CPU seconds** counting the first two
+rows once. These phases overlapped on a shared virtualized Xeon Platinum
+8573C. Peak values are per-process high-water marks. The serial search
+uses one worker with OPENBLAS_NUM_THREADS=1. It includes input checks,
+checkpoint recovery, projection, reverse sweep, all competing forecasts,
+packing, independent interval checks, post-exec checks, 14-file cached
+reconstructions, selection, Python overhead and both Lean checks.
+The timed native process ran separately on the identical first-pass winner.
+
+The exploratory pass used up to three proposal workers. Its recorded
+subprocesses add 877.779 CPU seconds including development proof attempts
+and a separate seed recovery check. The combined recorded cost is
+3,091.055 CPU seconds. The final native process is listed in first-pass.jsonl
+and counted only once. The exploratory parent was not metered. Costs
+exclude creating the historical checkpoint and cached inputs, development
+outside the recorded processes, separate regression tests, packaging,
+transfer and CI. This is a warm-cache optimization benchmark.
+
+From this directory, check the committed evidence without running an ELF.
+
+```sh
+python3 -B record.py
+python3 -B -m unittest -v test_curvature
+```
+
+The screen.json wait4 measurement covers the full child tree.
+costs.jsonl lists subprocess details within that total. The two records
+overlap. native.json contains per-file hashes and standalone timings.
