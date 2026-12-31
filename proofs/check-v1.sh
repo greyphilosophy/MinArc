@@ -114,6 +114,7 @@ lean -DwarningAsError=true proofs/Structured.lean
   lean -DwarningAsError=true -o "$build/Pruning.olean" Pruning.lean
   lean -DwarningAsError=true BranchSearch.lean
   lean -DwarningAsError=true Gain.lean
+  lean -DwarningAsError=true Replay.lean
   lean -DwarningAsError=true gain_evidence/Ledger.lean
   python3 -m unittest test_gain
   python3 ../frontier_cli.py gain --audit
