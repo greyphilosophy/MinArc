@@ -234,11 +234,13 @@ lean -DwarningAsError=true research/shortest_x86/synthesis/Joint.lean
   LEAN_PATH="$build" lean -DwarningAsError=true ExpertLedger.lean
   lean -DwarningAsError=true -o "$build/Shared.olean" Shared.lean
   lean -DwarningAsError=true Specialization.lean
+  lean -DwarningAsError=true Packed.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Ledger.lean
 )
 python3 -m unittest research.shortest_x86.sharing.test_experts
 python3 research/shortest_x86/frontier_cli.py causal-experts audit
 python3 -m unittest research.shortest_x86.sharing.test_shared
+python3 -m unittest research.shortest_x86.sharing.test_packed
 python3 research/shortest_x86/frontier_cli.py shared-corrections audit
 (
   cd research/shortest_x86/architecture
