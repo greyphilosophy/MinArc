@@ -36,7 +36,7 @@ if __name__=='__main__':
         sys.argv.pop(1)
         main()
         raise SystemExit(0)
-    if args and args[0] in ('recurrence','calibration','guild'):
+    if args and args[0] in ('recurrence','calibration','guild','forum-port'):
         driver=root/'frontier_cli.py'
     elif args and args[0] in tools:
         driver=root/tools[args.pop(0)]

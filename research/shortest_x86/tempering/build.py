@@ -21,8 +21,8 @@ def setup(w, seed, cal):
     return data+packet[42581:]
 
 
-def link(w, packet, columns, src, *, old_main=496323):
-    elf, inner, row = _pack(w, packet, columns, src, old_main)
+def link(w, packet, columns, src, *, old_main=496323, raster=None):
+    elf, inner, row = _pack(w, packet, columns, src, old_main, raster)
     r.check(r.handoff(elf)==inner)
     return elf, row
 
@@ -32,11 +32,14 @@ def estimate_packed(w, packet, columns, src, old_main):
     return _pack(w, packet, columns, src, old_main)[2]['packed']
 
 
-def _pack(w, packet, columns, src, old_main):
+def _pack(w, packet, columns, src, old_main, raster=None):
     (w/'adaptive_expert.h').write_text(src)
     main = (w/'main').read_bytes()
     geo = len(packet) - old_main - 22826
     payload = packet[:geo]+main+packet[-22826:]
+    if raster is not None:
+        r.check(len(raster)>=4 and raster.endswith(bytes(4)))
+        payload = payload[:-18253] + raster
     reader = r.decoder(w,len(main),columns)
     for key, value in [('cursor=42581;', f'cursor={geo};'),
                        ('packet+'+str(42581+len(main)), 'packet+'+str(geo+len(main)))]:
@@ -47,7 +50,8 @@ def _pack(w, packet, columns, src, old_main):
     masks = r.parse_masks(bytes.fromhex(best['digits']))
     elf,packed,count = r.outer(w,inner,payload[4800:],masks)
     elf = r.compact(elf,masks,count)
-    r.check(len(elf)==len(main)+geo+packed+19102)
+    raster_bytes = 18253 if raster is None else len(raster)
+    r.check(len(elf)==len(main)+geo+packed+849+raster_bytes)
     return elf,inner,dict(geo=geo,columns=columns,main=len(main),packed=packed,total=len(elf),
                     sha=r.sha256(elf).hexdigest())
 

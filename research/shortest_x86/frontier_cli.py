@@ -51,6 +51,8 @@ def main():
     recurrence=subs.add_parser('recurrence',help='synthesize periodic residual filters and mixer routes')
     recurrence.add_argument('mode',choices=('audit','bench'))
     recurrence.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    port=subs.add_parser('forum-port',help='cross three forum features on the followers reader')
+    port.add_argument('paths',type=Path,nargs=4,metavar='PATH')
     followers=subs.add_parser('followers',help='benchmark neural retrieval and word prediction')
     followers.add_argument('mode',choices=('audit','bench','build','native','joint'))
     followers.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -187,6 +189,12 @@ def main():
             print(json.dumps(runner.run(*(p.resolve() for p in args.paths))))
         else:
             recurrence.error('audit takes no paths, bench needs NEW_DIRECTORY INCUMBENT SIGNALS CALGARY')
+        return
+    if args.command=='forum-port':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.forum_port.portfolio import run
+        run(*(p.resolve() for p in args.paths))
         return
     if args.command in ('suffix','followers'):
         import sys
