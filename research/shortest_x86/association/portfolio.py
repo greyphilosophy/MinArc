@@ -174,6 +174,15 @@ def proof(records):
         (m, *(r['total'] for r in sorted(rec['rows'], key=lambda x: not x['columns'])))
         for m, rec in sorted(records.items())
     ]
+    claims = []
+    for row in report['interactions']:
+        base, a, b = row['base'], row['a'], row['b']
+        claims.append(
+            f"theorem interaction_{base}_{a}_{b} :\n"
+            f"    measuredInteraction {base} {base | a} {base | b} {base | a | b} = "
+            f"some ({row['interaction']}) := by decide"
+        )
+    interaction_claims = '\n'.join(claims)
     return f"""import Frontier
 namespace Association.Frontier
 -- Each triple is (mask, columns bytes, ordinary bytes).
@@ -188,6 +197,13 @@ theorem coverage :
 theorem bestMeasured :
     {report['total']} ∈ measuredCosts ∧
     measuredCosts.all (fun c => decide ({report['total']} ≤ c)) = true := by decide
+def measuredPrice (m : Nat) : Option Int := do
+  let p ← pairs.find? (fun p => p.1 == m)
+  return Int.ofNat (min p.2.1 p.2.2)
+def measuredInteraction (base left right both : Nat) : Option Int := do
+  return interaction (← measuredPrice base) (← measuredPrice left)
+    (← measuredPrice right) (← measuredPrice both)
+{interaction_claims}
 end Association.Frontier
 """
 
