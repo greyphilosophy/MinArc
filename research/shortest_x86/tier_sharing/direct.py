@@ -63,26 +63,33 @@ def offer(root, seed, corpus, source, mode):
     w = root/mode
     w.mkdir()
     r.check(digest(source)==PIN)
-    packet = setup(w,seed,corpus)
-    header = configure(w,tuning.read('descent')['winner'],tuning.read('pool')['params'],64)
-    geo = bank.stream(w,(0,0,0),(corpus/'geo').read_bytes(),header)
-    r.check(len(geo)==42267)
-    packet = geo + packet[-496323-22826:]
-    src,trie = generate(mode)
-    (w/'backoff.h').write_text(trie)
     stats = {}
     if mode == 'incumbent':
         forecast = source
     else:
         stats = correct(w,source,mode)
         forecast = w/'forecast'
+    return pack_forecast(root,seed,corpus,mode,forecast,generate,stats,t)
+
+
+def pack_forecast(root,seed,corpus,mode,forecast,render,stats,t):
+    """Arithmetic-code a complete forecast and price all four real reader layouts."""
+    w = root/mode
+    r.check(forecast.stat().st_size == 4*r.N)
+    packet = setup(w,seed,corpus)
+    header = configure(w,tuning.read('descent')['winner'],tuning.read('pool')['params'],64)
+    geo = bank.stream(w,(0,0,0),(corpus/'geo').read_bytes(),header)
+    r.check(len(geo)==42267)
+    packet = geo + packet[-496323-22826:]
+    src,trie = render(mode)
+    (w/'backoff.h').write_text(trie)
     subprocess.run(['g++','-O3','-I',w,r.X/'precision/trace.cpp','-o',w/'trace'],check=True)
     with forecast.open('rb') as f:
         groups=json.loads(subprocess.check_output([w/'trace','0','8'],cwd=w,stdin=f))
     rows = [link(w,packet,cols,src)[1] for cols in (True,False)]
     (w/'results.json').write_text(json.dumps(dict(rows=rows)))
     out = root/(mode+'-keys')
-    layouts = repack.run(out,w,mode,generate)['rows']
+    layouts = repack.run(out,w,mode,render)['rows']
     best = min(layouts,key=lambda x:x['total'])
     if mode == 'incumbent':
         r.check(best['sha']==CONTROL and best['total']==569173)

@@ -110,7 +110,9 @@ def recover(exe, target, expected):
             _, status, usage = os.wait4(proc.pid, 0)
             proc.returncode = os.waitstatus_to_exitcode(status)
             wall = time.monotonic()-start
-            r.check(proc.returncode == 0 and err.tell() == 0)
+            if proc.returncode or err.tell():
+                raise ValueError(f'recovery exit={proc.returncode} stdout={out.tell()} '
+                                 f'stderr={err.tell()} peak_KiB={usage.ru_maxrss} wall={wall:.3f}')
             out.seek(0)
             raw = out.read()
             r.check(raw == target)
