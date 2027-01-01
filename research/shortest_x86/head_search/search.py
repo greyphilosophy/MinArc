@@ -135,6 +135,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='mode',required=True)
     sub.add_parser('audit')
+    sub.add_parser('joint').add_argument('cache',type=Path)
     for cmd in ('screen','emit','resume'):
         p = sub.add_parser(cmd)
         for key in (('directory','seed','corpus','cache') if cmd=='resume' else ('directory','signals')):
@@ -145,6 +146,9 @@ def main(argv=None):
     menu = audited_menu()
     if a.mode=='audit':
         print(FLAGS,menu)
+    elif a.mode=='joint':
+        from .joint import run
+        print(json.dumps(run(a.cache.resolve()),indent=2))
     elif a.mode=='screen':
         print(screen(a.directory,a.signals))
     elif a.mode=='emit':

@@ -424,6 +424,8 @@ python3 research/shortest_x86/frontier_cli.py four-heads audit
 lean -DwarningAsError=true research/shortest_x86/head_search/HeadSearch.lean
 lean -DwarningAsError=true research/shortest_x86/head_search/Twelve.lean
 lean -DwarningAsError=true research/shortest_x86/head_search/Diagnostics.lean
+lean -DwarningAsError=true research/shortest_x86/head_search/Joint.lean
+python3 -m unittest research.shortest_x86.head_search.test_joint
 python3 -m unittest research.shortest_x86.head_search.test_diagnostics
 python3 -m unittest research.shortest_x86.head_search.test_twelve
 python3 -m unittest research.shortest_x86.head_search.test_search

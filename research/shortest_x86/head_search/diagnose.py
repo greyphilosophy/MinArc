@@ -60,7 +60,7 @@ def summarize(raw, size=12):
     return result
 
 
-def run(cache):
+def replay(cache, source):
     if sys.byteorder!='little':
         raise ValueError('little endian required')
     hashes = t.validate(cache)
@@ -70,11 +70,15 @@ def run(cache):
     with tempfile.TemporaryDirectory() as tmp:
         w = Path(tmp)
         t.o.reader_inputs(w)
-        subprocess.run(['g++','-std=c++17','-O3','-I',w,t.o.HERE/'diagnostics.cpp',
+        subprocess.run(['g++','-std=c++17','-O3','-I',w,t.o.HERE/source,
                         '-o',w/'diag'],check=True)
         with paths[0].open('rb') as f:
             raw = json.loads(subprocess.check_output([w/'diag',*paths[1:]],cwd=w,stdin=f))
-    return summarize(raw)
+    return raw
+
+
+def run(cache):
+    return summarize(replay(cache, "diagnostics.cpp"))
 
 
 if __name__=='__main__':

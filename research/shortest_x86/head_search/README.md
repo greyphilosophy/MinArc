@@ -1,4 +1,7 @@
 # Five switches for shared word prediction
+
+[Joint search, Spark agent instructions](JOINT_SPARK.md)
+
 [Run the twelve-forecast Spark diagnostics](DIAGNOSTICS.md)
 
 The x86-64 optimizer and the portable worker generate the same recurrent model,
@@ -168,3 +171,19 @@ external evidence. With free selection and zero packed bytes, the current
 No selector, architecture optimum or standalone archive achieves these
 hypothetical totals here. Results apply only to the aligned frozen menu
 or in-range probabilities under the same arithmetic assumptions.
+
+## Joint correction search
+
+The [joint benchmark](JOINT_SPARK.md) runs through the x86-64 frontier with
+the existing twelve-model cache. The [Lean model](Joint.lean) covers failure
+bucket separation, gate fallback, marginal diversity, context indexing,
+overlap, the finite price comparison and strict packed budget. It assumes
+the observed charges and does not certify the C++ implementation.
+
+A [four-forecast pilot](joint_pilot.json) covered the full 18,014,432 coded
+events. All 37 streams decoded. The best gated plan (2) cost 492,958
+arithmetic bytes. The raw long20 plan (33) cost 492,927 bytes. Their gains
+over 493,002 were 44 and 75 bytes before selector and reader costs. At one
+plan byte, the raw plan needs at most 14,841 packed bytes to win. All twelve
+forecasts must be present for the Spark benchmark. Their wider spread may
+change which plan wins.
