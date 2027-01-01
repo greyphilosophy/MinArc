@@ -6,6 +6,10 @@ MENU = {f'w{w}_{mode}': (w, mode) for w in WIDTHS for mode in ('base','tiers')}
 
 
 def generate(name):
+    if name == "w64_recall_clocks":
+        from ..association.models import generate as association
+        src, trie = association("recall+clocks")
+        return once(src, "#define WIDTH 32", "#define WIDTH 64"), trie
     w, mode = MENU[name]
     src, trie = posterior('posterior')
     src = once(src, '#define WIDTH 32', f'#define WIDTH {w}')

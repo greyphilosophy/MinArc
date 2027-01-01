@@ -56,3 +56,23 @@ int main(){
             (w/'check.cpp').write_text(harness)
             subprocess.run(['g++','-O2','check.cpp','-o','check'],cwd=w,check=True)
             subprocess.run([w/'check'],cwd=w,check=True)
+
+    def test_ungated_recall(self):
+        from . import recall
+        from ..association.models import generate as association
+        src, trie = association('recall+clocks')
+        self.assertEqual(generate(recall.NAME),
+                         (src.replace('#define WIDTH 32', '#define WIDTH 64'), trie))
+        self.assertNotIn('float keep=', src)
+        self.assertIn('#define NEIGHBORS 512', src)
+        self.assertIn('.5f*i/WIDTH', src)
+
+    def test_extended_prices(self):
+        from . import recall
+        cells = recall.grid()
+        rows = recall.candidates(cells)
+        self.assertEqual(len(rows), 36)
+        self.assertEqual(recall.verify()['total'], min(x['total'] for x in rows))
+        cells[recall.NAME]['repack']['sources'][0] = 'stale'
+        with self.assertRaises((AssertionError, ValueError, RuntimeError)):
+            recall.candidates(cells)
