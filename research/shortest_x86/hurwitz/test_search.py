@@ -8,6 +8,10 @@ class Hurwitz(unittest.TestCase):
     def test_prices(self):
         data=json.loads((s.HERE/'results.json').read_text())
         self.assertTrue((s.HERE/'Hurwitz.lean').read_text().endswith(s.certificate(data)))
+        proofs=(s.HERE/'Guarantees.lean').read_text()
+        order=[row['mode'] for row in data['rows']]
+        self.assertIn(f'def order : List Mask := {order}',proofs)
+        self.assertIn(f'def losses : List (List Nat) :=\n  {s.costs()}',proofs)
         seen=[]
         for row in data['rows']:
             self.assertEqual(s.priority(seen),row['mode'])
