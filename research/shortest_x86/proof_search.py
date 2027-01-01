@@ -211,6 +211,11 @@ def check(lean, path):
 
 
 def main():
+    if sys.argv[1:2] == ["capacity"]:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.capacity.cli import main as capacity_search
+        sys.argv.pop(1)
+        return capacity_search()
     if sys.argv[1:2] == ["abstract"]:
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
         from research.shortest_x86.abstraction.cli import main as abstract_search

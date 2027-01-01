@@ -1,0 +1,123 @@
+# Width discovery for the FIFO x86-64 predictor
+
+Run from the repository root with the project Lean toolchain on PATH.
+
+```sh
+python3 -m optimization.x86 proof-search capacity audit
+python3 -m optimization.x86 proof-search capacity screen OUT SIGNALS
+python3 -m optimization.x86 proof-search capacity bench OUT SEED CALGARY SIGNALS
+```
+
+Use a fresh private OUT per command. The benchmark uses the existing x86-64
+Linux toolchain, the 569,445-byte key-87 executable from recipe_proof, the
+14 originals and the pinned 576,719,872-byte causal input from suffix.
+The public audit needs none of those private files. It validates the
+aggregates, generates a Lean file and runs Lean with warnings as errors.
+
+## Which widths?
+
+The short screen varies the common hidden width from 8 through 1,024,
+doubling each time. It then tries the integer midpoint on either side of
+the best where a neighbor exists. On the first 524,288 decisions the best
+was 1,024, with 22,430.57 ideal bytes versus 22,443.39 at 32. The extra
+trial was 768. These estimates omit the decoder, arithmetic termination
+and the rest of the corpus. They cannot exclude any width.
+
+The full search prices common widths 32, 64, 128 and 256. When 64 wins
+the 32/64/128 bracket, the optimizer also prices 48 and 96. The pinned
+certificate requires that bracket and fails closed on a different outcome.
+The two stages have different budgets. All full candidates use the same
+4,096-word FIFO, the same upstream signals and the existing step sizes.
+
+Three additional programs vary how capacity is used.
+
+* Split keeps 128 recurrent dimensions and uses the first 32 for words.
+  Separate lexical vectors avoid paying for unused dimensions in memory.
+* Grow starts at 32, counts incorrect binary predictions by the recurrent
+  readout, then adds 32 after each 65,536 misses up to 128. The width is
+  latched at byte boundaries. The lexical layer remains at 32. No transmitted
+  growth schedule or saved state is needed. Allocation covers the full cap.
+* Routed uses 64 recurrent dimensions, 32 word dimensions, 16 coordinates
+  for normalized retrieval with 16 points per preceding byte, and 48
+  coordinates for the recurrent readout and its gradient. The additional
+  retrieval feature brings the mixer to 21 inputs.
+
+The scaling model interpolates between endpoint observations in width,
+log2 width or reciprocal width. It chooses the least sum of absolute
+integer residuals, separately for the dyadic prefix scores in microbits,
+the complete main streams in bytes and the best executable at each tied
+dyadic width. These simple models cannot capture an interior optimum.
+The midpoint tests are chosen from the measured bracket. A fit never
+prunes a program or extrapolates a certificate.
+
+## Price and evidence
+
+Each full forecast covers 18,022,496 decisions. The arithmetic coder and
+independent reader skip the same 8,064 implied bits while updating the
+predictor. Each plan crosses two layout choices with prefix keys 0 and 87.
+For each of the 36 compact programs the outer unpacker must recover the
+linked inner image exactly. The unshortened layout is 18 bytes larger
+and dominated for all 36. Only the minimum requires full standalone replay.
+
+Count 37,467 seismic bytes, 4,573 break bytes, 18,249 stored raster bytes,
+1,080 loader bytes, main stream and packed prefix. The prefix includes
+code, constants, alignment and 4,800 bytes of shared seismic data before
+packing. Four zero bytes are supplied by the mapped segment. Program
+choice is compiled into the reader. Online weights, generated constants
+and growth require no external files. The weight-array RAM estimate covers
+the input, output, word and context vectors, excluding other process memory.
+
+Lean checks exact route coverage, serialized totals and minimum, dyadic
+and midpoint decisions, scaling residuals, projection bounds and the
+deterministic growth rule. QuantEnvelope supplies a separate arithmetic
+lower bound with 24 fractional bits per bit. For a matching transcript,
+the proof transfers to any implementation with at least the charged
+non-payload overhead. The reported count of such cuts includes equality.
+The scanner, compiler, byte prices, correspondence to the formal transcript,
+and native execution are empirical inputs to these proofs.
+
+A separate theorem excludes all explicitly stored, independently packed
+dense weights with 8 ≤ word width ≤ state width ≤ 1,024 and at least
+four bits per scalar. Even 8/8 requires 641,028 bytes. This exclusion
+does not extend to low-rank, entropy-coded, shared or generated weights.
+Other online widths, learning rates, topologies, prefix keys and arbitrary
+machine programs are open. No distribution-wide optimality is inferred.
+
+## Calgary results
+
+| State | Words | Policy | Main | Packed prefix | Best ELF |
+|---:|---:|---|---:|---:|---:|
+| 32 | 32 | fixed | 493661 | 14415 | 569445 |
+| 48 | 48 | fixed | 493578 | 14431 | 569378 |
+| 64 | 64 | fixed | 493524 | 14416 | 569309 |
+| 96 | 96 | fixed | 493491 | 14423 | **569283** |
+| 128 | 128 | fixed | 493528 | 14431 | 569328 |
+| 256 | 256 | fixed | 493857 | 14431 | 569657 |
+| 128 | 32 | split | 493644 | 14431 | 569444 |
+| 32 to 128 | 32 | grow | 493675 | 14504 | 569548 |
+| 64 | 32 | routed | 493611 | 14746 | 569726 |
+
+The best uses columns and key 0. Its main stream saves 170 bytes and
+its packed reader spends eight more than the control. The winning
+width is specific to this data, update rule and reader family. In particular
+the prefix score improved from 64 to 256 while the full total got worse.
+Under the fixed input and step sizes, the next untested midpoints around
+the minimum are 80 and 112. The certificate does not rule them out.
+
+The experiment used the previously pinned base forecast, regenerated the
+other eight and reused the causal signals. Private bench regenerates the
+base as well and requires its digest. The recorded CPU accounts for
+250.893 s of screening including the refinement, 5047.956 s of full
+forecasting and 150.618 s for recoding, arithmetic replay, compiling,
+packing and inner image checks. These totals include benchmark compilation.
+Upstream signal production, the historical control forecast, development,
+CI and proof checking are separate. The audit reports its own runtime.
+
+Both the provisional 64-wide winner and final 96-wide winner ran in empty
+working directories with empty environment, no stdin data and no external
+model. Both exited zero, emitted no stderr and matched the 3,141,622 bytes
+in manifest order. Standalone CPU was 1,659.927 s for 64 and 1,736.459 s
+for 96. Peak RSS was 798,108 and 817,692 KiB respectively. The final
+executable SHA-256 is
+`27cce344bf275e4f83e62d366b99f99735326e84c855503fa926f5b7079efd20`.
+Only aggregate measurements are checked in.

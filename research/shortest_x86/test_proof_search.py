@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 if __package__:
+    from .capacity.test_capacity import TestCapacity
     from .proof_search import certificate, check, discover, replay, source
 else:
     from proof_search import certificate, check, discover, replay, source
