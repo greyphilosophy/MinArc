@@ -194,4 +194,35 @@ Preparation of shared inputs, proofs and CI are excluded.
 
 Run `python3 research/shortest_x86/frontier_cli.py recall-depth audit`.
 Replace audit with `native NEW_DIRECTORY SEED CALGARY SIGNALS` to rebuild
-and execute the winner, build for rebuild only, or bench for all cells.
+and execute the winner, build for rebuild only, or bench for all cells, including the refinement below.
+
+### Fixed-retention refinement
+
+The same recall-depth command now includes five extra fixed-only cells
+at width 64. Each row takes the cheaper of both orientations and both
+packing keys. All prices include 61,369 fixed bytes.
+
+| Depth | Main | Packed | Total | Above depth 32 |
+| ---: | ---: | ---: | ---: | ---: |
+| 24 | 493049 | 14774 | 569192 | 19 |
+| 32 (prior winner) | 493023 | 14781 | 569173 | 0 |
+| 36 | 493018 | 14787 | 569174 | 1 |
+| 40 | 493020 | 14790 | 569179 | 6 |
+| 48 | 493023 | 14787 | 569179 | 6 |
+| 56 | 493023 | 14789 | 569181 | 8 |
+
+Depth 36 saves five stream bytes and costs six packed bytes. Its ring
+also needs 72 KiB more memory than depth 32. Depth.lean verifies the
+one-byte margin across 17 cell minima and the minimum of 68 layout
+prices. The ring index uses modulo and stays in range at each new
+depth. The five new depths were not tested with staggered clocks.
+No claim covers unmeasured depths.
+
+Five pricing jobs took 2,535.781 CPU seconds including arithmetic
+replay and packing. A concurrent native attempt ended with signal 9
+after 232.674 CPU seconds and no output. The isolated retry reproduced
+all 3,141,622 bytes exactly in 1,558.372 CPU seconds (1,560.253 elapsed,
+798,848 KiB peak child RSS). New metered CPU totaled 4,326.827 seconds
+including the interrupted attempt. The ledger marks the original
+twelve pricing records as reused. The earlier replay remains archived
+in depth-native.json. Input preparation, CI and proofs are excluded.
