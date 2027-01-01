@@ -78,32 +78,5 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/lean
-      - name: Check proofs and conformance examples
-        run: bash proofs/check-v1.sh
-      - name: Check recursive mass and unresolved Calgary families
-        run: |
-          python3 -m unittest research.shortest_x86.recipe_proof.test_mass
-          python3 -m optimization.x86 universe-mass --cuts 122
-          python3 -m optimization.x86 universe-mass
-      - name: Check future profiles and recursive quotient synthesis
-        run: |
-          lean -DwarningAsError=true research/shortest_x86/futures/Futures.lean
-          python3 -m unittest research.shortest_x86.futures.test_profile
-          python3 -c 'open("/tmp/long-future","wb").write(bytes(65536)+b"Z")'
-          python3 -m optimization.x86 proof-search /tmp/long-future /tmp/future-proof --grammar state
-      - name: Check standalone predictor synthesis
-        run: |
-          lean -DwarningAsError=true research/shortest_x86/generator/Generator.lean
-          lean -DwarningAsError=true research/shortest_x86/generator/Prices.lean
-          python3 -m unittest research.shortest_x86.generator.test_search
-      - name: Check shared distribution rules
-        run: |
-          lean -DwarningAsError=true research/shortest_x86/generator/Rules.lean
-          lean -DwarningAsError=true research/shortest_x86/generator/SharedPrices.lean
-          python3 -m unittest research.shortest_x86.generator.test_rules
-      - name: Check relabeling and standalone residuals
-        run: |
-          lean -DwarningAsError=true research/shortest_x86/generator/Relabel.lean
-          lean -DwarningAsError=true research/shortest_x86/generator/GeneratorMinimum.lean
-          lean -DwarningAsError=true research/shortest_x86/generator/ArchiveMinimum.lean
-          python3 -m unittest research.shortest_x86.generator.test_relabel
+      - name: Check models, research and synthesis in parallel
+        run: bash proofs/check-v1.sh --ci
