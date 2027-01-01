@@ -15,7 +15,7 @@ def once(src,a,b):
     return src.replace(a,b)
 
 
-def expert():
+def expert(*,six=False):
     # Both teachers use identical PPM state, trained once after both updates.
     headers = []
     for name,tag in (("upper","Core96"),("routed","Recall64")):
@@ -26,7 +26,7 @@ def expert():
         src = src.replace("Expert",tag)
         headers.append(src+"\n#undef WIDTH\n#undef NEIGHBORS\n#undef VOCAB\n#undef BAND\n#undef STRENGTH\n")
     r.check(trie==render("upper")[1])
-    return ('#include "backoff.h"\nstatic backoff::Model ppm;\n'+
+    src=('#include "backoff.h"\nstatic backoff::Model ppm;\n'+
             "".join(headers)+(HERE/"router.h").read_text()+"""
 static clocks::Router routing;
 static unsigned policy,config;
@@ -45,17 +45,24 @@ struct Expert {
         ppm.learn(y);
     }
 };
-"""),trie
+""")
+    if six:
+        src=once(src,"static unsigned policy,config;", "static unsigned long long policy; static unsigned config;")
+        src=once(src,"config>>22","config>>20")
+        src="#define SIX_WINDOWS\n"+src
+    return src,trie
 
 
-def build(w,seed):
+def build(w,seed,*,six=False):
+    layout=struct.Struct("<IQ") if six else HEADER
+    length_bits=20 if six else 22
     raw=seed.read_bytes()
     r.check(len(raw)==569283 and digest(raw)==BASE)
     packet=r.handoff(raw)[-(GEO+493491+SIDE):]
     (w/"side").write_bytes(packet[-SIDE:-18253])
     header=configure(w,audit.read("descent")["winner"],audit.read("pool")["params"],64)
     (w/"composition.h").write_text(header)
-    src,trie=expert()
+    src,trie=expert(six=six)
     (w/"backoff.h").write_text(trie)
     (w/"adaptive_expert.h").write_text(src)
     reader=r.decoder(w,493491,True)
@@ -63,9 +70,9 @@ def build(w,seed):
     reader=once(reader,"cursor=42581;","")
     reader=once(reader,f"auto bbStart=packet+{42581+493491};",f"""
     __builtin_memcpy(&config,packet+{GEO},4);
-    __builtin_memcpy(&policy,packet+{GEO+4},4);
-    cursor={GEO+8};
-    auto bbStart=packet+cursor+(config&4194303);
+    __builtin_memcpy(&policy,packet+{GEO+4},{layout.size-4});
+    cursor={GEO+layout.size};
+    auto bbStart=packet+cursor+(config&{(1<<length_bits)-1});
     """)
     blank=packet[:GEO].ljust(CAP,b'\0')
     inner=r.image(w,reader,blank)
@@ -79,12 +86,13 @@ def build(w,seed):
     r.check(struct.unpack_from('<Q',prefix,104)[0]==len(blob)+4)
 
     def link(index,mask,main):
-        r.check(0<=index<1024 and 0<=mask<2**32)
-        tail=HEADER.pack((index<<22)|len(main),mask)+main+packet[-SIDE:]
+        r.check(len(main)<2**length_bits)
+        r.check(0<=index<2**(32-length_bits) and 0<=mask<2**(8*(layout.size-4)))
+        tail=layout.pack((index<<length_bits)|len(main),mask)+main+packet[-SIDE:]
         r.check(GEO+len(tail)<=CAP and tail.endswith(bytes(4)))
         out=bytearray(prefix+tail[:-4])
         struct.pack_into('<Q',out,96,len(out))
-        r.check(len(out)==61369+packed+HEADER.size+len(main))
+        r.check(len(out)==61369+packed+layout.size+len(main))
         r.check(r.handoff(out)==inner[:-CAP+GEO]+tail.ljust(CAP-GEO,b'\0'))
         return bytes(out)
     return packed,link

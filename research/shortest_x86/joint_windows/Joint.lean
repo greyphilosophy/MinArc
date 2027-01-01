@@ -140,7 +140,7 @@ theorem range (x y z t : Int)
     -(2^31) ≤ (x-y)-(z-t) ∧ (x-y)-(z-t) < 2^31 := by omega
 
 theorem accumulated (xs : List Int)
-    (small : xs.length ≤ 327680)
+    (small : xs.length ≤ 458752)
     (ok : ∀ x ∈ xs, -(16*2^24) ≤ x ∧ x ≤ 16*2^24) :
     -(2^63) ≤ xs.sum ∧ xs.sum < 2^63 := by
   have linear : -(xs.length: Int)*(16*2^24) ≤ xs.sum ∧
