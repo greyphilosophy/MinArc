@@ -86,3 +86,31 @@ class AcquisitionTests(unittest.TestCase):
                          [80,12,22,186,80,132,220,47,None])
         self.assertEqual([r['changes'] for r in info['reference']['comparisons']],
                          [0,5306,197,64773,68743])
+
+
+class VelocityTests(unittest.TestCase):
+    def test_rates(self):
+        from .velocity import gains, ramp, charge
+        ceilings = gains()
+        self.assertEqual(charge(32767),369)
+        self.assertEqual(ceilings[1],26590273)
+        self.assertEqual(ramp(ceilings,0,2),[0,0,0])
+        self.assertEqual(ramp(ceilings,1,2),[0,ceilings[1],ceilings[16]])
+        self.assertEqual(ramp(ceilings,65536,1),[0,ceilings[32767]])
+        with self.assertRaises(ValueError):
+            ramp(ceilings,-1,1)
+
+    def test_scope_and_latency(self):
+        from .velocity import report, PREFIX
+        from .audit import snapshot
+        r = report(snapshot())
+        self.assertEqual([len(x) for x in r['excluded_last_64'].values()],[8,7,6,5])
+        self.assertEqual([row['name'] for row in r['plans']],list(PLANS))
+        for row in r['plans']:
+            sample = row['prefix']
+            self.assertEqual(sample['first'],2)
+            self.assertTrue(0 < sample['changed'] < PREFIX)
+            self.assertTrue(sample['peak'] <= sample['total'] <= sample['peak']*sample['changed'])
+            self.assertEqual(row['earliest_growth_after'],65536 if row['name']=='grow' else None)
+            if row['name']=='upper':
+                self.assertFalse(row['excluded_ramp_rates'])

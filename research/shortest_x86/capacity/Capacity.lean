@@ -312,3 +312,87 @@ theorem archiveCut (xs : List Slot) (k main reader target w paid : Nat)
   change chargeSum xs ≤ main*8*16777216 at t
   omega
 end Capacity.Online
+
+namespace Capacity.Velocity
+
+-- A forecast is made BEFORE its update. Tick zero cannot use the first
+-- update, even if the model changes every coordinate simultaneously.
+def firstEffect (period : Nat) := period + 1
+
+theorem cadence : firstEffect 1 = 2 ∧ firstEffect 8 = 9 := by decide
+
+-- At most one new mistake per bit. Even a permanently wrong readout
+-- cannot enter the second stage before 65536 observations.
+theorem growthDelay (bits misses : Nat) (possible : misses ≤ bits)
+    (early : bits < 65536) : 32 * (1 + misses / 65536) = 32 := by omega
+
+-- Bound displacement from the unchanged forecast, not the difference
+-- between predictions on different contexts. Rate is in Q15 steps.
+theorem drift (distance : Nat → Nat) (rate : Nat)
+    (init : distance 0 = 0)
+    (step : ∀ t, distance (t+1) ≤ distance t + rate)
+    (range : ∀ t, distance t ≤ 32767) (n : Nat) :
+    distance n ≤ min 32767 (n*rate) := by
+  refine Nat.le_min.mpr ⟨range n, ?_⟩
+  induction n with
+  | zero => simp [init]
+  | succ n ih =>
+    rw [Nat.succ_mul]
+    exact Nat.le_trans (step n) (Nat.add_le_add_right ih rate)
+
+-- A fixed-coordinate readout changes by the sum of coordinate effects.
+-- Each term must bound its own contribution including rounding.
+theorem readout (terms : List Nat) (step : Nat)
+    (cap : ∀ x ∈ terms, x ≤ step) : terms.sum ≤ terms.length * step := by
+  induction terms with
+  | nil => simp
+  | cons x xs ih =>
+    have h := cap x (by simp)
+    have t := ih (fun y hy => cap y (by simp [hy]))
+    rw [List.sum_cons, List.length_cons, Nat.succ_mul]
+    omega
+
+-- Every changed prediction is charged at most its window's Q24 gain.
+-- Pairs are (reference charge, candidate charge) on the same coded bit.
+def Fits (gain : Nat) (xs : List (Nat × Nat)) :=
+  ∀ x ∈ xs, x.1 ≤ x.2 + gain
+
+theorem gainBound (gain : Nat) (xs : List (Nat × Nat)) (h : Fits gain xs) :
+    (xs.map Prod.fst).sum ≤ (xs.map Prod.snd).sum + xs.length * gain := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have hx := h x (by simp)
+    have tail := ih (fun y hy => h y (by simp [hy]))
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul]
+    omega
+
+theorem lateCut (gain same budget main reader target : Nat)
+    (xs : List (Nat × Nat)) (fits : Fits gain xs) (time : xs.length ≤ budget)
+    (coded : same + (xs.map Prod.snd).sum ≤ main*134217728)
+    (gap : target*134217728 + budget*gain <
+      same + (xs.map Prod.fst).sum + (fixed + reader)*134217728) :
+    target < fixed + reader + main := by
+  have h := gainBound gain xs fits
+  have m := Nat.mul_le_mul_right gain time
+  omega
+
+end Capacity.Velocity
+
+namespace Capacity.Velocity
+
+-- Sum a nonuniform charge envelope over a learning trajectory. No
+-- assumption of independent errors or monotone actual predictions.
+theorem trajectory (xs : List (Nat × Nat × Nat))
+    (h : ∀ x ∈ xs, x.1 ≤ x.2.1 + x.2.2) :
+    (xs.map Prod.fst).sum ≤ (xs.map (fun x => x.2.1)).sum +
+      (xs.map (fun x => x.2.2)).sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have hx := h x (by simp)
+    have tail := ih (fun y hy => h y (by simp [hy]))
+    simp only [List.map_cons, List.sum_cons]
+    omega
+
+end Capacity.Velocity

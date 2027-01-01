@@ -132,6 +132,8 @@ end Capacity
 """
     from .acquisition import certificate as online_certificate
     src += online_certificate(data)
+    from .velocity import certificate as velocity_certificate
+    src += velocity_certificate(data)
     return src
 
 

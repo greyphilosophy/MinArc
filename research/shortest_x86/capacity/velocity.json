@@ -1,0 +1,56 @@
+{
+  "base": {
+    "first": 2,
+    "changed": 8170,
+    "peak": 311,
+    "total": 34274
+  },
+  "double": {
+    "first": 2,
+    "changed": 8115,
+    "peak": 311,
+    "total": 33974
+  },
+  "quad": {
+    "first": 2,
+    "changed": 8194,
+    "peak": 311,
+    "total": 33805
+  },
+  "wide": {
+    "first": 2,
+    "changed": 8079,
+    "peak": 313,
+    "total": 33525
+  },
+  "split": {
+    "first": 2,
+    "changed": 8139,
+    "peak": 312,
+    "total": 33890
+  },
+  "grow": {
+    "first": 2,
+    "changed": 8170,
+    "peak": 311,
+    "total": 34274
+  },
+  "routed": {
+    "first": 2,
+    "changed": 8512,
+    "peak": 269,
+    "total": 52479
+  },
+  "lower": {
+    "first": 2,
+    "changed": 8145,
+    "peak": 311,
+    "total": 34140
+  },
+  "upper": {
+    "first": 2,
+    "changed": 8130,
+    "peak": 312,
+    "total": 33847
+  }
+}

@@ -359,3 +359,51 @@ sections, decision sequence and arithmetic contract. Null means no cut.
 A weight update or activation change can affect arbitrarily many future
 outputs. No unrestricted width is removed. Do not reuse archived bounds
 for another forecast without establishing the change and overhead limits.
+
+### How fast can a learner change the next forecast?
+
+Calgary preflight and bench --preflight expose prediction_velocity under
+architecture_bounds. Run the separate prefix measurement with
+
+    python -m research.shortest_x86.capacity.velocity SIGNALS
+
+Compare its JSON with velocity.json. Each plan runs on 16384 pinned
+decisions. After each forecast, repeat its final readout with the same
+features and the mixer rows and hidden corrections from just before the
+previous update. Check the unmodified recomputation against the real Q15
+output every time. This isolates one update, holding recurrence, PPM,
+retrieval, vocabulary and row selection fixed. It does not simulate a
+second training trajectory. First is one-based. Peak and total are absolute
+Q15 displacements, not saved bits. The probe is diagnostic only.
+
+All nine changed on decision two. The recurrent vector refreshes after
+each byte, so its first new state can affect decision nine. Grow can
+expand only at a byte boundary after at least 65536 misses. The mixer
+still learns per bit. Different input contexts can cause rapid changes
+even without learning. A bound on weight updates alone is insufficient.
+
+For conditional pruning, consider a modification identical to an archived
+forecast until the last 65 coded decisions, with zero initial correction.
+At most 64 outputs then change. Keep the same decision sequence and fixed
+costs, with packed size at least that plan's archived minimum. For a
+bounded displacement d from the reference, scan the full monotone Q24
+charge table for the largest reduction over distance d. Complementing for
+a zero outcome preserves distance. The public audit checks the resulting
+strict byte thresholds in Lean. The charge table and measurements are
+computed outside Lean.
+
+| Allowed Q15 displacement | Excluded variants |
+|---|---|
+| 32767 (unrestricted magnitude) | Base, Wide, Split, Grow, Routed |
+| 256 | Also Lower |
+| 16 | Also Quad |
+| 1 | Also Double |
+
+For the separate ramp scenario, bound the increase in absolute displacement
+by r Q15 units per coded decision. At step t use min(32767,t*r), rounded
+up to a tabulated distance. With rates 1 or 4, Lower also loses relative
+to the unrestricted magnitude case. Rates 16 and 512 keep the same five
+exclusions. These are conditional families, not claims that measured
+prefix peaks bound future updates. The online plans train from the start
+and remain in the full search. The comparator is the 569283-byte capacity
+winner. Ties survive.
