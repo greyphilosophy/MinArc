@@ -88,3 +88,8 @@ jobs:
           lean -DwarningAsError=true Benford.lean
           lean -DwarningAsError=true BenfordPrices.lean
           python3 -m unittest test_benford
+      - name: Check mixed-radix run models and measured prices
+        run: |
+          lean -DwarningAsError=true research/shortest_x86/mixed_runs/MixedRuns.lean
+          lean -DwarningAsError=true research/shortest_x86/mixed_runs/Prices.lean
+          python3 -m unittest research.shortest_x86.mixed_runs.test_runs

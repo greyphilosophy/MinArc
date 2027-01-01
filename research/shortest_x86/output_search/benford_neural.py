@@ -46,8 +46,8 @@ def generate(mode):
     return header(mode)+src,trie
 
 
-def replay(out, forecast, mode):
-    src = header(mode)+"""
+def replay(out, forecast, mode, correction=header):
+    src = correction(mode)+"""
 #include <cstdio>
 int main(){
     unsigned v;
@@ -69,30 +69,42 @@ int main(){
     return result
 
 
-def measure(out, forecast, modes, incumbent):
+def measure(out, forecast, modes, incumbent, *, render=generate, correction=header,
+            clocks=False):
     start=bench.r.clock()
-    if sha256(forecast.read_bytes()).hexdigest()!=PIN:
-        raise ValueError('expected pinned posterior forecast')
+    if clocks:
+        from ..association.models import generate as association
+        pin='27f88b86e981ed164720d49aaf0d352e69457f38a1e51d94bd36566d7c7a3527'
+        expected='6ff2e61769eaaad7994e33b45317cc351483ea3e6aaa0ff0d94305070b3177d8'
+        old_main=493552
+        control=association('clocks')
+    else:
+        pin=PIN
+        expected='0d72f4026c87c51882679145947c9535ca1a2ef82acf39600f367af0310e0918'
+        old_main=493602
+        control=posterior('posterior')
+    if sha256(forecast.read_bytes()).hexdigest()!=pin:
+        raise ValueError('expected pinned neural forecast')
     out.mkdir()
     blob=incumbent.read_bytes()
-    if sha256(blob).hexdigest()!='0d72f4026c87c51882679145947c9535ca1a2ef82acf39600f367af0310e0918':
-        raise ValueError('expected pinned posterior ELF')
-    packet=bench.r.handoff(blob)[-(42267+493602+22826):]
+    if sha256(blob).hexdigest()!=expected:
+        raise ValueError('expected pinned neural ELF')
+    packet=bench.r.handoff(blob)[-(42267+old_main+22826):]
     header_text=bench.configure(out,bench.audit.read('descent')['winner'],bench.audit.read('pool')['params'],64)
     (out/'composition.h').write_text(header_text)
     (out/'side').write_bytes(packet[-22826:-18253])
     subprocess.run(['g++','-O3','-I',out,HERE.parent/'precision/trace.cpp','-o',out/'trace'],check=True)
     rows=[]
     for m in [None]+modes:
-        data=forecast.read_bytes() if m is None else replay(out,forecast,m)
+        data=forecast.read_bytes() if m is None else replay(out,forecast,m,correction)
         subprocess.run([out/'trace','0','8'],input=data,cwd=out,check=True,stdout=subprocess.DEVNULL)
         rows.append(dict(mode=m,main=(out/'main').stat().st_size,forecast=sha256(data).hexdigest()))
-        src,trie=posterior('posterior') if m is None else generate(m)
+        src,trie=control if m is None else render(m)
         (out/'backoff.h').write_text(trie)
         rows[-1]['images']=[]
         for columns in (False,True):
-            elf,row=bench.link(out,packet,columns,src,old_main=493602)
-            if m is None and not columns and elf!=blob:
+            elf,row=bench.link(out,packet,columns,src,old_main=old_main)
+            if m is None and columns==clocks and elf!=blob:
                 raise ValueError('control mismatch')
             rows[-1]['images'].append(row)
             (out/(row['sha']+'.run')).write_bytes(elf)

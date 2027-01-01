@@ -6,6 +6,8 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args and args[0]=='mixed-runs':
+        sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.mixed_runs.experiment',*args[1:]]))
     if args and args[0]=='neural-benford':
         sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.output_search.benford_neural',*args[1:]]))
     if args and args[0]=='neural-routes':
