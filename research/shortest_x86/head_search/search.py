@@ -137,6 +137,7 @@ def main(argv=None):
     sub.add_parser('audit')
     for cmd, paths in [('compact',('directory','seed','corpus','forecast')),
                        ('wide',('directory','cache','signals')),
+                       ('tiers',('directory','cache','signals')),
                        ('wide-native',('directory','seed','corpus','forecast'))]:
         cmd_parser = sub.add_parser(cmd)
         for path in paths:
@@ -158,6 +159,9 @@ def main(argv=None):
     elif a.mode=='compact':
         from .compact import run
         print(run(a.directory,a.seed,a.corpus,a.forecast))
+    elif a.mode=='tiers':
+        from .tiers import run
+        run(a.directory,a.cache,a.signals)
     elif a.mode=='wide':
         from .wide import run
         run(a.directory,a.cache,a.signals)

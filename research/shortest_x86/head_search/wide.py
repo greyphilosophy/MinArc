@@ -115,13 +115,15 @@ def run(root,cache,signals):
 
 def native(root,seed,corpus,source,name,correct):
     """Rebuild one chosen design from its raw forecast, then require exact recovery."""
-    if name not in GRID:
+    from . import tiers
+    generator = tiers.render if name in tiers.GRID else generate
+    if name not in GRID and name not in tiers.GRID:
         raise ValueError(name)
     root.mkdir(mode=0o700)
     w=root/name
     w.mkdir()
     path=compact.filter_stream(root,source) if correct else source
-    row=search.b.d.pack_forecast(root,seed,corpus,name,path,generate,{},search.b.d.r.clock(),
+    row=search.b.d.pack_forecast(root,seed,corpus,name,path,generator,{},search.b.d.r.clock(),
                                  reader_edit=(lambda s:compact.edit(s,1)) if correct else None)
     row['long20']=correct
     row['native']=search.b.d.verify(root,corpus,row)
