@@ -24,12 +24,8 @@ def instrument(src, pinned=False):
     return "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\n" + src + "\n" + GUARD.replace("PINNED_NATIVE", str(pinned).lower())
 
 def audit(build, sources):
-    # Keep #eval output isolated while retaining the project toolchain.
+    # Keep the audit isolated while retaining the project toolchain.
     (build / "lean-toolchain").write_bytes((ROOT / "lean-toolchain").read_bytes())
-    # Same deterministic input as research/gln/check_mixer.py.
-    fixture = (b"AbCd-abc 42!\n"*4 + bytes(range(256)) + bytes([255])*160 +
-               b"test words and more words\n")*2
-    (build / "fixture").write_bytes(fixture)
 
     fragment = X86 / "recursive_contexts/Recursive.lean"
     if fragment in sources:
