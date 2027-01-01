@@ -37,6 +37,7 @@ class Portfolio(unittest.TestCase):
     def test_measured_interactions(self):
         report = p.status()
         scores = {(r["base"], r["a"], r["b"]): r["interaction"] for r in report["interactions"]}
+        self.assertEqual(scores[0, 1, 2], -8)
         self.assertEqual(scores[0, 1, 4], -31)
         self.assertEqual(scores[0, 2, 4], -16)
         self.assertEqual(scores[0, 2, 8], -20)
