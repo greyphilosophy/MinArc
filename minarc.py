@@ -192,7 +192,7 @@ def spatial_improves(candidate, incumbent):
 
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False,guild=False,hurwitz=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False,guild=False,hurwitz=False,auto_hurwitz=True):
     if causal:
         from collections import Counter
         from optimization import generators, graph_codec
@@ -440,9 +440,14 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 if selected is not buf:
                     required.add(MEMBER_REVISION[b"\x01"])
                     buf = selected
-            if hurwitz:
+            if hurwitz or (automatic and auto_hurwitz):
                 from optimization import hurwitz as hz
-                selected=hz.choose(data,buf)
+                if hurwitz:
+                    selected=hz.choose(data,buf)
+                else:
+                    selected,detail=hz.screen(data,buf)
+                    if stats is not None:
+                        stats.setdefault("hurwitz_screen",[]).append(detail)
                 if stats is not None:
                     stats["hurwitz_saved"]=stats.get("hurwitz_saved",0)+len(buf)-len(selected)
                 if selected is not buf:
@@ -659,8 +664,11 @@ def main():
                                help="compare causal shared predictors (G page mode 4)")
                 p.add_argument("--paq",action="store_true",
                                help="offer structural models and filters (requires OCP1/OCF1 reader)")
-                p.add_argument("--hurwitz",action="store_true",
-                               help="try finite Hurwitz models on members up to 8 MiB (MNAC)")
+                hz=p.add_mutually_exclusive_group()
+                hz.add_argument("--hurwitz",action="store_true",
+                                help="try all seven Hurwitz models up to 8 MiB (MNAC)")
+                hz.add_argument("--no-hurwitz",action="store_true",
+                                help="skip Hurwitz while keeping other automatic searches")
                 p.add_argument("--guild",action="store_true",
                                help="try verified 8 KiB Guild rewrites and zlib (may emit MNAB)")
                 p.add_argument("--steiner",action="store_true",
@@ -834,7 +842,8 @@ def main():
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
                      joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,
                      paq=not SLIM and args.paq,causal=not SLIM and args.generators,forest=not SLIM and args.forest,
-                     spatial=not SLIM and args.spatial,guild=not SLIM and args.guild,hurwitz=not SLIM and args.hurwitz)
+                     spatial=not SLIM and args.spatial,guild=not SLIM and args.guild,hurwitz=not SLIM and args.hurwitz,
+                     auto_hurwitz=not SLIM and not args.no_hurwitz)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -891,6 +900,8 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if "hurwitz_screen" in stats:
+            report["hurwitz_screen"]=stats.pop("hurwitz_screen")
         if "hurwitz_saved" in stats:
             report["hurwitz_saved"]=stats.pop("hurwitz_saved")
             incumbent+=report["hurwitz_saved"]

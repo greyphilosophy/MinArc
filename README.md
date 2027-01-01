@@ -8,16 +8,17 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
-## Optional adaptive Hurwitz search
+## Automatic adaptive Hurwitz search
 
-After `bash core/build.sh`, run
-`python3 minarc.py compress input.bin archive.min --hurwitz`.
-General compares seven additional predictor combinations on members up to
-8 MiB. The existing member wins ties. A strict win requires the MNAC
-reader and its installed `core/hurwitz_codec` helper. Unpack with the usual
-`python3 minarc.py decompress archive.min output.bin`.
-The additional trials increase compression time. See the
-[neural and General measurements](research/shortest_x86/hurwitz/PORT.md).
+After `bash core/build.sh`, ordinary General compression screens recurring
+byte pairs and runs to decide when to try Hurwitz predictors. On members
+over 4 KiB it uses two prefix trials before considering a full encode.
+A winning packet must be smaller and replay exactly. It needs the MNAC
+reader and installed `core/hurwitz_codec` helper.
+
+Use `--no-hurwitz` to keep the earlier automatic behavior or `--hurwitz`
+to try all seven modes on members up to 8 MiB. See the
+[selection rules, costs and benchmarks](research/shortest_x86/hurwitz/AUTOMATIC.md).
 
 ## Optional Guild search
 
@@ -41,7 +42,7 @@ the [controller](proofs/CONTROLLER.md) samples up to eight positions and
 can automatically run deeper searches there. It also checks the cost of
 allowing each page to choose its own single instruction. Sampling can miss improvements, especially after a
 change in data type. Every new winner must replay exactly and strictly
-reduce the complete member size. Automatic wins can require MNA7–MNA9.
+reduce the complete member size. Automatic wins can require MNA7–MNA9 or MNAC.
 
 The JSON `auto` section reports attempts, skips, winners, transform
 evaluations, selection CPU nanoseconds and both archive sizes including

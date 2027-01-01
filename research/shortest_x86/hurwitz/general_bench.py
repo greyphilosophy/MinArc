@@ -32,7 +32,7 @@ def bench():
     rows=[]
     for name,raw in cases():
         row=dict(name=name,size=len(raw),sha=hashlib.sha256(raw).hexdigest())
-        for kind,flags in [('default',[]),('optional',['--hurwitz'])]:
+        for kind,flags in [('default',['--no-hurwitz']),('optional',['--hurwitz'])]:
             with tempfile.TemporaryDirectory() as td:
                 src,wire,dst=(Path(td)/s for s in ('raw','archive','restored'))
                 src.write_bytes(raw)

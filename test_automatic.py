@@ -49,13 +49,26 @@ class Automatic(unittest.TestCase):
             stats = {}
             # Isolate routing from the native model fit.
             with patch.object(m, 'member', side_effect=lambda data, temp: b'\0'+data):
-                fmt = m.pack(src, wire, d, m.MIB, (), stats=stats, automatic=True)
+                fmt = m.pack(src, wire, d, m.MIB, (), stats=stats, automatic=True,
+                             auto_hurwitz=False)
             self.assertEqual(fmt, 'MNA9')
             self.assertEqual(stats['auto']['winners'], {'transform': 1, 'targets': 1})
             self.assertEqual(stats['auto']['selected_bytes'], wire.stat().st_size)
             self.assertEqual(stats['auto']['prior_bytes'], len(raw)+48+2*41)
             m.recover(wire, dest, d, ())
             self.assertEqual(dest.read_bytes(), raw)
+            # Keep the MNA9 route above covered. The new final comparison
+            # can replace its second member while retaining the first.
+            newer=d/'auto'
+            stats={}
+            with patch.object(m, 'member', side_effect=lambda data, temp: b'\0'+data):
+                fmt=m.pack(src,newer,d,m.MIB,(),stats=stats,automatic=True)
+            self.assertEqual(fmt,'MNAC')
+            self.assertEqual(stats['auto']['selected_bytes'],wire.stat().st_size)
+            self.assertLess(newer.stat().st_size,wire.stat().st_size)
+            self.assertEqual(newer.stat().st_size+stats['hurwitz_saved'],wire.stat().st_size)
+            m.recover(newer,d/'new-output',d,())
+            self.assertEqual((d/'new-output').read_bytes(),raw)
 
     def test_cli_policy(self):
         import json
