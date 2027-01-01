@@ -1,5 +1,5 @@
-import ArithmeticMachine
-import ArithmeticBits
+import proofs.ArithmeticMachine
+import proofs.ArithmeticBits
 namespace MinArc.ArithmeticCoder.Machine
 
 def shift (x b : Nat) := (x*2+b) % W32
