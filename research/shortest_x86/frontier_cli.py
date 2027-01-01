@@ -222,7 +222,14 @@ def main():
     db.add_argument("paths",type=Path,nargs=3,metavar="PATH")
     db.add_argument("--fallback",type=Path,help="also offer the pinned 569579-byte standalone image")
     db.add_argument("--free",action="store_true",help="omit the second-term penalty during fitting")
+    hz=subs.add_parser('hurwitz',help='audit or rebuild the adaptive rank reader grid')
+    hz.add_argument('corpus',type=Path,nargs='?')
+    hz.add_argument('--output',type=Path)
     args=parser.parse_args()
+    if args.command=='hurwitz':
+        from hurwitz.search import run
+        print(json.dumps(run(args),indent=2))
+        return
     if args.command=='weighted-joint':
         from synthesis.runner import run
         print(json.dumps(run(args),indent=2))

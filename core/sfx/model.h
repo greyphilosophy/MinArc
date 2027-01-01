@@ -4,19 +4,54 @@ typedef unsigned char byte;
 typedef unsigned int word;
 static byte counts[1<<22][2];
 
+#ifdef MINARC_HURWITZ
+#include "tables.h"
+#include "rank.h"
+#endif
+
 static void model(byte *data, word n, const byte *packet, word mask, int delta) {
     word lo=0, hi=~0u, code=0, context=0, last=0;
 #ifndef ENCODE
     for (int i=0;i<4;i++) code=(code<<8)|*packet++;
 #endif
+#ifdef MINARC_HURWITZ
+#ifdef ENCODE
+    if (MINARC_HURWITZ&8) train(data,n);
+#endif
+    const word header=(MINARC_HURWITZ&8)?256:0;
+    for (word t=0;t<n+header;t++) {
+        word i=t-header;
+        if (t>=header) prepare(data,i,last);
+#else
     for (word i=0;i<n;i++) {
+#endif
         word base=((context*2654435761u)>>18)<<8, node=1;
 #ifdef ENCODE
-        word symbol=data[i]-(delta?last:0);
+        word symbol=
+#ifdef MINARC_HURWITZ
+            t<header?coefficient[t]:
 #endif
-        for (int k=7;k>=0;k--) {
+            data[i]-(delta?last:0);
+#endif
+        int top=7;
+#ifdef MINARC_HURWITZ
+        if (t<header) top=2;
+#endif
+        for (int k=top;k>=0;k--) {
             byte *p=counts[base+node];
-            word mid=lo+(unsigned long)(hi-lo)*(p[0]+1)/(p[0]+p[1]+2);
+            word a=p[0]+1,b=p[1]+1;
+#ifdef MINARC_HURWITZ
+            if (t<header) split_weight(t,node,&a,&b);
+            else {
+                a+=votes[2*node];
+                b+=votes[2*node+1];
+                if ((MINARC_HURWITZ&8) && k==7) {
+                    word w=coefficient[last];
+                    if (w&1) a+=(w+1)/2; else b+=w/2;
+                }
+            }
+#endif
+            word mid=lo+(unsigned long)(hi-lo)*a/(a+b);
 #ifdef ENCODE
             word bit=(symbol>>k)&1;
 #else
@@ -32,9 +67,20 @@ static void model(byte *data, word n, const byte *packet, word mask, int delta) 
                 lo<<=8;
                 hi=(hi<<8)|255;
             }
+#ifdef MINARC_HURWITZ
+            if (t>=header)
+#endif
             if (++p[bit]==255) { p[0]/=2; p[1]/=2; }
             node=node*2+bit;
         }
+#ifdef MINARC_HURWITZ
+        if (t<header) {
+            coefficient[t]=node-8;
+            observe(&fit[3][t>>4],node-8);
+            continue;
+        }
+        learn(data,i,last,node&255);
+#endif
         context=((context<<8)|(node&255))&mask;
         last=(node+(delta?last:0))&255;
 #ifndef ENCODE

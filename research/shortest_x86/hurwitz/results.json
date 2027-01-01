@@ -1,0 +1,168 @@
+{
+  "corpus": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "rows": [
+    {
+      "mode": 0,
+      "payload": 1165576,
+      "reader": 557,
+      "total": 1166133,
+      "sha256": "2113803137dda53e8e8250c149e7d6b06c5c3fae46c68509de7741bfc0b2b0c0",
+      "compile_cpu": 0.36497299999999977,
+      "encode_cpu": 0.46329,
+      "verify_cpu": 0.41112800000000016
+    },
+    {
+      "mode": 15,
+      "payload": 1120275,
+      "reader": 1952,
+      "total": 1122227,
+      "sha256": "c49b95308e21aefffb1b0816ef37d2bb667da11706af5929f4993b686e54310d",
+      "compile_cpu": 1.0307080000000006,
+      "encode_cpu": 2.13718,
+      "verify_cpu": 6.629810000000001
+    },
+    {
+      "mode": 7,
+      "payload": 1120531,
+      "reader": 1696,
+      "total": 1122227,
+      "sha256": "104bf44071d46205ef4bf52f6b6bca69cb06aa741b4fce96c0cb2ef373a0960d",
+      "compile_cpu": 1.0892219999999977,
+      "encode_cpu": 1.6723670000000013,
+      "verify_cpu": 5.736338999999997
+    },
+    {
+      "mode": 11,
+      "payload": 1112705,
+      "reader": 1824,
+      "total": 1114529,
+      "sha256": "8da67be3858a9e4ab645cd963bc9cc8b0872207c198391a9daab363eed765427",
+      "compile_cpu": 0.37289100000000275,
+      "encode_cpu": 0.7007670000000026,
+      "verify_cpu": 4.828236999999998
+    },
+    {
+      "mode": 4,
+      "payload": 1175885,
+      "reader": 1312,
+      "total": 1177197,
+      "sha256": "840c475cbcfcd5ec72112b7c0e2483409a6c0bba60d4db41b500c5481129a1b2",
+      "compile_cpu": 0.6071019999999976,
+      "encode_cpu": 0.9560999999999993,
+      "verify_cpu": 2.6498709999999974
+    },
+    {
+      "mode": 3,
+      "payload": 1112982,
+      "reader": 1536,
+      "total": 1114518,
+      "sha256": "c3e9b9391601cb3e794f31ae78eff4978ecf804a0538a54e687d03307a5cc5bb",
+      "compile_cpu": 0.527743000000001,
+      "encode_cpu": 0.9256050000000009,
+      "verify_cpu": 6.165633000000007
+    },
+    {
+      "mode": 12,
+      "payload": 1174606,
+      "reader": 1504,
+      "total": 1176110,
+      "sha256": "2510331d50f24fd059ef52e9c2b1832b9befdf88aa6790a3efbd462ae0fbffe2",
+      "compile_cpu": 0.58435699999999,
+      "encode_cpu": 0.6903509999999997,
+      "verify_cpu": 1.8138110000000083
+    },
+    {
+      "mode": 1,
+      "payload": 1135850,
+      "reader": 1376,
+      "total": 1137226,
+      "sha256": "0c08e2a3d30d29d829d9fdd3aaa3bd72f2be045fb2ae0a7e7cc7ff1ad957eb40",
+      "compile_cpu": 0.5049090000000049,
+      "encode_cpu": 0.8137330000000063,
+      "verify_cpu": 7.138569999999994
+    },
+    {
+      "mode": 2,
+      "payload": 1136612,
+      "reader": 1376,
+      "total": 1137988,
+      "sha256": "9e03e94df6098d4d9e54d27bbd58582bb3cc48a9787690286daf37f4c7e63364",
+      "compile_cpu": 1.128050999999985,
+      "encode_cpu": 1.1513020000000083,
+      "verify_cpu": 3.254384999999999
+    },
+    {
+      "mode": 8,
+      "payload": 1163997,
+      "reader": 1344,
+      "total": 1165341,
+      "sha256": "3271e586facf0f2f49f047bbb93cfb2d10861fa8103d362efff805a98083ba6e",
+      "compile_cpu": 0.9321540000000041,
+      "encode_cpu": 1.5040680000000037,
+      "verify_cpu": 2.7244109999999964
+    },
+    {
+      "mode": 13,
+      "payload": 1143402,
+      "reader": 1792,
+      "total": 1145194,
+      "sha256": "89ba7bc4f15e4623fc8a50bd09be3f210c0d3a56e6e72877675f7df237012005",
+      "compile_cpu": 1.6777280000000019,
+      "encode_cpu": 3.0397809999999907,
+      "verify_cpu": 4.091711000000004
+    },
+    {
+      "mode": 14,
+      "payload": 1144429,
+      "reader": 1760,
+      "total": 1146189,
+      "sha256": "e603529cb03e785e687a905f5eac2df3cdc8ffb00cf86eb9ca2e950210f46923",
+      "compile_cpu": 0.8718780000000237,
+      "encode_cpu": 0.7217609999999866,
+      "verify_cpu": 4.030261999999993
+    },
+    {
+      "mode": 5,
+      "payload": 1143800,
+      "reader": 1568,
+      "total": 1145368,
+      "sha256": "2b7dc801cf59593d6d23caeb85dcfa949280b79236c82131e6865b5c20d3f4b4",
+      "compile_cpu": 0.3524900000000173,
+      "encode_cpu": 0.7300749999999994,
+      "verify_cpu": 1.7025619999999861
+    },
+    {
+      "mode": 6,
+      "payload": 1145321,
+      "reader": 1504,
+      "total": 1146825,
+      "sha256": "89d39a335b3651d918886e47f8dc8d3fb83dd14d36a4b471dca42cae9dbc0ceb",
+      "compile_cpu": 0.7881830000000036,
+      "encode_cpu": 1.902146000000002,
+      "verify_cpu": 3.109294999999989
+    },
+    {
+      "mode": 9,
+      "payload": 1135412,
+      "reader": 1568,
+      "total": 1136980,
+      "sha256": "0d3678f65092336a6198f69b4a71cc99210e8520342623c0cd4650ee8103a27e",
+      "compile_cpu": 1.337483000000006,
+      "encode_cpu": 2.709678999999994,
+      "verify_cpu": 5.278350000000017
+    },
+    {
+      "mode": 10,
+      "payload": 1135476,
+      "reader": 1568,
+      "total": 1137044,
+      "sha256": "98f6279320d6354a784c1d95b8e66567e057f2fab8a6eb17516cc80b285f813f",
+      "compile_cpu": 0.39463799999997207,
+      "encode_cpu": 1.1728730000000098,
+      "verify_cpu": 1.5369019999999978
+    }
+  ],
+  "cpu": 95.04854900000001,
+  "wall": 106.9517599009996,
+  "max_child_kib": 29176
+}

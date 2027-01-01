@@ -21,6 +21,8 @@ jobs:
           sudo apt-get install -y elan python3-numpy
           elan toolchain install "$(cat lean-toolchain)"
       - run: lean proofs/Optimal.lean
+      - run: lean -DwarningAsError=true research/shortest_x86/hurwitz/Hurwitz.lean
+      - run: python3 -m unittest research.shortest_x86.hurwitz.test_search
       - name: Check predictive partitions and measured prices
         run: |
           lean -DwarningAsError=true research/shortest_x86/predictive/Discovery.lean
