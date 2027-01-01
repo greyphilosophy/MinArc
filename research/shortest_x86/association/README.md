@@ -77,3 +77,47 @@ run, an out-of-space gated attempt, input preparation and CI have no
 complete CPU receipts and are excluded. The gated retry is counted.
 The recall price has no successful standalone receipt. Only the
 winning clocks image is certified here as independently replayed.
+
+## Resumable subset search
+
+The original seven-plan experiment remains reproducible. To audit it
+together with subsequent measurements, run from the repository root
+
+```sh
+python3 research/shortest_x86/frontier_cli.py association-subsets
+python3 research/shortest_x86/frontier_cli.py association-subsets --limit 1 WORK SEED CALGARY SIGNALS
+```
+
+The second command needs the original benchmark inputs, Lean and a
+dedicated trusted Linux work directory. It builds and executes native code.
+Reuse WORK to resume. Each completed mask saves its smaller image and
+publishes its JSON receipt last. Keep local images and corpus data private.
+A model fingerprint covers the generated source and trie. The loader
+checks both layout ledgers, matching forecast and decision counts, and
+the saved image digest. A file lock prevents concurrent writers.
+
+Bits 0 through 4 enable shared, recall, clocks, gated and context in order.
+Zero denotes posterior and 31 denotes joint. For each mask the objective
+is the smaller complete executable across both layouts. The queue tries
+smaller subsets first. Within a size it estimates additive costs adjusted
+by measured pair savings. For a fixed background B, the interaction is
+cost(B+A) + cost(B+C) − cost(B) − cost(B+A+C). Positive values mean
+savings beyond additivity. A rescue means neither addition alone saved
+bytes but together they did. Estimates never eliminate candidates.
+
+Each batch regenerates a Lean certificate and checks the winning native
+receipt, replaying a new local winner if necessary. Coverage.lean checks
+the measured minimum and the exact remaining queue membership. Only an
+empty queue establishes the minimum over all 32 masks and 64 layouts.
+The incremental CPU field sums successful new pricing jobs only. Native
+verification, historical work, interrupted jobs and proof checks are separate.
+
+### First additional pair
+
+Recall + clocks (mask 6) cost 493,216 main + 14,786 packed + 61,369
+fixed = 569,371 bytes with columns, or 569,386 without. The pair
+saves 74 bytes over posterior, 16 less than the additive prediction.
+It beats clocks alone by 8 bytes. Standalone replay reproduced all
+3,141,622 bytes. Pricing consumed 436.275 CPU seconds and verification
+1,393.828, with 783,164 KiB peak child RSS on replay. There are now
+16 measured layouts and 48 outstanding.

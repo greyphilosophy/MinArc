@@ -194,20 +194,11 @@ def equivalent(stats,i,j):
 
 
 def pruning(a):
-    gain = a['gain']
-    edges = []
-    for m in range(32):
-        for i in range(5):
-            if m>>i&1:
-                reduced = m^(1<<i)
-                edges.append([m,i,gain[m]-gain[reduced]])
-    # Report the best subset for every permitted set, even when a single
-    # deletion would fail. Only deployment, never discovery, is pruned.
-    keep = []
-    for m in range(32):
-        options = [i for i in range(32) if i&m==i]
-        keep.append(min(options,key=lambda i:(-gain[i],i.bit_count(),i)))
-    return dict(edges=edges,keep=keep)
+    if __package__:
+        from .subset_search import pruning as subsets
+    else:
+        from subset_search import pruning as subsets
+    return subsets(a['gain'], 5)
 
 
 def record(w,db_path,n,corpus='Calgary'):

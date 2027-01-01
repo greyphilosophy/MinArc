@@ -9,8 +9,8 @@ from ..suffix.models import r
 from .models import generate, PLANS
 
 
-def select(rows):
-    keys = {(name, col) for name in PLANS for col in (True, False)}
+def select(rows, plans=PLANS):
+    keys = {(name, col) for name in plans for col in (True, False)}
     for row in rows:
         if type(row['columns']) is not bool:
             raise ValueError('layout')
