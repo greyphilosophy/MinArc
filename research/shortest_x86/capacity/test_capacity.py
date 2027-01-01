@@ -68,3 +68,13 @@ class TestCapacity(unittest.TestCase):
         self.assertTrue(summarize(empty,10,61379)['excluded'])
         with self.assertRaises(ValueError):
             validate_group(dict(empty,broken=1),1)
+
+    def test_live_plan_records(self):
+        data = snapshot()
+        archived = validate(data)[0]['winner']
+        for row in data['full']:
+            row['plan'] = PLANS[row['name']]
+        self.assertEqual(validate(data)[0]['winner'],archived)
+        data['full'][0]['plan'] = PLANS['wide']
+        with self.assertRaises(ValueError):
+            validate(data)

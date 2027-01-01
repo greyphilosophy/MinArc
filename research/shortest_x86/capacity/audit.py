@@ -43,7 +43,7 @@ def validate(data):
     for d in records:
         name = d["name"]
         state,words,growth = PLANS[name]
-        check(d["plan"]==[state,words,growth])
+        check(isinstance(d["plan"],(list,tuple)) and tuple(d["plan"])==(state,words,growth))
         check(len(bytes.fromhex(d["trace"]))==32)
         check([x["coded"] for x in d["groups"]]==[15875936,2138496])
         main = number(d["main"])
