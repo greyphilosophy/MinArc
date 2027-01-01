@@ -1,0 +1,85 @@
+"""Opt-in x86 search. Run python -m research.shortest_x86.capacity.dual FILE."""
+from concurrent.futures import ThreadPoolExecutor
+import struct
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+
+from .. import standalone
+from optimization import sfx
+
+MODES = ('single256', 'parallel', 'residual', 'specialized', 'competitive')
+SOURCE = Path(__file__).resolve().with_suffix('.cpp')
+
+
+def replay(image, data):
+    with tempfile.TemporaryDirectory() as empty:
+        start = time.monotonic()
+        out = subprocess.check_output([image], cwd=empty, stdin=subprocess.DEVNULL,
+                                      timeout=300, env={})
+        if out != data:
+            raise ValueError('standalone mismatch')
+        return round(time.monotonic()-start, 3)
+
+
+def candidate(data, mode):
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
+                 f'-DMODE={mode}', f'-DLENGTH={len(data)}']
+        subprocess.run([*flags, '-O3', '-DENCODE', SOURCE, '-o', 'encode'],
+                       cwd=work, check=True)
+        start = time.monotonic()
+        packet = subprocess.check_output([work/'encode'], input=data, timeout=300)
+        encode = round(time.monotonic()-start, 3)
+        (work/'payload').write_bytes(packet)
+        image = work/'image'
+        builds = {}
+        for option in ('', '-fno-tree-ter', '-fno-inline'):
+            subprocess.run([*flags, '-Oz', *option.split(), '-nostdlib', '-static',
+                            '-no-pie', '-fno-pie', '-ffreestanding', '-fno-stack-protector',
+                            '-fno-exceptions', '-fno-asynchronous-unwind-tables',
+                            '-Wl,--build-id=none,-T,'+str(sfx.BASE/'image.ld'),
+                            SOURCE, sfx.BASE/'packet.S', '-o', 'image'], cwd=work, check=True)
+            sfx.strip_sections(image)
+            builds[option] = image.read_bytes()
+        chosen = min(builds, key=lambda k: len(builds[k]))
+        image.write_bytes(builds[chosen])
+        # Second PT_LOAD reserves the model and complete output buffer.
+        ram, = struct.unpack_from('<Q', builds[chosen], 64+56+40)
+        elapsed = replay(image, data)
+        blob = image.read_bytes()
+        return blob, dict(name=MODES[mode], stream=len(packet), reader=len(blob)-len(packet),
+                          total=len(blob), ram=ram, option=chosen,
+                          builds={k:len(v) for k,v in builds.items()}, encode=encode, decode=elapsed, sha256=sfx.sha(blob))
+
+
+def search(data, jobs=1):
+    if not 0 < len(data) <= 1 << 26:
+        raise ValueError('expected 1 byte through 64 MiB')
+    with ThreadPoolExecutor(jobs) as pool:
+        entries = list(pool.map(lambda i: candidate(data, i), range(len(MODES))))
+    baseline, info = standalone.choose(data)
+    with tempfile.TemporaryDirectory() as tmp:
+        image = Path(tmp)/'baseline'
+        standalone.write(image, baseline)
+        replay(image, data)
+    entries.append((baseline, dict(name=info['selected'], total=len(baseline))))
+    winner = min(entries, key=lambda e: len(e[0]))
+    return winner[0], dict(input_bytes=len(data), sha256=sfx.sha(data),
+                           selected=winner[1]['name'], results=[e[1] for e in entries])
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    parser.add_argument('--jobs', type=int, default=1)
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    blob, report = search(args.source.read_bytes(), args.jobs)
+    if args.output:
+        standalone.write(args.output, blob)
+    print(json.dumps(report, indent=2))

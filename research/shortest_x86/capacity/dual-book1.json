@@ -1,0 +1,91 @@
+{
+  "input_bytes": 768771,
+  "sha256": "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951",
+  "selected": "parallel",
+  "results": [
+    {
+      "name": "single256",
+      "stream": 244573,
+      "reader": 1520,
+      "total": 246093,
+      "ram": 38780675,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246109,
+        "-fno-tree-ter": 246093,
+        "-fno-inline": 246189
+      },
+      "encode": 4.939,
+      "decode": 9.496,
+      "sha256": "2cd23ce275d79e6d1441e5a58d7b7fa2e8bb7990f14273a755b45d024815c413"
+    },
+    {
+      "name": "parallel",
+      "stream": 244319,
+      "reader": 1760,
+      "total": 246079,
+      "ram": 38780675,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246127,
+        "-fno-tree-ter": 246079,
+        "-fno-inline": 246159
+      },
+      "encode": 5.968,
+      "decode": 9.951,
+      "sha256": "40fa4864e6a8f525d23d68bbe95e805bf7b2ef89661e7761e44166cc8d529a2a"
+    },
+    {
+      "name": "residual",
+      "stream": 244774,
+      "reader": 1840,
+      "total": 246614,
+      "ram": 38780675,
+      "option": "-fno-inline",
+      "builds": {
+        "": 246694,
+        "-fno-tree-ter": 246630,
+        "-fno-inline": 246614
+      },
+      "encode": 5.182,
+      "decode": 11.377,
+      "sha256": "5f5a259183014e96685c8b0a773717ca5b9344fceec5bb4d1671750fa0f9cefa"
+    },
+    {
+      "name": "specialized",
+      "stream": 244526,
+      "reader": 1776,
+      "total": 246302,
+      "ram": 38780675,
+      "option": "",
+      "builds": {
+        "": 246302,
+        "-fno-tree-ter": 246302,
+        "-fno-inline": 246414
+      },
+      "encode": 6.114,
+      "decode": 8.809,
+      "sha256": "2fa8de395bef957948392c534d22215c49fd909e4a36405f26f77ccd0ba22192"
+    },
+    {
+      "name": "competitive",
+      "stream": 244316,
+      "reader": 1920,
+      "total": 246236,
+      "ram": 38781699,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246300,
+        "-fno-tree-ter": 246236,
+        "-fno-inline": 246252
+      },
+      "encode": 6.003,
+      "decode": 9.416,
+      "sha256": "673c675b9b48fc361962a5954a77889367e1452c44ca949019edcb1d96eaa575"
+    },
+    {
+      "name": "deflate",
+      "total": 314267
+    }
+  ]
+}
