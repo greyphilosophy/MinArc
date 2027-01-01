@@ -1,0 +1,51 @@
+name: Twelve forecast measurement
+on:
+  push:
+    branches: [research/pr204-hindsight]
+permissions:
+  contents: read
+jobs:
+  price:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 745d5047e7cb15050617925b2eddd4679be957e1
+          path: fixture
+          sparse-checkout: research/transfer
+          persist-credentials: false
+      - name: Generate the pinned teacher
+        run: |
+          umask 077
+          g++ --version
+          cp -r fixture/research/transfer research/
+          python3 -m research.transfer.build
+      - name: Replay twelve streams
+        run: |
+          umask 077
+          python3 -u - <<'PY'
+          from research.shortest_x86.head_search.twelve import *
+          from research.shortest_x86.head_search.model import portable as head
+          from concurrent.futures import ThreadPoolExecutor
+          def replay(n):
+              w=Path(n).resolve()
+              w.mkdir()
+              b.compile_model(w,n,control if n in BASE else head)
+              path=w/'forecast'
+              with path.open('xb') as f:
+                  subprocess.run([w/'probe','SIGNALS',str(b.d.r.N)],stdout=f,check=True)
+              h=check_file(path,n,pins)
+              if n in BASE:
+                  assert h==(o.MAIN if n=='single_keep' else pins[n])
+              print(n,h)
+              return path
+          pins=reference()
+          with ThreadPoolExecutor(4) as executor:
+              files=dict(zip(SIZES,executor.map(replay,SIZES),strict=True))
+          for row in measure(files,{n:o.digest(f) for n,f in files.items()}):
+              print('MEASURE',json.dumps(row))
+          PY
