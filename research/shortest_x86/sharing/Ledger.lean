@@ -6,4 +6,4 @@ def price (p : Nat × Nat) := 1080 + 37781 + 4573 + 18249 + p.1 + p.2
 
 theorem minimum : measured.length = 52 ∧
     best (measured.map price) 571259 = 571239 ∧
-    571239 ∈ measured.map price := by native_decide
+    571239 ∈ measured.map price := by decide +kernel

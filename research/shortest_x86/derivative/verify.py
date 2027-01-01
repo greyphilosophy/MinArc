@@ -61,5 +61,5 @@ def price (p : Nat × Nat) := 1080 + 37781 + 4573 + 18249 + p.1 + p.2
 
 theorem minimum : measured.length = {len(pairs)} ∧
     choose (measured.map price) {control} = {best['total']} ∧
-    {best['total']} ∈ measured.map price := by native_decide
+    {best['total']} ∈ measured.map price := by decide +kernel
 """

@@ -8,55 +8,6 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
-## GPU mode for General
-
-Build the normal CPU tools with `bash core/build.sh`. On a Spark, use
-a Python environment with CUDA-enabled PyTorch for that machine's GPU
-and architecture. There is no new requirement for ordinary compression
-or decoding. Run this from the checkout on the machine doing the work.
-
-```sh
-python3 minarc.py gpu input.bin output.min
-python3 minarc.py decompress output.min restored.bin
-cmp input.bin restored.bin
-```
-
-`compress --gpu` also enables the candidate. If PyTorch or CUDA is
-unavailable, ordinary compression continues and JSON reports the reason.
-Use `--require-cuda` to fail instead. `--gpu-steps N` enables the same
-mode and sets 1–4096 updates per chunk (default 256). Empty files have
-no training chunks. To verify a Spark with a generated input or a file,
-run `python3 spark_gpu_check.py [input.bin]`. It requires CUDA and checks
-a byte-for-byte restore with CUDA hidden. Use `CUDA_VISIBLE_DEVICES` to
-select a device. Each invocation trains locally on one device, so two
-Sparks can process separate files independently.
-
-Ordinary GPU mode first checks a conservative arithmetic lower bound
-and skips CUDA initialization when every candidate is excluded. Strict
-CUDA and NumPy reference modes bypass this screen.
-
-GPU mode uses a 64-unit tanh network with a 256-way softmax. The
-previous byte selects an embedding. Zero starts each chunk. A full-batch
-Adam update uses the transition histogram and minimizes cross-entropy.
-For each context, the MDL fit compares the shared marginal distribution
-against three quantizations of the neural distribution. It minimizes
-ideal arithmetic bits plus serialized model bits, then selects the
-shortest actual packet across checkpoints at 64, 256, 1,024 and the
-requested last step, skipping steps beyond the budget. The candidate
-has to replay exactly and strictly improve on General to win.
-
-Use `python3 minarc.py compress input.bin output.min --neural-cpu` with
-NumPy for a CPU reference. Both paths train the same model, but floating
-point and model selection can differ across devices. Readers use integer
-frequencies and need neither library. Neural training is opt-in. JSON
-under `gpu` reports timings, per-checkpoint prices and member decisions
-before later whole-file competition.
-
-A winning member requires MNAE, tag 0x05. It stores the model length,
-decoded CRC32, quantized rows and a direct integer arithmetic stream.
-Zlib compresses only the frequency rows. Legacy MNAD XOR archives
-remain readable. See [the MDL experiment](GPU_MDL.md) for details.
-
 ## Automatic adaptive Hurwitz search
 
 After `bash core/build.sh`, ordinary General compression screens recurring

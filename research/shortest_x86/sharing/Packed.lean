@@ -60,7 +60,7 @@ theorem certificate :
     measured.length = 55 ∧ emitted.length = 112 ∧
     (20480,13230) ∈ measured ∧ price 13230 1076 = 571232 ∧
     571232 ∈ emitted ∧ emitted.all (fun n => decide (571232 ≤ n)) = true ∧
-    measured.all (fun r => decide (13230 ≤ r.2)) = true := by native_decide
+    measured.all (fun r => decide (13230 ≤ r.2)) = true := by decide +kernel
 
 theorem lowerBound (r : Nat × Nat) (h : r ∈ measured) (loader : Nat)
     (floorCost : 1076 ≤ loader) : 571232 ≤ price r.2 loader := by

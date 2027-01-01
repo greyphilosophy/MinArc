@@ -13,7 +13,7 @@ theorem sameRow (word h h' : Nat) (same : h%8 = h'%8) :
 
 theorem pairs : ((List.range 4).map (fun j =>
     ((List.range 8).filter (fun h => row 50283 h == j)).length)) = [2,2,2,2] := by
-  native_decide
+  decide +kernel
 
 -- Seven rows share an addressing loop, with disjoint regions.
 def address (bank key : Nat) := bank*256+key

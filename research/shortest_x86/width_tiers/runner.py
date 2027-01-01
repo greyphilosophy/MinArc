@@ -3,17 +3,19 @@ import json
 from ..champions.native import verify_pinned
 from ..suffix import bench
 from ..tempering.build import r
-from .model import MENU, generate
+from .model import generate
 from . import audit, repack
 from .audit import ledger
 
 
 def run(w,seed,cal,path,mode):
+    return rebuild(w, seed, cal, path, mode, audit.verify(), audit.read('grid'))
+
+
+def rebuild(w, seed, cal, path, mode, best, grid):
     start = r.clock()
-    best = audit.verify()
-    grid = audit.read('grid')
     w.mkdir()
-    for name in (MENU if mode=='bench' else [best['name']]):
+    for name in (grid if mode=='bench' else [best['name']]):
         source = w/name
         bench.run(source,seed,cal,path,[name],generate)
         expected = grid[name]

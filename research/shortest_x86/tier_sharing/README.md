@@ -1,70 +1,76 @@
-# Sharing neural state between vocabulary tiers
+# Three-tier words in standalone Calgary programs
 
-This manual CPU experiment isolates repeated word ranks on the full Calgary
-text trace. It leaves General and CUDA code unchanged. It cannot establish
-a full archive gain. First occurrences, spellings, other lanes, reconstruction
-of the original corpus and their costs are outside the rank codec.
+The opt-in x86-64 frontier compares two complete rank-based offers with
+the pinned 569,173-byte neural incumbent. The [rank experiment](RANK.md)
+describes the 25-way sharing screen. Its static test reader is not embedded
+in either full offer. Each program includes a freestanding reader.
 
-## Results
+| Component (bytes) | Independent | Warm/cold recall |
+|---|---:|---:|
+| Rank packet, including tags, lengths and mode | 433197 | 433191 |
+| Literal and dictionary events, including objects | 651107 | 651107 |
+| GEO after the first 4800 bytes | 37781 | 37781 |
+| Line breaks | 4573 | 4573 |
+| PIC | 18253 | 18253 |
+| Packed reader and first 4800 GEO bytes | 5571 | 5569 |
+| Loader, metadata and padding, net of omitted tail | 1076 | 1076 |
+| Complete ELF | 1151558 | 1151550 |
 
-The static Linux x86-64 reader recovered all 713,882 input bytes for every
-row in prices.csv in fresh working directories with empty environments.
-The best packet has 433,191 bytes. The independent control has 433,197.
-In the winner the hot stream stays at 169,571 bytes, warm grows by 12 to
-115,165 and cold shrinks by 18 to 85,590. Fully shared costs 434,090.
-A six-byte gain cannot pay for more than five extra bytes of specialized
-decoder code if strict improvement is required.
+All 14 files are recovered in manifest order. Sharing improves the rank
+packet by six bytes and the packed prefix by two. The incumbent wins by
+582,377 bytes. At fixed other charges the shared offer would require a
+residual of 68,729 bytes or fewer to win. This compares two explicit
+rank replacements. It does not test feeding rank features into the
+incumbent predictor.
 
-Each packet includes 20 bytes for count, magic with policy ID and three
-lengths, plus 62,845 bytes of padded tags (0, 10, 11). Each of the three
-range streams includes four final bytes. Zero-initialized weights and
-retrieval entries train during decoding and require no transmitted tables.
-The common stripped static reader adds 1,803,496 bytes, giving 2,236,687
-bytes for the winner including the reader. This exceeds the raw trace.
-The encoder is a separate 23,096-byte dynamically linked tool, unnecessary
-for recovery. No archive wrapper, checksum or executable launcher is charged.
-The reader is for trusted experimental packets.
+## Method
 
-The winning policy uses 1,728,512 bytes for model arrays versus 2,580,480
-independent. Process peak RSS in KiB from Linux wait4 includes process
-startup and buffers and can reflect the launcher. Timing columns give one
-local run in seconds per policy including I/O. The 25 encodes and decodes
-sum to 15.56 wall and 15.47 CPU seconds, excluding compilation, trace
-generation and the harness. Timing and RSS are diagnostics only.
+The pinned signal tape supplies the transformed lanes during encoding only.
+On the concatenated text lanes, runs of letters or high bytes up to length
+24 with a following delimiter participate in a move-to-front dictionary.
+Raw FF is escaped as FF 00. FF length spelling inserts a new word and FF FF
+takes a rank from the neural packet. All other bytes, including the two
+object lanes, are literals. A binary order-one adaptive range coder prices
+this residual. Each decoded repeat moves the selected word to the front.
+The reader reverses the original text transformations and uses the seed's
+line-break and raster streams. Regenerating GEO with the seed schedule
+must reproduce its original bytes exactly.
 
-## Search and certificate
+Both modes initialize all weights and caches from zero. They differ only in
+which recall bank handles cold references. The common reader reserves
+three arrays in BSS even when only two are used. The executable includes
+the policy ID. Neither mode transmits trained weights or needs the trace,
+the seed, installed libraries or an external dictionary to run.
 
-Ranks 0–127, 128–1151 and 1152–22263 use 7, 10 and 15 offset bits.
-The fixed sparse neural predictor uses 512 weights per bit position,
-signed clipping at 7 in int8 storage, scale 64, online updates and 851,968
-direct-mapped scalar recall entries per bank. All tiers use local previous
-offsets. Tag order determines the chronological update order across streams.
+[Receipts](calgary.json) separate common setup, incremental builds and
+standalone replay. Times are seconds. Add parent CPU and child user and
+system CPU for build costs. Peak RSS is in KiB. The metered round excludes
+historical seed, signal capture, incumbent discovery and exploratory builds.
+The two offers were replayed concurrently for this measurement. The CLI
+reruns them serially. Native replay copies each executable into its own empty
+directory with empty environment and closed input, checks exit and stderr,
+and compares every output byte. Only aggregate measurements are published.
 
-ID = 5 * weight partition + retrieval partition. Codes 0 through 4 are
-independent, hot+warm, hot+cold, warm+cold and all shared. ID 3 wins.
-SharedTiers.lean covers the five partitions up to bank renaming, formalizes
-update visibility and replay by chunks, and checks the unique minimum
-over all 25 measured tuples with any common reader charge. The price rows
-are empirical premises. The Lean proofs do not verify the C++ implementation
-or optimize other hyperparameters. The certificate applies to this frozen
-predictor only. No hardware training or additional dependencies in MinArc.
+[FullTiers.lean](FullTiers.lean) checks the lookup and rank-offset laws,
+the minimum of exactly these three measured totals and the residual bound.
+[SharedTiers.lean](SharedTiers.lean) covers bank sharing on the rank stream.
+The byte measurements and native executions are empirical evidence. Neither
+proof establishes correctness of a compiler or an unrestricted minimum.
 
-## Reproduction
+## Reproduce from the repository root
 
-Use Linux x86-64, g++ 14.2 with static libraries, Python 3 and Lean 4.19.
-NumPy is needed only to extract the trace. Keep all generated inputs and
-packets private. Run from this directory.
+Use Linux x86-64, Python 3.11+, NumPy, GCC/G++ 14.2, GNU binutils and Lean
+4.19. The search directory must be new and support executable files.
+Keep the inputs and all generated programs private.
 
-    g++ -O3 -std=c++17 -Wall -Wextra -Werror -s tier.cpp -o enc
-    g++ -Os -std=c++17 -Wall -Wextra -Werror -static -s -DREADER tier.cpp -o dec
-    python audit.py
-    lean -DwarningAsError=true SharedTiers.lean
-    python ranks.py /private/cache/signals /private/ranks.bin
-    python bench.py /private/ranks.bin > /private/replay.csv
+    cli=research/shortest_x86/frontier_cli.py
+    python3 "$cli" tier-sharing audit
+    python3 -m unittest research.shortest_x86.tier_sharing.test_full
+    lean -DwarningAsError=true research/shortest_x86/tier_sharing/FullTiers.lean
+    python3 "$cli" tier-sharing bench NEW_DIRECTORY SEED CALGARY SIGNALS INCUMBENT
 
-Compare ID, hot, warm, cold, packet and sha256 against prices.csv.
-Reader size can vary across builds. The benchmark checks the trace hash,
-framing, and byte identity for all candidates. The offline audit checks
-the numerical proof inputs, empty and boundary cases for all policies,
-truncation, trailing data and invalid policy IDs. Pin the independent
-control and winner using the hashes in prices.csv.
+The seed is the 571239-byte champions.bank.ANCHOR. SIGNALS uses the
+suffix.screen.PIN digest. INCUMBENT must match full.CONTROL. The command
+writes report.json and best.run after exact standalone checks. Toolchain
+changes may alter packaging. Reprice before applying this certificate
+to a different build. The full benchmark is manual.

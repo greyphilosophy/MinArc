@@ -66,7 +66,7 @@ def train (r : Rank) (hi : Bool) : Int :=
 theorem training : ∀ r : Rank, ∀ hi : Bool,
     zigzag (train r hi) < 8 ∧
     signedWeight ⟨zigzag (train r hi) % 8, Nat.mod_lt _ (by decide)⟩ = train r hi := by
-  native_decide
+  decide +kernel
 
 def put {A B : Type} [DecidableEq A] (f : A → B) (i : A) (v : B) :=
   fun j => if j = i then v else f j

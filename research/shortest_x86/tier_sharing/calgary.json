@@ -1,0 +1,80 @@
+{
+  "setup": {
+    "wall": 18.81427886700112,
+    "parent": 11.645336938000002,
+    "child_user": 6.823369,
+    "child_system": 0.761666
+  },
+  "rows": [
+    {
+      "name": "incumbent",
+      "sha": "d51ceefb3b4ea1df645868a3973680e8ab2d62db7570dddde4b2aabaa9fb75fb",
+      "total": 569173,
+      "native": {
+        "exact": true,
+        "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "size": 3141622,
+        "wall": 1316.0447471299995,
+        "user": 1307.592082,
+        "system": 6.20613,
+        "peak_KiB": 798748
+      }
+    },
+    {
+      "name": "independent",
+      "rank": 433197,
+      "residual": 651107,
+      "geo_tail": 37781,
+      "side": 22826,
+      "packed": 5571,
+      "loader_net": 1076,
+      "total": 1151558,
+      "sha": "dc07a4a0cbb8b51d6f4f7f7637f927a8a8862c8e3d06334f5e4a36bd5a557821",
+      "build": {
+        "wall": 4.956419613001344,
+        "parent": 0.09423974199999918,
+        "child_user": 4.025015,
+        "child_system": 0.858201
+      },
+      "native": {
+        "exact": true,
+        "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "size": 3141622,
+        "wall": 78.9066686810038,
+        "user": 77.989847,
+        "system": 0.5801769999999999,
+        "peak_KiB": 34560
+      }
+    },
+    {
+      "name": "warm_cold",
+      "rank": 433191,
+      "residual": 651107,
+      "geo_tail": 37781,
+      "side": 22826,
+      "packed": 5569,
+      "loader_net": 1076,
+      "total": 1151550,
+      "sha": "df5ebe867ae59e23a78125bf2ce5f94acdac6a4a06b4f749bbc6dcce716582d8",
+      "build": {
+        "wall": 5.462578747996304,
+        "parent": 0.13590422999999952,
+        "child_user": 4.635708000000001,
+        "child_system": 0.7054950000000002
+      },
+      "native": {
+        "exact": true,
+        "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+        "size": 3141622,
+        "wall": 83.09494356700452,
+        "user": 82.675444,
+        "system": 0.32345599999999997,
+        "peak_KiB": 34560
+      }
+    }
+  ],
+  "parent_KiB": 646176,
+  "build_child_KiB": 646176,
+  "files": 14,
+  "winner": "incumbent"
+}

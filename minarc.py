@@ -24,7 +24,7 @@ BANK_FLAG = 1 << 31
 # independent formats, so neither participates in this ordering.
 REVISIONS = (
     MAGIC, b"MNA2", b"MNA3", b"MNA4", b"MNA5",
-    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA", b"MNAB", b"MNAC", b"MNAD", b"MNAE",
+    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA", b"MNAB", b"MNAC",
 )
 FRAMED_FORMATS = {*REVISIONS, VARIABLE, b"MNX1"}
 IMPLICIT_BANK = {b"MNA3", b"MNA4", b"MNA5"}
@@ -33,8 +33,6 @@ FLAGGED_BANK = {*REVISIONS[5:], b"MNX1"}
 # The encoder selects the newest required revision. The reader uses the
 # same introduction points to reject newer tags in older archives.
 MEMBER_REVISION = {
-    b"\x05": b"MNAE",
-    b"\x04": b"MNAD",
     b"\x03": b"MNAC",
     b"\x01": b"MNAB",
     b"T": b"MNA2", b"E": b"MNA2",
@@ -194,7 +192,7 @@ def spatial_improves(candidate, incumbent):
 
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False,guild=False,hurwitz=False,auto_hurwitz=True,gpu=None):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False,guild=False,hurwitz=False,auto_hurwitz=True):
     if causal:
         from collections import Counter
         from optimization import generators, graph_codec
@@ -457,11 +455,6 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     if ledger is not None and len(ledger)>rows:
                         ledger[-1]['hurwitz_'+str(selected[1])]=len(selected)
                     buf=selected
-            if gpu is not None:
-                selected=gpu.offer(data,buf)
-                if selected is not buf:
-                    required.add(MEMBER_REVISION[selected[:1]])
-                    buf=selected
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
@@ -513,14 +506,6 @@ def decode_member(data, n, size, magic, members, temp):
     if data[:4] == b"OCF1" and not SLIM:
         from optimization import paq_filters
         return paq_filters.restore(data, n)
-    if tag == b"\x04":
-        check(not SLIM and tag in members, "invalid neural revision")
-        from optimization.gpu_legacy import decode
-        return decode(data,n)
-    if tag == b"\x05":
-        check(not SLIM and tag in members, "invalid arithmetic neural revision")
-        from optimization.neural_range import decode
-        return decode(data,n)
     if tag == b"\x03":
         check(not SLIM and tag in members, "invalid Hurwitz revision")
         from optimization.hurwitz import decode
@@ -663,7 +648,7 @@ def main():
         audit.add_argument("champion",type=Path)
         audit.add_argument("--keep",type=Path,help="retain raw controls in a new directory")
     for name in ("compress","decompress","test"):
-        p=commands.add_parser(name,aliases=["gpu"] if not SLIM and name=="compress" else [])
+        p=commands.add_parser(name)
         p.add_argument("source",type=Path)
         if name!="test":
             p.add_argument("destination",type=Path)
@@ -673,10 +658,6 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
-                p.add_argument("--neural-cpu",action="store_true",help="run the neural MDL search with NumPy")
-                p.add_argument("--gpu",action="store_true",help="train an optional CUDA predictor for each chunk")
-                p.add_argument("--require-cuda",action="store_true",help="enable GPU mode and fail if training is unavailable")
-                p.add_argument("--gpu-steps",type=int,help="CUDA updates per chunk (1..4096, default 256)")
                 p.add_argument("--spatial",action="store_true",
                                help="compare inferred bilevel layouts (requires SPB1 reader)")
                 p.add_argument("--forest",action="store_true",
@@ -747,15 +728,6 @@ def main():
         p.add_argument("--cache",type=Path)
         p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
     args=parser.parse_args()
-    use_gpu=not SLIM and args.mode in ("compress","gpu") and (
-        args.mode=="gpu" or args.gpu or args.neural_cpu or args.require_cuda or args.gpu_steps is not None)
-    if use_gpu:
-        if args.neural_cpu and (args.require_cuda or args.gpu or args.mode=="gpu"):
-            parser.error("use compress --neural-cpu without GPU flags")
-        if args.general_only or args.no_experts:
-            parser.error("GPU mode requires experts")
-        if args.gpu_steps is not None and not 1<=args.gpu_steps<=4096:
-            parser.error("--gpu-steps must be between 1 and 4096")
     if getattr(args,"forest",False) and (args.general_only or args.no_experts):
         parser.error("--forest requires online experts")
     if getattr(args,"paq",False) and (args.general_only or args.no_experts):
@@ -820,7 +792,6 @@ def main():
         cache=["--cache",entry]
     recipe=None
     walsh_report=None
-    gpu=None
     if getattr(args,"expand",None):
         from optimization import layout
         check(0<src.stat().st_size<=args.chunk_mib*MIB,"layout needs a nonempty single chunk")
@@ -859,10 +830,7 @@ def main():
             run("slim",["prepare",src],temp,out)
             check(digest(out)==EXPANDED,"expanded cache checksum failed")
             fmt="enwik9 expanded tree"
-        elif args.mode in ("compress","gpu"):
-            if use_gpu:
-                from optimization.gpu import Trainer
-                gpu=Trainer(args.gpu_steps or 256,args.require_cuda or args.neural_cpu,args.neural_cpu)
+        elif args.mode=="compress":
             flex=not SLIM and (args.global_tree or args.feedback)
             automatic=not SLIM and not (
                 args.no_auto or args.general_only or args.no_experts or args.no_joint or flex
@@ -877,7 +845,7 @@ def main():
                      joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,
                      paq=not SLIM and args.paq,causal=not SLIM and args.generators,forest=not SLIM and args.forest,
                      spatial=not SLIM and args.spatial,guild=not SLIM and args.guild,hurwitz=not SLIM and args.hurwitz,
-                     auto_hurwitz=not SLIM and not args.no_hurwitz,gpu=gpu)
+                     auto_hurwitz=not SLIM and not args.no_hurwitz)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -934,9 +902,6 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
-        if gpu is not None:
-            report["gpu"]=gpu.report
-            incumbent+=gpu.report["saved_bytes"]
         if "hurwitz_screen" in stats:
             report["hurwitz_screen"]=stats.pop("hurwitz_screen")
         if "hurwitz_saved" in stats:

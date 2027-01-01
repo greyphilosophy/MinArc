@@ -10,7 +10,7 @@ def wordSum (p : Profile) :=
 
 theorem bounds : ∀ p : Profile, ∀ r : Rank,
     wordSum p ≤ 16 ∧ distanceVote p r ≤ 65 ∧ runVote p r ≤ 16 ∧
-    magnitude p r ≤ 32 := by native_decide
+    magnitude p r ≤ 32 := by decide +kernel
 
 theorem voteBudget (w d u c : Profile) (i j k : Rank) :
     wordSum w + distanceVote d i + runVote u j + magnitude c k ≤ 129 := by
@@ -139,6 +139,6 @@ def full (r : Nat × Nat × Nat) := 61369 + r.2.1 + r.2.2
 theorem measured : prices.length = 8 ∧ full prices[0]! = 569148 ∧
     (prices.all fun r => 569148 ≤ full r) = true ∧
     (prices.tail.all fun r => 569614 ≤ full r) = true ∧
-    full prices[6]! = 569614 ∧ full prices[3]! = 569148 + 639 := by native_decide
+    full prices[6]! = 569614 ∧ full prices[3]! = 569148 + 639 := by decide +kernel
 
 end Hurwitz.Port

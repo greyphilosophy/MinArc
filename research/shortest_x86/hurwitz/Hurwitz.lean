@@ -9,7 +9,7 @@ def mass (p : Profile) (r : Rank) : Nat :=
 def total (p : Profile) := ((List.finRange 8).map (mass p)).sum
 
 theorem normalized : ∀ p : Profile, ∀ r : Rank,
-    0 < mass p r ∧ mass p r < total p := by native_decide
+    0 < mass p r ∧ mass p r < total p := by decide +kernel
 
 def wordVote (p : Profile) (r : Rank) := 16 * mass p r / total p
 def distanceVote (p : Profile) (r : Rank) := 1 + 64 * mass p r / total p
@@ -20,19 +20,19 @@ def runVote (p : Profile) (r : Rank) :=
 
 theorem boundedVotes : ∀ p : Profile, ∀ r : Rank,
     wordVote p r ≤ 16 ∧ distanceVote p r ≤ 65 ∧
-    mass p r ≤ tail p r ∧ runVote p r < 16 := by native_decide
+    mass p r ≤ tail p r ∧ runVote p r < 16 := by decide +kernel
 
 def signedWeight (r : Rank) : Int :=
   if r.val % 2 = 0 then Int.ofNat (r.val / 2) else -1 - Int.ofNat (r.val / 2)
 def zigzag (x : Int) : Nat := if x < 0 then 2*x.natAbs-1 else 2*x.natAbs
-theorem recover : ∀ r : Rank, zigzag (signedWeight r) = r.val := by native_decide
+theorem recover : ∀ r : Rank, zigzag (signedWeight r) = r.val := by decide +kernel
 
 def branch (p : Profile) (node : Nat) :=
   (((List.finRange 8).filter (fun r =>
     let x := 8+r.val
     x = node || x/2 = node || x/4 = node || x/8 = node)).map (mass p)).sum
 theorem weightSplit : ∀ p : Profile, ∀ n : Fin 8, n.val > 0 →
-    branch p n = branch p (2*n.val) + branch p (2*n.val+1) := by native_decide
+    branch p n = branch p (2*n.val) + branch p (2*n.val+1) := by decide +kernel
 
 -- A score update followed by periodic common discounting.
 def update (old cost : Profile → Nat) (halve : Bool) (p : Profile) :=
@@ -69,5 +69,5 @@ def cost (m : Fin 16) : Nat :=
 
 theorem measuredMinimum : prices.length = 16 ∧
     cost 3 = 1114518 ∧
-    ∀ m : Fin 16, cost 3 ≤ cost m := by native_decide
+    ∀ m : Fin 16, cost 3 ≤ cost m := by decide +kernel
 end Hurwitz

@@ -44,7 +44,7 @@ namespace Admission
 def prices : List (Nat × Nat) := {pairs}
 def size (p : Nat × Nat) := 42267 + 19102 + p.1 + p.2
 theorem checked : prices.length = 8 ∧ {best} ∈ prices.map size ∧
-    prices.all (fun p => decide ({best} ≤ size p)) = true := by native_decide
+    prices.all (fun p => decide ({best} ≤ size p)) = true := by decide +kernel
 
 theorem minimum (x : Nat × Nat) (hx : x ∈ prices) : {best} ≤ size x :=
   of_decide_eq_true (List.all_eq_true.mp checked.2.2 x hx)

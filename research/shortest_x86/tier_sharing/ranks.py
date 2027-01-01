@@ -6,7 +6,10 @@ import sys
 
 import numpy as np
 
-from bench import REFERENCE
+if __package__:
+    from .bench import REFERENCE
+else:
+    from bench import REFERENCE
 
 
 def ranks(words):

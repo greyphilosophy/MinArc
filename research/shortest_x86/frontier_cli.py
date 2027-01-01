@@ -40,6 +40,9 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    tiers=subs.add_parser('tier-sharing', help='price and replay both rank-sharing ELFs against the pinned incumbent')
+    tiers.add_argument('mode', choices=('audit','bench'))
+    tiers.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     port=subs.add_parser('forum-port',help='cross three forum features on the followers reader')
     port.add_argument('paths',type=Path,nargs=4,metavar='PATH')
     experts = subs.add_parser('causal-experts', help='price online Calgary expert graphs and layouts')
@@ -68,6 +71,9 @@ def main():
     fx=subs.add_parser('five-experts',help='price five neural mechanisms on the width-64 word model')
     fx.add_argument('mode',choices=('audit','bench','build','native'))
     fx.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    wr=subs.add_parser('width-recall',help='extend the width grid with ungated Recall + Clocks')
+    wr.add_argument('mode',choices=('audit','bench','build','native'))
+    wr.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     wt=subs.add_parser('width-tiers',help='compare neural widths with resident word tiers')
     wt.add_argument('mode',choices=('audit','bench','build','native'))
     wt.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -241,6 +247,18 @@ def main():
     hz.add_argument('corpus',type=Path,nargs='?')
     hz.add_argument('--output',type=Path)
     args=parser.parse_args()
+    if args.command=='tier-sharing':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.tier_sharing import full
+        if args.mode=='bench' and len(args.paths)==5:
+            report=full.run(*args.paths)
+        elif args.mode=='audit' and not args.paths:
+            report=full.audit_prices()
+        else:
+            tiers.error('audit takes no paths, bench needs NEW_DIRECTORY SEED CALGARY SIGNALS INCUMBENT')
+        print(json.dumps(report,indent=2))
+        return
     if args.command=='hurwitz':
         from hurwitz.search import run
         print(json.dumps(run(args),indent=2))
@@ -433,11 +451,14 @@ def main():
         else:
             contours.error('audit takes no paths, bench needs NEW_DIRECTORY PINNED_ELF CALGARY')
         return
-    if args.command in ('five-experts','width-tiers','word-retention','suffix','followers','vocabulary','sil','classage'):
+    if args.command in ('five-experts','width-recall','width-tiers','word-retention','suffix','followers','vocabulary','sil','classage'):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         if args.command=='five-experts':
             from research.shortest_x86.five_experts import audit, runner
+        elif args.command=='width-recall':
+            from research.shortest_x86.width_tiers import recall as audit
+            runner = audit
         elif args.command=='width-tiers':
             from research.shortest_x86.width_tiers import audit, runner
         elif args.command=='word-retention':

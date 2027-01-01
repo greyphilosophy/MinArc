@@ -150,6 +150,7 @@ Bytes decode(const Bytes &in) {
 }
 #endif
 
+#ifndef TIER_NO_MAIN
 int main(int argc,char **argv) try {
     check(argc>=3);
     std::ifstream f(argv[1],std::ios::binary|std::ios::ate);
@@ -172,3 +173,4 @@ int main(int argc,char **argv) try {
     std::cerr<<e.what()<<'\n';
     return 1;
 }
+#endif

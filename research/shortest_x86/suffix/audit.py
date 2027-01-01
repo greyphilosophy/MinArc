@@ -87,7 +87,7 @@ def size (pair : Nat × Nat) :=
 
 theorem certified : prices.length = {len(rows)} ∧
     {best} ∈ prices.map size ∧
-    prices.all (fun x => decide ({best} ≤ size x)) = true := by native_decide
+    prices.all (fun x => decide ({best} ≤ size x)) = true := by decide +kernel
 
 theorem minimum (x : Nat × Nat) (hx : x ∈ prices) : {best} ≤ size x :=
   of_decide_eq_true (List.all_eq_true.mp certified.2.2 x hx)
