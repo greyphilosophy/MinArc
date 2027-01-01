@@ -13,7 +13,12 @@ using U=unsigned;
 #ifndef PARALLEL
 #define PARALLEL 2
 #endif
-constexpr int K=MODE==1?PARALLEL:(MODE?2:1), W=256/K;
+constexpr int K=MODE==1?PARALLEL:(MODE?2:1);
+#ifndef EXPERT_WIDTH
+#define EXPERT_WIDTH (256/K)
+#endif
+constexpr int W=EXPERT_WIDTH;
+static_assert(W>0 && W<=256);
 static_assert(K==1 || K==2 || K==4 || K==8);
 static float rows[K][32768][W], weights[K][256][W], hidden[K][W];
 static unsigned short counts[1<<20][2];

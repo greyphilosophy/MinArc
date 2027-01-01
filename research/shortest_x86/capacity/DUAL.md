@@ -12,13 +12,14 @@ It does not use the multi-file Calgary transforms, learned dictionary or
 frozen model traces. The earlier 179 KB result measured only a transformed
 stream. This benchmark cannot establish a gain for that reader.
 
-Every model uses the same order 0–4 count prior, bit tree and total recurrent
-width. Expert weights start at zero. Distinct deterministic input perturbations
+Every model uses the same order 0–4 count prior, bit tree and input.
+The split comparison holds total width at 256. The four-expert sweep
+varies aggregate width from 128 through 512. Expert weights start at zero. Distinct deterministic input perturbations
 break symmetry. Ensemble members have separate embeddings, state and
 output weights, sharing only the prior and decoded history. The 256-wide
 control trains on the identical bit sequence. No model or side file is loaded.
 
-* Parallel averages probabilities and trains 2×128, 4×64 or 8×32 experts independently.
+* Parallel averages probabilities and trains each expert independently.
 * Residual adds the second score to the first logit and trains the second
   expert on the combined prediction error.
 * Specialized routes by whether the previous byte is ASCII lowercase.
@@ -32,9 +33,8 @@ initialization, architecture, parameters, routing, code and padding. The
 selected ELF itself specifies the choice. RAM is the zero-initialized load
 segment in bytes, including output, excluding stack and file mappings.
 Timings are wall seconds under five-way concurrency and exclude compilation.
-The 4×64 winner saves 287 stream bytes and adds 208 reader bytes versus
-1×256. Against 2×128 it saves 33 stream and 32 reader bytes. With plain
--Oz it also wins at 246,078 bytes. Sizes depend on the toolchain.
+At total width 256, 4×64 saves 287 stream bytes and adds 208 reader bytes versus
+1×256. Against 2×128 it saves 33 stream and 32 reader bytes. Across all widths, 4×96 wins. Sizes depend on the toolchain.
 
 | Width split | Stream | Reader | Complete ELF |
 |---|---:|---:|---:|
@@ -43,14 +43,25 @@ The 4×64 winner saves 287 stream bytes and adds 208 reader bytes versus
 | 4×64 | 244286 | 1728 | 246014 |
 | 8×32 | 244665 | 1728 | 246393 |
 
+With four experts, 96 units save 89 stream bytes over 64 while adding
+16 reader bytes. Moving from 96 to 128 adds 2 stream bytes, keeps the
+reader size unchanged and reserves 16,908,800 more bytes of data memory.
+
+| Shape | Stream | Reader | Complete ELF | Data segment |
+|---|---:|---:|---:|---:|
+| 4×32 | 244767 | 1728 | 246495 | 21871875 |
+| 4×64 | 244286 | 1728 | 246014 | 38780675 |
+| 4×96 | 244197 | 1744 | 245941 | 55689475 |
+| 4×128 | 244199 | 1744 | 245943 | 72598275 |
+
 Each architecture searches -Oz alone and with either -fno-tree-ter or
 -fno-inline. The smallest complete ELF for each is executed with empty
-working directory, empty environment and closed input (devnull). All seven
+working directory, empty environment and closed input (devnull). All ten
 outputs and the fast baseline matched exactly. Only locally built images
-are executed. The other fourteen variants contribute sizes only.
+are executed. The other twenty variants contribute sizes only.
 
 Dual.lean models idealized fixed-grid combinations, training signals and
-the gate direction. The certificate compares the 21 reported sizes. It
+the gate direction. The certificate compares the 30 reported sizes. It
 does not prove the floating-point implementation, actual measurements,
 or a minimum beyond that menu. The specialized routing rule and all rates
 are experimental choices.

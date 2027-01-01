@@ -10,7 +10,20 @@ import time
 from .. import standalone
 from optimization import sfx
 
-MODES = ('single256', 'parallel', 'residual', 'specialized', 'competitive', 'parallel4', 'parallel8')
+# C++ mode, expert count, per-expert recurrent width
+PLANS = {
+    'single256': (0, 1, 256),
+    'parallel': (1, 2, 128),
+    'residual': (2, 2, 128),
+    'specialized': (3, 2, 128),
+    'competitive': (4, 2, 128),
+    'parallel4': (1, 4, 64),
+    'parallel8': (1, 8, 32),
+    'parallel4x32': (1, 4, 32),
+    'parallel4x96': (1, 4, 96),
+    'parallel4x128': (1, 4, 128),
+}
+MODES = tuple(PLANS)
 SOURCE = Path(__file__).resolve().with_suffix('.cpp')
 
 
@@ -27,10 +40,9 @@ def replay(image, data):
 def candidate(data, mode):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        count = {"parallel4": 4, "parallel8": 8}.get(MODES[mode], 2)
-        architecture = MODES.index("parallel") if count > 2 else mode
+        architecture, count, width = PLANS[MODES[mode]]
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
-                 f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DLENGTH={len(data)}']
+                 f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
         subprocess.run([*flags, '-O3', '-DENCODE', SOURCE, '-o', 'encode'],
                        cwd=work, check=True)
         start = time.monotonic()
@@ -53,7 +65,8 @@ def candidate(data, mode):
         ram, = struct.unpack_from('<Q', builds[chosen], 64+56+40)
         elapsed = replay(image, data)
         blob = image.read_bytes()
-        return blob, dict(name=MODES[mode], stream=len(packet), reader=len(blob)-len(packet),
+        return blob, dict(name=MODES[mode], experts=count, width=width,
+                          stream=len(packet), reader=len(blob)-len(packet),
                           total=len(blob), ram=ram, option=chosen,
                           builds={k:len(v) for k,v in builds.items()}, encode=encode, decode=elapsed, sha256=sfx.sha(blob))
 
