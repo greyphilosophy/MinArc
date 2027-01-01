@@ -343,8 +343,12 @@ python3 research/shortest_x86/frontier_cli.py recall-depth audit
   export LEAN_PATH="$build"
   lean -DwarningAsError=true -o "$build/Orbits.olean" Orbits.lean
   lean -DwarningAsError=true -o "$build/OrbitGrid.olean" OrbitGrid.lean
-  lean -DwarningAsError=true JointPrices.lean
+  lean -DwarningAsError=true -o "$build/JointPrices.olean" JointPrices.lean
+  lean -DwarningAsError=true Character.lean
+  lean -DwarningAsError=true FilterPrices.lean
 )
+python3 -m unittest research.shortest_x86.orbits.test_filters
+python3 research/shortest_x86/frontier_cli.py orbit-filters audit
 python3 -m unittest research.shortest_x86.orbits.test_joint
 python3 research/shortest_x86/frontier_cli.py orbit-grid audit
 lean -DwarningAsError=true research/shortest_x86/orbits/Prices.lean

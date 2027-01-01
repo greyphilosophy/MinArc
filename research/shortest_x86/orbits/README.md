@@ -111,3 +111,6 @@ order in a fresh directory without input. The successful replay took
 1,541.729 seconds wall, 1,539.661 CPU seconds and 798,620 KiB peak child
 RSS. Total new benchmark CPU including the interrupted control was
 5,899.589 seconds. See joint-native.json for executable and output hashes.
+
+[Character filters and shared corrections](FILTERS.md) extends this
+grid with finite L-series filters and reaches 569,139 bytes.
