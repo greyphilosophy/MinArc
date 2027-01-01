@@ -45,6 +45,11 @@ theorem discountPreserves (old cost : Profile → Nat) (p q : Profile)
 -- The scheduler pays the rank cost plus the uniform within-shell cost.
 def programCost (cost : Rank → Nat) (radius : Fin 5) :=
   cost ⟨radius.val, by omega⟩ + [0,512,662,512,0][radius.val]!
+theorem programOrder (cost : Rank → Nat) (a b : Fin 5)
+    (h : programCost cost a ≤ programCost cost b) (base : Nat) :
+    base + programCost cost a ≤ base + programCost cost b :=
+  Nat.add_le_add_left h base
+
 def complete (xs : List Nat) := xs.mergeSort = List.range 16
 theorem coverage (xs : List Nat) (h : complete xs) (m : Fin 16) :
     m.val ∈ xs := by
@@ -57,7 +62,7 @@ theorem coverage (xs : List Nat) (h : complete xs) (m : Fin 16) :
 end Hurwitz
 
 namespace Hurwitz
-def prices : List (Nat × Nat) := [(557,1165576), (1376,1135850), (1376,1136612), (1536,1112982), (1312,1175885), (1568,1143800), (1504,1145321), (1696,1120531), (1344,1163997), (1568,1135412), (1568,1135476), (1824,1112705), (1504,1174606), (1792,1143402), (1760,1144429), (1952,1120275)]
+def prices : List (Nat × Nat) := [(562,1165576), (1376,1135850), (1376,1136612), (1536,1112982), (1312,1175885), (1568,1143800), (1504,1145321), (1696,1120531), (1344,1163997), (1568,1135412), (1568,1135476), (1824,1112705), (1504,1174606), (1792,1143402), (1760,1144429), (1952,1120275)]
 def cost (m : Fin 16) : Nat :=
   let p := prices[m.val]!
   p.1 + p.2

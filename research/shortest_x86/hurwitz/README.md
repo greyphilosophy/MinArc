@@ -31,7 +31,7 @@ No infinite series, float math or adaptive parameters are sent separately.
 
 The measured minimum is mask 3 at 1,112,982 stream + 1,536 other ELF
 bytes. Mask 11 saves 277 stream bytes but adds 288 reader bytes.
-The control is 1,166,133 bytes. There is no external selector, library,
+The control is 1,166,138 bytes. There is no external selector, library,
 model, cache or dictionary charge. Training is included in encoding.
 JSON records build, encoding, and verification CPU seconds, whole sweep CPU
 and wall seconds, and peak single child RSS in KiB. Verification includes

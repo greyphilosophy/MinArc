@@ -39,8 +39,8 @@ static void model(byte *data, word n, const byte *packet, word mask, int delta) 
 #endif
         for (int k=top;k>=0;k--) {
             byte *p=counts[base+node];
-            word a=p[0]+1,b=p[1]+1;
 #ifdef MINARC_HURWITZ
+            word a=p[0]+1,b=p[1]+1;
             if (t<header) split_weight(t,node,&a,&b);
             else {
                 a+=votes[2*node];
@@ -50,8 +50,10 @@ static void model(byte *data, word n, const byte *packet, word mask, int delta) 
                     if (w&1) a+=(w+1)/2; else b+=w/2;
                 }
             }
-#endif
             word mid=lo+(unsigned long)(hi-lo)*a/(a+b);
+#else
+            word mid=lo+(unsigned long)(hi-lo)*(p[0]+1)/(p[0]+p[1]+2);
+#endif
 #ifdef ENCODE
             word bit=(symbol>>k)&1;
 #else
