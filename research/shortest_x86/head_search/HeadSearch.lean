@@ -59,10 +59,10 @@ theorem residualTarget (y a b c d : Int) :
   omega
 
 theorem strictGain (main packed : Nat) :
-    main + packed + 61369 < 569173 ↔ main + packed ≤ 507803 := by omega
+    main + packed + 61369 < 569139 ↔ main + packed ≤ 507769 := by omega
 
 theorem safeCut (main floor packed : Nat) (lo : floor ≤ packed)
-    (h : 507803 < main + floor) : 569173 ≤ main + packed + 61369 := by omega
+    (h : 507769 < main + floor) : 569139 ≤ main + packed + 61369 := by omega
 
 -- Measured prefix losses in 10^-8 bits, indexed by switch mask.
 def losses : List Nat :=
@@ -80,3 +80,50 @@ theorem reversibleRanking (a b : Nat) (h : a < b) :
   exact ⟨b-a+1, 0, by omega⟩
 
 end MinArc.HeadSearch
+
+namespace MinArc.HeadEnvelope
+
+-- Each pair is (minimum Q24 charge, bytes emitted by the hindsight replay).
+-- The histogram and the arithmetic charge inequality are external premises.
+def measured : List (Nat × Nat) :=
+  [(66169549760204,493002), (65869283892979,490765),
+   (64344966431112,479408), (63652188925867,474246)]
+
+def floorBytes (q : Nat) := (q + 134217727) / 134217728
+
+theorem attained : measured.all (fun r => floorBytes r.1 == r.2) = true := by decide
+
+-- A selector's charge at each event is at least the minimum of the menu.
+theorem sumBound (rows : List (Nat × Nat)) (h : ∀ r ∈ rows, r.1 ≤ r.2) :
+    (rows.map Prod.fst).sum ≤ (rows.map Prod.snd).sum := by
+  induction rows with
+  | nil => simp
+  | cons r rs ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact Nat.add_le_add (h r (by simp)) (ih (fun p hp => h p (by simp [hp])))
+
+theorem selectorFloor (q bytes : Nat)
+    (minima : 63652188925867 ≤ q) (envelope : q ≤ 134217728 * bytes) :
+    474246 ≤ bytes := by omega
+
+theorem fourForecastGap (q bytes packed : Nat)
+    (minima : 63652188925867 ≤ q) (envelope : q ≤ 134217728 * bytes) :
+    511909 + 23706 ≤ bytes + 61369 + packed ∧
+    (14768 ≤ packed → 550383 ≤ bytes + 61369 + packed) := by
+  have := selectorFloor q bytes minima envelope
+  omega
+
+end MinArc.HeadEnvelope
+
+namespace MinArc.HeadEnvelope
+
+-- Numerators for the observed symbol. A rounded interpolation staying
+-- inside the range of its inputs cannot have a smaller charge.
+theorem inRange (loss : Nat → Nat)
+    (mono : ∀ a b, a ≤ b → b < 32768 → loss b ≤ loss a)
+    (a b c d mix : Nat) (hi : max (max a b) (max c d) < 32768)
+    (bound : mix ≤ max (max a b) (max c d)) :
+    loss (max (max a b) (max c d)) ≤ loss mix :=
+  mono _ _ bound hi
+
+end MinArc.HeadEnvelope

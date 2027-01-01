@@ -93,7 +93,7 @@ def emit(root, signals, shard, menu):
                 raise ValueError('control arithmetic mismatch')
             forecast.rename(root/(name+'.forecast'))
             row = dict(name=name, forecast=digest, main=main, groups=groups,
-                       max_packed_to_win=507803-main, seconds=time.monotonic()-start,
+                       max_packed_to_win=507769-main, target=569139, seconds=time.monotonic()-start,
                        arch=platform.machine())
             (root/(name+'.json')).write_text(json.dumps(row, indent=2)+'\n')
             print(json.dumps(row), flush=True)
@@ -127,7 +127,7 @@ def resume(root, seed, corpus, cache, menu):
     shutil.copy(root/(name+'-keys')/'winner.run', root/'best.run')
     if b.d.digest(root/'best.run') != best['sha']:
         raise ValueError('wrong winner')
-    (root/'report.json').write_text(json.dumps(dict(rows=rows,winner=name,best=best),indent=2))
+    (root/'report.json').write_text(json.dumps(dict(rows=rows,winner=name,best=best,delta_vs_main=best["total"]-569139),indent=2))
     return name, best
 
 

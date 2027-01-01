@@ -36,3 +36,13 @@ class Search(unittest.TestCase):
             (w/'backoff.h').write_text(trie)
             subprocess.run(['g++','-O2','-ffp-contract=off','-I',w,s.HERE/'test.cpp','-o',w/'test'],check=True)
             subprocess.run([w/'test'],check=True)
+
+    def test_envelope(self):
+        from .oracle import check
+        rows = [(0,0,66169549760204,493002), (1,5691684,65869283892979,490765),
+                (2,5308990,64344966431112,479408), (3,3012431,63652188925867,474246)]
+        check(rows)
+        with self.assertRaises(ValueError):
+            check(rows[:-1])
+        with self.assertRaises(ValueError):
+            check(rows+[(4,1,63652188925867,474245)])

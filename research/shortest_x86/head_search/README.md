@@ -31,8 +31,8 @@ A prefix cannot establish full-stream dominance.
 
 [HeadSearch.lean](HeadSearch.lean) checks the measured top two, abstract
 integer update properties and the strict price bound. It does not establish
-C++ floating-point equivalence. For this pinned 569,173-byte incumbent the
-arithmetic stream plus packed reader must fit in 507,803 bytes after accounting
+C++ floating-point equivalence. For this 569,139-byte single-bank benchmark the
+arithmetic stream plus packed reader must fit in 507,769 bytes after accounting
 for 61,369 fixed bytes. A lower bound on reader size can exclude a model only
 when the full stream plus that bound exceeds the budget.
 
@@ -84,3 +84,46 @@ for each serially. The native run compares every recovered byte before
 selecting the lowest measured total across 40 layouts. Allow substantial
 time and memory for standalone recovery. No new full-run result or minimum
 is claimed by the prefix screen.
+
+## How far can routing the four existing forecasts go?
+
+The single-bank control from main uses 493,002 arithmetic bytes, 14,768
+packed bytes and 61,369 fixed bytes. Its 569,139-byte total supersedes
+the 569,173-byte PR control as the target. Workers already running at
+5659209 should finish unchanged. Subtract 34 from their reported
+max_packed_to_win to compare with main. The newer worker reports the
+revised budget directly. The two hash controls are unchanged.
+
+From the merged checkout, supply the single_keep forecast and the original
+four-head bench directory. Optional extra arguments are raw forecasts on the
+same event sequence. No corpus or ordered forecasts are stored in Git.
+
+    python3 -m research.shortest_x86.head_search.oracle SINGLE_KEEP BENCH [EXTRA_FORECAST ...]
+
+For each coded decision, give the selector the outcome in advance and
+minimize the Q24 charge from quant/envelope.cpp. Skip the same 8,064
+implied decisions as the arithmetic coder. The arithmetic stream emitted
+by that selector attains the rounded lower bound in each of the four rows.
+
+| Cumulative menu | Minimum main bytes | With 61,369 fixed and zero packed bytes |
+|---|---:|---:|
+| Main single-bank | 493,002 | 554,371 |
+| Add PR recall control | 490,765 | 552,134 |
+| Add shared4096 | 479,408 | 540,777 |
+| Add shared22000 | 474,246 | 535,615 |
+
+The last row would cost 550,383 bytes at main's packed size, even assuming
+zero additional routing cost. That is a hypothetical budget. Decoding this
+hindsight stream would require information about the choices. It is not a
+standalone archive. Even with the entire packed section free, the gap to
+the repository's 511,909-byte witness is 23,706 bytes.
+
+The bound also applies to a mixture whose final quantized probability
+stays between the frozen forecasts at every event. The scanner checks
+nonincreasing charge over all 32,768 observed-symbol probabilities.
+The Lean proof assumes that property, the measured pointwise minima and
+the arithmetic envelope inequality. It verifies summation, rounding,
+and the resulting gap. Neither the scan nor the machine code is certified
+by this proof. New predictions outside the interval, feedback into model
+state, transforms, different fixed charges or a different coder can change
+the bound. No optimal hidden dimension follows from this experiment.
