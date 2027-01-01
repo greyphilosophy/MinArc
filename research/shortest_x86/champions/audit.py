@@ -111,11 +111,11 @@ def cost (x : Nat × Nat × Nat × Nat) :=
 
 theorem bounded : measured.length = 81 ∧
     {best} ∈ measured.map cost ∧
-    measured.all (fun x => decide ({best} ≤ cost x)) = true := by native_decide
+    measured.all (fun x => decide ({best} ≤ cost x)) = true := by decide +kernel
 
 theorem board : targets.length = 29 ∧
     (targets.filter (fun p => decide (p < {best}))).length = 16 ∧
-    {best} - 511909 = {best-511909} := by native_decide
+    {best} - 511909 = {best-511909} := by decide +kernel
 
 end CalgaryLedger
 """

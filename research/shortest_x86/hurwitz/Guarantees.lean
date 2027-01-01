@@ -14,10 +14,10 @@ def rounded (den num ticks : Nat) : Prop :=
 instance (d n k : Nat) : Decidable (rounded d n k) := by unfold rounded; infer_instance
 
 theorem shannon : ∀ p : Profile, ∀ r : Rank,
-    rounded (total p) (mass p r) (loss p r) ∧ loss p r ≤ 1692 := by native_decide
+    rounded (total p) (mass p r) (loss p r) ∧ loss p r ≤ 1692 := by decide +kernel
 
 theorem shellCost : ∀ i : Fin 5,
-    rounded [1,4,6,4,1][i.val]! 1 [0,512,662,512,0][i.val]! := by native_decide
+    rounded [1,4,6,4,1][i.val]! 1 [0,512,662,512,0][i.val]! := by decide +kernel
 
 abbrev Scores := Profile → Nat
 def prefer (s : Scores) (a b : Profile) := if s b < s a then b else a
@@ -69,7 +69,7 @@ theorem breakEven (baseReader basePayload reader payload : Nat) :
     (reader : Int) - baseReader < (basePayload : Int) - payload := by omega
 
 theorem measuredDeltas : cost 3 + 51620 = cost 0 ∧ cost 11 = cost 3 + 11 ∧
-    1824 - 1536 = 288 ∧ 1112982 - 1112705 = 277 := by native_decide
+    1824 - 1536 = 288 ∧ 1112982 - 1112705 = 277 := by decide +kernel
 
 -- Replay the adaptive scheduler, including strict improvements and mask ties.
 abbrev Mask := Fin 16

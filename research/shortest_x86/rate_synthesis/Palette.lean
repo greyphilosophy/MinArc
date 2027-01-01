@@ -48,7 +48,7 @@ theorem pair_coverage (a b : Nat) : (a,b) ∈ pairs ↔ a ≤ b ∧ b ≤ 16 := 
 set_option maxRecDepth 4096 in
 theorem count : pairs.length = 153 := by decide
 
-theorem distinct : pairs.Nodup := by native_decide
+theorem distinct : pairs.Nodup := by decide +kernel
 
 theorem tie_low {g h : Int} {a b : Nat} (hab : a ≤ b)
     (eq : unitCost g h a = unitCost g h b) : pick g h a b = min a b := by

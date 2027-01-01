@@ -73,7 +73,7 @@ theorem measuredMinimum :
     measured.length = 16 ∧ measured[{best['mask']}]? = some {best['packed']} ∧
     price {best['packed']} = {best['total']} ∧
     (∀ p ∈ measured, price {best['packed']} ≤ price p) ∧
-    price {best['packed']} + 15 ≤ price 13305 := by native_decide
+    price {best['packed']} + 15 ≤ price 13305 := by decide +kernel
 """
 
 

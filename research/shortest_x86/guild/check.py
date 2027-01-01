@@ -46,7 +46,7 @@ def validate(first,second):
 def certificate(rows):
     # Reuse the exact suffix accounting equation. Kernel reduction on ten rows.
     return audit.certificate(rows).replace('namespace Suffix','namespace GuildPrice').replace(
-        'end Suffix','end GuildPrice').replace('by native_decide','by decide')
+        'end Suffix','end GuildPrice').replace('by decide +kernel','by decide')
 
 
 def verify(folder=HERE):

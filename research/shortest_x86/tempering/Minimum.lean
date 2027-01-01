@@ -7,7 +7,7 @@ def measured : List (Nat × Nat × Nat) := [(42419, 496323, 13282), (42419, 4963
 def totals := measured.map fun x => price x.1 x.2.1 x.2.2
 
 theorem minimum : totals.length = 183 ∧ 570999 ∈ totals ∧
-    totals.all (fun n => decide (570999 ≤ n)) = true := by native_decide
+    totals.all (fun n => decide (570999 ≤ n)) = true := by decide +kernel
 
 theorem least : 570999 ∈ totals ∧ ∀ x ∈ totals, 570999 ≤ x :=
   finiteMin _ _ minimum.2.1 minimum.2.2

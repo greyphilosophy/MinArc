@@ -42,7 +42,7 @@ namespace Successors
 def prices : List (Nat × Nat) := {pairs}
 def size (x : Nat × Nat) := x.1 + x.2 + 42267 + 19102
 theorem checked : prices.length = {len(rows)} ∧ {best} ∈ prices.map size ∧
-    prices.all (fun x => decide ({best} ≤ size x)) = true := by native_decide
+    prices.all (fun x => decide ({best} ≤ size x)) = true := by decide +kernel
 theorem minimum (x : Nat × Nat) (hx : x ∈ prices) : {best} ≤ size x :=
   of_decide_eq_true (List.all_eq_true.mp checked.2.2 x hx)
 
