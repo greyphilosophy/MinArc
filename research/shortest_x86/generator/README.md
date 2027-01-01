@@ -94,3 +94,68 @@ of the winner matched every transition over the stream. Search took 112.13
 wall seconds and 49.09 CPU seconds including builds and checks, excluding
 training. This saves 2,771 bytes of predictor description. No residual
 stream was encoded.
+
+## Relabeling and complete Calgary archives
+
+    python3 -m optimization.x86 shtuka --relabel CALGARY_DIR OUT
+    python3 -m optimization.x86 generate-predictor --relabel CALGARY_DIR OUT
+    lean -DwarningAsError=true OUT/Witness.lean
+    lean -DwarningAsError=true OUT/generator.lean
+    lean -DwarningAsError=true OUT/archive.lean
+    OUT/archive.run > joined.bin
+
+Use either command with a fresh directory. A predictor.json checkpoint
+instead of CALGARY_DIR runs only the generator search. Witness.lean is
+emitted for the 990-state, 934-row format and requires old.hex and new.hex
+beside it. Check the Lean files explicitly. Keep these local outputs private.
+
+Start with the depth-four shared feature 7 plan. Reassign each row in order
+to maximize the sum of log(group size + 1) and the independent smoothed
+presence log likelihood across 256 bytes, less a penalty on absolute
+bit-length error for occupied cells. Statistics include the current row
+until reassignment. Update affected groups immediately. Restart from the
+original partition for each of three penalty weights (0, 0.5, 1). Price
+the initial partition and every one of 12 sweeps under both compiler flags.
+Each ledger contains 74 slots, including any repeated assignments. The
+smallest verified ELF wins independently for each task. The search does
+not enumerate all assignments or compare arbitrary decoder programs.
+
+For the manifest run, train on the joined bytes and encode a common rANS
+residual once. The first two bytes are literal. A five-byte state precedes
+the remaining stream. Scale cumulative count endpoints to 24 bits. The
+reader regenerates the exact count model before decoding symbols. Each
+archive contains the complete packet, stream, executable headers, output
+length and decoding code. It emits the concatenation in research/calgary.sha256
+order. The file names and split points are external to this benchmark.
+The generator and archive are separate alternatives. Never add their sizes.
+
+Relabel.lean proves the strict comparison criterion and the inverse rANS
+symbol step before refill. The generated witness uses native_decide to
+compare all count cells and history labels in the two packets. Price proofs
+certify measured lists. Native compilation, arithmetic implementation,
+normalization, verification and timing remain empirical. report.json includes
+trial details, timings and hashes. Total search costs include training,
+assignment updates, encoding, compilation and all native replays. The elapsed
+times for those phases overlap the total. They exclude writing reports and
+running Lean. Peak RSS is reported separately for parent and largest child.
+
+### Full manifest measurement (GCC 14.2, binutils 2.44)
+
+Both minima used sweep nine with zero magnitude penalty and -Oz. Of 934
+rows, 286 changed assignment. Sweep six reproduced the earlier 36,192-byte
+executable by SHA-256. Each set of 74 slots produced 38 distinct images.
+
+| Component in bytes | Initial | Selected |
+| --- | ---: | ---: |
+| Predictor packet including labels | 35711 | 34916 |
+| Generator overhead | 1251 | 1251 |
+| Complete generator | 36962 | 36167 |
+| Common rANS stream including bootstrap | 1254931 | 1254931 |
+| Combined reader and ELF overhead | 1601 | 1601 |
+| Complete joined-stream archive | 1292243 | 1291448 |
+
+All outputs matched the original machine or 3,141,622 joined corpus bytes.
+Search used 91.86 s wall, 18.51 s parent CPU and 71.04 s child CPU. Peak
+RSS was 113,688 KiB for both parent and largest child. Winner archive replay
+used 0.407 child CPU seconds. This experimental archive tests a static
+predictor. It remains substantially larger than the neural compressor.

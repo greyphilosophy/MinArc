@@ -217,8 +217,14 @@ static void quotient(void) {
 }
 #endif
 
+#ifdef LENGTH
+#include "residual.h"
+#endif
 #ifdef HOST
 int main(void) {
+#ifdef LENGTH
+    return encode();
+#endif
     if(fread(&model,1,sizeof model,stdin)!=sizeof model ||
        fread(history,1,sizeof history,stdin)!=sizeof history) return 2;
 #else
@@ -256,6 +262,10 @@ void decode(void) {
     return ferror(stdout);
 #else
     quotient();
+#ifdef LENGTH
+    restore();
+#else
     emit(&model);
+#endif
 #endif
 }

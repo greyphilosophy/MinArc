@@ -150,6 +150,7 @@ def main():
     modes.add_argument('--audit',action='store_true')
     modes.add_argument('--generator',action='store_true',help='synthesize an exact standalone predictor generator')
     modes.add_argument('--shared-rules',action='store_true',help='discover shared laws for exact predictor rows')
+    modes.add_argument('--relabel',action='store_true',help='reassign shared predictor groups and price complete executables')
     modes.add_argument('--futures',action='store_true',help='synthesize a recursive byte-history predictor and measure all futures')
     state.add_argument('inputs',type=Path,nargs='?')
     state.add_argument('directory',type=Path,nargs='?')

@@ -37,3 +37,9 @@ jobs:
           lean -DwarningAsError=true research/shortest_x86/generator/Rules.lean
           lean -DwarningAsError=true research/shortest_x86/generator/SharedPrices.lean
           python3 -m unittest research.shortest_x86.generator.test_rules
+      - name: Check relabeling and standalone residuals
+        run: |
+          lean -DwarningAsError=true research/shortest_x86/generator/Relabel.lean
+          lean -DwarningAsError=true research/shortest_x86/generator/GeneratorMinimum.lean
+          lean -DwarningAsError=true research/shortest_x86/generator/ArchiveMinimum.lean
+          python3 -m unittest research.shortest_x86.generator.test_relabel
