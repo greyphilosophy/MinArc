@@ -1,4 +1,4 @@
-import ArithmeticCoder
+import proofs.ArithmeticCoder
 namespace MinArc.ArithmeticCoder.Machine
 
 def splitWord (l h p : Nat) : BitVec 32 :=
