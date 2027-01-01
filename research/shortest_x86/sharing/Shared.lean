@@ -80,7 +80,7 @@ def order : Array Nat := #[2,6,3,15,0,1,5,12,4,11,7,9,8,14,10,13]
 def inverse : Array Nat := #[4,5,0,2,8,6,1,10,12,11,14,9,7,15,13,3]
 theorem measuredPermutation :
     ∀ i : Fin 16, order[inverse[i.val]!]! = i.val ∧
-      inverse[order[i.val]!]! = i.val := by native_decide
+      inverse[order[i.val]!]! = i.val := by decide +kernel
 
 -- Forward folding reads the current group before storing its result.
 theorem noOverwrite (width i j : Nat) (hw : 1 ≤ width) (h : i < j) :

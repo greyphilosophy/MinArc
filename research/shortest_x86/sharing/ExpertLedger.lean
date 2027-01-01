@@ -5,4 +5,4 @@ def prices : List (Nat × Nat) := [(496323, 13233), (496323, 13247), (496319, 13
 
 theorem measured_minimum : prices.length = 12 ∧
     571239 ∈ prices.map cost ∧
-    prices.all (fun p => decide (571239 ≤ cost p)) = true := by native_decide
+    prices.all (fun p => decide (571239 ≤ cost p)) = true := by decide +kernel

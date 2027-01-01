@@ -3,7 +3,44 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  axioms:
+    name: Lean axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+      - run: python3 -m unittest proofs.test_audit_axioms
+      - run: python3 proofs/audit_axioms.py
+  bridge:
+    name: Rattle bridge axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.33.1
+      - run: bash proofs/check_bridge_axioms.sh
   check:
+    needs: [axioms, bridge, conformance]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require both audits and conformance
+        run: |
+          test "${{ needs.axioms.result }}" = success
+          test "${{ needs.bridge.result }}" = success
+          test "${{ needs.conformance.result }}" = success
+  conformance:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

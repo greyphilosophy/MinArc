@@ -115,6 +115,6 @@ theorem fixturePrices :
     (measured.all fun (b,a,f) => f ≤ a && a ≤ b) = true ∧
     (measured.map Prod.fst).sum = 13151 ∧
     (measured.map (fun x => x.2.1)).sum = 12762 ∧
-    (measured.map (fun x => x.2.2)).sum = 12745 := by native_decide
+    (measured.map (fun x => x.2.2)).sum = 12745 := by decide +kernel
 
 end Hurwitz.Automatic

@@ -6,9 +6,9 @@ def price (p : Nat × Nat) := 1080 + 37781 + 4573 + 18249 + p.1 + p.2
 
 theorem minimum : measured.length = 14 ∧
     choose (measured.map price) 571230 = 571230 ∧
-    571230 ∈ measured.map price := by native_decide
+    571230 ∈ measured.map price := by decide +kernel
 
 theorem sevenMinimum :
     let prices := (measured.drop 2).map price
     prices.length = 12 ∧ 571244 ∈ prices ∧
-    (∀ n ∈ prices, 571244 ≤ n) := by native_decide
+    (∀ n ∈ prices, 571244 ≤ n) := by decide +kernel

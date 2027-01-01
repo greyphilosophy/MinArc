@@ -144,6 +144,6 @@ def cost (m : Fin 16) : Nat :=
 
 theorem measuredMinimum : prices.length = 16 ∧
     cost {winner['mode']} = {winner['total']} ∧
-    ∀ m : Fin 16, cost {winner['mode']} ≤ cost m := by native_decide
+    ∀ m : Fin 16, cost {winner['mode']} ≤ cost m := by decide +kernel
 end Hurwitz
 """

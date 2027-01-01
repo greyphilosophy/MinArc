@@ -140,7 +140,7 @@ def measured : List (Nat × Nat × Nat) := {sizes}
 def totals := measured.map fun x => price x.1 x.2.1 x.2.2
 
 theorem minimum : totals.length = {len(rows)} ∧ {best} ∈ totals ∧
-    totals.all (fun n => decide ({best} ≤ n)) = true := by native_decide
+    totals.all (fun n => decide ({best} ≤ n)) = true := by decide +kernel
 
 theorem least : {best} ∈ totals ∧ ∀ x ∈ totals, {best} ≤ x :=
   finiteMin _ _ minimum.2.1 minimum.2.2

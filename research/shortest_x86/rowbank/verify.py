@@ -17,7 +17,7 @@ def certificate(report):
 theorem sevenMinimum :
     let prices := (measured.drop 2).map price
     prices.length = 12 ∧ {best} ∈ prices ∧
-    (∀ n ∈ prices, {best} ≤ n) := by native_decide
+    (∀ n ∈ prices, {best} ≤ n) := by decide +kernel
 """
 
 

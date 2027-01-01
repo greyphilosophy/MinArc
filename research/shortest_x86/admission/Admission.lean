@@ -44,7 +44,7 @@ theorem unaffected {α : Type} (m : Nat → α) (i j : Nat) (x : α)
     (accept : Bool) (h : j ≠ i) : write m i x accept j = m j := by
   simp [write, h]
 
-theorem coldSlot : 32 * (Nat.log2 1 + 1) + Nat.log2 1 + 1 = 33 := by native_decide
+theorem coldSlot : 32 * (Nat.log2 1 + 1) + Nat.log2 1 + 1 = 33 := by decide +kernel
 
 theorem bucketBound (age uses : Nat) (a : age ≤ 22) (u : uses ≤ 22) :
     32*age+uses < 1024 := by omega
@@ -53,7 +53,7 @@ def partner (i : Nat) := 1 + ((i-1) ^^^ 2048)
 theorem partnerCheck : (List.range 4096).all (fun j =>
     decide (1 ≤ partner (j+1) ∧ partner (j+1) ≤ 4096 ∧
       partner (j+1) ≠ j+1 ∧ partner (partner (j+1)) = j+1)) = true := by
-  native_decide
+  decide +kernel
 
 theorem slotBound (cursor : Nat) :
     1 ≤ 1 + cursor % 4096 ∧ 1 + cursor % 4096 ≤ 4096 := by omega

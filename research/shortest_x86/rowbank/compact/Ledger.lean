@@ -5,4 +5,4 @@ theorem measuredMinimum :
     measured.length = 16 ∧ measured[15]? = some 13144 ∧
     price 13144 = 571083 ∧
     (∀ p ∈ measured, price 13144 ≤ price p) ∧
-    price 13144 + 15 ≤ price 13305 := by native_decide
+    price 13144 + 15 ≤ price 13305 := by decide +kernel

@@ -6,7 +6,7 @@ def allowed : List (Nat × Nat) := [(0,2),(1,2),(9,1)]
 
 theorem synthesized : ∀ p ∈ allowed,
     (slots p.1 p.2).length = 7 ∧ (slots p.1 p.2).Nodup ∧
-    ∀ i ∈ slots p.1 p.2, i < 16 := by native_decide
+    ∀ i ∈ slots p.1 p.2, i < 16 := by decide +kernel
 
 theorem partition (k i : Nat) (hk : k < 20) (hi : i < 16) :
     k < 20+i ∧ 20+i < 36 := by omega
