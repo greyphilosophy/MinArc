@@ -6,6 +6,10 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args and args[0] in ('-h','--help'):
+        print('Calgary obj2 joint expansion: obj-expand [build ROOT WORK PLAN | native CAL WORK PLAN]',flush=True)
+    if args and args[0] == 'obj-expand':
+        sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.obj_gradient.prices', *args[1:]]))
     if args and args[0] == 'obj-gradient':
         sys.exit(subprocess.call([sys.executable, root/'obj_gradient/audit.py', *args[1:]]))
     if args and args[0]=='calgary-split':
