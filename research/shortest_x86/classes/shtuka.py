@@ -188,6 +188,10 @@ def audit(report):
 
 
 def run(args):
+    if getattr(args,'relabel',False):
+        from research.shortest_x86.generator.relabel import run as optimize
+        require(len({signature(plan) for plan in PLANS}) == 1)
+        return optimize(args.inputs,args.directory)
     if getattr(args,'generator',False) or getattr(args,'shared_rules',False):
         from research.shortest_x86.generator.search import generate
         require(len({signature(plan) for plan in PLANS}) == 1)

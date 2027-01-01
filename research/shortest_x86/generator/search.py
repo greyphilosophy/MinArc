@@ -85,15 +85,19 @@ def verify(image, expected):
         return timing
 
 
-def build(w,model,packed,plan,flags,classes=b''):
+def build(w,model,packed,plan,flags,classes=b'',archive=None):
     t = clock()
     expected,labels,ids = packed
     args = ['gcc','-std=c11','-Wall','-Werror','-fno-pie',
             f"-DSTATES={len(model['states'])}", f"-DROWS={len(model['rows'])}",
             *[f'-D{k}={v}' for k,v in zip(('FORM','SUPPORT','FEATURES','LIMIT','DEPTH'),plan)]]
     src = HERE/'machine.c'
-    call(w,*args,'-O3','-DHOST','-no-pie',src,'-o','host')
-    packet = call(w,'./host',data=expected+(ids if plan[0]==2 else labels)+classes)
+    if archive is not None:
+        expected,packet = archive
+        args.append(f'-DLENGTH={len(expected)}')
+    else:
+        call(w,*args,'-O3','-DHOST','-no-pie',src,'-o','host')
+        packet = call(w,'./host',data=expected+(ids if plan[0]==2 else labels)+classes)
     (w/'packet').write_bytes(packet)
     call(w,'as','--64','--defsym',f'SIZE={len(expected)}',LINK/'direct.S','-o','emit.o')
     setup = elapsed(t)
@@ -204,8 +208,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path,help='predictor.json or Calgary manifest directory')
     parser.add_argument('out',type=Path)
-    parser.add_argument('--shared-rules',action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--relabel',action='store_true')
+    mode.add_argument('--shared-rules',action='store_true')
     args = parser.parse_args(argv)
+    if args.relabel:
+        from .relabel import run
+        print(run(args.source,args.out))
+        return
     print(generate(args.source,args.out,args.shared_rules))
 
 
