@@ -12,6 +12,9 @@ if __name__=='__main__':
         sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.obj_gradient.prices', *args[1:]]))
     if args and args[0] == 'obj-gradient':
         sys.exit(subprocess.call([sys.executable, root/'obj_gradient/audit.py', *args[1:]]))
+    if args and args[0]=='transitions':
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.inheritance.transitions', *args[1:]]))
     if args and args[0]=='calgary-split':
         module = 'bench' if args[1:2] == ['bench'] else 'audit'
         extra = args[2:] if module == 'bench' else args[1:]

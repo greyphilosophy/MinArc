@@ -358,6 +358,14 @@ python3 research/shortest_x86/frontier_cli.py recall-depth audit
 python3 -m unittest research.shortest_x86.inheritance.test_model
 python3 -m optimization.x86 inheritance audit
 (
+  cd research/shortest_x86/inheritance
+  export LEAN_PATH="$build"
+  lean -DwarningAsError=true -o "$build/Transitions.olean" Transitions.lean
+  lean -DwarningAsError=true TransitionPrices.lean
+)
+python3 -m unittest research.shortest_x86.inheritance.test_transitions
+python3 -m optimization.x86 transitions audit
+(
   cd research/shortest_x86/split
   lean -DwarningAsError=true -o "$build/Gap.olean" Gap.lean
   LEAN_PATH="$build" lean -DwarningAsError=true SplitPrices.lean

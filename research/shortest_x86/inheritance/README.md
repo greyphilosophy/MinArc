@@ -79,3 +79,44 @@ load varied. Eight successful replays cost 17,809.96 CPU seconds.
 Two signal-9 attempts on the eight-bank control and state-only reset
 added 2,645.70 CPU seconds before successful retries. Total measured
 CPU including diagnostics, pricing and interruptions was 26,768.16 seconds.
+
+## Individual transition schedules
+
+Run `python3 -m optimization.x86 transitions audit` or
+`python3 -m optimization.x86 transitions bench OUT SEED CALGARY SIGNALS`
+with the inputs above. Three workers price the new schedules. The benchmark
+checks all layout hashes, replays the best new reader and rebuilds and
+replays the winning control. The original run reused its pinned control
+ELF and prices, then independently replayed it.
+
+Use positive ideal savings from the one-bank state reset in loss.json to
+nominate boundaries before bib, progl, progp, obj1 and obj2. This is an
+in-sample heuristic. At these boundaries reset the recurrent vector,
+halve it, or restore the snapshot taken just before the previous file.
+Save the outgoing vector before applying any change. Mixed resets on
+estimated savings of at least four bytes and halves otherwise, also
+halving the correction row on entry to the binary group. Compile the masks
+into each reader. All other transitions carry the learned state forward.
+
+| Schedule | Main | Packed | Full ELF |
+|---|---:|---:|---:|
+| Carry | 493002 | 14768 | 569139 |
+| Reset | 492999 | 14790 | 569158 |
+| Half | 492995 | 14807 | 569171 |
+| Restore | 492994 | 14785 | 569148 |
+| Mixed | 492996 | 14849 | 569214 |
+
+Each total includes the same 61,369 fixed bytes and all reader changes.
+Lean checks the abstract snapshot rule and the minimum over five schedules
+times four layouts. It does not certify other schedules, floats or generated
+machine code. Compiled tests exercise all twelve IDs and repeated calls.
+All four forecasts passed arithmetic readback. Carry and restore recovered
+3,141,622 bytes exactly in standalone tests. Restore needs ten fewer packed
+bytes to win outright at the same main size.
+
+New pricing cost 3,206.47 CPU seconds. Restore took 2,043.25 seconds elapsed
+and control 1,390.00 on retry, peaking at 798,620 and 798,492 KiB respectively.
+Total recorded CPU including the initial signal-9 control interruption was
+8,837.47 seconds. Individual timings are in transitions.json and
+transition-native.json. As above, shared input preparation, prior control
+pricing, development, tests, proofs and CI are excluded.
