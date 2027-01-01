@@ -136,3 +136,16 @@ Pricing took 457.635 CPU seconds (460.002 elapsed). The losing pair
 received arithmetic replay only. The 569,371-byte winner retains its
 original standalone verification. Nine masks cover 18 layouts, leaving
 23 masks and 46 layouts pending.
+
+### Shared + clocks
+
+Mask 5 cost 493,498 main + 14,582 packed + 61,369 fixed = 569,449
+bytes on full Calgary. Columns cost 569,456. Relative to clocks alone,
+shared successors saved 54 main bytes and added 124 packed bytes.
+The 70-byte net increase exceeds the standalone shared penalty of
+39 bytes by 31. This gives a −31 byte interaction.
+
+Pricing and arithmetic replay used 369.050 CPU seconds (380.787 elapsed).
+The losing image was not separately executed. The existing 569,371-byte
+winner retained its verified native receipt. Ten masks cover 20 measured
+layouts, leaving 22 masks and 44 layouts pending.
