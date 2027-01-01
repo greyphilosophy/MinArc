@@ -39,9 +39,10 @@ class Experts(unittest.TestCase):
                         raise RuntimeError('simulated failure')
                     args[2].write_bytes(b'OCX1'+bytes(length))
                 dest.write_bytes(b'OCM1'+bytes(100))
-        for length,winner in [(99,b'OCX1'),(100,b'OCM1'),(101,b'OCM1'),(None,b'OCM1')]:
-            with tempfile.TemporaryDirectory() as td, patch.object(minarc,'run',simulate):
-                self.assertEqual(minarc.member(bytes(range(256))*16,Path(td))[:4],winner)
+        for payload in (bytes(range(256))*16, bytes(range(256))*4, bytes(range(128))):
+            for length,winner in [(99,b'OCX1'),(100,b'OCM1'),(101,b'OCM1'),(None,b'OCM1')]:
+                with tempfile.TemporaryDirectory() as td, patch.object(minarc,'run',simulate):
+                    self.assertEqual(minarc.member(payload,Path(td))[:4],winner)
 
 
 if __name__=='__main__':
