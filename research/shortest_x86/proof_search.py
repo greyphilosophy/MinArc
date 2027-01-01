@@ -211,6 +211,11 @@ def check(lean, path):
 
 
 def main():
+    if sys.argv[1:2] == ["neural-improve"]:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.neural_improve.search import main as improve_search
+        sys.argv.pop(1)
+        return improve_search()
     if sys.argv[1:2] == ["compact-routes"]:
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
         from research.shortest_x86.compact_routes.cli import main as compact_search
