@@ -14,8 +14,8 @@ def read(name):
     return json.loads((HERE/(name+'.json')).read_text())
 
 
-def candidates(grid):
-    r.check(list(grid)==list(MENU))
+def candidates(grid, menu=MENU):
+    r.check(list(grid)==list(menu))
     rows = []
     for name,cell in grid.items():
         report, repack = cell['forecast'], cell['repack']
@@ -38,7 +38,7 @@ def candidates(grid):
             suffix.price(merged)
             rows.append(dict(row,name=name,main=raw['main']))
     r.check(len({x['sha'] for x in rows})==len(rows))
-    r.check(len({cell['forecast']['rows'][0]['forecast'] for cell in grid.values()})==len(MENU))
+    r.check(len({cell['forecast']['rows'][0]['forecast'] for cell in grid.values()})==len(menu))
     return rows
 
 

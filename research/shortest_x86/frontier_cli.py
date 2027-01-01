@@ -65,9 +65,11 @@ def main():
     group=subs.add_parser('neural-groups',help='bound and group the cross4096 neural stream')
     group.add_argument('mode',choices=('audit','bench','screen','native'))
     group.add_argument('paths',type=Path,nargs='*',metavar='PATH')
-    wt=subs.add_parser('width-tiers',help='compare neural widths with resident word tiers')
-    wt.add_argument('mode',choices=('audit','bench','build','native'))
-    wt.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    for command, help_text in [('width-tiers','compare neural widths with resident word tiers'),
+                               ('width-recall','extend the width grid with ungated Recall + Clocks')]:
+        wt=subs.add_parser(command,help=help_text)
+        wt.add_argument('mode',choices=('audit','bench','build','native'))
+        wt.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     word_retention=subs.add_parser('word-retention',help='price word admission, replacement and resizing on Calgary')
     word_retention.add_argument('mode',choices=('audit','bench','build','native','joint','adaptive'))
     word_retention.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -430,10 +432,13 @@ def main():
         else:
             contours.error('audit takes no paths, bench needs NEW_DIRECTORY PINNED_ELF CALGARY')
         return
-    if args.command in ('width-tiers','word-retention','suffix','followers','vocabulary','sil','classage'):
+    if args.command in ('width-recall','width-tiers','word-retention','suffix','followers','vocabulary','sil','classage'):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-        if args.command=='width-tiers':
+        if args.command=='width-recall':
+            from research.shortest_x86.width_tiers import recall as audit
+            runner = audit
+        elif args.command=='width-tiers':
             from research.shortest_x86.width_tiers import audit, runner
         elif args.command=='word-retention':
             from research.shortest_x86.word_retention import audit, runner

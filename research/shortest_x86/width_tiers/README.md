@@ -117,3 +117,38 @@ is `a037789bc8097c422fd515b2059ce9473cdf2d13e3f5eb251ce6d1b78775d9bd`.
 The replay took 1,467.116 CPU seconds and 1,473.419 wall seconds with
 797,852 KiB peak child RSS. Total new metered CPU including search
 was 6,336.301 seconds. See native.json for the output digest.
+
+## Ungated Recall + Clocks at width 64
+
+The separate `width-recall` command adds one model to the frozen eight
+above. Only WIDTH changes relative to association mask 6. It uses 512
+recall neighbors per preceding byte, a clock coefficient of (64+i)/128,
+the original lexical policy and no input gate. Its four full Calgary
+prices include the same 61,369 fixed bytes.
+
+| Columns | Key | Main | Packed | Total |
+| --- | ---: | ---: | ---: | ---: |
+| yes | 0 | 493118 | 14783 | 569270 |
+| yes | 87 | 493118 | 14781 | 569268 |
+| no | 0 | 493118 | 14804 | 569291 |
+| no | 87 | 493118 | 14799 | 569286 |
+
+Compared with the cheapest w64_base image, the stream saves 338 bytes
+and packing adds 328. The net saving is 10 bytes. Recall.lean checks
+the two four-layout minima, the minimum across all 36 prices, the
+clock range and conditional integer score bounds. These results do
+not cover other widths with recall or certify machine code semantics.
+
+New CPU seconds were 534.713 for forecasting, arithmetic replay and
+initial builds, 10.447 for repacking and 1,417.597 for native verification
+(1,962.757 total). Corresponding elapsed seconds were 572.288, 10.254
+and 1,418.900. Native peak child RSS was 807,196 KiB. The isolated
+winner reproduced all 3,141,622 bytes of the 14 files exactly.
+The CLI reports archived grid costs separately. Input preparation,
+proof checks and CI are outside these benchmark timings.
+
+Run `python3 research/shortest_x86/frontier_cli.py width-recall audit`
+from the repository root. Replace audit with
+`native NEW_DIRECTORY SEED CALGARY SIGNALS` for a pinned rebuild and
+standalone replay. Build mode skips replay and bench rebuilds all nine
+models. The original width-tiers command retains its eight-model scope.
