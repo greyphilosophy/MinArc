@@ -46,8 +46,7 @@ bash research/shortest_x86/hurwitz/check.sh
 
 CALGARY is the manifest-order concatenation. The second command also
 accepts a directory of existing base, auto and full CLI outputs and JSON
-receipts as its last argument. Results of the full corpus comparison
-are recorded on the PR. [Fixture receipts](automatic.json) give input and
+receipts as its last argument. See the [full Calgary receipts](auto-calgary.json). [Fixture receipts](automatic.json) give input and
 output hashes, helper size, per-case CPU, wall time, peak process RSS,
 and trial sizes. All counts below include full independent archives.
 
@@ -81,3 +80,24 @@ from the earlier `auto` stages. It includes raw, prior and selected sizes
 excluding shared framing, mode/size pairs for probes and full trials,
 reason, CPU and elapsed nanoseconds. `hurwitz_saved` is the sum of actual
 member savings. Top-level timing includes this stage.
+
+## Calgary
+
+All three runs recovered all 3,141,622 bytes. The previous default
+and both search policies produced byte-identical 621,806-byte archives.
+The 621,718-byte incumbent already beat the two 4,096-byte prefix
+projections (2,358 and 2,498 bytes on the prefix). The automatic stage
+spent 0.0104 CPU seconds including probes and no full Hurwitz trials.
+
+| One thread, concurrent jobs | Encode CPU s | Encode wall s | Decode CPU s | Decode wall s | Peak KiB |
+|---|---:|---:|---:|---:|---:|
+| Previous default | 310.899 | 314.996 | 92.283 | 92.359 | 274688 |
+| Automatic | 333.074 | 336.387 | 90.596 | 90.618 | 274560 |
+| All seven | 333.472 | 335.126 | 90.284 | 90.287 | 274560 |
+
+The baseline started on the parent revision before the screen was
+enabled. To reproduce it from this branch use `--no-hurwitz`. All
+measurements precede the reporting fix for winning member-offer rows.
+That fix does not change encoding or decoding. Timings exclude the
+build, proof checks and CI. Receipts report peak process RSS, not
+the sum across simultaneous processes.

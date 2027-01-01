@@ -452,6 +452,8 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     stats["hurwitz_saved"]=stats.get("hurwitz_saved",0)+len(buf)-len(selected)
                 if selected is not buf:
                     required.add(MEMBER_REVISION[hz.TAG])
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1]['hurwitz_'+str(selected[1])]=len(selected)
                     buf=selected
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)

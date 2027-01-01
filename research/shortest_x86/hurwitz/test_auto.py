@@ -101,3 +101,16 @@ class AutomaticHurwitz(unittest.TestCase):
             prices.append('('+','.join(map(str,sizes))+')')
         self.assertIn('['+','.join(prices)+']',
                       ''.join((root/'Automatic.lean').read_text().split()))
+
+    def test_calgary_receipt(self):
+        from .search import CORPUS
+        row=json.loads(Path(__file__).with_name('auto-calgary.json').read_text())['rows'][0]
+        self.assertEqual(row['sha'],CORPUS)
+        for key in ('base','auto','full'):
+            self.assertEqual(row[key]['decode']['output_sha256'],CORPUS)
+            self.assertEqual(row[key]['encode']['output_bytes'],621806)
+            self.assertEqual(row[key]['encode']['output_sha256'],row['base']['encode']['output_sha256'])
+        screen,=row['auto']['screen']
+        self.assertEqual(screen['trials'],[])
+        self.assertEqual(screen['probes'],[[2,2358],[3,2498]])
+        self.assertEqual(screen['reason'],'weak_prefix')
