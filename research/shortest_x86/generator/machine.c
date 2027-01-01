@@ -15,7 +15,12 @@ static U low, high;
 #ifndef HOST
 static U value;
 #endif
+#if DEPTH
+static U rule;
+static H freq[65536+(1<<DEPTH)*16384][2];
+#else
 static H freq[65536][2];
+#endif
 #ifdef HOST
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,7 +33,11 @@ extern void emit(Model*) __attribute__((noreturn));
 #endif
 
 static U bit(U context, U raw) {
+#if DEPTH
+    H *f=freq[context];
+#else
     H *f=freq[context & 65535];
+#endif
     U sum=f[0]+f[1];
     U p=1+65534ull*(2*f[1]+1)/(2*sum+2);
     U mid=low+(((uint64_t)(high-low)*p)>>16);
@@ -59,8 +68,18 @@ static U number(U ctx,U x) {
     return v;
 }
 
-static U context(U col,U prev) {
-#if FEATURES == 0
+static inline U context(U col,U prev) {
+#if FEATURES >= 7
+    // The actual context is supplied by magnitude() for occupied cells.
+    (void)col; (void)prev;
+    return 0;
+#elif FEATURES == 4
+    return 64*rule;
+#elif FEATURES == 5
+    return 64*(rule*8+(prev>7?7:prev));
+#elif FEATURES == 6
+    return 65536+64*(rule*256+col);
+#elif FEATURES == 0
     return 0;
 #elif FEATURES == 1
     return 64*col;
@@ -71,14 +90,40 @@ static U context(U col,U prev) {
 #endif
 }
 
+#if FEATURES >= 7
+// Learn the typical positive bit length for a byte across nonadjacent rows.
+// Derive the next law solely from previously reconstructed counts.
+static U magnitude(U col,U prev,U raw) {
+    static U sums[1<<DEPTH][256], visits[1<<DEPTH][256];
+    U *s=&sums[rule][col], *v=&visits[rule][col];
+    U mean=*v ? *s / *v : 0;
+#if FEATURES == 8
+    mean=mean*8+(prev>7?7:prev);
+#else
+    (void)prev;
+#endif
+    U n=number(64*mean,raw);
+    *s+=32-__builtin_clz(n);
+    ++*v;
+    return n;
+}
+#define CELL(j,prev,ctx,x) magnitude(j,prev,x)
+#else
+#define CELL(j,prev,ctx,x) number(ctx,x)
+#endif
+
 #if SUPPORT == 2
 static void span(U *row,U a,U width,U depth) {
     U any=0;
 #ifdef HOST
     for(U j=a;j<a+width;++j) any|=row[j];
 #endif
+#if DEPTH
+    if(!bit(32000+512*rule+256/width+a/width,any!=0)) return;
+#else
     if(!bit(50000+depth*256+a,any!=0)) return;
-    if(width==1) { row[a]=number(context(a,a?row[a-1]:0),row[a]); return; }
+#endif
+    if(width==1) { row[a]=CELL(a,(a?row[a-1]:0),context(a,a?row[a-1]:0),row[a]); return; }
     span(row,a,width/2,depth+1);
     span(row,a+width/2,width/2,depth+1);
 }
@@ -88,9 +133,15 @@ static void generate_row(U *row) {
 #if SUPPORT == 0
     U prev=0;
     for(U j=0;j<256;++j) {
+#if !DEPTH
         U ctx=context(j,prev);
+#endif
+#if DEPTH
+        if(bit(32000+256*rule+j,row[j]!=0))
+#else
         if(bit(50000+ctx/64,row[j]!=0))
-            row[j]=number(ctx,row[j]);
+#endif
+            row[j]=CELL(j,prev,context(j,prev),row[j]);
         prev=row[j];
     }
 #elif SUPPORT == 1
@@ -177,7 +228,20 @@ void decode(void) {
     model.states=STATES; model.rows=ROWS;
 #endif
     high=~0u;
-    for(U r=0;r<ROWS;++r) generate_row(model.count[r]);
+    for(U r=0;r<ROWS;++r) {
+#if DEPTH
+        U label=0;
+#ifdef HOST
+        int c=getchar();
+        if(c<0 || c>=(1<<DEPTH)) return 3;
+        label=c;
+#endif
+        rule=1;
+        for(U k=DEPTH;k;k--) rule=2*rule+bit(56000+rule,label>>(k-1));
+        rule-=1<<DEPTH;
+#endif
+        generate_row(model.count[r]);
+    }
 #if FORM == 0
     for(U h=0;h<65536;++h) history[h]=number(55200,history[h]+1)-1;
 #else
