@@ -1,4 +1,4 @@
-import ArithmeticCoder
+import proofs.ArithmeticCoder
 namespace MinArc.ArithmeticCoder.Machine
 
 def unpackByte (x : BitVec 8) : List Bool :=
