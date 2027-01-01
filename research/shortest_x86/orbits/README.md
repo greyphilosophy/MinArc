@@ -114,3 +114,42 @@ RSS. Total new benchmark CPU including the interrupted control was
 
 [Character filters and shared corrections](FILTERS.md) extends this
 grid with finite L-series filters and reaches 569,139 bytes.
+
+## Second group only
+
+From the repository root, on Linux x86-64, supply the pinned PR 99 seed
+and two unused output directories. Keep outputs private.
+
+```sh
+python3 -m research.shortest_x86.orbits.recapture CACHE SEED
+python3 -m research.shortest_x86.orbits.second OUT SEED CACHE/cal CACHE/signals
+python3 -m research.shortest_x86.orbits.second
+```
+
+The last command audits the receipts without an input corpus. The capture
+checks the original inner image before instrumentation and validates the
+576,719,872-byte teacher trace and all 14 recovered files by digest.
+All 15,875,936 group-zero forecast records matched byte for byte.
+For file IDs at least 10, route by the coefficient-2 depth-3 orbit.
+Age 2 escapes, age 3 reaches the cutoff. Isolated starts both rows
+cold. Near and far reuse the trained row for age 3 and 2 respectively.
+
+| Policy | Group 1 ideal bytes | Main | Packed | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Shared | 49919.50929 | 493002 | 14768 | 569139 |
+| Isolated | 49927.55083 | 493010 | 14816 | 569195 |
+| Near | 49921.60418 | 493004 | 14816 | 569189 |
+| Far | 49919.92293 | 493003 | 14816 | 569188 |
+
+The earlier all-file orbit result of 49913.10446 ideal bytes had a
+different learning history. Switching late failed to reproduce it.
+Ideal costs are diagnostic only. Each price adds 61,369 fixed bytes
+as itemized above. The compiled branch and parameters are included in
+the packed cost. Both orientations and keys 0 and 87 were measured
+for every policy. Lean certifies the minimum over those 16 prices.
+
+Teacher replay took 630.631 CPU seconds. Four fresh forecasts and repacks
+took 2,007.446 CPU seconds. Only the winner was executed standalone,
+recovering 3,141,622 bytes exactly in 1,471.909 wall seconds, 1,470.572
+CPU seconds and 798,492 KiB peak child RSS. The measured CPU excludes
+instrumentation builds, file checks, development, proofs and CI.
