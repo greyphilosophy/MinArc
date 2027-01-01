@@ -9,7 +9,11 @@ struct Window {
     }
     unsigned key(unsigned n) const {
         unsigned k=history&((1u<<(n-1))-1);
+#if defined(__aarch64__)
+        k=__builtin_popcount(k);
+#else
         asm("popcnt %0,%0":"+r"(k));
+#endif
         return denominator(n,k);
     }
     void observe(unsigned y){history=history*2+y;}

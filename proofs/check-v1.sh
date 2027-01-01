@@ -364,10 +364,6 @@ lean -DwarningAsError=true research/shortest_x86/final_loss/FinalLoss.lean
 lean -DwarningAsError=true research/shortest_x86/final_loss/Prices.lean
 python3 -m unittest research.shortest_x86.final_loss.test_loss
 python3 research/shortest_x86/frontier_cli.py final-loss
-lean -DwarningAsError=true research/shortest_x86/fold_loss/Fold.lean
-lean -DwarningAsError=true research/shortest_x86/fold_loss/Prices.lean
-python3 -m unittest research.shortest_x86.fold_loss.test_fold
-python3 research/shortest_x86/frontier_cli.py fold-loss
 lean -DwarningAsError=true research/shortest_x86/tier_sharing/SharedTiers.lean
 lean -DwarningAsError=true research/shortest_x86/tier_sharing/FullTiers.lean
 python3 -m unittest research.shortest_x86.tier_sharing.test_full
@@ -380,3 +376,10 @@ lean -DwarningAsError=true research/shortest_x86/four_heads/FourHeads.lean
 lean -DwarningAsError=true research/shortest_x86/four_heads/Prices.lean
 python3 -m unittest research.shortest_x86.four_heads.test_model
 python3 research/shortest_x86/frontier_cli.py four-heads audit
+lean -DwarningAsError=true research/shortest_x86/head_search/HeadSearch.lean
+python3 -m unittest research.shortest_x86.head_search.test_search
+python3 research/shortest_x86/frontier_cli.py head-search audit
+lean -DwarningAsError=true research/shortest_x86/fold_loss/Fold.lean
+lean -DwarningAsError=true research/shortest_x86/fold_loss/Prices.lean
+python3 -m unittest research.shortest_x86.fold_loss.test_fold
+python3 research/shortest_x86/frontier_cli.py fold-loss

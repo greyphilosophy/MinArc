@@ -38,6 +38,11 @@ def bench(root,args):
 
 
 def main():
+    import sys
+    if sys.argv[1:2] == ['head-search']:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.head_search.search import main as search
+        return search(sys.argv[2:])
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
     heads=subs.add_parser('four-heads', help='price four 512-unit heads with shared word prediction')
@@ -258,6 +263,7 @@ def main():
     hz=subs.add_parser('hurwitz',help='audit or rebuild the adaptive rank reader grid')
     hz.add_argument('corpus',type=Path,nargs='?')
     hz.add_argument('--output',type=Path)
+    subs.add_parser('head-search',help='screen, replay and price five four-head switches')
     args=parser.parse_args()
     if args.command in ('tier-direct','four-heads'):
         import sys
