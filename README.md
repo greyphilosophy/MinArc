@@ -8,6 +8,50 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## GPU mode for General
+
+Build the normal CPU tools with `bash core/build.sh`. On a Spark, use
+a Python environment with CUDA-enabled PyTorch for that machine's GPU
+and architecture. There is no new requirement for ordinary compression
+or decoding. Run this from the checkout on the machine doing the work.
+
+```sh
+python3 minarc.py gpu input.bin output.min
+python3 minarc.py decompress output.min restored.bin
+cmp input.bin restored.bin
+```
+
+`compress --gpu` also enables the candidate. If PyTorch or CUDA is
+unavailable, ordinary compression continues and JSON reports the reason.
+Use `--require-cuda` to fail instead. `--gpu-steps N` enables the same
+mode and sets 1–4096 updates per chunk (default 256). Empty files have
+no training chunks. To verify a Spark with a generated input or a file,
+run `python3 spark_gpu_check.py [input.bin]`. It requires CUDA and checks
+a byte-for-byte restore with CUDA hidden. Use `CUDA_VISIBLE_DEVICES` to
+select a device. Each invocation trains locally on one device, so two
+Sparks can process separate files independently.
+
+For every nonempty chunk the extra encoder trains a 64-hidden-unit
+network to predict the next eight bits from the preceding two bytes,
+with zero initial history. Each SGD update samples 2,048 positions.
+The encoder evaluates all 65,536 contexts and stores the thresholded
+predictions as a DEFLATE-compressed table. It XORs each byte with its
+prediction and compresses the residuals separately. A candidate must
+beat the existing member including its tag, lengths, model and residuals
+and replay exactly. Ties retain the existing member. GPU training can add
+time even when nothing wins. GPU results need not be identical across
+hardware. No weights, training data or floating-point operations are
+needed by the reader.
+
+A winning member requires revision MNAD. Tag 0x04 is followed by the
+little-endian uint32 compressed table length, the zlib table stream and
+the zlib residual stream. Earlier members are unchanged. JSON under
+`gpu` includes device, completed chunk count, model and packet bytes,
+times and per-chunk choices. Savings apply at the member comparison
+before any later whole-file competition. The GPU mode adds a neural
+candidate to General. It does not accelerate the independent Calgary
+executable search or connect to a remote host.
+
 ## Automatic adaptive Hurwitz search
 
 After `bash core/build.sh`, ordinary General compression screens recurring

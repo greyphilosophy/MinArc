@@ -2,6 +2,7 @@
 set -eu
 cd -- "$(dirname -- "$0")/.."
 bash optimization/check_guild.sh
+OPENBLAS_NUM_THREADS=1 python3 -m unittest test_gpu
 (
   cd research/shortest_x86/association
   lean -DwarningAsError=true -o Association.olean Association.lean
