@@ -39,6 +39,7 @@ class Portfolio(unittest.TestCase):
         scores = {(r["base"], r["a"], r["b"]): r["interaction"] for r in report["interactions"]}
         self.assertEqual(scores[0, 1, 4], -31)
         self.assertEqual(scores[0, 2, 4], -16)
+        self.assertEqual(scores[0, 2, 8], -20)
         self.assertEqual(scores[0, 4, 8], -101)
         self.assertNotIn(12, report["pending"])
 

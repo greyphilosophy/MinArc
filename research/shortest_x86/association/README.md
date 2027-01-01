@@ -149,3 +149,16 @@ Pricing and arithmetic replay used 369.050 CPU seconds (380.787 elapsed).
 The losing image was not separately executed. The existing 569,371-byte
 winner retained its verified native receipt. Ten masks cover 20 measured
 layouts, leaving 22 masks and 44 layouts pending.
+
+### Recall + gated
+
+Mask 10 cost 493,289 main + 14,800 packed + 61,369 fixed = 569,458
+bytes with columns on full Calgary. The ordinary layout cost 569,470.
+Adding gated state to recall increased the stream by 16 bytes and the
+packed component by 21. The 37-byte increase exceeded the 17-byte
+gated penalty on posterior by 20 bytes, giving a −20 byte interaction.
+
+Pricing and arithmetic replay used 519.919 CPU seconds (541.913 elapsed).
+The losing pair received no separate native replay. The existing
+569,371-byte winner retained its verified native receipt. Eleven masks
+cover 22 measured layouts, leaving 21 masks and 42 layouts pending.

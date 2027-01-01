@@ -1,8 +1,8 @@
 import Frontier
 namespace Association.Frontier
 -- Each triple is (mask, columns bytes, ordinary bytes).
-def pairs : List (Nat × Nat × Nat) := [(0, 569452, 569445), (1, 569495, 569484), (2, 569421, 569438), (4, 569379, 569397), (5, 569456, 569449), (6, 569371, 569386), (8, 569465, 569462), (12, 569500, 569497), (16, 570138, 570147), (31, 570424, 570439)]
-def scheduled : List Nat := [10, 3, 9, 20, 18, 24, 17, 7, 11, 14, 13, 22, 26, 21, 19, 28, 25, 15, 23, 27, 30, 29]
+def pairs : List (Nat × Nat × Nat) := [(0, 569452, 569445), (1, 569495, 569484), (2, 569421, 569438), (4, 569379, 569397), (5, 569456, 569449), (6, 569371, 569386), (8, 569465, 569462), (10, 569458, 569470), (12, 569500, 569497), (16, 570138, 570147), (31, 570424, 570439)]
+def scheduled : List Nat := [3, 9, 20, 18, 24, 17, 7, 11, 14, 13, 22, 21, 26, 19, 28, 25, 15, 23, 27, 30, 29]
 def measuredCosts := pairs.flatMap fun p => [p.2.1,p.2.2]
 theorem coverage :
     pairs.length + scheduled.length = 32 ∧
@@ -22,6 +22,8 @@ theorem interaction_0_1_4 :
     measuredInteraction 0 1 4 5 = some (-31) := by decide
 theorem interaction_0_2_4 :
     measuredInteraction 0 2 4 6 = some (-16) := by decide
+theorem interaction_0_2_8 :
+    measuredInteraction 0 2 8 10 = some (-20) := by decide
 theorem interaction_0_4_8 :
     measuredInteraction 0 4 8 12 = some (-101) := by decide
 end Association.Frontier
