@@ -365,6 +365,13 @@ python3 -m optimization.x86 inheritance audit
 python3 -m unittest research.shortest_x86.split.test_split
 python3 -m optimization.x86 calgary-split
 (
+  cd research/shortest_x86/obj_gradient
+  lean -DwarningAsError=true -o "$build/Gradient.olean" Gradient.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true GradientPrices.lean
+)
+python3 -m optimization.x86 obj-gradient
+python3 -m unittest research.shortest_x86.obj_gradient.test_gradient
+(
   cd research/shortest_x86/orbits
   export LEAN_PATH="$build"
   lean -DwarningAsError=true -o "$build/Orbits.olean" Orbits.lean
