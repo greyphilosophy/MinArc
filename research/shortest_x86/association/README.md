@@ -175,3 +175,24 @@ Pricing and arithmetic replay used 406.743 CPU seconds (407.179 elapsed).
 The losing pair received no separate native replay. The existing
 569,371-byte winner retained its verified native receipt. Twelve masks
 cover 24 measured layouts, leaving 20 masks and 40 layouts pending.
+
+### Shared + gated
+
+Mask 9 cost 493,578 main + 14,615 packed + 61,369 fixed = 569,562
+bytes with columns on full Calgary. The ordinary layout cost 569,569.
+Adding shared successors to gated saved 5 stream bytes and added 105
+packed bytes. The increase of 100 exceeds the shared penalty on
+posterior by 61 bytes, giving a −61 byte interaction.
+
+The [width experiment](../width_tiers/README.md) separates two changes
+bundled in the gated switch. Its w64_base trie matches gated and the
+generated predictor differs only in the state update. Widening posterior
+from 32 to 64 reduced the main stream from 493,602 to 493,456 bytes.
+Gating then added 127 bytes, reaching 493,583. Compare streams here
+because the width experiment prices four layouts per model. Its
+569,278-byte winner is outside this two-layout subset certificate.
+
+Pricing and arithmetic replay used 427.698 CPU seconds (429.088 elapsed).
+The losing pair received no separate native replay. The 569,371-byte
+subset winner retained its verified native receipt. Thirteen masks
+cover 26 measured layouts, leaving 19 masks and 38 layouts pending.
