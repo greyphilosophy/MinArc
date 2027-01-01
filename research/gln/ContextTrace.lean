@@ -16,5 +16,3 @@ def traceKeys : IO Unit := do
             output := output.push ((k >>> j).toUInt8)
         prev := x
   IO.FS.writeBinFile "keys.bin" output
-
-#eval traceKeys

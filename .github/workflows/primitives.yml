@@ -78,5 +78,13 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/lean
-      - name: Check models, research and synthesis in parallel
-        run: bash proofs/check-v1.sh --ci
+      - name: Check proofs and GLn trace conformance in parallel
+        run: |
+          python3 research/gln/check_mixer.py &
+          traces=$!
+          bash proofs/check-v1.sh --ci &
+          proofs=$!
+          status=0
+          wait "$traces" || status=1
+          wait "$proofs" || status=1
+          exit "$status"

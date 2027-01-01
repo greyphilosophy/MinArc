@@ -11,11 +11,22 @@ def check(w):
     fixture = (b"AbCd-abc 42!\n"*4 + bytes(range(256)) + bytes([255])*160 +
                b"test words and more words\n")*2
     (w/'fixture').write_bytes(fixture)
-    sfx.tool(w, 'lean', HERE/'ContextTrace.lean')
+    # Compile the audited definitions unchanged. Only this temporary driver
+    # executes the two exhaustive traces, in the fixture's working directory.
+    for module in ('ContextTrace', 'MixTrace'):
+        sfx.tool(HERE, 'lean', '-DwarningAsError=true', '-o',
+                 w/(module+'.olean'), module+'.lean')
+    (w/'lean-toolchain').write_bytes((ROOT/'lean-toolchain').read_bytes())
+    driver = w/'RunTraces.lean'
+    driver.write_text('import ContextTrace\nimport MixTrace\n'
+                      '#eval traceKeys\n#eval traceFixture\n')
+    sfx.tool(w, 'lean', '-DwarningAsError=true', driver)
     keys = (w/'keys.bin').read_bytes()
     if len(keys) != 131072*20:
         raise ValueError('incomplete reference keys')
-    sfx.tool(w, 'lean', HERE/'MixTrace.lean')
+    if set(MASKS) != {0, 1, 2, 4, 8, 16, 31, 17}:
+        raise ValueError('review Lean and C++ trace mask coverage')
+    print('65536 ordered byte pairs, 131072 key rows passed', flush=True)
     coeff = (w/'spec').read_bytes().split(b'\n', 2)[:2]
     for m in MASKS:
         flags = flags_for(m, coeff)
