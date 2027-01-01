@@ -26,7 +26,9 @@ jobs:
           lean -DwarningAsError=true research/shortest_x86/predictive/Discovery.lean
           lean -DwarningAsError=true research/shortest_x86/predictive/Gains.lean
           lean -DwarningAsError=true research/shortest_x86/predictive/Prices.lean
-          /usr/bin/python3 -m unittest research.shortest_x86.predictive.test_predictive
+          lean -DwarningAsError=true research/shortest_x86/predictive/Compact.lean
+          lean -DwarningAsError=true research/shortest_x86/predictive/CompactPrices.lean
+          /usr/bin/python3 -m unittest research.shortest_x86.predictive.test_predictive research.shortest_x86.predictive.test_compact
       - run: bash research/shortest_x86/neural_groups/check.sh
       - run: python3 -m unittest research.shortest_x86.neural_groups.test_groups
       - run: lean -DwarningAsError=true proofs/PartitionGain.lean

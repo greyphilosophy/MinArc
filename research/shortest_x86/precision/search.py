@@ -40,7 +40,7 @@ def prepare(w):
     (w/'fork.h').write_text(src[src.index('static inline unsigned word('):src.index('class Der{')])
     return src
 
-def image(w,src,payload,fast=False,*, extra_flags=()):
+def image(w,src,payload,fast=False,*, extra_flags=(), gc=False):
     if fast:
         src=src.replace('class Der{','extern "C" const U8 trace[]; unsigned ti;\nclass Der{')
         src=src.replace('post.forecast(pr)','(trace[ti]+trace[ti+1]*256)')
@@ -59,7 +59,7 @@ def image(w,src,payload,fast=False,*, extra_flags=()):
     run(w,'g++','-I',HERE,'-I',X,'-I',X/'dequant/stream/src','-DPOLICY=0',*flags,
         '-c','decoder.cpp','-o','decoder.o')
     run(w,'gcc','-c','packet.S','-o','packet.o')
-    run(w,'ld','--build-id=none','-T','image.ld','decoder.o','packet.o','-o','image')
+    run(w,'ld',*(['--gc-sections'] if gc else []),'--build-id=none','-T','image.ld','decoder.o','packet.o','-o','image')
     b=bytearray((w/'image').read_bytes())
     end=sum(struct.unpack_from('<Q',b,i)[0] for i in [128,152])
     b[40:48]=bytes(8)
