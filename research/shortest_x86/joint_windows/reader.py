@@ -53,9 +53,12 @@ struct Expert {
     return src,trie
 
 
-def build(w,seed,*,six=False):
+def build(w,seed,*,six=False,codec=None):
     layout=struct.Struct("<IQ") if six else HEADER
     length_bits=20 if six else 22
+    width=layout.size if codec is None else 4+codec.width
+    if codec is not None:
+        r.check(codec.six==six)
     raw=seed.read_bytes()
     r.check(len(raw)==569283 and digest(raw)==BASE)
     packet=r.handoff(raw)[-(GEO+493491+SIDE):]
@@ -63,15 +66,20 @@ def build(w,seed,*,six=False):
     header=configure(w,audit.read("descent")["winner"],audit.read("pool")["params"],64)
     (w/"composition.h").write_text(header)
     src,trie=expert(six=six)
+    if codec is not None:
+        src=codec.specialize(src)
     (w/"backoff.h").write_text(trie)
     (w/"adaptive_expert.h").write_text(src)
     reader=r.decoder(w,493491,True)
     reader=once(reader,"post.learn(y);","post.learn(y,predicted>=0);")
     reader=once(reader,"cursor=42581;","")
+    load=f"__builtin_memcpy(&policy,packet+{GEO+4},{layout.size-4});"
+    if codec is not None:
+        load=codec.load(GEO+4)
     reader=once(reader,f"auto bbStart=packet+{42581+493491};",f"""
     __builtin_memcpy(&config,packet+{GEO},4);
-    __builtin_memcpy(&policy,packet+{GEO+4},{layout.size-4});
-    cursor={GEO+layout.size};
+    {load}
+    cursor={GEO+width};
     auto bbStart=packet+cursor+(config&{(1<<length_bits)-1});
     """)
     blank=packet[:GEO].ljust(CAP,b'\0')
@@ -88,11 +96,14 @@ def build(w,seed,*,six=False):
     def link(index,mask,main):
         r.check(len(main)<2**length_bits)
         r.check(0<=index<2**(32-length_bits) and 0<=mask<2**(8*(layout.size-4)))
-        tail=layout.pack((index<<length_bits)|len(main),mask)+main+packet[-SIDE:]
+        config=(index<<length_bits)|len(main)
+        header=layout.pack(config,mask) if codec is None else struct.pack("<I",config)+codec.encode(mask)
+        r.check(len(header)==width)
+        tail=header+main+packet[-SIDE:]
         r.check(GEO+len(tail)<=CAP and tail.endswith(bytes(4)))
         out=bytearray(prefix+tail[:-4])
         struct.pack_into('<Q',out,96,len(out))
-        r.check(len(out)==61369+packed+layout.size+len(main))
+        r.check(len(out)==61369+packed+width+len(main))
         r.check(r.handoff(out)==inner[:-CAP+GEO]+tail.ljust(CAP-GEO,b'\0'))
         return bytes(out)
     return packed,link
