@@ -1,4 +1,4 @@
-import ArithmeticRefinement
+import proofs.ArithmeticRefinement
 namespace MinArc.ArithmeticCoder.Machine
 
 def send (e : EncState) : List (Nat × Bool) → EncState
