@@ -130,6 +130,8 @@ theorem robust (r : Row) (m : r ∈ observed) (n overhead : Nat)
   exact exclude r n overhead {target} h price (of_decide_eq_true (List.all_eq_true.mp all r m))
 end Capacity
 """
+    from .acquisition import certificate as online_certificate
+    src += online_certificate(data)
     return src
 
 

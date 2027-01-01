@@ -204,3 +204,42 @@ theorem insufficient (original candidate overhead gain : Nat)
     original ≤ candidate + overhead := by omega
 
 end Preflight.Network
+
+namespace Preflight
+
+def checkpoints (step : Nat → Bool → Nat) (start : Nat) : Nat → List Nat
+  | 0 => [start]
+  | n+1 => (checkpoints step start n).flatMap fun s => [step s false, step s true]
+
+theorem paths (step : Nat → Bool → Nat) (start n : Nat) :
+    (checkpoints step start n).length = 2^n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [checkpoints, Nat.pow_succ, ← ih]
+    generalize checkpoints step start n = xs
+    induction xs with
+    | nil => rfl
+    | cons x xs hx =>
+      simp only [List.flatMap_cons, List.length_append, List.length_cons,
+        List.length_nil, hx]
+      omega
+
+-- At a fixed decoder position, the only new independent observations are
+-- the coded bits. Implied decisions and causal features are deterministic.
+-- A checkpoint holding m bits has at most 2^min(t,m) distinct states,
+-- even though the same state can support many future correct predictions.
+theorem retained (t m : Nat) (states : List Nat) (distinct : states.Nodup)
+    (step : Nat → Bool → Nat) (start : Nat) (reachable : states ⊆ checkpoints step start t)
+    (fits : ∀ s ∈ states, s < 2^m) :
+    states.length ≤ 2^(min t m) := by
+  have sub : states ⊆ List.range (2^m) := fun s h => List.mem_range.mpr (fits s h)
+  have cap : states.length ≤ 2^m := by
+    simpa using card _ _ distinct sub
+  have obs := card _ _ distinct reachable
+  rw [paths] at obs
+  rcases Nat.le_total t m with h | h
+  · rwa [Nat.min_eq_left h]
+  · rwa [Nat.min_eq_right h]
+
+end Preflight

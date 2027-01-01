@@ -316,3 +316,46 @@ every literal recurrent snapshot loses even at one bit per entry.
 Nine online and 18 lexical-only variants survive the floor. Eligibility
 does not prove profitability. The capacity audit checks the ordered
 excluded costs against Lean for all four thresholds. Ties survive.
+
+### How much can a decoder learn online?
+
+On a fixed causal input mechanism and fixed initial state, t decoded binary
+observations can lead to at most 2^min(t,m) distinct m-bit checkpoints.
+Include every piece of memory needed for subsequent predictions. This
+bounds retained information in bits, not cumulative coding gain. A learned
+fact can improve many predictions. No stochastic source model is assumed.
+
+The second bound measures cumulative changes in Q24 coding charges.
+Compare the teacher (zero final odds correction, q = 8*p+4) with a
+learner on the same coded outcomes. Even allowing perfect hindsight, a
+learner changing at most k outputs can save at most
+
+    k*t + sum(max(0, reference_charge - best_possible_charge - t))
+
+for any nonnegative price t. This follows by charging at most t plus the
+excess for each changed decision. The private measurement uses the best
+charge across the whole 15-bit output alphabet, sorts the potential gains
+and chooses a marginal price. The arithmetic envelope converts the lower
+charge to a stream floor. Q24 differences are charge differences, not
+measured changes in executable size or Shannon mutual information.
+
+Calgary preflight reads acquisition.json. Bench --preflight regenerates
+it from the pinned signals before any training, checking the same implied
+obj2 decisions. The public Lean audit checks the numerical inequalities
+on the supplied summaries. Trace provenance and histogram construction
+are external to the proof. The teacher floor is 500437 main bytes for
+18014432 coded decisions. With 61369 fixed bytes and free reader this
+does not exclude the teacher against 569283. With at least 14415 packed
+bytes, 5306 changed probabilities are necessary even to tie. That reader
+floor is conditional, not universal. With a free reader the conditional
+Parsons, Immediata and Szewczyk targets require 197, 64773 and 68743
+changes respectively within this FIFO layout.
+
+For a variant of an archived forecast, one binary probability change
+can save at most 16 bits (smallest odd numerator 1 over 65536).
+The JSON reports the largest change budget still strictly dominated,
+assuming at least the archived minimum packed size and identical fixed
+sections, decision sequence and arithmetic contract. Null means no cut.
+A weight update or activation change can affect arbitrarily many future
+outputs. No unrestricted width is removed. Do not reuse archived bounds
+for another forecast without establishing the change and overhead limits.

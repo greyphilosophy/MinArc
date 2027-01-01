@@ -61,3 +61,28 @@ class DeploymentTests(unittest.TestCase):
                                 and not row['word_bits'] for row in screen(PLANS,limit)[bucket]))
         with self.assertRaises(ValueError):
             floor_bytes(32,32,-1,0)
+
+
+class AcquisitionTests(unittest.TestCase):
+    def test_support(self):
+        from .acquisition import threshold
+        # Exhaust every possible saving on a tiny histogram including ties.
+        rows = [(2,9,2),(1,5,1),(1,3,3)]
+        for budget in range(28):
+            r = threshold(rows,budget)
+            possible = [26,19,12,8,8]
+            k = next((j for j,n in enumerate(possible) if n<=budget),5)
+            self.assertEqual(r['changes'],k)
+            if k:
+                self.assertLess(budget+(k-1)*r['slope']+r['excess'],26)
+
+    def test_archive(self):
+        from .acquisition import analyze, record, change_limit, UNIT, FIXED
+        from .audit import snapshot
+        self.assertIsNone(change_limit(UNIT,0,FIXED+1))
+        self.assertEqual(change_limit(3*UNIT,0,FIXED+1),0)
+        info = analyze(snapshot(),record())
+        self.assertEqual([r['max_changes_excluded'] for r in info['conditional_on_archive']],
+                         [80,12,22,186,80,132,220,47,None])
+        self.assertEqual([r['changes'] for r in info['reference']['comparisons']],
+                         [0,5306,197,64773,68743])

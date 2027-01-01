@@ -249,3 +249,66 @@ theorem stateBit (p : Plan) (hp : p ∈ full) (a b : Nat) (stored : 1 ≤ a) :
   omega
 
 end Capacity.Deployment
+
+namespace Capacity.Online
+
+open QuantEnvelope
+
+-- Summing pointwise Q24 savings allows arbitrary causal learning and
+-- unlimited reuse. Count changed output probabilities, not weight writes.
+def changes (xs : List Slot) := (xs.filter Slot.selected).length
+def chargeSum (xs : List Slot) := (xs.map Slot.actual).sum
+def reference (xs : List Slot) := (xs.map Slot.base).sum
+def surplus (xs : List Slot) (price : Nat) :=
+  (xs.map fun x => x.base-x.best-price).sum
+
+theorem acquired (xs : List Slot) (price : Nat) :
+    reference xs ≤ chargeSum xs + changes xs * price + surplus xs price :=
+  support xs price
+
+theorem bounded (xs : List Slot) (limit : Nat) (cap : ∀ x ∈ xs, x.base ≤ limit) :
+    reference xs ≤ chargeSum xs + changes xs * limit := by
+  unfold reference chargeSum changes
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have hx := cap x (by simp)
+    have tail := ih (fun y hy => cap y (by simp [hy]))
+    cases e : x.selected <;>
+      simp only [List.map_cons, List.sum_cons, List.filter_cons, e, Bool.false_eq_true,
+        ↓reduceIte, List.length_cons, Nat.add_mul, Nat.one_mul]
+    · rw [x.off e]; omega
+    · omega
+
+-- A certificate at any supporting slope excludes the whole support band.
+theorem cut (xs : List Slot) (k slope target main reader : Nat)
+    (budget : changes xs ≤ k)
+    (paid : chargeSum xs ≤ main * 134217728)
+    (gap : target * 134217728 + k*slope + surplus xs slope <
+           reference xs + (fixed+reader)*134217728) :
+    target < fixed + reader + main := by
+  have h := acquired xs slope
+  have m := Nat.mul_le_mul_right slope budget
+  unfold fixed at *
+  omega
+
+end Capacity.Online
+
+namespace Capacity.Online
+open QuantEnvelope
+
+-- Transfer the change budget to actual terminated arithmetic streams.
+theorem archiveCut (xs : List Slot) (k main reader target w paid : Nat)
+    (bound : changes xs ≤ k)
+    (cap : ∀ x ∈ xs, x.base ≤ 268435456)
+    (tr : Transcript (2^24) w (chargeSum xs) paid)
+    (norm : 2^30 ≤ w) (pad : paid + 2 ≤ main*8)
+    (gap : target*134217728 + k*268435456 <
+      reference xs + (fixed+reader)*134217728) :
+    target < fixed + reader + main := by
+  have h := bounded xs 268435456 cap
+  have m := Nat.mul_le_mul_right 268435456 bound
+  have t := transcriptBound _ _ _ _ _ tr norm pad
+  change chargeSum xs ≤ main*8*16777216 at t
+  omega
+end Capacity.Online

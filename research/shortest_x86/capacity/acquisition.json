@@ -1,0 +1,41 @@
+{
+  "coded": 18014432,
+  "teacher": 67167402347933,
+  "comparisons": [
+    {
+      "target": 569283,
+      "reader": 0,
+      "changes": 0,
+      "slope": 0,
+      "excess": 0
+    },
+    {
+      "target": 569283,
+      "reader": 14415,
+      "changes": 5306,
+      "slope": 144268925,
+      "excess": 165608330742
+    },
+    {
+      "target": 561481,
+      "reader": 0,
+      "changes": 197,
+      "slope": 221335276,
+      "excess": 0
+    },
+    {
+      "target": 513986,
+      "reader": 0,
+      "changes": 64773,
+      "slope": 70949189,
+      "excess": 1822596479446
+    },
+    {
+      "target": 511909,
+      "reader": 0,
+      "changes": 68743,
+      "slope": 69536865,
+      "excess": 1916830876895
+    }
+  ]
+}

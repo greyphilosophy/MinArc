@@ -153,6 +153,11 @@ def report(path):
         result['historical_contest_bytes'] = best
         from .architecture import pretraining
         bounds = pretraining(PLANS, result["sha256"], best)
+        from .acquisition import analyze, record
+        from .audit import snapshot, validate
+        archived = snapshot()
+        validate(archived)
+        bounds["online_information"] = analyze(archived,record())
         # A separate exact task, never an exclusion for nonlinear prediction.
         lower = result["byte_count_bounds"]["hankel_minor"][0]
         bounds["exact_linear_only"] = [name for name,(width,_,_) in PLANS.items()

@@ -90,6 +90,9 @@ def run(folder,seed,corpus,path,*,preflight=False):
     if preflight:
         from .preflight import report
         diagnostics = report(corpus)
+        from .acquisition import measure, record
+        if measure(path) != record():
+            raise ValueError("teacher acquisition evidence mismatch")
         order = execution_order(diagnostics["order"])
         diagnostics["execution_order"] = order
         (folder/"preflight.json").write_text(json.dumps(diagnostics,indent=2)+"\n")
