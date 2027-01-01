@@ -35,7 +35,8 @@ def measure(w,seed,upper,routed):
     search_cost=r.elapsed(begin)
     t=r.clock()
     reduced=scan(i,m)
-    reduced_bytes=(w/'main').stat().st_size
+    (w/"main").replace(w/"reduced-main")
+    reduced_bytes=(w/"reduced-main").stat().st_size
     cells=scan(index,mask)
     main=(w/'main').read_bytes()
     # Stop with an open gap if rounding leaves the optimum undecided.

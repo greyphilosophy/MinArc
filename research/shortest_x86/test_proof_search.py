@@ -8,6 +8,7 @@ if __package__:
     from .capacity.test_capacity import TestCapacity
     from .joint_windows.test_windows import JointWindows
     from .six_windows.test_six import SixWindows
+    from .compact_routes.test_routes import CompactRoutes
     from .proof_search import certificate, check, discover, replay, source
 else:
     from proof_search import certificate, check, discover, replay, source
