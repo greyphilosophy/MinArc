@@ -162,3 +162,16 @@ Pricing and arithmetic replay used 519.919 CPU seconds (541.913 elapsed).
 The losing pair received no separate native replay. The existing
 569,371-byte winner retained its verified native receipt. Eleven masks
 cover 22 measured layouts, leaving 21 masks and 42 layouts pending.
+
+### Shared + recall
+
+Mask 3 cost 493,226 main + 14,873 packed + 61,369 fixed = 569,468
+bytes on full Calgary. Columns cost 569,479. Relative to recall alone,
+shared successors saved 47 stream bytes and added 94 packed bytes.
+The 47-byte net increase exceeds the shared penalty on posterior by
+8 bytes, giving a −8 byte interaction.
+
+Pricing and arithmetic replay used 406.743 CPU seconds (407.179 elapsed).
+The losing pair received no separate native replay. The existing
+569,371-byte winner retained its verified native receipt. Twelve masks
+cover 24 measured layouts, leaving 20 masks and 40 layouts pending.
