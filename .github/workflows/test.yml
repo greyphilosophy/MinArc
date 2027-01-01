@@ -33,6 +33,8 @@ jobs:
           sudo apt-get install -y elan python3-numpy
           elan toolchain install "$(cat lean-toolchain)"
       - run: lean proofs/Optimal.lean
+      - run: lean -DwarningAsError=true proofs/ArithmeticCoder.lean
+      - run: python3 -m unittest -v test_arithmetic_coder
       - run: python3 -m unittest research.shortest_x86.hurwitz.test_search research.shortest_x86.hurwitz.test_port research.shortest_x86.hurwitz.test_auto
       - name: Check predictive partitions and measured prices
         run: |
