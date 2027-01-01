@@ -91,7 +91,9 @@ int main(){
         from . import depth
         cells = depth.grid()
         rows = depth.candidates(cells)
-        self.assertEqual(len(rows), 48)
+        self.assertEqual(len(rows), 68)
+        self.assertEqual(list(cells)[12:], [f'd{d}_fixed' for d in (24, 36, 40, 48, 56)])
+        self.assertEqual(set(depth.ledger()['reused']), set(depth.ORIGINAL))
         self.assertEqual(depth.verify()['total'], min(x['total'] for x in rows))
         for n in depth.MENU:
             shortened = dict(cells)

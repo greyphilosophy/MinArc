@@ -1,7 +1,8 @@
 import WidthTiers
 namespace WidthTiers.Depth
--- One block per depth, fixed then clocks, four layouts per schedule.
+-- First the paired grid, then five fixed-only depths. Four layouts per cell.
 def depths : List Nat := [8, 16, 32, 64, 128, 512]
+def extraDepths : List Nat := [24, 36, 40, 48, 56]
 def charges : List (Nat × Nat) := [
   (493191, 14769),
   (493191, 14766),
@@ -50,14 +51,41 @@ def charges : List (Nat × Nat) := [
   (493118, 14783),
   (493118, 14781),
   (493118, 14804),
-  (493118, 14799)]
+  (493118, 14799),
+  (493049, 14776),
+  (493049, 14774),
+  (493049, 14798),
+  (493049, 14799),
+  (493018, 14799),
+  (493018, 14795),
+  (493018, 14793),
+  (493018, 14787),
+  (493020, 14800),
+  (493020, 14796),
+  (493020, 14794),
+  (493020, 14790),
+  (493023, 14799),
+  (493023, 14794),
+  (493023, 14793),
+  (493023, 14787),
+  (493023, 14799),
+  (493023, 14795),
+  (493023, 14795),
+  (493023, 14789)]
 def totals := charges.map fun p => price p.1 p.2
-def minima : List Nat := [569326, 569325, 569218, 569220, 569173, 569179, 569176, 569191, 569215, 569218, 569261, 569268]
-theorem coverage : totals.length = depths.length * 2 * 4 ∧
-    minima.map some = (List.range 12).map
+def minima : List Nat := [569326, 569325, 569218, 569220, 569173, 569179, 569176, 569191, 569215, 569218, 569261, 569268, 569192, 569174, 569179, 569179, 569181]
+theorem coverage : totals.length = (depths.length * 2 + extraDepths.length) * 4 ∧
+    minima.map some = (List.range 17).map
       (fun i => ((totals.drop (4*i)).take 4).min?) := by decide
+theorem ringIndex (d cursor : Nat) (hd : d ∈ extraDepths) :
+    cursor % d < d := by
+  have pos : extraDepths.all (fun n => decide (0 < n)) = true := by decide
+  exact Nat.mod_lt _ (of_decide_eq_true (List.all_eq_true.mp pos _ hd))
 theorem attained : totals[16]? = some 569173 ∧
     totals.all (fun n => decide (569173 ≤ n)) = true := by decide
+theorem oneByteMargin :
+    minima[4]? = some 569173 ∧ minima[13]? = some 569174 ∧
+    (minima.eraseIdx 4).all (fun n => decide (569173 + 1 ≤ n)) = true := by decide
 theorem minimum (x : Nat) (hx : x ∈ totals) : 569173 ≤ x :=
   of_decide_eq_true (List.all_eq_true.mp attained.2 _ hx)
 -- The ring stores 64 signed bytes and two 32-bit words per entry.
