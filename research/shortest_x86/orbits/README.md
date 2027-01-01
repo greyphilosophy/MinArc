@@ -67,3 +67,47 @@ seconds reused. Replay used 1,669.902 CPU seconds after an interrupted
 attempt (signal 9, 134.809 CPU seconds), or 4,780.903 new measured CPU
 seconds including pricing. This excludes shared input preparation,
 an incomplete setup, development, proofs and CI. Runs overlapped.
+
+## Joint coefficient and depth search
+
+Run `python3 research/shortest_x86/frontier_cli.py orbit-grid audit`
+or use bench, build and native as above. This opt-in search changes only
+the escape-time router on fixed recall. For Q4 coordinates start at zero
+and add the history point after multiplying the complex square by a and
+dividing each component by 16 toward zero. Test the radius before each
+step. The largest intermediate product has magnitude at most 4096 since
+both inputs are within ±32 and |a| ≤ 2. Escaped coordinates are at most
+272 in magnitude, so the next radius check also fits signed 32 bits.
+
+| Coefficient | Cutoff | Main | Best packed | Complete ELF | Change |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Control | — | 493023 | 14781 | 569173 | 0 |
+| 1 | 3 | 493011 | 14804 | 569184 | +11 |
+| 1 | 6 | 493028 | 14811 | 569208 | +35 |
+| −1 | 3 | 493004 | 14807 | 569180 | +7 |
+| −1 | 6 | 493020 | 14814 | 569203 | +30 |
+| 2 | 3 | 492996 | 14804 | 569169 | −4 |
+| 2 | 6 | 493020 | 14813 | 569202 | +29 |
+
+The minimum uses columns and key 87. Compiled constants and layout
+choices are included in the packed reader and framing. No separate
+parameter or selector bytes are transmitted. The 61,369 fixed bytes
+are itemized above. We reused the control and (1,6) measurements from
+the original grid with source and trie checks. Five fresh full runs
+including repacks cost 3,150.734 CPU seconds. A redundant control
+replay ended with signal 9 after 1,209.195 CPU seconds and supplied
+no verification evidence. Shared inputs, tests, proofs and CI are
+excluded from benchmark timing. Jobs overlapped.
+
+OrbitGrid proves coefficient-one compatibility, row safety, causal
+agreement, stability after escape and distinct search keys. JointPrices
+checks exact coverage and the attained minimum over all 28 measured
+layouts. No heuristic exclusions. Test code independently evaluates all
+6,144 history and parameter combinations. The certificate assumes the
+measured charges and makes no claim about untested recurrences.
+
+The 569,169-byte winner alone recovered all 3,141,622 bytes in manifest
+order in a fresh directory without input. The successful replay took
+1,541.729 seconds wall, 1,539.661 CPU seconds and 798,620 KiB peak child
+RSS. Total new benchmark CPU including the interrupted control was
+5,899.589 seconds. See joint-native.json for executable and output hashes.
