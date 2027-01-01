@@ -65,11 +65,15 @@ def main():
     group=subs.add_parser('neural-groups',help='bound and group the cross4096 neural stream')
     group.add_argument('mode',choices=('audit','bench','screen','native'))
     group.add_argument('paths',type=Path,nargs='*',metavar='PATH')
-    for command, help_text in [('width-tiers','compare neural widths with resident word tiers'),
-                               ('width-recall','extend the width grid with ungated Recall + Clocks')]:
-        wt=subs.add_parser(command,help=help_text)
-        wt.add_argument('mode',choices=('audit','bench','build','native'))
-        wt.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    fx=subs.add_parser('five-experts',help='price five neural mechanisms on the width-64 word model')
+    fx.add_argument('mode',choices=('audit','bench','build','native'))
+    fx.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    wr=subs.add_parser('width-recall',help='extend the width grid with ungated Recall + Clocks')
+    wr.add_argument('mode',choices=('audit','bench','build','native'))
+    wr.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    wt=subs.add_parser('width-tiers',help='compare neural widths with resident word tiers')
+    wt.add_argument('mode',choices=('audit','bench','build','native'))
+    wt.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     word_retention=subs.add_parser('word-retention',help='price word admission, replacement and resizing on Calgary')
     word_retention.add_argument('mode',choices=('audit','bench','build','native','joint','adaptive'))
     word_retention.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -432,10 +436,12 @@ def main():
         else:
             contours.error('audit takes no paths, bench needs NEW_DIRECTORY PINNED_ELF CALGARY')
         return
-    if args.command in ('width-recall','width-tiers','word-retention','suffix','followers','vocabulary','sil','classage'):
+    if args.command in ('five-experts','width-recall','width-tiers','word-retention','suffix','followers','vocabulary','sil','classage'):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-        if args.command=='width-recall':
+        if args.command=='five-experts':
+            from research.shortest_x86.five_experts import audit, runner
+        elif args.command=='width-recall':
             from research.shortest_x86.width_tiers import recall as audit
             runner = audit
         elif args.command=='width-tiers':

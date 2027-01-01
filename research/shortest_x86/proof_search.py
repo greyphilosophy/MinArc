@@ -211,6 +211,11 @@ def check(lean, path):
 
 
 def main():
+    if sys.argv[1:2] == ["six-windows"]:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.six_windows.cli import main as six_search
+        sys.argv.pop(1)
+        return six_search()
     if sys.argv[1:2] == ["joint-windows"]:
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
         from research.shortest_x86.joint_windows.cli import main as joint_search

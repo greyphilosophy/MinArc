@@ -13,7 +13,8 @@ def grid():
 
 
 def candidates(cells):
-    return audit.candidates(cells, [*MENU, NAME])
+    r.check(cells['w32_base']['forecast'] == audit.prior.read('posterior'))
+    return audit.check_grid(cells, [*MENU, NAME], audit.generate, {'w32_base': 'posterior'})
 
 
 def certificate(rows):

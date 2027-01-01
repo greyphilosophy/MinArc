@@ -152,3 +152,8 @@ from the repository root. Replace audit with
 `native NEW_DIRECTORY SEED CALGARY SIGNALS` for a pinned rebuild and
 standalone replay. Build mode skips replay and bench rebuilds all nine
 models. The original width-tiers command retains its eight-model scope.
+
+The separate [five-expert search](../five_experts/README.md) reports
+569,173 bytes for 32 neighbors and fixed retention at width 64. That is
+95 bytes smaller. Both the neighbor count and retention schedule differ,
+so this comparison alone cannot isolate the effect of clocks.

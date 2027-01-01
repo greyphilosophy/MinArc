@@ -1,0 +1,1024 @@
+{
+  "base": {
+    "forecast": {
+      "setup": {
+        "wall": 8.419727058004355,
+        "parent": 1.154686643,
+        "child_user": 3.420437,
+        "child_system": 0.589604
+      },
+      "rows": [
+        {
+          "geo": 42267,
+          "columns": true,
+          "main": 493456,
+          "packed": 14457,
+          "total": 569282,
+          "sha": "ab42d2f3b7166dc153f350b97e1c0d7a4bea677e77fd20a59b4e23d15f7cb3fd",
+          "name": "w64_base",
+          "forecast": "a04525fa3fb3aacfd19d67e6737e7a17c8486490f5681a133756023497fca903",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443458.10514,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 49996.89835,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "geo": 42267,
+          "columns": false,
+          "main": 493456,
+          "packed": 14457,
+          "total": 569282,
+          "sha": "eeb7158299b9288483316c143f22610ef28bb38e0c83ea186ac40c5297fe1019",
+          "name": "w64_base",
+          "forecast": "a04525fa3fb3aacfd19d67e6737e7a17c8486490f5681a133756023497fca903",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443458.10514,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 49996.89835,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "pair_cost": {
+            "wall": 884.4165746469953,
+            "parent": 0.38206721199999993,
+            "child_user": 635.050016,
+            "child_system": 8.265851
+          }
+        }
+      ],
+      "cost": {
+        "wall": 892.8401743249997,
+        "parent": 1.5372469670000002,
+        "child_user": 638.470453,
+        "child_system": 8.855455
+      }
+    },
+    "repack": {
+      "rows": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 14457,
+          "total": 569282,
+          "sha": "ab42d2f3b7166dc153f350b97e1c0d7a4bea677e77fd20a59b4e23d15f7cb3fd"
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 14458,
+          "total": 569283,
+          "sha": "f59cf2bcfd88d35621a445cf902f808987b5d3afb620cff220fe41a21571142d"
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 14457,
+          "total": 569282,
+          "sha": "eeb7158299b9288483316c143f22610ef28bb38e0c83ea186ac40c5297fe1019"
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 14453,
+          "total": 569278,
+          "sha": "a037789bc8097c422fd515b2059ce9473cdf2d13e3f5eb251ce6d1b78775d9bd"
+        }
+      ],
+      "cost": {
+        "wall": 14.84839665900654,
+        "parent": 0.5063145019999999,
+        "child_user": 13.059862,
+        "child_system": 1.454409
+      },
+      "sources": [
+        "24277e3403d8af63120487470bc4c764e0328935ce0b316c3d21d4bf8ca28962",
+        "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+      ]
+    }
+  },
+  "ensemble": {
+    "forecast": {
+      "setup": {
+        "wall": 8.807158187999448,
+        "parent": 2.271377316,
+        "child_user": 5.045911,
+        "child_system": 1.105016
+      },
+      "rows": [
+        {
+          "geo": 42267,
+          "columns": true,
+          "main": 493718,
+          "packed": 14541,
+          "total": 569628,
+          "sha": "20dbbde4acbc9ac67696e4a032e306f402977f18a82a5228882909b6e26ad08f",
+          "name": "ensemble",
+          "forecast": "c14d8ad5cf553a31774d1affa9eaedb8764accf1586049da462f235312fa8d1c",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443724.43897,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 49993.17513,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "geo": 42267,
+          "columns": false,
+          "main": 493718,
+          "packed": 14552,
+          "total": 569639,
+          "sha": "84d16b82e9f0636d45d955ceaeae4d6310a65b23e376aa6fd1a6a5c1df7cf114",
+          "name": "ensemble",
+          "forecast": "c14d8ad5cf553a31774d1affa9eaedb8764accf1586049da462f235312fa8d1c",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443724.43897,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 49993.17513,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "pair_cost": {
+            "wall": 485.34954524099885,
+            "parent": 0.6305043220000002,
+            "child_user": 452.499263,
+            "child_system": 5.158543
+          }
+        }
+      ],
+      "cost": {
+        "wall": 494.1567413360026,
+        "parent": 2.901914387,
+        "child_user": 457.545174,
+        "child_system": 6.263559
+      }
+    },
+    "repack": {
+      "rows": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 14541,
+          "total": 569628,
+          "sha": "20dbbde4acbc9ac67696e4a032e306f402977f18a82a5228882909b6e26ad08f"
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 14536,
+          "total": 569623,
+          "sha": "1ebe68830d40254d3805c340c9d9eef0ff86e4f6491587ecbcfd1a222e8d3090"
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 14552,
+          "total": 569639,
+          "sha": "84d16b82e9f0636d45d955ceaeae4d6310a65b23e376aa6fd1a6a5c1df7cf114"
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 14549,
+          "total": 569636,
+          "sha": "6bfa45f75b6bdd283401c97c4247c88f9b59a6829a207887d22d445681e8a263"
+        }
+      ],
+      "cost": {
+        "wall": 25.713592191998032,
+        "parent": 0.738303624,
+        "child_user": 18.107875,
+        "child_system": 1.278229
+      },
+      "sources": [
+        "687fbfe6c7d06fb9b69c5801d91112ceb3789cf6bcdb2971f923c6552c2165f0",
+        "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+      ]
+    }
+  },
+  "credit": {
+    "forecast": {
+      "setup": {
+        "wall": 8.671014039995498,
+        "parent": 2.749904443,
+        "child_user": 4.69698,
+        "child_system": 0.929508
+      },
+      "rows": [
+        {
+          "geo": 42267,
+          "columns": true,
+          "main": 493588,
+          "packed": 14610,
+          "total": 569567,
+          "sha": "3966828734f82520cddd62a8adcfb3fd82aea7c5ab0b642585ca90393ee64b31",
+          "name": "credit",
+          "forecast": "50ad4e4f95e4ed865d2284ce815138276fc2f370d00d08156423c220930a834c",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443571.53014,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 50016.09556,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "geo": 42267,
+          "columns": false,
+          "main": 493588,
+          "packed": 14595,
+          "total": 569552,
+          "sha": "b7ec96166f0193e24a49ef1047f6cd25463060785e1c956964e53d8c5cf589a1",
+          "name": "credit",
+          "forecast": "50ad4e4f95e4ed865d2284ce815138276fc2f370d00d08156423c220930a834c",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443571.53014,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 50016.09556,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "pair_cost": {
+            "wall": 487.05419523500314,
+            "parent": 0.3874174720000001,
+            "child_user": 452.802564,
+            "child_system": 5.468896
+          }
+        }
+      ],
+      "cost": {
+        "wall": 495.72525394299737,
+        "parent": 3.13735923,
+        "child_user": 457.499544,
+        "child_system": 6.398404
+      }
+    },
+    "repack": {
+      "rows": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 14610,
+          "total": 569567,
+          "sha": "3966828734f82520cddd62a8adcfb3fd82aea7c5ab0b642585ca90393ee64b31"
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 14608,
+          "total": 569565,
+          "sha": "37fc0e0a848e9a473231172263f7ad1bc7e1ef6dbe5202f48d919cfc423854c5"
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 14595,
+          "total": 569552,
+          "sha": "b7ec96166f0193e24a49ef1047f6cd25463060785e1c956964e53d8c5cf589a1"
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 14589,
+          "total": 569546,
+          "sha": "57cf2b408641b6c4e761341d8efbccd6c509248e754275af486335e90e0e3ede"
+        }
+      ],
+      "cost": {
+        "wall": 23.562312334994203,
+        "parent": 1.1276511679999999,
+        "child_user": 16.443571,
+        "child_system": 1.441694
+      },
+      "sources": [
+        "46e38607f3afa25a8a2c0100a59f1c8d6a256c86827d895096c04677f81ba436",
+        "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+      ]
+    }
+  },
+  "seed": {
+    "forecast": {
+      "setup": {
+        "wall": 8.366758800002572,
+        "parent": 1.935623893,
+        "child_user": 4.844042,
+        "child_system": 1.093328
+      },
+      "rows": [
+        {
+          "geo": 42267,
+          "columns": true,
+          "main": 493873,
+          "packed": 14483,
+          "total": 569725,
+          "sha": "47ccdd78957dce40191dcb7fed12893be5f01bbe6c80308756ceb931505c874a",
+          "name": "seed",
+          "forecast": "f87a68a4d1f875bf68f3712f76bc866883bfd2432c48de9e1f2027792ae4fd12",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443875.57744,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 49996.52505,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "geo": 42267,
+          "columns": false,
+          "main": 493873,
+          "packed": 14486,
+          "total": 569728,
+          "sha": "93420b2b4bb9c68a1d1963d936544bdb189adb7623e676be92280da7dd620629",
+          "name": "seed",
+          "forecast": "f87a68a4d1f875bf68f3712f76bc866883bfd2432c48de9e1f2027792ae4fd12",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443875.57744,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 49996.52505,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "pair_cost": {
+            "wall": 489.24126481499843,
+            "parent": 0.49415894699999985,
+            "child_user": 452.823336,
+            "child_system": 6.055645
+          }
+        }
+      ],
+      "cost": {
+        "wall": 497.60805456100206,
+        "parent": 2.429808818,
+        "child_user": 457.667378,
+        "child_system": 7.148973
+      }
+    },
+    "repack": {
+      "rows": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 14483,
+          "total": 569725,
+          "sha": "47ccdd78957dce40191dcb7fed12893be5f01bbe6c80308756ceb931505c874a"
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 14480,
+          "total": 569722,
+          "sha": "6b40809dc50a146628ca914c20888c953e135b3dddf31a63cee50515ebb457fc"
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 14486,
+          "total": 569728,
+          "sha": "93420b2b4bb9c68a1d1963d936544bdb189adb7623e676be92280da7dd620629"
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 14479,
+          "total": 569721,
+          "sha": "bd12060a356f494eaefb3a6cd4eaf7c3bbb39c2eaf0e7fbe65c9bd69d0306cc1"
+        }
+      ],
+      "cost": {
+        "wall": 30.82095872899663,
+        "parent": 1.043908545,
+        "child_user": 21.253805,
+        "child_system": 2.21978
+      },
+      "sources": [
+        "aafbb4fb7232725bdc54016e1538087cb257f56d5d0143b87db05dc52fae6d34",
+        "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+      ]
+    }
+  },
+  "recall": {
+    "forecast": {
+      "setup": {
+        "wall": 9.365803920998587,
+        "parent": 2.1357171800000003,
+        "child_user": 5.506941,
+        "child_system": 1.247525
+      },
+      "rows": [
+        {
+          "geo": 42267,
+          "columns": true,
+          "main": 493023,
+          "packed": 14781,
+          "total": 569173,
+          "sha": "d51ceefb3b4ea1df645868a3973680e8ab2d62db7570dddde4b2aabaa9fb75fb",
+          "name": "recall",
+          "forecast": "d88f3e6c0ac3211c453cd3a01aa478633c4561eb32c98383361e15c44cad8f30",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443096.9124,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 49925.08674,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "geo": 42267,
+          "columns": false,
+          "main": 493023,
+          "packed": 14797,
+          "total": 569189,
+          "sha": "e676c2552862bb3bd8b484fa0ef8bff4042d1bd3dc41b96a5ce39494b7be6ef8",
+          "name": "recall",
+          "forecast": "d88f3e6c0ac3211c453cd3a01aa478633c4561eb32c98383361e15c44cad8f30",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443096.9124,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 49925.08674,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "pair_cost": {
+            "wall": 495.61108964100276,
+            "parent": 0.2670641599999999,
+            "child_user": 463.892626,
+            "child_system": 5.815232999999999
+          }
+        }
+      ],
+      "cost": {
+        "wall": 504.97693500400055,
+        "parent": 2.4028181450000003,
+        "child_user": 469.399567,
+        "child_system": 7.062758
+      }
+    },
+    "repack": {
+      "rows": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 14781,
+          "total": 569173,
+          "sha": "d51ceefb3b4ea1df645868a3973680e8ab2d62db7570dddde4b2aabaa9fb75fb"
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 14783,
+          "total": 569175,
+          "sha": "02d5826e3935103273f5f586b034e1419b37418e349941d0dd49e6433b704ada"
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 14797,
+          "total": 569189,
+          "sha": "e676c2552862bb3bd8b484fa0ef8bff4042d1bd3dc41b96a5ce39494b7be6ef8"
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 14793,
+          "total": 569185,
+          "sha": "344a6e87889bcb94cae20327d81ec3db49118f53a14bf9ffa515fd7d27627554"
+        }
+      ],
+      "cost": {
+        "wall": 26.411907101006364,
+        "parent": 0.535803614,
+        "child_user": 18.352153,
+        "child_system": 1.715595
+      },
+      "sources": [
+        "03b544ca4e140d7c9a3a5b426599beb77650bec626151f4bd8c777c9b465ad27",
+        "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+      ]
+    }
+  },
+  "adaptive": {
+    "forecast": {
+      "setup": {
+        "wall": 8.018573720997665,
+        "parent": 2.2387779279999998,
+        "child_user": 4.290831,
+        "child_system": 1.266885
+      },
+      "rows": [
+        {
+          "geo": 42267,
+          "columns": true,
+          "main": 493597,
+          "packed": 14526,
+          "total": 569492,
+          "sha": "7b81792f8e95f44c8bb257a3f11e51192f655b4209076f14852c6860b3750a39",
+          "name": "adaptive",
+          "forecast": "05276d8e71a8083ebd2f5abb885e7a144c955cb5daa453917548f05fddf9bd80",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443579.14467,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 50017.36176,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "geo": 42267,
+          "columns": false,
+          "main": 493597,
+          "packed": 14534,
+          "total": 569500,
+          "sha": "8c5c7ebb15bed00060838976bb4e7032c9854418d3c864a8d640a7cdd8951b42",
+          "name": "adaptive",
+          "forecast": "05276d8e71a8083ebd2f5abb885e7a144c955cb5daa453917548f05fddf9bd80",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 443579.14467,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 50017.36176,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "pair_cost": {
+            "wall": 496.5186054519945,
+            "parent": 0.44197533999999994,
+            "child_user": 452.135298,
+            "child_system": 5.770249
+          }
+        }
+      ],
+      "cost": {
+        "wall": 504.541266264001,
+        "parent": 2.680829751,
+        "child_user": 456.426129,
+        "child_system": 7.037134
+      }
+    },
+    "repack": {
+      "rows": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 14526,
+          "total": 569492,
+          "sha": "7b81792f8e95f44c8bb257a3f11e51192f655b4209076f14852c6860b3750a39"
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 14524,
+          "total": 569490,
+          "sha": "e653465c150cad4201505e390096de77d11468456110e21b384ea14a27e5cc12"
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 14534,
+          "total": 569500,
+          "sha": "8c5c7ebb15bed00060838976bb4e7032c9854418d3c864a8d640a7cdd8951b42"
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 14531,
+          "total": 569497,
+          "sha": "c1ad0ed3e755a18ae8ec27cd52dd41bac49bb5681fd72eaa8f031c30fed3e062"
+        }
+      ],
+      "cost": {
+        "wall": 26.783511349000037,
+        "parent": 0.836119066,
+        "child_user": 18.913413,
+        "child_system": 1.897602
+      },
+      "sources": [
+        "4bcca50a3571f356b145d8944d2ebaebcec9f19d2325e86d315b1083f469794d",
+        "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+      ]
+    }
+  },
+  "joint": {
+    "forecast": {
+      "setup": {
+        "wall": 8.414883031997306,
+        "parent": 2.198899323,
+        "child_user": 4.46448,
+        "child_system": 1.282764
+      },
+      "rows": [
+        {
+          "geo": 42267,
+          "columns": true,
+          "main": 494114,
+          "packed": 15031,
+          "total": 570514,
+          "sha": "e804139eb01190ac8d04b8af42c7c60f349683dc74ca440178d4f3f247ef0622",
+          "name": "joint",
+          "forecast": "0c0605ecb0acfddbebe56f69c41f00f1ac3e18a04344d4676030239cbd6a8e14",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 444169.94269,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 49943.13228,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "geo": 42267,
+          "columns": false,
+          "main": 494114,
+          "packed": 15031,
+          "total": 570514,
+          "sha": "0f582a2ffcd9c923f4036a7fcea8ae711be48d57e36eee3608ce023ee19e82f5",
+          "name": "joint",
+          "forecast": "0c0605ecb0acfddbebe56f69c41f00f1ac3e18a04344d4676030239cbd6a8e14",
+          "groups": [
+            {
+              "coded": 15875936,
+              "ideal_bytes": 444169.94269,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "coded": 2138496,
+              "ideal_bytes": 49943.13228,
+              "grid_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "pair_cost": {
+            "wall": 527.5103951560013,
+            "parent": 0.519078462,
+            "child_user": 490.734443,
+            "child_system": 5.730524
+          }
+        }
+      ],
+      "cost": {
+        "wall": 535.9253187499999,
+        "parent": 2.718012897,
+        "child_user": 495.198923,
+        "child_system": 7.013288
+      }
+    },
+    "repack": {
+      "rows": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 15031,
+          "total": 570514,
+          "sha": "e804139eb01190ac8d04b8af42c7c60f349683dc74ca440178d4f3f247ef0622"
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 15029,
+          "total": 570512,
+          "sha": "be12a25fa9df38c94e05c953a64d35483833f3aad8f75625f206280f9c9c455d"
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 15031,
+          "total": 570514,
+          "sha": "0f582a2ffcd9c923f4036a7fcea8ae711be48d57e36eee3608ce023ee19e82f5"
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 15028,
+          "total": 570511,
+          "sha": "e6acd73f14f2f1c682934e43ae8d33186d6acc7028e6e15af3c4858c8b21456f"
+        }
+      ],
+      "cost": {
+        "wall": 12.755557749005675,
+        "parent": 0.49252826099999997,
+        "child_user": 11.054956,
+        "child_system": 1.431327
+      },
+      "sources": [
+        "6da51175d19ac54ddc751081b139db705f1205010212ae478d451f4c8dbc4615",
+        "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+      ]
+    }
+  }
+}
