@@ -91,3 +91,38 @@ theorem rankUpgrade (oldModel extra oldStream newStream : Nat) :
       extra + newStream < oldStream := by omega
 
 end Preflight
+
+namespace Preflight.Residual
+
+-- A sample stores the preceding MAP mistakes and the next innovation.
+abbrev Sample := List Bool × Int
+
+def mass (xs : List Sample) (word : List Bool) : Int :=
+  (xs.map fun x => if x.1 = word then x.2 else 0).sum
+
+def block (xs : List Sample) (past future : List Bool) : Int :=
+  mass xs (past ++ future)
+
+theorem shift (xs : List Sample) (u v : List Bool) (b : Bool) :
+    block xs (u ++ [b]) v = block xs u (b :: v) := by
+  simp [block, List.append_assoc]
+
+-- The exact signed score compares the observed count with the sum
+-- of the arithmetic coder's odd probability numerators.
+def error (p y : Int) := 65536*y - (2*p+1)
+
+theorem calibration (xs : List (Int × Int)) :
+    (xs.map fun x => error x.1 x.2).sum =
+    65536 * (xs.map Prod.snd).sum - (xs.map fun x => 2*x.1+1).sum := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    simp only [List.map_cons, List.sum_cons, ih]
+    unfold error
+    omega
+
+theorem validCorrection (p delta : Int) (lo : 0 ≤ p) (hi : p ≤ 32767)
+    (small : -min p (32767-p) ≤ delta) (large : delta ≤ min p (32767-p)) :
+    0 ≤ p+delta ∧ p+delta ≤ 32767 := by omega
+
+end Preflight.Residual

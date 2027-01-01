@@ -202,3 +202,46 @@ At depth four individual files ranged from 1 (pic) to 10 (trans).
 Lean checks the conditional dimension budget, first threshold crossing and
 strict model/stream cost comparison. Python computes the matrix statistics.
 Only measured total bytes can promote a candidate.
+
+### Full Calgary neural residual replay
+
+Run from the repository root with Python 3.11+ and g++ on little-endian x86-64.
+BENCH is the private four_heads benchmark directory from PR #204 with
+incumbent/fork.h and {incumbent,shared4096,shared22000}/forecast. Forecast
+hashes and the implied-decision header are pinned. No training is needed.
+
+    python -m research.shortest_x86.capacity.residual BENCH > /tmp/residual.json
+    diff research/shortest_x86/capacity/residual.json /tmp/residual.json
+
+The 14-file solid benchmark has 18,022,496 main decisions including 8,064
+implied bits. GEO, side data and other fixed costs stay in the total.
+The analysis concatenates coded decisions in decoder order, across group
+boundaries. For each word w of 2d preceding MAP mistakes, sum the next
+signed innovation 65536*y-(2*p+1) over matching histories. Split w in half
+to index a Hankel block. Drop incomplete windows. The greedy calculation
+uses exact fractions before rounding remaining energy to ppm. These sums
+weight frequent histories heavily and include noise.
+
+| Model | Greedy 99% dimensions at d=1,2,3,4 | Main | Packed | Total |
+|---|---|---:|---:|---:|
+| Recall | 1,2,4,5 | 493023 | 14781 | 569173 |
+| Four 512-unit heads, vocabulary 4096 | 2,2,3,5 | 493532 | 14986 | 569887 |
+| Four 512-unit heads, vocabulary 22000 | 1,2,3,6 | 493560 | 14951 | 569880 |
+
+All blocks have full exact rank. To test usefulness without giving the
+decoder future information, replay a separate adaptive calibration table
+indexed by those mistake histories. Start with zero state and zero-padded
+history. Adjust p by trunc(s/rate) times min(p,32767-p) divided toward zero
+by 256. After decoding, accumulate the corrected innovation, saturating at
+±128 times rate. Only coded bits update the table. The original neural
+forecast remains fixed. This tests use of the contexts, not a trained
+low-rank layer. The table requires 4 to 1024 bytes of working memory.
+
+corrected_main is depth-major (0 through 4, hence 1 to 256 cells), then
+rate-major in RATES order. All 90 streams round-tripped against the traces.
+Five tied and 85 grew. A strict win requires net reader/metadata change at
+most -1 byte even at the best setting. Baseline totals include 61369 fixed
+bytes and the measured packed reader. No corrected ELF was built. The
+certificate assumes nonnegative incremental overhead relative to each
+reader. It proves the price comparison over recorded values, not trace
+provenance, numerical ranks, or optimal neural width.
