@@ -1,5 +1,5 @@
 """Elaborate tracked Lean sources in isolated module roots and audit kernel dependencies."""
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 import hashlib
 import os
@@ -86,18 +86,33 @@ def audit(build, sources):
         print("PASS",f,flush=True)
         return True
 
-    search, done = {}, set()
-    pending = set(sources)
-    with ThreadPoolExecutor(max_workers=int(os.getenv("AUDIT_JOBS","3"))) as executor:
-        while pending:
-            ready = sorted((f for f in pending if deps[f] <= done),
-                           key=lambda f:(f not in needed,'decide +kernel' not in sources[f],f))
-            if not ready:
+    search = {}
+    schedule(deps, compile_one,
+             lambda f: (f not in needed, 'decide +kernel' not in sources[f], f),
+             int(os.getenv("AUDIT_JOBS", "3")))
+
+
+def schedule(deps, compile_one, priority, workers):
+    """Release imports only after success. Keep queued work reprioritizable."""
+    pending = set(deps)
+    running = {}
+    done = set()
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        while pending or running:
+            ready = sorted((f for f in pending if deps[f] <= done), key=priority)
+            for f in ready[:workers - len(running)]:
+                pending.remove(f)
+                running[executor.submit(compile_one, f)] = f
+            if not running:
                 raise SystemExit(f"Blocked imports: {sorted(pending)}")
-            done.update(f for f,ok in zip(ready,executor.map(compile_one,ready)) if ok)
-            pending.difference_update(ready)
-    if len(done)!=len(sources):
+            finished, _ = wait(running, return_when=FIRST_COMPLETED)
+            for future in finished:
+                f = running.pop(future)
+                if future.result():
+                    done.add(f)
+    if done != set(deps):
         raise SystemExit("audit failed")
+
 
 if __name__ == '__main__':
     os.chdir(ROOT)
