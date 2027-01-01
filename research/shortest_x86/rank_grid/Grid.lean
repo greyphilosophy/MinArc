@@ -1,4 +1,9 @@
 import Std
+/-! Calgary repeat ranks only, split at 128 and 1152. The ten measured
+lengths per tier use 12 through 16 coding bits with truncation, then
+nearest rounding. Training stays at 12 bits. The packet includes a 20-byte
+header and 62845 tag bytes. This certificate assumes independent streams
+and supplied lengths. It excludes the decoder and all other Calgary lanes. -/
 namespace MinArc.RankGrid
 
 -- Independent state and fixed framing allow separate minima.
@@ -25,7 +30,7 @@ theorem measured :
   unfold packet
   omega
 
--- Ties prefer the original grid. This bound is for strictly better packets.
+-- Once 433193 is attained, such branches cannot tie or improve it.
 theorem prune (h w c : Nat) (hw : 115153 ≤ w) (hc : 85607 ≤ c)
     (over : 169569 ≤ h) : 433194 ≤ packet h w c := by
   unfold packet
