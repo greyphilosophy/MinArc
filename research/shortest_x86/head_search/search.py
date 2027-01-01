@@ -135,6 +135,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='mode',required=True)
     sub.add_parser('audit')
+    for cmd, paths in [('compact',('directory','seed','corpus','forecast')),
+                       ('wide',('directory','cache','signals')),
+                       ('wide-native',('directory','seed','corpus','forecast'))]:
+        cmd_parser = sub.add_parser(cmd)
+        for path in paths:
+            cmd_parser.add_argument(path,type=lambda x:Path(x).resolve())
+        if cmd=='wide-native':
+            cmd_parser.add_argument('model')
+            cmd_parser.add_argument('--long20',action='store_true')
     sub.add_parser('joint').add_argument('cache',type=Path)
     for cmd in ('screen','emit','resume'):
         p = sub.add_parser(cmd)
@@ -146,6 +155,15 @@ def main(argv=None):
     menu = audited_menu()
     if a.mode=='audit':
         print(FLAGS,menu)
+    elif a.mode=='compact':
+        from .compact import run
+        print(run(a.directory,a.seed,a.corpus,a.forecast))
+    elif a.mode=='wide':
+        from .wide import run
+        run(a.directory,a.cache,a.signals)
+    elif a.mode=='wide-native':
+        from .wide import native
+        print(native(a.directory,a.seed,a.corpus,a.forecast,a.model,a.long20))
     elif a.mode=='joint':
         from .joint import run
         print(json.dumps(run(a.cache.resolve()),indent=2))

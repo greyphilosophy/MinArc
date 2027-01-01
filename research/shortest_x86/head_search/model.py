@@ -1,15 +1,15 @@
-"""Five independent switches on the fixed 4 x 512, 4096-slot control."""
+"""Five independent switches on four 512-unit heads with shared word prediction."""
 from ..four_heads.model import generate as base, once
 
 FLAGS = ('share', 'specialize', 'route', 'rates', 'residual')
 MENU = tuple(f'h{m:02d}' for m in range(32))
 
 
-def generate(name):
+def generate(name, vocab=4096):
     if name == 'incumbent':
         return base(name)
     mask = MENU.index(name)
-    src, trie = base('shared4096')
+    src, trie = base(f'shared{vocab}')
     if mask & 1:
         src = once(src, 'U seed=(history&255)+1;', '''Vector previous=state;
     U seed=(history&255)+1;''')
@@ -55,7 +55,7 @@ U region;''')
     return src, trie
 
 
-def portable(name):
-    src, trie = generate(name)
+def portable(name, vocab=4096):
+    src, trie = generate(name, vocab)
     return once(src, 'asm("sqrtss %1,%0":"=x"(norm):"x"(norm));',
                 'norm=__builtin_sqrtf(norm);'), trie

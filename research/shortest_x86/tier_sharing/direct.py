@@ -72,7 +72,7 @@ def offer(root, seed, corpus, source, mode):
     return pack_forecast(root,seed,corpus,mode,forecast,generate,stats,t)
 
 
-def pack_forecast(root,seed,corpus,mode,forecast,render,stats,t):
+def pack_forecast(root,seed,corpus,mode,forecast,render,stats,t,*,reader_edit=None):
     """Arithmetic-code a complete forecast and price all four real reader layouts."""
     w = root/mode
     r.check(forecast.stat().st_size == 4*r.N)
@@ -86,6 +86,9 @@ def pack_forecast(root,seed,corpus,mode,forecast,render,stats,t):
     subprocess.run(['g++','-O3','-I',w,r.X/'precision/trace.cpp','-o',w/'trace'],check=True)
     with forecast.open('rb') as f:
         groups=json.loads(subprocess.check_output([w/'trace','0','8'],cwd=w,stdin=f))
+    if reader_edit is not None:
+        reader = w/'reader'
+        reader.write_text(reader_edit(reader.read_text()))
     rows = [link(w,packet,cols,src)[1] for cols in (True,False)]
     (w/'results.json').write_text(json.dumps(dict(rows=rows)))
     out = root/(mode+'-keys')
