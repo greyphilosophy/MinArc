@@ -1,0 +1,290 @@
+{
+  "base": {
+    "trace": "aa3b77c2c080873d60ede3124d2d20e78fdf880387c26e09148a9b3070f2cde8",
+    "paired": "b2eeb52022c1a2a7b3a631481571574489122521c8262c56b0d53f966caa004a",
+    "main": 493661,
+    "delayed": 493662,
+    "groups": [
+      {
+        "coded": 15875936,
+        "improved": 1478788,
+        "harmed": 813719,
+        "fixed": 81,
+        "broken": 83,
+        "errors": 1134252,
+        "after": 59548434505341,
+        "before": 59548600013051,
+        "saved": 4443704938,
+        "lost": 4278197228
+      },
+      {
+        "coded": 2138496,
+        "improved": 363214,
+        "harmed": 141673,
+        "fixed": 57,
+        "broken": 73,
+        "errors": 120697,
+        "after": 6709488591715,
+        "before": 6709519970589,
+        "saved": 2804088534,
+        "lost": 2772709660
+      }
+    ]
+  },
+  "double": {
+    "trace": "ac9e44ccf233508bcfc966364d92b659108fc2c31776fc27a757c006e1710afd",
+    "paired": "f7f10a2ddbb1be59b97dd26578b4f77493245af11b18a3bf4c58013c8e4cc2d1",
+    "main": 493524,
+    "delayed": 493526,
+    "groups": [
+      {
+        "coded": 15875936,
+        "improved": 1477855,
+        "harmed": 814560,
+        "fixed": 112,
+        "broken": 112,
+        "errors": 1133871,
+        "after": 59530154625348,
+        "before": 59530301139476,
+        "saved": 4450415176,
+        "lost": 4303901048
+      },
+      {
+        "coded": 2138496,
+        "improved": 362519,
+        "harmed": 141341,
+        "fixed": 73,
+        "broken": 62,
+        "errors": 120704,
+        "after": 6709441664438,
+        "before": 6709488437069,
+        "saved": 2799766398,
+        "lost": 2752993767
+      }
+    ]
+  },
+  "quad": {
+    "trace": "3f7f41e37e8b5f9f2c0cb15c1cc596cd0fa171ed2197332b8fc3dca219fbfe4d",
+    "paired": "41a9d7f2483307421b945c76a607de730b2d8772241734a75bf82a784fddef5f",
+    "main": 493528,
+    "delayed": 493529,
+    "groups": [
+      {
+        "coded": 15875936,
+        "improved": 1481148,
+        "harmed": 816357,
+        "fixed": 102,
+        "broken": 124,
+        "errors": 1133785,
+        "after": 59530710700669,
+        "before": 59530877406316,
+        "saved": 4504259776,
+        "lost": 4337554129
+      },
+      {
+        "coded": 2138496,
+        "improved": 361892,
+        "harmed": 141422,
+        "fixed": 71,
+        "broken": 65,
+        "errors": 120760,
+        "after": 6709385628329,
+        "before": 6709428519744,
+        "saved": 2783879890,
+        "lost": 2740988475
+      }
+    ]
+  },
+  "wide": {
+    "trace": "9a426ff205cfafb48a5eabdf07ae4ca9733309fa18d0e384ab094969f198a742",
+    "paired": "32ad856c423942d31a3ed911118beb4b0b92b48fc74d43066b04e65a3b4653d6",
+    "main": 493857,
+    "delayed": 493859,
+    "groups": [
+      {
+        "coded": 15875936,
+        "improved": 1486044,
+        "harmed": 818053,
+        "fixed": 120,
+        "broken": 101,
+        "errors": 1134627,
+        "after": 59574135607946,
+        "before": 59574310721825,
+        "saved": 4611161029,
+        "lost": 4436047150
+      },
+      {
+        "coded": 2138496,
+        "improved": 360913,
+        "harmed": 141518,
+        "fixed": 56,
+        "broken": 70,
+        "errors": 120658,
+        "after": 6710125696913,
+        "before": 6710170242353,
+        "saved": 2788698472,
+        "lost": 2744153032
+      }
+    ]
+  },
+  "split": {
+    "trace": "3e5ae26c07b761e5d215606c54e72db114bc1c8e519ab922557151359b200d82",
+    "paired": "ca032df6330441595c01326d000206f21ea536fbbb09b7ff7b7ec239c5e263eb",
+    "main": 493644,
+    "delayed": 493646,
+    "groups": [
+      {
+        "coded": 15875936,
+        "improved": 1479091,
+        "harmed": 812831,
+        "fixed": 98,
+        "broken": 111,
+        "errors": 1134132,
+        "after": 59546228808273,
+        "before": 59546388940871,
+        "saved": 4446935456,
+        "lost": 4286802858
+      },
+      {
+        "coded": 2138496,
+        "improved": 361720,
+        "harmed": 141336,
+        "fixed": 61,
+        "broken": 70,
+        "errors": 120762,
+        "after": 6709510994913,
+        "before": 6709554050753,
+        "saved": 2802007142,
+        "lost": 2758951302
+      }
+    ]
+  },
+  "grow": {
+    "trace": "d0c9cbc0e2bd368f354b8a4d0cd1c4fa159445904fbd65badb23c02766f528fe",
+    "paired": "ef4c990e59c92a886a4e8bd74cb06385c30e4428b3113be9d3500e748db5fd17",
+    "main": 493675,
+    "delayed": 493677,
+    "groups": [
+      {
+        "coded": 15875936,
+        "improved": 1478596,
+        "harmed": 814320,
+        "fixed": 98,
+        "broken": 96,
+        "errors": 1134330,
+        "after": 59550944607330,
+        "before": 59551103721730,
+        "saved": 4439660592,
+        "lost": 4280546192
+      },
+      {
+        "coded": 2138496,
+        "improved": 362441,
+        "harmed": 141588,
+        "fixed": 51,
+        "broken": 57,
+        "errors": 120692,
+        "after": 6708941701882,
+        "before": 6708983304547,
+        "saved": 2807350880,
+        "lost": 2765748215
+      }
+    ]
+  },
+  "routed": {
+    "trace": "10af4c88403be3f0d3fd05e0895b68e2d7dbeb02575edcb641cf028ddd6a413c",
+    "paired": "6d86c3308204c527990ca1ec951fa6743fac63919dfab3790564c7a7cdbfbc7d",
+    "main": 493611,
+    "delayed": 493612,
+    "groups": [
+      {
+        "coded": 15875936,
+        "improved": 1640339,
+        "harmed": 905962,
+        "fixed": 204,
+        "broken": 198,
+        "errors": 1135109,
+        "after": 59547225239253,
+        "before": 59547443642824,
+        "saved": 7645963684,
+        "lost": 7427560113
+      },
+      {
+        "coded": 2138496,
+        "improved": 376030,
+        "harmed": 145638,
+        "fixed": 101,
+        "broken": 108,
+        "errors": 120573,
+        "after": 6703971483198,
+        "before": 6703953540881,
+        "saved": 4010812042,
+        "lost": 4028754359
+      }
+    ]
+  },
+  "lower": {
+    "trace": "ae14e4ebfc4bdea2271e3ae8c15c0b72c74c892c03d2cceddee2e5a665a76588",
+    "paired": "3104e57a89ec91cb50e43d40e0fda8d9dff7acad44306a6a149fd1155f7896e1",
+    "main": 493578,
+    "delayed": 493580,
+    "groups": [
+      {
+        "coded": 15875936,
+        "improved": 1478244,
+        "harmed": 814643,
+        "fixed": 104,
+        "broken": 118,
+        "errors": 1134105,
+        "after": 59537474051615,
+        "before": 59537636718280,
+        "saved": 4448479784,
+        "lost": 4285813119
+      },
+      {
+        "coded": 2138496,
+        "improved": 362683,
+        "harmed": 141537,
+        "fixed": 79,
+        "broken": 62,
+        "errors": 120746,
+        "after": 6709378975328,
+        "before": 6709413880030,
+        "saved": 2797596481,
+        "lost": 2762691779
+      }
+    ]
+  },
+  "upper": {
+    "trace": "f04866d542db4ba1911bde94a2df7df0e61b0bb52d749db49f5e014c7f59fa9f",
+    "paired": "9eb3355e01427f63b59194fbc21b299ecffb5859ecf3363ec1d3e1b8deef5be3",
+    "main": 493491,
+    "delayed": 493493,
+    "groups": [
+      {
+        "coded": 15875936,
+        "improved": 1479362,
+        "harmed": 814646,
+        "fixed": 105,
+        "broken": 117,
+        "errors": 1133595,
+        "after": 59526007899571,
+        "before": 59526167231830,
+        "saved": 4471116549,
+        "lost": 4311784290
+      },
+      {
+        "coded": 2138496,
+        "improved": 362521,
+        "harmed": 141315,
+        "fixed": 67,
+        "broken": 55,
+        "errors": 120668,
+        "after": 6709169053106,
+        "before": 6709212431136,
+        "saved": 2793444064,
+        "lost": 2750066034
+      }
+    ]
+  }
+}
