@@ -18,3 +18,9 @@ Use the extracted 576,719,872-byte file with the [Spark workers](../shortest_x86
 Use a different output directory for the worker. An x86-64 Linux host with Python 3.11+,
 GCC 14 and binutils can also regenerate SIGNALS from the repository root with
 `python3 -m research.transfer.build`. The generator compiles and runs native code.
+
+Use the workers from PR #204 commit `f388bd04789361ac5b517928250bf42f1506811a`.
+The transfer branch adds only the input generator, its fixture and the packaging workflow.
+Find the latest run with
+
+    gh run list -R greyphilosophy/MinArc --branch research/transfer-signals --json databaseId,name,status,conclusion
