@@ -332,10 +332,16 @@ python3 research/shortest_x86/frontier_cli.py word-retention audit
   lean -DwarningAsError=true -o "$build/WidthTiers.olean" WidthTiers.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
   LEAN_PATH="$build" lean -DwarningAsError=true Recall.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Depth.lean
 )
 python3 -m unittest research.shortest_x86.width_tiers.test_width_tiers
 python3 research/shortest_x86/frontier_cli.py width-tiers audit
 python3 research/shortest_x86/frontier_cli.py width-recall audit
+python3 research/shortest_x86/frontier_cli.py recall-depth audit
+lean -DwarningAsError=true research/shortest_x86/orbits/Orbits.lean
+lean -DwarningAsError=true research/shortest_x86/orbits/Prices.lean
+python3 -m unittest research.shortest_x86.orbits.test_orbits
+python3 research/shortest_x86/frontier_cli.py orbits audit
 (
   cd research/shortest_x86/five_experts
   lean -DwarningAsError=true -o "$build/FiveExperts.olean" FiveExperts.lean

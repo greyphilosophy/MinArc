@@ -12,17 +12,17 @@ def run(w,seed,cal,path,mode):
     return rebuild(w, seed, cal, path, mode, audit.verify(), audit.read('grid'))
 
 
-def rebuild(w, seed, cal, path, mode, best, grid):
+def rebuild(w, seed, cal, path, mode, best, grid, render=generate):
     start = r.clock()
     w.mkdir()
     for name in (grid if mode=='bench' else [best['name']]):
         source = w/name
-        bench.run(source,seed,cal,path,[name],generate)
+        bench.run(source,seed,cal,path,[name],render)
         expected = grid[name]
         result = json.loads((source/'results.json').read_text())
         for a,b in zip(result['rows'],expected['forecast']['rows'],strict=True):
             r.check(all(a[k]==b[k] for k in ('forecast','sha','main','packed','total')))
-        check = repack.run(w/(name+'-keys'),source,name)
+        check = repack.run(w/(name+'-keys'),source,name,render)
         r.check(check['rows']==expected['repack']['rows'])
     data = (w/(best['name']+'-keys')/'winner.run').read_bytes()
     r.check(r.sha256(data).hexdigest()==best['sha'])
