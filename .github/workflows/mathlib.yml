@@ -1,0 +1,36 @@
+name: Mathlib proofs
+on:
+  pull_request:
+    paths:
+      - "proofs/mathlib/**"
+      - "proofs/check_mathlib_axioms.sh"
+      - ".github/workflows/mathlib.yml"
+  push:
+    paths:
+      - "proofs/mathlib/**"
+      - "proofs/check_mathlib_axioms.sh"
+      - ".github/workflows/mathlib.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mathlib:
+    name: Mathlib logistic mixer proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat proofs/mathlib/lean-toolchain)"
+      - name: Fetch Mathlib cache and build
+        working-directory: proofs/mathlib
+        run: |
+          lake exe cache get
+          lake build
+      - name: Audit Mathlib proof axioms
+        run: bash proofs/check_mathlib_axioms.sh

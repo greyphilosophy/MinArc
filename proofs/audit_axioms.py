@@ -10,6 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 X86 = Path("research/shortest_x86")
 BRIDGE = X86 / "rattle/Bridge.lean"
+MATHLIB = Path("proofs/mathlib")
 GENERATED = Path("proofs/RegionData.lean")
 # Bare imports in independent experiments can have identical names.
 CROSS = {("six_windows","Joint"): "joint_windows", ("rowbank","Learning"): "derivative"}
@@ -104,10 +105,11 @@ if __name__ == '__main__':
     files = subprocess.check_output(['git','ls-files','-z','*.lean']).decode().split('\0')[:-1]
     if BRIDGE not in map(Path, files) or GENERATED in map(Path, files):
         raise SystemExit("Review bridge or generated module inventory")
-    sources = {Path(f):Path(f).read_text() for f in files if Path(f)!=BRIDGE}
+    sources = {Path(f):Path(f).read_text() for f in files
+               if Path(f)!=BRIDGE and MATHLIB not in Path(f).parents}
     if not PINNED.keys() <= sources.keys():
         raise SystemExit("Stale native evaluation exception")
-    print(f"Auditing {len(sources)} Git sources plus RegionData. Bridge runs separately.", flush=True)
+    print(f"Auditing {len(sources)} Git sources plus RegionData. Bridge and Mathlib run separately.", flush=True)
     sources[GENERATED] = subprocess.check_output(['python3','-m','optimization.competition'],text=True)
     with tempfile.TemporaryDirectory() as d:
         audit(Path(d), sources)

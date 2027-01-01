@@ -44,8 +44,10 @@ Run `python3 -m unittest proofs.test_audit_axioms` and
 `python3 proofs/audit_axioms.py` from the repository root with the pinned
 toolchain. Set `AUDIT_JOBS=1` to limit parallelism. The separate
 `bash proofs/check_bridge_axioms.sh` command fetches the pinned Rattle
-dependency and requires elan with Lean 4.33.1 installed. The Primitive
-language workflow requires both audits and the original conformance job.
+dependency and requires elan with Lean 4.33.1 installed. The isolated
+Mathlib analytical package under `proofs/mathlib/` is audited separately with
+`bash proofs/check_mathlib_axioms.sh` (see [proofs/mathlib/README.md](mathlib/README.md)).
+The Primitive language workflow requires both audits and the original conformance job.
 
 The main audit discovers tracked Lean sources with Git and regenerates
 RegionData for Recorded. It builds temporary copies with isolated import
