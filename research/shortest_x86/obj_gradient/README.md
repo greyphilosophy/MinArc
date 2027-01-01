@@ -66,3 +66,34 @@ real analysis from limits or differentiate the rounded coder.
 GradientPrices.lean checks the supplied steps, measured minimum and precise
 162-byte overhead ceiling for joint. The data, floating-point operations,
 compiler, labels and causal implementation are external evidence.
+
+## Joint architecture moves
+
+ArchitectureEscape.lean proves two types of results. The generic results
+give a negative direction (-c,a) for a two-block quadratic with positive
+a and negative determinant. A separate three-block example is nonnegative
+on every coordinate plane yet improves by three units at (1,1,1). The
+path model also handles any number of required blocks. Its gain is assumed
+and only appears once all blocks are present. These examples refute
+single-axis and pair-only stopping rules. They describe possible loss
+surfaces, not measured Hessians of the champion.
+
+The state bound counts distinct required responses to a common continuation.
+A decoder with b bits of complete state has at most 2^b such responses.
+This includes every accessible cache, history and learned parameter.
+It gives no hidden-width lower bound without a state budget and witnesses.
+The emulation theorem proves exact sequence equivalence given matching
+outputs and a state projection that commutes with updates. Pruning requires
+a lower bound covering every descendant, including simultaneous additions.
+
+The empirical theorems use four re-fitted costs in each comparison. With
+the favored bit present, the bit position saves 33 bytes, the preceding
+aligned high byte saves 27, and both save 138. The extra gain is 78.
+Holding the favored bit and high byte fixed, the within-byte index and
+byte phase save 33 and 9 independently, versus 111 together, an extra 69.
+These comparisons overlap and cannot be summed. With one common extra
+charge of 33 through 137 bytes, a strictly improving single-step search
+would reject both individual moves in the first comparison and miss the
+joint win. The formal test also allows three distinct fees. Actual packed
+fees remain unknown. Results concern the existing trace and include no
+new architecture training or executable measurements.

@@ -57,6 +57,9 @@ def rows(text):
     require(len(entries) == len(set(r[0] for r in entries)) == 63, 'coverage')
     require(entries[0] == ('baseline',0,0,0,493002,0), 'baseline')
     require(entries[-1][0] == 'joint', 'joint')
+    require([entries[i][0] for i in (0, 55, 56, 57, 51, 58, 59)] ==
+            ['baseline', 'sign', 'sign_lane', 'sign_op', 'opcode_sign',
+             'sign_op_bit', 'sign_op_phase'], 'architecture witness labels')
     return entries
 
 

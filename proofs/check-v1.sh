@@ -367,7 +367,8 @@ python3 -m optimization.x86 calgary-split
 (
   cd research/shortest_x86/obj_gradient
   lean -DwarningAsError=true -o "$build/Gradient.olean" Gradient.lean
-  LEAN_PATH="$build" lean -DwarningAsError=true GradientPrices.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true -o "$build/GradientPrices.olean" GradientPrices.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true ArchitectureEscape.lean
 )
 python3 -m optimization.x86 obj-gradient
 python3 -m unittest research.shortest_x86.obj_gradient.test_gradient
