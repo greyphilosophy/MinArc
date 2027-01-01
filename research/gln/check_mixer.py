@@ -16,6 +16,7 @@ def check(w):
     for module in ('ContextTrace', 'MixTrace'):
         sfx.tool(HERE, 'lean', '-DwarningAsError=true', '-o',
                  w/(module+'.olean'), module+'.lean')
+    (w/'lean-toolchain').write_bytes((ROOT/'lean-toolchain').read_bytes())
     driver = w/'RunTraces.lean'
     driver.write_text('import ContextTrace\nimport MixTrace\n'
                       '#eval traceKeys\n#eval traceFixture\n')
