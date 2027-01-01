@@ -7,11 +7,11 @@ from ..tempering.build import link, r
 from .model import generate
 
 
-def run(w, source, name):
+def run(w, source, name, render=generate):
     start = r.clock()
     w.mkdir()
     base = json.loads((source/'results.json').read_text())['rows']
-    src,trie = generate(name)
+    src,trie = render(name)
     for f in ('main','reader','backoff.h','composition.h','fork.h','image.ld','learned.inc'):
         shutil.copyfile(source/f,w/f)
     r.check((w/'backoff.h').read_text()==trie)

@@ -15,18 +15,21 @@ def read(name):
 
 
 def candidates(grid):
-    r.check(list(grid)==list(MENU))
+    r.check(grid['w32_base']['forecast']==prior.read('posterior'))
+    return check_grid(grid,MENU,generate,{'w32_base':'posterior'})
+
+
+def check_grid(grid,menu,render,aliases):
+    r.check(list(grid)==list(menu))
     rows = []
     for name,cell in grid.items():
         report, repack = cell['forecast'], cell['repack']
-        if name=='w32_base':
-            r.check(report==prior.read('posterior'))
         r.check(cpu(report['cost'])>0 and cpu(repack['cost'])>0)
-        r.check(repack['sources']==[r.sha256(s.encode()).hexdigest() for s in generate(name)])
+        r.check(repack['sources']==[r.sha256(s.encode()).hexdigest() for s in render(name)])
         a,b = report['rows']
         for field in ('main','groups','forecast','name'):
             r.check(a[field]==b[field])
-        r.check(a['name']==('posterior' if name=='w32_base' else name))
+        r.check(a['name']==aliases.get(name,name))
         r.check(len(repack['rows'])==4)
         for idx,row in enumerate(repack['rows']):
             raw = (a,b)[idx//2]
@@ -38,7 +41,7 @@ def candidates(grid):
             suffix.price(merged)
             rows.append(dict(row,name=name,main=raw['main']))
     r.check(len({x['sha'] for x in rows})==len(rows))
-    r.check(len({cell['forecast']['rows'][0]['forecast'] for cell in grid.values()})==len(MENU))
+    r.check(len({cell['forecast']['rows'][0]['forecast'] for cell in grid.values()})==len(menu))
     return rows
 
 
