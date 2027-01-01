@@ -1,4 +1,5 @@
 # Five switches for shared word prediction
+[Run the twelve-forecast Spark diagnostics](DIAGNOSTICS.md)
 
 The x86-64 optimizer and the portable worker generate the same recurrent model,
 except for the scalar square-root instruction. Keep 4 × 512 units, 32 neighbors,
