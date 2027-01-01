@@ -6,9 +6,11 @@ bash optimization/check_guild.sh
   cd research/shortest_x86/association
   lean -DwarningAsError=true -o Association.olean Association.lean
   LEAN_PATH=. lean -DwarningAsError=true Prices.lean
+  lean -DwarningAsError=true -o Frontier.olean Frontier.lean
+  LEAN_PATH=. lean -DwarningAsError=true Coverage.lean
 )
 python3 -m research.shortest_x86.association.audit
-python3 -m unittest research.shortest_x86.association.test_association
+python3 -m unittest research.shortest_x86.association.test_association research.shortest_x86.association.test_portfolio
 python3 research/shortest_x86/double_audit.py
 lean -DwarningAsError=true research/shortest_x86/DoubleBase.lean
 lean -DwarningAsError=true research/shortest_x86/DoublePrices.lean

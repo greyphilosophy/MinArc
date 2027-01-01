@@ -4,9 +4,25 @@ from ..word_retention.models import generate as base, once
 PLANS = dict(posterior=0, shared=1, recall=2, clocks=4, gated=8, context=16, joint=31)
 
 
+FEATURES = ('shared', 'recall', 'clocks', 'gated', 'context')
+
+
+def label(mask):
+    if type(mask) is not int or not 0 <= mask < 1 << len(FEATURES):
+        raise ValueError('invalid association mask')
+    if mask == 0:
+        return 'posterior'
+    if mask == 31:
+        return 'joint'
+    return '+'.join(f for i, f in enumerate(FEATURES) if mask & (1 << i))
+
+
+UNIVERSE = {label(m): m for m in range(1 << len(FEATURES))}
+
+
 def generate(name):
     src, trie = base('posterior')
-    mask = PLANS[name]
+    mask = UNIVERSE[name]
     if mask & 1:
         # Content signatures survive eviction. Collisions share statistics.
         src = once(src, 'void scoreWords(){', '''U tail[8192][4], seen[8192], parentOf[8192];

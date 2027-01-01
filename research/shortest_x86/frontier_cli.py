@@ -74,6 +74,9 @@ def main():
     loss.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     neural=subs.add_parser('neural-proof',help='certify or train the full neural mixer grid')
     neural.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    subsets=subs.add_parser('association-subsets',help='audit or resume the five-switch neural portfolio')
+    subsets.add_argument('--limit',type=int,default=1,help='maximum additional full Calgary builds')
+    subsets.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     recipes=subs.add_parser('recipe-proof',help='search recursive prefix edits or certify the archived Calgary run')
     recipes.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     product=subs.add_parser('word-product',help='close vocabulary and class obligations')
@@ -351,6 +354,15 @@ def main():
         if len(args.paths) not in (0,5):
             neural.error('supply no paths or NEW_DIRECTORY SEED CALGARY SIGNALS LEVELS')
         print(json.dumps(search.run(*(p.resolve() for p in args.paths)) if args.paths else audit.audit()))
+        return
+    if args.command=='association-subsets':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.association import portfolio
+        if len(args.paths) not in (0,4) or args.limit<1:
+            subsets.error('expected no paths or DIRECTORY SEED CALGARY SIGNALS and a positive limit')
+        print(json.dumps(portfolio.run(*(p.resolve() for p in args.paths),limit=args.limit)
+                         if args.paths else portfolio.status(),indent=2))
         return
     if args.command=='recipe-proof':
         import sys
