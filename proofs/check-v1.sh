@@ -1,34 +1,9 @@
 #!/usr/bin/env bash
 set -eu
 cd -- "$(dirname -- "$0")/.."
-lean -DwarningAsError=true proofs/EnumerationBudget.lean
-bash optimization/check_guild.sh
-(
-  cd research/shortest_x86/association
-  lean -DwarningAsError=true -o Association.olean Association.lean
-  LEAN_PATH=. lean -DwarningAsError=true Prices.lean
-  lean -DwarningAsError=true -o Frontier.olean Frontier.lean
-  LEAN_PATH=. lean -DwarningAsError=true Coverage.lean
-)
-python3 -m research.shortest_x86.association.audit
-python3 -m unittest research.shortest_x86.association.test_association research.shortest_x86.association.test_portfolio
-python3 research/shortest_x86/double_audit.py
-lean -DwarningAsError=true research/shortest_x86/DoubleBase.lean
-lean -DwarningAsError=true research/shortest_x86/DoublePrices.lean
-python3 -m unittest optimization.test_guild_search
-lean -DwarningAsError=true proofs/X86General.lean
-lean -DwarningAsError=true proofs/WalshOffer.lean
-python3 research/shortest_x86/output_search/rate_check.py
-lean -DwarningAsError=true research/shortest_x86/output_search/AdaptiveRate.lean
-lean -DwarningAsError=true research/shortest_x86/output_search/RateMinimum.lean
-python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
-(
-  cd research/shortest_x86
-  python3 -m unittest dequant.test_dequant dequant.test_certificate dequant.stream.test_stream dequant.structures.test_structures
-  python3 -c 'from dequant.certify import prove,HERE; prove(HERE/"evidence",check_only=True)'
-  python3 -c 'from dequant.stream.runner import prove,EVIDENCE; prove(EVIDENCE,frozen=True)'
-  python3 frontier_cli.py structures --audit
-)
+
+# Subshells isolate temporary modules and ensure cleanup on either exit path.
+check_models() (
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/proofs"
@@ -201,7 +176,44 @@ PY
   echo "ffecab4e819cc1653a4c4cf22c46673d13623b88e226cbc6fedf593b78db45f2  $build/trace" | sha256sum -c -
 fi
 python3 -c 'import json; from optimization.portfolio import check_lean; check_lean(json.load(open("evidence/portfolio.json"))["rows"])'
+)
 
+check_preliminaries() (
+lean -DwarningAsError=true proofs/EnumerationBudget.lean
+bash optimization/check_guild.sh
+(
+  cd research/shortest_x86/association
+  lean -DwarningAsError=true -o Association.olean Association.lean
+  LEAN_PATH=. lean -DwarningAsError=true Prices.lean
+  lean -DwarningAsError=true -o Frontier.olean Frontier.lean
+  LEAN_PATH=. lean -DwarningAsError=true Coverage.lean
+)
+python3 -m research.shortest_x86.association.audit
+python3 -m unittest research.shortest_x86.association.test_association research.shortest_x86.association.test_portfolio
+python3 research/shortest_x86/double_audit.py
+lean -DwarningAsError=true research/shortest_x86/DoubleBase.lean
+lean -DwarningAsError=true research/shortest_x86/DoublePrices.lean
+python3 -m unittest optimization.test_guild_search
+lean -DwarningAsError=true proofs/X86General.lean
+lean -DwarningAsError=true proofs/WalshOffer.lean
+python3 research/shortest_x86/output_search/rate_check.py
+lean -DwarningAsError=true research/shortest_x86/output_search/AdaptiveRate.lean
+lean -DwarningAsError=true research/shortest_x86/output_search/RateMinimum.lean
+python3 -m unittest test_walsh.Walsh.test_codec test_walsh.Walsh.test_price test_walsh.Walsh.test_framing
+(
+  cd research/shortest_x86
+  python3 -m unittest dequant.test_dequant dequant.test_certificate dequant.stream.test_stream dequant.structures.test_structures
+  python3 -c 'from dequant.certify import prove,HERE; prove(HERE/"evidence",check_only=True)'
+  python3 -c 'from dequant.stream.runner import prove,EVIDENCE; prove(EVIDENCE,frozen=True)'
+  python3 frontier_cli.py structures --audit
+)
+)
+
+check_research() (
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+mkdir "$build/proofs"
+export LEAN_PATH="$build"
 lean -DwarningAsError=true research/shortest_x86/context_rank/ContextRank.lean
 python3 research/shortest_x86/context_rank/check.py
 
@@ -401,3 +413,30 @@ lean -DwarningAsError=true research/shortest_x86/fold_loss/Fold.lean
 lean -DwarningAsError=true research/shortest_x86/fold_loss/Prices.lean
 python3 -m unittest research.shortest_x86.fold_loss.test_fold
 python3 research/shortest_x86/frontier_cli.py fold-loss
+)
+
+# Local callers retain the trace interface. CI also runs the synthesis checks
+# in a fresh process without the research worker's LEAN_PATH.
+if [[ $# == 1 && $1 == --ci ]]; then
+  (
+    check_preliminaries
+    check_research
+    bash proofs/check-synthesis.sh
+  ) &
+  research=$!
+  (check_models) &
+  models=$!
+  status=0
+  for worker in models research; do
+    if wait "${!worker}"; then
+      echo "Conformance worker $worker passed"
+    else
+      echo "Conformance worker $worker failed" >&2
+      status=1
+    fi
+  done
+  exit "$status"
+fi
+check_preliminaries
+check_models "$@"
+check_research
