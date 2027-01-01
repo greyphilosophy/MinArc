@@ -41,6 +41,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/lean
+        with:
+          numpy: 'true'
       - uses: ./.github/actions/build
       - run: python3 selftest.py
       - run: lean proofs/Optimal.lean
@@ -65,6 +67,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/lean
+        with:
+          numpy: 'true'
       - uses: ./.github/actions/build
       - run: lean -DwarningAsError=true proofs/Spatial.lean
       - run: python3 -m unittest -v test_spatial test_partial
@@ -156,6 +160,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/lean
+        with:
+          numpy: 'true'
       - uses: ./.github/actions/build
       - run: bash research/shortest_x86/hurwitz/check.sh
       - run: python3 -m unittest research.shortest_x86.hurwitz.test_search research.shortest_x86.hurwitz.test_port research.shortest_x86.hurwitz.test_auto
