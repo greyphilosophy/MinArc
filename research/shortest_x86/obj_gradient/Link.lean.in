@@ -1,0 +1,28 @@
+import proofs.Network
+import proofs.V3
+import research.shortest_x86.head_search.Diagnostics
+
+namespace ObjBridgeLink
+open MinArc
+-- A generated integer network may refine a V3 teacher. The learner sees the
+-- observed bit only after forecasting and uses the same prior teacher output.
+def inputs (s : Network.Vec) (p : V3.Prob15) := (p.val : Int) :: s
+def correct (n : Network.Net) (s : Network.Vec) (p : V3.Prob15) :=
+  V3.clampProb15 (Network.predict n (inputs s p)).toNat
+
+def attach {S : Type} (teacher : V3.Predictor S) (n : Network.Net) (init : Network.Vec) :=
+  V3.withAPM teacher init (correct n) (fun s p y => Network.update n (inputs s p) y)
+
+theorem step {S : Type} (teacher : V3.Predictor S) (n : Network.Net)
+    (init s : Network.Vec) (a : S) (y : Bool) :
+    (attach teacher n init).update (a,s) y =
+    (teacher.update a y, Network.update n (inputs s (teacher.predict a)) y) := rfl
+
+theorem beyond (n : Network.Net) (s : Network.Vec) (p : V3.Prob15)
+    (allHeads : Fin 12 → Nat) (best : Nat)
+    (bounded : ∀ i, allHeads i ≤ best) (miss : best < 16384)
+    (hit : 16384 ≤ (correct n s p).val) (i : Fin 12) :
+    allHeads i < (correct n s p).val := by
+  have := Diagnostics.universalFailure best (allHeads i) (bounded i) miss
+  omega
+end ObjBridgeLink

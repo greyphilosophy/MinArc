@@ -12,13 +12,13 @@ from .audit import HERE, CONTROL, PINS, digest, require
 PIN = '8a0197cedbb2e383a780fb9ac00951c540b1c8b54795ff2325d996e25b472264'
 
 
-def source(w, n, plan):
+def source(w, n, plan, custom=None):
     from ..sharing import run as r
     src = r.decoder(w, n, True)
     edits = [('cursor=42581;', 'cursor=42267;'),
              (f'packet+{42581+n}', f'packet+{42267+n}')]
     if plan >= 0:
-        header = f'#define PLAN {plan}\n' + (HERE/('readout.h' if plan>=32 else 'expand.h')).read_text()
+        header = custom or f'#define PLAN {plan}\n' + (HERE/('readout.h' if plan>=32 else 'expand.h')).read_text()
         edits.extend([
             ('class Der{', header + '\nstatic unsigned objectBits;\nclass Der{'),
             ('U3 b=post.forecast(pr)*2+1,mid=', '''U3 base=post.forecast(pr);
@@ -33,20 +33,21 @@ post.learn(y);pru();''')])
     return src
 
 
-def pack(root, w, plan):
+def pack(root, w, plan, *, teacher="single_keep", custom=None, control=CONTROL, pin=PIN,
+         image_sha="36222659389f07533aa4b2c48e9b3af0e2a5a7f265f8fd5200be089ac7835490"):
     from ..sharing import run as r
-    src = root/'single_keep-keys'
-    require(digest(src/'image')=='36222659389f07533aa4b2c48e9b3af0e2a5a7f265f8fd5200be089ac7835490','image')
+    src = root/(teacher+'-keys')
+    require(digest(src/'image')==image_sha,'image')
     require(digest(src/'reader')=='40aecb34c4c74f1d51ac114882f45c5b7086d322bbf359b1b1fa6855fec1d7f9','reader')
     for f in ('adaptive_expert.h','backoff.h','reader','composition.h','fork.h','image.ld','learned.inc'):
         shutil.copyfile(src/f,w/f)
     ref=(src/'main').read_bytes()
-    require(digest(src/'main')==CONTROL,'baseline')
+    require(digest(src/'main')==control,'baseline')
     data=(src/'image').read_bytes()
     at=data.index(ref)
     main=(w/'main').read_bytes()
     payload=data[at-42267:at]+main+data[at+len(ref):at+len(ref)+22826]
-    code=source(w,len(main),plan)
+    code=source(w,len(main),plan,custom)
     inner=r.image(w,code,payload)
     best=min(json.loads((r.X/'shared.json').read_text())['rows'],key=lambda x:x['total'])
     words=r.parse_masks(bytes.fromhex(best['digits']))
@@ -57,7 +58,7 @@ def pack(root, w, plan):
     require(r.handoff(elf)==inner and len(elf)==len(main)+61369+packed,'loader')
     (w/'model.run').write_bytes(elf)
     if plan<0:
-        require(digest(w/'model.run')==PIN,'champion')
+        require(digest(w/'model.run')==pin,'champion')
     return dict(plan=plan,main=len(main),packed=packed,total=len(elf),
                 sha=digest(w/'model.run'),stream=digest(w/'main'))
 

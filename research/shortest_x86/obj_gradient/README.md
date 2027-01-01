@@ -1,5 +1,6 @@
 # Gradient search on the 569,139-byte Calgary reader
 
+See [shared-error search on the #222 reader](SHARED.md) for the newer results.
 Use `python3 -m optimization.x86 obj-gradient` for the ranked offline report.
 Pass `--bench /path/to/single_keep` to rebuild and compare all 63 rows.
 Inputs are the private [inheritance](../inheritance/README.md) forecast,
