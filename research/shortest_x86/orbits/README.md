@@ -153,3 +153,39 @@ took 2,007.446 CPU seconds. Only the winner was executed standalone,
 recovering 3,141,622 bytes exactly in 1,471.909 wall seconds, 1,470.572
 CPU seconds and 798,492 KiB peak child RSS. The measured CPU excludes
 instrumentation builds, file checks, development, proofs and CI.
+
+## Train both corrections and switch only the forecast
+
+Run `python3 -m research.shortest_x86.orbits.warm` to audit. Append
+`OUT SEED CACHE/cal CACHE/signals` to rebuild from the cache above.
+Each learner receives its own prediction error after each observed bit.
+They share the upstream predictor, which updates from the uncorrected
+probability and the teacher guess. The first 15,875,936 records matched
+the shared trace byte for byte. Every remaining record matched the
+corresponding independently regenerated all-file orbit trace, including
+8,064 implied bits. The Lean state proof assumes common causal inputs
+and independent updates. Trace comparison checks that assumption on
+Calgary. No training from future bits or transmitted weights are needed.
+
+| Coefficient, depth 3 | Second group ideal | Main | Packed | ELF |
+| --- | ---: | ---: | ---: | ---: |
+| Shared control | 49919.50929 | 493002 | 14768 | 569139 |
+| 2 | 49913.10446 | 492996 | 14889 | 569254 |
+| 1 | 49920.78447 | 493004 | 14880 | 569253 |
+| −1 | 49916.79504 | 493000 | 14882 | 569251 |
+
+Coefficient 2 recovered the 6.405 ideal bytes lost in the late-start
+experiment. Its six actual stream bytes saved cannot cover the 121
+additional packed bytes. With the same stream a net win needs a packed
+charge of at most 14,773. Each minimum includes compiled parameters
+and the switch, with 61,369 fixed bytes as above. Lean checks four
+policies × two orientations × two keys. No candidates were screened.
+The control prices and teacher signals are reused from the second-group
+experiment. New full runs with repacking cost 2,359.909 CPU seconds and
+independent reference forecasts cost 2,267.537 CPU seconds. Timings
+exclude development, tests, proofs and CI. Runs overlapped.
+
+The winning shared ELF alone was replayed standalone. All 14 files
+matched (3,141,622 bytes). Replay took 2,118.454 wall seconds and
+2,003.852 CPU seconds at 798,748 KiB peak child RSS. Total measured
+new CPU was 6,631.298 seconds.
