@@ -1,0 +1,33 @@
+import Std
+namespace MinArc.RankGrid
+
+-- Independent state and fixed framing allow separate minima.
+theorem keepLegacy (old candidate : Nat) : min old candidate ≤ old :=
+  Nat.min_le_left _ _
+
+def hot := [169571,169571,169569,169570,169569,169571,169568,169570,169570,169569]
+def warm := [115153,115154,115154,115155,115155,115155,115155,115155,115155,115155]
+def cold := [85608,85607,85607,85607,85607,85608,85607,85607,85607,85607]
+def packet (h w c : Nat) := 20 + 62845 + h + w + c
+
+theorem measured :
+    (∃ h ∈ hot, ∃ w ∈ warm, ∃ c ∈ cold, packet h w c = 433193) ∧
+    (∀ h ∈ hot, ∀ w ∈ warm, ∀ c ∈ cold, 433193 ≤ packet h w c) ∧
+    packet 169571 115153 85608 = 433193 + 4 := by
+  refine ⟨⟨169568, by decide, 115153, by decide, 85607, by decide, rfl⟩, ?_, rfl⟩
+  intro h hh w hw c hc
+  have a : ∀ x ∈ hot, 169568 ≤ x := by decide
+  have b : ∀ x ∈ warm, 115153 ≤ x := by decide
+  have d : ∀ x ∈ cold, 85607 ≤ x := by decide
+  specialize a h hh
+  specialize b w hw
+  specialize d c hc
+  unfold packet
+  omega
+
+-- Ties prefer the original grid. This bound is for strictly better packets.
+theorem prune (h w c : Nat) (hw : 115153 ≤ w) (hc : 85607 ≤ c)
+    (over : 169569 ≤ h) : 433194 ≤ packet h w c := by
+  unfold packet
+  omega
+end MinArc.RankGrid
