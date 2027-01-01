@@ -5,7 +5,6 @@ import math
 from pathlib import Path
 import random
 
-from .models import PLANS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -109,6 +108,7 @@ def diversity(pairs, width, seed):
 
 
 def schedule(data):
+    from .models import PLANS
     if not data:
         raise ValueError("empty input")
     step = max(1, (len(data)+4095)//4096)
@@ -127,6 +127,7 @@ def schedule(data):
 
 
 def report(path):
+    from .models import PLANS
     if path.is_dir():
         chunks = []
         for line in (ROOT.parent/'calgary.sha256').read_text().splitlines():
@@ -140,6 +141,7 @@ def report(path):
         data = path.read_bytes()
     order,scores = schedule(data)
     result = dict(bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),
+                  hankel_profile=hankel_profile(data),
                   exact_count_task=diagnostics(data),byte_count_bounds=byte_bounds(data),order=order,scores=scores,
                   retained=len(order),widths=sorted({p[0] for p in PLANS.values()}))
     if path.is_dir():
@@ -149,4 +151,49 @@ def report(path):
             if author in ('Jordan Parsons','Nunziante Immediata','Kamila Szewczyk'):
                 best[author] = min(int(size),best.get(author,int(size)))
         result['historical_contest_bytes'] = best
+    return result
+
+
+def projection_curve(rows):
+    """Pivoted orthogonal projections, exact squared Frobenius residuals."""
+    work = [list(map(Fraction, row)) for row in rows]
+
+    def dot(x, y):
+        return sum(a*b for a, b in zip(x, y))
+
+    curve = []
+    while True:
+        norms = [dot(row, row) for row in work]
+        curve.append(sum(norms))
+        peak = max(norms, default=0)
+        if not peak:
+            return curve
+        pivot = work[norms.index(peak)]
+        for i, row in enumerate(work):
+            factor = dot(row, pivot) / peak
+            work[i] = [x-factor*y for x, y in zip(row, pivot)]
+
+
+def hankel_profile(data):
+    """Fixed length low-bit past/future blocks, with overlapping counts."""
+    result = []
+    for depth in range(1, 5):
+        n = 1 << depth
+        counts = [0]*(n*n)
+        word = 0
+        for i, byte in enumerate(data):
+            word = ((word << 1) | (byte & 1)) & (n*n-1)
+            if i+1 >= 2*depth:
+                counts[word] += 1
+        rows = [counts[i:i+n] for i in range(0, n*n, n)]
+        left, right = rank(rows[:n//2]), rank(rows[n//2:])
+        errors = projection_curve(rows)
+        joint = len(errors)-1
+        result.append(dict(depth=depth, windows=sum(counts), rank=joint,
+                           oldest_bit_ranks=[left, right],
+                           shared_dimensions=left+right-joint,
+                           greedy_99_dimensions=next(k for k, e in enumerate(errors)
+                                                     if 100*e <= errors[0]),
+                           residual_energy_fraction=[float(e/errors[0]) if errors[0] else 0
+                                                     for e in errors]))
     return result

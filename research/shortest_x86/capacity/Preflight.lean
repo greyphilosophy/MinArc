@@ -72,4 +72,22 @@ theorem mdl (fixed reader payload floor incumbent : Nat)
 theorem witnesses (opt : Nat) (feasible : ∀ n ∈ [561481,513986,511909], opt ≤ n) :
     opt ≤ 511909 := feasible _ (by decide)
 
+-- A common row basis must cover the stacked block. The dimension
+-- identity for the intersection is an explicit premise.
+theorem sharedBudget (a b joint shared width : Nat)
+    (dim : joint + shared = a + b) (covers : joint ≤ width) :
+    a + b ≤ width + shared := by omega
+
+-- Exact 99% energy test, after clearing positive denominators.
+theorem firstCrossing (e : Nat → Nat) (k : Nat)
+    (hit : 100 * e k ≤ e 0) (prior : ∀ i < k, e 0 < 100 * e i) :
+    100 * e k ≤ e 0 ∧ ∀ j, 100 * e j ≤ e 0 → k ≤ j := by
+  refine ⟨hit, ?_⟩
+  intro j hj
+  exact Nat.le_of_not_gt fun h => Nat.not_lt_of_ge hj (prior j h)
+
+theorem rankUpgrade (oldModel extra oldStream newStream : Nat) :
+    oldModel + extra + newStream < oldModel + oldStream ↔
+      extra + newStream < oldStream := by omega
+
 end Preflight

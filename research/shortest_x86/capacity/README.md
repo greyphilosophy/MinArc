@@ -176,3 +176,29 @@ readout fraction and divided by the Euclidean norm of the two widths.
 This surrogate ignores correlations and training dynamics. Against results.json
 it ranked upper (96, 569283 bytes) fifth of nine and put wide (256,
 569657 bytes) first. A top-one cutoff would have lost 374 bytes.
+
+### Multiscale Hankel diagnostics
+
+The preflight JSON includes hankel_profile for the same bytes as the other
+diagnostics (including file joins for Calgary). For depths d = 1 through 4,
+project each byte to its low bit. Count every overlapping 2d-bit word once
+per occurrence, indexing rows by its first d bits and columns by its last d.
+Each block is a minor of the occurrence-count Hankel matrix. Its rational
+rank lower-bounds the dimension of an exact linear realization of that
+count function. Blocks at different depths need not be nested.
+
+Split rows by oldest bit. The two ranks minus stacked rank give the
+intersection dimension of their row spaces. Separately, project away the
+largest remaining row direction repeatedly using exact fractions.
+greedy_99_dimensions is the first step leaving at most 1% of original
+squared Frobenius energy (zero for empty blocks). Only the displayed ratios
+are rounded. This is a feasible matrix approximation, not optimal SVD,
+a sequential realization, a log-loss bound or a nonlinear width requirement.
+Raw counts can be dominated by common words. Scheduling stays unchanged.
+
+On the SHA-checked Calgary concatenation the ranks were 2,4,8,16 with
+zero intersection at each depth. Greedy dimensions were 1,2,2,2.
+At depth four individual files ranged from 1 (pic) to 10 (trans).
+Lean checks the conditional dimension budget, first threshold crossing and
+strict model/stream cost comparison. Python computes the matrix statistics.
+Only measured total bytes can promote a candidate.
