@@ -1,0 +1,32 @@
+{
+  "keep": {
+    "native": true,
+    "sha": "d51ceefb3b4ea1df645868a3973680e8ab2d62db7570dddde4b2aabaa9fb75fb",
+    "status": -9,
+    "size": 0,
+    "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exact": false,
+    "cost": {
+      "wall": 1682.7967507000003,
+      "parent": 0.032060933999999985,
+      "child_user": 1202.457975,
+      "child_system": 12.908167
+    },
+    "peak": 684572
+  },
+  "state": {
+    "native": true,
+    "sha": "fc15aabc255a530f860aa37469aa5ff573bc8e8026a0ef197760eb7ffd73d835",
+    "status": -9,
+    "size": 0,
+    "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exact": false,
+    "cost": {
+      "wall": 2394.5155124929997,
+      "parent": 0.12727502300000015,
+      "child_user": 1417.1959330000002,
+      "child_system": 12.981778
+    },
+    "peak": 690716
+  }
+}

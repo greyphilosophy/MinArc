@@ -339,6 +339,13 @@ python3 research/shortest_x86/frontier_cli.py width-tiers audit
 python3 research/shortest_x86/frontier_cli.py width-recall audit
 python3 research/shortest_x86/frontier_cli.py recall-depth audit
 (
+  cd research/shortest_x86/inheritance
+  lean -DwarningAsError=true -o "$build/Inheritance.olean" Inheritance.lean
+  LEAN_PATH="$build" lean -DwarningAsError=true Prices.lean
+)
+python3 -m unittest research.shortest_x86.inheritance.test_model
+python3 -m optimization.x86 inheritance audit
+(
   cd research/shortest_x86/orbits
   export LEAN_PATH="$build"
   lean -DwarningAsError=true -o "$build/Orbits.olean" Orbits.lean
