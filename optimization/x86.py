@@ -6,6 +6,8 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args and args[0]=='hurwitz-neural':
+        sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.hurwitz.neural',*args[1:]]))
     if args and args[0]=='mixed-runs':
         sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.mixed_runs.experiment',*args[1:]]))
     if args and args[0]=='neural-benford':
@@ -17,6 +19,7 @@ if __name__=='__main__':
     if args and args[0]=='derived':
         sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.applicability.derived',*args[1:]]))
     if args and args[0] in ('-h', '--help'):
+        print('Compact Hurwitz neural search: hurwitz-neural OUT BENCH', flush=True)
         print('Vocabulary admission and eviction: admission {audit,bench,native}', flush=True)
     if args and args[0]=='admission':
         from research.shortest_x86.admission.cli import main

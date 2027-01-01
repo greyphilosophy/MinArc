@@ -21,3 +21,4 @@ __pycache__/
 /core/joint
 /core/joint_read
 /core/spatial
+/core/hurwitz_codec

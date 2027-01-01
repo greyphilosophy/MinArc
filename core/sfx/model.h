@@ -9,10 +9,16 @@ static byte counts[1<<22][2];
 #include "rank.h"
 #endif
 
+#ifdef MINARC_BOUNDED
+#define NEXT_BYTE() take(packet)
+#else
+#define NEXT_BYTE() (*packet++)
+#endif
+
 static void model(byte *data, word n, const byte *packet, word mask, int delta) {
     word lo=0, hi=~0u, code=0, context=0, last=0;
 #ifndef ENCODE
-    for (int i=0;i<4;i++) code=(code<<8)|*packet++;
+    for (int i=0;i<4;i++) code=(code<<8)|NEXT_BYTE();
 #endif
 #ifdef MINARC_HURWITZ
 #ifdef ENCODE
@@ -64,7 +70,7 @@ static void model(byte *data, word n, const byte *packet, word mask, int delta) 
 #ifdef ENCODE
                 putchar(lo>>24);
 #else
-                code=(code<<8)|*packet++;
+                code=(code<<8)|NEXT_BYTE();
 #endif
                 lo<<=8;
                 hi=(hi<<8)|255;
@@ -91,5 +97,8 @@ static void model(byte *data, word n, const byte *packet, word mask, int delta) 
     }
 #ifdef ENCODE
     for (int i=0;i<4;i++,lo<<=8) putchar(lo>>24);
+#elif defined(MINARC_BOUNDED)
+    if (packet!=end || code!=lo) std::exit(2);
 #endif
 }
+#undef NEXT_BYTE

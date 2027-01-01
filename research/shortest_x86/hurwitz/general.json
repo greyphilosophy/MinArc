@@ -1,0 +1,254 @@
+{
+  "threads": 1,
+  "chunk_mib": 8,
+  "helper_bytes": 18752,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cases": [
+    {
+      "name": "periodic",
+      "size": 75,
+      "sha": "9836a9776a9716fab146d5449fdb02fff1cb8b1cbdd999da854007128c5733c3",
+      "default": {
+        "encode": {
+          "output_bytes": 164,
+          "output_sha256": "7f1d852336ae0df43f68da9c13adfcc6446cd87786358eae6dba082bc55204fc",
+          "format": "MNA1",
+          "cpu_s": 0.0937,
+          "wall_s": 0.021,
+          "peak_process_KiB": 17152
+        },
+        "decode": {
+          "output_bytes": 75,
+          "output_sha256": "9836a9776a9716fab146d5449fdb02fff1cb8b1cbdd999da854007128c5733c3",
+          "format": "MNA1",
+          "cpu_s": 0.0669,
+          "wall_s": 0.0035,
+          "peak_process_KiB": 15744
+        }
+      },
+      "optional": {
+        "encode": {
+          "output_bytes": 102,
+          "output_sha256": "8e700ed2044d20de763f46f64ca7f6e93cf705be9cfbdf151d898e2fe314d328",
+          "format": "MNAC",
+          "cpu_s": 0.13,
+          "wall_s": 0.0667,
+          "peak_process_KiB": 17280
+        },
+        "decode": {
+          "output_bytes": 75,
+          "output_sha256": "9836a9776a9716fab146d5449fdb02fff1cb8b1cbdd999da854007128c5733c3",
+          "format": "MNAC",
+          "cpu_s": 0.0712,
+          "wall_s": 0.0087,
+          "peak_process_KiB": 15744
+        }
+      }
+    },
+    {
+      "name": "text",
+      "size": 1417,
+      "sha": "4d1f76ef9be8b74b7d951ada31caf0c043af9b32a767269f2cb36fa7d4f4b9df",
+      "default": {
+        "encode": {
+          "output_bytes": 1074,
+          "output_sha256": "f4f9bd0862e1b0933c4a4d5770f96701bf5438702595b6a775d7677bf35c1bdd",
+          "format": "MNA1",
+          "cpu_s": 0.9655,
+          "wall_s": 0.8759,
+          "peak_process_KiB": 273920
+        },
+        "decode": {
+          "output_bytes": 1417,
+          "output_sha256": "4d1f76ef9be8b74b7d951ada31caf0c043af9b32a767269f2cb36fa7d4f4b9df",
+          "format": "MNA1",
+          "cpu_s": 0.9548,
+          "wall_s": 0.736,
+          "peak_process_KiB": 273024
+        }
+      },
+      "optional": {
+        "encode": {
+          "output_bytes": 1055,
+          "output_sha256": "e555eb6b3254c3ef5c5bc8686b10e55e77071217fcc265abedde6e4c3dc8fefb",
+          "format": "MNAC",
+          "cpu_s": 1.7397,
+          "wall_s": 1.6375,
+          "peak_process_KiB": 273792
+        },
+        "decode": {
+          "output_bytes": 1417,
+          "output_sha256": "4d1f76ef9be8b74b7d951ada31caf0c043af9b32a767269f2cb36fa7d4f4b9df",
+          "format": "MNAC",
+          "cpu_s": 0.1898,
+          "wall_s": 0.0163,
+          "peak_process_KiB": 15744
+        }
+      }
+    },
+    {
+      "name": "binary",
+      "size": 2048,
+      "sha": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+      "default": {
+        "encode": {
+          "output_bytes": 97,
+          "output_sha256": "f788e5867cd5440e108952c87f13c1907aa4d1eca6ebbe905e155e29a462750a",
+          "format": "MNA7",
+          "cpu_s": 2.057,
+          "wall_s": 1.9646,
+          "peak_process_KiB": 273920
+        },
+        "decode": {
+          "output_bytes": 2048,
+          "output_sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+          "format": "MNA7",
+          "cpu_s": 0.0727,
+          "wall_s": 0.0051,
+          "peak_process_KiB": 15744
+        }
+      },
+      "optional": {
+        "encode": {
+          "output_bytes": 97,
+          "output_sha256": "f788e5867cd5440e108952c87f13c1907aa4d1eca6ebbe905e155e29a462750a",
+          "format": "MNA7",
+          "cpu_s": 3.0578,
+          "wall_s": 2.9873,
+          "peak_process_KiB": 273920
+        },
+        "decode": {
+          "output_bytes": 2048,
+          "output_sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+          "format": "MNA7",
+          "cpu_s": 0.2331,
+          "wall_s": 0.0141,
+          "peak_process_KiB": 15744
+        }
+      }
+    },
+    {
+      "name": "mixed",
+      "size": 2050,
+      "sha": "eb55de2bfd4d655000a4888ec093b7353fb5edeef3b596f4347d5d4e08d65b4c",
+      "default": {
+        "encode": {
+          "output_bytes": 1245,
+          "output_sha256": "b572baf406c18ebc883dd895e227a43c4c4985e52bee9bca43d0f31598b45f1e",
+          "format": "MNA1",
+          "cpu_s": 2.4168,
+          "wall_s": 2.097,
+          "peak_process_KiB": 273920
+        },
+        "decode": {
+          "output_bytes": 2050,
+          "output_sha256": "eb55de2bfd4d655000a4888ec093b7353fb5edeef3b596f4347d5d4e08d65b4c",
+          "format": "MNA1",
+          "cpu_s": 1.0557,
+          "wall_s": 0.8936,
+          "peak_process_KiB": 273024
+        }
+      },
+      "optional": {
+        "encode": {
+          "output_bytes": 1245,
+          "output_sha256": "b572baf406c18ebc883dd895e227a43c4c4985e52bee9bca43d0f31598b45f1e",
+          "format": "MNA1",
+          "cpu_s": 2.0803,
+          "wall_s": 1.7698,
+          "peak_process_KiB": 273920
+        },
+        "decode": {
+          "output_bytes": 2050,
+          "output_sha256": "eb55de2bfd4d655000a4888ec093b7353fb5edeef3b596f4347d5d4e08d65b4c",
+          "format": "MNA1",
+          "cpu_s": 0.5263,
+          "wall_s": 0.4468,
+          "peak_process_KiB": 272896
+        }
+      }
+    },
+    {
+      "name": "runs",
+      "size": 2352,
+      "sha": "628b5ada46f64817bc12e4c5c276f9bf1d771e5a2abd1eed90480aef18d7b770",
+      "default": {
+        "encode": {
+          "output_bytes": 368,
+          "output_sha256": "0c04418a2409b92f2d8e3d50ade6605175d471cb2134aeae3fe7146aeca38794",
+          "format": "MNA1",
+          "cpu_s": 1.62,
+          "wall_s": 1.4181,
+          "peak_process_KiB": 273920
+        },
+        "decode": {
+          "output_bytes": 2352,
+          "output_sha256": "628b5ada46f64817bc12e4c5c276f9bf1d771e5a2abd1eed90480aef18d7b770",
+          "format": "MNA1",
+          "cpu_s": 0.3515,
+          "wall_s": 0.2659,
+          "peak_process_KiB": 273024
+        }
+      },
+      "optional": {
+        "encode": {
+          "output_bytes": 272,
+          "output_sha256": "cfb7202ad178ca3c237d2579ea5722d291b62ee754507808a7104bb142c311ce",
+          "format": "MNAC",
+          "cpu_s": 1.8217,
+          "wall_s": 1.6672,
+          "peak_process_KiB": 273920
+        },
+        "decode": {
+          "output_bytes": 2352,
+          "output_sha256": "628b5ada46f64817bc12e4c5c276f9bf1d771e5a2abd1eed90480aef18d7b770",
+          "format": "MNAC",
+          "cpu_s": 0.135,
+          "wall_s": 0.0323,
+          "peak_process_KiB": 15744
+        }
+      }
+    },
+    {
+      "name": "noise",
+      "size": 2048,
+      "sha": "73fc97f8fe2824c91aec02858c798fa771c0b5fc8ac3fc65b4fd408d7e94b4fb",
+      "default": {
+        "encode": {
+          "output_bytes": 2137,
+          "output_sha256": "277e2fc0d4f03d6a6c906f43b2562c8f6445caba4eaaf7282a3f49c0bffcf663",
+          "format": "MNA1",
+          "cpu_s": 0.527,
+          "wall_s": 0.4415,
+          "peak_process_KiB": 273920
+        },
+        "decode": {
+          "output_bytes": 2048,
+          "output_sha256": "73fc97f8fe2824c91aec02858c798fa771c0b5fc8ac3fc65b4fd408d7e94b4fb",
+          "format": "MNA1",
+          "cpu_s": 0.0589,
+          "wall_s": 0.0029,
+          "peak_process_KiB": 15744
+        }
+      },
+      "optional": {
+        "encode": {
+          "output_bytes": 2137,
+          "output_sha256": "277e2fc0d4f03d6a6c906f43b2562c8f6445caba4eaaf7282a3f49c0bffcf663",
+          "format": "MNA1",
+          "cpu_s": 1.1162,
+          "wall_s": 1.025,
+          "peak_process_KiB": 273792
+        },
+        "decode": {
+          "output_bytes": 2048,
+          "output_sha256": "73fc97f8fe2824c91aec02858c798fa771c0b5fc8ac3fc65b4fd408d7e94b4fb",
+          "format": "MNA1",
+          "cpu_s": 0.0629,
+          "wall_s": 0.0047,
+          "peak_process_KiB": 15744
+        }
+      }
+    }
+  ]
+}
