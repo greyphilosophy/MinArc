@@ -407,3 +407,63 @@ exclusions. These are conditional families, not claims that measured
 prefix peaks bound future updates. The online plans train from the start
 and remain in the full search. The comparator is the 569283-byte capacity
 winner. Ties survive.
+
+### Learning efficiency per adjustment
+
+Run the manual replay with the private pinned input. The public audit uses
+the aggregate record and requires no private data.
+
+    python -m research.shortest_x86.capacity.efficiency SIGNALS > /tmp/efficiency.json
+    diff research/shortest_x86/capacity/efficiency.json /tmp/efficiency.json
+
+For each actual prediction p, q is the prediction with the preceding
+mixer-row and hidden-correction writes undone, using the same current
+features. Pre-update copies cover repeated row addresses. Recompute p
+independently as a check. Always learn from the actual trajectory. This
+isolates the immediate effect on the next decision. It does not remove
+recurrent, lexical or PPM learning, nor estimate long-run retraining.
+The initial forecast has no preceding write and counts as unchanged.
+
+The replay checks the full forecast SHA-256, prefix measurement, actual
+Q24 charge and exact main size against the capacity archive. It scores
+18,014,432 coded bits per plan across both groups, including cross-file
+transitions. Implied decisions update history and incur no coding charge.
+GEO and the side streams do not use this mixer. Encode and decode both
+streams against the paired forecasts. These are arithmetic replays, not
+standalone executables or new contest entries.
+
+An improvement increases the probability assigned to the realized bit.
+A fix crosses the MAP threshold from incorrect to correct. Harm and new
+errors are their reverses. Most probability changes do not flip the MAP
+prediction. The denominator for bits_per_change is improved plus harmed,
+excluding unchanged probabilities. Net gain is gross saved minus gross
+lost in Q24 bits (divide by 2^24 for bits). Actual byte differences also
+reflect arithmetic rounding and termination. Positive means the normal
+update wins against the delayed mixer.
+
+The optimizer reports update_efficiency in Calgary preflight and capacity
+audit. The selective floor gives every decision the cheaper of p and q
+with hindsight for free. It is 61369 plus minimum archived packed cost
+plus the rounded-up Q24 charge after removing all harms. Exclusion is
+strict against the 569283-byte capacity incumbent and applies only to
+selectors preserving both trajectories, decision order and at least that
+non-stream overhead. A different learning rule or a smaller reader needs
+new evidence. Lean proves the accounting and exclusion implications.
+C++ measures paired outcomes and Python binds the arithmetic to the
+public records. Only aggregate counts, charges, sizes and hashes are kept.
+
+| Plan | Improved | Harmed | Fixed | Broken | Microbits per change | Main bytes saved | Selector floor |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Base | 1842002 | 955392 | 138 | 156 | 4.195 | 1 | 569392 |
+| Double | 1840374 | 955901 | 185 | 174 | 4.120 | 2 | 569256 |
+| Quad | 1843040 | 957779 | 173 | 189 | 4.460 | 1 | 569275 |
+| Wide | 1846957 | 959571 | 176 | 171 | 4.665 | 2 | 569603 |
+| Split | 1840811 | 954167 | 159 | 181 | 4.333 | 2 | 569392 |
+| Grow | 1841037 | 955908 | 149 | 153 | 4.277 | 2 | 569496 |
+| Routed | 2016369 | 1051600 | 305 | 306 | 3.895 | 1 | 569640 |
+| Lower | 1840927 | 956180 | 183 | 180 | 4.210 | 2 | 569326 |
+| Upper | 1841883 | 955961 | 172 | 172 | 4.318 | 2 | 569230 |
+
+Only Double, Quad and Upper have floors at or below 569283. Their extra
+byte budgets to tie are 27, 8 and 53 respectively, assuming perfect
+selection. A strict win requires at least one more byte of savings.

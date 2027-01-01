@@ -160,6 +160,8 @@ def report(path):
         bounds["online_information"] = analyze(archived,record())
         from .velocity import report as speed_report
         bounds["prediction_velocity"] = speed_report(archived)
+        from .efficiency import report as efficiency_report, record as efficiency_record
+        bounds["update_efficiency"] = efficiency_report(archived,efficiency_record())
         # A separate exact task, never an exclusion for nonlinear prediction.
         lower = result["byte_count_bounds"]["hankel_minor"][0]
         bounds["exact_linear_only"] = [name for name,(width,_,_) in PLANS.items()

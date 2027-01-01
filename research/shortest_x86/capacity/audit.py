@@ -134,12 +134,17 @@ end Capacity
     src += online_certificate(data)
     from .velocity import certificate as velocity_certificate
     src += velocity_certificate(data)
+    from .efficiency import certificate as efficiency_certificate
+    src += (HERE/"Efficiency.lean").read_text().removeprefix("import Std")
+    src += efficiency_certificate(data)
     return src
 
 
 def audit(data,lean="lean"):
     start = r.clock()
     summary,_ = validate(data)
+    from .efficiency import report as efficiency_report, record as efficiency_record
+    summary["update_efficiency"] = efficiency_report(data,efficiency_record())
     subprocess.run([lean,"-j2","-DwarningAsError=true",HERE/"Preflight.lean"],check=True)
     subprocess.run([lean,"-j2","-DwarningAsError=true",HERE/"ResidualPrices.lean"],check=True)
     subprocess.run([lean,"-j2","-DwarningAsError=true",HERE/"Activation.lean"],check=True)

@@ -46,12 +46,19 @@ struct Previous {
         return std::min(32767u,unsigned((x/(x+(8191-2*p)))*32768));
     }
 };
-int main(){
+#ifdef NDEBUG
+#error Checks required
+#endif
+int main(int argc,char** argv){
+    assert(argc==1 || argc==2);
+    FILE *before=argc==2?fopen(argv[1],"wb"):nullptr;
+    assert(argc==1 || before);
+    unsigned limit=before?18022496:16384;
     Expert e{};
     Previous last{},current{};
     unsigned first=0,count=0,peak=0;
     unsigned long long total=0;
-    for(unsigned i=1;i<=16384;i++){
+    for(unsigned i=1;i<=limit;i++){
         unsigned short x[16];
         assert(fread(x,sizeof x,1,stdin)==1);
         unsigned y=x[0]&1;
@@ -61,12 +68,21 @@ int main(){
         assert(p<32768 && std::isfinite(e.finalP));
         assert(current.predict(e,x[0]>>1)==p);
         unsigned q=last.predict(e,x[0]>>1);
+        if(before){
+            unsigned word=p|(fnu<<16)|(y<<24);
+            unsigned short old=q;
+            assert(fwrite(&word,4,1,stdout)==1 && fwrite(&old,2,1,before)==1);
+        }
         unsigned change=std::max(p,q)-std::min(p,q);
         if(change){if(!first)first=i; count++;}
         peak=std::max(peak,change);
         total+=change;
         last.save(e);
         e.learn(y);
+    }
+    if(before){
+        assert(getchar()==EOF && fclose(before)==0 && fflush(stdout)==0);
+        return 0;
     }
     printf("%u %u %u %llu\n",first,count,peak,total);
 }
