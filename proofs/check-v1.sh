@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 cd -- "$(dirname -- "$0")/.."
+lean -DwarningAsError=true proofs/EnumerationBudget.lean
 bash optimization/check_guild.sh
 (
   cd research/shortest_x86/association
