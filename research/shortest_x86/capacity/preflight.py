@@ -151,6 +151,15 @@ def report(path):
             if author in ('Jordan Parsons','Nunziante Immediata','Kamila Szewczyk'):
                 best[author] = min(int(size),best.get(author,int(size)))
         result['historical_contest_bytes'] = best
+        from .architecture import pretraining
+        bounds = pretraining(PLANS, result["sha256"], best)
+        # A separate exact task, never an exclusion for nonlinear prediction.
+        lower = result["byte_count_bounds"]["hankel_minor"][0]
+        bounds["exact_linear_only"] = [name for name,(width,_,_) in PLANS.items()
+                                       if width < lower]
+        result["architecture_bounds"] = bounds
+        result["order"] = [name for name in order if name in bounds["online"]]
+        result["retained"] = len(result["order"])
     return result
 
 

@@ -187,3 +187,65 @@ theorem rankSound (rows : List (Nat × Nat)) (w : Nat) (h : ranked rows w = true
     decide_eq_true_eq] using h
 
 end Capacity
+
+namespace Capacity.Deployment
+
+-- This layout appends literal bit fields to the unchanged fixed sections.
+-- Zero bits denotes no serialized table. RAM alone contributes nothing.
+def floorBytes (p : Plan) (a b : Nat) :=
+  fixed + (131584*p.state*a + 28673*p.words*b + 7)/8
+
+def gridCosts : List Nat :=
+  full.flatMap fun p => (List.range 4).flatMap fun a =>
+    (List.range 4).map fun b => floorBytes p a b
+
+def excluded (limit : Nat) := gridCosts.filter fun n => decide (limit < n)
+
+theorem strict (p : Plan) (a b extra witness optimum : Nat)
+    (feasible : optimum ≤ witness) (cut : witness < floorBytes p a b) :
+    optimum < floorBytes p a b + extra := by omega
+
+-- A contest score is usable only with an admissibility witness.
+inductive Champion | parsons | immediata | szewczyk
+
+def size : Champion → Nat
+  | .parsons => 561481
+  | .immediata => 513986
+  | .szewczyk => 511909
+
+theorem conditionalContest (c : Champion) (optimum n extra : Nat)
+    (admissible : optimum ≤ size c) (h : n ∈ excluded (size c)) :
+    optimum < n + extra := by
+  have hlt : size c < n := of_decide_eq_true (List.mem_filter.mp h).2
+  omega
+
+-- Even a one-bit complete snapshot of any full plan exceeds the incumbent.
+theorem oneBit (p : Plan) (hp : p ∈ full) :
+    569283 < floorBytes p 1 1 := by
+  have h : full.all (fun q => decide (569283 < floorBytes q 1 1)) = true := by decide
+  exact of_decide_eq_true (List.all_eq_true.mp h p hp)
+
+theorem online (p : Plan) : floorBytes p 0 0 = 61369 := by
+  simp [floorBytes, fixed]
+
+end Capacity.Deployment
+
+namespace Capacity.Deployment
+
+-- A conditional comparison for an exact linear interface on the byte-count
+-- task. The numerical minor is checked externally, never assumed for a net.
+theorem exactOnly (rank width : Nat) (minor : 256 ≤ rank)
+    (factor : rank ≤ width) : 256 ≤ width := Nat.le_trans minor factor
+
+theorem narrow : (full.filter (fun p => decide (p.state < 256))).length = 8 := by
+  decide
+
+theorem stateBit (p : Plan) (hp : p ∈ full) (a b : Nat) (stored : 1 ≤ a) :
+    569283 < floorBytes p a b := by
+  have h : full.all (fun q => decide (32 ≤ q.state)) = true := by decide
+  have hw : 32 ≤ p.state := of_decide_eq_true (List.all_eq_true.mp h p hp)
+  have t := Nat.mul_le_mul (Nat.mul_le_mul_left 131584 hw) stored
+  unfold floorBytes fixed
+  omega
+
+end Capacity.Deployment

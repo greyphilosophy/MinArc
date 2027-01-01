@@ -36,3 +36,28 @@ class PreflightTests(unittest.TestCase):
             self.assertNotIn('historical_contest_bytes', report(path))
             with self.assertRaises(ValueError):
                 report(path.parent)
+
+
+class DeploymentTests(unittest.TestCase):
+    def test_online_and_snapshot(self):
+        from .architecture import pretraining, CALGARY, INCUMBENT
+        result = pretraining(PLANS, CALGARY, {'contest':511909})
+        self.assertEqual(result['online'], list(PLANS))
+        self.assertEqual(result['conditional_contest']['contest']['excluded'],119)
+        screen = result['local']
+        self.assertEqual(len(screen['excluded']),117)
+        self.assertEqual(len(screen['eligible']),27)
+        self.assertEqual(screen['target'],INCUMBENT)
+        self.assertFalse(any(x['state_bits'] for x in screen['eligible']))
+        with self.assertRaises(ValueError):
+            pretraining(PLANS,'0'*64,{})
+
+    def test_ties_and_fractional_bytes(self):
+        from .architecture import screen, floor_bytes
+        self.assertEqual(floor_bytes(1,1,0,1),61369+3585)
+        target = floor_bytes(32,32,1,0)
+        for limit, bucket in [(target,'eligible'),(target-1,'excluded')]:
+            self.assertTrue(any(row['name']=='base' and row['state_bits']==1
+                                and not row['word_bits'] for row in screen(PLANS,limit)[bucket]))
+        with self.assertRaises(ValueError):
+            floor_bytes(32,32,-1,0)

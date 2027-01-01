@@ -105,6 +105,11 @@ def certificate(data):
             rows.append(f"⟨⟨{a},{b},{boolean(bool(g))},{recall},{readout}⟩,{boolean(x['columns'])},"
                         f"{x['key']},{x['packed']},{d['main']},{d['units']}⟩")
     target = summary["winner"]["total"]
+    from .architecture import INCUMBENT, screen as deployments
+    for limit in (INCUMBENT, 561481, 513986, 511909):
+        cuts = deployments(PLANS, limit)["excluded"]
+        floors = [row["floor"] for row in cuts]
+        src += f"theorem deployment{limit} : Deployment.excluded {limit} = {floors} := by decide\n"
     src += "def observed : List Row := [\n"+",\n".join(rows)+"]\n"
     src += f"""theorem checked : check observed {target} = true := by decide
 theorem minimum : Universe observed {target} ∧ ∀ c, Universe observed c ∨ explicitWeights c → {target} ≤ c :=

@@ -274,3 +274,45 @@ routing choices, including any downstream feedback. Pilot estimates alone
 are heuristic unless the error bounds are justified. The cached four-byte
 forecast rows contain no hidden activations. No activation-specific Calgary
 saving or certified pruning follows from them.
+
+### Which architectures can be excluded before training?
+
+Calgary preflight verifies the corpus and exposes architecture_bounds.
+The x86 bench --preflight path uses its online list before the width
+sweep. All nine current plans survive, so bracket dependencies and the
+36-layout native audit remain unchanged. No training savings are claimed.
+
+Preflight.Network proves invariant preservation under recurrent steps,
+equal future outputs under an output-preserving stable relation, a
+conditional Hankel block width bound for exact linear factorizations,
+integer error propagation with rational gain and rounding noise, and a
+break-even exclusion from a stream savings upper bound. The gated block
+selects histories by the activation bin at the prefix boundary. A valid
+state must include adaptive weights. Applying these results to hidden
+activations still requires model-specific invariants and coding bounds.
+The byte-count task has rank 256 on Calgary. Eight single-width interfaces
+cannot reproduce it exactly. This diagnostic never removes a nonlinear,
+approximate or multi-source predictor.
+
+A separate deployment grid considers each FIFO plan with 0/1/2/3 literal
+bits per recurrent and lexical table entry independently. Zero denotes no
+stored table. These are analytical layout alternatives, not new encoders.
+The floor is 61369 fixed bytes plus the rounded-up joint fields for
+131584 times state width and 28673 times word width entries. It allows a
+free remaining reader and stream. It applies only when the fields are
+mandatory, additional and uncompressed. No RAM charge, compressed weights,
+sparse subsets or regenerable parameters are implied.
+
+| Witness | Bytes | Strictly dominated layouts of 144 |
+|---|---:|---:|
+| Archived capacity upper, native receipt in results.json | 569283 | 117 |
+| Jordan Parsons | 561481 | 117 |
+| Nunziante Immediata | 513986 | 119 |
+| Kamila Szewczyk | 511909 | 119 |
+
+Only the local witness drives eligibility. The historical sizes are
+conditional on comparable rules and feasibility. For the local target,
+every literal recurrent snapshot loses even at one bit per entry.
+Nine online and 18 lexical-only variants survive the floor. Eligibility
+does not prove profitability. The capacity audit checks the ordered
+excluded costs against Lean for all four thresholds. Ties survive.

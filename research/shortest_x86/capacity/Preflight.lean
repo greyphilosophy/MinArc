@@ -126,3 +126,81 @@ theorem validCorrection (p delta : Int) (lo : 0 ≤ p) (hi : p ≤ 32767)
     0 ≤ p+delta ∧ p+delta ≤ 32767 := by omega
 
 end Preflight.Residual
+
+namespace Preflight.Network
+
+-- State includes activations, adaptive weights and any decoder memory.
+variable {S I O : Type}
+
+def run (step : S → I → S) (s : S) (xs : List I) := xs.foldl step s
+
+theorem reachable (step : S → I → S) (inv : S → Prop)
+    (closed : ∀ s i, inv s → inv (step s i)) (xs : List I) (s : S) (init : inv s) :
+    inv (run step s xs) := by
+  induction xs generalizing s with
+  | nil => exact init
+  | cons i xs ih => exact ih _ (closed s i init)
+
+-- Same readout at every continuation, even after online learning.
+theorem equivalent (step : S → I → S) (out : S → O) (rel : S → S → Prop)
+    (observe : ∀ a b, rel a b → out a = out b)
+    (stable : ∀ a b i, rel a b → rel (step a i) (step b i))
+    (xs : List I) (a b : S) (same : rel a b) :
+    out (run step a xs) = out (run step b xs) := by
+  induction xs generalizing a b with
+  | nil => exact observe a b same
+  | cons i xs ih => exact ih _ _ (stable a b i same)
+
+-- Equal activation bins alone do not imply equivalence.
+def conditional (bin : S → Nat) (k : Nat) (step : S → I → S)
+    (out : S → Int) (s : S) (u v : List I) :=
+  let h := run step s u
+  if bin h = k then out (run step h v) else 0
+
+theorem sameRows (bin : S → Nat) (k : Nat) (step : S → I → S)
+    (out : S → Int) (s : S) (u w : List I)
+    (same : run step s u = run step s w) :
+    conditional bin k step out s u = conditional bin k step out s w := by
+  funext v
+  simp only [conditional, same]
+
+-- Exact linear realizations only. A rank witness for one gated block
+-- constrains the width shared by all bins, not the sum of their ranks.
+theorem conditionalWidth {M : Type} [Add M] [Zero M]
+    (block : Nat → M) (r : M → Nat) (zero : r 0 = 0)
+    (sub : ∀ x y, r (x + y) ≤ r x + r y)
+    (parts : Nat → List M) (d k : Nat)
+    (realize : ∀ j, block j = (parts j).sum)
+    (one : ∀ j, ∀ x ∈ parts j, r x ≤ 1)
+    (width : ∀ j, (parts j).length ≤ d) :
+    r (block k) ≤ d := by
+  rw [realize]
+  exact Nat.le_trans (rankBudget r zero sub _ (one k)) (width k)
+
+-- Integer error envelopes with gain num/den and additive rounding noise.
+def radius (num den noise initial : Nat) : Nat → Nat
+  | 0 => initial
+  | n+1 => (num * radius num den noise initial n + den - 1) / den + noise
+
+theorem propagate (e : Nat → Nat) (num den noise initial : Nat)
+    (positive : 0 < den) (start : e 0 ≤ initial)
+    (step : ∀ i, den * e (i+1) ≤ num * e i + den * noise) (n : Nat) :
+    e n ≤ radius num den noise initial n := by
+  induction n with
+  | zero => exact start
+  | succ i ih =>
+    rw [radius]
+    have h := Nat.le_trans (step i)
+      (Nat.add_le_add_right (Nat.mul_le_mul_left num ih) (den * noise))
+    have q := Nat.div_add_mod (num * radius num den noise initial i + den - 1) den
+    have m := Nat.mod_lt (num * radius num den noise initial i + den - 1) positive
+    apply Nat.le_of_mul_le_mul_left _ positive
+    rw [Nat.mul_add]
+    omega
+
+-- An upper bound on possible stream savings must pay mandatory extra bytes.
+theorem insufficient (original candidate overhead gain : Nat)
+    (upper : original ≤ candidate + gain) (cost : gain ≤ overhead) :
+    original ≤ candidate + overhead := by omega
+
+end Preflight.Network
