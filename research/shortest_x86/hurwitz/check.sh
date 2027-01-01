@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp"
-for module in Hurwitz Guarantees Replay; do
+for module in Hurwitz Guarantees Replay Port; do
     lean -DwarningAsError=true -o "$tmp/$module.olean" "$module.lean"
 done
 lean -DwarningAsError=true --run Trace.lean > "$tmp/spec"

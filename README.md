@@ -8,6 +8,17 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## Optional adaptive Hurwitz search
+
+After `bash core/build.sh`, run
+`python3 minarc.py compress input.bin archive.min --hurwitz`.
+General compares seven additional predictor combinations on members up to
+8 MiB. The existing member wins ties. A strict win requires the MNAC
+reader and its installed `core/hurwitz_codec` helper. Unpack with the usual
+`python3 minarc.py decompress archive.min output.bin`.
+The additional trials increase compression time. See the
+[neural and General measurements](research/shortest_x86/hurwitz/PORT.md).
+
 ## Optional Guild search
 
 Run `python3 minarc.py compress input.bin archive.min --guild` to compare

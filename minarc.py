@@ -24,7 +24,7 @@ BANK_FLAG = 1 << 31
 # independent formats, so neither participates in this ordering.
 REVISIONS = (
     MAGIC, b"MNA2", b"MNA3", b"MNA4", b"MNA5",
-    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA", b"MNAB",
+    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA", b"MNAB", b"MNAC",
 )
 FRAMED_FORMATS = {*REVISIONS, VARIABLE, b"MNX1"}
 IMPLICIT_BANK = {b"MNA3", b"MNA4", b"MNA5"}
@@ -33,6 +33,7 @@ FLAGGED_BANK = {*REVISIONS[5:], b"MNX1"}
 # The encoder selects the newest required revision. The reader uses the
 # same introduction points to reject newer tags in older archives.
 MEMBER_REVISION = {
+    b"\x03": b"MNAC",
     b"\x01": b"MNAB",
     b"T": b"MNA2", b"E": b"MNA2",
     b"OCM4": b"MNA4", b"OC5A": b"MNA4", b"OCSW": b"MNA5",
@@ -191,7 +192,7 @@ def spatial_improves(candidate, incumbent):
 
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False,guild=False):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False,guild=False,hurwitz=False):
     if causal:
         from collections import Counter
         from optimization import generators, graph_codec
@@ -439,6 +440,14 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                 if selected is not buf:
                     required.add(MEMBER_REVISION[b"\x01"])
                     buf = selected
+            if hurwitz:
+                from optimization import hurwitz as hz
+                selected=hz.choose(data,buf)
+                if stats is not None:
+                    stats["hurwitz_saved"]=stats.get("hurwitz_saved",0)+len(buf)-len(selected)
+                if selected is not buf:
+                    required.add(MEMBER_REVISION[hz.TAG])
+                    buf=selected
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
@@ -490,6 +499,10 @@ def decode_member(data, n, size, magic, members, temp):
     if data[:4] == b"OCF1" and not SLIM:
         from optimization import paq_filters
         return paq_filters.restore(data, n)
+    if tag == b"\x03":
+        check(not SLIM and tag in members, "invalid Hurwitz revision")
+        from optimization.hurwitz import decode
+        return decode(data,n)
     if tag == b"R":
         check(len(data) == 2, "invalid repeat")
         return data[1:] * n
@@ -646,6 +659,8 @@ def main():
                                help="compare causal shared predictors (G page mode 4)")
                 p.add_argument("--paq",action="store_true",
                                help="offer structural models and filters (requires OCP1/OCF1 reader)")
+                p.add_argument("--hurwitz",action="store_true",
+                               help="try finite Hurwitz models on members up to 8 MiB (MNAC)")
                 p.add_argument("--guild",action="store_true",
                                help="try verified 8 KiB Guild rewrites and zlib (may emit MNAB)")
                 p.add_argument("--steiner",action="store_true",
@@ -819,7 +834,7 @@ def main():
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
                      joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,
                      paq=not SLIM and args.paq,causal=not SLIM and args.generators,forest=not SLIM and args.forest,
-                     spatial=not SLIM and args.spatial,guild=not SLIM and args.guild)
+                     spatial=not SLIM and args.spatial,guild=not SLIM and args.guild,hurwitz=not SLIM and args.hurwitz)
             if recipe is not None:
                 raw=src.read_bytes()
                 def evaluate(wire):
@@ -876,6 +891,9 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if "hurwitz_saved" in stats:
+            report["hurwitz_saved"]=stats.pop("hurwitz_saved")
+            incumbent+=report["hurwitz_saved"]
         if "guild_saved" in stats:
             report["guild_saved"] = stats.pop("guild_saved")
             incumbent += report["guild_saved"]
