@@ -44,7 +44,9 @@ theorem unaffected {α : Type} (m : Nat → α) (i j : Nat) (x : α)
     (accept : Bool) (h : j ≠ i) : write m i x accept j = m j := by
   simp [write, h]
 
-theorem coldSlot : 32 * (Nat.log2 1 + 1) + Nat.log2 1 + 1 = 33 := by decide +kernel
+theorem coldSlot : 32 * (Nat.log2 1 + 1) + Nat.log2 1 + 1 = 33 := by
+  have h : Nat.log2 1 < 1 := (Nat.log2_lt (by decide)).mpr (by decide)
+  omega
 
 theorem bucketBound (age uses : Nat) (a : age ≤ 22) (u : uses ≤ 22) :
     32*age+uses < 1024 := by omega

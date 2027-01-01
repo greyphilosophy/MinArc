@@ -57,11 +57,14 @@ def audit(build, sources):
         args = ['lean','-j1','-DwarningAsError=true','--root='+str(root(f))]
         if f in needed:
             args += ['-o',str(path.with_suffix('.olean'))]
-        result = subprocess.run(args+[str(path)], cwd=build, text=True,
+        result = subprocess.run(args+[str(path)], cwd=ROOT, text=True,
             env=dict(os.environ, LEAN_PATH=os.pathsep.join(map(str,sorted(paths)))),
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        for line in result.stdout.splitlines():
+            if line.startswith("compiler evaluation in "):
+                print(f"{f}: {line}", flush=True)
         if result.returncode or 'MINARC_AUDITED' not in result.stdout.splitlines():
-            print("FAIL",f,result.returncode,result.stdout[:1600],flush=True)
+            print("FAIL",f,result.returncode,result.stdout[-4000:],flush=True)
             return False
         print("PASS",f,flush=True)
         return True
@@ -82,7 +85,12 @@ def audit(build, sources):
 if __name__ == '__main__':
     os.chdir(ROOT)
     files = subprocess.check_output(['git','ls-files','-z','*.lean']).decode().split('\0')[:-1]
+    if BRIDGE not in map(Path, files) or GENERATED in map(Path, files):
+        raise SystemExit("Review bridge or generated module inventory")
     sources = {Path(f):Path(f).read_text() for f in files if Path(f)!=BRIDGE}
+    if not PINNED.keys() <= sources.keys():
+        raise SystemExit("Stale native evaluation exception")
+    print(f"Auditing {len(sources)} Git sources plus RegionData. Bridge runs separately.", flush=True)
     sources[GENERATED] = subprocess.check_output(['python3','-m','optimization.competition'],text=True)
     with tempfile.TemporaryDirectory() as d:
         audit(Path(d), sources)

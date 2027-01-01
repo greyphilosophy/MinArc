@@ -37,3 +37,33 @@ For 1,024 copies of byte 97 followed by 1,024 of byte 98, use a 1,024-byte grid.
 For many intervals, the proof file, kernel recursion and memory use can become limiting. A failed check stops publication. Coarsening the grid changes the claim. A certificate for a coarser grid cannot rule out cheaper boundaries between grid points.
 
 The pre-merge partition prototype used MNA2 with a fixed 1 GiB maximum span. Readers recognize that exact legacy combination. Residual MNA2 uses a fixed chunk size of at most 64 MiB. New partition archives use MNP1 to keep these wire formats distinct.
+
+## Repository-wide axiom audit
+
+Run `python3 -m unittest proofs.test_audit_axioms` and
+`python3 proofs/audit_axioms.py` from the repository root with the pinned
+toolchain. Set `AUDIT_JOBS=1` to limit parallelism. The separate
+`bash proofs/check_bridge_axioms.sh` command fetches the pinned Rattle
+dependency and requires elan with Lean 4.33.1 installed. The Primitive
+language workflow requires both audits and the original conformance job.
+
+The main audit discovers tracked Lean sources with Git and regenerates
+RegionData for Recorded. It builds temporary copies with isolated import
+paths because different experiments reuse module names. Put imports and
+anonymous examples at the start of their own lines. The audit turns examples
+into private definitions in those copies so their proof terms survive.
+It walks kernel dependencies of safe declarations, including private helpers
+and proofs inside definitions. A compilation error or missing audit marker
+fails the job. Temporary benchmark outputs outside the tracked tree are
+outside this check.
+
+The ordinary allowlist is propext, Classical.choice and Quot.sound.
+Compiler evaluation adds trust in Lean's compiler. The main audit checks
+local uses of Lean.ofReduceBool for the bv_decide certificate verifier.
+Other native computations are confined to the reviewed files in
+[native-evaluation.sha256](native-evaluation.sha256). Those files still
+undergo the complete forbidden-axiom check. Prefer kernel proofs. Before
+updating a digest, review the changed source and its native evaluations.
+Remove the entry when the last native check is eliminated. The Rattle
+bridge has no compiler exception. These checks assume trusted toolchains
+and CI scripts and do not certify C++ execution or benchmark inputs.

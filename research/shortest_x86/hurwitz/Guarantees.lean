@@ -99,6 +99,6 @@ def validOrder (s : Plan) : List Mask → Bool
 def order : List Mask := [0, 15, 7, 11, 4, 3, 12, 1, 2, 8, 13, 14, 5, 6, 9, 10]
 theorem scheduled : order.head? = some 0 ∧
     validOrder ⟨0, fun _ => 0, [0]⟩ order.tail = true ∧
-    (order.map Fin.val).mergeSort = List.range 16 := by decide +kernel
+    (order.map Fin.val).mergeSort = List.range 16 := by native_decide
 
 end Hurwitz
