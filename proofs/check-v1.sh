@@ -366,3 +366,7 @@ lean -DwarningAsError=true research/shortest_x86/tier_sharing/SharedTiers.lean
 lean -DwarningAsError=true research/shortest_x86/tier_sharing/FullTiers.lean
 python3 -m unittest research.shortest_x86.tier_sharing.test_full
 python3 research/shortest_x86/frontier_cli.py tier-sharing audit
+lean -DwarningAsError=true research/shortest_x86/tier_sharing/Direct.lean
+lean -DwarningAsError=true research/shortest_x86/tier_sharing/DirectPrices.lean
+python3 -m unittest research.shortest_x86.tier_sharing.test_direct
+python3 research/shortest_x86/frontier_cli.py tier-direct audit

@@ -1,4 +1,5 @@
 # Three-tier words in standalone Calgary programs
+For the newer direct arithmetic predictor comparison, see [DIRECT.md](DIRECT.md).
 
 The opt-in x86-64 frontier compares two complete rank-based offers with
 the pinned 569,173-byte neural incumbent. The [rank experiment](RANK.md)

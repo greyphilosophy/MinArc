@@ -40,6 +40,9 @@ def bench(root,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    direct=subs.add_parser('tier-direct', help='mix word-rank forecasts into the incumbent arithmetic coder')
+    direct.add_argument('mode', choices=('audit','bench'))
+    direct.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     tiers=subs.add_parser('tier-sharing', help='price and replay both rank-sharing ELFs against the pinned incumbent')
     tiers.add_argument('mode', choices=('audit','bench'))
     tiers.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -247,6 +250,18 @@ def main():
     hz.add_argument('corpus',type=Path,nargs='?')
     hz.add_argument('--output',type=Path)
     args=parser.parse_args()
+    if args.command=='tier-direct':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.tier_sharing import direct as adapter
+        if args.mode=='bench' and len(args.paths)==4:
+            report=adapter.run(*args.paths)
+        elif args.mode=='audit' and not args.paths:
+            report=adapter.audit()
+        else:
+            direct.error('audit takes no paths, bench needs NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(report,indent=2))
+        return
     if args.command=='tier-sharing':
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
