@@ -121,3 +121,18 @@ It beats clocks alone by 8 bytes. Standalone replay reproduced all
 3,141,622 bytes. Pricing consumed 436.275 CPU seconds and verification
 1,393.828, with 783,164 KiB peak child RSS on replay. There are now
 16 measured layouts and 48 outstanding.
+
+### Clocks + gated
+
+Mask 12 doubles the clock width to 64 and adds input-dependent gating.
+Full Calgary cost 493,612 main + 14,516 packed + 61,369 fixed = 569,497
+ordinary bytes or 569,500 with columns. Compared with clocks alone, the
+main stream grew by 60 bytes and packing by 58. The additive estimate
+was 569,396. Lean checks the −101 byte interaction using the cheaper
+layout for each of the four masks. This changes priorities for larger
+subsets without excluding any of them.
+
+Pricing took 457.635 CPU seconds (460.002 elapsed). The losing pair
+received arithmetic replay only. The 569,371-byte winner retains its
+original standalone verification. Nine masks cover 18 layouts, leaving
+23 masks and 46 layouts pending.

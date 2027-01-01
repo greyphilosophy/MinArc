@@ -34,6 +34,13 @@ class Portfolio(unittest.TestCase):
         self.assertEqual(status['layouts'], 2 * status['measured'])
         self.assertEqual(p.proof(original), p.proof(dict(reversed(list(original.items())))))
 
+    def test_measured_interactions(self):
+        report = p.status()
+        scores = {(r["base"], r["a"], r["b"]): r["interaction"] for r in report["interactions"]}
+        self.assertEqual(scores[0, 2, 4], -16)
+        self.assertEqual(scores[0, 4, 8], -101)
+        self.assertNotIn(12, report["pending"])
+
     def test_rescue(self):
         prices = {0: 571239, 1: 571243, 2: 571253}
         missing = frontier(prices, 2)
