@@ -1,0 +1,38 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from .bench import execution_order
+from .models import PLANS
+from .preflight import byte_bounds, modular_rank, diagnostics, rank, report, schedule
+
+
+class PreflightTests(unittest.TestCase):
+    def test_rank(self):
+        self.assertEqual(modular_rank([[65521]]),0)
+        self.assertEqual(byte_bounds(b"abab")["hankel_minor"],[2,2])
+        self.assertEqual(rank([[0,1],[0,2]]),1)
+        self.assertEqual(rank([[10**20,1],[10**20+1,1]]),2)
+        self.assertEqual(set(diagnostics(b'a').values()),{0})
+        self.assertEqual(diagnostics(bytes(range(17))),dict(
+            hankel_minor_rank=16, affine_output_rank=15, state_bits=4, scalar_hinges=14))
+
+    def test_order(self):
+        with self.assertRaises(ValueError):
+            schedule(b'')
+        with self.assertRaises(ValueError):
+            execution_order(['wide']*len(PLANS))
+        for data in (b'a', b'abc '*100, bytes(range(256))*32):
+            order,scores = schedule(data)
+            self.assertEqual(schedule(data),(order,scores))
+            actual = execution_order(order)
+            self.assertCountEqual(actual,PLANS.keys())
+            self.assertCountEqual(actual[-2:],['lower','upper'])
+
+    def test_scope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'bib'
+            path.write_bytes(b'wrong')
+            self.assertNotIn('historical_contest_bytes', report(path))
+            with self.assertRaises(ValueError):
+                report(path.parent)

@@ -121,3 +121,58 @@ for 96. Peak RSS was 798,108 and 817,692 KiB respectively. The final
 executable SHA-256 is
 `27cce344bf275e4f83e62d366b99f99735326e84c855503fa926f5b7079efd20`.
 Only aggregate measurements are checked in.
+
+## Training-free preflight
+
+Run `python -m optimization.x86 proof-search capacity preflight FILE` or
+supply a Calgary directory (14 SHA-256 checks, manifest order, cross-file
+transitions included). Add `--preflight` to capacity bench to schedule
+full forecasts by score after the existing prefix experiments. The two
+midpoints wait for the bracket. Results return to canonical audit order.
+No plan is discarded. Standalone preflight requires no seed or signals.
+
+For the exact task of reproducing the 256 by 256 adjacent byte count
+matrix C, rank(C) is the minimum inner dimension in C=UV over rationals.
+It also lower bounds state dimension for linear weighted automata computing
+substring counts, since C is a Hankel submatrix. With a shared affine
+bias use rank(C-C[0]) by subtracting the reference row. Modular elimination
+gives a lower bound and maximum matching on nonzero entries gives an
+upper bound by determinant expansion. Small gaps with ceiling at most 96
+use rational elimination. The memory column counts bits to index distinct
+rows. Hinges count nonzero vector second differences, one necessary knot
+each for a scalar integer-knot ReLU spline with affine skip. Byte order
+matters. The low-nibble comparison saturated at 16/15/4/14 on every file.
+
+| File | Linear | Affine | Bits | Hinges |
+|---|---:|---:|---:|---:|
+| bib |78|78|7|95|
+| book1 |81|81|7|94|
+| book2 |96|96|7|101|
+| geo |128|128|8|254|
+| news |98|98|7|103|
+| obj1 |256|255|8|254|
+| obj2 |256|255|8|254|
+| paper1 |91|91|7|101|
+| paper2 |88|88|7|100|
+| pic |123|123|8|216|
+| progc |91|91|7|100|
+| progl |82|82|7|97|
+| progp |86|86|7|101|
+| trans |97|97|7|110|
+| Combined |256|255|8|254|
+
+Preflight.lean proves conditional rank budgets, a one-coordinate obstruction,
+bias cancellation, state cardinality, hinge and knot conditions, and strict
+byte-floor exclusion. Python computes the matrices and scores outside Lean.
+Exact counts differ from approximate bit probabilities. The recurrent
+optimizer can also access external tables. All nine plans remain possible,
+widths 32 through 256. Historical standings for Parsons (561481), Immediata
+(513986) and Szewczyk (511909) witness upper bounds only under matching
+contest rules. No architecture or per-file bound follows from their sizes.
+
+The heuristic sums marginal activation entropies of frozen binary projections
+of sampled byte pairs, with a second bank for ASCII letters, scaled by
+readout fraction and divided by the Euclidean norm of the two widths.
+This surrogate ignores correlations and training dynamics. Against results.json
+it ranked upper (96, 569283 bytes) fifth of nine and put wide (256,
+569657 bytes) first. A top-one cutoff would have lost 374 bytes.

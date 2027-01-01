@@ -74,20 +74,35 @@ def price(w, name, seed):
     return record
 
 
-def run(folder,seed,corpus,path):
+def execution_order(order):
+    # Price the original bracket before either adaptive midpoint.
+    if sorted(order) != sorted(PLANS):
+        raise ValueError("invalid capacity permutation")
+    return sorted(order, key=lambda n: n in ("lower", "upper"))
+
+
+def run(folder,seed,corpus,path,*,preflight=False):
     from .screen import screen, refinement
     from .audit import validate, audit as certify
     folder.mkdir()
     signals(path)
+    order = list(PLANS)
+    if preflight:
+        from .preflight import report
+        diagnostics = report(corpus)
+        order = execution_order(diagnostics["order"])
+        diagnostics["execution_order"] = order
+        (folder/"preflight.json").write_text(json.dumps(diagnostics,indent=2)+"\n")
     data = dict(screen=screen(folder/'grid',path),full=[])
     data["extra"] = refinement(folder/"grid",path,data["screen"])
-    for name in PLANS:
-        if name=="lower":
+    for name in order:
+        if name in ("lower","upper"):
             prices = [min(x["total"] for x in d["rows"]) for d in data["full"][:3]]
             r.check(bracket(prices)==[PLANS[n][0] for n in ("lower","upper")])
         work = folder/name
         forecast(work,name,path)
         data["full"].append(price(work,name,seed))
+        data["full"].sort(key=lambda d: list(PLANS).index(d["name"]))
         (folder/'partial.json').write_text(json.dumps(data,indent=2)+'\n')
     winner = validate(data)[0]['winner']
     verify_pinned(folder/winner['name']/'winner.run',corpus,folder/'native.json',

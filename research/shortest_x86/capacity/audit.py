@@ -131,6 +131,7 @@ end Capacity
 def audit(data,lean="lean"):
     start = r.clock()
     summary,_ = validate(data)
+    subprocess.run([lean,"-j2","-DwarningAsError=true",HERE/"Preflight.lean"],check=True)
     verify_native(summary["winner"],data["native"])
     summary["cpu"]["native"] = cpu(data["native"]["cost"])
     if "preliminary" in data:
