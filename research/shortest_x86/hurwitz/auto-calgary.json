@@ -1,0 +1,89 @@
+{
+  "threads": 1,
+  "chunk_mib": 8,
+  "helper_bytes": 18752,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "rows": [
+    {
+      "name": "calgary",
+      "split": "reference",
+      "n": 3141622,
+      "sha": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "base": {
+        "encode": {
+          "cpu_s": 310.8985,
+          "wall_s": 314.9963,
+          "peak_process_KiB": 274688,
+          "output_bytes": 621806,
+          "output_sha256": "c964f4f18847598d0c9413f1b884f069d92f4f1fdd65f4acdc17e66a370e2eee",
+          "format": "MNA1"
+        },
+        "decode": {
+          "cpu_s": 92.2834,
+          "wall_s": 92.3589,
+          "peak_process_KiB": 169128,
+          "output_bytes": 3141622,
+          "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "format": "MNA1"
+        }
+      },
+      "auto": {
+        "encode": {
+          "cpu_s": 333.074,
+          "wall_s": 336.3874,
+          "peak_process_KiB": 274560,
+          "output_bytes": 621806,
+          "output_sha256": "c964f4f18847598d0c9413f1b884f069d92f4f1fdd65f4acdc17e66a370e2eee",
+          "format": "MNA1"
+        },
+        "screen": [
+          {
+            "raw": 3141622,
+            "prior": 621718,
+            "probes": [
+              [
+                2,
+                2358
+              ],
+              [
+                3,
+                2498
+              ]
+            ],
+            "trials": [],
+            "reason": "weak_prefix",
+            "selected": 621718,
+            "cpu_ns": 10396227,
+            "wall_ns": 10125726
+          }
+        ],
+        "decode": {
+          "cpu_s": 90.5961,
+          "wall_s": 90.6176,
+          "peak_process_KiB": 169328,
+          "output_bytes": 3141622,
+          "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "format": "MNA1"
+        }
+      },
+      "full": {
+        "encode": {
+          "cpu_s": 333.4718,
+          "wall_s": 335.1257,
+          "peak_process_KiB": 274560,
+          "output_bytes": 621806,
+          "output_sha256": "c964f4f18847598d0c9413f1b884f069d92f4f1fdd65f4acdc17e66a370e2eee",
+          "format": "MNA1"
+        },
+        "decode": {
+          "cpu_s": 90.2844,
+          "wall_s": 90.2868,
+          "peak_process_KiB": 169196,
+          "output_bytes": 3141622,
+          "output_sha256": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+          "format": "MNA1"
+        }
+      }
+    }
+  ]
+}

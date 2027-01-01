@@ -63,7 +63,7 @@ verify the compiler, native range renormalization or other masks.
 
 ## MinArc General
 
-The optional search runs after ordinary member competition. Each
+The exhaustive `--hurwitz` search runs after ordinary member competition. Each
 candidate uses the existing binary context reader with the same rank
 tables, a 16-bit history and no delta. General uses bit 3 to send
 256 pre-trained three-bit zigzag ranks in the arithmetic stream using
@@ -77,7 +77,7 @@ The reader checks the mode, member size, bounded reads, final code and
 exact stream consumption. The encoder reconstructs every prospective
 winner before replacing the old member. Ties keep the original bytes.
 Larger members bypass the search. Earlier revisions reject the new tag.
-The search is opt-in and does not affect Slim.
+The [automatic shortlist](AUTOMATIC.md) and the exhaustive menu both leave Slim unchanged.
 
 Run `python3 -m research.shortest_x86.hurwitz.general_bench` after
 `bash core/build.sh`. The [paired CLI receipts](general.json) include

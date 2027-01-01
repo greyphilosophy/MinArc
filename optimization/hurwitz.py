@@ -41,3 +41,65 @@ def choose(data,old):
     if winner is not old and decode(winner,len(data))!=data:
         raise ValueError('Hurwitz replay mismatch')
     return winner
+
+
+# Automatic policy. Sampling schedules work only; no partial stream is sent.
+PAGE=4096
+
+
+def shortlist(sample):
+    pairs=len(sample)-1
+    if pairs<=0:
+        return ()
+    seen=set(zip(sample,sample[1:]))
+    if 8*(pairs-len(seen))<pairs:
+        return ()
+    repeated=sum(a==b for a,b in zip(sample,sample[1:]))
+    return (7,4) if 2*repeated>=pairs else (2,3)
+
+
+def screen(data,old):
+    """Return the exact selected packet and a per-member work receipt."""
+    from time import monotonic_ns, process_time_ns
+    from resource import getrusage, RUSAGE_CHILDREN
+
+    def cpu():
+        usage=getrusage(RUSAGE_CHILDREN)
+        return process_time_ns()+round((usage.ru_utime+usage.ru_stime)*1e9)
+
+    start,wall=cpu(),monotonic_ns()
+    n=len(data)
+    detail=dict(raw=n,prior=len(old),probes=[],trials=[])
+
+    def finish(reason,packet=old):
+        detail.update(reason=reason,selected=len(packet),cpu_ns=cpu()-start,
+                      wall_ns=monotonic_ns()-wall)
+        return packet,detail
+
+    if not 16<=n<=LIMIT or len(old)<=6 or 16*len(old)<=n:
+        return finish('size_or_ratio')
+    sample=data[:PAGE]
+    modes=shortlist(sample)
+    if not modes:
+        return finish('few_recurring_pairs')
+    if not TOOL.is_file():
+        return finish('helper_missing')
+    if n>PAGE:
+        for mode in modes:
+            probe=encode(sample,mode)
+            detail['probes'].append((mode,len(probe)))
+        mode,size=min(detail['probes'],key=lambda row:row[1])
+        if size*n>=len(old)*PAGE:
+            return finish('weak_prefix')
+        modes=(mode,)
+    best=old
+    for mode in modes:
+        packet=encode(data,mode)
+        detail['trials'].append((mode,len(packet)))
+        if len(packet)<len(best):
+            best=packet
+    if best is old:
+        return finish('incumbent')
+    if decode(best,n)!=data:
+        raise ValueError('automatic Hurwitz replay mismatch')
+    return finish('verified_win',best)
