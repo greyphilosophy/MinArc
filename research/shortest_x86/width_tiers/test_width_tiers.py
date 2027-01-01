@@ -1,0 +1,58 @@
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from . import audit
+from .model import generate
+from ..suffix.screen import HERE
+
+
+class WidthTests(unittest.TestCase):
+    def test_ledger(self):
+        self.assertEqual(audit.verify()['total'],min(x['total'] for x in audit.candidates(audit.read('grid'))))
+        self.assertTrue(all(x>0 for x in audit.ledger().values()))
+
+    def test_bad_grid(self):
+        for field,value in [('key',0),('total',1),('columns',False)]:
+            grid = audit.read('grid')
+            grid['w96_tiers']['repack']['rows'][1][field] = value
+            with self.assertRaises((AssertionError, ValueError, RuntimeError)):
+                audit.candidates(grid)
+
+    def test_generated_ranks(self):
+        # Feed the actual decoder's lexical update. Check every rank after
+        # growth, a repeat, FIFO eviction and alternate eviction.
+        src,trie = generate('w32_tiers')
+        harness = (HERE/'probe.cpp').read_text().split('int main(')[0]+r"""
+int main(){
+    static Expert e{};
+    auto word=[](unsigned n){
+        for(int i=0;i<3;i++){e.observeWord('a'+n%26); n/=26;}
+        e.observeWord(' ');
+    };
+    for(unsigned j=0;j<VOCAB;j++)word(j);
+    for(unsigned j=1;j<=VOCAB;j++)assert(e.rank[j]==VOCAB-j);
+    word(0);
+    assert(e.rank[1]==0 && e.rank[2]==4095);
+    word(VOCAB);
+    assert(e.rank[1]==0 && e.vocab[1].uses==1);
+    e.probWord[2]=0.5f;
+    word(VOCAB+1);
+    assert(e.rank[2050]==0 && e.rank[1]==1);
+    bool seen[VOCAB]={};
+    for(unsigned j=1;j<=VOCAB;j++){
+        auto k=e.rank[j];
+        assert(k<VOCAB && !seen[k]);
+        seen[k]=true;
+        assert(e.ageOf(j)/1024==unsigned((k>=128)+(k>=1152)));
+    }
+    assert(e.ageOf(0)==0);
+}
+"""
+        with tempfile.TemporaryDirectory() as d:
+            w = Path(d)
+            (w/'adaptive_expert.h').write_text(src)
+            (w/'backoff.h').write_text(trie)
+            (w/'check.cpp').write_text(harness)
+            subprocess.run(['g++','-O2','check.cpp','-o','check'],cwd=w,check=True)
+            subprocess.run([w/'check'],cwd=w,check=True)
