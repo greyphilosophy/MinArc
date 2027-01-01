@@ -1,0 +1,15 @@
+{
+  "native": true,
+  "sha": "a037789bc8097c422fd515b2059ce9473cdf2d13e3f5eb251ce6d1b78775d9bd",
+  "status": 0,
+  "size": 3141622,
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "exact": true,
+  "cost": {
+    "wall": 1473.418782695997,
+    "parent": 0.425361509,
+    "child_user": 1460.774693,
+    "child_system": 5.916322
+  },
+  "peak": 797852
+}
