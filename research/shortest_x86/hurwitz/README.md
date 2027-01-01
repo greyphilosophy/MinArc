@@ -42,3 +42,39 @@ and a minimum over the measured reader/payload pairs. Python checks the
 schedule, coverage, price arithmetic and agreement with the Lean literal.
 Measurements and compiler correctness are empirical assumptions. The result
 does not certify a minimum over other models, toolchains or x86 programs.
+
+## Proof scope and replay checks
+
+Run `bash research/shortest_x86/hurwitz/check.sh` from the repository
+with the pinned Lean toolchain, GCC and Python 3. The script uses temporary
+module files. The Python regression tests also bind the loss table and
+order to the published search.
+
+* Guarantees.lean proves that the strict four-way comparison minimizes
+  accumulated integer loss, including after discounting. The score bound
+  is inductive from zero. This is retrospective optimality on the four
+  profiles, with no prediction guarantee on the next symbol.
+* For all 32 masses the nearest log cost is checked by powering positive
+  integers. The inequalities are equivalent to an error below 1/512 bit.
+  The five uniform shell charges have the same bound. These prices measure
+  rank events. Votes mixed with binary counts have different probabilities.
+* The schedule proof replays every strict improvement and every next-mask
+  decision for the published Calgary prices. The break-even theorem uses
+  signed differences for payload and all other ELF bytes. CPU remains
+  a separate measurement.
+* Replay.lean specifies the move-to-front, distance, run and fit updates.
+  It proves properties of each, including the positive position invariant
+  and exact recovery of each one-step trained coefficient. On valid
+  arithmetic frames the decoder recovers every bit and reaches the same
+  state. The interface assumes that the code point lies in the selected
+  child at each step. It does not verify byte renormalization, termination,
+  native overflow in general, or the compiler.
+* The composition theorem applies to a deterministic neural update driven
+  by decoded bytes. The mixer may use both states. Reusing a cached neural
+  trajectory requires that the update be independent of the added votes.
+  This is a contract for a future neural port, not a benchmark of that port.
+
+Trace.lean and trace.c compare 290 successive observations, including the
+256-event discount, all 28 profile/node weight splits and 16 training
+transitions. These are executable conformance checks, not a universal
+refinement proof of the C source.

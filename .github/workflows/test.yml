@@ -3,6 +3,18 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  hurwitz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+      - run: bash research/shortest_x86/hurwitz/check.sh
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -21,7 +33,6 @@ jobs:
           sudo apt-get install -y elan python3-numpy
           elan toolchain install "$(cat lean-toolchain)"
       - run: lean proofs/Optimal.lean
-      - run: lean -DwarningAsError=true research/shortest_x86/hurwitz/Hurwitz.lean
       - run: python3 -m unittest research.shortest_x86.hurwitz.test_search
       - name: Check predictive partitions and measured prices
         run: |
