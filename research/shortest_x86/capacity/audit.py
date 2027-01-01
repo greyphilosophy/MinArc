@@ -133,6 +133,7 @@ def audit(data,lean="lean"):
     summary,_ = validate(data)
     subprocess.run([lean,"-j2","-DwarningAsError=true",HERE/"Preflight.lean"],check=True)
     subprocess.run([lean,"-j2","-DwarningAsError=true",HERE/"ResidualPrices.lean"],check=True)
+    subprocess.run([lean,"-j2","-DwarningAsError=true",HERE/"Activation.lean"],check=True)
     verify_native(summary["winner"],data["native"])
     summary["cpu"]["native"] = cpu(data["native"]["cost"])
     if "preliminary" in data:

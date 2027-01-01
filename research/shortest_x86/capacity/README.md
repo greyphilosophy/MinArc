@@ -245,3 +245,32 @@ bytes and the measured packed reader. No corrected ELF was built. The
 certificate assumes nonnegative incremental overhead relative to each
 reader. It proves the price comparison over recorded values, not trace
 provenance, numerical ranks, or optimal neural width.
+
+### Predicting whether an activation split pays
+
+Activation.lean uses two decoder-visible activation bins within a fixed
+history. Rows are bins and columns are two correction choices. Each entry
+is a predicted total charge on the same target horizon for that bin and
+choice, in common integer units. Freeze the split before evaluating it.
+Order the choices so the proposed policy uses the diagonal. Include the
+unchanged forecast as a comparator or check it separately.
+
+The split saves at most the smaller of the two local advantages against
+the better pooled choice. For a guaranteed strict improvement under the
+forecast assumptions, require that smaller advantage to exceed all extra
+costs plus twice the per-entry error radius. For example, with 24 bits of
+advantage in each bin and four bits of uncertainty per entry, one extra
+byte passes and two tie the conservative threshold. This is synthetic.
+Charge routing, reader, parameters, metadata and any differential coder
+slack. Use a positive ticks-per-byte conversion. Reverse the columns to
+test the other orientation.
+
+For larger menus, reject compares even the sum of hindsight cell minima
+against the incumbent. Supply valid lower bounds for every allowed choice,
+a lower bound on overhead and a bound on coder shortfall. For positive
+evidence use a fixed causal policy, upper charges and upper overhead
+instead. These comparisons assume each cell's bounds remain valid across
+routing choices, including any downstream feedback. Pilot estimates alone
+are heuristic unless the error bounds are justified. The cached four-byte
+forecast rows contain no hidden activations. No activation-specific Calgary
+saving or certified pruning follows from them.
