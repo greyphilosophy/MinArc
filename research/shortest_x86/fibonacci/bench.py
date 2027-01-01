@@ -128,6 +128,13 @@ def validate(data):
                 type(x) is int and x>=0 for x in p) for p in cells))
             r.check(list(map(sum,zip(*cells)))==[66235176952677,66251196722451])
             r.check(row['mask']==sum((b<a)<<k for k,(a,b) in enumerate(cells)))
+            # The final vote may split a history differently, but the other
+            # five are identical in both models at the same scale.
+            projection = [tuple(map(sum,zip(cells[k],cells[k+32]))) for k in range(32)]
+            if mode == 0:
+                reference = projection
+            else:
+                r.check(reference == projection)
             q = sum(map(min,cells))
             floors.append(q)
             r.check(q<=row['main']*2**27)

@@ -75,3 +75,18 @@ the shared packed reader charge and valid normalized arithmetic
 transcripts. The machine code and measurements are outside Lean. The
 minimum covers 16 × 2^64 routes plus the unchanged control. Other neural
 models, window seeds, layouts and arbitrary programs are outside scope.
+
+## Standalone verification
+
+Each isolated ELF returned status zero with empty stderr and exactly the
+14 concatenated originals. Output SHA-256 was
+`3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124`.
+Benchmarks used the same local machine. Other system load may differ.
+
+| ELF | Wall seconds | CPU seconds | Peak KiB |
+| --- | ---: | ---: | ---: |
+| Control | 1191.66 | 1190.13 | 798364 |
+| Best Fibonacci | 2148.55 | 2146.64 | 860064 |
+
+These are successful isolated runs. Earlier signal-9 attempts under
+memory pressure were discarded and are excluded from those timings.
