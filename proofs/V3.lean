@@ -575,7 +575,190 @@ theorem synchronized15 {S : Type} (m : Predictor S) (s : S) (bs : List Bool) :
     rw [List.length_cons, encodeBits15, decodeBits15, pop_push15]
     simp [ih]
 
-/-! ## 6. V3 decoder, concrete transform menu, and monotone extension over V2 & V1 -/
+/-! ## 5b. Champion Witness #3: multi-order context mixer + APM/SSE stage -/
+
+/-- Clamp an integer mixer weight into `[1, 256]` so total weight is always positive. -/
+def clampWeight (n : Nat) : Nat := max 1 (min 256 n)
+
+theorem clampWeight_bounds (n : Nat) : 1 ≤ clampWeight n ∧ clampWeight n ≤ 256 := by
+  unfold clampWeight; omega
+
+/-- Convex blend of three interior Q15 probabilities with positive weights. -/
+def blendProb3 (w0 w1 w2 : Nat) (hpos : 0 < w0 + w1 + w2)
+    (p0 p1 p2 : Prob15) : Prob15 :=
+  let total := w0 + w1 + w2
+  let num := w0 * p0.val + w1 * p1.val + w2 * p2.val
+  ⟨num / total,
+   by
+     have h0 : w0 ≤ w0 * p0.val := Nat.le_trans (by omega) (Nat.mul_le_mul_left w0 p0.pos)
+     have h1 : w1 ≤ w1 * p1.val := Nat.le_trans (by omega) (Nat.mul_le_mul_left w1 p1.pos)
+     have h2 : w2 ≤ w2 * p2.val := Nat.le_trans (by omega) (Nat.mul_le_mul_left w2 p2.pos)
+     exact Nat.div_pos (by omega) hpos,
+   by
+     have h0 : w0 * p0.val ≤ w0 * 32767 := Nat.mul_le_mul_left w0 (Nat.le_of_lt_succ p0.lt)
+     have h1 : w1 * p1.val ≤ w1 * 32767 := Nat.mul_le_mul_left w1 (Nat.le_of_lt_succ p1.lt)
+     have h2 : w2 * p2.val ≤ w2 * 32767 := Nat.mul_le_mul_left w2 (Nat.le_of_lt_succ p2.lt)
+     have hsum : w0 * 32767 + w1 * 32767 + w2 * 32767 = total * 32767 := by
+       rw [← Nat.add_mul, ← Nat.add_mul]
+     have hlt : num < total * 32768 := by
+       have h1 : num ≤ total * 32767 := by omega
+       have h2 : total * 32767 < total * 32768 := Nat.mul_lt_mul_of_pos_left (by decide) hpos
+       omega
+     exact Nat.div_lt_of_lt_mul hlt⟩
+
+def betaProb (ones zeros : Nat) : Prob15 :=
+  clampProb15 (((ones + 1) * 32768) / (ones + zeros + 2))
+
+def bitErr (p : Prob15) (b : Bool) : Nat :=
+  if b then 32768 - p.val else p.val
+
+def adjustWeight (w eModel eMix : Nat) : Nat :=
+  if eModel < eMix then clampWeight (w + 1)
+  else if eModel > eMix then clampWeight (w - 1)
+  else clampWeight w
+
+theorem adjustWeight_bounds (w eModel eMix : Nat) :
+    1 ≤ adjustWeight w eModel eMix ∧ adjustWeight w eModel eMix ≤ 256 := by
+  unfold adjustWeight
+  split
+  · exact clampWeight_bounds _
+  · split <;> exact clampWeight_bounds _
+
+def bumpCount (c : Nat × Nat) (b : Bool) : Nat × Nat :=
+  if b then (c.1 + 1, c.2) else (c.1, c.2 + 1)
+
+def tableSet {α : Type} (t : Nat → α) (k : Nat) (v : α) : Nat → α :=
+  fun i => if i = k then v else t i
+
+/-- Multi-order (0, 1, 2) context-mixing predictor with adaptive per-prefix weights
+and a 32-bin APM/SSE calibration table keyed by `(bitPrefix, pMix / 1024)`. -/
+structure CMState where
+  pre : Nat
+  k : Nat
+  b1 : Nat
+  b2 : Nat
+  o0 : Nat → Nat × Nat
+  o1 : Nat → Nat × Nat
+  o2 : Nat → Nat × Nat
+  mw : Nat → Nat × Nat × Nat
+  apm : Nat → Nat × Nat
+
+def cmInit : CMState :=
+  { pre := 1
+    k := 0
+    b1 := 0
+    b2 := 0
+    o0 := fun _ => (0, 0)
+    o1 := fun _ => (0, 0)
+    o2 := fun _ => (0, 0)
+    mw := fun _ => (1, 2, 4)
+    apm := fun _ => (0, 0) }
+
+def cmMixPredict (s : CMState) : Prob15 :=
+  let c0 := s.o0 s.pre
+  let c1 := s.o1 (s.b1 * 256 + s.pre)
+  let c2 := s.o2 ((s.b2 * 256 + s.b1) * 256 + s.pre)
+  let (rw0, rw1, rw2) := s.mw s.pre
+  let w0 := clampWeight rw0
+  let w1 := clampWeight rw1
+  let w2 := clampWeight rw2
+  blendProb3 w0 w1 w2 (by have := (clampWeight_bounds rw0).1; omega)
+    (betaProb c0.1 c0.2) (betaProb c1.1 c1.2) (betaProb c2.1 c2.2)
+
+def cmAPMPredict (s : CMState) : Prob15 :=
+  let pMix := cmMixPredict s
+  let bucket := s.apm (s.pre * 32 + pMix.val / 1024)
+  let w := min 256 (bucket.1 + bucket.2)
+  blendProb15 w (Nat.min_le_left _ _) pMix (betaProb bucket.1 bucket.2)
+
+def cmAPMUpdate (s : CMState) (b : Bool) : CMState :=
+  let k0 := s.pre
+  let k1 := s.b1 * 256 + s.pre
+  let k2 := (s.b2 * 256 + s.b1) * 256 + s.pre
+  let p0 := betaProb (s.o0 k0).1 (s.o0 k0).2
+  let p1 := betaProb (s.o1 k1).1 (s.o1 k1).2
+  let p2 := betaProb (s.o2 k2).1 (s.o2 k2).2
+  let pMix := cmMixPredict s
+  let eMix := bitErr pMix b
+  let (rw0, rw1, rw2) := s.mw s.pre
+  let w' := (adjustWeight rw0 (bitErr p0 b) eMix,
+             adjustWeight rw1 (bitErr p1 b) eMix,
+             adjustWeight rw2 (bitErr p2 b) eMix)
+  let ka := s.pre * 32 + pMix.val / 1024
+  let nextPre := 2 * s.pre + b.toNat
+  let done := s.k == 7
+  { pre := if done then 1 else nextPre
+    k := (s.k + 1) % 8
+    b1 := if done then nextPre % 256 else s.b1
+    b2 := if done then s.b1 else s.b2
+    o0 := tableSet s.o0 k0 (bumpCount (s.o0 k0) b)
+    o1 := tableSet s.o1 k1 (bumpCount (s.o1 k1) b)
+    o2 := tableSet s.o2 k2 (bumpCount (s.o2 k2) b)
+    mw := tableSet s.mw s.pre w'
+    apm := tableSet s.apm ka (bumpCount (s.apm ka) b) }
+
+/-- Champion Witness #3: order-0/1/2 context mixer with adaptive weights and APM/SSE. -/
+def cmAPMPredictor : Predictor CMState where
+  init := cmInit
+  predict := cmAPMPredict
+  update := cmAPMUpdate
+
+theorem cmAPM_weights_bounded (s : CMState) (b : Bool) (key : Nat)
+    (hprev : ∀ i,
+      let (w0, w1, w2) := s.mw i
+      (1 ≤ w0 ∧ w0 ≤ 256) ∧ (1 ≤ w1 ∧ w1 ≤ 256) ∧ (1 ≤ w2 ∧ w2 ≤ 256)) :
+    let (w0, w1, w2) := (cmAPMUpdate s b).mw key
+    (1 ≤ w0 ∧ w0 ≤ 256) ∧ (1 ≤ w1 ∧ w1 ≤ 256) ∧ (1 ≤ w2 ∧ w2 ≤ 256) := by
+  unfold cmAPMUpdate tableSet
+  dsimp only
+  split
+  · exact ⟨adjustWeight_bounds _ _ _, adjustWeight_bounds _ _ _, adjustWeight_bounds _ _ _⟩
+  · exact hprev key
+
+theorem cmAPM_roundtrip (bs : List Bool) :
+    decodeBits15 cmAPMPredictor cmAPMPredictor.init bs.length
+      (encodeBits15 cmAPMPredictor cmAPMPredictor.init bs) = some bs :=
+  synchronized15 cmAPMPredictor cmAPMPredictor.init bs
+
+theorem cmAPM_replay_sync
+    (decodeBit : Prob15 → Prob15 → Bool → Bool)
+    (exact : ∀ p y, decodeBit p p y = y)
+    (bs : List Bool) (a b : CMState) (same : a = b) :
+    (bs.foldl (fun pair y =>
+      (cmAPMPredictor.update pair.1 y,
+       cmAPMPredictor.update pair.2
+         (decodeBit (cmAPMPredictor.predict pair.1) (cmAPMPredictor.predict pair.2) y)))
+      (a, b)).1 =
+    (bs.foldl (fun pair y =>
+      (cmAPMPredictor.update pair.1 y,
+       cmAPMPredictor.update pair.2
+         (decodeBit (cmAPMPredictor.predict pair.1) (cmAPMPredictor.predict pair.2) y)))
+      (a, b)).2 :=
+  replay_sync cmAPMPredictor decodeBit exact bs a b same
+
+/-! ## 6. V3 decoder (arbitrary `toLE` length framing) and monotone extension over V2 & V1 -/
+
+inductive PredId | beta | cmAPM
+  deriving DecidableEq
+
+def predById : UInt8 → Option PredId
+  | 0 => some .beta
+  | 1 => some .cmAPM
+  | _ => none
+
+def encPred : PredId → List Bool → Nat
+  | .beta, bs => encodeBits15 betaPredictor betaPredictor.init bs
+  | .cmAPM, bs => encodeBits15 cmAPMPredictor cmAPMPredictor.init bs
+
+def decPred : PredId → Nat → Nat → Option (List Bool)
+  | .beta, n, r => decodeBits15 betaPredictor betaPredictor.init n r
+  | .cmAPM, n, r => decodeBits15 cmAPMPredictor cmAPMPredictor.init n r
+
+theorem decPred_encPred (pid : PredId) (bs : List Bool) :
+    decPred pid bs.length (encPred pid bs) = some bs := by
+  cases pid
+  · exact synchronized15 betaPredictor betaPredictor.init bs
+  · exact synchronized15 cmAPMPredictor cmAPMPredictor.init bs
 
 def transformById : UInt8 → Option Transform
   | 0 => some idT
@@ -587,40 +770,53 @@ def transformById : UInt8 → Option Transform
   | 6 => some (comp byteDeltaT reversePicRowsT)
   | _ => none
 
-/-- Wire format: `[21, tid, lenByte, ...payload]` using Q15 `betaPredictor` rank coding. -/
-def encodeV3 (tid : UInt8) (t : Transform) (x : Bytes) : Bytes :=
-  21 :: tid :: UInt8.ofNat x.length ::
-    toLE (encodeBits15 betaPredictor betaPredictor.init ((t.enc x).flatMap bits))
+/-- Wire format: `[21, pid, tid, nlen, ...lenBytes, ...payload]` supporting
+arbitrary lengths via `toLE` (whenever `(toLE x.length).length < 256`, i.e. `< 2^2040` bytes). -/
+def encodeV3 (pidByte : UInt8) (pid : PredId) (tid : UInt8) (t : Transform) (x : Bytes) : Bytes :=
+  let lenBytes := toLE x.length
+  21 :: pidByte :: tid :: UInt8.ofNat lenBytes.length ::
+    (lenBytes ++ toLE (encPred pid ((t.enc x).flatMap bits)))
 
 def decodeV3 : Decoder
-  | 21 :: tid :: n :: payload =>
-    match transformById tid with
-    | none => none
-    | some t =>
-      (decodeBits15 betaPredictor betaPredictor.init (8 * n.toNat) (fromLE payload)).map
-        (fun bs => t.dec (bytesOf bs))
+  | 21 :: pidByte :: tid :: nlen :: rest =>
+    match predById pidByte, transformById tid with
+    | some pid, some t =>
+      let k := nlen.toNat
+      if rest.length < k then none
+      else
+        let len := fromLE (rest.take k)
+        let payload := rest.drop k
+        (decPred pid (8 * len) (fromLE payload)).map (fun bs => t.dec (bytesOf bs))
+    | _, _ => none
   | p => decodeV2 p
 
-theorem v3_roundtrip (tid : UInt8) (t : Transform) (ht : transformById tid = some t)
-    (x : Bytes) (hx : x.length < 256) :
-    decodeV3 (encodeV3 tid t x) = some x := by
-  simp only [encodeV3, decodeV3, ht]
-  have hsize : (UInt8.ofNat x.length).toNat = x.length := Nat.mod_eq_of_lt hx
-  have hbits : 8 * (UInt8.ofNat x.length).toNat = ((t.enc x).flatMap bits).length := by
-    rw [hsize, bits_size, t.len_eq]
-  rw [hbits, fromLE_toLE, synchronized15]
+theorem v3_roundtrip (pidByte : UInt8) (pid : PredId) (hp : predById pidByte = some pid)
+    (tid : UInt8) (t : Transform) (ht : transformById tid = some t)
+    (x : Bytes) (hlen : (toLE x.length).length < 256) :
+    decodeV3 (encodeV3 pidByte pid tid t x) = some x := by
+  simp only [encodeV3, decodeV3, hp, ht]
+  have hk : (UInt8.ofNat (toLE x.length).length).toNat = (toLE x.length).length :=
+    Nat.mod_eq_of_lt hlen
+  rw [hk]
+  have hge : ¬ (toLE x.length ++ toLE (encPred pid ((t.enc x).flatMap bits))).length <
+      (toLE x.length).length := by
+    rw [List.length_append]; omega
+  rw [if_neg hge, List.take_left, List.drop_left, fromLE_toLE, fromLE_toLE]
+  have hbits : 8 * x.length = ((t.enc x).flatMap bits).length := by
+    rw [bits_size, t.len_eq]
+  rw [hbits, decPred_encPred]
   simp [bytes_inverse, t.inv]
 
 theorem preservesV2 (p x : Bytes) (h : decodeV2 p = some x) : decodeV3 p = some x := by
   unfold decodeV3
   split
-  · next tid n tail =>
+  · next pidByte tid nlen rest =>
     unfold decodeV2 at h
     split at h
     · next _ _ _ heq => simp at heq
     · unfold MinArc.V1.decode at h
       rw [exec_op 21 _ (by decide) (by decide) (by decide)] at h
-      cases e : exec (tid :: n :: tail) with
+      cases e : exec (pidByte :: tid :: nlen :: rest) with
       | none => rw [e] at h; contradiction
       | some s => rw [e] at h; contradiction
   · exact h
