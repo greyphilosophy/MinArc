@@ -1,0 +1,90 @@
+"""Link a constant packed prefix for every five-clock selector."""
+import struct
+from pathlib import Path
+from ..capacity.models import render
+from ..capacity.bench import r, masks, digest, configure, audit, GEO, SIDE
+
+HERE = Path(__file__).resolve().parent
+CAP = 1 << 20
+HEADER = struct.Struct("<II")
+BASE = "27cce344bf275e4f83e62d366b99f99735326e84c855503fa926f5b7079efd20"
+
+
+def once(src,a,b):
+    r.check(src.count(a)==1)
+    return src.replace(a,b)
+
+
+def expert():
+    # Both teachers use identical PPM state, trained once after both updates.
+    headers = []
+    for name,tag in (("upper","Core96"),("routed","Recall64")):
+        src,trie = render(name)
+        src = once(src,'#include "backoff.h"','')
+        src = once(src,"backoff::Model ppm{};","")
+        src = once(src,"observe(y);ppm.learn(y);","observe(y);")
+        src = src.replace("Expert",tag)
+        headers.append(src+"\n#undef WIDTH\n#undef NEIGHBORS\n#undef VOCAB\n#undef BAND\n#undef STRENGTH\n")
+    r.check(trie==render("upper")[1])
+    return ('#include "backoff.h"\nstatic backoff::Model ppm;\n'+
+            "".join(headers)+(HERE/"router.h").read_text()+"""
+static clocks::Router routing;
+static unsigned policy,config;
+struct Expert {
+    using H=unsigned short;
+    Core96 left;
+    Recall64 right;
+    unsigned forecast(const H* f){
+        unsigned a=left.forecast(f), b=right.forecast(f);
+        return routing.predict(a,b,policy);
+    }
+    void learn(unsigned y,bool skip){
+        routing.advance(y,skip,config>>22);
+        left.learn(y);
+        right.learn(y);
+        ppm.learn(y);
+    }
+};
+"""),trie
+
+
+def build(w,seed):
+    raw=seed.read_bytes()
+    r.check(len(raw)==569283 and digest(raw)==BASE)
+    packet=r.handoff(raw)[-(GEO+493491+SIDE):]
+    (w/"side").write_bytes(packet[-SIDE:-18253])
+    header=configure(w,audit.read("descent")["winner"],audit.read("pool")["params"],64)
+    (w/"composition.h").write_text(header)
+    src,trie=expert()
+    (w/"backoff.h").write_text(trie)
+    (w/"adaptive_expert.h").write_text(src)
+    reader=r.decoder(w,493491,True)
+    reader=once(reader,"post.learn(y);","post.learn(y,predicted>=0);")
+    reader=once(reader,"cursor=42581;","")
+    reader=once(reader,f"auto bbStart=packet+{42581+493491};",f"""
+    __builtin_memcpy(&config,packet+{GEO},4);
+    __builtin_memcpy(&policy,packet+{GEO+4},4);
+    cursor={GEO+8};
+    auto bbStart=packet+cursor+(config&4194303);
+    """)
+    blank=packet[:GEO].ljust(CAP,b'\0')
+    inner=r.image(w,reader,blank)
+    words=masks(0)
+    blob,packed,_=r.outer(w,inner,blank[4800:],words)
+    # The filter crosses a 64 KiB boundary. Keep full comparisons.
+    packed+=18
+    r.check(blob.endswith(blank[4800:-4]) and len(blob)==CAP-SIDE+19102+packed)
+    prefix=blob[:-(CAP-GEO-4)]
+    r.check(b'm\0' in (w/'payload').read_bytes()[:packed-18+GEO-4800])
+    r.check(struct.unpack_from('<Q',prefix,104)[0]==len(blob)+4)
+
+    def link(index,mask,main):
+        r.check(0<=index<1024 and 0<=mask<2**32)
+        tail=HEADER.pack((index<<22)|len(main),mask)+main+packet[-SIDE:]
+        r.check(GEO+len(tail)<=CAP and tail.endswith(bytes(4)))
+        out=bytearray(prefix+tail[:-4])
+        struct.pack_into('<Q',out,96,len(out))
+        r.check(len(out)==61369+packed+HEADER.size+len(main))
+        r.check(r.handoff(out)==inner[:-CAP+GEO]+tail.ljust(CAP-GEO,b'\0'))
+        return bytes(out)
+    return packed,link
