@@ -65,6 +65,9 @@ def main():
     group=subs.add_parser('neural-groups',help='bound and group the cross4096 neural stream')
     group.add_argument('mode',choices=('audit','bench','screen','native'))
     group.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    fx=subs.add_parser('five-experts',help='price five neural mechanisms on the width-64 word model')
+    fx.add_argument('mode',choices=('audit','bench','build','native'))
+    fx.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     wt=subs.add_parser('width-tiers',help='compare neural widths with resident word tiers')
     wt.add_argument('mode',choices=('audit','bench','build','native'))
     wt.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -430,10 +433,12 @@ def main():
         else:
             contours.error('audit takes no paths, bench needs NEW_DIRECTORY PINNED_ELF CALGARY')
         return
-    if args.command in ('width-tiers','word-retention','suffix','followers','vocabulary','sil','classage'):
+    if args.command in ('five-experts','width-tiers','word-retention','suffix','followers','vocabulary','sil','classage'):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-        if args.command=='width-tiers':
+        if args.command=='five-experts':
+            from research.shortest_x86.five_experts import audit, runner
+        elif args.command=='width-tiers':
             from research.shortest_x86.width_tiers import audit, runner
         elif args.command=='word-retention':
             from research.shortest_x86.word_retention import audit, runner
