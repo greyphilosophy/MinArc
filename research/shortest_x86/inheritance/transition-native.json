@@ -1,0 +1,47 @@
+{
+  "control": {
+    "native": true,
+    "sha": "8a0197cedbb2e383a780fb9ac00951c540b1c8b54795ff2325d996e25b472264",
+    "status": 0,
+    "size": 3141622,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "exact": true,
+    "cost": {
+      "wall": 1390.0020159119995,
+      "parent": 0.04064430500000005,
+      "child_user": 1381.964827,
+      "child_system": 4.606712
+    },
+    "peak": 798492
+  },
+  "modified": {
+    "native": true,
+    "sha": "409f398bd6948f6f0e1654e7b3e00e12413c9eec3c41d28ce1385701de99127d",
+    "status": 0,
+    "size": 3141622,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "exact": true,
+    "cost": {
+      "wall": 2043.2465919299975,
+      "parent": 0.06650114699999998,
+      "child_user": 1753.715137,
+      "child_system": 9.485297000000001
+    },
+    "peak": 798620
+  },
+  "interrupted": {
+    "native": true,
+    "sha": "8a0197cedbb2e383a780fb9ac00951c540b1c8b54795ff2325d996e25b472264",
+    "status": -9,
+    "size": 0,
+    "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exact": false,
+    "cost": {
+      "wall": 3912.717695342999,
+      "parent": 0.019818727000000008,
+      "child_user": 2459.953236,
+      "child_system": 21.1474
+    },
+    "peak": 768796
+  }
+}
