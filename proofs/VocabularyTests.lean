@@ -3,7 +3,7 @@ open MinArc.V1 MinArc.V1.Abstraction
 
 def sample (xs : Bytes) := ByteArray.mk xs.toArray
 
-#eval do
+#eval show IO Unit from do
   let expected := sample [65,66,67,68,69,70,255]
   -- One direct and one paged call, suffix and prefix arguments and escape.
   let good := sample [0,1,0,22, 2,0,1,255, 1,2, 1,2,65,66, 2,2,69,70,

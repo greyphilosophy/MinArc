@@ -24,6 +24,21 @@ def instrument(src, pinned=False):
     return "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\n" + src + "\n" + GUARD.replace("PINNED_NATIVE", str(pinned).lower())
 
 def audit(build, sources):
+    # Keep #eval output isolated while retaining the project toolchain.
+    (build / "lean-toolchain").write_bytes((ROOT / "lean-toolchain").read_bytes())
+    # Same deterministic input as research/gln/check_mixer.py.
+    fixture = (b"AbCd-abc 42!\n"*4 + bytes(range(256)) + bytes([255])*160 +
+               b"test words and more words\n")*2
+    (build / "fixture").write_bytes(fixture)
+
+    fragment = X86 / "recursive_contexts/Recursive.lean"
+    if fragment in sources:
+        # The experiment embeds this fragment inside Joint's Stream namespace.
+        if sources[fragment] not in sources[fragment.with_name("Joint.lean")]:
+            raise ValueError("recursive context fragment differs from Joint")
+        sources = dict(sources)
+        sources[fragment] = "import Joint\n" + sources[fragment]
+
     def resolve(f, name):
         path = Path(name.replace(".", "/") + ".lean")
         if path in sources:
@@ -42,7 +57,9 @@ def audit(build, sources):
             for f,src in sources.items()}
     needed = set().union(*deps.values())
     def root(f):
-        return build if f.parts[0]=='proofs' else build/f.parent
+        if f == Path("proofs/Shannon.lean"):
+            return build / "proofs"  # imported as Shannon
+        return build if f.parts[0] == "proofs" else build / f.parent
     def compile_one(f):
         path = build/f
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -57,7 +74,7 @@ def audit(build, sources):
         args = ['lean','-j1','-DwarningAsError=true','--root='+str(root(f))]
         if f in needed:
             args += ['-o',str(path.with_suffix('.olean'))]
-        result = subprocess.run(args+[str(path)], cwd=ROOT, text=True,
+        result = subprocess.run(args+[str(path)], cwd=build, text=True,
             env=dict(os.environ, LEAN_PATH=os.pathsep.join(map(str,sorted(paths)))),
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         for line in result.stdout.splitlines():

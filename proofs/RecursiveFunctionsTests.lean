@@ -5,7 +5,7 @@ open MinArc.Functions MinArc.Functions.Recursive
 -- constant after three steps and sparse after a fourth.
 def differences (_ : Bytes) := [layer 0 1 1 0]
 
-#eval do
+#eval show IO Unit from do
   let x : Bytes := [1,4,10,20,35,56,84,120,165,220]
   let price := fun t : Transform => ((t.direct x).filter (· != 0)).length
   let a := search differences id x price 2

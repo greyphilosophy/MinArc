@@ -19,9 +19,9 @@ run_cmd do
         unless PINNED_NATIVE do
           let some v := i.value? | throwError "unexpected reflection in {n}"
           let some fn := v.getAppArgs[0]? | throwError "unexpected reflection in {n}"
-          let some check := (env.find? (fn.constName?.getD .anonymous)).bind ConstantInfo.value? |
+          let some verifierExpr := (env.find? (fn.constName?.getD .anonymous)).bind ConstantInfo.value? |
             throwError "unapproved compiler evaluation in {n}"
           unless v.isAppOfArity ``Lean.ofReduceBool 3 &&
-                 check.isAppOfArity `Std.Tactic.BVDecide.Reflect.verifyBVExpr 2 do
+                 verifierExpr.isAppOfArity `Std.Tactic.BVDecide.Reflect.verifyBVExpr 2 do
             throwError "unapproved compiler evaluation in {n}"
   IO.println "MINARC_AUDITED"

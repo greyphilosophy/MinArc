@@ -3,7 +3,7 @@ open MinArc.Functions
 
 def bytes (x : Bytes) := ByteArray.mk x.toArray
 
-#eval do
+#eval show IO Unit from do
   let raw : Bytes := [0,1,255,128,17,0,1,43]
   for i in [:6] do
     for j in [:6] do
@@ -45,7 +45,7 @@ example (x : Nat → UInt8) : lagXor 216 (lagXor 216 x) = lagXor 432 x :=
 def fitExample (xs : Bytes) : List Transform :=
   [layer 0 1 1 0, layer 0 1 3 (xs.headD 0), layer 1 1 1 0]
 
-#eval do
+#eval show IO Unit from do
   let xs : Bytes := [7,28,91,24,79]
   let price := fun t : Transform => ((t.direct xs).filter (· != 0)).length
   let picked := synthesize fitExample id price xs
