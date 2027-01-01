@@ -10,7 +10,11 @@ static long call(long n,long a=0,unsigned char *b=nullptr,long c=0){
 }
 #endif
 using U=unsigned;
-constexpr int K=MODE?2:1, W=256/K;
+#ifndef PARALLEL
+#define PARALLEL 2
+#endif
+constexpr int K=MODE==1?PARALLEL:(MODE?2:1), W=256/K;
+static_assert(K==1 || K==2 || K==4 || K==8);
 static float rows[K][32768][W], weights[K][256][W], hidden[K][W];
 static unsigned short counts[1<<20][2];
 static float gates[256];
@@ -72,7 +76,8 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             float q=p[0],gate=.5f;
             U route=((h&255)>=97&&(h&255)<=122);
 #if MODE==1
-            q=(p[0]+p[1])*.5f;
+            for(int j=1;j<K;j++) q+=p[j];
+            q/=K;
 #elif MODE==2
             q=logistic(base+z[0]+z[1]);
 #elif MODE==3

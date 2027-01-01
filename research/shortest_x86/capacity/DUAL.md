@@ -1,4 +1,4 @@
-# Paired online readers
+# Online neural ensembles
 
 From the repository root on Linux x86-64 with GCC 14.2, binutils 2.44 and Python 3.11+:
 
@@ -14,11 +14,11 @@ stream. This benchmark cannot establish a gain for that reader.
 
 Every model uses the same order 0–4 count prior, bit tree and total recurrent
 width. Expert weights start at zero. Distinct deterministic input perturbations
-break symmetry. The two 128-wide experts have separate embeddings, state and
+break symmetry. Ensemble members have separate embeddings, state and
 output weights, sharing only the prior and decoded history. The 256-wide
 control trains on the identical bit sequence. No model or side file is loaded.
 
-* Parallel averages probabilities and trains both independently.
+* Parallel averages probabilities and trains 2×128, 4×64 or 8×32 experts independently.
 * Residual adds the second score to the first logit and trains the second
   expert on the combined prediction error.
 * Specialized routes by whether the previous byte is ASCII lowercase.
@@ -32,17 +32,25 @@ initialization, architecture, parameters, routing, code and padding. The
 selected ELF itself specifies the choice. RAM is the zero-initialized load
 segment in bytes, including output, excluding stack and file mappings.
 Timings are wall seconds under five-way concurrency and exclude compilation.
-The winner saves 254 stream bytes and adds 240 reader bytes. With plain -Oz
-it instead loses 18 bytes. The ordering depends on the toolchain.
+The 4×64 winner saves 287 stream bytes and adds 208 reader bytes versus
+1×256. Against 2×128 it saves 33 stream and 32 reader bytes. With plain
+-Oz it also wins at 246,078 bytes. Sizes depend on the toolchain.
+
+| Width split | Stream | Reader | Complete ELF |
+|---|---:|---:|---:|
+| 1×256 | 244573 | 1520 | 246093 |
+| 2×128 | 244319 | 1760 | 246079 |
+| 4×64 | 244286 | 1728 | 246014 |
+| 8×32 | 244665 | 1728 | 246393 |
 
 Each architecture searches -Oz alone and with either -fno-tree-ter or
 -fno-inline. The smallest complete ELF for each is executed with empty
-working directory, empty environment and closed input (devnull). All five
+working directory, empty environment and closed input (devnull). All seven
 outputs and the fast baseline matched exactly. Only locally built images
-are executed. The other ten variants contribute sizes only.
+are executed. The other fourteen variants contribute sizes only.
 
 Dual.lean models idealized fixed-grid combinations, training signals and
-the gate direction. The certificate compares the 15 reported sizes. It
+the gate direction. The certificate compares the 21 reported sizes. It
 does not prove the floating-point implementation, actual measurements,
 or a minimum beyond that menu. The specialized routing rule and all rates
 are experimental choices.

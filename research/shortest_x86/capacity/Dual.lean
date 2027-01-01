@@ -82,13 +82,15 @@ namespace MinArc.Dual
 def prices : List (Nat × List Nat) :=
   [(244573,[1536,1520,1616]), (244319,[1808,1760,1840]),
    (244774,[1920,1856,1840]), (244526,[1776,1776,1888]),
-   (244316,[1984,1920,1936])]
+   (244316,[1984,1920,1936]), (244286,[1792,1728,1872]),
+   (244665,[1792,1728,1856])]
 
 def totals := prices.flatMap fun (s,rs) => rs.map (s + ·)
 
 theorem book1 :
-    totals.length = 15 ∧ 246079 ∈ totals ∧
-    totals.all (fun n => 246079 ≤ n) = true ∧
-    244573 + 1520 = 246079 + 14 := by decide
+    totals.length = 21 ∧ 246014 ∈ totals ∧
+    totals.all (fun n => 246014 ≤ n) = true ∧
+    244573 + 1520 = 246014 + 79 ∧
+    244319 + 1760 = 246014 + 65 := by decide
 
 end MinArc.Dual

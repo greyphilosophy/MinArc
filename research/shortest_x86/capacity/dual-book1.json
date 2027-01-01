@@ -1,7 +1,7 @@
 {
   "input_bytes": 768771,
   "sha256": "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951",
-  "selected": "parallel",
+  "selected": "parallel4",
   "results": [
     {
       "name": "single256",
@@ -15,8 +15,8 @@
         "-fno-tree-ter": 246093,
         "-fno-inline": 246189
       },
-      "encode": 4.939,
-      "decode": 9.496,
+      "encode": 6.35,
+      "decode": 8.76,
       "sha256": "2cd23ce275d79e6d1441e5a58d7b7fa2e8bb7990f14273a755b45d024815c413"
     },
     {
@@ -31,8 +31,8 @@
         "-fno-tree-ter": 246079,
         "-fno-inline": 246159
       },
-      "encode": 5.968,
-      "decode": 9.951,
+      "encode": 6.342,
+      "decode": 9.125,
       "sha256": "40fa4864e6a8f525d23d68bbe95e805bf7b2ef89661e7761e44166cc8d529a2a"
     },
     {
@@ -47,8 +47,8 @@
         "-fno-tree-ter": 246630,
         "-fno-inline": 246614
       },
-      "encode": 5.182,
-      "decode": 11.377,
+      "encode": 6.071,
+      "decode": 9.737,
       "sha256": "5f5a259183014e96685c8b0a773717ca5b9344fceec5bb4d1671750fa0f9cefa"
     },
     {
@@ -63,8 +63,8 @@
         "-fno-tree-ter": 246302,
         "-fno-inline": 246414
       },
-      "encode": 6.114,
-      "decode": 8.809,
+      "encode": 5.176,
+      "decode": 7.033,
       "sha256": "2fa8de395bef957948392c534d22215c49fd909e4a36405f26f77ccd0ba22192"
     },
     {
@@ -79,9 +79,41 @@
         "-fno-tree-ter": 246236,
         "-fno-inline": 246252
       },
-      "encode": 6.003,
-      "decode": 9.416,
+      "encode": 6.151,
+      "decode": 9.271,
       "sha256": "673c675b9b48fc361962a5954a77889367e1452c44ca949019edcb1d96eaa575"
+    },
+    {
+      "name": "parallel4",
+      "stream": 244286,
+      "reader": 1728,
+      "total": 246014,
+      "ram": 38780675,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246078,
+        "-fno-tree-ter": 246014,
+        "-fno-inline": 246158
+      },
+      "encode": 5.069,
+      "decode": 8.865,
+      "sha256": "d2de9d4c2e4f9638b9f95f00623d01fd73acc9acdfbc02aa618c895ba8c01bc6"
+    },
+    {
+      "name": "parallel8",
+      "stream": 244665,
+      "reader": 1728,
+      "total": 246393,
+      "ram": 38780675,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246457,
+        "-fno-tree-ter": 246393,
+        "-fno-inline": 246521
+      },
+      "encode": 6.126,
+      "decode": 11.584,
+      "sha256": "1b4db85ba916c1c679cd26e04989a417fade99ee7024d0ff4129437a2f32623b"
     },
     {
       "name": "deflate",

@@ -10,7 +10,7 @@ import time
 from .. import standalone
 from optimization import sfx
 
-MODES = ('single256', 'parallel', 'residual', 'specialized', 'competitive')
+MODES = ('single256', 'parallel', 'residual', 'specialized', 'competitive', 'parallel4', 'parallel8')
 SOURCE = Path(__file__).resolve().with_suffix('.cpp')
 
 
@@ -27,8 +27,10 @@ def replay(image, data):
 def candidate(data, mode):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
+        count = {"parallel4": 4, "parallel8": 8}.get(MODES[mode], 2)
+        architecture = MODES.index("parallel") if count > 2 else mode
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
-                 f'-DMODE={mode}', f'-DLENGTH={len(data)}']
+                 f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DLENGTH={len(data)}']
         subprocess.run([*flags, '-O3', '-DENCODE', SOURCE, '-o', 'encode'],
                        cwd=work, check=True)
         start = time.monotonic()

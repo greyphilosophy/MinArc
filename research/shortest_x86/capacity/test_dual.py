@@ -16,6 +16,9 @@ class DualTests(unittest.TestCase):
             self.assertEqual(r['builds'][r['option']], r['total'])
         self.assertEqual(min(rows, key=lambda r: r['total'])['name'], report['selected'])
         self.assertEqual(rows[0]['total'] - rows[1]['total'], 14)
+        self.assertEqual(report["selected"], "parallel4")
+        self.assertEqual([r["total"] for r in rows[5:7]], [246014, 246393])
+        self.assertEqual(rows[1]["total"] - rows[5]["total"], 65)
 
     def test_empty(self):
         with self.assertRaises(ValueError):
