@@ -18,6 +18,7 @@ from ..futures.profile import corpus
 HERE = Path(__file__).resolve().parent
 LINK = HERE.parent/'output_search'
 SPACE = tuple(product(range(3),range(3),range(4),(63,4095)))
+RULES = ((1,2,2,63),) + tuple(product([1],[0,2],[2,4,5,6,7,8],[63],[2,3,4,5]))
 FLAGS = ('-Oz','-Os')
 
 
@@ -84,15 +85,15 @@ def verify(image, expected):
         return timing
 
 
-def build(w,model,packed,plan,flags):
+def build(w,model,packed,plan,flags,classes=b''):
     t = clock()
     expected,labels,ids = packed
     args = ['gcc','-std=c11','-Wall','-Werror','-fno-pie',
             f"-DSTATES={len(model['states'])}", f"-DROWS={len(model['rows'])}",
-            *[f'-D{k}={v}' for k,v in zip(('FORM','SUPPORT','FEATURES','LIMIT'),plan)]]
+            *[f'-D{k}={v}' for k,v in zip(('FORM','SUPPORT','FEATURES','LIMIT','DEPTH'),plan)]]
     src = HERE/'machine.c'
     call(w,*args,'-O3','-DHOST','-no-pie',src,'-o','host')
-    packet = call(w,'./host',data=expected+(ids if plan[0]==2 else labels))
+    packet = call(w,'./host',data=expected+(ids if plan[0]==2 else labels)+classes)
     (w/'packet').write_bytes(packet)
     call(w,'as','--64','--defsym',f'SIZE={len(expected)}',LINK/'direct.S','-o','emit.o')
     setup = elapsed(t)
@@ -116,9 +117,18 @@ def search(model,out,plans=SPACE,flags=FLAGS):
     out.mkdir(mode=0o700)
     packed = pack(model)
     best,rows = None,[]
+    from .clusters import discover
+    depths = {p[4] for p in plans if len(p)>4}
+    codes = {}
+    if depths:
+        depth = max(depths)
+        labels = discover(model['rows'],depth)
+        for d in depths:
+            codes[d] = bytes(x >> (depth-d) for x in labels)
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         for plan in plans:
-            for row,image in build(Path(tmp).resolve(),model,packed,plan,flags):
+            classes = codes[plan[4]] if len(plan)>4 else b''
+            for row,image in build(Path(tmp).resolve(),model,packed,plan,flags,classes):
                 rows.append(row)
                 if best is None or row['total']<best['total']:
                     best=row
@@ -136,9 +146,9 @@ def search(model,out,plans=SPACE,flags=FLAGS):
     return report
 
 
-def certificate(report):
+def certificate(report,space=SPACE):
     rows = report['rows']
-    if [(tuple(r['plan']),r['flag']) for r in rows] != list(product(SPACE,FLAGS)):
+    if [(tuple(r['plan']),r['flag']) for r in rows] != list(product(space,FLAGS)):
         raise ValueError('incomplete search')
     costs = []
     for r in rows:
@@ -170,8 +180,8 @@ end Generator
 """
 
 
-def publish(report,out):
-    proof = certificate(report)
+def publish(report,out,space=SPACE):
+    proof = certificate(report,space)
     image = (out/'generator.run').read_bytes()
     if digest(image)!=report['winner'] or len(image)!=report['minimum']:
         raise ValueError('winner mismatch')
@@ -183,18 +193,20 @@ def publish(report,out):
     return summary
 
 
-def generate(source,out):
+def generate(source,out,shared=False):
     model = (synthesize(corpus(source))[1] if source.is_dir()
              else json.loads(source.read_text()))
-    return publish(search(model,out),out)
+    space = RULES if shared else SPACE
+    return publish(search(model,out,space),out,space)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path,help='predictor.json or Calgary manifest directory')
     parser.add_argument('out',type=Path)
+    parser.add_argument('--shared-rules',action='store_true')
     args = parser.parse_args(argv)
-    print(generate(args.source,args.out))
+    print(generate(args.source,args.out,args.shared_rules))
 
 
 if __name__=='__main__':

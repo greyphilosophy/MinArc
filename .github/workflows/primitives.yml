@@ -32,3 +32,8 @@ jobs:
           lean -DwarningAsError=true research/shortest_x86/generator/Generator.lean
           lean -DwarningAsError=true research/shortest_x86/generator/Prices.lean
           python3 -m unittest research.shortest_x86.generator.test_search
+      - name: Check shared distribution rules
+        run: |
+          lean -DwarningAsError=true research/shortest_x86/generator/Rules.lean
+          lean -DwarningAsError=true research/shortest_x86/generator/SharedPrices.lean
+          python3 -m unittest research.shortest_x86.generator.test_rules
