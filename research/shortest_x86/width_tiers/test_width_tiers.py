@@ -76,3 +76,28 @@ int main(){
         cells[recall.NAME]['repack']['sources'][0] = 'stale'
         with self.assertRaises((AssertionError, ValueError, RuntimeError)):
             recall.candidates(cells)
+
+    def test_depth_cross(self):
+        from . import depth
+        for name, (size, schedule) in depth.MENU.items():
+            src, trie = depth.generate(name)
+            base, expected = generate('w64_recall_clocks')
+            base = base.replace('#define NEIGHBORS 512', f'#define NEIGHBORS {size}')
+            if schedule == 'fixed':
+                base = base.replace('(.5f+.5f*i/WIDTH)*state.v[i]', '.75f*state.v[i]')
+            self.assertEqual((src, trie), (base, expected))
+
+    def test_depth_receipts(self):
+        from . import depth
+        cells = depth.grid()
+        rows = depth.candidates(cells)
+        self.assertEqual(len(rows), 48)
+        self.assertEqual(depth.verify()['total'], min(x['total'] for x in rows))
+        for n in depth.MENU:
+            shortened = dict(cells)
+            del shortened[n]
+            with self.assertRaises((AssertionError, ValueError, RuntimeError)):
+                depth.candidates(shortened)
+        cells['d8_fixed']['repack']['rows'][1]['total'] += 1
+        with self.assertRaises((AssertionError, ValueError, RuntimeError)):
+            depth.candidates(cells)
