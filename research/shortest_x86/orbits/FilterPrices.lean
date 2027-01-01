@@ -1,0 +1,133 @@
+import JointPrices
+namespace FilterPrices
+inductive Model where
+  | a2d3 | direct | chi4 | chi3 | cross4 | recent | xor3 | xor4 | lag2 | lag4 | lag8 | lag16 | single | pair | triple | error
+  | rate1 | rate2 | rate3 | rate4 | rate5
+  | bank1 | bank2 | bank3 | bank5 | bank6 | bank7
+  deriving DecidableEq
+def models : List Model := [.a2d3,.direct,.chi4,.chi3,.cross4,.recent,.xor3,.xor4,.lag2,.lag4,.lag8,.lag16,.single,.pair,.triple,.error,
+  .rate1,.rate2,.rate3,.rate4,.rate5,.bank1,.bank2,.bank3,.bank5,.bank6,.bank7]
+def keys := models.flatMap fun m => [true,false].flatMap fun c =>
+  [0,87].map fun k => (m,c,k)
+def charges : List ((Model × Bool × Nat) × Nat × Nat) := [
+  ((.a2d3,true,0),492996,14806),
+  ((.a2d3,true,87),492996,14804),
+  ((.a2d3,false,0),492996,14834),
+  ((.a2d3,false,87),492996,14831),
+  ((.direct,true,0),492996,14819),
+  ((.direct,true,87),492996,14817),
+  ((.direct,false,0),492996,14835),
+  ((.direct,false,87),492996,14832),
+  ((.chi4,true,0),493013,14809),
+  ((.chi4,true,87),493013,14805),
+  ((.chi4,false,0),493013,14818),
+  ((.chi4,false,87),493013,14816),
+  ((.chi3,true,0),493014,14798),
+  ((.chi3,true,87),493014,14797),
+  ((.chi3,false,0),493014,14811),
+  ((.chi3,false,87),493014,14809),
+  ((.cross4,true,0),493015,14881),
+  ((.cross4,true,87),493015,14876),
+  ((.cross4,false,0),493015,14887),
+  ((.cross4,false,87),493015,14882),
+  ((.recent,true,0),493011,14769),
+  ((.recent,true,87),493011,14766),
+  ((.recent,false,0),493011,14788),
+  ((.recent,false,87),493011,14783),
+  ((.xor3,true,0),493014,14797),
+  ((.xor3,true,87),493014,14793),
+  ((.xor3,false,0),493014,14793),
+  ((.xor3,false,87),493014,14788),
+  ((.xor4,true,0),493013,14805),
+  ((.xor4,true,87),493013,14799),
+  ((.xor4,false,0),493013,14819),
+  ((.xor4,false,87),493013,14816),
+  ((.lag2,true,0),493008,14792),
+  ((.lag2,true,87),493008,14791),
+  ((.lag2,false,0),493008,14792),
+  ((.lag2,false,87),493008,14787),
+  ((.lag4,true,0),493016,14796),
+  ((.lag4,true,87),493016,14792),
+  ((.lag4,false,0),493016,14801),
+  ((.lag4,false,87),493016,14796),
+  ((.lag8,true,0),493007,14793),
+  ((.lag8,true,87),493007,14792),
+  ((.lag8,false,0),493007,14792),
+  ((.lag8,false,87),493007,14787),
+  ((.lag16,true,0),493009,14792),
+  ((.lag16,true,87),493009,14790),
+  ((.lag16,false,0),493009,14792),
+  ((.lag16,false,87),493009,14787),
+  ((.single,true,0),493002,14771),
+  ((.single,true,87),493002,14768),
+  ((.single,false,0),493002,14788),
+  ((.single,false,87),493002,14784),
+  ((.pair,true,0),493025,14780),
+  ((.pair,true,87),493025,14782),
+  ((.pair,false,0),493025,14797),
+  ((.pair,false,87),493025,14792),
+  ((.triple,true,0),493043,14779),
+  ((.triple,true,87),493043,14781),
+  ((.triple,false,0),493043,14796),
+  ((.triple,false,87),493043,14791),
+  ((.error,true,0),493005,14770),
+  ((.error,true,87),493005,14768),
+  ((.error,false,0),493005,14791),
+  ((.error,false,87),493005,14785),
+  ((.rate1,true,0),493023,14793),
+  ((.rate1,true,87),493023,14796),
+  ((.rate1,false,0),493023,14803),
+  ((.rate1,false,87),493023,14804),
+  ((.rate2,true,0),493009,14800),
+  ((.rate2,true,87),493009,14797),
+  ((.rate2,false,0),493009,14809),
+  ((.rate2,false,87),493009,14808),
+  ((.rate3,true,0),493004,14800),
+  ((.rate3,true,87),493004,14796),
+  ((.rate3,false,0),493004,14811),
+  ((.rate3,false,87),493004,14808),
+  ((.rate4,true,0),493002,14798),
+  ((.rate4,true,87),493002,14794),
+  ((.rate4,false,0),493002,14808),
+  ((.rate4,false,87),493002,14807),
+  ((.rate5,true,0),493002,14800),
+  ((.rate5,true,87),493002,14797),
+  ((.rate5,false,0),493002,14808),
+  ((.rate5,false,87),493002,14807),
+  ((.bank1,true,0),493023,14778),
+  ((.bank1,true,87),493023,14780),
+  ((.bank1,false,0),493023,14796),
+  ((.bank1,false,87),493023,14793),
+  ((.bank2,true,0),493009,14772),
+  ((.bank2,true,87),493009,14769),
+  ((.bank2,false,0),493009,14789),
+  ((.bank2,false,87),493009,14784),
+  ((.bank3,true,0),493004,14773),
+  ((.bank3,true,87),493004,14770),
+  ((.bank3,false,0),493004,14790),
+  ((.bank3,false,87),493004,14784),
+  ((.bank5,true,0),493002,14773),
+  ((.bank5,true,87),493002,14770),
+  ((.bank5,false,0),493002,14789),
+  ((.bank5,false,87),493002,14784),
+  ((.bank6,true,0),493003,14773),
+  ((.bank6,true,87),493003,14770),
+  ((.bank6,false,0),493003,14789),
+  ((.bank6,false,87),493003,14784),
+  ((.bank7,true,0),493005,14773),
+  ((.bank7,true,87),493005,14769),
+  ((.bank7,false,0),493005,14790),
+  ((.bank7,false,87),493005,14785)]
+theorem coverage : keys.Nodup ∧ keys.length = 108 ∧
+    charges.map Prod.fst = keys := by decide
+def totals := charges.map fun row => Orbits.price row.2.1 row.2.2
+theorem attained : totals[49]? = some 569139 ∧
+    totals.all (fun n => decide (569139 ≤ n)) = true := by decide
+theorem minimum (n : Nat) (h : n ∈ totals) : 569139 ≤ n :=
+  of_decide_eq_true (List.all_eq_true.mp attained.2 n h)
+theorem combined (n : Nat) (h : n ∈ totals ++ OrbitGrid.totals) :
+    569139 ≤ n := by
+  rcases List.mem_append.mp h with here | prior
+  · exact minimum n here
+  · exact Nat.le_trans (by decide : 569139 ≤ 569169) (OrbitGrid.minimum n prior)
+end FilterPrices

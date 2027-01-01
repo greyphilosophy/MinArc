@@ -1,39 +1,93 @@
 name: Round trips
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['*']
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  hurwitz:
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    outputs:
+      core: ${{ steps.plan.outputs.core }}
+      images: ${{ steps.plan.outputs.images }}
+      optimizer: ${{ steps.plan.outputs.optimizer }}
+      hurwitz: ${{ steps.plan.outputs.hurwitz }}
+      conformance: ${{ steps.plan.outputs.conformance }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y elan
-          elan toolchain install "$(cat lean-toolchain)"
-      - run: bash research/shortest_x86/hurwitz/check.sh
-  test:
+          fetch-depth: 2
+      - run: python3 -m unittest discover -s .github/actions/plan
+      - id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 .github/actions/plan/suites.py
+  core:
+    needs: plan
+    if: needs.plan.outputs.core == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: bash core/build.sh
+      - uses: ./.github/actions/lean
+        with:
+          numpy: 'true'
+      - uses: ./.github/actions/build
       - run: python3 selftest.py
+      - run: lean proofs/Optimal.lean
+      - run: lean -DwarningAsError=true proofs/ArithmeticCoder.lean
+      - run: python3 -m unittest -v test_arithmetic_coder
+      - run: python3 -m unittest -v test_sfx test_structured test_archive_dispatch
+      - run: python3 test_optimal.py
+      - run: python3 test_online.py
+      - run: lean -DwarningAsError=true proofs/OCM1Selection.lean
+      - run: python3 test_trace.py
+      - run: lean -DwarningAsError=true proofs/JXModes.lean
+      - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_gradient
+      - run: lean -DwarningAsError=true proofs/LearningDynamics.lean
+      - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_dynamics
+  images:
+    needs: plan
+    if: needs.plan.outputs.images == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/lean
+        with:
+          numpy: 'true'
+      - uses: ./.github/actions/build
+      - run: lean -DwarningAsError=true proofs/Spatial.lean
+      - run: python3 -m unittest -v test_spatial test_partial
+  optimizer:
+    needs: plan
+    if: needs.plan.outputs.optimizer == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/lean
+        with:
+          numpy: 'true'
+      - uses: ./.github/actions/build
       - name: Check archived decoder sources and optimizer batches
         working-directory: research/shortest_x86/rate_synthesis
         run: python3 -m unittest -v test_synthesis test_experiment
-      - name: Install pinned Lean toolchain
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y elan python3-numpy
-          elan toolchain install "$(cat lean-toolchain)"
-      - run: lean proofs/Optimal.lean
-      - run: python3 -m unittest research.shortest_x86.hurwitz.test_search research.shortest_x86.hurwitz.test_port research.shortest_x86.hurwitz.test_auto
       - name: Check predictive partitions and measured prices
         run: |
           lean -DwarningAsError=true research/shortest_x86/predictive/Discovery.lean
@@ -69,16 +123,6 @@ jobs:
       - run: python3 -m research.shortest_x86.quant.evidence suffix-envelope.json followers-envelope.json
       - run: python3 -m unittest research.shortest_x86.quant.test_region research.shortest_x86.quant.test_envelope
       - run: python3 -m unittest research.shortest_x86.quant.test_quant
-      - run: lean -DwarningAsError=true proofs/Spatial.lean
-      - run: python3 -m unittest -v test_sfx test_structured test_archive_dispatch test_spatial test_partial
-      - run: python3 test_optimal.py
-      - run: python3 test_online.py
-      - run: lean -DwarningAsError=true proofs/OCM1Selection.lean
-      - run: python3 test_trace.py
-      - run: lean -DwarningAsError=true proofs/JXModes.lean
-      - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_gradient
-      - run: lean -DwarningAsError=true proofs/LearningDynamics.lean
-      - run: OMP_NUM_THREADS=1 python3 -m unittest -v test_dynamics
       - name: Check neural probability routes
         run: |
           lean -DwarningAsError=true research/shortest_x86/neural_routes/Routes.lean
@@ -106,3 +150,39 @@ jobs:
           lean -DwarningAsError=true research/shortest_x86/mixed_runs/MixedRuns.lean
           lean -DwarningAsError=true research/shortest_x86/mixed_runs/Prices.lean
           python3 -m unittest research.shortest_x86.mixed_runs.test_runs
+  hurwitz:
+    needs: plan
+    if: needs.plan.outputs.hurwitz == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/lean
+        with:
+          numpy: 'true'
+      - uses: ./.github/actions/build
+      - run: bash research/shortest_x86/hurwitz/check.sh
+      - run: python3 -m unittest research.shortest_x86.hurwitz.test_search research.shortest_x86.hurwitz.test_port research.shortest_x86.hurwitz.test_auto
+  test:
+    needs: [plan, core, images, optimizer, hurwitz]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require selected suites
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          results = json.loads(os.environ['RESULTS'])
+          plan = results.pop('plan')
+          if plan['result'] != 'success':
+              raise SystemExit('Missing test plan')
+          for name, job in results.items():
+              enabled = plan['outputs'][name]
+              expected = {'true': 'success', 'false': 'skipped'}[enabled]
+              if job['result'] != expected:
+                  raise SystemExit(f"{name} expected {expected}, got {job['result']}")
+          PY

@@ -46,3 +46,35 @@ class TestCapacity(unittest.TestCase):
         result = audit(snapshot(),os.environ["PROOF_LEAN"])
         self.assertEqual(result["compact"],36)
         self.assertLessEqual(result["winner"]["total"],569445)
+
+    def test_update_efficiency(self):
+        from .efficiency import record, report, summarize, validate_group
+        evidence = record()
+        rows = report(snapshot(),evidence)
+        self.assertEqual(list(rows),list(PLANS))
+        for row in rows.values():
+            self.assertEqual(row['changed']+row['unchanged'],18014432)
+            self.assertEqual(row['net_q24'],row['before']-row['after'])
+            self.assertEqual(row['net_errors_prevented'],row['fixed']-row['broken'])
+        evidence['base']['groups'][0]['saved'] += 1
+        with self.assertRaises(ValueError):
+            report(snapshot(),evidence)
+        empty = dict(coded=1,improved=0,harmed=0,fixed=0,broken=0,errors=0,
+                     before=1,after=1,saved=0,lost=0)
+        validate_group(empty,1)
+        tied = summarize(empty,10,61380)
+        self.assertFalse(tied['excluded'])
+        self.assertIsNone(tied['bits_per_change'])
+        self.assertTrue(summarize(empty,10,61379)['excluded'])
+        with self.assertRaises(ValueError):
+            validate_group(dict(empty,broken=1),1)
+
+    def test_live_plan_records(self):
+        data = snapshot()
+        archived = validate(data)[0]['winner']
+        for row in data['full']:
+            row['plan'] = PLANS[row['name']]
+        self.assertEqual(validate(data)[0]['winner'],archived)
+        data['full'][0]['plan'] = PLANS['wide']
+        with self.assertRaises(ValueError):
+            validate(data)

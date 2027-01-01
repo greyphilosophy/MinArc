@@ -101,6 +101,9 @@ def paq_choice(old, new):
     return new if len(new) < len(old) else old
 
 
+ONLINE_MIN_BYTES = 128
+
+
 def member(data, temp, online=True, retain=None, experts=True, ledger=None, joint=True):
     if len(data) <= 80:
         return b'\0'+data
@@ -118,7 +121,7 @@ def member(data, temp, online=True, retain=None, experts=True, ledger=None, join
         run("pack.py",[src,out],temp)
         if retain is not None:
             os.link(out, retain)
-        if online and len(data)>=4096:
+        if online and len(data)>=ONLINE_MIN_BYTES:
             challenger=temp/"online"
             trial=temp/"expert"
             offers=[out]

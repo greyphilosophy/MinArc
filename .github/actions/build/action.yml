@@ -1,0 +1,35 @@
+name: Core executables
+description: Reuse exact builds across jobs with identical native sources and compiler
+runs:
+  using: composite
+  steps:
+    - id: compiler
+      shell: bash
+      run: echo "version=$(g++ -dumpfullversion)-$(dpkg-query -W -f='${Version}' zlib1g-dev)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4
+      id: native
+      with:
+        key: core-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.version }}-${{ hashFiles('core/**', 'sfx/**', 'research/shortest_x86/hurwitz/**', '**/*.h', '**/*.hpp', '**/*.inc', '**/*.cpp', '.github/actions/build/action.yml') }}
+        path: |
+          core/fit
+          core/tree
+          core/payload
+          core/mix
+          core/run
+          core/online
+          core/restore
+          core/errors
+          core/bank
+          core/spatial
+          core/outcomes
+          core/feedback/measure
+          core/feedback/propose
+          core/feedback/charge
+          core/feedback/replay
+          core/feedback/select
+          core/joint
+          core/joint_read
+          core/hurwitz_codec
+    - if: steps.native.outputs.cache-hit != 'true'
+      shell: bash
+      run: bash core/build.sh

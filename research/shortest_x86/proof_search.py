@@ -216,6 +216,16 @@ def main():
         from research.shortest_x86.compact_routes.cli import main as compact_search
         sys.argv.pop(1)
         return compact_search()
+    if sys.argv[1:2] == ["fib-champion"]:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.fib_champion.port import main as champion_search
+        sys.argv.pop(1)
+        return champion_search()
+    if sys.argv[1:2] == ["fibonacci"]:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.fibonacci.bench import main as fib_search
+        sys.argv.pop(1)
+        return fib_search()
     if sys.argv[1:2] == ["six-windows"]:
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
         from research.shortest_x86.six_windows.cli import main as six_search

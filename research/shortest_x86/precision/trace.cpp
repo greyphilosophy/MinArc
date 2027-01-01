@@ -33,6 +33,9 @@ int main(int argc,char** argv){
     }
     Coder ac;
     Reader rd;
+#ifdef FILE_LOSS
+    double fileLoss[12]={};
+#endif
     double loss[2]={};
     unsigned counts[2]={};
     for(int pass=0;pass<2;pass++){
@@ -59,6 +62,10 @@ int main(int argc,char** argv){
                 if(!pass){
                     ac.add(p,y^flip);
                     loss[g]-=log2(((y^flip)?p+.5:32767.5-p)/32768)/8;
+#ifdef FILE_LOSS
+                    assert(t.file<12);
+                    fileLoss[t.file]-=log2(((y^flip)?p+.5:32767.5-p)/32768)/8;
+#endif
                     counts[g]++;
                 }else assert((rd.read(p)^flip)==y);
             }
@@ -70,6 +77,9 @@ int main(int argc,char** argv){
         }
         if(!pass)ac.finish("main");
     }
+#ifdef FILE_LOSS
+    for(double x:fileLoss)fprintf(stderr,"%.9f ",x);
+#endif
     printf("[");
     for(int g=0;g<2;g++){
         printf("%s{\"coded\":%u,\"ideal_bytes\":%.5f,\"grid_counts\":[",g?",":"",counts[g],loss[g]);

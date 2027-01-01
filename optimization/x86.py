@@ -6,6 +6,12 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args and args[0]=='calgary-split':
+        module = 'bench' if args[1:2] == ['bench'] else 'audit'
+        extra = args[2:] if module == 'bench' else args[1:]
+        sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.split.'+module, *extra]))
+    if args and args[0] in ('-h','--help'):
+        print('Rank Calgary file gaps or benchmark isolated readers: calgary-split [bench ROOT WORK CAL STEPS...]', flush=True)
     if args and args[0]=='hurwitz-neural':
         sys.exit(subprocess.call([sys.executable,'-m','research.shortest_x86.hurwitz.neural',*args[1:]]))
     if args and args[0]=='mixed-runs':
@@ -79,7 +85,7 @@ if __name__=='__main__':
         raise SystemExit(0)
     if args and args[0] in ('-h','--help'):
         print('Online correction search with online-asym {audit | WORK CONTROL FORECAST SIGNALS}',flush=True)
-    if args and args[0] in ('recurrence','calibration','guild','forum-port','shtuka','online-asym'):
+    if args and args[0] in ('inheritance','recurrence','calibration','guild','forum-port','shtuka','online-asym'):
         driver=root/'frontier_cli.py'
     elif args and args[0] in tools:
         driver=root/tools[args.pop(0)]

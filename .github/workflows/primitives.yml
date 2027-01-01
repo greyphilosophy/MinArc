@@ -1,8 +1,36 @@
 name: Primitive language
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['*']
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      core: ${{ steps.plan.outputs.core }}
+      images: ${{ steps.plan.outputs.images }}
+      optimizer: ${{ steps.plan.outputs.optimizer }}
+      hurwitz: ${{ steps.plan.outputs.hurwitz }}
+      conformance: ${{ steps.plan.outputs.conformance }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - run: python3 -m unittest discover -s .github/actions/plan
+      - id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 .github/actions/plan/suites.py
   axioms:
     name: Lean axiom audit
     runs-on: ubuntu-24.04
@@ -11,10 +39,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y elan
-          elan toolchain install "$(cat lean-toolchain)"
+      - uses: ./.github/actions/lean
       - run: python3 -m unittest proofs.test_audit_axioms
       - run: python3 proofs/audit_axioms.py
   bridge:
@@ -25,13 +50,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y elan
-          elan toolchain install leanprover/lean4:v4.33.1
+      - uses: ./.github/actions/lean
+        with:
+          version: leanprover/lean4:v4.33.1
       - run: bash proofs/check_bridge_axioms.sh
   check:
-    needs: [axioms, bridge, conformance]
+    needs: [plan, axioms, bridge, conformance]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -39,44 +63,20 @@ jobs:
         run: |
           test "${{ needs.axioms.result }}" = success
           test "${{ needs.bridge.result }}" = success
-          test "${{ needs.conformance.result }}" = success
+          test "${{ needs.plan.result }}" = success
+          case "${{ needs.plan.outputs.conformance }}:${{ needs.conformance.result }}" in
+            true:success|false:skipped) ;;
+            *) exit 1 ;;
+          esac
   conformance:
+    needs: plan
+    if: needs.plan.outputs.conformance == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install Lean
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y elan
-          elan toolchain install "$(cat lean-toolchain)"
-      - name: Check proofs and conformance examples
-        run: bash proofs/check-v1.sh
-      - name: Check recursive mass and unresolved Calgary families
-        run: |
-          python3 -m unittest research.shortest_x86.recipe_proof.test_mass
-          python3 -m optimization.x86 universe-mass --cuts 122
-          python3 -m optimization.x86 universe-mass
-      - name: Check future profiles and recursive quotient synthesis
-        run: |
-          lean -DwarningAsError=true research/shortest_x86/futures/Futures.lean
-          python3 -m unittest research.shortest_x86.futures.test_profile
-          python3 -c 'open("/tmp/long-future","wb").write(bytes(65536)+b"Z")'
-          python3 -m optimization.x86 proof-search /tmp/long-future /tmp/future-proof --grammar state
-      - name: Check standalone predictor synthesis
-        run: |
-          lean -DwarningAsError=true research/shortest_x86/generator/Generator.lean
-          lean -DwarningAsError=true research/shortest_x86/generator/Prices.lean
-          python3 -m unittest research.shortest_x86.generator.test_search
-      - name: Check shared distribution rules
-        run: |
-          lean -DwarningAsError=true research/shortest_x86/generator/Rules.lean
-          lean -DwarningAsError=true research/shortest_x86/generator/SharedPrices.lean
-          python3 -m unittest research.shortest_x86.generator.test_rules
-      - name: Check relabeling and standalone residuals
-        run: |
-          lean -DwarningAsError=true research/shortest_x86/generator/Relabel.lean
-          lean -DwarningAsError=true research/shortest_x86/generator/GeneratorMinimum.lean
-          lean -DwarningAsError=true research/shortest_x86/generator/ArchiveMinimum.lean
-          python3 -m unittest research.shortest_x86.generator.test_relabel
+      - uses: ./.github/actions/lean
+      - name: Check models, research and synthesis in parallel
+        run: bash proofs/check-v1.sh --ci

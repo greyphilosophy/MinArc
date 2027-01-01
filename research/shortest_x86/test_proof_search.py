@@ -9,6 +9,8 @@ if __package__:
     from .joint_windows.test_windows import JointWindows
     from .six_windows.test_six import SixWindows
     from .compact_routes.test_routes import CompactRoutes
+    from .fibonacci.test_fib import TestFib
+    from .fib_champion.test_port import FibChampion
     from .proof_search import certificate, check, discover, replay, source
 else:
     from proof_search import certificate, check, discover, replay, source

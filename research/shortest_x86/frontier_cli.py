@@ -82,6 +82,15 @@ def main():
     fx=subs.add_parser('five-experts',help='price five neural mechanisms on the width-64 word model')
     fx.add_argument('mode',choices=('audit','bench','build','native'))
     fx.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    inheritance=subs.add_parser('inheritance',help='carry or reset neural components at file boundaries')
+    inheritance.add_argument('mode',choices=('audit','bench','build','native'))
+    inheritance.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    filters=subs.add_parser('orbit-filters',help='price character filters and specialized orbit routers')
+    filters.add_argument('mode',choices=('audit','bench','build','native'))
+    filters.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    orbit_grid=subs.add_parser('orbit-grid',help='optimize quadratic coefficients and iteration depths')
+    orbit_grid.add_argument('mode',choices=('audit','bench','build','native'))
+    orbit_grid.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     orbit=subs.add_parser('orbits',help='price fixed-point orbits on the recall model')
     orbit.add_argument('mode',choices=('audit','bench','build','native'))
     orbit.add_argument('paths',type=Path,nargs='*',metavar='PATH')
@@ -484,11 +493,20 @@ def main():
         else:
             contours.error('audit takes no paths, bench needs NEW_DIRECTORY PINNED_ELF CALGARY')
         return
-    if args.command in ('orbits','five-experts','recall-depth','width-recall','width-tiers','word-retention','suffix','followers','vocabulary','sil','classage'):
+    if args.command in ('inheritance','orbit-filters','orbit-grid','orbits','five-experts','recall-depth','width-recall','width-tiers','word-retention','suffix','followers','vocabulary','sil','classage'):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         if args.command=='five-experts':
             from research.shortest_x86.five_experts import audit, runner
+        elif args.command=='inheritance':
+            from research.shortest_x86.inheritance import audit
+            runner = audit
+        elif args.command=='orbit-filters':
+            from research.shortest_x86.orbits import filters as audit
+            runner = audit
+        elif args.command=='orbit-grid':
+            from research.shortest_x86.orbits import joint as audit
+            runner = audit
         elif args.command=='orbits':
             from research.shortest_x86.orbits import audit
             runner = audit

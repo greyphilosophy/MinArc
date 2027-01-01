@@ -43,7 +43,7 @@ def validate(data):
     for d in records:
         name = d["name"]
         state,words,growth = PLANS[name]
-        check(d["plan"]==[state,words,growth])
+        check(isinstance(d["plan"],(list,tuple)) and tuple(d["plan"])==(state,words,growth))
         check(len(bytes.fromhex(d["trace"]))==32)
         check([x["coded"] for x in d["groups"]]==[15875936,2138496])
         main = number(d["main"])
@@ -105,6 +105,11 @@ def certificate(data):
             rows.append(f"⟨⟨{a},{b},{boolean(bool(g))},{recall},{readout}⟩,{boolean(x['columns'])},"
                         f"{x['key']},{x['packed']},{d['main']},{d['units']}⟩")
     target = summary["winner"]["total"]
+    from .architecture import INCUMBENT, screen as deployments
+    for limit in (INCUMBENT, 561481, 513986, 511909):
+        cuts = deployments(PLANS, limit)["excluded"]
+        floors = [row["floor"] for row in cuts]
+        src += f"theorem deployment{limit} : Deployment.excluded {limit} = {floors} := by decide\n"
     src += "def observed : List Row := [\n"+",\n".join(rows)+"]\n"
     src += f"""theorem checked : check observed {target} = true := by decide
 theorem minimum : Universe observed {target} ∧ ∀ c, Universe observed c ∨ explicitWeights c → {target} ≤ c :=
@@ -125,12 +130,24 @@ theorem robust (r : Row) (m : r ∈ observed) (n overhead : Nat)
   exact exclude r n overhead {target} h price (of_decide_eq_true (List.all_eq_true.mp all r m))
 end Capacity
 """
+    from .acquisition import certificate as online_certificate
+    src += online_certificate(data)
+    from .velocity import certificate as velocity_certificate
+    src += velocity_certificate(data)
+    from .efficiency import certificate as efficiency_certificate
+    src += (HERE/"Efficiency.lean").read_text().removeprefix("import Std")
+    src += efficiency_certificate(data)
     return src
 
 
 def audit(data,lean="lean"):
     start = r.clock()
     summary,_ = validate(data)
+    from .efficiency import report as efficiency_report, record as efficiency_record
+    summary["update_efficiency"] = efficiency_report(data,efficiency_record())
+    subprocess.run([lean,"-j2","-DwarningAsError=true",HERE/"Preflight.lean"],check=True)
+    subprocess.run([lean,"-j2","-DwarningAsError=true",HERE/"ResidualPrices.lean"],check=True)
+    subprocess.run([lean,"-j2","-DwarningAsError=true",HERE/"Activation.lean"],check=True)
     verify_native(summary["winner"],data["native"])
     summary["cpu"]["native"] = cpu(data["native"]["cost"])
     if "preliminary" in data:
