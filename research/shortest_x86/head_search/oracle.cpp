@@ -19,12 +19,14 @@ int main(int argc,char **argv) {
             assert(f && fread(other,4,N,f)==N && getc(f)==EOF);
             fclose(f);
         }
-        Coder ac;
+        Coder ac, original;
         U total=0;
         for(unsigned i=0;i<N;i++){
             Row &t=trace[i];
             if(j) assert(other[i].p<32768 && other[i].file==t.file && other[i].y==t.y);
             if(i>=first && implied[(i-first)/8])continue;
+            const Row raw=j?other[i]:t;
+            original.add(raw.p,raw.y);
             if(j && loss[good(other[i])]<loss[good(t)]){
                 t=other[i];
                 changed++;
@@ -34,7 +36,16 @@ int main(int argc,char **argv) {
             coded++;
         }
         assert(coded==18014432);
+        original.finish("source.main");
         ac.finish("oracle.main");
+        Reader rd;
+        const uint8_t tail[4]={};
+        rd.init("oracle.main",tail);
+        for(unsigned i=0;i<N;i++){
+            if(i>=first && implied[(i-first)/8])continue;
+            assert(rd.read(trace[i].p)==trace[i].y);
+        }
+        if(argc==12) fprintf(stderr,"%zu\n",original.data.size());
         assert(total<=U(ac.data.size())<<27);
         printf("%d %u %llu %zu\n",j,changed,(unsigned long long)total,ac.data.size());
     }

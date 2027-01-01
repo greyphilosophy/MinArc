@@ -127,3 +127,43 @@ and the resulting gap. Neither the scan nor the machine code is certified
 by this proof. New predictions outside the interval, feedback into model
 state, transforms, different fixed charges or a different coder can change
 the bound. No optimal hidden dimension follows from this experiment.
+
+## Twelve frozen forecasts
+
+[Full replay](https://github.com/greyphilosophy/MinArc/actions/runs/53200146987)
+regenerated all forecasts from the pinned teacher on a Linux x86-64 runner.
+The first four matched their archived hashes. All ten Spark benchmark models
+matched the supplied individual arithmetic lengths. Exact ARM64 forecast
+identity still needs the [Spark check](SPARK.md). No forecasts were uploaded.
+The [receipt](twelve.json) contains the hashes and cumulative measurements.
+
+| Added in order | Individual stream | Hindsight floor | Hindsight replay |
+|---|---:|---:|---:|
+| single_keep | 493002 | 493002 | 493002 |
+| incumbent | 493023 | 490765 | 490765 |
+| h00 | 493532 | 479408 | 479408 |
+| shared22000 | 493560 | 474246 | 474246 |
+| h16 | 493213 | 470973 | 470973 |
+| h02 | 493335 | 469164 | 469164 |
+| h15 | 493339 | 468013 | 468013 |
+| h11 | 493339 | 468009 | 468009 |
+| h31 | 493397 | 466958 | 466959 |
+| h08 | 493461 | 466509 | 466510 |
+| h01 | 493484 | 466012 | 466012 |
+| h04 | 493532 | 466012 | 466012 |
+
+The minimum for these twelve frozen traces is 466,012 arithmetic bytes,
+8,234 below the four-way relaxation. All 18,022,496 event identities were
+checked, including the 8,064 implied bits. Each replay decoded the 18,014,432
+coded outcomes with the selected probabilities. Only the final cumulative
+minimum is independent of insertion order. The h31 and h08 intermediate
+rows have a one-byte gap between lower and upper bounds.
+
+The [Lean proof](Twelve.lean) assumes the measured per-event minimum charge
+and the arithmetic envelope. The C++ scan and range-coder execution supply
+external evidence. With free selection and zero packed bytes, the current
+61,369 fixed bytes still give a floor of 527,381, or 15,472 above the
+511,909 witness. At 14,768 packed bytes the total would be 542,149.
+No selector, architecture optimum or standalone archive achieves these
+hypothetical totals here. Results apply only to the aligned frozen menu
+or in-range probabilities under the same arithmetic assumptions.
