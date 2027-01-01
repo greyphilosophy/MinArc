@@ -1,0 +1,25 @@
+name: Calgary research transfer
+on:
+  push:
+    branches: [research/transfer-signals]
+    paths: ['research/transfer/**', '.github/workflows/research-transfer.yml']
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rebuild and verify the exact teacher trace
+        run: python3 -m research.transfer.build
+      - name: Save a single compressed download for the Sparks
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinArc-SIGNALS
+          path: SIGNALS
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
