@@ -71,6 +71,40 @@ def predict(w, signals, levels, gains):
     return sha(w/'forecast')
 
 
+def measure(w,signals,levels,packet,key,gains,winner,layout,total,output,check_seed):
+    """Train one mixer and price all eight layouts against a shared budget."""
+    t=r.clock()
+    forecast=predict(w,signals,levels,gains)
+    with (w/'forecast').open('rb') as f:
+        groups=json.loads(sp.check_output([w/'trace','0','8'],cwd=w,stdin=f))
+    main=(w/'main').stat().st_size
+    row=dict(key=key,gains=gains,forecast=forecast,main=main,groups=groups,
+             sources=[],layouts=[])
+    for inline in (True,False):
+        src=decoder(gains,inline)
+        row['sources'].append(digest(src.encode()))
+        for col in (True,False):
+            inner,payload=compile_inner(w,packet,col,src,493661)
+            for variant in range(2):
+                idx=len(row['layouts'])
+                limit=total-FIXED-main
+                control=check_seed and key==0 and idx==0
+                if limit<=0:
+                    elf,n=None,0
+                else:
+                    elf,n=pack(w,inner,payload[4800:],variant,None if control else limit)
+                rec=dict(lower=n,cut=elf is None)
+                if elf is not None:
+                    rec['sha']=digest(elf)
+                    r.check(len(elf)==FIXED+main+n)
+                    r.check(rec['sha']==SEED if control else len(elf)<total)
+                    total,winner,layout=len(elf),key,idx
+                    (w/output).write_bytes(elf)
+                row['layouts'].append(rec)
+    row['cost']=r.elapsed(t)
+    return row,winner,layout,total
+
+
 def search(w,seed,signals,levels):
     start=r.clock()
     plans=jobs()
@@ -85,36 +119,8 @@ def search(w,seed,signals,levels):
     while todo:
         key=next(i for i in plans[winner][1] if i in todo)
         todo.remove(key)
-        t=r.clock()
-        gains=plans[key][0]
-        forecast=predict(w,signals,levels,gains)
-        with (w/'forecast').open('rb') as f:
-            groups=json.loads(sp.check_output([w/'trace','0','8'],cwd=w,stdin=f))
-        main=(w/'main').stat().st_size
-        row=dict(key=key,gains=gains,forecast=forecast,main=main,groups=groups,
-                 sources=[],layouts=[])
-        for inline in (True,False):
-            src=decoder(gains,inline)
-            row['sources'].append(digest(src.encode()))
-            for col in (True,False):
-                inner,payload=compile_inner(w,packet,col,src,493661)
-                for variant in range(2):
-                    idx=len(row['layouts'])
-                    limit=total-FIXED-main
-                    control=key==0 and idx==0
-                    if limit<=0:
-                        elf,n=None,0
-                    else:
-                        elf,n=pack(w,inner,payload[4800:],variant,None if control else limit)
-                    rec=dict(lower=n,cut=elf is None)
-                    if elf is not None:
-                        rec['sha']=digest(elf)
-                        r.check(len(elf)==FIXED+main+n)
-                        r.check(rec['sha']==SEED if control else len(elf)<total)
-                        total,winner,layout=len(elf),key,idx
-                        (w/'winner.run').write_bytes(elf)
-                    row['layouts'].append(rec)
-        row['cost']=r.elapsed(t)
+        row,winner,layout,total=measure(w,signals,levels,packet,key,plans[key][0],
+                                        winner,layout,total,'winner.run',True)
         report['rows'].append(row)
         report.update(winner=winner,layout=layout,total=total,search=r.elapsed(start))
         (w/'results.json').write_text(json.dumps(report,indent=2)+'\n')

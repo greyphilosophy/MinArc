@@ -75,6 +75,8 @@ def main():
     fold.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     loss=subs.add_parser('final-loss',help='audit or measure integer residual updates on final probabilities')
     loss.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    rates=subs.add_parser('hidden-rates',help='extend the hidden correction grid through 12/1024')
+    rates.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     neural=subs.add_parser('neural-proof',help='certify or train the full neural mixer grid')
     neural.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     subsets=subs.add_parser('association-subsets',help='audit or resume the five-switch neural portfolio')
@@ -372,6 +374,14 @@ def main():
         if len(args.paths) not in (0,4):
             loss.error('supply no paths or NEW_DIRECTORY SEED CALGARY SIGNALS')
         print(json.dumps(run.rebuild(*(p.resolve() for p in args.paths)) if args.paths else run.audit()))
+        return
+    if args.command=='hidden-rates':
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.neural_proof import rates as sweep
+        if len(args.paths) not in (0,6):
+            rates.error('supply no paths or NEW_DIRECTORY SEED CONTROL CALGARY SIGNALS LEVELS')
+        print(json.dumps(sweep.run(*(p.resolve() for p in args.paths)) if args.paths else sweep.audit()))
         return
     if args.command=='neural-proof':
         import sys

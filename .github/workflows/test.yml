@@ -60,6 +60,8 @@ jobs:
       - run: python3 research/shortest_x86/frontier_cli.py recipe-proof
       - run: python3 -m unittest research.shortest_x86.neural_proof.test_neural
       - run: python3 research/shortest_x86/frontier_cli.py neural-proof
+      - run: python3 -m unittest research.shortest_x86.neural_proof.test_rates
+      - run: python3 research/shortest_x86/frontier_cli.py hidden-rates
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Quant.lean
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Prices.lean
       - run: lean -DwarningAsError=true research/shortest_x86/quant/Region.lean
