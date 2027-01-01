@@ -31,26 +31,31 @@ a byte-for-byte restore with CUDA hidden. Use `CUDA_VISIBLE_DEVICES` to
 select a device. Each invocation trains locally on one device, so two
 Sparks can process separate files independently.
 
-For every nonempty chunk the extra encoder trains a 64-hidden-unit
-network to predict the next eight bits from the preceding two bytes,
-with zero initial history. Each SGD update samples 2,048 positions.
-The encoder evaluates all 65,536 contexts and stores the thresholded
-predictions as a DEFLATE-compressed table. It XORs each byte with its
-prediction and compresses the residuals separately. A candidate must
-beat the existing member including its tag, lengths, model and residuals
-and replay exactly. Ties retain the existing member. GPU training can add
-time even when nothing wins. GPU results need not be identical across
-hardware. No weights, training data or floating-point operations are
-needed by the reader.
+Ordinary GPU mode first checks a conservative arithmetic lower bound
+and skips CUDA initialization when every candidate is excluded. Strict
+CUDA and NumPy reference modes bypass this screen.
 
-A winning member requires revision MNAD. Tag 0x04 is followed by the
-little-endian uint32 compressed table length, the zlib table stream and
-the zlib residual stream. Earlier members are unchanged. JSON under
-`gpu` includes device, completed chunk count, model and packet bytes,
-times and per-chunk choices. Savings apply at the member comparison
-before any later whole-file competition. The GPU mode adds a neural
-candidate to General. It does not accelerate the independent Calgary
-executable search or connect to a remote host.
+GPU mode uses a 64-unit tanh network with a 256-way softmax. The
+previous byte selects an embedding. Zero starts each chunk. A full-batch
+Adam update uses the transition histogram and minimizes cross-entropy.
+For each context, the MDL fit compares the shared marginal distribution
+against three quantizations of the neural distribution. It minimizes
+ideal arithmetic bits plus serialized model bits, then selects the
+shortest actual packet across checkpoints at 64, 256, 1,024 and the
+requested last step, skipping steps beyond the budget. The candidate
+has to replay exactly and strictly improve on General to win.
+
+Use `python3 minarc.py compress input.bin output.min --neural-cpu` with
+NumPy for a CPU reference. Both paths train the same model, but floating
+point and model selection can differ across devices. Readers use integer
+frequencies and need neither library. Neural training is opt-in. JSON
+under `gpu` reports timings, per-checkpoint prices and member decisions
+before later whole-file competition.
+
+A winning member requires MNAE, tag 0x05. It stores the model length,
+decoded CRC32, quantized rows and a direct integer arithmetic stream.
+Zlib compresses only the frequency rows. Legacy MNAD XOR archives
+remain readable. See [the MDL experiment](GPU_MDL.md) for details.
 
 ## Automatic adaptive Hurwitz search
 

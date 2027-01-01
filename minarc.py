@@ -24,7 +24,7 @@ BANK_FLAG = 1 << 31
 # independent formats, so neither participates in this ordering.
 REVISIONS = (
     MAGIC, b"MNA2", b"MNA3", b"MNA4", b"MNA5",
-    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA", b"MNAB", b"MNAC", b"MNAD",
+    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA", b"MNAB", b"MNAC", b"MNAD", b"MNAE",
 )
 FRAMED_FORMATS = {*REVISIONS, VARIABLE, b"MNX1"}
 IMPLICIT_BANK = {b"MNA3", b"MNA4", b"MNA5"}
@@ -33,6 +33,7 @@ FLAGGED_BANK = {*REVISIONS[5:], b"MNX1"}
 # The encoder selects the newest required revision. The reader uses the
 # same introduction points to reject newer tags in older archives.
 MEMBER_REVISION = {
+    b"\x05": b"MNAE",
     b"\x04": b"MNAD",
     b"\x03": b"MNAC",
     b"\x01": b"MNAB",
@@ -514,7 +515,11 @@ def decode_member(data, n, size, magic, members, temp):
         return paq_filters.restore(data, n)
     if tag == b"\x04":
         check(not SLIM and tag in members, "invalid neural revision")
-        from optimization.gpu import decode
+        from optimization.gpu_legacy import decode
+        return decode(data,n)
+    if tag == b"\x05":
+        check(not SLIM and tag in members, "invalid arithmetic neural revision")
+        from optimization.neural_range import decode
         return decode(data,n)
     if tag == b"\x03":
         check(not SLIM and tag in members, "invalid Hurwitz revision")
@@ -668,6 +673,7 @@ def main():
         if name=="compress":
             p.add_argument("--general-only",action="store_true",help="disable all online candidates for compatibility")
             if not SLIM:
+                p.add_argument("--neural-cpu",action="store_true",help="run the neural MDL search with NumPy")
                 p.add_argument("--gpu",action="store_true",help="train an optional CUDA predictor for each chunk")
                 p.add_argument("--require-cuda",action="store_true",help="enable GPU mode and fail if training is unavailable")
                 p.add_argument("--gpu-steps",type=int,help="CUDA updates per chunk (1..4096, default 256)")
@@ -742,8 +748,10 @@ def main():
         p.add_argument("-j","--threads",type=int,default=4,choices=range(1,17),metavar="1..16")
     args=parser.parse_args()
     use_gpu=not SLIM and args.mode in ("compress","gpu") and (
-        args.mode=="gpu" or args.gpu or args.require_cuda or args.gpu_steps is not None)
+        args.mode=="gpu" or args.gpu or args.neural_cpu or args.require_cuda or args.gpu_steps is not None)
     if use_gpu:
+        if args.neural_cpu and (args.require_cuda or args.gpu or args.mode=="gpu"):
+            parser.error("use compress --neural-cpu without GPU flags")
         if args.general_only or args.no_experts:
             parser.error("GPU mode requires experts")
         if args.gpu_steps is not None and not 1<=args.gpu_steps<=4096:
@@ -854,7 +862,7 @@ def main():
         elif args.mode in ("compress","gpu"):
             if use_gpu:
                 from optimization.gpu import Trainer
-                gpu=Trainer(args.gpu_steps or 256,args.require_cuda)
+                gpu=Trainer(args.gpu_steps or 256,args.require_cuda or args.neural_cpu,args.neural_cpu)
             flex=not SLIM and (args.global_tree or args.feedback)
             automatic=not SLIM and not (
                 args.no_auto or args.general_only or args.no_experts or args.no_joint or flex
