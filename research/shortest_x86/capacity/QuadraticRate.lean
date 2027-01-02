@@ -324,3 +324,153 @@ theorem examples :
     step 48 0 ⟨44,4⟩ ⟨16,9,4⟩ = ⟨44,4⟩ := by decide
 
 end MinArc.QuadraticRate.Moving
+
+namespace MinArc.QuadraticRate.Moving.Prospective
+
+-- Measure only what can change the decision. A common shift of all
+-- three losses cancels from both the derivative and the curvature.
+def offset (s : Samples) (k : Int) : Samples := ⟨s.l+k,s.m+k,s.r+k⟩
+
+def span (a b c : Int) := max a (max b c) - min a (min b c)
+def distance (s t : Samples) :=
+  (span (t.l-s.l) (t.m-s.m) (t.r-s.r) + 1) / 2
+
+theorem minimal (s t : Samples) (e : Int) :
+    distance s t ≤ e ↔ ∃ k, Near (offset s k) t e := by
+  simp only [distance,span,Near,offset]
+  constructor
+  · intro h
+    refine ⟨min (t.l-s.l) (min (t.m-s.m) (t.r-s.r)) + e, ?_⟩
+    omega
+  rintro ⟨k,h⟩
+  omega
+
+theorem nonneg (s t : Samples) : 0 ≤ distance s t := by
+  have h := (minimal s t _).mp (Int.le_refl (distance s t))
+  obtain ⟨k,hk⟩ := h
+  unfold Near at hk
+  omega
+
+theorem triangle (s t u : Samples) :
+    distance s u ≤ distance s t + distance t u := by
+  obtain ⟨i,hi⟩ := (minimal s t _).mp (Int.le_refl (distance s t))
+  obtain ⟨j,hj⟩ := (minimal t u _).mp (Int.le_refl (distance t u))
+  apply (minimal s u _).mpr
+  refine ⟨i+j, ?_⟩
+  simp only [Near,offset] at *
+  omega
+
+theorem unchanged (cap e : Int) (w : Window) (s : Samples) (k : Int) :
+    step cap e w (offset s k) = step cap e w s := by
+  have a : bend (offset s k) = bend s := by simp only [bend,offset]; omega
+  have b : tilt (offset s k) = tilt s := by simp only [tilt,offset]; omega
+  unfold step
+  rw [a,b]
+
+def probes (w : Window) (f : Int → Int) : Samples :=
+  ⟨f (w.center-w.radius),f w.center,f (w.center+w.radius)⟩
+
+theorem coveredMove (cap e : Int) (w : Window) (s : Samples) (f : Int → Int)
+    (covered : distance s (probes w f) ≤ e) :
+    (step cap e w s).center = w.center ∨ f (step cap e w s).center < f w.center := by
+  obtain ⟨k,h⟩ := (minimal _ _ _).mp covered
+  rw [← unchanged cap e w s k]
+  exact descent h cap w f rfl rfl rfl
+
+-- Without temporal restrictions the range bound is attained, even
+-- allowing arbitrary common shifts. Both triples use the same score cap.
+def bounded (s : Samples) (b : Int) : Prop :=
+  0 ≤ s.l ∧ s.l ≤ b ∧ 0 ≤ s.m ∧ s.m ≤ b ∧ 0 ≤ s.r ∧ s.r ≤ b
+
+theorem fallback {s t : Samples} {b : Int} (hs : bounded s b) (ht : bounded t b) :
+    distance s t ≤ b := by
+  apply (minimal s t b).mpr
+  refine ⟨0, ?_⟩
+  simp only [bounded,Near,offset] at *
+  omega
+
+theorem sharp (b : Int) (hb : 0 ≤ b) :
+    bounded ⟨0,b,0⟩ b ∧ bounded ⟨b,0,b⟩ b ∧
+      distance ⟨0,b,0⟩ ⟨b,0,b⟩ = b := by
+  simp only [bounded,distance,span]
+  omega
+
+-- Recent-change predictor. The bound is computable before the next
+-- block. Use aligned probes at exactly the same three rates.
+def linear (p s : Samples) : Samples := ⟨2*s.l-p.l,2*s.m-p.m,2*s.r-p.r⟩
+def allowance (p s : Samples) (b accel proxy : Int) :=
+  min b (distance p s + accel + proxy)
+
+theorem sameChange (p s : Samples) : distance s (linear p s) = distance p s := by
+  simp only [distance,linear]
+  rw [show 2*s.l-p.l-s.l = s.l-p.l by omega,
+      show 2*s.m-p.m-s.m = s.m-p.m by omega,
+      show 2*s.r-p.r-s.r = s.r-p.r by omega]
+
+theorem forecast {p s t actual : Samples} {b accel proxy : Int}
+    (hs : bounded s b) (ht : bounded actual b)
+    (smooth : distance (linear p s) t ≤ accel)
+    (accurate : distance t actual ≤ proxy) :
+    distance s actual ≤ allowance p s b accel proxy := by
+  have h := triangle s (linear p s) t
+  rw [sameChange] at h
+  have := triangle s t actual
+  have hb := fallback hs ht
+  unfold allowance
+  omega
+
+-- An arbitrary common jump need not block a well-supported move.
+theorem commonJump :
+    distance ⟨16,9,4⟩ ⟨1016,1009,1004⟩ = 0 ∧
+    step 48 0 ⟨16,4⟩ ⟨16,9,4⟩ = ⟨20,8⟩ := by decide
+
+end MinArc.QuadraticRate.Moving.Prospective
+
+namespace MinArc.QuadraticRate.Moving.Prospective
+
+-- The unrestricted worst-case guarantee leaves this controller frozen.
+theorem rangeHold {s : Samples} {b : Int} (hs : bounded s b) (cap : Int) (w : Window) :
+    step cap b w s = w := by
+  have h : ¬4*b < bend s := by unfold bounded at hs; unfold bend; omega
+  simp [step,h]
+
+-- Alternative when drift is unknown. Use e BEFORE observing d, then
+-- increase by nine ticks on a miss or decrease by one on a hit.
+def adjust (e d : Int) := if e < d then e+9 else max 0 (e-1)
+
+theorem adjustBound {b e d : Int} (he : 0 ≤ e ∧ e ≤ b+8)
+    (hd : d ≤ b) : 0 ≤ adjust e d ∧ adjust e d ≤ b+8 := by
+  unfold adjust
+  split <;> omega
+
+-- Prefixes record the deployed window, the upcoming threshold, the
+-- number of blocks, and the count of moves that fail to strictly improve.
+-- Feedback must cover all three rates of the window used for that decision.
+inductive History (cap b : Int) : Window → Int → Nat → Nat → Prop
+  | start (w : Window) : History cap b w 0 0 0
+  | next {w e n bad} (prev : History cap b w e n bad)
+      (s : Samples) (f : Int → Int)
+      (hs : bounded s b) (hf : bounded (probes w f) b) :
+      History cap b (step cap e w s) (adjust e (distance s (probes w f))) (n+1)
+        (bad + if (step cap e w s).center = w.center ∨
+          f (step cap e w s).center < f w.center then 0 else 1)
+
+theorem potential {cap b w e n bad} (hb : 0 ≤ b) (h : History cap b w e n bad) :
+    (0 ≤ e ∧ e ≤ b+8) ∧ 10*(bad : Int) ≤ (n : Int)+e := by
+  induction h with
+  | start => simp; omega
+  | @next w e n bad prev s f hs hf ih =>
+    refine ⟨adjustBound ih.1 (fallback hs hf), ?_⟩
+    by_cases hit : distance s (probes w f) ≤ e
+    · rw [if_pos (coveredMove cap e w s f hit)]
+      unfold adjust
+      split <;> omega
+    · unfold adjust
+      split <;> split <;> omega
+
+theorem calibrated {cap b w e n bad} (hb : 0 ≤ b) (h : History cap b w e n bad) :
+    10*(bad : Int) ≤ (n : Int)+b+8 := by
+  have := potential hb h
+  omega
+
+end MinArc.QuadraticRate.Moving.Prospective

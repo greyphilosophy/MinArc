@@ -240,3 +240,39 @@ oscillation for bounded total drift. It does not ensure convergence to
 the global minimum. For interacting experts, simultaneous changes by
 other experts must be covered by the error bound. Establishing a usable
 bound prospectively and measuring decoder costs remain open.
+
+## Prospective uncertainty
+
+Moving.Prospective works with three integer losses on matching left,
+center and right probes. Adding the same constant to all three scores
+does not change a decision. For changes dL, dM and dR, the exact smallest
+integer allowance after removing one common shift is
+
+    D = ceil((max(dL,dM,dR) - min(dL,dM,dR)) / 2).
+
+The shift is a proof witness. The controller does not need the next
+block to make a decision. If D is covered by the previously chosen
+allowance, coveredMove proves that holding or strictly improving the
+center are the only outcomes under the supplied loss function.
+
+* Range only. With scores in [0,B], D can reach B and the B allowance
+  always holds the center. B is a uniform worst case across triples.
+* Conditional forecast. Given aligned previous and current triples p
+  and s, set e = min(B, D(p,s) + A + P). A bounds the next triple's
+  deviation from the extrapolation 2s-p, measured using D. P bounds
+  proxy error in the same units. These must be justified in advance.
+  After a window change, obtain matching observations again or fall
+  back. Historical maxima alone cannot certify these future bounds.
+* Online calibration. Start at zero, use the current threshold, then
+  add nine ticks when D exceeds it or subtract one down to zero otherwise.
+  For N completed decisions with score cap B, ten times the count of
+  non-improving center changes is at most N+B+8. The potential proof
+  holds for every prefix and assumes no distribution or independence.
+  This illustrative 9:1 choice counts all decisions, including holds.
+  It gives no conditional success probability for a particular move.
+  The finite correction can dominate for large B or short sequences.
+
+Calibration needs feedback for the original three rates before the
+next threshold update. When only local surrogate scores are available,
+the guarantee concerns those scores. It cannot certify actual downstream
+coding savings. These are Lean models only and do not change the reader.
