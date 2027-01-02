@@ -44,9 +44,9 @@ struct ApmStage {
 
 static inline U oca_isqrt32(U n) {
     if (!n) return 1;
-    U x = n, y = (x + 1u) >> 1;
-    while (y < x) { x = y; y = (x + n / x) >> 1; }
-    return x ? x : 1;
+    W x = n, y = (x + 1u) >> 1;
+    while (y < x) { x = y; y = (x + W(n) / x) >> 1; }
+    return x ? U(x) : 1u;
 }
 
 template<bool decode, class Data, class Coder, class Cells, class Last>
@@ -132,7 +132,7 @@ void online_apm_model(Data& data, Coder& ac, Cells& cells, Last& last) {
                     if (!xj) continue;
                     U add = (fish * U(xj * xj)) >> 12;
                     U cur = fh[j] - (fh[j] >> 8);
-                    cur = cur <= 2000000000u - add ? cur + add : 2000000000u;
+                    cur = (add <= 2000000000u && cur <= 2000000000u - add) ? cur + add : 2000000000u;
                     fh[j] = cur;
                     int64_t denom = int64_t(oca_isqrt32(cur + 12000u)) * 30;
                     int step = int((int64_t(err) * int64_t(xj)) / denom);
