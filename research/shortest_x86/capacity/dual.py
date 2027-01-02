@@ -41,11 +41,12 @@ def candidate(data, mode):
     return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
 
 
-def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0):
+def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0)):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         architecture, count, width = plan
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
+                 f'-DAUX_END={aux[0]}', f'-DAUX_RATE={aux[1]}', f'-DAUX_FOLD={aux[2]}',
                  f'-DTRANSFER={transfer}', f'-fno-math-errno', f'-DSAT_DECAY={int(decay)}', f'-DSAT_BLOCK={block}', f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
         subprocess.run([*flags, '-O3', '-DENCODE', SOURCE, '-o', 'encode'],
                        cwd=work, check=True)

@@ -32,6 +32,11 @@ static_assert(K==1 || K==2 || K==4 || K==8 || K==16 || K==32 || K==48 || K==64 |
 static float rows[K][32768][W], weights[K][256][W], hidden[K][W];
 static unsigned short counts[1<<20][2];
 static float gates[256];
+#if AUX_END
+static_assert(MODE==1 && AUX_END<=4 && !TRANSFER && !SAT_BLOCK);
+static float extra[2][K][256][W];
+constexpr U retire=(LENGTH/4)*AUX_END+(AUX_END==4?LENGTH%4:0);
+#endif
 static float bounded(float x){return x<-15?-15:x>15?15:x;}
 static float logistic(float x){
     int bits=1065353216-int(bounded(x)*8388608);
@@ -108,6 +113,15 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 hidden[j][i]=x/(1+__builtin_fabsf(x));
             }
         }
+#if AUX_END
+        U bank=U((h&255)-97)<26;
+#if AUX_FOLD
+        if(pos==retire){
+            for(int j=0;j<K;j++)for(int n=1;n<256;n++)for(int i=0;i<W;i++)
+                weights[j][n][i]+=.5f*(extra[0][j][n][i]+extra[1][j][n][i]);
+        }
+#endif
+#endif
         float grad[K][W]={};
         U node=1;
         for(int bit=7;bit>=0;bit--){
@@ -142,6 +156,16 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
             gate=logistic(gates[node]);
             q=left+gate*(right-left);
+#endif
+#if AUX_END
+            if(pos<retire){
+                q=0;
+                for(int j=0;j<K;j++){
+                    z[j]=logistic(base+z[j]+dot(hidden[j],extra[bank][j][node]));
+                    q+=z[j];
+                }
+                q/=K;
+            }
 #endif
             U prob=1+U(q*65533), mid=lo+((unsigned long long)(hi-lo)*prob>>16);
 #ifdef ENCODE
@@ -191,6 +215,12 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                     auto v=student[j][node];
                     float e=p[j]-logistic(base+dot(hidden[j],v,D));
                     for(int i=0;i<D;i++)v[i]+=(RATE64/64.f)*e*hidden[j][i];
+                }
+#endif
+#if AUX_END
+                if(pos<retire){
+                    float correction=(AUX_RATE/512.f)*(y-z[j]);
+                    for(int i=0;i<W;i++)extra[bank][j][node][i]+=correction*hidden[j][i];
                 }
 #endif
                 float error=y-((MODE==2&&j)?q:p[j]);
