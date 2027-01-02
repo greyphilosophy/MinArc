@@ -381,3 +381,41 @@ menus with a single control. Native replay covers the control and selected
 adaptive reader per file. Other adaptive builds are linked and priced.
 The certificates depend on observed costs and do not establish machine-code
 equivalence or an optimum over arbitrary predictors. Defaults stay unchanged.
+
+### Log loss and an oracle ceiling
+
+For coding, score the probability assigned to each actual coded outcome.
+Minimizing summed negative log probability maximizes the product of these
+masses when denominators are fixed. LogOracle.lean gives an example with
+two observed ones and probabilities (500+25a)/1000 and (100−8a)/1000.
+On every rational grid a=t/q in [−1,1], +1 minimizes squared error and
+−1 maximizes likelihood. Their respective mass products are 48300 and
+51300. This example concerns a shared gain fitted to past observations.
+
+For the frozen local correction, let p be the teacher's observed mass and
+d the absolute displacement. Assume symmetric endpoints p±d with d<p.
+Drop unchanged decisions. Even a selector seeing the next outcome can
+obtain at most p+d. Let B, E and U multiply p, (p+d)(p−d) and p+d
+respectively across positions. Given (B²/E)^1000 ≤ 2^s, the Lean proof
+bounds U/B by 2^bits using integer powers alone. For m,k positive with
+(1+1/(4m))^k ≤ 2, the sufficient bit budget is n/k + ms/1000.
+
+| File | n cap | s | m | k | Ideal gain ceiling (bits) |
+|---|---:|---:|---:|---:|---:|
+| book1 | 1843531 | 12726 | 230 | 638 | 5817 |
+| obj2 | 537523 | 3450 | 238 | 660 | 1636 |
+| pic | 244861 | 615 | 379 | 1051 | 467 |
+
+These are conditional bounds relative to the teacher. Use proposed counts
+from gains.json (conservatively including implied positions) and round
+the negative sum of energy and invert_all gains in persistence.json up
+to millibits. Floating measurements suggest the premises. Lean does not
+verify trace extraction, floating error or finite coder length.
+
+The measured adaptive ELF exceeds the control by 3592 bytes and the
+mask-7 local ELF by 568 bytes. Only book1 has enough ideal headroom to
+warrant testing a similarly priced incremental change, even after adjusting
+for the local endpoint's gain relative to the teacher. Reprice any new
+implementation. Prefer causal log scoring with positive masses and compare
+finished executable sizes. The bounds do not cover changes to earlier
+predictor state or a larger correction range.
