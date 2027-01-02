@@ -36,6 +36,13 @@ static_assert(K==1 || K==2 || K==4 || K==8 || K==16 || K==32 || K==48 || K==64 |
 static float rows[K][32768][W], weights[K][256][W], hidden[K][W];
 static unsigned short counts[1<<20][2];
 static float gates[256];
+#if COMPETE
+static_assert(MODE==1 && GUIDE==8 && K==32 && COMPETE<=8);
+static int previous[256];
+#if ADAPT
+static float trust[4];
+#endif
+#endif
 #if AUX_END
 static_assert(MODE==1 && AUX_END<=4 && !TRANSFER && !SAT_BLOCK);
 static float extra[2][K][256][W];
@@ -161,7 +168,17 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #else
             U route=((h&255)>=97&&(h&255)<=122);
 #endif
-#if MODE==1
+#if ADAPT
+            float votes[4]={}, norm=0;
+            for(int j=0;j<K;j++) votes[j%4]+=p[j]/8;
+            q=0;
+            for(int k=0;k<4;k++){
+                float share=logistic(trust[k]);
+                q+=share*votes[k];
+                norm+=share;
+            }
+            q/=norm;
+#elif MODE==1
             for(int j=1;j<K;j++) q+=p[j];
             q/=K;
 #elif MODE==2
@@ -224,6 +241,11 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
             }
 #endif
+#if ADAPT
+            // Relative squared error, scored only after decoding this bit.
+            for(int k=0;k<4;k++)
+                trust[k]=bounded(.99609375f*trust[k]+(votes[k]-q)*(2*y-q-votes[k]));
+#endif
             if(y)hi=mid;else lo=mid+1;
             while((lo>>24)==(hi>>24)){
 #ifdef ENCODE
@@ -255,6 +277,13 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                     for(int i=0;i<W;i++)extra[bank][j][node][i]+=correction*hidden[j][i];
                 }
 #endif
+#if COMPETE
+                // Four interleaved cohorts share the same early phase.
+                int sign=y?1:-1;
+                int direction=(j%4==0)?1:(j%4==1)?-1:(j%4==2)?
+                    -previous[node]*sign:((q>.375f && q<.625f)?-1:0);
+                float scale=guiding?1.f:(8+COMPETE*direction)/8.f;
+#endif
                 float error=y-((MODE==2&&j)?q:p[j]);
 #if GUIDE==8
                 error+=(STEER/4.f)*(p[j]-q);
@@ -281,7 +310,11 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                     if(guiding)w*=.9999f;
 #endif
 #if GUIDE==8
+#if COMPETE
+                    w+=(scale*(guiding?INITIAL:RATE64)/64.f)*error*hidden[j][i];
+#else
                     w+=((guiding?INITIAL:RATE64)/64.f)*error*hidden[j][i];
+#endif
 #elif GUIDE==3 || GUIDE==6 || GUIDE==7
                     w+=((guiding?(GUIDE==6?5:9):RATE64)/64.f)*error*hidden[j][i];
 #else
@@ -293,6 +326,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 auto c=counts[id];
                 if(++c[y]>=1024){c[0]/=2;c[1]/=2;}
             }
+#if COMPETE
+            previous[node]=y?1:-1;
+#endif
             node=node*2+y;
         }
         for(int j=0;j<K;j++)for(int i=0;i<active;i++){
