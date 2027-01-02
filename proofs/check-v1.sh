@@ -363,13 +363,30 @@ python3 -m optimization.x86 inheritance audit
   export LEAN_PATH="$build"
   lean -DwarningAsError=true -o "$build/Transitions.olean" Transitions.lean
   lean -DwarningAsError=true TransitionPrices.lean
+  lean -DwarningAsError=true -o "$build/Selective.olean" Selective.lean
+  lean -DwarningAsError=true SelectivePrices.lean
+  lean -DwarningAsError=true -o "$build/WeightReuse.olean" WeightReuse.lean
+  lean -DwarningAsError=true ReusePrices.lean
 )
 python3 -m unittest research.shortest_x86.inheritance.test_transitions
 python3 -m optimization.x86 transitions audit
+python3 -m unittest research.shortest_x86.inheritance.test_selective
+python3 -m optimization.x86 selective audit
+python3 -m unittest research.shortest_x86.inheritance.test_weight_reuse
+python3 -m optimization.x86 weight-reuse audit
 lean -DwarningAsError=true research/shortest_x86/fisher/Calibration.lean
 lean -DwarningAsError=true research/shortest_x86/fisher/FisherPrices.lean
 python3 -m unittest research.shortest_x86.fisher.test_model
 python3 -m optimization.x86 apm-fisher audit
+lean -DwarningAsError=true research/shortest_x86/regional/RegionalPrices.lean
+python3 -m unittest research.shortest_x86.regional.test_regional
+python3 -m optimization.x86 regional-mixer audit
+lean -DwarningAsError=true research/shortest_x86/evidence/LearningEvidence.lean
+lean -DwarningAsError=true research/shortest_x86/evidence/Disagreement.lean
+lean -DwarningAsError=true research/shortest_x86/evidence/Fixed.lean
+lean -DwarningAsError=true research/shortest_x86/evidence/EvidencePrices.lean
+python3 -m unittest research.shortest_x86.evidence.test_evidence
+python3 -m optimization.x86 evidence-mixer audit
 (
   cd research/shortest_x86/split
   lean -DwarningAsError=true -o "$build/Gap.olean" Gap.lean
@@ -422,6 +439,31 @@ lean -DwarningAsError=true research/shortest_x86/final_loss/FinalLoss.lean
 lean -DwarningAsError=true research/shortest_x86/final_loss/Prices.lean
 python3 -m unittest research.shortest_x86.final_loss.test_loss
 python3 research/shortest_x86/frontier_cli.py final-loss
+lean -DwarningAsError=true research/shortest_x86/tier_sharing/SharedTiers.lean
+lean -DwarningAsError=true research/shortest_x86/tier_sharing/FullTiers.lean
+python3 -m unittest research.shortest_x86.tier_sharing.test_full
+python3 research/shortest_x86/frontier_cli.py tier-sharing audit
+lean -DwarningAsError=true research/shortest_x86/tier_sharing/Direct.lean
+lean -DwarningAsError=true research/shortest_x86/tier_sharing/DirectPrices.lean
+python3 -m unittest research.shortest_x86.tier_sharing.test_direct
+python3 research/shortest_x86/frontier_cli.py tier-direct audit
+lean -DwarningAsError=true research/shortest_x86/four_heads/FourHeads.lean
+lean -DwarningAsError=true research/shortest_x86/four_heads/Prices.lean
+python3 -m unittest research.shortest_x86.four_heads.test_model
+python3 research/shortest_x86/frontier_cli.py four-heads audit
+lean -DwarningAsError=true research/shortest_x86/head_search/HeadSearch.lean
+lean -DwarningAsError=true research/shortest_x86/head_search/Twelve.lean
+lean -DwarningAsError=true research/shortest_x86/head_search/Diagnostics.lean
+lean -DwarningAsError=true research/shortest_x86/head_search/Joint.lean
+lean -DwarningAsError=true research/shortest_x86/head_search/Compact.lean
+lean -DwarningAsError=true research/shortest_x86/head_search/TierWidths.lean
+python3 -m unittest research.shortest_x86.head_search.test_tiers
+python3 -m unittest research.shortest_x86.head_search.test_wide
+python3 -m unittest research.shortest_x86.head_search.test_joint
+python3 -m unittest research.shortest_x86.head_search.test_diagnostics
+python3 -m unittest research.shortest_x86.head_search.test_twelve
+python3 -m unittest research.shortest_x86.head_search.test_search
+python3 research/shortest_x86/frontier_cli.py head-search audit
 lean -DwarningAsError=true research/shortest_x86/fold_loss/Fold.lean
 lean -DwarningAsError=true research/shortest_x86/fold_loss/Prices.lean
 python3 -m unittest research.shortest_x86.fold_loss.test_fold

@@ -1,0 +1,137 @@
+{
+  "book1": {
+    "input": "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951",
+    "rows": [
+      {
+        "total": 246457,
+        "stream": 244665,
+        "dictionary": 0,
+        "reader": 1792,
+        "tokens": 768771,
+        "sha256": "898d71514660cbffad9e82c921dbca2b8926e2f44d4d83292a324dbdbe9a3f3d",
+        "ram_segment": 38780675,
+        "plan": "identity"
+      },
+      {
+        "total": 244862,
+        "stream": 242798,
+        "dictionary": 0,
+        "reader": 2064,
+        "tokens": 768771,
+        "sha256": "2225b5ca67f2e20664d845c9d484335a14c3fac8321a6c7187ddebd667c1e630",
+        "ram_segment": 39567139,
+        "plan": "steady8"
+      },
+      {
+        "total": 245205,
+        "stream": 243093,
+        "dictionary": 0,
+        "reader": 2112,
+        "tokens": 768771,
+        "sha256": "e85555b969a760e34d07ca6cd2c0f3bb5302a7c80c3c0e29dbcd653edb8a2b99",
+        "ram_segment": 39567139,
+        "plan": "adaptive8"
+      },
+      {
+        "total": 246722,
+        "stream": 244610,
+        "dictionary": 0,
+        "reader": 2112,
+        "tokens": 768771,
+        "sha256": "dc3ccd10cb20db2b1e30bec89a9224eaf9948c822f1a463ff739abd7272ac614",
+        "ram_segment": 39567139,
+        "plan": "adaptive16"
+      }
+    ]
+  },
+  "obj2": {
+    "input": "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984",
+    "rows": [
+      {
+        "total": 90985,
+        "stream": 89193,
+        "dictionary": 0,
+        "reader": 1792,
+        "tokens": 246814,
+        "sha256": "36a00878280e127147590e5ab0bde8afbc1441666a83905da7231933540b16d5",
+        "ram_segment": 38258718,
+        "plan": "identity"
+      },
+      {
+        "total": 89176,
+        "stream": 87112,
+        "dictionary": 0,
+        "reader": 2064,
+        "tokens": 246814,
+        "sha256": "0634d93a831f27033cb646734fb063a5407c6c8e73a692790d2f0fe8efe79023",
+        "ram_segment": 39045182,
+        "plan": "steady8"
+      },
+      {
+        "total": 89156,
+        "stream": 87044,
+        "dictionary": 0,
+        "reader": 2112,
+        "tokens": 246814,
+        "sha256": "2a95a93a553ce57427ff1c2b5b278670bff793804a791caee0a226b9c9e81371",
+        "ram_segment": 39045182,
+        "plan": "adaptive8"
+      },
+      {
+        "total": 90069,
+        "stream": 87957,
+        "dictionary": 0,
+        "reader": 2112,
+        "tokens": 246814,
+        "sha256": "7af2b9d4c805b3684170a976648af242ae508dce0cb0b7f867aa0887f48e6f7e",
+        "ram_segment": 39045182,
+        "plan": "adaptive16"
+      }
+    ]
+  },
+  "pic": {
+    "input": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+    "rows": [
+      {
+        "total": 56086,
+        "stream": 54294,
+        "dictionary": 0,
+        "reader": 1792,
+        "tokens": 513216,
+        "sha256": "28d816e7b179f715f9cd4d8546cae67f38e07294f31205286cbe3bbc9edd462b",
+        "ram_segment": 38525120,
+        "plan": "identity"
+      },
+      {
+        "total": 55852,
+        "stream": 53788,
+        "dictionary": 0,
+        "reader": 2064,
+        "tokens": 513216,
+        "sha256": "415b903e6769cbc2622dc8dc114670d049569a0f047bc94e3e5c2f2a1c85c766",
+        "ram_segment": 39311584,
+        "plan": "steady8"
+      },
+      {
+        "total": 55896,
+        "stream": 53784,
+        "dictionary": 0,
+        "reader": 2112,
+        "tokens": 513216,
+        "sha256": "6ad506b1afe16e8379b0b96cafe21ca5c3d0eb350a8c450c23c63859c494d9c5",
+        "ram_segment": 39311584,
+        "plan": "adaptive8"
+      },
+      {
+        "total": 55875,
+        "stream": 53763,
+        "dictionary": 0,
+        "reader": 2112,
+        "tokens": 513216,
+        "sha256": "b5e0bf99d64e1cc7ea3826a890f260c617a526cda30873a8437c0486997b2efa",
+        "ram_segment": 39311584,
+        "plan": "adaptive16"
+      }
+    ]
+  }
+}

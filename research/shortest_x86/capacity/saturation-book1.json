@@ -1,0 +1,552 @@
+{
+  "signals": [
+    {
+      "gradient_rms": 0.05728252317948666,
+      "alignment": null,
+      "rank": 70.83963733637962,
+      "redundancy": 0.07691544025231539,
+      "bits_per_output_update": 8.059868241060897e-06,
+      "logloss": 0.3838967297026772,
+      "tail_bits_per_dimension": 1.523335128988246
+    },
+    {
+      "gradient_rms": 0.08635394448142003,
+      "alignment": 0.4241436635974072,
+      "rank": 30.152515694894632,
+      "redundancy": 0.11865130288438056,
+      "bits_per_output_update": 3.4261363210655045e-06,
+      "logloss": 0.35543210253321583,
+      "tail_bits_per_dimension": 3.610627150204948
+    },
+    {
+      "gradient_rms": 0.09535145323990715,
+      "alignment": 0.289766206516042,
+      "rank": 21.34383270434177,
+      "redundancy": 0.14691256947761885,
+      "bits_per_output_update": 2.4865063167675786e-06,
+      "logloss": 0.3368936888309127,
+      "tail_bits_per_dimension": 4.860775203557182
+    },
+    {
+      "gradient_rms": 0.11596926333334316,
+      "alignment": 0.32635766259977006,
+      "rank": 16.01196100530126,
+      "redundancy": 0.16776495349692552,
+      "bits_per_output_update": 2.6599082473853755e-06,
+      "logloss": 0.3410786727719764,
+      "tail_bits_per_dimension": 6.160787153851307
+    },
+    {
+      "gradient_rms": 0.12463597773633525,
+      "alignment": -0.10630284818368373,
+      "rank": 14.962375374785081,
+      "redundancy": 0.17924236631994478,
+      "bits_per_output_update": 9.362433239024293e-07,
+      "logloss": 0.3336769366498902,
+      "tail_bits_per_dimension": 6.598113526599263
+    },
+    {
+      "gradient_rms": 0.12534454126433411,
+      "alignment": 0.05318031970009355,
+      "rank": 15.521485468421723,
+      "redundancy": 0.17584929384498113,
+      "bits_per_output_update": 1.7639714919881455e-06,
+      "logloss": 0.3260057628167683,
+      "tail_bits_per_dimension": 6.81252757565441
+    },
+    {
+      "gradient_rms": 0.1325558791445018,
+      "alignment": 0.20106110795397128,
+      "rank": 18.121651946419156,
+      "redundancy": 0.1674306946696607,
+      "bits_per_output_update": 2.453544423687336e-07,
+      "logloss": 0.3240038951482406,
+      "tail_bits_per_dimension": 7.195603178050476
+    },
+    {
+      "gradient_rms": 0.12841387278155025,
+      "alignment": -0.18910572793388894,
+      "rank": 17.047338268528435,
+      "redundancy": 0.1728311547146042,
+      "bits_per_output_update": 1.2649090252788998e-06,
+      "logloss": 0.3126098375984911,
+      "tail_bits_per_dimension": 7.389730420167761
+    },
+    {
+      "gradient_rms": 0.13259909579508716,
+      "alignment": -0.4134381017114179,
+      "rank": 16.285569417994974,
+      "redundancy": 0.17677692708316295,
+      "bits_per_output_update": 4.157724600835792e-06,
+      "logloss": 0.3260204747952285,
+      "tail_bits_per_dimension": 7.402801470638299
+    },
+    {
+      "gradient_rms": 0.14323824092638496,
+      "alignment": -0.030320405678273016,
+      "rank": 17.21597353240863,
+      "redundancy": 0.17209656073987895,
+      "bits_per_output_update": 1.0359203196562496e-06,
+      "logloss": 0.3205026449352819,
+      "tail_bits_per_dimension": 7.834994189914975
+    },
+    {
+      "gradient_rms": 0.1489033068111856,
+      "alignment": -0.22329650538342663,
+      "rank": 16.8795785903078,
+      "redundancy": 0.17352362889314882,
+      "bits_per_output_update": 5.344636554572712e-07,
+      "logloss": 0.32068709005041135,
+      "tail_bits_per_dimension": 8.515740353684691
+    },
+    {
+      "gradient_rms": 0.1421314666200344,
+      "alignment": -0.4198790521908291,
+      "rank": 16.237846834051503,
+      "redundancy": 0.1760143496689667,
+      "bits_per_output_update": 1.9388583698331177e-06,
+      "logloss": 0.3078006862431498,
+      "tail_bits_per_dimension": 8.27115045886895
+    },
+    {
+      "gradient_rms": 0.1487121078938904,
+      "alignment": -0.5383115790817865,
+      "rank": 17.594257874843105,
+      "redundancy": 0.1684359883391235,
+      "bits_per_output_update": 1.9070284110224122e-06,
+      "logloss": 0.31881295421649347,
+      "tail_bits_per_dimension": 8.483808844401588
+    },
+    {
+      "gradient_rms": 0.15005945166523316,
+      "alignment": 0.13041503740891525,
+      "rank": 17.874080775899323,
+      "redundancy": 0.16800107012344417,
+      "bits_per_output_update": 2.8567257222169404e-06,
+      "logloss": 0.3034295733605909,
+      "tail_bits_per_dimension": 8.95492743582463
+    },
+    {
+      "gradient_rms": 0.14749603685362137,
+      "alignment": 0.4013189834396986,
+      "rank": 16.978612537158035,
+      "redundancy": 0.17206426321588997,
+      "bits_per_output_update": 1.2215685163267794e-06,
+      "logloss": 0.3076267673186919,
+      "tail_bits_per_dimension": 7.9862907247123
+    },
+    {
+      "gradient_rms": 0.15419979637413453,
+      "alignment": -0.04863322245163046,
+      "rank": 17.312926509856016,
+      "redundancy": 0.1692307227440108,
+      "bits_per_output_update": 7.218544624646602e-07,
+      "logloss": 0.3075116227828658,
+      "tail_bits_per_dimension": 8.484567046460654
+    },
+    {
+      "gradient_rms": 0.1572032810640295,
+      "alignment": -0.25774296560823484,
+      "rank": 18.521589458451498,
+      "redundancy": 0.1613439182657373,
+      "bits_per_output_update": 1.7082154153278542e-06,
+      "logloss": 0.30821293314184256,
+      "tail_bits_per_dimension": 8.866392829172526
+    },
+    {
+      "gradient_rms": 0.15225364118069049,
+      "alignment": 0.03139348377851,
+      "rank": 18.90970187602173,
+      "redundancy": 0.1607384110590077,
+      "bits_per_output_update": 3.92051322874685e-06,
+      "logloss": 0.30043558630668665,
+      "tail_bits_per_dimension": 8.581830733233952
+    },
+    {
+      "gradient_rms": 0.14692737177536838,
+      "alignment": -0.06911363518903345,
+      "rank": 19.152549138784757,
+      "redundancy": 0.15926134323804358,
+      "bits_per_output_update": 6.384577209424805e-08,
+      "logloss": 0.30027586973735715,
+      "tail_bits_per_dimension": 8.425918100993082
+    },
+    {
+      "gradient_rms": 0.16149620223455166,
+      "alignment": 0.06460924618392633,
+      "rank": 19.608220578572563,
+      "redundancy": 0.155447132318436,
+      "bits_per_output_update": -1.2642046845154678e-08,
+      "logloss": 0.30085864058747175,
+      "tail_bits_per_dimension": 8.627510110231924
+    },
+    {
+      "gradient_rms": 0.15724154845224206,
+      "alignment": 0.2016073699552687,
+      "rank": 18.86973403830149,
+      "redundancy": 0.1585074028101179,
+      "bits_per_output_update": 1.759957066731062e-06,
+      "logloss": 0.3024914284109547,
+      "tail_bits_per_dimension": 8.702875433041507
+    },
+    {
+      "gradient_rms": 0.16577948753171629,
+      "alignment": -0.15887384831224322,
+      "rank": 19.905101978319024,
+      "redundancy": 0.15260909729116262,
+      "bits_per_output_update": -5.155227854392253e-07,
+      "logloss": 0.3025751539571841,
+      "tail_bits_per_dimension": 9.5985393858896
+    },
+    {
+      "gradient_rms": 0.15753679006198004,
+      "alignment": 0.4596253536414414,
+      "rank": 19.936909031228463,
+      "redundancy": 0.15472233634916974,
+      "bits_per_output_update": 3.0253169965081756e-08,
+      "logloss": 0.288854182900316,
+      "tail_bits_per_dimension": 9.054850399538319
+    },
+    {
+      "gradient_rms": 0.16661016909526014,
+      "alignment": -0.23055075319273527,
+      "rank": 19.960212042577368,
+      "redundancy": 0.15375613566889196,
+      "bits_per_output_update": 6.446962529697482e-07,
+      "logloss": 0.29609532999177146,
+      "tail_bits_per_dimension": 9.281192551635607
+    }
+  ],
+  "forecast": {
+    "gradient_rms": {
+      "correct": 5,
+      "regret": 214
+    },
+    "alignment": {
+      "correct": 4,
+      "regret": 267
+    },
+    "rank": {
+      "correct": 3,
+      "regret": 278
+    },
+    "redundancy": {
+      "correct": 3,
+      "regret": 278
+    },
+    "bits_per_output_update": {
+      "correct": 3,
+      "regret": 278
+    },
+    "logloss": {
+      "correct": 7,
+      "regret": 161
+    },
+    "tail_bits_per_dimension": {
+      "correct": 4,
+      "regret": 241
+    }
+  },
+  "rows": [
+    {
+      "name": "(4, 256, 2, 0, 0, False)",
+      "experts": 4,
+      "width": 256,
+      "stream": 244187,
+      "reader": 1744,
+      "total": 245931,
+      "ram": 140233475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 245995,
+        "-fno-tree-ter": 245931,
+        "-fno-inline": 246059
+      },
+      "encode": 17.284,
+      "decode": 30.668,
+      "sha256": "fc7fc7bc12d34ba49f5799bf366550774fb73853194bae217100a193acd60e9f"
+    },
+    {
+      "name": "(4, 64, 2, 0, 0, False)",
+      "experts": 4,
+      "width": 64,
+      "stream": 244286,
+      "reader": 1728,
+      "total": 246014,
+      "ram": 38780675,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246078,
+        "-fno-tree-ter": 246014,
+        "-fno-inline": 246158
+      },
+      "encode": 5.729,
+      "decode": 9.055,
+      "sha256": "d2de9d4c2e4f9638b9f95f00623d01fd73acc9acdfbc02aa618c895ba8c01bc6"
+    },
+    {
+      "name": "(4, 104, 2, 0, 0, False)",
+      "experts": 4,
+      "width": 104,
+      "stream": 244186,
+      "reader": 1744,
+      "total": 245930,
+      "ram": 59916675,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 245994,
+        "-fno-tree-ter": 245930,
+        "-fno-inline": 246058
+      },
+      "encode": 8.914,
+      "decode": 14.258,
+      "sha256": "3817b01e372e3b24cd28a5a0c53265b73de92cc5a54d4c28e70a3b5ec92c1ae3"
+    },
+    {
+      "name": "(32, 27, 7, 12, 0, False)",
+      "experts": 32,
+      "width": 27,
+      "stream": 242654,
+      "reader": 1840,
+      "total": 244494,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244542,
+        "-fno-tree-ter": 244494,
+        "-fno-inline": 244622
+      },
+      "encode": 24.473,
+      "decode": 41.432,
+      "sha256": "eee7f5435d29149682b51c3e2b318000a2843de71824b1249e4301a9bbea6c7e"
+    },
+    {
+      "decisions": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "name": "(4, 256, 2, 0, 4096, False)",
+      "experts": 4,
+      "width": 256,
+      "stream": 244187,
+      "reader": 2048,
+      "total": 246235,
+      "ram": 140233507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246283,
+        "-fno-tree-ter": 246235,
+        "-fno-inline": 246299
+      },
+      "encode": 19.261,
+      "decode": 32.391,
+      "sha256": "529de6c3388b21ff85d49dd8033714649537aae4568d6ffca3104a30acbdc53b"
+    },
+    {
+      "decisions": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "name": "(4, 256, 2, 0, 16384, False)",
+      "experts": 4,
+      "width": 256,
+      "stream": 244187,
+      "reader": 2048,
+      "total": 246235,
+      "ram": 140233507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246283,
+        "-fno-tree-ter": 246235,
+        "-fno-inline": 246299
+      },
+      "encode": 18.774,
+      "decode": 31.362,
+      "sha256": "26ba4b70d0fffcafb4c98c82a18390edd996abf53d63ac1bdcf2d55fca92343c"
+    },
+    {
+      "decisions": "WWWWWWWWWWWWWWWWWWWWWWW",
+      "name": "(4, 256, 2, 0, 32768, False)",
+      "experts": 4,
+      "width": 256,
+      "stream": 244187,
+      "reader": 2048,
+      "total": 246235,
+      "ram": 140233507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246283,
+        "-fno-tree-ter": 246235,
+        "-fno-inline": 246299
+      },
+      "encode": 21.097,
+      "decode": 33.116,
+      "sha256": "7c2a76c780d12e120723c85a25993db6f4b7536829dac1fe6b5927e5afbc20e2"
+    },
+    {
+      "decisions": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "name": "(32, 27, 7, 12, 4096, False)",
+      "experts": 32,
+      "width": 27,
+      "stream": 242654,
+      "reader": 2160,
+      "total": 244814,
+      "ram": 119097507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244878,
+        "-fno-tree-ter": 244814,
+        "-fno-inline": 244878
+      },
+      "encode": 29.372,
+      "decode": 42.029,
+      "sha256": "470abc92925fe6f73e0283a885954100184542d4949c266a530c18ef5f05f397"
+    },
+    {
+      "decisions": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "name": "(32, 27, 7, 12, 16384, False)",
+      "experts": 32,
+      "width": 27,
+      "stream": 242654,
+      "reader": 2160,
+      "total": 244814,
+      "ram": 119097507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244878,
+        "-fno-tree-ter": 244814,
+        "-fno-inline": 244878
+      },
+      "encode": 26.971,
+      "decode": 46.03,
+      "sha256": "327a925e62223217d01aee3af1a68f43b8ec0923c6270aa2ace900f9b0b704e3"
+    },
+    {
+      "decisions": "WWWWWWWWWWWWWWWWWWWWWWW",
+      "name": "(32, 27, 7, 12, 32768, False)",
+      "experts": 32,
+      "width": 27,
+      "stream": 242654,
+      "reader": 2160,
+      "total": 244814,
+      "ram": 119097507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244878,
+        "-fno-tree-ter": 244814,
+        "-fno-inline": 244878
+      },
+      "encode": 26.573,
+      "decode": 41.889,
+      "sha256": "1bf53b336f205876860d372e6b497b2d200e534dbfdec686a1522513a8d0e787"
+    },
+    {
+      "decisions": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "name": "(4, 256, 2, 0, 16384, True)",
+      "experts": 4,
+      "width": 256,
+      "stream": 244187,
+      "reader": 2128,
+      "total": 246315,
+      "ram": 140233507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246347,
+        "-fno-tree-ter": 246315,
+        "-fno-inline": 246363
+      },
+      "encode": 19.921,
+      "decode": 32.73,
+      "sha256": "7ab60417975df29fe0bac00b19fe0804ccb5f3250efe1dda076af0c8278d50d2"
+    },
+    {
+      "decisions": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "name": "(32, 27, 7, 12, 16384, True)",
+      "experts": 32,
+      "width": 27,
+      "stream": 242654,
+      "reader": 2240,
+      "total": 244894,
+      "ram": 119097507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244942,
+        "-fno-tree-ter": 244894,
+        "-fno-inline": 244942
+      },
+      "encode": 26.682,
+      "decode": 43.467,
+      "sha256": "fc5a68a05152bebf0db186847b2dcef95746f083cbbd80ed2c3c8d1aa85b6246"
+    },
+    {
+      "decisions": "WWWWWWWWWWWWWWWWWWWWWWWNNNNNNNNNNNNNNNNNNNNNNN",
+      "name": "(4, 256, 2, 0, 16384, 2)",
+      "experts": 4,
+      "width": 256,
+      "stream": 245345,
+      "reader": 1808,
+      "total": 247153,
+      "ram": 140233507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 247201,
+        "-fno-tree-ter": 247153,
+        "-fno-inline": 247345
+      },
+      "encode": 12.703,
+      "decode": 23.349,
+      "sha256": "3a569e1e0fddd4e761a23e7da0d0ba2040bc51af25ddd3463ac5a90db6de0fd5"
+    },
+    {
+      "decisions": "WWWWWWWWWWWWWWWWWWWWWWWNNNNNNNNNNNNNNNNNNNNNNN",
+      "name": "(32, 27, 7, 12, 16384, 2)",
+      "experts": 32,
+      "width": 27,
+      "stream": 245759,
+      "reader": 1936,
+      "total": 247695,
+      "ram": 119097507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 247743,
+        "-fno-tree-ter": 247695,
+        "-fno-inline": 247871
+      },
+      "encode": 18.921,
+      "decode": 26.923,
+      "sha256": "4432f86477ae6dc38167e19a5ab857e8c624ea09a90d80af65a9825991b1dcb4"
+    },
+    {
+      "decisions": "NWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNW",
+      "name": "(4, 256, 2, 0, 16384, 3)",
+      "experts": 4,
+      "width": 256,
+      "stream": 244465,
+      "reader": 1808,
+      "total": 246273,
+      "ram": 140233507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246337,
+        "-fno-tree-ter": 246273,
+        "-fno-inline": 246465
+      },
+      "encode": 11.899,
+      "decode": 24.329,
+      "sha256": "1578a60fdd82834e70e8d6ef2730e2fa84022f3919b0f1b3583fe52326d86051"
+    },
+    {
+      "decisions": "NWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNWNW",
+      "name": "(32, 27, 7, 12, 16384, 3)",
+      "experts": 32,
+      "width": 27,
+      "stream": 244966,
+      "reader": 1936,
+      "total": 246902,
+      "ram": 119097507,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246950,
+        "-fno-tree-ter": 246902,
+        "-fno-inline": 247078
+      },
+      "encode": 18.674,
+      "decode": 30.282,
+      "sha256": "9dd13e6cb561d387f36cb0b952197b0309f101c6c2c6d82fc11ab14658bf0796"
+    }
+  ]
+}

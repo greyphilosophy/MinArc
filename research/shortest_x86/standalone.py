@@ -301,13 +301,35 @@ if __name__=='__main__':
     p.add_argument('--lift',type=Path,help='new directory for --x86 instruction records')
     modes.add_argument('--ocm1',action='store_true',help='skip CompactSwitch')
     modes.add_argument('--predictor-groups',action='store_true',help='compare fast ELF and grouped DEFLATE readers')
+    modes.add_argument("--contribution",action="store_true",help="Physical expert removal study for book1")
+    modes.add_argument("--sparse",action="store_true",help="Joint available and active expert search")
+    modes.add_argument("--nonlinear",action="store_true",help="Probe widths from nonlinear threshold bounds")
+    modes.add_argument("--regional",action="store_true",help="per-expert persistence and local learning rates")
+    modes.add_argument("--converge",action="store_true",help="Continue trust search to a certified unit poll with distant probes")
+    modes.add_argument("--synthesis",action="store_true",help="synthesize expert banks from lagged byte modes")
+    modes.add_argument("--trust-region",action="store_true",help="Lean-guided quadratic search on differentiated experts")
+    modes.add_argument("--phases",action="store_true",help="Lean-certified joint rate, steering and phase search")
+    modes.add_argument("--diversity",action="store_true",help="Lean-certified 32x27 expert differentiation grid")
+    modes.add_argument("--autonomous",action="store_true",help="adaptive neural search with fast fallback")
+    modes.add_argument("--discover",action="store_true",help="Lean-guided neural architecture search")
+    modes.add_argument('--dual',action='store_true',help='compare single and paired online neural readers with fast ELF')
     modes.add_argument('--fast',action='store_true',help='skip OCM1 and keep the previous fast menu')
     modes.add_argument('--minarc',action='store_true',help='also fit and replay MinArc SFX')
     p.add_argument('--lean',action='store_true',help='check measured prices with --minarc or --x86')
     modes.add_argument('--raw',action='store_true',help='wrap one existing raw DEFLATE stream')
+    modes.add_argument('--neural-order',action='store_true',
+                       help='partition, reorder and verify a framed corpus with Lean')
+    p.add_argument('--next-file',type=Path,action='append',default=[],
+                   help='append an input to --neural-order (repeatable)')
+    p.add_argument('--probability-order',action='store_true',help='add two probability schedules to --neural-order')
+    p.add_argument('--order-jobs',type=int,default=1)
     args=p.parse_args()
-    if args.lean and not (args.minarc or args.x86 or args.certified):
-        p.error('--lean needs --minarc, --x86 or --certified')
+    if (args.next_file or args.order_jobs!=1 or args.probability_order) and not args.neural_order:
+        p.error('--next-file, --probability-order and --order-jobs require --neural-order')
+    if args.order_jobs<1 or len(args.next_file)>13:
+        p.error('expected positive job count and at most 14 inputs')
+    if args.lean and not (args.minarc or args.x86 or args.certified or args.neural_order):
+        p.error('--lean needs --minarc, --x86, --neural-order or --certified')
     data=args.source.read_bytes()
     if args.lift and not args.x86:
         p.error('--lift requires --x86')
@@ -333,6 +355,71 @@ if __name__=='__main__':
         sys.path.insert(0, str(ROOT.parents[1]))
         from research.shortest_x86.predictor_groups import optimize
         blob,report=optimize(data)
+    elif args.neural_order:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.neural_order import optimize
+        blob,report=optimize([data]+[f.read_bytes() for f in args.next_file],args.order_jobs,args.probability_order)
+    elif args.contribution:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.contribution import search
+        blob,report=search(data)
+    elif args.sparse:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.sparse import search
+        blob,report=search(data)
+    elif args.nonlinear:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.nonlinear import search
+        blob,report=search(data)
+    elif args.regional:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.regional import search
+        blob,report=search(data)
+    elif args.converge:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.converge import optimize
+        blob,report=optimize(data)
+    elif args.synthesis:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.synthesis import search
+        blob,report=search(data)
+    elif args.trust_region:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.trust import optimize
+        blob,report=optimize(data)
+    elif args.phases:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.phases import search
+        blob,report=search(data)
+    elif args.diversity:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.diversity import search
+        blob,report=search(data)
+    elif args.autonomous:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.autonomous import search
+        blob,report=search(data)
+    elif args.discover:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.discovery import search
+        blob,report=search(data)
+    elif args.dual:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.dual import search
+        blob,report=search(data)
     elif args.fast:
         blob,report=choose(data)
     else:

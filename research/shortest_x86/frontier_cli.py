@@ -38,8 +38,22 @@ def bench(root,args):
 
 
 def main():
+    import sys
+    if sys.argv[1:2] == ['head-search']:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.head_search.search import main as search
+        return search(sys.argv[2:])
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='command',required=True)
+    heads=subs.add_parser('four-heads', help='price four 512-unit heads with shared word prediction')
+    heads.add_argument('mode', choices=('audit','bench'))
+    heads.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    direct=subs.add_parser('tier-direct', help='mix word-rank forecasts into the incumbent arithmetic coder')
+    direct.add_argument('mode', choices=('audit','bench'))
+    direct.add_argument('paths',type=Path,nargs='*',metavar='PATH')
+    tiers=subs.add_parser('tier-sharing', help='price and replay both rank-sharing ELFs against the pinned incumbent')
+    tiers.add_argument('mode', choices=('audit','bench'))
+    tiers.add_argument('paths',type=Path,nargs='*',metavar='PATH')
     port=subs.add_parser('forum-port',help='cross three forum features on the followers reader')
     port.add_argument('paths',type=Path,nargs=4,metavar='PATH')
     experts = subs.add_parser('causal-experts', help='price online Calgary expert graphs and layouts')
@@ -258,7 +272,35 @@ def main():
     hz=subs.add_parser('hurwitz',help='audit or rebuild the adaptive rank reader grid')
     hz.add_argument('corpus',type=Path,nargs='?')
     hz.add_argument('--output',type=Path)
+    subs.add_parser('head-search',help='screen, replay and price five four-head switches')
     args=parser.parse_args()
+    if args.command in ('tier-direct','four-heads'):
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        if args.command=='four-heads':
+            from research.shortest_x86.four_heads import bench as adapter
+        else:
+            from research.shortest_x86.tier_sharing import direct as adapter
+        if args.mode=='bench' and len(args.paths)==4:
+            report=adapter.run(*args.paths)
+        elif args.mode=='audit' and not args.paths:
+            report=adapter.audit()
+        else:
+            (heads if args.command=='four-heads' else direct).error('audit takes no paths, bench needs NEW_DIRECTORY SEED CALGARY SIGNALS')
+        print(json.dumps(report,indent=2))
+        return
+    if args.command=='tier-sharing':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        from research.shortest_x86.tier_sharing import full
+        if args.mode=='bench' and len(args.paths)==5:
+            report=full.run(*args.paths)
+        elif args.mode=='audit' and not args.paths:
+            report=full.audit_prices()
+        else:
+            tiers.error('audit takes no paths, bench needs NEW_DIRECTORY SEED CALGARY SIGNALS INCUMBENT')
+        print(json.dumps(report,indent=2))
+        return
     if args.command=='hurwitz':
         from hurwitz.search import run
         print(json.dumps(run(args),indent=2))

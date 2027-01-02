@@ -6,11 +6,24 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args[:1] == ['weight-reuse']:
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.inheritance.reuse', *args[1:]]))
+    if args and args[0]=='selective':
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.inheritance.selective', *args[1:]]))
+    if args[:1] == ['evidence-mixer']:
+        sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.evidence.run', *args[1:]]))
+    if args[:1] == ['regional-mixer']:
+        sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.regional.run', *args[1:]]))
     if args[:1] == ['apm-fisher']:
         sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.fisher.run', *args[1:]]))
     if args and args[0]=='transitions':
         sys.exit(subprocess.call([sys.executable, '-m',
                                   'research.shortest_x86.inheritance.transitions', *args[1:]]))
+    if args[:1] == ['champion-logloss']:
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.spectral.champion', *args[1:]]))
     if args[:1] == ['spectral-persistence']:
         sys.exit(subprocess.call([sys.executable, '-m',
                                   'research.shortest_x86.spectral.persistence', *args[1:]]))

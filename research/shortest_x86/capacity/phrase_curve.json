@@ -1,0 +1,176 @@
+{
+  "book1": {
+    "input": "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951",
+    "rows": [
+      {
+        "total": 246457,
+        "stream": 244665,
+        "dictionary": 0,
+        "reader": 1792,
+        "tokens": 768771,
+        "sha256": "898d71514660cbffad9e82c921dbca2b8926e2f44d4d83292a324dbdbe9a3f3d",
+        "plan": "identity"
+      },
+      {
+        "total": 252848,
+        "stream": 250848,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 750721,
+        "sha256": "d621ea90b2401a609a51c0fca6a2a733f073b498eebb4df4757a38a044f6d37a",
+        "plan": "flat0",
+        "proxy": 493620003,
+        "phrases": "202d2d0a3c50696e6720796f796f752c206120666f206f66616c6c3f270a0a74682d2d20206e6f666f72657665656e74"
+      },
+      {
+        "total": 253089,
+        "stream": 251089,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 749341,
+        "sha256": "ce81af2525618eb3edcceea2629f1ca1c83c6d11c678518a382b0da92154788d",
+        "plan": "flat1",
+        "proxy": 492775040,
+        "phrases": "202d2d0a3c50696e672c206120796f206f66616c6c3f270a0a7468206e6f657665656e746f6e6520756e2c2720277320"
+      },
+      {
+        "total": 252166,
+        "stream": 250166,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 752785,
+        "sha256": "0c950af9db357d359132af1ca11712692d4373a1ef194989d4a1e6596ddc15b2",
+        "plan": "tier0",
+        "proxy": 493488387,
+        "phrases": "202d2d0a3c503f270a696e6720796f796f752773202c20616576652d2d2020666f0a7468616c6c656e74666f722c2720"
+      },
+      {
+        "total": 252571,
+        "stream": 250571,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 750989,
+        "sha256": "0dbae752b1da0b8389b729ca1e4d9dfa915fd6aa5c6cb2b1878cb5ddc427d42f",
+        "plan": "tier1",
+        "proxy": 492864125,
+        "phrases": "202d2d696e670a3c503f270a20796f2773202c20616576650a7468616c6c656e742c272020756e206f666d656e206e6f"
+      }
+    ]
+  },
+  "obj2": {
+    "input": "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984",
+    "rows": [
+      {
+        "total": 90985,
+        "stream": 89193,
+        "dictionary": 0,
+        "reader": 1792,
+        "tokens": 246814,
+        "sha256": "36a00878280e127147590e5ab0bde8afbc1441666a83905da7231933540b16d5",
+        "plan": "identity"
+      },
+      {
+        "total": 93384,
+        "stream": 91384,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 238938,
+        "sha256": "9c0767e53aaf0cbe7c69f09c57121680b8e308609504131c1ebdac12d9eaf96f",
+        "plan": "flat0",
+        "proxy": 221303300,
+        "phrases": "486effffffff486efe302eff486efd2efffa2efffe3d40ff3f2eff486efc2efffc6efffc2efff86efff8486efbc1fc00"
+      },
+      {
+        "total": 93330,
+        "stream": 91330,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 241613,
+        "sha256": "2e353a358ad3ff9b5932aa33b75b95a30ffdb9b355cb214ae08f47b30c55c4a7",
+        "plan": "flat1",
+        "proxy": 222125009,
+        "phrases": "486eff486efe486efd2efffa2efffe3d40ff302eff486efcffffff2efffc6efffc2efff82efff6102eff526eff2f2eff"
+      },
+      {
+        "total": 93572,
+        "stream": 91572,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 240799,
+        "sha256": "0a3444ad6827fc13d1a6479bfbdcd4973c45302de6fee59b772d2bdc0fdc20f7",
+        "plan": "tier0",
+        "proxy": 220487270,
+        "phrases": "ffffff486eff486efe302eff2efffa486efd2efffe3d40ff2efffc3f2eff486efc6efffc2efff86efff8486efb2efff6"
+      },
+      {
+        "total": 93607,
+        "stream": 91607,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 241783,
+        "sha256": "a39755cf42594de405c307fe4395de41b31f60c511b17e0c081aa085df01caa3",
+        "plan": "tier1",
+        "proxy": 220739638,
+        "phrases": "486eff486efe302eff2efffa486efdffffff2efffe3d40ff2efffc486efc6efffc2efff8102eff526eff2f2eff6efffa"
+      }
+    ]
+  },
+  "pic": {
+    "input": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+    "rows": [
+      {
+        "total": 56086,
+        "stream": 54294,
+        "dictionary": 0,
+        "reader": 1792,
+        "tokens": 513216,
+        "sha256": "28d816e7b179f715f9cd4d8546cae67f38e07294f31205286cbe3bbc9edd462b",
+        "plan": "identity"
+      },
+      {
+        "total": 56749,
+        "stream": 54749,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 514937,
+        "sha256": "b7839e45a168d978e240302794488b776379988bbab9dfc347a843bf3a0a0cb1",
+        "plan": "flat0",
+        "proxy": 138288687,
+        "phrases": "fffffff00000f80000fc00000000fffff0000001fffe00000000f00000f80003fffff800ff0000ffe0000001f000f800"
+      },
+      {
+        "total": 56857,
+        "stream": 54857,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 513034,
+        "sha256": "82ac75334f6b2c53d13b3f47da33e37d70974e614cfc5e47d155c7f9db40f15e",
+        "plan": "flat1",
+        "proxy": 137686800,
+        "phrases": "fffffff00000f80000fc0000fe00000001fffff0000003ff0000ff0001f0fff800ff00000007ffff8000000007ffc000"
+      },
+      {
+        "total": 56737,
+        "stream": 54737,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 514935,
+        "sha256": "1d8c853fb47e0e81f31026d65a5c8c78b781a61ca7fc1396e3d0c4e51eaeb22b",
+        "plan": "tier0",
+        "proxy": 136980686,
+        "phrases": "fffffff00000f80000fc00000000fffff0000001fffe00000000f00000f8fff8000003ffff00000001f0ffe00000f800"
+      },
+      {
+        "total": 56779,
+        "stream": 54779,
+        "dictionary": 48,
+        "reader": 1952,
+        "tokens": 514761,
+        "sha256": "4be991181bcb4d9efa86a06ba08be04313449ebb186352fb8205f7a3f0975d3b",
+        "plan": "tier1",
+        "proxy": 136792629,
+        "phrases": "fffffff00000f80000fc0000fff000fe00000001ff0003ff0001f0fff8000000ffff00000007ffff8000ffc00000f000"
+      }
+    ]
+  }
+}

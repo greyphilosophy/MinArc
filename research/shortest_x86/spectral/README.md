@@ -495,3 +495,62 @@ LogPrices.lean certifies the least observed cost among the three new
 builds and the earlier control per file. Hash checks, code generation,
 native recovery and floating-point diagnostics are empirical. No global
 optimality or executable equivalence claim is made. Defaults stay unchanged.
+
+### Full Calgary champion with final log-loss feedback
+
+Port the neural-only update to the shared Long20 implementation 43.
+The feedback probability includes the history correction before coding.
+The encoder regenerates all 18,022,496 decisions from known outcomes
+and verifies file IDs and labels. History and training include the 8,064
+implied decisions, which bypass arithmetic coding and Long20 cell updates.
+The residual is a surrogate gradient through clipping and rounding.
+No amplitude controller, spectral descriptor or frequency data are used.
+
+| Reader | Neural stream | Packed | Fixed | Complete ELF |
+|---|---:|---:|---:|---:|
+| Shared Long20 43 | 492914 | 14801 | 61369 | 569084 |
+| Final feedback | 492993 | 14870 | 61369 | 569232 |
+
+Packed bytes include the reader and the first 4,800 geo bytes. Fixed
+cost includes 37,467 remaining geo bytes, 4,573 side bytes, 18,249
+raster bytes and 1,080 framing and mask bytes. Each linked executable
+includes its model choice. The stream includes termination. Training
+traces and compiler inputs stay local. No external decoder is needed.
+
+The measured minimum stays with the incumbent. The feedback build costs
+148 more bytes, comprising 79 stream and 69 packed bytes. The per-file
+ideal losses in champion.json reproduce both coded streams. On book1 and
+progl feedback saves 50.74 and 1.65 ideal bytes. The other ten neural
+files lose ground, with 68.17 extra ideal bytes on obj2. The geo and pic
+streams are fixed. Ideal lengths do not include coder rounding.
+
+Use the [shared prediction benchmark](../shared_prediction/README.md)
+output directory SHARED, its pinned 569173-byte seed SEED and manifest
+originals CAL. Use GCC 14.2 on x86-64 Linux with POPCNT. OUT must be new.
+
+```sh
+python -m optimization.x86 champion-logloss "$SHARED" "$SEED" "$CAL" "$OUT"
+python -m optimization.x86 champion-logloss
+python -m unittest research.shortest_x86.spectral.test_champion
+```
+
+The first command checks the private input pins and writes measurements
+and a Lean certificate under OUT/model. The second checks the committed
+receipts and generated certificate. Both archives are executed separately
+with empty environments, stdin from /dev/null and only the archive in the
+working directory. Recovery is compared directly to all 14 manifest files
+in order. Timings measure the forecast and native replays separately,
+exclude compilation and packing and reflect concurrent system load.
+
+ChampionFeedback.lean covers Q12 projection, context residual rounding,
+16-bit update range, implied-label replay and the break-even condition.
+ChampionPrices.lean certifies the two observed totals and their minimum.
+Compilation, execution, hashes and measured inputs are empirical. This
+experiment leaves default prediction unchanged.
+
+During this run [age retention](../age_retention/README.md) landed on
+main with a 569,079-byte signed-age reader. The extended certificate
+checks its observed 492,908 + 14,802 + 61,369 against both Long20 builds.
+Its independent native receipt supplies the third witness. The feedback
+port and two fresh replays use the shared Long20 architecture selected
+at the start of the experiment.
