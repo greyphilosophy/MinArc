@@ -99,6 +99,9 @@ def search(path):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ["neural"]:
+        from .neural import main as neural_main
+        sys.exit(neural_main(sys.argv[2:]))
     if len(sys.argv) == 1:
         audit()
     elif len(sys.argv) == 3 and sys.argv[1] == 'search':
@@ -106,4 +109,4 @@ if __name__ == '__main__':
     elif len(sys.argv) == 4:
         main(*sys.argv[1:])
     else:
-        sys.exit('optimality [search FILE | CAL JOINT_ELF FORECAST_DIRECTORY]')
+        sys.exit('optimality [neural FILE --target BYTES | search FILE | CAL JOINT_ELF FORECAST_DIRECTORY]')

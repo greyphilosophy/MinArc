@@ -82,3 +82,61 @@ with forecast and fork.h from the split build. The command checks pinned
 digests, builds and verifies 90 probes with empty working directories,
 replays long20 and checks the ledger. The inherited split and joint
 control prices are historical inputs. Keep executables and traces local.
+
+## Neural architecture screening before training
+
+Run these from the repository root. All targets are complete byte counts.
+
+```sh
+python -m optimization.x86 optimality neural CAL/book1 --target 262216 --history 8
+python -m optimization.x86 optimality neural CAL/book1 --target 262216 --history 9
+python -m optimization.x86 optimality neural CAL/book1 --target 262216 --epoch 4096
+python -m optimization.x86 optimality neural CAL/book1 --target 262216 --adaptive --cap 128
+python -m unittest research.shortest_x86.optimality.test_neural
+lean research/shortest_x86/optimality/Neural.lean
+```
+
+This screen assumes one raw MSB-first binary stream using the inclusive
+U32 coder in research/dynamics_interval.h. The default network is a
+deterministic function of bit phase and the previous H bits (zero padded).
+Weights stay fixed within each epoch. History crosses epoch boundaries.
+Choose --adaptive for recurrence, richer features, external routing or
+per-bit updates. This disables all input collisions. Neither mode covers
+implied bits, transforms, multiple streams or another coder. In particular
+the specialized Calgary incumbent is a comparison target outside this family.
+
+For a cell containing a zeros and b ones, pair min(a,b) opposite labels.
+The inclusive split at odd Q16 numerator p bounds child width fractions
+by (p+1)/65536 and (65537-p)/65536. Their product is at most
+(32769/65536)^2. Each disjoint pair therefore forces at least 2047/1024
+bits after rounding slack. Multiplying widths cancels intermediate ranges.
+The final interval spans at least a quarter of the starting width, and
+the two termination bits pay for that factor of four. Pending shifts count
+once. Round up to bytes only after summing all charges.
+
+The optional head model bounds the absolute deviation from 32768 in Q16
+by bias + width × cap. Cap bounds one hidden unit's absolute contribution
+after scaling. Bias covers the intercept, bypasses and rounding. Supply
+only verified upper bounds, including after training. This is a linear
+readout envelope, not an inference from the number of neurons alone.
+A saturated envelope gives zero single-event charge. Otherwise integer
+powers give a per-event rate in 1/1024 bits. Use the stronger of two
+single rates and the pair rate on paired events. --overhead adds only
+unavoidable, disjoint bytes. The default zero favors the candidate.
+A floor at least equal to the target rules out a strict improvement.
+An unknown verdict leaves training worthwhile to investigate.
+
+| Input and assumptions | Opposite pairs | Stream floor | Target |
+|---|---:|---:|---:|
+| book1, H=8, fixed | 1,065,526 | 266,252 | 262,216 |
+| book1, H=9, fixed | 1,014,344 | 253,463 | 262,216 |
+| book1, H=8, 4096-byte epochs | 1,043,527 | 260,755 | 262,216 |
+| book1, adaptive, width 128, cap 128, bias 0 | unused | 318,320 | 262,216 |
+| Calgary in manifest order, H=8, fixed | 4,547,322 | 1,136,276 | 569,073 |
+
+Neural.lean proves the local interval inequalities, multiplicative
+composition, paired and clipped rates, stream rounding and pruning
+implication. Cell counts and the correspondence between a proposed
+network and these hypotheses are external inputs. The Lean proofs do
+not verify the Python counter or compiled reader. The cap example is
+a hypothetical design constraint. No weights were trained in this screen.
