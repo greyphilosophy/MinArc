@@ -941,6 +941,9 @@ def main():
         if "forest_saved" in stats:
             report["forest_saved"] = stats.pop("forest_saved")
             incumbent += report["forest_saved"]
+        if "apm_saved" in stats:
+            report["apm_saved"] = stats.pop("apm_saved")
+            incumbent += report["apm_saved"]
         if "paq_saved" in stats:
             report["paq_saved"] = stats.pop("paq_saved")
             incumbent += report["paq_saved"]

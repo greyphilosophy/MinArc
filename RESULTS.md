@@ -100,3 +100,18 @@ For wall-time context on Canterbury (`2.81 MB`): `gzip-9` `0.92s / 0.06s`, `bzip
 - **Low default format utilization:** 26 of 27 files emitted plain `MNA1`; only `grammar.lsp` emitted `MNAC`. None selected `MNA7`–`MNA9` or `MNAB`.
 - **Fixed memory floor:** Every encode peaked at `273,920–274,048 KiB` (~267.6 MiB) regardless of input size (`3.7 KB` to `1.03 MB`), driven by unconditional `1<<25` `Cell` (128 MiB) and `1<<21` `U` (8 MiB) allocations in `core/online.cpp`.
 - **Archival throughput:** ~`10 KB/s` encode and ~`50 KB/s` decode across Canterbury and Silesia slices (`pi.txt` decoded in `0.50s` at `273,200 KiB` peak RSS).
+
+### Canterbury update (`cf47193`)
+
+Following the `ONLINE_MIN_BYTES` reduction to `128` (`87a037f`) and the opt-in `OCA1` candidate (`--apm`, `aad20bb`/`aad29b8`), all 11 Canterbury files (`2,810,784 B`) were re-benchmarked end to end with exact SHA-256 round-trip verification (`Linux 6.18.65` x86-64, Intel Xeon Platinum 8581C @ 2.10 GHz, 4 vCPUs, GCC `13.3.0`, Python `3.12.16`). Full per-file offers, hashes, timings, and peak RSS are recorded in [evidence/canterbury-latest.jsonl](evidence/canterbury-latest.jsonl).
+
+| Mode (Canterbury, `2,810,784 B`) | Total bytes (bpb) | Excl. `ptt5` (`2,297,568 B`) | vs. `brotli-11` | vs. `4f812ca` | Enc / Dec wall (s) | Wins vs. ext. |
+|---|---:|---:|---:|---:|---:|---:|
+| MinArc `4f812ca` default | 334,174 (0.951) | 315,071 (1.097) | -31.9% | 0 B | 203.78 / 53.73 | 9 / 11 |
+| **MinArc `cf47193` default (`-j 4`)** | **333,587 (0.949)** | **314,484 (1.095)** | **-32.0%** | **-587 B** | **117.73 / 27.87** | **10 / 11** |
+| **MinArc `cf47193` `--apm` (`-j 4`)** | **333,315 (0.949)** | **314,212 (1.094)** | **-32.1%** | **-859 B** | **230.11 / 33.82** | **10 / 11** |
+
+- **Sub-4 KiB cliff resolved:** `grammar.lsp` (`3,721 B`) dropped from `1,661 B` (`MNAC`) to **`1,074 B`** (`MNA1`/`OCX1`, `-587 B`), beating `brotli-11` (`1,124 B`) and bringing default Canterbury wins to **10 of 11** (only `xargs.1` trails `brotli-11` at `1,521` vs. `1,464 B`, narrowing to `1,486 B` under `--apm`, where `88 B` is `MNA1` framing).
+- **Opt-in `OCA1` (`--apm`):** Saved an additional **`272 B`** across 6 of 11 files (`sum` `-94 B`, `cp.html` `-57 B`, `fields.c` `-40 B`, `grammar.lsp` `-36 B`, `xargs.1` `-35 B`, `asyoulik.txt` `-10 B`), while `joint` or `images` remained smaller on the 5 largest files (`alice29.txt`, `kennedy.xls`, `lcet10.txt`, `plrabn12.txt`, `ptt5`). Peak RSS remained `273,920 KiB` encode and `163,380 KiB` decode.
+- **Note on `--apm` measurement:** The 11-file `--apm` sweep on `cf47193` was run with `--no-auto` because `apm_saved` was not yet credited before the automatic price check in `minarc.py` (fixed in this branch; automatic selection chose `prior` on all 11 Canterbury files).
+
