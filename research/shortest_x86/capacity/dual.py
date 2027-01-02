@@ -38,9 +38,13 @@ def replay(image, data):
 
 
 def candidate(data, mode):
+    return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
+
+
+def build_plan(data, name, plan, *, verify):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        architecture, count, width = PLANS[MODES[mode]]
+        architecture, count, width = plan
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
                  f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
         subprocess.run([*flags, '-O3', '-DENCODE', SOURCE, '-o', 'encode'],
@@ -63,9 +67,9 @@ def candidate(data, mode):
         image.write_bytes(builds[chosen])
         # Second PT_LOAD reserves the model and complete output buffer.
         ram, = struct.unpack_from('<Q', builds[chosen], 64+56+40)
-        elapsed = replay(image, data)
+        elapsed = replay(image, data) if verify else None
         blob = image.read_bytes()
-        return blob, dict(name=MODES[mode], experts=count, width=width,
+        return blob, dict(name=name, experts=count, width=width,
                           stream=len(packet), reader=len(blob)-len(packet),
                           total=len(blob), ram=ram, option=chosen,
                           builds={k:len(v) for k,v in builds.items()}, encode=encode, decode=elapsed, sha256=sfx.sha(blob))

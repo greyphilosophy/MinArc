@@ -65,3 +65,38 @@ the gate direction. The certificate compares the 30 reported sizes. It
 does not prove the floating-point implementation, actual measurements,
 or a minimum beyond that menu. The specialized routing rule and all rates
 are experimental choices.
+
+## Exhaustive four-expert search
+
+Run from the repository root with a locally available input.
+
+    python -m research.shortest_x86.capacity.width_sweep /path/to/book1 --jobs 8 > sweep.json
+    python -m unittest research.shortest_x86.capacity.test_width_sweep
+    lean research/shortest_x86/capacity/WidthSweep.lean
+
+This separate search keeps --dual fast. It tries every integer width
+supported by dual.cpp (1 through 256) with four equally wide experts,
+independent updates, equal averaging, fixed seeds and the same rates.
+Widths are compile-time constants. No side data or stored weights are
+needed. The benchmark uses raw book1, GCC 14.2 and the same three reader
+options as the smaller comparison.
+
+Each row in width-book1.json gives the width, arithmetic bytes, and three
+complete ELF sizes in order (-Oz, then -Oz with -fno-tree-ter, then -Oz
+with -fno-inline). Subtract the stream size from an ELF size to recover
+its reader cost. The search rebuilds every minimum, checks its hash for
+reproducibility and compares standalone output to the input in an empty
+directory. Only verified minima are returned. Other entries are prices.
+
+WidthSweep.lean checks ordered coverage and the exact minimum of the
+recorded ELF sizes. The ledger test connects these numbers to the JSON.
+Measurement and recovery remain external checks. The search does not
+vary the number of experts, their learning rule, or the compiler beyond
+these flags. An optimum for this input need not transfer to other files.
+
+The minimum is 245,930 bytes at 4×104, including a 244,186-byte
+stream and 1,744-byte reader. Width 256 comes second at 245,931.
+Both use the same reader size, but the winner reserves 59,916,675
+data bytes compared with 140,233,475. Widths 103 and 105 cost
+245,934 and 245,932. The arc is locally useful but has a second
+descent toward the upper boundary. No claim extends beyond width 256.
