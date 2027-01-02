@@ -36,7 +36,10 @@ class Automatic(unittest.TestCase):
             with self.assertRaises(ValueError):
                 auto.choose(raw, raw, auto.ledger(48), 40)
 
-    def test_mixed_archive(self):
+    # Exercise the two historical revision paths independently of the
+    # neural comparison. The MNAD path is exercised below.
+    @patch('optimization.general_neural.eligible', return_value=False)
+    def test_mixed_archive(self, _neural):
         import tempfile
         from pathlib import Path
         import minarc as m
@@ -69,6 +72,29 @@ class Automatic(unittest.TestCase):
             self.assertEqual(newer.stat().st_size+stats['hurwitz_saved'],wire.stat().st_size)
             m.recover(newer,d/'new-output',d,())
             self.assertEqual((d/'new-output').read_bytes(),raw)
+
+    def test_neural_archive(self):
+        import tempfile
+        from pathlib import Path
+        import minarc as m
+
+        raw = b'abcde one two 12345 '*1800
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            src, wire, dest = (d/name for name in ('src', 'wire', 'dest'))
+            src.write_bytes(raw)
+            stats = {}
+            # Price real neural offers against the literal to force MNAD.
+            with patch.object(m, 'member', return_value=b'\0'+raw), \
+                 patch.object(auto, 'choose', side_effect=lambda data, buf, *_: buf):
+                fmt = m.pack(src, wire, d, m.MIB, (), stats=stats, automatic=True,
+                             auto_hurwitz=False)
+            self.assertEqual(fmt, 'MNAD')
+            self.assertEqual(len(stats['neural_prices'][0]), 3)
+            self.assertEqual(wire.stat().st_size + stats['neural_saved'],
+                             m.HEADER.size + m.FRAME.size + len(raw) + 1)
+            m.recover(wire, dest, d, ())
+            self.assertEqual(dest.read_bytes(), raw)
 
     def test_cli_policy(self):
         import json

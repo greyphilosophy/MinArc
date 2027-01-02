@@ -24,7 +24,7 @@ BANK_FLAG = 1 << 31
 # independent formats, so neither participates in this ordering.
 REVISIONS = (
     MAGIC, b"MNA2", b"MNA3", b"MNA4", b"MNA5",
-    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA", b"MNAB", b"MNAC",
+    b"MNA6", b"MNA7", b"MNA8", b"MNA9", b"MNS1", b"MNAA", b"MNAB", b"MNAC", b"MNAD",
 )
 FRAMED_FORMATS = {*REVISIONS, VARIABLE, b"MNX1"}
 IMPLICIT_BANK = {b"MNA3", b"MNA4", b"MNA5"}
@@ -33,6 +33,7 @@ FLAGGED_BANK = {*REVISIONS[5:], b"MNX1"}
 # The encoder selects the newest required revision. The reader uses the
 # same introduction points to reject newer tags in older archives.
 MEMBER_REVISION = {
+    b"\x04": b"MNAD",
     b"\x03": b"MNAC",
     b"\x01": b"MNAB",
     b"T": b"MNA2", b"E": b"MNA2",
@@ -476,6 +477,18 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                     if ledger is not None and len(ledger)>rows:
                         ledger[-1]['hurwitz_'+str(selected[1])]=len(selected)
                     buf=selected
+            if automatic and not SLIM:
+                from optimization import general_neural as neural
+                if neural.eligible(len(data)) and len(buf)>6:
+                    selected,prices=neural.choose(data,buf)
+                    if stats is not None:
+                        stats.setdefault("neural_prices",[]).append(prices)
+                        stats["neural_saved"]=stats.get("neural_saved",0)+len(buf)-len(selected)
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1].update(prices)
+                    if selected is not buf:
+                        required.add(MEMBER_REVISION[neural.TAG])
+                        buf=selected
             dst.write(FRAME.pack(len(data),len(buf),hashlib.sha256(buf).digest()))
             dst.write(buf)
         check(total==size,"input size changed")
@@ -527,6 +540,10 @@ def decode_member(data, n, size, magic, members, temp):
     if data[:4] == b"OCF1" and not SLIM:
         from optimization import paq_filters
         return paq_filters.restore(data, n)
+    if tag == b"\x04":
+        check(not SLIM and tag in members, "invalid neural revision")
+        from optimization.general_neural import decode
+        return decode(data,n)
     if tag == b"\x03":
         check(not SLIM and tag in members, "invalid Hurwitz revision")
         from optimization.hurwitz import decode
@@ -927,6 +944,10 @@ def main():
             report['expansion']=layout_report
             check(layout_report['selected_bytes']==incumbent,"layout price mismatch")
             incumbent=layout_report['prior_bytes']
+        if "neural_saved" in stats:
+            report["neural_prices"]=stats.pop("neural_prices")
+            report["neural_saved"]=stats.pop("neural_saved")
+            incumbent+=report["neural_saved"]
         if "hurwitz_screen" in stats:
             report["hurwitz_screen"]=stats.pop("hurwitz_screen")
         if "hurwitz_saved" in stats:

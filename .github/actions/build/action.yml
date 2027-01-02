@@ -30,6 +30,8 @@ runs:
           core/joint
           core/joint_read
           core/hurwitz_codec
+          core/neural_encode_*
+          core/neural_decode_*
     - if: steps.native.outputs.cache-hit != 'true'
       shell: bash
       run: bash core/build.sh

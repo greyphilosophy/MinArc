@@ -11,7 +11,7 @@ static double loss[4];
 static double omitted[72][4];
 #endif
 #endif
-#else
+#elif !defined(GENERAL_STREAM)
 extern "C" const unsigned char packet[], packet_end[];
 static unsigned char result[LENGTH];
 static long call(long n,long a=0,unsigned char *b=nullptr,long c=0){
@@ -105,12 +105,21 @@ static float dot(float *a,float *b,int n=active){
 #if MATCH_FEATURE
 // Entries point at the next byte after an earlier four-byte context.
 static U last[1<<18];
-#ifdef ENCODE
+#if defined(ENCODE) && !defined(GENERAL_STREAM)
 static unsigned char result[LENGTH];
 #endif
 #endif
 static U hashKey(U x){return x*2654435761u;}
-#ifdef ENCODE
+#ifdef GENERAL_STREAM
+int main(){
+    const U LENGTH=length();
+#ifndef ENCODE
+#ifndef GENERAL_SYNTH
+    U code=0;
+    for(int i=0;i<4;i++)code=code*256+nextByte();
+#endif
+#endif
+#elif defined(ENCODE)
 int main(){
 #ifdef TOKEN_TRACE
     traceFile=fopen("observed.bin","wb");
@@ -126,8 +135,33 @@ __attribute__((force_align_arg_pointer))
 #endif
 void start(){
     auto src=packet;
+#ifndef GENERAL_SYNTH
     U code=0;
     for(int i=0;i<4;i++)code=code*256+*src++;
+#endif
+#endif
+#ifdef GENERAL_SYNTH
+#ifdef GENERAL_STREAM
+    auto readPlan=[](){return nextByte();};
+#else
+    auto readPlan=[&]()->U{if(src==packet_end)call(60,2);return *src++;};
+#endif
+    // Profile fixes W. Each prior byte addresses one expert/coordinate.
+    unsigned char routes[256];
+    for(auto &r:routes)r=readPlan();
+    U cuts[255], keep[255], documents=readPlan(), cursor=0;
+    for(U i=0;i<documents;i++){
+        U packed=0;
+        for(U b=0;b<32;b+=8)packed|=readPlan()<<b;
+        cuts[i]=packed>>1;
+        keep[i]=packed&1;
+    }
+    static constexpr unsigned char bands[]={7,1,0,4,0,8,0};
+    spectral::load(bands);
+#ifndef ENCODE
+    U code=0;
+    for(int i=0;i<4;i++)code=code*256+readPlan();
+#endif
 #endif
 #if SAT_BLOCK
     bool wide=true;
@@ -164,6 +198,21 @@ void start(){
 #if TRANSFER
         resizeAt(pos);
 #endif
+#ifdef GENERAL_SYNTH
+        if(cursor<documents && pos==cuts[cursor]){
+            // Always keep learned embeddings. Retire transient state and
+            // discount output heads across a distribution change.
+            for(int j=0;j<K;j++){
+                for(int i=0;i<W;i++)hidden[j][i]=0;
+                if(!keep[cursor])for(auto &row:weights[j])
+                    for(float &w:row)w*=.5f;
+            }
+            ++cursor;
+            h=0;
+            match=0;
+        }
+        U routeId=routes[h&255];
+#endif
         // Retain K-8 shared slots. The final eight address one persistent
         // bank chosen entirely from preceding decoded bytes.
 #ifdef SPARK512
@@ -191,6 +240,15 @@ void start(){
         // The unused embedding rows start at 16640 + 8192.
         U feature=match?24832+result[match]:0;
 #endif
+#ifdef GENERAL_PHRASES
+        static unsigned tags[1<<17];
+        static unsigned char continuation[1<<17], strength[1<<17];
+        static unsigned char ring[WINDOW];
+        static U context, novelty;
+        U index=hashKey(context)>>15;
+        U level=strength[index], guess=continuation[index];
+        bool phraseMatch=tags[index]==context && level;
+#endif
         U key[3]={h&255,256+(hashKey(h&65535)>>18),16640+(hashKey(h)>>19)};
         for(int j=0;j<K;j++){
 #if DIFFER & 4
@@ -203,6 +261,9 @@ void start(){
             for(int i=0;i<active;i++){
                 seed=1664525*seed+1013904223;
                 float x=hidden[slot(j)][i]*((DIFFER&2)?((j&2)?.875f:.625f):.75f)+(int(seed>>24)-128)/1024.f;
+#ifdef GENERAL_SYNTH
+                if(U(j*W+i)==routeId)x+=.5f;
+#endif
                 for(U k:key)x+=rows[slot(j)][k][i];
 #if MATCH_FEATURE
                 if(feature)x+=rows[slot(j)][feature][i];
@@ -243,6 +304,12 @@ void start(){
                 prior=prior<.0001f?.0001f:prior>.9999f?.9999f:prior;
             }
             float base=logit(prior), z[K],p[K];
+#ifdef GENERAL_PHRASES
+            if(phraseMatch && ((256+guess)>>(bit+1))==node){
+                float bonus=level*.25f;
+                base+=((guess>>bit)&1)?bonus:-bonus;
+            }
+#endif
             for(int j=0;j<K;j++){
 #if defined(OMIT_SLOT) && !defined(ISOLATED)
                 if(j==omit){p[j]=0;continue;}
@@ -298,7 +365,11 @@ void start(){
             for(float v:p)q+=v;
             q/=K;
 #endif
-            U prob=1+U(q*65533), mid=lo+((unsigned long long)(hi-lo)*prob>>16);
+            U prob=1+U(q*65533);
+#ifdef GENERAL_SYNTH
+            prob=spectral::forecast(prob,65536);
+#endif
+            U mid=lo+((unsigned long long)(hi-lo)*prob>>16);
 #ifdef ENCODE
             U y=(byte>>bit)&1;
 #ifdef CAPACITY_TRACE
@@ -326,6 +397,9 @@ void start(){
 #endif
 #else
             U y=code<=mid;
+#endif
+#ifdef GENERAL_SYNTH
+            spectral::learn(y);
 #endif
 #if PHASE_ERRORS
         misses+=(y!=(prob>=32768));
@@ -357,8 +431,12 @@ void start(){
                 ++emitted;
 #endif
 #else
+#ifdef GENERAL_STREAM
+                code=code*256+nextByte();
+#else
                 if(src==packet_end)call(60,2);
                 code=code*256+*src++;
+#endif
 #endif
                 lo<<=8;hi=hi*256+255;
             }
@@ -517,6 +595,27 @@ void start(){
         }
 #endif
 #if MATCH_FEATURE
+#ifdef GENERAL_PHRASES
+        U observed=node-256;
+        bool hit=phraseMatch && guess==observed;
+#if ADAPT
+        novelty=novelty-(novelty>>6)+(hit?0:64);
+        U penalty=novelty>3072?3:1;
+#else
+        U penalty=1;
+#endif
+        if(hit) strength[index]=level<7?level+1:7;
+        else if(level>penalty) strength[index]=level-penalty;
+        else {
+            tags[index]=context;
+            continuation[index]=observed;
+            strength[index]=1;
+        }
+        // Polynomial rolling hash modulo 2^32, evict the oldest byte.
+        constexpr U power=[](){U x=1;for(int i=0;i<WINDOW;i++)x*=257;return x;}();
+        context=context*257+observed-power*ring[pos%WINDOW];
+        ring[pos%WINDOW]=observed;
+#endif
         match=(MATCH_FEATURE==2 && match && result[match]==node-256)?match+1:0;
 #endif
 #if !defined(ENCODE) || MATCH_FEATURE
@@ -540,6 +639,12 @@ void start(){
     if(fclose(traceFile))return 3;
 #endif
     for(int i=0;i<4;i++){putchar(lo>>24);lo<<=8;}
+#ifdef GENERAL_STREAM
+    return getchar()!=EOF || fflush(stdout)!=0 || ferror(stdout);
+#endif
+#elif defined(GENERAL_STREAM)
+    if(getchar()!=EOF || ferror(stdin))return 2;
+    return fwrite(result,1,LENGTH,stdout)!=LENGTH || fflush(stdout)!=0;
 #else
 #ifdef TOKEN_OUTPUT
     // Prefix contains an escape byte and sixteen four-byte phrases.

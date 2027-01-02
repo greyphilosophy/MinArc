@@ -3,6 +3,7 @@ import Std
 namespace MinArc.SFX
 
 inductive Kind where
+  | neuralMatch | neuralSparse | synth8 | synth16 | synth32
   | literal | period | lz
   | order0 | order1 | order2 | order4 | delta0 | delta1 | delta2 | delta4
   | OCM1 | OCM4 | OC5A | OCSW | compactSwitch
@@ -94,6 +95,81 @@ def numericalRoutes (n : Nat) : List Kind :=
 
 def checkNumerical (base : Nat → List Kind) (n : Nat) :=
   checkTable ((base n ++ guildRoutes n) ++ numericalRoutes n)
+
+-- A separate coordinate for every distinct modal continuation, across
+-- eight experts. This is a bound for that encoding of the routing table.
+def widthFor (rank : Nat) := if rank ≤ 64 then 8 else if rank ≤ 128 then 16 else 32
+
+def synthesis (rank : Nat) : Kind :=
+  if rank ≤ 64 then .synth8 else if rank ≤ 128 then .synth16 else .synth32
+
+theorem coordinateFits {rank id : Nat} (bounded : rank ≤ 256) (valid : id < rank) :
+    id < 8 * widthFor rank := by
+  unfold widthFor
+  split
+  · omega
+  · split <;> omega
+
+theorem leastFeasibleWidth {rank w : Nat} (menu : w = 8 ∨ w = 16 ∨ w = 32)
+    (fits : rank ≤ 8 * w) : widthFor rank ≤ w := by
+  unfold widthFor
+  split
+  · omega
+  · split <;> omega
+
+-- A peak is selected by squared magnitude, avoiding any square root.
+def power (x y : Int) := x*x + y*y
+
+def stronger (a b : Int × Int) :=
+  if power a.1 a.2 < power b.1 b.2 then b else a
+
+theorem spectralPeak (a b : Int × Int) :
+    let c := stronger a b
+    power a.1 a.2 ≤ power c.1 c.2 ∧ power b.1 b.2 ≤ power c.1 c.2 := by
+  unfold stronger
+  split <;> simp only <;> omega
+
+-- At most three active quadrature pairs. The implementation truncates
+-- toward zero, so the absolute displacement is bounded by this quotient.
+def correctionBound (room : Nat) := (6 * 8192 * 8 / 128) * room / 32768
+
+theorem spectralInterior {p : Nat} (lo : 1 ≤ p) (hi : p < 65536) :
+    let d := correctionBound (min p (65536-p))
+    d < p ∧ p + d < 65536 := by
+  simp only [correctionBound]
+  omega
+
+def boundaryWord (cut overlap span : Nat) :=
+  2 * cut + if span ≤ 2 * overlap then 1 else 0
+
+theorem inheritReplay (cut overlap span : Nat) :
+    boundaryWord cut overlap span / 2 = cut ∧
+    (boundaryWord cut overlap span % 2 = 1 ↔ span ≤ 2 * overlap) := by
+  unfold boundaryWord
+  split <;> omega
+
+-- Weights are expressed in half units so no rounding premise is needed.
+def inheritedHead (keep : Bool) (w : Int) := if keep then 2*w else w
+
+theorem inheritanceNonexpanding (keep : Bool) (w : Int) :
+    (inheritedHead keep w).natAbs ≤ 2*w.natAbs := by
+  cases keep <;> simp [inheritedHead] <;> omega
+
+def generalRoutes (base : Nat → List Kind) (rank n : Nat) : List Kind :=
+  ((base n ++ guildRoutes n) ++ numericalRoutes n) ++
+    if 32768 ≤ n ∧ n ≤ 67108864 then
+      [.neuralMatch, .neuralSparse, synthesis rank] else []
+
+def checkGeneral (base : Nat → List Kind) (rank n : Nat) (rows : List Row) (i bytes : Nat) :=
+  decide (1 ≤ rank ∧ rank ≤ 256) && checkTable (generalRoutes base rank n) rows i bytes
+
+theorem generalNoRegression {base : Nat → List Kind} {rank n i bytes : Nat} {rows : List Row}
+    (ok : checkGeneral base rank n rows i bytes = true)
+    (size : Kind → Nat) (measured : ∀ r ∈ rows, size r.kind = price r)
+    {k : Kind} (old : k ∈ (base n ++ guildRoutes n) ++ numericalRoutes n) :
+    bytes ≤ size k := by
+  have h := optimalTable (Bool.and_eq_true_iff.mp ok).2 size (fun _ => True) measured (by simp)
+  exact h.2 k (List.mem_append.mpr (.inl old))
 
 theorem numericalNoRegression {base : Nat → List Kind} {n i bytes : Nat} {rows : List Row}
     (ok : checkNumerical base n rows i bytes = true)
