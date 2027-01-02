@@ -140,3 +140,113 @@ implication. Cell counts and the correspondence between a proposed
 network and these hypotheses are external inputs. The Lean proofs do
 not verify the Python counter or compiled reader. The cap example is
 a hypothetical design constraint. No weights were trained in this screen.
+
+## Recurrent capacity and speed
+
+Run `python -m optimization.x86 optimality recurrent` to screen against
+the [champion measurements](recurrent.json). The reference is reuse mask
+3, 569,073 complete bytes and 492,914 neural arithmetic bytes. Each
+test has its own objective. Do not add the minima or use a failed
+exact-replay test to reject a candidate for compression.
+
+| Objective | Necessary capacity | Qualification |
+|---|---:|---|
+| Match the neural stream budget | 12 states, at least 4 bits | deterministic bit transducer, no external inputs |
+| Reproduce the pre-long20 forecasts | 2,105,634 states, at least 22 bits | includes all predictive memory |
+| Reproduce binary state snapshots | 2,252,812 codes, at least 22 bits | keys use just the first two float bit patterns |
+| Preserve the linear score probes | 64 dimensions | no bypass, exact dyadic dot products |
+| Track every tested head update | rank 8 per byte | change in the whole readout, including rounding |
+
+### Stream budget
+
+Use the first 501,499 complete 32-bit blocks before obj2, ignoring the
+remaining bits to favor the candidate. There are 99,478 distinct words.
+The input is the fixed transformed neural bit sequence, with the same
+arithmetic coding contract as above. The predictor maps its state to a
+probability and updates from that state and the decoded bit. All context,
+position, counters and learned weights must be counted if they affect
+those functions. Other streams, arbitrary preprocessing, external clocks
+and access to uncounted decoded history invalidate this screen.
+
+From one starting state, sum the upper contraction numerators over the
+whole depth-32 tree. Each split multiplies the sum by 65,538 at denominator
+65,536. For S states the number of distinct words with some upper fraction
+strictly above 2^(-k) is at most
+
+```
+floor((S * 65538^32 * 2^k - 1) / 65536^32).
+```
+
+Give those discounts to the most frequent words. Every other occurrence
+pays for level k. Sum the tails for k from 1 through 32. The levels for
+one word are nested, so the number of paid levels lower bounds its bits.
+The U32 interval product and two finish bits justify rounding once at
+the end. With 11 states the floor is 493,339 bytes. With 12 it drops to
+485,239. Sufficiency at 12 remains unknown. This bound concerns the
+neural stream and leaves the unrestricted archive minimum open.
+
+### Exact forecasts and recurrent component
+
+Replay the 18,022,496 pre-filter events, including implied decisions,
+in byte groups. Two starts are distinguishable if identical intervening
+outcomes lead to different forecasts. At each depth sum disjoint forecast
+groups. Within a common forecast take the larger child for outcome zero
+or one, preserving a common input for the next test. This constructs a
+pairwise distinguishable set. Given b bits per coordinate and s auxiliary
+bits, at least ceil(max(0,22-s)/b) coordinates are necessary for this test.
+The champion already has substantial auxiliary memory.
+
+Separately replay the pinned Expert::observe path using the actual node
+prefix, inner product, power transform and labels. Skip the vocabulary
+update, which writes separate tables. The retrieval, mixer and vocabulary
+scores do not feed this recurrent gradient. No complete executable is
+built here. Store the first 64 post-byte recurrent vectors as rows of H.
+At each checkpoint collect the 256 output rows W. The test queries
+H W-transpose in exact arithmetic on the stored binary32 values. These
+are counterfactual probes, not a claim that the live rounded decoder
+evaluated every cross product. They can include states from later bytes.
+
+Reduce dyadic values modulo 65,537, where powers of two are invertible.
+A nonzero minor certifies a nonzero rational and real minor. A zero
+residue alone cannot establish a real upper bound. H has full column
+rank 64, so multiplication by H preserves the ranks of W-transpose
+and its changes. A width-w linear head contributes at most w outer
+products. Extra independent linear paths count separately. A nonlinear
+replacement or approximate fit is outside this test.
+
+| Byte update | Head rank lower bound | Change since previous listed checkpoint |
+|---|---:|---:|
+| 1 | 0 | 0 |
+| 2 | 1 | 1 |
+| 4 | 7 | 6 |
+| 8 | 16 | 11 |
+| 16 | 22 | 18 |
+| 32 | 37 | 30 |
+| 64 | 55 | 49 |
+| 128 | 64 | 58 |
+| 256 | 64 | 63 |
+| 512 | 64 | 64 |
+| 1024 | 64 | 64 |
+| 2,252,812 | 64 | 64 |
+
+Speed is the number of independent rank-one changes available per byte.
+The ninth update reaches rank eight. At most eight prefix rows change
+per byte in this reader, so the peak is tight. This does not determine
+a scalar learning rate or imply that all directions improve compression.
+
+### Reproduce
+
+```sh
+python -m optimization.x86 optimality recurrent --bits 8 --side 0 --bypass 0 --widths 32 48 64 --speeds 1 4 8
+python -m optimization.x86 optimality recurrent --replay MASK3
+python -m unittest research.shortest_x86.optimality.test_recurrent
+lean research/shortest_x86/optimality/Recurrent.lean
+```
+
+MASK3 is a trusted private build directory containing forecast,
+adaptive_expert.h and backoff.h. Replay checks input digests and the
+snapshot digest and recomputes the ledger. Lean checks capacity, update
+budgets, tree mass, discount inequalities, composition and numerical
+implications. Matrix ranks, counts, component replay and correspondence
+to the implementation are external evidence. The CLI reports separate
+exclusions for exact behavior, linear scores and full head updates.

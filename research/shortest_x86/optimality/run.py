@@ -99,6 +99,9 @@ def search(path):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ["recurrent"]:
+        from .recurrent import main as recurrent_main
+        sys.exit(recurrent_main(sys.argv[2:]))
     if sys.argv[1:2] == ["neural"]:
         from .neural import main as neural_main
         sys.exit(neural_main(sys.argv[2:]))
@@ -109,4 +112,4 @@ if __name__ == '__main__':
     elif len(sys.argv) == 4:
         main(*sys.argv[1:])
     else:
-        sys.exit('optimality [neural FILE --target BYTES | search FILE | CAL JOINT_ELF FORECAST_DIRECTORY]')
+        sys.exit('optimality [recurrent | neural FILE --target BYTES | search FILE | CAL JOINT_ELF FORECAST_DIRECTORY]')
