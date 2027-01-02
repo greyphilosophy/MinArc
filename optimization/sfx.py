@@ -232,7 +232,8 @@ def statement(n, rows, index, structured=False, causal=False, guild=False, *, gu
     if guild:
         check = 'checkNumerical MinArc.SFX.' + base
     if not guild_only and any(r['name']=='neuralMatch' for r in rows):
-        check = 'checkGeneral MinArc.SFX.' + base
+        rank = rows[-1]['rank']
+        check = f'checkGeneral MinArc.SFX.{base} {rank}'
     if guild_only:
         check = 'checkNumerical (fun _ => [])'
     entries = ', '.join(f'⟨.{r["name"]}, {r["reader"]}, {r["payload"]}⟩' for r in rows)
@@ -312,10 +313,15 @@ def build(src, target, work, outcomes, verify=False, lean=False, regions=None, c
     from . import general_neural
     if general_neural.eligible(len(data)):
         profile += '-neural'
-        for model, name, payload in general_neural.offers(data):
+        for model, name, payload in general_neural.offers(data, regions):
             (work/'payload').write_bytes(payload)
             tiny(work, len(data), ['-DGENERAL_NEURAL', f'-DPROFILE={model}'])
-            trial(name, dict(payload=len(payload)))
+            costs = dict(payload=len(payload))
+            if model >= 2:
+                # The routing IDs are contiguous starting at zero.
+                costs.update(rank=max(payload[:256])+1, width=8 << (model-2),
+                             plan_bytes=257+4*payload[256])
+            trial(name, costs)
     i = choose([r['bytes'] for r in rows])
     winner = rows[i]
     claim = statement(len(data), rows, i, regions is not None, causal, guild)

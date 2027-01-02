@@ -36,6 +36,34 @@ class NeuralTests(unittest.TestCase):
                     (work/'payload').unlink()
                     self.assertEqual(sfx.tool(work, './image', data=b''), data)
 
+    def test_capacity_and_inheritance(self):
+        for rank, model in [(1, 2), (64, 2), (65, 3), (128, 3), (129, 4), (256, 4)]:
+            data = bytes(range(rank)) * 512
+            profile, plan, measured = neural.synthesize(data)
+            self.assertEqual((profile, measured), (model, rank))
+            self.assertEqual(max(plan[:256])+1, rank)
+        data = b'a'*16384 + b'b'*16384
+        _, plan, _ = neural.synthesize(data, [8192, 8192, 16384])
+        self.assertEqual(plan[256], 2)
+        self.assertEqual(int.from_bytes(plan[257:261], 'little'), 2*8192+1)
+        self.assertEqual(int.from_bytes(plan[261:], 'little'), 2*16384)
+        self.assertEqual(neural.synthesize(b'a'*8192 + b'\f' + b'b'*8192)[1][256], 1)
+
+    def test_document_replay(self):
+        for count in (32, 96, 192):
+            data = (bytes(range(count))*1024)[:32768] + b'\xff'*4096
+            model, plan, _ = neural.synthesize(data, [16384, 16384, 4096])
+            stream = neural.run('encode', model, len(data), plan + data)
+            payload = plan + stream
+            packet = neural.TAG + bytes([model]) + payload
+            self.assertEqual(neural.decode(packet, len(data)), data)
+            with tempfile.TemporaryDirectory() as td:
+                work = Path(td)
+                (work/'payload').write_bytes(payload)
+                sfx.tiny(work, len(data), ['-DGENERAL_NEURAL', f'-DPROFILE={model}'])
+                (work/'payload').unlink()
+                self.assertEqual(sfx.tool(work, './image', data=b''), data)
+
     def test_selection(self):
         data = b'one two three four five\n' * 1600
         best, prices = neural.choose(data, data)

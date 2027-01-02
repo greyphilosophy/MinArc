@@ -11,7 +11,7 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 ## Neural candidates in General
 
 Rebuild with `bash core/build.sh`. Both ordinary automatic compression and
-the default Linux x86-64 standalone search compare two additional models
+the default Linux x86-64 standalone search compare three neural candidates
 for 32 KiB through 64 MiB inclusive. General applies this range per member,
 and standalone search applies it to the whole input.
 
@@ -21,8 +21,28 @@ and standalone search applies it to the whole input.
   sixteen from prior bytes. It adapts learning rates using prediction
   errors and replenishes an eight-byte phrase table as novelty changes.
 
-Both train during decoding, without a Calgary dictionary or saved weights.
-They add two full encodes and can increase memory and runtime substantially.
+The third candidate synthesizes one of `synth8`, `synth16` and `synth32`.
+For each preceding byte, count successor bytes in the first 64 KiB,
+breaking ties toward the lowest byte. Each distinct modal successor gets a
+coordinate across eight experts. Choose the least listed width that fits.
+The 256-byte routing table, one boundary count byte and four bytes per
+boundary are part of the coded price. A spectral layer tracks residuals
+over 64, 256 and 1024 bit decisions and learns from completed decisions.
+
+For concatenated documents, `sfx --regions lengths.json` supplies explicit
+lengths. Without lengths both paths use form feeds with at least 4096 bytes
+on either side. Up to 255 cuts per member are recorded. At a cut, reset
+recurrent activations and retain embeddings. Keep output weights if
+neighboring byte histograms overlap by at least half, otherwise halve them.
+State does not cross separate archive members or invocations.
+
+`sfx --lean` checks the measured minimum and selected width against the
+reported modal count. The capacity theorem applies to separate coordinates
+for each observed mode. It makes no claim of optimal neural width for the
+file. The host measures the table and checks actual executable replay.
+
+All three train during decoding, without a Calgary dictionary or saved weights.
+They add three full encodes and can increase memory and runtime substantially.
 The larger profile reserves 72 MiB for embedding rows alone.
 Run `python3 test_general_neural.py` after building.
 

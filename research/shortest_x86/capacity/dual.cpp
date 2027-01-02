@@ -114,8 +114,10 @@ static U hashKey(U x){return x*2654435761u;}
 int main(){
     const U LENGTH=length();
 #ifndef ENCODE
+#ifndef GENERAL_SYNTH
     U code=0;
     for(int i=0;i<4;i++)code=code*256+nextByte();
+#endif
 #endif
 #elif defined(ENCODE)
 int main(){
@@ -133,8 +135,33 @@ __attribute__((force_align_arg_pointer))
 #endif
 void start(){
     auto src=packet;
+#ifndef GENERAL_SYNTH
     U code=0;
     for(int i=0;i<4;i++)code=code*256+*src++;
+#endif
+#endif
+#ifdef GENERAL_SYNTH
+#ifdef GENERAL_STREAM
+    auto readPlan=[](){return nextByte();};
+#else
+    auto readPlan=[&]()->U{if(src==packet_end)call(60,2);return *src++;};
+#endif
+    // Profile fixes W. Each prior byte addresses one expert/coordinate.
+    unsigned char routes[256];
+    for(auto &r:routes)r=readPlan();
+    U cuts[255], keep[255], documents=readPlan(), cursor=0;
+    for(U i=0;i<documents;i++){
+        U packed=0;
+        for(U b=0;b<32;b+=8)packed|=readPlan()<<b;
+        cuts[i]=packed>>1;
+        keep[i]=packed&1;
+    }
+    static constexpr unsigned char bands[]={7,1,0,4,0,8,0};
+    spectral::load(bands);
+#ifndef ENCODE
+    U code=0;
+    for(int i=0;i<4;i++)code=code*256+readPlan();
+#endif
 #endif
 #if SAT_BLOCK
     bool wide=true;
@@ -170,6 +197,21 @@ void start(){
 #endif
 #if TRANSFER
         resizeAt(pos);
+#endif
+#ifdef GENERAL_SYNTH
+        if(cursor<documents && pos==cuts[cursor]){
+            // Always keep learned embeddings. Retire transient state and
+            // discount output heads across a distribution change.
+            for(int j=0;j<K;j++){
+                for(int i=0;i<W;i++)hidden[j][i]=0;
+                if(!keep[cursor])for(auto &row:weights[j])
+                    for(float &w:row)w*=.5f;
+            }
+            ++cursor;
+            h=0;
+            match=0;
+        }
+        U routeId=routes[h&255];
 #endif
         // Retain K-8 shared slots. The final eight address one persistent
         // bank chosen entirely from preceding decoded bytes.
@@ -219,6 +261,9 @@ void start(){
             for(int i=0;i<active;i++){
                 seed=1664525*seed+1013904223;
                 float x=hidden[slot(j)][i]*((DIFFER&2)?((j&2)?.875f:.625f):.75f)+(int(seed>>24)-128)/1024.f;
+#ifdef GENERAL_SYNTH
+                if(U(j*W+i)==routeId)x+=.5f;
+#endif
                 for(U k:key)x+=rows[slot(j)][k][i];
 #if MATCH_FEATURE
                 if(feature)x+=rows[slot(j)][feature][i];
@@ -320,7 +365,11 @@ void start(){
             for(float v:p)q+=v;
             q/=K;
 #endif
-            U prob=1+U(q*65533), mid=lo+((unsigned long long)(hi-lo)*prob>>16);
+            U prob=1+U(q*65533);
+#ifdef GENERAL_SYNTH
+            prob=spectral::forecast(prob,65536);
+#endif
+            U mid=lo+((unsigned long long)(hi-lo)*prob>>16);
 #ifdef ENCODE
             U y=(byte>>bit)&1;
 #ifdef CAPACITY_TRACE
@@ -348,6 +397,9 @@ void start(){
 #endif
 #else
             U y=code<=mid;
+#endif
+#ifdef GENERAL_SYNTH
+            spectral::learn(y);
 #endif
 #if PHASE_ERRORS
         misses+=(y!=(prob>=32768));

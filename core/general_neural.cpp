@@ -23,6 +23,12 @@
 #define GENERAL_PHRASES 1
 #define WINDOW 8
 #define ADAPT 1
+#elif PROFILE >= 2 && PROFILE <= 4
+#define GENERAL_SYNTH 1
+#define PARALLEL 8
+#define EXPERT_WIDTH (8 << (PROFILE-2))
+#define DIFFER 5
+#include "general_spectral.h"
 #else
 #error Unknown General neural profile
 #endif
@@ -42,7 +48,7 @@ static unsigned length() {
     if (n<4 || n>limit) std::exit(2);
     return n;
 }
-#ifndef ENCODE
+#if !defined(ENCODE) || defined(GENERAL_SYNTH)
 static unsigned nextByte() {
     int c=getchar();
     if (c==EOF) std::exit(2);
