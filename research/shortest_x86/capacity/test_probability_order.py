@@ -44,3 +44,21 @@ class ProbabilityTests(unittest.TestCase):
         self.assertEqual(order.check(lengths, plans, rows), 0)
         with self.assertRaises(ValueError):
             order.certificate(lengths, plans, rows[:-1])
+
+    @unittest.skipUnless(shutil.which("lean"), "requires Lean 4.19")
+    def test_calgary_ledger(self):
+        # Check the measured menu without redistributing Calgary or an ELF.
+        import json
+        from pathlib import Path
+        report = json.loads(Path(__file__).with_name('probability-order.json').read_text())
+        self.assertIs(report['probability'], True)
+        self.assertEqual(len(report['lengths']), 14)
+        rows = report['rows']
+        self.assertEqual(len(rows), 12)
+        plans = [(r['name'], r['mode'], r['spans']) for r in rows]
+        idx = order.check(report['lengths'], plans, rows)
+        self.assertEqual(idx, report['winner'])
+        self.assertEqual(rows[idx]['total'], min(n for r in rows for n in r['builds'].values()))
+        self.assertTrue(all(r['decode'] is not None for r in rows
+                            if r['total'] == rows[idx]['total'] or
+                            r['name'] in ('conditional', 'probability')))
