@@ -1,6 +1,9 @@
 // MODE 0 single, 1 parallel, 2 residual, 3 specialized, 4 learned gate, 5 gated pairs.
 #ifdef ENCODE
 #include <cstdio>
+#ifdef TOKEN_TRACE
+static FILE *traceFile;
+#endif
 #ifdef GUIDE
 #include <cmath>
 static double loss[4];
@@ -73,6 +76,10 @@ static float dot(float *a,float *b,int n=active){
 static U hashKey(U x){return x*2654435761u;}
 #ifdef ENCODE
 int main(){
+#ifdef TOKEN_TRACE
+    traceFile=fopen("observed.bin","wb");
+    if(!traceFile)return 2;
+#endif
 #ifdef PROFILE_SECTIONS
     U emitted=0,section=1;
 #endif
@@ -205,6 +212,10 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             U prob=1+U(q*65533), mid=lo+((unsigned long long)(hi-lo)*prob>>16);
 #ifdef ENCODE
             U y=(byte>>bit)&1;
+#ifdef TOKEN_TRACE
+            unsigned short observed=y?prob:65536-prob;
+            fwrite(&observed,2,1,traceFile);
+#endif
 #ifdef GUIDE
             U part=pos/(LENGTH/4);
             loss[part<3?part:3]-=std::log2((y?prob:65536-prob)/65536.);
@@ -400,10 +411,34 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
     for(double v:loss)fprintf(stderr,"%.10f ",v);
 #endif
+#ifdef TOKEN_TRACE
+    if(fclose(traceFile))return 3;
+#endif
     for(int i=0;i<4;i++){putchar(lo>>24);lo<<=8;}
 #else
-    for(U off=0;off<LENGTH;){
-        long n=call(1,1,result+off,LENGTH-off);
+#ifdef TOKEN_OUTPUT
+    // Prefix contains an escape byte and sixteen four-byte phrases.
+    static unsigned char restored[TOKEN_OUTPUT];
+    U used=0;
+    for(U i=65;i<LENGTH;){
+        U c=result[i++], id=0;
+        if(c==result[0]){
+            if(i==LENGTH)call(60,2);
+            id=result[i++];
+        }
+        if(id>16 || used+(id?4:1)>TOKEN_OUTPUT)call(60,2);
+        if(id)for(U j=0;j<4;++j)restored[used++]=result[4*id-3+j];
+        else restored[used++]=c;
+    }
+    if(used!=TOKEN_OUTPUT)call(60,2);
+    auto output=restored;
+    constexpr U size=TOKEN_OUTPUT;
+#else
+    auto output=result;
+    constexpr U size=LENGTH;
+#endif
+    for(U off=0;off<size;){
+        long n=call(1,1,output+off,size-off);
         if(n<=0)call(60,1);
         off+=n;
     }

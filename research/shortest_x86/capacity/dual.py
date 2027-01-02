@@ -41,13 +41,18 @@ def candidate(data, mode):
     return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
 
 
-def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, regional=None):
+def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, regional=None, observed=None, restore=None):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         architecture, count, width = plan
+        expected = data if restore is None else restore
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
                  f'-DAUX_END={aux[0]}', f'-DAUX_RATE={aux[1]}', f'-DAUX_FOLD={aux[2]}',
                  f'-DTRANSFER={transfer}', f'-fno-math-errno', f'-DSAT_DECAY={int(decay)}', f'-DSAT_BLOCK={block}', f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
+        if observed is not None:
+            flags.append("-DTOKEN_TRACE")
+        if restore is not None:
+            flags.append(f"-DTOKEN_OUTPUT={len(restore)}")
         if regional is not None:
             boost,persistence=regional
             if not (phase and phase[2] and guide==(8,1) and 1<=boost<=64 and 0<=persistence<=449):
@@ -67,8 +72,12 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
         subprocess.run([*flags, '-O3', '-DENCODE', SOURCE, '-o', 'encode'],
                        cwd=work, check=True)
         start = time.monotonic()
-        encoded = subprocess.run([work/'encode'], input=data, capture_output=True, check=True, timeout=900)
+        encoded = subprocess.run([work/'encode'], cwd=work, input=data, capture_output=True, check=True, timeout=900)
         packet = encoded.stdout
+        if observed is not None:
+            observed.extend((work/"observed.bin").read_bytes())
+            if len(observed) != 16*len(data):
+                raise ValueError("invalid trace length")
         encode = round(time.monotonic()-start, 3)
         (work/'payload').write_bytes(packet)
         image = work/'image'
@@ -85,7 +94,7 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
         image.write_bytes(builds[chosen])
         # Second PT_LOAD reserves the model and complete output buffer.
         ram, = struct.unpack_from('<Q', builds[chosen], 64+56+40)
-        elapsed = replay(image, data) if verify else None
+        elapsed = replay(image, expected) if verify else None
         blob = image.read_bytes()
         trace = {"decisions": encoded.stderr.decode()} if block else {}
         if guide is not None:
