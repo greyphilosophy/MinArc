@@ -73,6 +73,13 @@ static float dot(float *a,float *b,int n=active){
 #if TRANSFER
 #include "transfer.h"
 #endif
+#if MATCH_FEATURE
+// Entries point at the next byte after an earlier four-byte context.
+static U last[1<<18];
+#ifdef ENCODE
+static unsigned char result[LENGTH];
+#endif
+#endif
 static U hashKey(U x){return x*2654435761u;}
 #ifdef ENCODE
 int main(){
@@ -109,6 +116,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
 #endif
     U lo=0,hi=~0u,h=0;
+#if MATCH_FEATURE
+    U match=0;
+#endif
     for(U pos=0;pos<LENGTH;pos++){
 #ifdef ENCODE
         int byte=getchar();
@@ -121,6 +131,20 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if TRANSFER
         resizeAt(pos);
 #endif
+#if MATCH_FEATURE
+        U &slot=last[hashKey(h)>>14];
+        if(!match){
+            match=slot;
+            U context=0;
+            if(match){
+                for(U t=4;t;t--)context=context*256+result[match-t];
+                if(context!=h)match=0;
+            }
+        }
+        if(pos>=4)slot=pos;
+        // The unused embedding rows start at 16640 + 8192.
+        U feature=match?24832+result[match]:0;
+#endif
         U key[3]={h&255,256+(hashKey(h&65535)>>18),16640+(hashKey(h)>>19)};
         for(int j=0;j<K;j++){
 #if DIFFER & 4
@@ -131,6 +155,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 seed=1664525*seed+1013904223;
                 float x=hidden[j][i]*((DIFFER&2)?((j&2)?.875f:.625f):.75f)+(int(seed>>24)-128)/1024.f;
                 for(U k:key)x+=rows[j][k][i];
+#if MATCH_FEATURE
+                if(feature)x+=rows[j][feature][i];
+#endif
                 hidden[j][i]=x/(1+__builtin_fabsf(x));
             }
         }
@@ -336,6 +363,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             }
 #endif
             float a=1-__builtin_fabsf(hidden[j][i]);
+#if MATCH_FEATURE
+            if(feature)rows[j][feature][i]+=.015625f*a*a*grad[j][i];
+#endif
             for(U k:key)rows[j][k][i]+=.015625f*a*a*grad[j][i];
         }
 #if SAT_BLOCK
@@ -400,7 +430,10 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             ++section;
         }
 #endif
-#ifndef ENCODE
+#if MATCH_FEATURE
+        match=(MATCH_FEATURE==2 && match && result[match]==node-256)?match+1:0;
+#endif
+#if !defined(ENCODE) || MATCH_FEATURE
         result[pos]=node-256;
 #endif
     }
