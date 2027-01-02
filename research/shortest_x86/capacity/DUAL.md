@@ -100,3 +100,31 @@ Both use the same reader size, but the winner reserves 59,916,675
 data bytes compared with 140,233,475. Widths 103 and 105 cost
 245,934 and 245,932. The arc is locally useful but has a second
 descent toward the upper boundary. No claim extends beyond width 256.
+
+## Discrete slopes and scale
+
+WidthSweep.lean uses the forward difference f(i+1) − f(i). Opposite
+one-sided signs characterize weak local extrema. The slope of the
+complete price splits exactly into stream and reader contributions.
+For slopes increasing by between m and M per step (0 < m ≤ M), if the
+first nonnegative slope is d+1 steps from i, then
+d m < −slope(i) ≤ (d+1) M. Apply the same result to negative prices
+for peaks. These hypotheses are local requirements, not assumed for
+the measured curve. In particular the steps into 96 and 103 each save
+one byte despite their very different distances from 104.
+
+To distinguish small fluctuations from larger excursions, start tracking
+a running low and switch to tracking a high only after a rise of at least
+the chosen byte threshold, and conversely for a fall. Record the first
+width attaining the extreme. Thresholds are descriptive choices. An
+unconfirmed final descent is excluded, so the endpoint 256 remains open.
+
+| Reversal threshold | ELF turns | Stream turns |
+|---|---|---|
+| 1 byte | 80 | 79 |
+| 10 bytes | 64, 65, 104, 160, 170, 202, 245, 251 | 104, 160, 170, 202, 245 |
+| 16 bytes | 104, 160, 170, 202 | 104, 160, 170, 202 |
+| 20 bytes | 104, 160 | 104, 160 |
+
+The scan describes these measured prices. It cannot identify the causal
+mechanism, extrapolate past width 256 or certify a new router.

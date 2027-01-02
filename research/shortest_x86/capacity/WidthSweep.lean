@@ -302,3 +302,100 @@ theorem minimum : ∀ r ∈ measured, 245930 ≤ r.best :=
 theorem attained : (measured[103]?.map Price.best) = some 245930 := by decide
 
 end MinArc.WidthSweep
+
+namespace MinArc.WidthSweep
+
+-- f is a byte price on integer widths. Negating f exchanges peaks and valleys.
+def slope (f : Nat → Int) (i : Nat) := f (i+1) - f i
+
+theorem valley (f : Nat → Int) (i : Nat) :
+    (slope f i ≤ 0 ∧ 0 ≤ slope f (i+1)) ↔
+    (f (i+1) ≤ f i ∧ f (i+1) ≤ f (i+1+1)) := by
+  simp only [slope]; omega
+
+theorem peak (f : Nat → Int) (i : Nat) :
+    (0 ≤ slope f i ∧ slope f (i+1) ≤ 0) ↔
+    (f i ≤ f (i+1) ∧ f (i+1+1) ≤ f (i+1)) := by
+  simp only [slope]; omega
+
+theorem splitSlope (stream reader : Nat → Int) (i : Nat) :
+    slope (fun j => stream j + reader j) i =
+      slope stream i + slope reader i := by
+  simp only [slope]; omega
+
+-- A quantitative distance bracket needs bounds across the whole approach.
+theorem growth (g : Nat → Int) (i n : Nat) (m M : Int)
+    (h : ∀ k < n, m ≤ g (i+k+1) - g (i+k) ∧ g (i+k+1) - g (i+k) ≤ M) :
+    n*m ≤ g (i+n) - g i ∧ g (i+n) - g i ≤ n*M := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have prev := ih (fun k hk => h k (by omega))
+    have last := h n (by omega)
+    simp only [Int.natCast_succ, Int.add_mul, Int.one_mul, ← Nat.add_assoc]
+    omega
+
+-- First nonnegative slope is d+1 steps away. For positive m and M,
+-- the lower and upper inequalities bracket that distance without division.
+theorem distance (f : Nat → Int) (i d : Nat) (m M : Int)
+    (_hm : 0 < m) (_hM : m ≤ M)
+    (h : ∀ k < d+1, m ≤ slope f (i+k+1) - slope f (i+k) ∧
+      slope f (i+k+1) - slope f (i+k) ≤ M)
+    (before : slope f (i+d) < 0) (after : 0 ≤ slope f (i+d+1)) :
+    d*m < -slope f i ∧ -slope f i ≤ ((d:Int)+1)*M := by
+  have a := growth (slope f) i d m M (fun k hk => h k (by omega))
+  have b := growth (slope f) i (d+1) m M h
+  simp only [Int.natCast_succ, ← Nat.add_assoc] at b
+  omega
+
+-- Signed excursion since the running low (or high). A reversal of
+-- threshold bytes confirms the earlier extreme, keeping the first tie.
+structure Scan where
+  low : Bool
+  pos : Nat
+  value : Int
+  turns : List Nat
+
+def advance (threshold : Nat) (s : Scan) (p : Nat × Int) : Scan :=
+  let rise := if s.low then p.2 - s.value else s.value - p.2
+  if rise < 0 then {s with pos := p.1, value := p.2}
+  else if rise ≥ (threshold:Int) then
+    ⟨!s.low, p.1, p.2, s.pos :: s.turns⟩
+  else s
+
+def scan (threshold : Nat) : List Nat → Nat → Scan → List Nat
+  | [], _, s => s.turns.reverse
+  | x :: xs, i, s =>
+    match advance threshold s (i,x) with
+    | ⟨low,pos,value,ts⟩ => scan threshold xs (i+1) ⟨low,pos,value,ts⟩
+
+def turns (threshold : Nat) (values : List Nat) : List Nat :=
+  match values with
+  | [] => []
+  | x :: xs => scan threshold xs 2 ⟨true,1,x,[]⟩
+
+def full := measured.map Price.best
+
+def streams : List Nat := [260964, 256981, 253472, 251247, 250277, 249316, 248607, 248071, 247646, 247282, 246943, 246694, 246428, 246237, 246020, 245880, 245772, 245619, 245524, 245430, 245328, 245254, 245190, 245103, 245059, 245009, 244959, 244917, 244859, 244827, 244795, 244767, 244748, 244714, 244700, 244680, 244655, 244638, 244626, 244597, 244567, 244534, 244517, 244503, 244477, 244476, 244458, 244444, 244430, 244420, 244401, 244387, 244371, 244356, 244355, 244334, 244330, 244320, 244309, 244308, 244301, 244297, 244292, 244286, 244281, 244278, 244269, 244270, 244263, 244262, 244257, 244259, 244260, 244255, 244238, 244232, 244228, 244227, 244223, 244223, 244220, 244216, 244216, 244214, 244213, 244212, 244211, 244213, 244205, 244205, 244201, 244198, 244198, 244196, 244198, 244197, 244196, 244192, 244192, 244198, 244196, 244191, 244190, 244186, 244188, 244189, 244191, 244191, 244191, 244190, 244194, 244194, 244192, 244192, 244197, 244199, 244198, 244198, 244201, 244203, 244204, 244204, 244198, 244199, 244198, 244196, 244196, 244199, 244201, 244200, 244199, 244201, 244200, 244201, 244197, 244198, 244196, 244199, 244197, 244196, 244198, 244198, 244198, 244200, 244199, 244201, 244201, 244204, 244203, 244204, 244205, 244203, 244203, 244202, 244203, 244206, 244205, 244205, 244206, 244207, 244205, 244204, 244206, 244203, 244202, 244204, 244207, 244207, 244202, 244185, 244188, 244190, 244190, 244190, 244190, 244191, 244195, 244194, 244196, 244195, 244196, 244191, 244193, 244193, 244192, 244192, 244190, 244192, 244193, 244194, 244196, 244198, 244197, 244194, 244196, 244195, 244197, 244198, 244202, 244202, 244202, 244204, 244194, 244193, 244191, 244191, 244192, 244193, 244196, 244197, 244196, 244196, 244196, 244196, 244196, 244195, 244192, 244191, 244190, 244191, 244193, 244191, 244192, 244191, 244190, 244191, 244189, 244190, 244190, 244191, 244192, 244190, 244192, 244193, 244192, 244192, 244188, 244185, 244187, 244187, 244187, 244182, 244183, 244183, 244180, 244181, 244185, 244184, 244185, 244189, 244190, 244189, 244188, 244186, 244186, 244187]
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 8000000
+
+theorem scale :
+    (turns 1 full).length = 80 ∧ (turns 1 streams).length = 79 ∧
+    turns 10 full = [64,65,104,160,170,202,245,251] ∧
+    turns 10 streams = [104,160,170,202,245] ∧
+    turns 16 full = [104,160,170,202] ∧
+    turns 16 streams = [104,160,170,202] ∧
+    turns 20 full = [104,160] ∧ turns 20 streams = [104,160] := by decide
+
+-- Convert the one-based measured width to a list index.
+def cost (w : Nat) : Int := (full[w-1]?.getD 0 : Nat)
+
+theorem approach :
+    slope cost 95 = -1 ∧ slope cost 102 = -1 ∧
+    slope cost 103 = -4 ∧ slope cost 104 = 2 ∧
+    cost 96 - cost 104 = 11 ∧ cost 103 - cost 104 = 4 ∧
+    cost 160 - cost 104 = 37 ∧ cost 256 - cost 104 = 1 := by decide
+
+end MinArc.WidthSweep

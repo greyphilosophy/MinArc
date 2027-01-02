@@ -20,6 +20,8 @@ class SweepTests(unittest.TestCase):
         self.assertEqual(winners, [r['width'] for r in report['verified']])
         lean = (here/'WidthSweep.lean').read_text()
         self.assertIn(f'validate {winners} {size} 1 measured', lean)
+        streams = lean.split("def streams : List Nat := ", 1)[1].splitlines()[0]
+        self.assertEqual(json.loads(streams), [r[1] for r in rows])
         prices = re.findall(r'⟨(\d+),(\d+),(\d+),(\d+)⟩', lean)
         self.assertEqual([list(map(int, p)) for p in prices],
                          [[w, a, b, c] for w, _, a, b, c in rows])
