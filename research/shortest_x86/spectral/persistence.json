@@ -1,0 +1,869 @@
+{
+  "book1": {
+    "decisions": 5031488,
+    "implied": 0,
+    "policies": {
+      "teacher": {
+        "stream": 179485,
+        "bits": 0.0
+      },
+      "energy": {
+        "stream": 179486,
+        "bits": -12.054273630239
+      },
+      "repeat": {
+        "stream": 179486,
+        "bits": -6.773177341988
+      },
+      "earned": {
+        "stream": 179486,
+        "bits": -9.276863173712
+      },
+      "both": {
+        "stream": 179485,
+        "bits": -4.67573910497
+      },
+      "invert_all": {
+        "stream": 179485,
+        "bits": -0.671001391836
+      },
+      "silence_reversals": {
+        "stream": 179486,
+        "bits": -7.41505336915
+      },
+      "invert_reversals": {
+        "stream": 179486,
+        "bits": -6.91010051913
+      },
+      "signed_score": {
+        "stream": 179486,
+        "bits": -11.678705925188
+      },
+      "rotate_phase": {
+        "stream": 179486,
+        "bits": -7.629349418346
+      }
+    },
+    "bins": {
+      "1918": {
+        "frames": 19069,
+        "positive": 9507,
+        "negative": 9561,
+        "bits": -1.476375527226
+      },
+      "460": {
+        "frames": 18070,
+        "positive": 8877,
+        "negative": 9186,
+        "bits": -0.914228011298
+      },
+      "1556": {
+        "frames": 18971,
+        "positive": 9312,
+        "negative": 9658,
+        "bits": -1.821143408556
+      },
+      "16": {
+        "frames": 17440,
+        "positive": 8445,
+        "negative": 8962,
+        "bits": -0.789335729108
+      },
+      "32": {
+        "frames": 14130,
+        "positive": 7034,
+        "negative": 7093,
+        "bits": -1.227891679904
+      },
+      "64": {
+        "frames": 16606,
+        "positive": 8267,
+        "negative": 8336,
+        "bits": -2.178082254187
+      },
+      "128": {
+        "frames": 18847,
+        "positive": 9422,
+        "negative": 9424,
+        "bits": -2.309221449871
+      },
+      "256": {
+        "frames": 17190,
+        "positive": 8619,
+        "negative": 8567,
+        "bits": 0.428729189792
+      },
+      "512": {
+        "frames": 21436,
+        "positive": 10396,
+        "negative": 11035,
+        "bits": -1.834406525684
+      },
+      "768": {
+        "frames": 18169,
+        "positive": 9112,
+        "negative": 9056,
+        "bits": -0.527400504244
+      },
+      "1024": {
+        "frames": 18815,
+        "positive": 9535,
+        "negative": 9280,
+        "bits": -1.501378722318
+      }
+    },
+    "transitions": {
+      "positive": {
+        "negative": 57361,
+        "zero": 0,
+        "positive": 57155
+      },
+      "negative": {
+        "negative": 42203,
+        "zero": 0,
+        "positive": 42020
+      },
+      "zero": {
+        "negative": 0,
+        "zero": 0,
+        "positive": 0
+      }
+    },
+    "centered": {
+      "64": {
+        "1": {
+          "starts": 78616,
+          "matches": 8418,
+          "aligned": 4188,
+          "independent_numerator": 665026392
+        },
+        "2": {
+          "starts": 78615,
+          "matches": 8371,
+          "aligned": 4163,
+          "independent_numerator": 665008709
+        },
+        "4": {
+          "starts": 78613,
+          "matches": 8676,
+          "aligned": 4240,
+          "independent_numerator": 664971659
+        },
+        "8": {
+          "starts": 78609,
+          "matches": 8501,
+          "aligned": 4237,
+          "independent_numerator": 664901551
+        }
+      },
+      "256": {
+        "1": {
+          "starts": 19653,
+          "matches": 1810,
+          "aligned": 925,
+          "independent_numerator": 35335567
+        },
+        "2": {
+          "starts": 19652,
+          "matches": 1783,
+          "aligned": 887,
+          "independent_numerator": 35331658
+        },
+        "4": {
+          "starts": 19650,
+          "matches": 1672,
+          "aligned": 861,
+          "independent_numerator": 35324467
+        },
+        "8": {
+          "starts": 19646,
+          "matches": 1739,
+          "aligned": 849,
+          "independent_numerator": 35310324
+        }
+      },
+      "1024": {
+        "1": {
+          "starts": 4912,
+          "matches": 472,
+          "aligned": 228,
+          "independent_numerator": 2217769
+        },
+        "2": {
+          "starts": 4911,
+          "matches": 458,
+          "aligned": 210,
+          "independent_numerator": 2216717
+        },
+        "4": {
+          "starts": 4909,
+          "matches": 401,
+          "aligned": 205,
+          "independent_numerator": 2214976
+        },
+        "8": {
+          "starts": 4905,
+          "matches": 431,
+          "aligned": 227,
+          "independent_numerator": 2211301
+        }
+      }
+    },
+    "persistence": {
+      "64": {
+        "1": {
+          "starts": 78616,
+          "matches": 7468,
+          "aligned": 3714,
+          "independent_numerator": 589219816
+        },
+        "2": {
+          "starts": 78615,
+          "matches": 7504,
+          "aligned": 3732,
+          "independent_numerator": 589205301
+        },
+        "4": {
+          "starts": 78613,
+          "matches": 7685,
+          "aligned": 3748,
+          "independent_numerator": 589173265
+        },
+        "8": {
+          "starts": 78609,
+          "matches": 7506,
+          "aligned": 3769,
+          "independent_numerator": 589109740
+        }
+      },
+      "256": {
+        "1": {
+          "starts": 19653,
+          "matches": 1810,
+          "aligned": 927,
+          "independent_numerator": 35334592
+        },
+        "2": {
+          "starts": 19652,
+          "matches": 1794,
+          "aligned": 891,
+          "independent_numerator": 35330683
+        },
+        "4": {
+          "starts": 19650,
+          "matches": 1668,
+          "aligned": 856,
+          "independent_numerator": 35323485
+        },
+        "8": {
+          "starts": 19646,
+          "matches": 1735,
+          "aligned": 847,
+          "independent_numerator": 35309345
+        }
+      },
+      "1024": {
+        "1": {
+          "starts": 4912,
+          "matches": 472,
+          "aligned": 228,
+          "independent_numerator": 2217799
+        },
+        "2": {
+          "starts": 4911,
+          "matches": 459,
+          "aligned": 211,
+          "independent_numerator": 2216747
+        },
+        "4": {
+          "starts": 4909,
+          "matches": 401,
+          "aligned": 205,
+          "independent_numerator": 2215004
+        },
+        "8": {
+          "starts": 4905,
+          "matches": 431,
+          "aligned": 227,
+          "independent_numerator": 2211329
+        }
+      }
+    }
+  },
+  "obj2": {
+    "decisions": 1974520,
+    "implied": 8064,
+    "policies": {
+      "teacher": {
+        "stream": 42820,
+        "bits": 0.0
+      },
+      "energy": {
+        "stream": 42819,
+        "bits": 6.749159156432
+      },
+      "repeat": {
+        "stream": 42819,
+        "bits": 3.107637392107
+      },
+      "earned": {
+        "stream": 42819,
+        "bits": 6.131642983976
+      },
+      "both": {
+        "stream": 42819,
+        "bits": 3.7610454296
+      },
+      "invert_all": {
+        "stream": 42821,
+        "bits": -10.19850959995
+      },
+      "silence_reversals": {
+        "stream": 42819,
+        "bits": 4.744317851817
+      },
+      "invert_reversals": {
+        "stream": 42819,
+        "bits": 1.627526427533
+      },
+      "signed_score": {
+        "stream": 42819,
+        "bits": 4.222481260236
+      },
+      "rotate_phase": {
+        "stream": 42819,
+        "bits": 1.897141083435
+      }
+    },
+    "bins": {
+      "768": {
+        "frames": 8107,
+        "positive": 3804,
+        "negative": 3855,
+        "bits": 1.900005200789
+      },
+      "1792": {
+        "frames": 10848,
+        "positive": 5121,
+        "negative": 5063,
+        "bits": 0.829682267568
+      },
+      "489": {
+        "frames": 6988,
+        "positive": 3238,
+        "negative": 3387,
+        "bits": -0.228099517583
+      },
+      "16": {
+        "frames": 6627,
+        "positive": 2859,
+        "negative": 3236,
+        "bits": -0.418767323452
+      },
+      "32": {
+        "frames": 5460,
+        "positive": 2443,
+        "negative": 2667,
+        "bits": 0.52680007063
+      },
+      "64": {
+        "frames": 6423,
+        "positive": 2999,
+        "negative": 3051,
+        "bits": 0.521027839726
+      },
+      "128": {
+        "frames": 6248,
+        "positive": 2849,
+        "negative": 2990,
+        "bits": 0.194455345307
+      },
+      "256": {
+        "frames": 7110,
+        "positive": 3308,
+        "negative": 3468,
+        "bits": 1.916320321628
+      },
+      "512": {
+        "frames": 9088,
+        "positive": 4276,
+        "negative": 4351,
+        "bits": 0.134746647364
+      },
+      "1024": {
+        "frames": 9519,
+        "positive": 4259,
+        "negative": 4624,
+        "bits": 0.769364194686
+      }
+    },
+    "transitions": {
+      "positive": {
+        "negative": 21044,
+        "zero": 0,
+        "positive": 21894
+      },
+      "negative": {
+        "negative": 16780,
+        "zero": 0,
+        "positive": 16699
+      },
+      "zero": {
+        "negative": 0,
+        "zero": 0,
+        "positive": 0
+      }
+    },
+    "centered": {
+      "64": {
+        "1": {
+          "starts": 30850,
+          "matches": 4062,
+          "aligned": 2098,
+          "independent_numerator": 120601634
+        },
+        "2": {
+          "starts": 30849,
+          "matches": 4127,
+          "aligned": 2258,
+          "independent_numerator": 120594890
+        },
+        "4": {
+          "starts": 30847,
+          "matches": 4045,
+          "aligned": 2165,
+          "independent_numerator": 120576010
+        },
+        "8": {
+          "starts": 30843,
+          "matches": 3987,
+          "aligned": 2106,
+          "independent_numerator": 120543712
+        }
+      },
+      "256": {
+        "1": {
+          "starts": 7711,
+          "matches": 876,
+          "aligned": 472,
+          "independent_numerator": 6211074
+        },
+        "2": {
+          "starts": 7710,
+          "matches": 847,
+          "aligned": 450,
+          "independent_numerator": 6209594
+        },
+        "4": {
+          "starts": 7708,
+          "matches": 869,
+          "aligned": 454,
+          "independent_numerator": 6206206
+        },
+        "8": {
+          "starts": 7704,
+          "matches": 847,
+          "aligned": 440,
+          "independent_numerator": 6200001
+        }
+      },
+      "1024": {
+        "1": {
+          "starts": 1927,
+          "matches": 211,
+          "aligned": 114,
+          "independent_numerator": 392236
+        },
+        "2": {
+          "starts": 1926,
+          "matches": 237,
+          "aligned": 143,
+          "independent_numerator": 391876
+        },
+        "4": {
+          "starts": 1924,
+          "matches": 209,
+          "aligned": 124,
+          "independent_numerator": 391082
+        },
+        "8": {
+          "starts": 1920,
+          "matches": 215,
+          "aligned": 119,
+          "independent_numerator": 389511
+        }
+      }
+    },
+    "persistence": {
+      "64": {
+        "1": {
+          "starts": 30850,
+          "matches": 3721,
+          "aligned": 1895,
+          "independent_numerator": 106914281
+        },
+        "2": {
+          "starts": 30849,
+          "matches": 3753,
+          "aligned": 1943,
+          "independent_numerator": 106908478
+        },
+        "4": {
+          "starts": 30847,
+          "matches": 3648,
+          "aligned": 2007,
+          "independent_numerator": 106891143
+        },
+        "8": {
+          "starts": 30843,
+          "matches": 3649,
+          "aligned": 1951,
+          "independent_numerator": 106862567
+        }
+      },
+      "256": {
+        "1": {
+          "starts": 7711,
+          "matches": 879,
+          "aligned": 474,
+          "independent_numerator": 6211615
+        },
+        "2": {
+          "starts": 7710,
+          "matches": 843,
+          "aligned": 447,
+          "independent_numerator": 6210134
+        },
+        "4": {
+          "starts": 7708,
+          "matches": 868,
+          "aligned": 453,
+          "independent_numerator": 6206748
+        },
+        "8": {
+          "starts": 7704,
+          "matches": 845,
+          "aligned": 439,
+          "independent_numerator": 6200543
+        }
+      },
+      "1024": {
+        "1": {
+          "starts": 1927,
+          "matches": 211,
+          "aligned": 114,
+          "independent_numerator": 392236
+        },
+        "2": {
+          "starts": 1926,
+          "matches": 237,
+          "aligned": 143,
+          "independent_numerator": 391876
+        },
+        "4": {
+          "starts": 1924,
+          "matches": 209,
+          "aligned": 125,
+          "independent_numerator": 391082
+        },
+        "8": {
+          "starts": 1920,
+          "matches": 215,
+          "aligned": 119,
+          "independent_numerator": 389511
+        }
+      }
+    }
+  },
+  "pic": {
+    "decisions": 4105728,
+    "implied": 0,
+    "policies": {
+      "teacher": {
+        "stream": 18253,
+        "bits": 0.0
+      },
+      "energy": {
+        "stream": 18253,
+        "bits": -0.583494228802
+      },
+      "repeat": {
+        "stream": 18253,
+        "bits": 0.171293939187
+      },
+      "earned": {
+        "stream": 18253,
+        "bits": 0.308938605189
+      },
+      "both": {
+        "stream": 18253,
+        "bits": 0.290971090193
+      },
+      "invert_all": {
+        "stream": 18253,
+        "bits": -0.030916396471
+      },
+      "silence_reversals": {
+        "stream": 18253,
+        "bits": 0.133441989617
+      },
+      "invert_reversals": {
+        "stream": 18253,
+        "bits": 0.550830603505
+      },
+      "signed_score": {
+        "stream": 18253,
+        "bits": 0.980316526628
+      },
+      "rotate_phase": {
+        "stream": 18253,
+        "bits": -0.069727738342
+      }
+    },
+    "bins": {
+      "1966": {
+        "frames": 34197,
+        "positive": 3420,
+        "negative": 3458,
+        "bits": -0.413265316182
+      },
+      "387": {
+        "frames": 7116,
+        "positive": 1356,
+        "negative": 1414,
+        "bits": 0.037008728656
+      },
+      "947": {
+        "frames": 6964,
+        "positive": 1474,
+        "negative": 1634,
+        "bits": 0.13728903101
+      },
+      "16": {
+        "frames": 50800,
+        "positive": 4053,
+        "negative": 5187,
+        "bits": -0.162379902852
+      },
+      "32": {
+        "frames": 5500,
+        "positive": 884,
+        "negative": 1103,
+        "bits": -0.133620269081
+      },
+      "64": {
+        "frames": 5622,
+        "positive": 1048,
+        "negative": 1251,
+        "bits": -0.300692945873
+      },
+      "128": {
+        "frames": 5666,
+        "positive": 1187,
+        "negative": 1350,
+        "bits": 0.018002282101
+      },
+      "256": {
+        "frames": 5831,
+        "positive": 1179,
+        "negative": 1342,
+        "bits": -0.26042138924
+      },
+      "512": {
+        "frames": 10175,
+        "positive": 1763,
+        "negative": 2182,
+        "bits": 0.124628451007
+      },
+      "768": {
+        "frames": 6538,
+        "positive": 1352,
+        "negative": 1391,
+        "bits": -0.033612176432
+      },
+      "1024": {
+        "frames": 8066,
+        "positive": 1649,
+        "negative": 1774,
+        "bits": 0.31625414798
+      }
+    },
+    "transitions": {
+      "positive": {
+        "negative": 25125,
+        "zero": 2619,
+        "positive": 26212
+      },
+      "negative": {
+        "negative": 25792,
+        "zero": 3109,
+        "positive": 22043
+      },
+      "zero": {
+        "negative": 2561,
+        "zero": 36281,
+        "positive": 2730
+      }
+    },
+    "centered": {
+      "64": {
+        "1": {
+          "starts": 32779,
+          "matches": 7685,
+          "aligned": 1747,
+          "independent_numerator": 161499171
+        },
+        "2": {
+          "starts": 32779,
+          "matches": 5766,
+          "aligned": 4255,
+          "independent_numerator": 151089003
+        },
+        "4": {
+          "starts": 32779,
+          "matches": 4020,
+          "aligned": 2604,
+          "independent_numerator": 131306219
+        },
+        "8": {
+          "starts": 32779,
+          "matches": 4070,
+          "aligned": 2650,
+          "independent_numerator": 124020201
+        }
+      },
+      "256": {
+        "1": {
+          "starts": 10493,
+          "matches": 1207,
+          "aligned": 668,
+          "independent_numerator": 13253629
+        },
+        "2": {
+          "starts": 10493,
+          "matches": 1254,
+          "aligned": 720,
+          "independent_numerator": 12209626
+        },
+        "4": {
+          "starts": 10493,
+          "matches": 1116,
+          "aligned": 604,
+          "independent_numerator": 11508228
+        },
+        "8": {
+          "starts": 10493,
+          "matches": 1092,
+          "aligned": 618,
+          "independent_numerator": 12840654
+        }
+      },
+      "1024": {
+        "1": {
+          "starts": 3315,
+          "matches": 353,
+          "aligned": 166,
+          "independent_numerator": 1053531
+        },
+        "2": {
+          "starts": 3315,
+          "matches": 366,
+          "aligned": 186,
+          "independent_numerator": 1058211
+        },
+        "4": {
+          "starts": 3315,
+          "matches": 338,
+          "aligned": 189,
+          "independent_numerator": 1052264
+        },
+        "8": {
+          "starts": 3315,
+          "matches": 339,
+          "aligned": 167,
+          "independent_numerator": 1051613
+        }
+      }
+    },
+    "persistence": {
+      "64": {
+        "1": {
+          "starts": 64151,
+          "matches": 43396,
+          "aligned": 5548,
+          "independent_numerator": 2412292565
+        },
+        "2": {
+          "starts": 64150,
+          "matches": 42189,
+          "aligned": 1455,
+          "independent_numerator": 2412194972
+        },
+        "4": {
+          "starts": 64148,
+          "matches": 40614,
+          "aligned": 38904,
+          "independent_numerator": 2411999792
+        },
+        "8": {
+          "starts": 64144,
+          "matches": 39612,
+          "aligned": 37534,
+          "independent_numerator": 2411609456
+        }
+      },
+      "256": {
+        "1": {
+          "starts": 16037,
+          "matches": 5757,
+          "aligned": 5043,
+          "independent_numerator": 65085634
+        },
+        "2": {
+          "starts": 16036,
+          "matches": 5323,
+          "aligned": 985,
+          "independent_numerator": 65071008
+        },
+        "4": {
+          "starts": 16034,
+          "matches": 5067,
+          "aligned": 817,
+          "independent_numerator": 65041762
+        },
+        "8": {
+          "starts": 16030,
+          "matches": 5488,
+          "aligned": 4822,
+          "independent_numerator": 64983294
+        }
+      },
+      "1024": {
+        "1": {
+          "starts": 4008,
+          "matches": 1013,
+          "aligned": 175,
+          "independent_numerator": 2201077
+        },
+        "2": {
+          "starts": 4007,
+          "matches": 1044,
+          "aligned": 861,
+          "independent_numerator": 2198767
+        },
+        "4": {
+          "starts": 4005,
+          "matches": 1004,
+          "aligned": 844,
+          "independent_numerator": 2194153
+        },
+        "8": {
+          "starts": 4001,
+          "matches": 997,
+          "aligned": 819,
+          "independent_numerator": 2184949
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "book1": [
+    {
+      "mask": 0,
+      "reader": 80905,
+      "header": 1826,
+      "selector": 0,
+      "stream": 179485,
+      "total": 262216,
+      "sha": "9d64d49d3668ed61d281cc74cace50c268d7b8ea249ebd253d4f18585a5162b7",
+      "seconds": 381.079,
+      "output": "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951"
+    },
+    {
+      "mask": 1,
+      "reader": 84215,
+      "header": 1826,
+      "selector": 1,
+      "stream": 179486,
+      "total": 265528,
+      "sha": "1278f97c15c8208e0f14188686ded14125f651cda08c3117fe94685ee349c647"
+    },
+    {
+      "mask": 2,
+      "reader": 84208,
+      "header": 1826,
+      "selector": 1,
+      "stream": 179485,
+      "total": 265520,
+      "sha": "dd2b456dd2b0cba56c747e9e25b8efa428f86ded99a4c003c6e17566892426b9",
+      "seconds": 380.032,
+      "output": "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951"
+    },
+    {
+      "mask": 3,
+      "reader": 84214,
+      "header": 1826,
+      "selector": 1,
+      "stream": 179487,
+      "total": 265528,
+      "sha": "6918c50cdd75e5198e38bd78bbd039105326016eb4c360149a220cbda0dffd93"
+    },
+    {
+      "mask": 4,
+      "reader": 84215,
+      "header": 1826,
+      "selector": 1,
+      "stream": 179486,
+      "total": 265528,
+      "sha": "bf5d8100f7baa8ff1f4b622a4adddce3d8a1004afeb97d2d9c9b4c8751487bd5"
+    },
+    {
+      "mask": 5,
+      "reader": 84214,
+      "header": 1826,
+      "selector": 1,
+      "stream": 179487,
+      "total": 265528,
+      "sha": "f17d1dd0cb9435a050d7d0994572fba4a5f807ddfc3922827fd3b29d3e4b58bd"
+    },
+    {
+      "mask": 6,
+      "reader": 84215,
+      "header": 1826,
+      "selector": 1,
+      "stream": 179486,
+      "total": 265528,
+      "sha": "4702a881a571223c7d0f284f791910f3966c97976e273cd9313235994107b43a"
+    },
+    {
+      "mask": 7,
+      "reader": 84213,
+      "header": 1826,
+      "selector": 1,
+      "stream": 179488,
+      "total": 265528,
+      "sha": "ca58c12ec6c49a9263ef37fabbc06b04c827c07e8a94a15cd954ca8356c5e561"
+    }
+  ],
+  "obj2": [
+    {
+      "mask": 0,
+      "reader": 80905,
+      "header": 11,
+      "selector": 0,
+      "stream": 42820,
+      "total": 123736,
+      "sha": "7a7f9810bf9ea8a78128e9f43f0721715578ffc56e9e5a1e19f8848edfe5796e",
+      "seconds": 131.176,
+      "output": "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984"
+    },
+    {
+      "mask": 1,
+      "reader": 84209,
+      "header": 11,
+      "selector": 1,
+      "stream": 42819,
+      "total": 127040,
+      "sha": "fbd692d339a1ead4be5b0e3ef10902b5b0b41711b39124f729f273035c87d0f6",
+      "seconds": 150.531,
+      "output": "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984"
+    },
+    {
+      "mask": 2,
+      "reader": 84208,
+      "header": 11,
+      "selector": 1,
+      "stream": 42820,
+      "total": 127040,
+      "sha": "da56241bcbb3d75776d4422559f2474a02d4f54e65ea54ec952a632a9d25af21"
+    },
+    {
+      "mask": 3,
+      "reader": 84209,
+      "header": 11,
+      "selector": 1,
+      "stream": 42819,
+      "total": 127040,
+      "sha": "c20a86aba61a0cc8e3e253b92b7f51deda38eebf3cd65c1ac98387a1fcbc0d57"
+    },
+    {
+      "mask": 4,
+      "reader": 84209,
+      "header": 11,
+      "selector": 1,
+      "stream": 42819,
+      "total": 127040,
+      "sha": "d94478e4c6df1a1a912b04234661a40a2a56a610bedd95941b8fffdeb36c2783"
+    },
+    {
+      "mask": 5,
+      "reader": 84209,
+      "header": 11,
+      "selector": 1,
+      "stream": 42819,
+      "total": 127040,
+      "sha": "566e32b102b7000532d43ad2d8c24d2ce2598feb4fcb45f7eee3fb5276452888"
+    },
+    {
+      "mask": 6,
+      "reader": 84209,
+      "header": 11,
+      "selector": 1,
+      "stream": 42819,
+      "total": 127040,
+      "sha": "8d7a43cd9efbd13df1f74a5b84e8fafbd3290ba271036691a67c22748ba3804f"
+    },
+    {
+      "mask": 7,
+      "reader": 84209,
+      "header": 11,
+      "selector": 1,
+      "stream": 42819,
+      "total": 127040,
+      "sha": "47ad7b7e356f20e4655ad2fa2807a4bec9b479d72858a863212b75532d268ea1"
+    }
+  ],
+  "pic": [
+    {
+      "mask": 0,
+      "reader": 80904,
+      "header": 11,
+      "selector": 0,
+      "stream": 18253,
+      "total": 99168,
+      "sha": "3548764e3f66bb52c6617b8707688b2f4295924a7fd7194f5975546a37354791",
+      "seconds": 145.169,
+      "output": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650"
+    },
+    {
+      "mask": 1,
+      "reader": 84215,
+      "header": 11,
+      "selector": 1,
+      "stream": 18253,
+      "total": 102480,
+      "sha": "090fdb42ad4201c2ea36f19a72ecee6141e38849013839e727e821304295c62d",
+      "seconds": 136.658,
+      "output": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650"
+    },
+    {
+      "mask": 2,
+      "reader": 84215,
+      "header": 11,
+      "selector": 1,
+      "stream": 18253,
+      "total": 102480,
+      "sha": "142d023f9c377373848722bec5202d1ad90c502feac8a136a894e84b6a8fec25"
+    },
+    {
+      "mask": 3,
+      "reader": 84215,
+      "header": 11,
+      "selector": 1,
+      "stream": 18253,
+      "total": 102480,
+      "sha": "68538a6b95404733df241fca1d403539abec948e0c32157b6f2c9de8744dbcfd"
+    },
+    {
+      "mask": 4,
+      "reader": 84215,
+      "header": 11,
+      "selector": 1,
+      "stream": 18253,
+      "total": 102480,
+      "sha": "2a648909cbde7ee0a2fea47b57d85f8ff6b9a90eb075ca347bb1461c406a0657"
+    },
+    {
+      "mask": 5,
+      "reader": 84215,
+      "header": 11,
+      "selector": 1,
+      "stream": 18253,
+      "total": 102480,
+      "sha": "71e144e5509de0326355279c8944c3e984bf0f4af7861890e17b095d0cdbbcb5"
+    },
+    {
+      "mask": 6,
+      "reader": 84214,
+      "header": 11,
+      "selector": 1,
+      "stream": 18254,
+      "total": 102480,
+      "sha": "ae3224ae83907d9e0d14301e465247b4a9a4877eb38d1d5d3930eb184fbfd437"
+    },
+    {
+      "mask": 7,
+      "reader": 84215,
+      "header": 11,
+      "selector": 1,
+      "stream": 18253,
+      "total": 102480,
+      "sha": "69a9f3693da0a48c4bc1631349236235184055a0fcb80b62f226340c8d0ce983"
+    }
+  ]
+}

@@ -21,6 +21,31 @@ if __name__=='__main__':
     if args and args[0]=='transitions':
         sys.exit(subprocess.call([sys.executable, '-m',
                                   'research.shortest_x86.inheritance.transitions', *args[1:]]))
+    if args[:1] == ['champion-logloss']:
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.spectral.champion', *args[1:]]))
+    if args[:1] == ['spectral-persistence']:
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.spectral.persistence', *args[1:]]))
+    if args[:1] == ['spectral-logloss']:
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.spectral.logloss', *args[1:]]))
+    if args[:1] == ['spectral-amplitude']:
+        module = 'amplitude_audit' if len(args) == 1 else 'amplitude'
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.spectral.' + module, *args[1:]]))
+    if args[:1] == ['spectral-local']:
+        module = 'local_audit' if len(args) == 1 else 'local'
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.spectral.' + module, *args[1:]]))
+    if args[:1] == ['spectral-hidden']:
+        module = 'hidden_audit' if len(args) == 1 else 'hidden'
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.spectral.' + module, *args[1:]]))
+    if args[:1] == ['spectral']:
+        module = 'audit' if len(args) == 1 else 'bench'
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.spectral.' + module, *args[1:]]))
     if args and args[0]=='calgary-split':
         module = 'bench' if args[1:2] == ['bench'] else 'audit'
         extra = args[2:] if module == 'bench' else args[1:]

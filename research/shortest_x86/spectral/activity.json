@@ -1,0 +1,35 @@
+{
+  "book1": {
+    "helped": 785324,
+    "hurt": 1058207,
+    "changes": 75533,
+    "frames_by_active_pairs": [
+      1,
+      3375,
+      30355,
+      44886
+    ]
+  },
+  "obj2": {
+    "helped": 225411,
+    "hurt": 312112,
+    "changes": 29070,
+    "frames_by_active_pairs": [
+      1,
+      1687,
+      12760,
+      16404
+    ]
+  },
+  "pic": {
+    "helped": 109742,
+    "hurt": 135119,
+    "changes": 33170,
+    "frames_by_active_pairs": [
+      1,
+      4430,
+      37118,
+      22603
+    ]
+  }
+}
