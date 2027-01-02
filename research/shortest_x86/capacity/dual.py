@@ -41,13 +41,23 @@ def candidate(data, mode):
     return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
 
 
-def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, competition=None, reuse=0, fused=False):
+def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, competition=None, reuse=0, fused=False, pair=None):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         architecture, count, width = plan
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
                  f'-DAUX_END={aux[0]}', f'-DAUX_RATE={aux[1]}', f'-DAUX_FOLD={aux[2]}',
                  f'-DTRANSFER={transfer}', f'-fno-math-errno', f'-DSAT_DECAY={int(decay)}', f'-DSAT_BLOCK={block}', f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
+        expected = data
+        if pair is not None:
+            cut, rev, reset = pair
+            if not (0 < cut < len(data) < 2**32-4 and type(rev) is bool and
+                    reset in (0,1,2,3) and plan[0]==1 and count%2==0 and
+                    (reset!=3 or (phase and phase[2] and not competition and not reuse))):
+                raise ValueError('invalid pair')
+            flags.extend([f'-DCUT={cut}', f'-DREVERSE={int(rev)}', f'-DRESET={reset}'])
+            expected = struct.pack('<I', len(data)-cut if rev else cut) + (
+                data[cut:]+data[:cut] if rev else data)
         if fused:
             if not competition or not competition[1]:
                 raise ValueError('fused votes require adaptive competition')
@@ -95,7 +105,7 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
         image.write_bytes(builds[chosen])
         # Second PT_LOAD reserves the model and complete output buffer.
         ram, = struct.unpack_from('<Q', builds[chosen], 64+56+40)
-        elapsed = replay(image, data) if verify else None
+        elapsed = replay(image, expected) if verify else None
         blob = image.read_bytes()
         trace = {"decisions": encoded.stderr.decode()} if block else {}
         if guide is not None:

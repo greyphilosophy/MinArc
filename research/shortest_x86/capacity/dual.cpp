@@ -7,7 +7,11 @@ static double loss[4];
 #endif
 #else
 extern "C" const unsigned char packet[], packet_end[];
+#if CUT
+static unsigned char result[LENGTH+4];
+#else
 static unsigned char result[LENGTH];
+#endif
 static long call(long n,long a=0,unsigned char *b=nullptr,long c=0){
     asm volatile("syscall":"+a"(n):"D"(a),"S"(b),"d"(c):"rcx","r11","memory");
     return n;
@@ -25,7 +29,7 @@ static_assert(DIFFER>=0 && DIFFER<16);
 #ifndef RATE64
 #define RATE64 2
 #endif
-static_assert(RATE64>=1 && RATE64<=16);
+static_assert(RATE64>=.5f && RATE64<=16);
 constexpr int K=MODE==5?4:(MODE==1?PARALLEL:(MODE?2:1));
 #ifndef EXPERT_WIDTH
 #define EXPERT_WIDTH (256/K)
@@ -101,6 +105,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if PHASE_ERRORS
     U misses=0;
 #endif
+#if RESET==2
+    float regret[K]={};
+#endif
     U lo=0,hi=~0u,h=0;
     for(U pos=0;pos<LENGTH;pos++){
 #ifdef ENCODE
@@ -113,6 +120,25 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
 #if TRANSFER
         resizeAt(pos);
+#endif
+#if RESET
+        if(pos==CUT){
+            h=0;
+#if RESET==3
+            misses=0;
+            for(auto &c:counts)c[0]=c[1]=0;
+            for(auto &e:rows)for(auto &r:e)for(float &v:r)v=0;
+            for(auto &e:weights)for(auto &r:e)for(float &v:r)v=0;
+#endif
+            for(auto &state:hidden)for(float &v:state)v=0;
+#if RESET==2
+            // Retain the better output head in each adjacent pair.
+            for(int j=0;j<K;j+=2){
+                int loser=j+(regret[j]<=regret[j+1]);
+                for(auto &node:weights[loser])for(float &v:node)v=0;
+            }
+#endif
+        }
 #endif
         U key[3]={h&255,256+(hashKey(h&65535)>>18),16640+(hashKey(h)>>19)};
         for(int j=0;j<K;j++){
@@ -301,6 +327,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 float step=guiding ? INITIAL/64.f :
                     (RATE64/64.f)*(1.f+(better?REUSE:-REUSE)/128.f);
 #endif
+#if RESET==2
+                if(pos<CUT)regret[j]+=(p[j]-q)*(p[j]+q-2*y);
+#endif
                 float error=y-((MODE==2&&j)?q:p[j]);
 #if GUIDE==8
 #if REUSE
@@ -401,6 +430,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
         }
 #endif
 #if PHASE_ERRORS && defined(ENCODE)
+#if RESET==3
+        if(pos<CUT)
+#endif
         if(guiding && misses>=PHASE_ERRORS)fprintf(stderr,"%u ",pos+1);
 #endif
         h=h*256+(node-256);
@@ -411,7 +443,12 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
         }
 #endif
 #ifndef ENCODE
+#if CUT
+        U dest=REVERSE ? (pos<CUT ? pos+LENGTH-CUT : pos-CUT) : pos;
+        result[4+dest]=node-256;
+#else
         result[pos]=node-256;
+#endif
 #endif
     }
 #ifdef ENCODE
@@ -420,8 +457,12 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
     for(int i=0;i<4;i++){putchar(lo>>24);lo<<=8;}
 #else
-    for(U off=0;off<LENGTH;){
-        long n=call(1,1,result+off,LENGTH-off);
+#if CUT
+    U first=REVERSE ? LENGTH-CUT : CUT;
+    __builtin_memcpy(result,&first,4);
+#endif
+    for(U off=0;off<sizeof(result);){
+        long n=call(1,1,result+off,sizeof(result)-off);
         if(n<=0)call(60,1);
         off+=n;
     }
