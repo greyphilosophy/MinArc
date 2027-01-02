@@ -22,3 +22,5 @@ __pycache__/
 /core/joint_read
 /core/spatial
 /core/hurwitz_codec
+/core/neural_encode_*
+/core/neural_decode_*

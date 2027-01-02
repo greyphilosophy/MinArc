@@ -73,6 +73,9 @@ def tiny(work, n, flags):
         script = script.replace('ram PT_LOAD FLAGS(6);', '').replace('.bss : { *(.bss*) } :ram','')
     (work/'image.ld').write_text(script)
     source = 'online.cpp' if '-DONLINE' in flags else 'reader.c'
+    if '-DGENERAL_NEURAL' in flags:
+        source = '../general_neural.cpp'
+        flags = [*flags, '-ffp-contract=off', '-fno-exceptions', '-fno-rtti']
     libraries = []
     if '-DMINARC_SWITCH_ELF' in flags:
         source = 'switch.cpp'
@@ -225,9 +228,11 @@ def finalists(data, work, search):
 
 def statement(n, rows, index, structured=False, causal=False, guild=False, *, guild_only=False):
     check = 'checkCausal' if causal else 'checkStructured' if structured else 'check'
+    base = 'causalRoutes' if causal else 'structuredRoutes' if structured else 'routes'
     if guild:
-        base = 'causalRoutes' if causal else 'structuredRoutes' if structured else 'routes'
         check = 'checkNumerical MinArc.SFX.' + base
+    if not guild_only and any(r['name']=='neuralMatch' for r in rows):
+        check = 'checkGeneral MinArc.SFX.' + base
     if guild_only:
         check = 'checkNumerical (fun _ => [])'
     entries = ', '.join(f'⟨.{r["name"]}, {r["reader"]}, {r["payload"]}⟩' for r in rows)
@@ -304,6 +309,13 @@ def build(src, target, work, outcomes, verify=False, lean=False, regions=None, c
         for search in (guild_candidates, numerical_candidates):
             for name, costs, offers in finalists(data, work, search):
                 trial(name, dict(offers=offers, **costs))
+    from . import general_neural
+    if general_neural.eligible(len(data)):
+        profile += '-neural'
+        for model, name, payload in general_neural.offers(data):
+            (work/'payload').write_bytes(payload)
+            tiny(work, len(data), ['-DGENERAL_NEURAL', f'-DPROFILE={model}'])
+            trial(name, dict(payload=len(payload)))
     i = choose([r['bytes'] for r in rows])
     winner = rows[i]
     claim = statement(len(data), rows, i, regions is not None, causal, guild)

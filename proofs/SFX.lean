@@ -3,6 +3,7 @@ import Std
 namespace MinArc.SFX
 
 inductive Kind where
+  | neuralMatch | neuralSparse
   | literal | period | lz
   | order0 | order1 | order2 | order4 | delta0 | delta1 | delta2 | delta4
   | OCM1 | OCM4 | OC5A | OCSW | compactSwitch
@@ -94,6 +95,13 @@ def numericalRoutes (n : Nat) : List Kind :=
 
 def checkNumerical (base : Nat → List Kind) (n : Nat) :=
   checkTable ((base n ++ guildRoutes n) ++ numericalRoutes n)
+
+def generalRoutes (base : Nat → List Kind) (n : Nat) : List Kind :=
+  ((base n ++ guildRoutes n) ++ numericalRoutes n) ++
+    if 32768 ≤ n ∧ n ≤ 67108864 then [.neuralMatch, .neuralSparse] else []
+
+def checkGeneral (base : Nat → List Kind) (n : Nat) :=
+  checkTable (generalRoutes base n)
 
 theorem numericalNoRegression {base : Nat → List Kind} {n i bytes : Nat} {rows : List Row}
     (ok : checkNumerical base n rows i bytes = true)

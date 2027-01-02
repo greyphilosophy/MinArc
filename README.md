@@ -8,6 +8,31 @@ Universality is a research goal. No lossless compressor can shrink every input, 
 
 **Use trusted archives only.** The experimental decoder has no resource sandbox. Keep originals until you verify recovery.
 
+## Neural candidates in General
+
+Rebuild with `bash core/build.sh`. Both ordinary automatic compression and
+the default Linux x86-64 standalone search compare two additional models
+for 32 KiB through 64 MiB inclusive. General applies this range per member,
+and standalone search applies it to the whole input.
+
+* `neuralMatch` uses eight recurrent experts, different learning rates and
+  context lengths, and a verified four-byte match with continuation.
+* `neuralSparse` keeps eight experts active and chooses another eight of
+  sixteen from prior bytes. It adapts learning rates using prediction
+  errors and replenishes an eight-byte phrase table as novelty changes.
+
+Both train during decoding, without a Calgary dictionary or saved weights.
+They add two full encodes and can increase memory and runtime substantially.
+The larger profile reserves 72 MiB for embedding rows alone.
+Run `python3 test_general_neural.py` after building.
+
+For a self-extractor use `python3 minarc.py sfx source output.run`.
+Selection counts the complete executable and checks recovered stdout
+against the source. The separate `--portfolio` menu is unchanged.
+Ordinary `compress` prices the member tag, profile byte and stream.
+An MNAD archive needs the matching installed General helpers.
+`--no-auto` disables automatic searches including these models.
+
 ## Automatic adaptive Hurwitz search
 
 After `bash core/build.sh`, ordinary General compression screens recurring
