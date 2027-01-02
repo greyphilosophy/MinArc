@@ -122,3 +122,39 @@ coverage. HiddenPrices.lean checks the hidden and combined minima from
 observed charges. The floating-point peak ordering, native implementations
 and linked sizes are empirical. No claim covers unselected bins, arbitrary
 hidden networks or a full-corpus run.
+
+## Local time-frequency model
+
+[TimeFrequency.lean](TimeFrequency.lean) uses the same 16-level phase index
+and 4096-bin frequency grid as the hidden model. It measures two signed
+quadratures on rectangular windows with absolute phase. For each bin, a
+window can slide by subtracting outgoing contributions and adding incoming
+ones. Overlap reuses history. Coding costs cover disjoint output intervals.
+
+Two checked examples illustrate why a local spectrum can matter.
+
+* A four-decision oscillation reverses sign after 16 decisions. Each half
+  has power 262144 at bin 1024, while the full 32-decision response vanishes.
+* A change from period four to period eight moves the stronger response
+  from bin 1024 to bin 512 across consecutive frames.
+
+The coherent power identity includes the cross term between frames. Simply
+adding local powers loses this phase information. The model does not assume
+arbitrary short windows form an orthogonal basis.
+
+The causal bank chooses between two bins at each requested history length.
+It returns no selection during warmup. Equal decoded prefixes imply equal
+choices. A frame beginning at s becomes usable at s + width, even when
+the next frame begins earlier. This timing precludes using a peak to
+predict the same observations that revealed it.
+
+A separate offline two-policy recurrence proves attainability, a lower
+bound against every full schedule, and a linear backward cost pass. Charge
+any transmitted policy choices, resets and transitions in their intervals.
+Include the shared reader and setup once. The exact minimum applies when
+the previous policy captures all relevant history for the supplied costs.
+A stateful coder may require a larger state. An offline optimum does not
+establish that a decoder can infer the chosen schedule for free.
+
+These are Lean results on integer signals and supplied costs. No native
+reader, benchmark measurements or default policies change in this step.
