@@ -1,0 +1,713 @@
+{
+  "input_sha256": "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951",
+  "rows": [
+    {
+      "loss_bits": [
+        528852.7725278459,
+        486555.3952996374,
+        469760.1675680487,
+        456042.6276569725
+      ],
+      "name": "control",
+      "experts": 32,
+      "width": 27,
+      "stream": 242654,
+      "reader": 1840,
+      "total": 244494,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244542,
+        "-fno-tree-ter": 244494,
+        "-fno-inline": 244622
+      },
+      "encode": 23.903,
+      "decode": null,
+      "sha256": "eee7f5435d29149682b51c3e2b318000a2843de71824b1249e4301a9bbea6c7e"
+    },
+    {
+      "loss_bits": [
+        528284.1927700388,
+        486207.2778581391,
+        469627.4487129243,
+        455955.798201563
+      ],
+      "name": "ensemble",
+      "experts": 32,
+      "width": 27,
+      "stream": 242512,
+      "reader": 1888,
+      "total": 244400,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244448,
+        "-fno-tree-ter": 244400,
+        "-fno-inline": 244544
+      },
+      "encode": 26.321,
+      "decode": null,
+      "sha256": "29746882f72af7367742aa4bf0ed4c30fccdf70bd7078223a9e7cf66f55e8018"
+    },
+    {
+      "loss_bits": [
+        528284.1927700388,
+        485563.6666256578,
+        469278.0725538777,
+        455824.4392563924
+      ],
+      "name": "ensemble",
+      "experts": 32,
+      "width": 27,
+      "stream": 242372,
+      "reader": 1888,
+      "total": 244260,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244308,
+        "-fno-tree-ter": 244260,
+        "-fno-inline": 244404
+      },
+      "encode": 24.634,
+      "decode": null,
+      "sha256": "44f5481dda539b3d8d4b48e4f9a4cffbdf9d9a0cde7fce6242d4cc49033c270d"
+    },
+    {
+      "loss_bits": [
+        528284.1927700388,
+        485563.6666256578,
+        468585.1510721802,
+        455489.1131437765
+      ],
+      "name": "ensemble",
+      "experts": 32,
+      "width": 27,
+      "stream": 242243,
+      "reader": 1888,
+      "total": 244131,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244179,
+        "-fno-tree-ter": 244131,
+        "-fno-inline": 244275
+      },
+      "encode": 23.848,
+      "decode": null,
+      "sha256": "95759ccb7c41e647f890886b4f9046ef5f9f3aceef95d86f6e1475a1b9f3d406"
+    },
+    {
+      "loss_bits": [
+        534852.7764851413,
+        489707.4426001684,
+        471442.2986402768,
+        457299.442791075
+      ],
+      "name": "decay",
+      "experts": 32,
+      "width": 27,
+      "stream": 244166,
+      "reader": 1872,
+      "total": 246038,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 246086,
+        "-fno-tree-ter": 246038,
+        "-fno-inline": 246182
+      },
+      "encode": 25.309,
+      "decode": null,
+      "sha256": "bcf94afedfb71c956f20f766893be38b70e66c040d991dee7e70fc6197ad668b"
+    },
+    {
+      "loss_bits": [
+        534852.7764851413,
+        495851.6423458361,
+        474094.7940548654,
+        458629.2146836025
+      ],
+      "name": "decay",
+      "experts": 32,
+      "width": 27,
+      "stream": 245432,
+      "reader": 1872,
+      "total": 247304,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 247352,
+        "-fno-tree-ter": 247304,
+        "-fno-inline": 247448
+      },
+      "encode": 25.109,
+      "decode": null,
+      "sha256": "6ad7ca831591eab96f71f9bf358b5007292421613cc1b45fa855806805a64b50"
+    },
+    {
+      "loss_bits": [
+        534852.7764851413,
+        495851.6423458361,
+        480101.3638842455,
+        461006.6697765554
+      ],
+      "name": "decay",
+      "experts": 32,
+      "width": 27,
+      "stream": 246480,
+      "reader": 1872,
+      "total": 248352,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 248400,
+        "-fno-tree-ter": 248352,
+        "-fno-inline": 248496
+      },
+      "encode": 25.955,
+      "decode": null,
+      "sha256": "0c9f33a8687859fbf960f2997df9331022ca3b7850d6a8cf71a9f51edf52cf4e"
+    },
+    {
+      "loss_bits": [
+        528150.638280258,
+        486009.0324909654,
+        469444.6397824953,
+        455834.4925073533
+      ],
+      "name": "fast",
+      "experts": 32,
+      "width": 27,
+      "stream": 242433,
+      "reader": 1872,
+      "total": 244305,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244353,
+        "-fno-tree-ter": 244305,
+        "-fno-inline": 244449
+      },
+      "encode": 28.759,
+      "decode": null,
+      "sha256": "e5f46fbfaafa4541b181a3ed8137d8219c1c7053f6ecc3aec2cf4e1135949c52"
+    },
+    {
+      "loss_bits": [
+        528150.638280258,
+        486664.6369937002,
+        469330.4288001853,
+        455722.4571708974
+      ],
+      "name": "fast",
+      "experts": 32,
+      "width": 27,
+      "stream": 242486,
+      "reader": 1872,
+      "total": 244358,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244406,
+        "-fno-tree-ter": 244358,
+        "-fno-inline": 244502
+      },
+      "encode": 31.119,
+      "decode": null,
+      "sha256": "a5c5805f3a14a6c8d30993b3a3c73fad015f4a553a1d0a23d1750b1f40c22cde"
+    },
+    {
+      "loss_bits": [
+        528150.638280258,
+        486664.6369937002,
+        470130.6991101289,
+        455741.9754301111
+      ],
+      "name": "fast",
+      "experts": 32,
+      "width": 27,
+      "stream": 242589,
+      "reader": 1872,
+      "total": 244461,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244509,
+        "-fno-tree-ter": 244461,
+        "-fno-inline": 244605
+      },
+      "encode": 30.592,
+      "decode": null,
+      "sha256": "9ee798433c4988cce91d113290ca18195e1c793b04cc2896a437fde3e2374204"
+    },
+    {
+      "loss_bits": [
+        528695.610262955,
+        486443.5722230123,
+        469727.054443799,
+        456022.2018285122
+      ],
+      "name": "teacher",
+      "experts": 32,
+      "width": 27,
+      "stream": 242614,
+      "reader": 2240,
+      "total": 244854,
+      "ram": 120866947,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244918,
+        "-fno-tree-ter": 244854,
+        "-fno-inline": 244886
+      },
+      "encode": 45.87,
+      "decode": null,
+      "sha256": "5644ff9a8b8601c5f51aaabea07b2a411844708e8ac9be3f05b6800169bd3f2c"
+    },
+    {
+      "loss_bits": [
+        528695.610262955,
+        486373.0644926844,
+        469626.5143688062,
+        455974.6317136346
+      ],
+      "name": "teacher",
+      "experts": 32,
+      "width": 27,
+      "stream": 242587,
+      "reader": 2240,
+      "total": 244827,
+      "ram": 120866947,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244891,
+        "-fno-tree-ter": 244827,
+        "-fno-inline": 244859
+      },
+      "encode": 40.947,
+      "decode": null,
+      "sha256": "92f1690285607ab82bac49f40b1417cda10b7937d6cd6e76cb2982f12d7dcf55"
+    },
+    {
+      "loss_bits": [
+        528695.610262955,
+        486373.0644926844,
+        469615.4329254947,
+        455880.4242863865
+      ],
+      "name": "teacher",
+      "experts": 32,
+      "width": 27,
+      "stream": 242574,
+      "reader": 2240,
+      "total": 244814,
+      "ram": 120866947,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244878,
+        "-fno-tree-ter": 244814,
+        "-fno-inline": 244846
+      },
+      "encode": 64.253,
+      "decode": null,
+      "sha256": "0a25d651675c57156ad08ea47271331685c2469b027a4dfa852ea50b05f73792"
+    },
+    {
+      "loss_bits": [
+        529164.6256756751,
+        486824.9292819244,
+        469928.2948799672,
+        456122.8819317382
+      ],
+      "name": "coupling",
+      "experts": 32,
+      "width": 27,
+      "stream": 242758,
+      "reader": 1952,
+      "total": 244710,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244758,
+        "-fno-tree-ter": 244710,
+        "-fno-inline": 244838
+      },
+      "encode": 32.621,
+      "decode": null,
+      "sha256": "4f975990ee568d014e56f6b19a00c4c3dd05f4c9e41649fa0359d2f937fdd223"
+    },
+    {
+      "loss_bits": [
+        529164.6256756751,
+        486738.2843276185,
+        470081.4772861754,
+        456245.3005203364
+      ],
+      "name": "coupling",
+      "experts": 32,
+      "width": 27,
+      "stream": 242782,
+      "reader": 1952,
+      "total": 244734,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244782,
+        "-fno-tree-ter": 244734,
+        "-fno-inline": 244862
+      },
+      "encode": 47.436,
+      "decode": null,
+      "sha256": "4f79dcd0cb6c7e50a6d9d6a77acd7b9e8c64962d39a826a4dd1a6d9a03b1ac30"
+    },
+    {
+      "loss_bits": [
+        529164.6256756751,
+        486738.2843276185,
+        469919.137782066,
+        456342.9188880213
+      ],
+      "name": "coupling",
+      "experts": 32,
+      "width": 27,
+      "stream": 242774,
+      "reader": 1952,
+      "total": 244726,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244774,
+        "-fno-tree-ter": 244726,
+        "-fno-inline": 244854
+      },
+      "encode": 31.011,
+      "decode": null,
+      "sha256": "764d76013c603b7daa2e97bdd501140dfdeb3f1e5012ebb8e6ce5a72792db455"
+    },
+    {
+      "loss_bits": [
+        530224.9709588933,
+        487482.9514308625,
+        470218.1777637771,
+        456359.3003749843
+      ],
+      "name": "slow",
+      "experts": 32,
+      "width": 27,
+      "stream": 243039,
+      "reader": 1872,
+      "total": 244911,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244959,
+        "-fno-tree-ter": 244911,
+        "-fno-inline": 245055
+      },
+      "encode": 51.662,
+      "decode": null,
+      "sha256": "573cf367895f11d363d3f0c0f25959a7af044352dd2edce07b5ed996027fbaa6"
+    },
+    {
+      "loss_bits": [
+        530224.9709588933,
+        486932.9745915097,
+        470524.639718731,
+        456572.2015153677
+      ],
+      "name": "slow",
+      "experts": 32,
+      "width": 27,
+      "stream": 243035,
+      "reader": 1872,
+      "total": 244907,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244955,
+        "-fno-tree-ter": 244907,
+        "-fno-inline": 245051
+      },
+      "encode": 34.957,
+      "decode": null,
+      "sha256": "c99c3aa2ef80d9c7b7ca0f7a90af3ce0e629f309255c9df454320157e31e4f24"
+    },
+    {
+      "loss_bits": [
+        530224.9709588933,
+        486932.9745915097,
+        469667.8520152324,
+        456675.4856165843
+      ],
+      "name": "slow",
+      "experts": 32,
+      "width": 27,
+      "stream": 242941,
+      "reader": 1872,
+      "total": 244813,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244861,
+        "-fno-tree-ter": 244813,
+        "-fno-inline": 244957
+      },
+      "encode": 37.69,
+      "decode": null,
+      "sha256": "8bf6f5464d5dbf44159321d36074a3060b9fee6ffcaad7951a268c69adb0e8e9"
+    },
+    {
+      "loss_bits": [
+        528284.1927700388,
+        485563.6666256578,
+        468585.1510721802,
+        454764.911581365
+      ],
+      "name": "ensemble",
+      "experts": 32,
+      "width": 27,
+      "stream": 242153,
+      "reader": 1888,
+      "total": 244041,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244057,
+        "-fno-tree-ter": 244041,
+        "-fno-inline": 244169
+      },
+      "encode": 62.541,
+      "decode": null,
+      "sha256": "13fc9498ec4fbdefd51b5b732dcb028d09c9cd4323576f353bf1ce502c35dce3"
+    },
+    {
+      "loss_bits": [
+        534852.7764851413,
+        495851.6423458361,
+        480101.3638842455,
+        466973.8694904723
+      ],
+      "name": "decay",
+      "experts": 32,
+      "width": 27,
+      "stream": 247226,
+      "reader": 1856,
+      "total": 249082,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 249114,
+        "-fno-tree-ter": 249082,
+        "-fno-inline": 249210
+      },
+      "encode": 55.772,
+      "decode": null,
+      "sha256": "4bdb31ec39d12db2e0aae2333dd62c7e6b8f836ca9f62d802d95bf73a16f041d"
+    },
+    {
+      "loss_bits": [
+        528150.638280258,
+        486664.6369937002,
+        470130.6991101289,
+        456619.9970009261
+      ],
+      "name": "fast",
+      "experts": 32,
+      "width": 27,
+      "stream": 242699,
+      "reader": 1840,
+      "total": 244539,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244587,
+        "-fno-tree-ter": 244539,
+        "-fno-inline": 244667
+      },
+      "encode": 31.607,
+      "decode": null,
+      "sha256": "b6a61b19de3af216f8ba6e82830bb7197ab9fc84b2d7be1f88a245c5089a188e"
+    },
+    {
+      "loss_bits": [
+        528695.610262955,
+        486373.0644926844,
+        469615.4329254947,
+        455873.5431103646
+      ],
+      "name": "teacher",
+      "experts": 32,
+      "width": 27,
+      "stream": 242573,
+      "reader": 2192,
+      "total": 244765,
+      "ram": 120866947,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244813,
+        "-fno-tree-ter": 244765,
+        "-fno-inline": 244781
+      },
+      "encode": 41.316,
+      "decode": null,
+      "sha256": "e33019b0f57c2947a166994257ff9975a37f3b327b02a54b2a99e99789308711"
+    },
+    {
+      "loss_bits": [
+        529164.6256756751,
+        486738.2843276185,
+        469919.137782066,
+        456106.9892500806
+      ],
+      "name": "coupling",
+      "experts": 32,
+      "width": 27,
+      "stream": 242744,
+      "reader": 1936,
+      "total": 244680,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244728,
+        "-fno-tree-ter": 244680,
+        "-fno-inline": 244808
+      },
+      "encode": 33.516,
+      "decode": null,
+      "sha256": "d25f3b49fe0c02dc5c6cd1cd5669f62f1d6a5b11758e84e82bba89c11af8f410"
+    },
+    {
+      "loss_bits": [
+        530224.9709588933,
+        486932.9745915097,
+        469667.8520152324,
+        455666.6030675353
+      ],
+      "name": "slow",
+      "experts": 32,
+      "width": 27,
+      "stream": 242815,
+      "reader": 1840,
+      "total": 244655,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244703,
+        "-fno-tree-ter": 244655,
+        "-fno-inline": 244783
+      },
+      "encode": 28.874,
+      "decode": null,
+      "sha256": "60118b399b4283d3888020fcd88eace1b16caab0e2e135074bcc2cdc79bd7164"
+    },
+    {
+      "loss_bits": [
+        527588.348723919,
+        485013.0551602207,
+        468269.8585485118,
+        454532.8472210863
+      ],
+      "name": "ensemble_fast",
+      "experts": 32,
+      "width": 27,
+      "stream": 241929,
+      "reader": 1920,
+      "total": 243849,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 243897,
+        "-fno-tree-ter": 243849,
+        "-fno-inline": 243977
+      },
+      "encode": 22.072,
+      "decode": null,
+      "sha256": "85cf25af9819fb99ea39a36358adac60eadae5507badf175478cc936ba1d3705"
+    },
+    {
+      "loss_bits": [
+        527588.348723919,
+        485715.9425910556,
+        468151.5158074638,
+        454429.1258470913
+      ],
+      "name": "ensemble_fast",
+      "experts": 32,
+      "width": 27,
+      "stream": 241989,
+      "reader": 1920,
+      "total": 243909,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 243957,
+        "-fno-tree-ter": 243909,
+        "-fno-inline": 244037
+      },
+      "encode": 22.93,
+      "decode": null,
+      "sha256": "30c7e3379dff4140f4d7af5e86e851178aae0e89e928fadb0604fa2b2e8ecfcf"
+    },
+    {
+      "loss_bits": [
+        527588.348723919,
+        485715.9425910556,
+        469001.7531236798,
+        454435.6840938008
+      ],
+      "name": "ensemble_fast",
+      "experts": 32,
+      "width": 27,
+      "stream": 242096,
+      "reader": 1920,
+      "total": 244016,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244064,
+        "-fno-tree-ter": 244016,
+        "-fno-inline": 244144
+      },
+      "encode": 23.352,
+      "decode": null,
+      "sha256": "62b2f2d21fd444315648392c87f7d607774ce9cc6075ce6105ee5ec3b76a3060"
+    },
+    {
+      "loss_bits": [
+        527588.348723919,
+        485715.9425910556,
+        469001.7531236798,
+        455359.115829188
+      ],
+      "name": "ensemble_fast",
+      "experts": 32,
+      "width": 27,
+      "stream": 242211,
+      "reader": 1888,
+      "total": 244099,
+      "ram": 119097475,
+      "option": "-fno-tree-ter",
+      "builds": {
+        "": 244131,
+        "-fno-tree-ter": 244099,
+        "-fno-inline": 244227
+      },
+      "encode": 25.092,
+      "decode": null,
+      "sha256": "2778afb6f8b996c15c72d0f887aa4ad6f008942addedffbac45adf7a855f6dc5"
+    }
+  ],
+  "selected": 25,
+  "verified": [
+    "eee7f5435d29149682b51c3e2b318000a2843de71824b1249e4301a9bbea6c7e",
+    "95759ccb7c41e647f890886b4f9046ef5f9f3aceef95d86f6e1475a1b9f3d406",
+    "bcf94afedfb71c956f20f766893be38b70e66c040d991dee7e70fc6197ad668b",
+    "e5f46fbfaafa4541b181a3ed8137d8219c1c7053f6ecc3aec2cf4e1135949c52",
+    "0a25d651675c57156ad08ea47271331685c2469b027a4dfa852ea50b05f73792",
+    "4f975990ee568d014e56f6b19a00c4c3dd05f4c9e41649fa0359d2f937fdd223",
+    "8bf6f5464d5dbf44159321d36074a3060b9fee6ffcaad7951a268c69adb0e8e9",
+    "85cf25af9819fb99ea39a36358adac60eadae5507badf175478cc936ba1d3705",
+    "13fc9498ec4fbdefd51b5b732dcb028d09c9cd4323576f353bf1ce502c35dce3"
+  ]
+}

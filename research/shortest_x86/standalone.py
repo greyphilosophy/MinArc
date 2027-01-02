@@ -301,6 +301,15 @@ if __name__=='__main__':
     p.add_argument('--lift',type=Path,help='new directory for --x86 instruction records')
     modes.add_argument('--ocm1',action='store_true',help='skip CompactSwitch')
     modes.add_argument('--predictor-groups',action='store_true',help='compare fast ELF and grouped DEFLATE readers')
+    modes.add_argument("--regional",action="store_true",help="per-expert persistence and local learning rates")
+    modes.add_argument("--converge",action="store_true",help="Continue trust search to a certified unit poll with distant probes")
+    modes.add_argument("--synthesis",action="store_true",help="synthesize expert banks from lagged byte modes")
+    modes.add_argument("--trust-region",action="store_true",help="Lean-guided quadratic search on differentiated experts")
+    modes.add_argument("--phases",action="store_true",help="Lean-certified joint rate, steering and phase search")
+    modes.add_argument("--diversity",action="store_true",help="Lean-certified 32x27 expert differentiation grid")
+    modes.add_argument("--autonomous",action="store_true",help="adaptive neural search with fast fallback")
+    modes.add_argument("--discover",action="store_true",help="Lean-guided neural architecture search")
+    modes.add_argument('--dual',action='store_true',help='compare single and paired online neural readers with fast ELF')
     modes.add_argument('--fast',action='store_true',help='skip OCM1 and keep the previous fast menu')
     modes.add_argument('--minarc',action='store_true',help='also fit and replay MinArc SFX')
     p.add_argument('--lean',action='store_true',help='check measured prices with --minarc or --x86')
@@ -333,6 +342,51 @@ if __name__=='__main__':
         sys.path.insert(0, str(ROOT.parents[1]))
         from research.shortest_x86.predictor_groups import optimize
         blob,report=optimize(data)
+    elif args.regional:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.regional import search
+        blob,report=search(data)
+    elif args.converge:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.converge import optimize
+        blob,report=optimize(data)
+    elif args.synthesis:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.synthesis import search
+        blob,report=search(data)
+    elif args.trust_region:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.trust import optimize
+        blob,report=optimize(data)
+    elif args.phases:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.phases import search
+        blob,report=search(data)
+    elif args.diversity:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.diversity import search
+        blob,report=search(data)
+    elif args.autonomous:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.autonomous import search
+        blob,report=search(data)
+    elif args.discover:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.discovery import search
+        blob,report=search(data)
+    elif args.dual:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.dual import search
+        blob,report=search(data)
     elif args.fast:
         blob,report=choose(data)
     else:
