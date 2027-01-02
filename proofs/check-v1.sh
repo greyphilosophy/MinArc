@@ -378,6 +378,9 @@ lean -DwarningAsError=true research/shortest_x86/fisher/Calibration.lean
 lean -DwarningAsError=true research/shortest_x86/fisher/FisherPrices.lean
 python3 -m unittest research.shortest_x86.fisher.test_model
 python3 -m optimization.x86 apm-fisher audit
+lean -DwarningAsError=true research/shortest_x86/regional/RegionalPrices.lean
+python3 -m unittest research.shortest_x86.regional.test_regional
+python3 -m optimization.x86 regional-mixer audit
 (
   cd research/shortest_x86/split
   lean -DwarningAsError=true -o "$build/Gap.olean" Gap.lean
