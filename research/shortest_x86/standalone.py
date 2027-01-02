@@ -321,10 +321,11 @@ if __name__=='__main__':
                        help='partition, reorder and verify a framed corpus with Lean')
     p.add_argument('--next-file',type=Path,action='append',default=[],
                    help='append an input to --neural-order (repeatable)')
+    p.add_argument('--probability-order',action='store_true',help='add two probability schedules to --neural-order')
     p.add_argument('--order-jobs',type=int,default=1)
     args=p.parse_args()
-    if (args.next_file or args.order_jobs!=1) and not args.neural_order:
-        p.error('--next-file and --order-jobs require --neural-order')
+    if (args.next_file or args.order_jobs!=1 or args.probability_order) and not args.neural_order:
+        p.error('--next-file, --probability-order and --order-jobs require --neural-order')
     if args.order_jobs<1 or len(args.next_file)>13:
         p.error('expected positive job count and at most 14 inputs')
     if args.lean and not (args.minarc or args.x86 or args.certified or args.neural_order):
@@ -358,7 +359,7 @@ if __name__=='__main__':
         import sys
         sys.path.insert(0, str(ROOT.parents[1]))
         from research.shortest_x86.capacity.neural_order import optimize
-        blob,report=optimize([data]+[f.read_bytes() for f in args.next_file],args.order_jobs)
+        blob,report=optimize([data]+[f.read_bytes() for f in args.next_file],args.order_jobs,args.probability_order)
     elif args.contribution:
         import sys
         sys.path.insert(0, str(ROOT.parents[1]))
@@ -425,4 +426,3 @@ if __name__=='__main__':
         blob,report=automatic(data)
     write(args.output,blob)
     print(json.dumps(report))
-

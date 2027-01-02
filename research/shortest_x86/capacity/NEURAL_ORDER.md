@@ -119,3 +119,27 @@ The two winning readers and the canonical control reproduced the complete
 249.227 seconds (canonical resets), and 325.119 seconds (continuous canonical).
 The sum of ten concurrent encoder durations was 2721.150 seconds. These
 are process wall durations, not CPU time or end-to-end latency.
+
+## Probability schedules
+
+Append `--probability-order` to either neural-order command above to price
+12 schedules and 36 builds. Without it the original 10 schedules remain.
+Replay uses the report's probability flag to regenerate the same menu.
+
+* Probability sorts by the fraction of set bits in Q16 with stable ties.
+  From zero this minimizes absolute tick travel (ProbabilityOrder.sortedOptimal).
+* Conditional uses byte histograms from at most 4096 bytes on each side
+  of a boundary. Under Laplace smoothing each destination byte costs
+  ceil(log2((256 + tail length)/(1 + tail count))). A cold start costs
+  eight bits per byte. Internal resets add eight proxy bits. Both choices
+  leave the same last document, so the cheaper edge suffices. A cached
+  subset search minimizes this proxy in O(n² 2^n) time and O(n 2^n) space.
+
+ProbabilityOrder.lean proves the generic recurrence, state sufficiency and
+conditional regret bounds. The Python cache is tested against brute force,
+not formally refined to Lean. No uniform neural error bound is assumed.
+No proxy score prunes a measured schedule. NeuralOrder checks the minimum
+over the submitted builds including reader, schedule and stream. Neither
+the search code nor its probability tables are shipped in the decoder.
+Run python -m unittest research.shortest_x86.capacity.test_probability_order
+from the repository root with Lean on PATH.

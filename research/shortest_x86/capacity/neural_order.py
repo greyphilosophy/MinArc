@@ -80,7 +80,7 @@ def content_regions(data):
     return runs
 
 
-def proposals(files):
+def proposals(files, probability=False):
     if not 1 <= len(files) <= 14 or not all(files):
         raise ValueError('expected 1..14 nonempty documents')
     n = len(files)
@@ -103,6 +103,10 @@ def proposals(files):
     split = content_regions(b''.join(files))
     plans.append(('content',0,[[a,b,0] for a,b,_ in split]))
     plans.append(('segments',2,split))
+    if probability:
+        from . import probability_order
+        for name, groups, mode in probability_order.candidates(files):
+            plans.append((name, mode, schedule(files, groups, mode)))
     return plans
 
 
@@ -116,9 +120,12 @@ def measure(files,plan):
 
 def certificate(lengths, plans, rows):
     """Compile only typed numbers and Booleans into the Lean ledger."""
-    if (not rows or [r['name'] for r in rows] != [
+    names = [
             'canonical','reverse','ordered','short','fresh','independent',
-            'transfer0','transfer128','content','segments'] or
+            'transfer0','transfer128','content','segments']
+    if len(plans) == 12:
+        names += ['probability', 'conditional']
+    if ([r['name'] for r in rows] != names or
             [(r['name'],r['mode'],r['spans']) for r in rows] != list(plans)):
         raise ValueError('missing or reordered proposal')
 
@@ -156,7 +163,11 @@ def check(lengths, plans, rows):
     idx, text = certificate(lengths,plans,rows)
     with tempfile.TemporaryDirectory() as tmp:
         proof = Path(tmp)/'Check.lean'
-        proof.write_text(Path(__file__).with_name('NeuralOrder.lean').read_text()+text)
+        source = Path(__file__).with_name('NeuralOrder.lean').read_text()
+        if len(plans) == 12:
+            companion = Path(__file__).with_name('ProbabilityOrder.lean').read_text()
+            source = companion + '\n' + source.removeprefix('import Std')
+        proof.write_text(source + text)
         subprocess.run(['lean',proof],check=True,timeout=180,stdout=subprocess.PIPE)
     return idx
 
@@ -166,7 +177,10 @@ def verify_report(files,report):
     if (report['lengths'] != list(map(len,files)) or
             report['inputs'] != list(map(dual.sfx.sha,files))):
         raise ValueError('input mismatch')
-    idx = check(report['lengths'], proposals(files), report['rows'])
+    probability = report.get('probability', False)
+    if type(probability) is not bool:
+        raise ValueError('invalid menu')
+    idx = check(report['lengths'], proposals(files, probability), report['rows'])
     if idx != report['winner']:
         raise ValueError('incorrect winner')
     return report['rows'][idx]['total']
@@ -191,11 +205,14 @@ def finish(files, plans, results):
                       winner=idx,rows=rows)
 
 
-def optimize(files, jobs=1):
-    plans = proposals(files)
+def optimize(files, jobs=1, probability=False):
+    plans = proposals(files, probability)
     with ThreadPoolExecutor(jobs) as pool:
         results = list(pool.map(lambda p: measure(files,p),plans))
-    return finish(files,plans,results)
+    image, report = finish(files,plans,results)
+    if probability:
+        report['probability'] = True
+    return image, report
 
 
 if __name__ == '__main__':
@@ -204,7 +221,8 @@ if __name__ == '__main__':
     parser.add_argument('inputs',nargs='+',type=Path)
     parser.add_argument('--jobs',type=int,default=1)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--probability-order', action='store_true')
     args = parser.parse_args()
-    image,report = optimize([p.read_bytes() for p in args.inputs],args.jobs)
+    image,report = optimize([p.read_bytes() for p in args.inputs],args.jobs,args.probability_order)
     dual.standalone.write(args.output,image)
     print(json.dumps(report,indent=2))
