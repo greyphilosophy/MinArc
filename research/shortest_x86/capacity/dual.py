@@ -41,7 +41,7 @@ def candidate(data, mode):
     return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
 
 
-def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, regional=None, observed=None, restore=None, match_feature=0):
+def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, banks=1, regional=None, observed=None, restore=None, match_feature=0):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         architecture, count, width = plan
@@ -49,6 +49,10 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
                  f'-DAUX_END={aux[0]}', f'-DAUX_RATE={aux[1]}', f'-DAUX_FOLD={aux[2]}',
                  f'-DTRANSFER={transfer}', f'-fno-math-errno', f'-DSAT_DECAY={int(decay)}', f'-DSAT_BLOCK={block}', f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
+        if banks != 1:
+            if regional is not None or banks not in (2,4,8,16) or architecture != 1 or count < 8 or width > 64:
+                raise ValueError('unsupported sparse capacity')
+            flags.append(f'-DBANKS={banks}')
         if type(match_feature) is not int or match_feature not in (0, 1, 2):
             raise ValueError("invalid match feature")
         if match_feature:
