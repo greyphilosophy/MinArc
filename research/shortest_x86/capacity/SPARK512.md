@@ -56,3 +56,21 @@ so a loss does not rule out retuning at the larger width. Compare within
 this experiment using stream, reader, total, writable bytes and seconds.
 Sparse.lean proves static capacity and conditional price bounds before
 running anything. It supplies no learned loss forecast.
+
+## Local preflight and conditional targets
+
+On Linux x86-64 GCC 14.2, all five smoke images passed. Full-width
+readers linked against a four-byte placeholder packet with LENGTH=768771.
+Each reserved 34634185475 writable bytes. The packet offsets below give
+the expected overhead if link layout remains unchanged. These are not
+Spark prices. The full-width encoder failed locally with SIGSEGV on a
+machine with under 10 GiB RAM. The diagnosis is unconfirmed. Verify the
+native large-model pass on Spark before launching full experiments.
+
+| Active | x86 packet offset | Largest stream beating 239741 bytes |
+|---:|---:|---:|
+| 32 | 2504 | 237236 |
+| 64 | 2488 | 237252 |
+| 128 | 2520 | 237220 |
+| 256 | 2520 | 237220 |
+| 512 | 2216 | 237524 |
