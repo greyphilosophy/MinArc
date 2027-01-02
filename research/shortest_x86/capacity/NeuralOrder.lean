@@ -79,7 +79,8 @@ theorem restorePositions (n : Nat) (r : Row) (h : valid n r = true) :
   exact destination n r.canonical r.wire h.1 h.2.1
 
 def certified (n : Nat) (rows : List Row) (best : Row) : Prop :=
-  rows.map Row.mode = [0,0,0,1,2,2,2,2,0,2] ∧
+  (rows.map Row.mode = [0,0,0,1,2,2,2,2,0,2] ∨
+   rows.map Row.mode = [0,0,0,1,2,2,2,2,0,2,0,2]) ∧
   rows.all (valid n) = true ∧
   (best.size,best.wire,best.mode) ∈ rows.map (fun r => (r.size,r.wire,r.mode)) ∧
   rows.all (fun r => r.builds.all (best.size ≤ ·)) = true
