@@ -11,6 +11,10 @@ if __name__=='__main__':
     if args and args[0]=='transitions':
         sys.exit(subprocess.call([sys.executable, '-m',
                                   'research.shortest_x86.inheritance.transitions', *args[1:]]))
+    if args[:1] == ['spectral-hidden']:
+        module = 'hidden_audit' if len(args) == 1 else 'hidden'
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.spectral.' + module, *args[1:]]))
     if args[:1] == ['spectral']:
         module = 'audit' if len(args) == 1 else 'bench'
         sys.exit(subprocess.call([sys.executable, '-m',

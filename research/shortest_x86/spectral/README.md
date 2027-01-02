@@ -70,3 +70,55 @@ SpectralPrices.lean certifies the two minima per file from the supplied
 measurements. These results concern this fixed grid and this build.
 They depend on empirical native measurements. The theory does not prove
 machine-code equivalence or optimality over arbitrary frequencies or nets.
+
+## Hidden layers from measured frequencies
+
+The second experiment keeps the teacher fixed and synthesizes a nonlinear
+hidden layer between the teacher and the arithmetic coder. For each file,
+fold all signed errors (scale × outcome − forecast) modulo 4096 and compute
+a real FFT. Rank bins 1 through 2047 by squared magnitude, breaking ties by
+lower index. This omits DC and Nyquist. It keeps the full final partial
+period with zero padding. The three highest peaks supply the candidate
+frequencies. No FFT runs in the decoder.
+
+| File | Top bins in order | Control ELF | Fixed spectral ELF | Hidden ELF | Shortest hidden stream |
+| --- | --- | ---: | ---: | ---: | ---: |
+| obj2 | 768, 1792, 489 | 123736 | 127040 | 126696 | 42818 |
+| pic | 1966, 387, 947 | 99168 | 102480 | 102128 | 18253 |
+| book1 | 1918, 460, 1556 | 262216 | 265520 | 265176 | 179485 |
+
+A bin k means k cycles per 4096 teacher decisions. Each selected bin supplies
+two hidden neurons with quadrature phases. For phase value x and teacher
+bias b the activation is ReLU(x+b) − ReLU(b). A shared output error drives
+the bounded, damped readout updates. The phase table has 16 entries. The
+decoder reconstructs the layer from one count byte and two little-endian
+bytes per selected bin. No trained weights or frequency tables are external.
+
+All seven nonempty subsets tie in linked size per file after alignment.
+Relative to the controls the shortest streams save two bytes on obj2 and
+zero on both other files. The complete hidden readers add 2960 bytes each.
+The fixed spectral and hidden builds use different code layouts, so the
+difference between them cannot be attributed solely to frequency choice.
+
+Use NumPy for the FFT and the same ROOT, CACHE and CAL as above.
+Optionally append the previous run's pixels file to reuse its raster trace.
+
+```sh
+python -m optimization.x86 spectral-hidden "$ROOT" "$CACHE" "$CAL" "$NEW_OUT"
+python -m optimization.x86 spectral-hidden
+python -m unittest research.shortest_x86.spectral.test_hidden
+```
+
+The benchmark checks the zero-mask stream against the original packet and
+executes the control and first lowest-cost hidden mask. It also replays
+the cheapest stream among tied minima if different. This gives eight
+standalone checks across three files. Other hidden variants are priced only.
+The combined certificate compares 15 choices per file including the earlier
+seven fixed spectral readers and counts the control once.
+
+Hidden.lean proves phase folding, linear response identities, a conditional
+rank bound, index round trips, activation and probability bounds and subset
+coverage. HiddenPrices.lean checks the hidden and combined minima from
+observed charges. The floating-point peak ordering, native implementations
+and linked sizes are empirical. No claim covers unselected bins, arbitrary
+hidden networks or a full-corpus run.
