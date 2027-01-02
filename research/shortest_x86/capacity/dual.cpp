@@ -1,6 +1,10 @@
 // MODE 0 single, 1 parallel, 2 residual, 3 specialized, 4 learned gate, 5 gated pairs.
 #ifdef ENCODE
 #include <cstdio>
+#ifdef GUIDE
+#include <cmath>
+static double loss[4];
+#endif
 #else
 extern "C" const unsigned char packet[], packet_end[];
 static unsigned char result[LENGTH];
@@ -122,6 +126,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
         }
 #endif
 #endif
+#ifdef GUIDE
+        bool guiding=STOP==4 || pos<(LENGTH/4)*STOP;
+#endif
         float grad[K][W]={};
         U node=1;
         for(int bit=7;bit>=0;bit--){
@@ -167,9 +174,18 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 q/=K;
             }
 #endif
+#if GUIDE==4
+            q=0;
+            for(float v:p)q+=v;
+            q/=K;
+#endif
             U prob=1+U(q*65533), mid=lo+((unsigned long long)(hi-lo)*prob>>16);
 #ifdef ENCODE
             U y=(byte>>bit)&1;
+#ifdef GUIDE
+            U part=pos/(LENGTH/4);
+            loss[part<3?part:3]-=std::log2((y?prob:65536-prob)/65536.);
+#endif
 #else
             U y=code<=mid;
 #endif
@@ -224,6 +240,14 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 }
 #endif
                 float error=y-((MODE==2&&j)?q:p[j]);
+#if GUIDE==7
+                error+=.25f*(p[j]-q);
+#endif
+#if GUIDE==1
+                if(guiding)error+=.25f*(p[j]-q);
+#elif GUIDE==4
+                if(guiding)error+=.5f*(z[j]-p[j]);
+#endif
 #if DIFFER & 8
                 // Reweight the loss by previous byte class, before both updates.
                 error*=((j>>3&1)==route)?1.5f:.5f;
@@ -231,7 +255,14 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 for(int i=0;i<active;i++){
                     float &w=weights[j][node][i];
                     grad[j][i]+=w*error;
+#if GUIDE==2
+                    if(guiding)w*=.9999f;
+#endif
+#if GUIDE==3 || GUIDE==6 || GUIDE==7
+                    w+=((guiding?(GUIDE==6?5:9):RATE64)/64.f)*error*hidden[j][i];
+#else
                     w+=((RATE64+((DIFFER&1)?((j&1)?1:-1):0))/64.f)*error*hidden[j][i];
+#endif
                 }
             }
             for(U id:ids){
@@ -243,6 +274,13 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
         for(int j=0;j<K;j++)for(int i=0;i<active;i++){
 #if DIFFER & 4
             key[2]=16640+(hashKey((j&4)?h&0xffffff:h)>>19);
+#endif
+#if GUIDE==5
+            if(guiding && !(j&1)){
+                float d=(grad[j+1][i]-grad[j][i])*.125f;
+                grad[j][i]+=d;
+                grad[j+1][i]-=d;
+            }
 #endif
             float a=1-__builtin_fabsf(hidden[j][i]);
             for(U k:key)rows[j][k][i]+=.015625f*a*a*grad[j][i];
@@ -291,6 +329,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
     }
 #ifdef ENCODE
+#ifdef GUIDE
+    for(double v:loss)fprintf(stderr,"%.10f ",v);
+#endif
     for(int i=0;i<4;i++){putchar(lo>>24);lo<<=8;}
 #else
     for(U off=0;off<LENGTH;){
