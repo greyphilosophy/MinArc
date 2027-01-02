@@ -282,3 +282,42 @@ vector forward, invariance to constant shifts after centering, disjoint
 window separation, causality of the scaled evidence recurrence, and exact
 likelihood-product and byte-cost comparisons. Floating-point logs, empirical
 rankings and coder execution are outside these proofs.
+
+### Can a reversal predict another reversal?
+
+For each active pair, compare its signed quadrature vectors in the two
+preceding disjoint 64-decision frames. A negative dot product triggers a
+reversal flag for the next frame. Warmup and zero dot products do not
+trigger it. The transitions table records the previous sign and the next
+sign for each selected pair, even if the pair later drops out. Because
+the full learning trajectory is shared, these are conditional readout
+tests. The later frame is used only for scoring.
+
+| File | Next negative after negative | Next negative after positive |
+|---|---:|---:|
+| book1 | 50.11% | 50.09% |
+| obj2 | 50.12% | 49.01% |
+| pic | 53.92% | 48.94% |
+
+Percentages exclude zero target dot products. The JSON retains all zeros.
+These rates concern all active pairs. The earlier alignment table conditions
+on the same bin winning both windows and answers a different question.
+
+| Ideal bits saved versus teacher | Keep | Silence flagged | Invert flagged | Rotate flagged | Invert all | Signed score |
+|---|---:|---:|---:|---:|---:|---:|
+| book1 | -12.0543 | -7.4151 | -6.9101 | -7.6293 | -0.6710 | -11.6787 |
+| obj2 | 6.7492 | 4.7443 | 1.6275 | 1.8971 | -10.1985 | 4.2225 |
+| pic | -0.5835 | 0.1334 | 0.5508 | -0.0697 | -0.0309 | 0.9803 |
+
+Inversion negates a pair's weighted contribution. Rotation negates both
+wave inputs before the centered ReLU. Signed score uses the sign of the
+previously accumulated leave-one-pair-out evidence instead of the phase
+flag, silencing a pair at zero. No new policy produces a smaller stream
+than the best prior policy for any file. This screen adds no decoder
+policy or standalone price claim.
+
+Persistence.lean proves two thresholds for squared vector error. Negation
+beats keeping when the next dot product is negative. It beats silence only
+when minus twice that dot product exceeds the prior vector's power. The
+thresholds describe a realized pair of vectors. They do not predict the
+future dot product or establish arithmetic savings.

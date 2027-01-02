@@ -2,6 +2,7 @@
 #include "../../dynamics_interval.h"
 #include "fork.h"
 #include "local.h"
+#include "inversion.h"
 #include <cassert>
 #include <cmath>
 
@@ -59,7 +60,8 @@ int main(int argc,char** argv) {
     unsigned rec, prior=0, current=0, skip=0;
     double score[11]={}, delta[11]={}, total[11]={};
     unsigned events[11]={}, positive[11]={}, negative[11]={};
-    Stream streams[5];
+    Stream streams[10];
+    reversal::History history;
     while(fread(&rec,4,1,stdin)==1){
         int p=rec&65535,y=rec>>24;
         assert(p<n && y<2 && (raster || int((rec>>16)&255)==file));
@@ -72,13 +74,23 @@ int main(int argc,char** argv) {
         }
         int q=forecast(p,n);
         current=active;
+        if(tick%64==0) history.boundary(tick/64,active,count);
         if(file==11 && implied(tick,y)) ++skip;
         else {
+            int reversed=0,signedScore=0,rotated=0;
             int parts[11]={},sum=0,repeat=0,earned=0,both=0;
             for(unsigned i=0;i<count;i++) if(active>>i&1){
                 int j=2*i;
                 int a=parts[i]=weights[j]*activation[j]+weights[j+1]*activation[j+1];
                 sum+=a;
+                if(history.reverse>>i&1){
+                    reversed+=a;
+                    // Half a cycle negates both signed inputs before the ReLU.
+                    int bias=(2*p-n)*4/n;
+                    for(int k=j;k<j+2;k++)
+                        rotated+=weights[k]*(relu(bias-feature[k])-relu(bias));
+                }
+                if(score[i]!=0) signedScore+=score[i]>0?a:-a;
                 if(prior>>i&1) repeat+=a;
                 if(score[i]>0){
                     earned+=a;
@@ -87,8 +99,11 @@ int main(int argc,char** argv) {
             }
             assert(q==output(p,n,sum));
             double ref=loss(p,y,raster);
-            int z[]={p,q,output(p,n,repeat),output(p,n,earned),output(p,n,both)};
-            for(int i=0;i<5;i++) streams[i].add(z[i],y,raster,ref);
+            int z[]={p,q,output(p,n,repeat),output(p,n,earned),output(p,n,both),
+                     output(p,n,-sum),output(p,n,sum-reversed),
+                     output(p,n,sum-2*reversed),output(p,n,signedScore),
+                     output(p,n,sum-reversed+rotated)};
+            for(int i=0;i<10;i++) streams[i].add(z[i],y,raster,ref);
             for(unsigned i=0;i<count;i++) if(active>>i&1){
                 double gain=loss(output(p,n,sum-parts[i]),y,raster)-loss(q,y,raster);
                 delta[i]+=gain;
@@ -111,6 +126,8 @@ int main(int argc,char** argv) {
         if(!raster) st.main.finish("scratch");
         printf("%zu %.12f\n",(raster?st.bytes:st.main.data.size())+4,st.gain);
     }
+    for(auto& row:history.outcomes)
+        printf("%u %u %u\n",row[0],row[1],row[2]);
     for(unsigned i=0;i<count;i++)
         printf("%u %u %u %u %.12f\n",bins[i],events[i],positive[i],negative[i],total[i]);
 }

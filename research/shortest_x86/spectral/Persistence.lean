@@ -90,3 +90,46 @@ theorem costThreshold (baseline stream reader descriptor : Nat) :
     reader + descriptor < baseline - stream := by omega
 
 end MinArc.Spectral.Persistence
+
+namespace MinArc.Spectral.Persistence
+
+def opposite (p : Pair) : Pair := ⟨-p.re,-p.im⟩
+
+theorem invertInsteadOfKeep (next prior : Pair) :
+    power (difference next (opposite prior)) < power (difference next prior) ↔
+      dot next prior < 0 := by
+  simp only [difference,opposite,power,dot,Int.sub_mul,Int.mul_sub,Int.neg_mul,Int.mul_neg]
+  rw [Int.mul_comm prior.re next.re,Int.mul_comm prior.im next.im]
+  omega
+
+theorem invertInsteadOfSilence (next prior : Pair) :
+    power (difference next (opposite prior)) < power next ↔
+      -2*dot next prior > power prior := by
+  rw [carry]
+  simp only [dot,opposite,power,Int.mul_neg,Int.neg_mul]
+  omega
+
+-- A negative dot product can favor inversion over keeping while still
+-- failing to justify the amplitude of the inverted correction.
+theorem weakReversal :
+    let a : Pair := ⟨8,0⟩
+    let b : Pair := ⟨-1,0⟩
+    dot b a < 0 ∧ power b < power (difference b (opposite a)) := by decide
+
+def centeredReLU (bias x : Int) := max 0 (bias+x) - max 0 bias
+
+theorem distinctActions :
+    centeredReLU 0 (-8) ≠ -centeredReLU 0 8 := by decide
+
+-- The decision at frame n uses only the two completed vectors before n.
+def reverseAt (history : Nat → Pair) (n : Nat) : Bool :=
+  decide (2 ≤ n ∧ dot (history (n-1)) (history (n-2)) < 0)
+
+theorem reverseCausal (x y : Nat → Pair) (n : Nat) (h : ∀ j < n, x j = y j) :
+    reverseAt x n = reverseAt y n := by
+  unfold reverseAt
+  by_cases ready : 2 ≤ n
+  · rw [h (n-1) (by omega),h (n-2) (by omega)]
+  · simp [ready]
+
+end MinArc.Spectral.Persistence

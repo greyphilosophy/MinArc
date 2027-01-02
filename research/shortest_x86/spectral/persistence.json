@@ -22,6 +22,26 @@
       "both": {
         "stream": 179485,
         "bits": -4.67573910497
+      },
+      "invert_all": {
+        "stream": 179485,
+        "bits": -0.671001391836
+      },
+      "silence_reversals": {
+        "stream": 179486,
+        "bits": -7.41505336915
+      },
+      "invert_reversals": {
+        "stream": 179486,
+        "bits": -6.91010051913
+      },
+      "signed_score": {
+        "stream": 179486,
+        "bits": -11.678705925188
+      },
+      "rotate_phase": {
+        "stream": 179486,
+        "bits": -7.629349418346
       }
     },
     "bins": {
@@ -90,6 +110,23 @@
         "positive": 9535,
         "negative": 9280,
         "bits": -1.501378722318
+      }
+    },
+    "transitions": {
+      "positive": {
+        "negative": 57361,
+        "zero": 0,
+        "positive": 57155
+      },
+      "negative": {
+        "negative": 42203,
+        "zero": 0,
+        "positive": 42020
+      },
+      "zero": {
+        "negative": 0,
+        "zero": 0,
+        "positive": 0
       }
     },
     "centered": {
@@ -276,6 +313,26 @@
       "both": {
         "stream": 42819,
         "bits": 3.7610454296
+      },
+      "invert_all": {
+        "stream": 42821,
+        "bits": -10.19850959995
+      },
+      "silence_reversals": {
+        "stream": 42819,
+        "bits": 4.744317851817
+      },
+      "invert_reversals": {
+        "stream": 42819,
+        "bits": 1.627526427533
+      },
+      "signed_score": {
+        "stream": 42819,
+        "bits": 4.222481260236
+      },
+      "rotate_phase": {
+        "stream": 42819,
+        "bits": 1.897141083435
       }
     },
     "bins": {
@@ -338,6 +395,23 @@
         "positive": 4259,
         "negative": 4624,
         "bits": 0.769364194686
+      }
+    },
+    "transitions": {
+      "positive": {
+        "negative": 21044,
+        "zero": 0,
+        "positive": 21894
+      },
+      "negative": {
+        "negative": 16780,
+        "zero": 0,
+        "positive": 16699
+      },
+      "zero": {
+        "negative": 0,
+        "zero": 0,
+        "positive": 0
       }
     },
     "centered": {
@@ -524,6 +598,26 @@
       "both": {
         "stream": 18253,
         "bits": 0.290971090193
+      },
+      "invert_all": {
+        "stream": 18253,
+        "bits": -0.030916396471
+      },
+      "silence_reversals": {
+        "stream": 18253,
+        "bits": 0.133441989617
+      },
+      "invert_reversals": {
+        "stream": 18253,
+        "bits": 0.550830603505
+      },
+      "signed_score": {
+        "stream": 18253,
+        "bits": 0.980316526628
+      },
+      "rotate_phase": {
+        "stream": 18253,
+        "bits": -0.069727738342
       }
     },
     "bins": {
@@ -592,6 +686,23 @@
         "positive": 1649,
         "negative": 1774,
         "bits": 0.31625414798
+      }
+    },
+    "transitions": {
+      "positive": {
+        "negative": 25125,
+        "zero": 2619,
+        "positive": 26212
+      },
+      "negative": {
+        "negative": 25792,
+        "zero": 3109,
+        "positive": 22043
+      },
+      "zero": {
+        "negative": 2561,
+        "zero": 36281,
+        "positive": 2730
       }
     },
     "centered": {

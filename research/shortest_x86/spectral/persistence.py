@@ -7,7 +7,8 @@ import tempfile
 from .local import descriptor, HERE
 from .audit import require
 
-POLICIES=('teacher','energy','repeat','earned','both')
+POLICIES=('teacher','energy','repeat','earned','both','invert_all','silence_reversals',
+          'invert_reversals','signed_score','rotate_phase')
 FILES={'book1':0,'obj2':11,'pic':13}
 
 
@@ -55,11 +56,14 @@ def collect(work,name,raw,path):
     lines=raw.decode().splitlines()
     decisions,skip=map(int,lines[0].split())
     policies={}
-    for key,line in zip(POLICIES,lines[1:6],strict=True):
+    for key,line in zip(POLICIES,lines[1:1+len(POLICIES)],strict=True):
         size,gain=line.split()
         policies[key]=dict(stream=int(size),bits=float(gain))
     bins={}
-    for line in lines[6:]:
+    start=1+len(POLICIES)
+    transitions={label:dict(zip(('negative','zero','positive'),map(int,line.split()),strict=True))
+                 for label,line in zip(('positive','negative','zero'),lines[start:start+3],strict=True)}
+    for line in lines[start+3:]:
         k,frames,pos,neg,gain=line.split()
         bins[k]=dict(frames=int(frames),positive=int(pos),negative=int(neg),bits=float(gain))
     prefix=np.fromfile(work/name,dtype='<u4').reshape(decisions//64,len(bins),2)
@@ -68,6 +72,7 @@ def collect(work,name,raw,path):
     residual=(trace>>24).astype(np.int64)*scale-(trace&65535)
     center=(residual,list(map(int,bins)))
     return dict(decisions=decisions,implied=skip,policies=policies,bins=bins,
+                transitions=transitions,
                 centered={str(64*n):survival(prefix,n,center) for n in (1,4,16)},
                 persistence={str(64*n):survival(prefix,n) for n in (1,4,16)})
 
@@ -100,6 +105,11 @@ def audit(data):
         require(set(map(int,r['bins']))==set(fit['bins']+[16,32,64,128,256,512,768,1024]))
         for b in r['bins'].values():
             require(0<=b['positive']+b['negative']<=b['frames']<=r['decisions']//64)
+        transitions=r['transitions']
+        require(set(transitions)=={'negative','positive','zero'})
+        for row in transitions.values():
+            require(set(row)=={'negative','zero','positive'} and min(row.values())>=0)
+        require(sum(sum(row.values()) for row in transitions.values())<=3*(r['decisions']//64-2))
         for field in ('persistence','centered'):
             check_pairs(r[field],r['decisions'])
         print(name,'bits versus teacher', {k:round(v['bits'],4) for k,v in policies.items()})

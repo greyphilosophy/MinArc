@@ -31,3 +31,44 @@ class PersistenceTests(unittest.TestCase):
         data['pic']['policies']['energy']['stream']+=1
         with self.assertRaises(ValueError):
             audit(data)
+
+    def test_native_reversal(self):
+        import subprocess
+        import tempfile
+        # Accumulate a rotating sequence, crossing the unsigned wrap boundary
+        # and the ring boundary. Every prediction precedes its target.
+        source=r"""
+#include <cstdio>
+#include "local.h"
+#include "inversion.h"
+int main(){
+    reversal::History h;
+    unsigned a=~0u-8,b=0;
+    int x,y;
+    for(unsigned t=0;scanf("%d%d",&x,&y)==2;t++){
+        spectral::prefix[t%16][0]=a;
+        spectral::prefix[t%16][1]=b;
+        h.boundary(t,1,1);
+        printf("%u ",h.reverse);
+        a+=x;b+=y;
+    }
+    for(auto& row:h.outcomes)
+        for(unsigned n:row) printf("%u ",n);
+}
+"""
+        frames=[(9,1),(-8,0),(3,2),(0,0),(2,-4),(1,3)]*8
+        def sign(i):
+            a,b=frames[i-2]
+            c,d=frames[i-1]
+            v=a*c+b*d
+            return (v>0)-(v<0)
+        expected=[int(i>=2 and sign(i)<0) for i in range(len(frames))]
+        counts=[[0]*3 for _ in range(3)]
+        for i in range(3,len(frames)):
+            counts[{1:0,-1:1,0:2}[sign(i-1)]][sign(i)+1]+=1
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(['g++','-I',HERE,'-x','c++','-','-o','check'],input=source,
+                           text=True,cwd=d,check=True)
+            raw=subprocess.check_output(['./check'],input=''.join(f'{x} {y}\n' for x,y in frames),
+                                        text=True,cwd=d)
+        self.assertEqual(list(map(int,raw.split())),expected+sum(counts,[]))
