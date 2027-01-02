@@ -315,3 +315,32 @@ Each trace goes through arithmetic encoding and a complete decision
 round trip. The packer checks its handoff to the inner reader. The replay
 runs the smallest ELF separately, checking all 14 manifest files. Keep
 forecasts, executable images and corpus material private.
+
+## Independent recurrent, vocabulary and retrieval widths
+
+Use `python -m optimization.x86 optimality axes --plans` to inspect the
+13 configurations. R denotes the recurrent width, V the vocabulary
+embedding width, and T the retrieval query width. Only the first V and
+T recurrent coordinates feed each auxiliary head. Each head uses its
+own loop bounds, storage and normalization. The update rates, vocabulary
+slot count, retrieval capacity and packing procedure stay fixed.
+
+The grid includes all combinations of R in {64, 96} and V and T in
+{32, 64, 96} with V and T at most R. The three overlapping configurations
+must reproduce the full width ledger rows from the previous sweep.
+The command compares complete self-extracting files, including all fixed
+costs. Each shape is compiled into its own reader, with no runtime selector.
+
+Within each four-way comparison, start at the lower V and T. Measure
+the change from V alone and T alone. The interaction is the remaining
+change when both increase together. This also holds separately for
+stream and packed bytes. The interaction can include compiler effects.
+
+Use the same private inputs as the width sweep. The replay command
+creates a fresh WORK directory and checks standalone recovery of the
+minimum against the 14-file manifest.
+
+```sh
+python -m optimization.x86 optimality axes --replay WORK SEED SIGNALS
+python -m unittest research.shortest_x86.optimality.test_axes
+```

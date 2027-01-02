@@ -11,26 +11,34 @@ X = HERE.parent
 PLANS = ['64','65','68','72','80','96','128','r65','r72','r80','r96','r112','r128','r160','r192','r256']
 
 
-def header(src, plan):
-    if plan not in PLANS or src.count('#define WIDTH 64') != 1:
-        raise ValueError(plan)
-    src = src.replace('#define WIDTH 64', '#define WIDTH '+plan.lstrip('r'))
-    if not plan.startswith('r'):
+def split_header(src, recurrent, vocabulary, retrieval):
+    """Take independent prefixes of the same recurrent state."""
+    if (src.count('#define WIDTH 64') != 1 or
+            not 1 <= vocabulary <= recurrent <= 256 or
+            not 1 <= retrieval <= recurrent):
+        raise ValueError((recurrent, vocabulary, retrieval))
+    src = src.replace('#define WIDTH 64', f'#define WIDTH {recurrent}')
+    if vocabulary == retrieval == recurrent:
         return src
-    # Read only the first 64 coordinates in both auxiliary heads. Preserve
-    # the old lexical storage sizes and the old sequential sum order.
     start = src.index('struct Point')
-    end = src.index('void consult(')
-    aux = src[start:end].replace('WIDTH','64').replace('Vector','LexVector')
-    aux = aux.replace('inner(state,state)', 'norm64(state)')
-    aux = aux.replace('inner(w.weights,thought)', 'dot64(w.weights,thought)')
-    aux = aux.replace('adjust(w.weights,grad,thought', 'adjust64(w.weights,grad,thought')
-    helper = '''static float norm64(const Vector &v){
+    middle = src.index('struct Lexeme', start)
+    end = src.index('void consult(', middle)
+    query, words = src[start:middle], src[middle:end]
+    helper = ''
+    if retrieval != recurrent:
+        query = query.replace('WIDTH', str(retrieval))
+        query = query.replace('inner(state,state)', f'norm{retrieval}(state)')
+        helper = '''static float norm64(const Vector &v){
     float x=0;
     for(int i=0;i<64;i++)x+=v.v[i]*v.v[i];
     return x;
 }
-struct LexVector {float v[64];};
+'''.replace('64', str(retrieval))
+    if vocabulary != recurrent:
+        words = words.replace('WIDTH', str(vocabulary)).replace('Vector', 'LexVector')
+        words = words.replace('inner(w.weights,thought)', f'dot{vocabulary}(w.weights,thought)')
+        words = words.replace('adjust(w.weights,grad,thought', f'adjust{vocabulary}(w.weights,grad,thought')
+        helper += '''struct LexVector {float v[64];};
 static float dot64(const LexVector &a,const LexVector &b){
     float x=0;
     for(int i=0;i<64;i++)x+=a.v[i]*b.v[i];
@@ -42,8 +50,16 @@ static void adjust64(LexVector &w,LexVector &grad,const LexVector &h,float error
         w.v[i]+=rate*error*h.v[i];
     }
 }
-'''
-    return src[:start]+helper+aux+src[end:]
+'''.replace('64', str(vocabulary))
+    return src[:start]+helper+query+words+src[end:]
+
+
+def header(src, plan):
+    if plan not in PLANS:
+        raise ValueError(plan)
+    recurrent = int(plan.lstrip('r'))
+    aux = 64 if plan.startswith('r') else recurrent
+    return split_header(src, recurrent, aux, aux)
 
 
 def digest(path):
@@ -133,7 +149,7 @@ def champion():
     return src,trie
 
 
-def benchmark(root,seed,signals,jobs):
+def benchmark(root,seed,signals,jobs, *, plans=PLANS, build=header):
     from concurrent.futures import ThreadPoolExecutor
     from ..shared_prediction import bench as shared
     if jobs<1 or digest(seed)!=shared.SEED or digest(signals)!=SIGNALS:
@@ -156,7 +172,7 @@ def benchmark(root,seed,signals,jobs):
         work.mkdir()
         for name in ('reader','image.ld','side','composition.h','learned.inc','fork.h'):
             shutil.copyfile(root/name,work/name)
-        (work/'adaptive_expert.h').write_text(header(src,plan))
+        (work/'adaptive_expert.h').write_text(build(src,plan))
         (work/'backoff.h').write_text(trie)
         sp.run(['g++','-O3','-ffp-contract=off','-I',work,X/'suffix/probe.cpp',
                 '-o',work/'probe'],check=True)
@@ -166,7 +182,7 @@ def benchmark(root,seed,signals,jobs):
 
     rows=[one('64')]
     with ThreadPoolExecutor(jobs) as pool:
-        rows.extend(pool.map(one,PLANS[1:]))
+        rows.extend(pool.map(one,plans[1:]))
     (root/'width.json').write_text(json.dumps(rows,indent=2)+'\n')
     winner=min(rows,key=lambda r:r['total'])
     elf=(root/winner['plan']/'elf.run').read_bytes()
@@ -176,8 +192,8 @@ def benchmark(root,seed,signals,jobs):
     return rows
 
 
-def validate(rows):
-    if [r['plan'] for r in rows]!=PLANS or rows[0]['sha']!=CONTROL:
+def validate(rows, plans=PLANS):
+    if [r['plan'] for r in rows]!=plans or rows[0]['sha']!=CONTROL:
         raise ValueError('missing or reordered plan')
     ref=rows[0]
     if (ref['main'],ref['packed'],ref['total'])!=(492914,14790,569073):
