@@ -6,6 +6,9 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args[:1] == ['optimality']:
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.optimality.run', *args[1:]]))
     if args[:1] == ['weight-reuse']:
         sys.exit(subprocess.call([sys.executable, '-m',
                                   'research.shortest_x86.inheritance.reuse', *args[1:]]))
