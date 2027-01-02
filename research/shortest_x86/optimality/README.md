@@ -250,3 +250,68 @@ budgets, tree mass, discount inequalities, composition and numerical
 implications. Matrix ranks, counts, component replay and correspondence
 to the implementation are external evidence. The CLI reports separate
 exclusions for exact behavior, linear scores and full head updates.
+
+## Predictive information at width 64
+
+Run `python -m optimization.x86 optimality width` to check the [width
+ledger](width.json) and display [the full sweep](width.md). The question
+is how many bits width 64 leaves recoverable by these specific expansions.
+The answer is relative to this input, initialization, update schedule and
+reader family. A rank of 64 alone supplies no lower bound on that gain.
+
+Use the shared-prediction variant 43 with the two reuse edits (mask 3).
+The baseline reproduces the 569,073-byte executable. All plans retain
+the same teacher signals, preprocessing, optimizer constants, geo and pic
+streams, side information, long20 correction and packing procedure.
+Numeric plans change the shared dimension, including vocabulary vectors
+and retrieval queries. Plans beginning with r expand only recurrent state,
+its input tables and its prediction head. Auxiliary heads use the first
+64 coordinates, whose trajectories can change because the recurrent
+prediction error changes. All weights start cold and learn causally.
+This is a width intervention without retuning.
+
+For each plan sum negative log2 of the realized conditional probabilities
+after long20. Skip 8,064 implied bits while still updating history. The
+difference from the control measures realized predictive regret on the
+same 18,014,432 coded events. Report both help and damage on individual
+events. The largest nonnegative saving over a single fixed plan is the
+recoverable information in this menu. The optimistic per-file comparison
+allows a different frozen trajectory for each file. Neither comparison
+constructs a free online switch.
+
+Q24 prices use the exact odd numerator over 65,536. The table builder
+normalizes its reciprocal, brackets the mantissa with 96 fractional bits
+and extracts 24 binary digits by squaring with outward rounding. A
+threshold straddle aborts the run. Each total is short by less than one
+tick per coded event, so the error of a signed difference is less than
+18,014,432 / (8 × 2^24) bytes. Width.lean proves the bracket updates,
+multiplicative likelihood comparison, regret accounting, selector bound
+and exact break-even test. WidthGrid.lean checks the measured integer
+accounting and attained minima. The forecasts, Q24 computation, code
+sizes and native execution remain empirical inputs.
+
+The optimizer ranks complete ELF sizes. A stream reduction must strictly
+exceed the packed-size increase. The constant 61,369 includes all fixed
+bytes. The build fixes width in code, so no extra selector is needed.
+BSS is zero-initialized storage from GNU size on the inner image and
+is reported separately from transmitted bytes. No speed benefit is
+attributed to any change.
+
+### Reproduction
+
+Use GCC 14.2 and GNU binutils on x86-64 Linux with the same trusted
+569,173-byte seed and expanded SIGNALS as shared_prediction. Use a new
+private directory. The default serial replay can take hours. Increase
+--jobs only when enough memory is available for simultaneous learners.
+
+```sh
+python -m optimization.x86 optimality width --replay WORK SEED SIGNALS
+python -m unittest research.shortest_x86.optimality.test_width
+lean research/shortest_x86/optimality/Width.lean
+lean research/shortest_x86/optimality/WidthGrid.lean
+```
+
+Each trace goes through arithmetic encoding and a complete decision
+round trip. The packer checks its handoff to the inner reader. The replay
+runs the smallest ELF separately, checking all 14 manifest files. Keep
+forecasts, executable images and corpus material private.
