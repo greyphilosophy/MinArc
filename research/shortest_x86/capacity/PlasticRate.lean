@@ -154,4 +154,49 @@ def grid : List (List Nat) := [[0,0,0,47]] ++
 
 theorem cardinality : grid.length = 9 ∧ grid.Nodup := by decide
 
+-- Reuse the first score slot for the reduced step. Units are quarters.
+namespace Fractional
+def quarters (k : Nat) : Rate → Nat
+  | .pause => k
+  | .normal => 4
+  | .double => 8
+
+theorem positive (k : Nat) (hk : 1 ≤ k ∧ k ≤ 3) (r : Rate) :
+    1 ≤ quarters k r ∧ quarters k r ≤ 8 := by
+  cases r <;> simp [quarters] <;> omega
+
+theorem reduced (k : Nat) (hk : k < 4) (s : Scores) :
+    quarters k (choose s true) < 4 ↔ s.stop < s.normal ∧ s.stop < s.double := by
+  rw [← stops]
+  cases choose s true <;> simp [quarters,hk]
+
+-- Replacing the previous step, in quarter units, at fixed hidden state.
+theorem replaceStep (base direction applied candidate : Int) :
+    (4*base + applied*direction) + (candidate-applied)*direction =
+      4*base + candidate*direction := by
+  rw [Int.sub_mul]
+  omega
+
+-- At a fixed residual e, a measured change z in the predicted probability
+-- helps precisely when its signed alignment pays for the squared change.
+theorem helps (e z : Int) : sq (e-z) < sq e ↔ z*z < 2*(e*z) := by
+  simp only [sq,Int.sub_mul,Int.mul_sub,Int.mul_comm z e]
+  omega
+
+-- Compare secants with unequal denominators by positive cross products.
+def bend (k : Int) (s : Scores) :=
+  (4-k)*(s.double-s.normal) - 4*(s.normal-s.stop)
+
+theorem convexSecants (k : Int) (s : Scores) :
+    0 ≤ bend k s ↔ 4*(s.normal-s.stop) ≤ (4-k)*(s.double-s.normal) := by
+  unfold bend
+  omega
+
+theorem noWorseOnBlock (s : Scores) :
+    score s (choose s true) ≤ score s (choose s false) :=
+  optimal s true _ (Or.inr rfl)
+
+def plans := [[3,256,1,47],[3,256,2,47],[3,256,3,47],[3,2048,2,47]]
+theorem coverage : (grid ++ plans).length = 13 ∧ (grid ++ plans).Nodup := by decide
+end Fractional
 end MinArc.PlasticRate

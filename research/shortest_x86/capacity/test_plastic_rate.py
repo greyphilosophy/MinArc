@@ -34,3 +34,27 @@ class Tests(unittest.TestCase):
         rows[1]['reader']-=1
         with self.assertRaises(ValueError):
             pr.proof(rows)
+
+    def test_fractional(self):
+        root=Path(__file__).parent
+        base=json.loads((root/'plastic-rate-book1.json').read_text())
+        extra=json.loads((root/'fractional-book1.json').read_text())
+        self.assertEqual(base['input_sha256'],extra['input_sha256'])
+        rows=base['rows']+extra['rows']
+        self.assertEqual(extra['selected'],min(range(len(rows)),key=lambda i:rows[i]['total']))
+        for r in extra['rows']:
+            self.assertGreater(sum(x[3] for x in r['fractional_activity']),0)
+        pr.d.lean(pr.proof(rows,True))
+        rows[-1]['fractional_activity'][47][0]=1
+        with self.assertRaises(ValueError):
+            pr.proof(rows,True)
+
+    def test_fractional_reader(self):
+        import random
+        data=random.Random(19).randbytes(4096)
+        _,r=pr.dual.build_plan(data,'fraction',(1,64,30),verify=True,rate64=1,differ=12,
+                                guide=(8,1),phase=(64,3.75,1),banks=2,plastic=(3,256,2))
+        self.assertGreater(sum(a[3] for a in r['fractional_activity']),0)
+        self.assertEqual(r['fractional_activity'][47],[0]*4)
+        with self.assertRaises(ValueError):
+            pr.build(data,[3,256,4,47])

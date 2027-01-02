@@ -96,3 +96,41 @@ The static file sizes include headers, code, padding and packet termination.
 No side file or external model is required. Timings are concurrent wall
 seconds under variable load, excluding compilation and proof checking.
 The JSON records all build lengths and per-slot counters.
+
+## Fractional rates
+
+Run the full 13-policy search with standalone.py --fractional-rate INPUT OUTPUT
+or add --fractional to the module command above. The original --plastic-rate
+search remains available. Mode 3 uses individual squared error and plan
+fields [3, period, k, 47]. Its three probes are k/4, 1 and 2. Each slot
+chooses independently. Using one reduced option at a time keeps three
+scores and the previous tie priority. The low index now represents a
+positive step. The same multiplier scales both trainable updates.
+The 256-visit window was the strongest original individual rate-only window.
+The 2048-visit half-step tests sensitivity to window length.
+
+The fractional_activity entries count reduced decisions, returns to at
+least normal, doubled decisions and completed reduced blocks. Consecutive reduced
+decisions count separately. The last decision can have zero subsequent
+visits. Partial blocks are excluded from the fourth counter. The comparison span is the summed double-minus-reduced loss.
+The Lean secant comparison accounts for unequal distances between rates.
+The proof about adding a choice holds for the same observed score triple.
+Changing the weights changes future probe data.
+
+The combined certificate reuses the nine previously verified book1 rows
+from plastic-rate-book1.json. Append the four rows from fractional-book1.json
+in order. The selected index refers to that concatenation. The test rebuilds
+the Lean certificate for all 39 sizes. These timings are separate runs
+under variable contention.
+
+| Low multiplier | Window | Stream B | Reader B | Total B | Delta vs control B | Encode s | Decode s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0.25 | 256 | 237572 | 2808 | 240380 | +685 | 267.630 | 324.438 |
+| 0.50 | 256 | 237467 | 2792 | 240259 | +564 | 135.905 | 224.144 |
+| 0.75 | 256 | 237380 | 2808 | 240188 | +493 | 108.262 | 278.143 |
+| 0.50 | 2048 | 237485 | 2792 | 240277 | +582 | 229.633 | 430.772 |
+
+All four selected ELF readers recovered book1 exactly with no external
+data. Each reserves 292,586,083 bytes in its second load segment. The
+three-quarter option saves 17 stream bytes over the 256-visit 1×/2×
+policy and costs 64 additional reader bytes. The fixed control still wins.
