@@ -136,3 +136,78 @@ theorem breakEven (oldStream newStream oldReader newReader : Nat) :
     (newReader : Int) - oldReader < (oldStream : Int) - newStream := by omega
 
 end MinArc.Synthesis
+
+namespace MinArc.Nonlinear
+
+-- One-hot context input, binary threshold hidden gates, nonnegative
+-- binary output weights and an OR threshold. Fan-in is unrestricted.
+abbrev Edge := Nat × Nat
+abbrev Gate := Nat → Nat → Bool
+
+def Realizes (r : Nat → Nat → Prop) (w : Nat) (h o : Gate) :=
+  ∀ x y, r x y ↔ ∃ i, i < w ∧ h i x = true ∧ o i y = true
+
+def Apart (r : Nat → Nat → Prop) (p : Nat → Edge) (n : Nat) :=
+  (∀ i, i < n → r (p i).1 (p i).2) ∧
+  ∀ i j, i < n → j < n → r (p i).1 (p j).2 → r (p j).1 (p i).2 → i = j
+
+-- A shared active gate would force both crossed edges.
+theorem lower (r : Nat → Nat → Prop) (p : Nat → Edge) (n w : Nat)
+    (h o : Gate) (a : Apart r p n) (net : Realizes r w h o) : n ≤ w := by
+  classical
+  let f := fun i => if hi : i < n then
+    Classical.choose ((net _ _).mp (a.1 i hi)) else 0
+  have spec : ∀ i, i < n → f i < w ∧ h (f i) (p i).1 = true ∧ o (f i) (p i).2 = true := by
+    intro i hi
+    simp only [f, dif_pos hi]
+    exact Classical.choose_spec ((net _ _).mp (a.1 i hi))
+  apply MinArc.Synthesis.injectBound n w f (fun i hi => (spec i hi).1)
+  intro i j hi hj e
+  obtain ⟨bi, xi, yi⟩ := spec i hi
+  obtain ⟨bj, xj, yj⟩ := spec j hj
+  rw [← e] at xj yj
+  exact a.2 i j hi hj ((net _ _).mpr ⟨_,bi,xi,yj⟩) ((net _ _).mpr ⟨_,bi,xj,yi⟩)
+
+-- One gate per active column is a constructive realization.
+-- Columns are renumbered by ascending active byte. Bit x marks context x.
+def hit (cols : List Nat) (x y : Nat) : Bool :=
+  decide (y < cols.length) && (cols[y]?.getD 0).testBit x
+
+def rel (cols : List Nat) (x y : Nat) := hit cols x y = true
+
+theorem upper (cols : List Nat) :
+    ∃ h o, Realizes (rel cols) cols.length h o := by
+  refine ⟨fun i x => hit cols x i, fun i y => decide (i = y), ?_⟩
+  intro x y
+  constructor
+  · intro he
+    have hy : y < cols.length := by
+      have := he
+      simp [rel, hit] at this
+      exact this.1
+    exact ⟨y,hy,he,by simp⟩
+  · rintro ⟨i,_,hx,hy⟩
+    simp at hy
+    subst i
+    exact hx
+
+def atEdge (ps : List Edge) (i : Nat) := ps[i]?.getD (0,0)
+
+def check (es : List Nat) (ps : List Edge) : Bool :=
+  (List.range ps.length).all fun i =>
+    let a := atEdge ps i
+    hit es a.1 a.2 && (List.range ps.length).all fun j =>
+      let b := atEdge ps j
+      i == j || !(hit es a.1 b.2 && hit es b.1 a.2)
+
+theorem sound (es : List Nat) (ps : List Edge) (hc : check es ps = true) :
+    Apart (rel es) (atEdge ps) ps.length := by
+  simp [check, List.all_eq_true] at hc
+  refine ⟨fun i hi => (hc i hi).1, ?_⟩
+  intro i j hi hj e g
+  have h := (hc i hi).2 j hj
+  unfold rel at e g
+  simp [e,g] at h
+  exact h
+
+end MinArc.Nonlinear

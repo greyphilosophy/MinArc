@@ -5,7 +5,7 @@ import json
 import struct
 import tempfile
 import subprocess
-from . import dual, document_order
+from . import competition_dual as dual, document_order
 
 CALGARY = 'bib book1 book2 geo news obj1 obj2 paper1 paper2 pic progc progl progp trans'.split()
 

@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import struct
 from concurrent.futures import ThreadPoolExecutor
-from . import dual
+from . import competition_dual as dual
 
 # order, reset, steering /256, late rate /128, width, residual spread, cohorts
 PLANS = [(rev, reset, 252, 2, 27, 0, 0) for rev in (0,1) for reset in (0,1,2)]

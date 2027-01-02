@@ -301,6 +301,10 @@ if __name__=='__main__':
     p.add_argument('--lift',type=Path,help='new directory for --x86 instruction records')
     modes.add_argument('--ocm1',action='store_true',help='skip CompactSwitch')
     modes.add_argument('--predictor-groups',action='store_true',help='compare fast ELF and grouped DEFLATE readers')
+    modes.add_argument("--contribution",action="store_true",help="Physical expert removal study for book1")
+    modes.add_argument("--sparse",action="store_true",help="Joint available and active expert search")
+    modes.add_argument("--nonlinear",action="store_true",help="Probe widths from nonlinear threshold bounds")
+    modes.add_argument("--regional",action="store_true",help="per-expert persistence and local learning rates")
     modes.add_argument("--converge",action="store_true",help="Continue trust search to a certified unit poll with distant probes")
     modes.add_argument("--synthesis",action="store_true",help="synthesize expert banks from lagged byte modes")
     modes.add_argument("--trust-region",action="store_true",help="Lean-guided quadratic search on differentiated experts")
@@ -355,6 +359,26 @@ if __name__=='__main__':
         sys.path.insert(0, str(ROOT.parents[1]))
         from research.shortest_x86.capacity.neural_order import optimize
         blob,report=optimize([data]+[f.read_bytes() for f in args.next_file],args.order_jobs)
+    elif args.contribution:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.contribution import search
+        blob,report=search(data)
+    elif args.sparse:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.sparse import search
+        blob,report=search(data)
+    elif args.nonlinear:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.nonlinear import search
+        blob,report=search(data)
+    elif args.regional:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.regional import search
+        blob,report=search(data)
     elif args.converge:
         import sys
         sys.path.insert(0, str(ROOT.parents[1]))
@@ -401,3 +425,4 @@ if __name__=='__main__':
         blob,report=automatic(data)
     write(args.output,blob)
     print(json.dumps(report))
+

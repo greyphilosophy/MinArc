@@ -1,5 +1,5 @@
 """Compare late update rates using the existing steering residual."""
-from . import dual
+from . import competition_dual as dual
 
 PLANS = [(252, s) for s in (0, -16, 16, -32, 32, -64, 64)]
 PLANS += [(t, s) for t in (253, 254, 255) for s in (0, -1)] + [(252, -1)]

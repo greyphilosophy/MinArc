@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
 import tempfile
-from . import dual
+from . import competition_dual as dual
 
 PLANS = [(60, 0, False)] + [(60, s, a) for s in range(1, 5) for a in (False, True)]
 PLANS += [(t, s, bool(s)) for t in (59, 61, 62, 63) for s in (0, 3)]
