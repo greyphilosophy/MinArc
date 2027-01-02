@@ -191,3 +191,9 @@ over 493,002 were 44 and 75 bytes before selector and reader costs. At one
 plan byte, the raw plan needs at most 14,841 packed bytes to win. All twelve
 forecasts must be present for the Spark benchmark. Their wider spread may
 change which plan wins.
+
+## Gated predictor bounds
+
+[Champion gates](CHAMPION_GATES.md) compares three Calgary recurrent
+decoders and gives a necessary gain threshold for adding a predictor to
+the twelve-forecast menu. It includes Lean verification instructions.
