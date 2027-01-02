@@ -93,6 +93,9 @@ static float dot(float *a,float *b,int n=active){
 #if TRANSFER
 #include "transfer.h"
 #endif
+#ifdef CAPACITY_TRACE
+#include "diagnostics.h"
+#endif
 static U hashKey(U x){return x*2654435761u;}
 #ifdef ENCODE
 int main(){
@@ -229,6 +232,9 @@ void start(){
             U prob=1+U(q*65533), mid=lo+((unsigned long long)(hi-lo)*prob>>16);
 #ifdef ENCODE
             U y=(byte>>bit)&1;
+#ifdef CAPACITY_TRACE
+            diagnostics::observe(p,base,node,y,slot);
+#endif
 #ifdef GUIDE
             U part=pos/(LENGTH/4);
             loss[part<3?part:3]-=std::log2((y?prob:65536-prob)/65536.);
@@ -292,6 +298,9 @@ void start(){
                 float error=y-((MODE==2&&j)?q:p[j]);
 #if GUIDE==8
                 error+=(STEER/4.f)*(p[j]-q);
+#ifdef CAPACITY_TRACE
+                diagnostics::flips+=error*(y-p[j])<0;
+#endif
 #elif GUIDE==7
                 error+=.25f*(p[j]-q);
 #endif
@@ -392,6 +401,9 @@ void start(){
 #ifdef ENCODE
 #ifdef GUIDE
     for(double v:loss)fprintf(stderr,"%.10f ",v);
+#endif
+#ifdef CAPACITY_TRACE
+    diagnostics::report();
 #endif
     for(int i=0;i<4;i++){putchar(lo>>24);lo<<=8;}
 #else
