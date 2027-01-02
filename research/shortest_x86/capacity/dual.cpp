@@ -1,6 +1,9 @@
 // MODE 0 single, 1 parallel, 2 residual, 3 specialized, 4 learned gate, 5 gated pairs.
 #ifdef ENCODE
 #include <cstdio>
+#ifdef TOKEN_TRACE
+static FILE *traceFile;
+#endif
 #ifdef GUIDE
 #include <cmath>
 static double loss[4];
@@ -99,9 +102,20 @@ static float dot(float *a,float *b,int n=active){
 #ifdef CAPACITY_TRACE
 #include "diagnostics.h"
 #endif
+#if MATCH_FEATURE
+// Entries point at the next byte after an earlier four-byte context.
+static U last[1<<18];
+#ifdef ENCODE
+static unsigned char result[LENGTH];
+#endif
+#endif
 static U hashKey(U x){return x*2654435761u;}
 #ifdef ENCODE
 int main(){
+#ifdef TOKEN_TRACE
+    traceFile=fopen("observed.bin","wb");
+    if(!traceFile)return 2;
+#endif
 #ifdef PROFILE_SECTIONS
     U emitted=0,section=1;
 #endif
@@ -135,6 +149,9 @@ void start(){
 #endif
 #endif
     U lo=0,hi=~0u,h=0;
+#if MATCH_FEATURE
+    U match=0;
+#endif
     for(U pos=0;pos<LENGTH;pos++){
 #ifdef ENCODE
         int byte=getchar();
@@ -160,6 +177,20 @@ void start(){
         const int omit=OMIT_SLOT<56 ? OMIT_SLOT :
             (slot(56)==(OMIT_SLOT&~7) ? 56+(OMIT_SLOT&7) : K);
 #endif
+#if MATCH_FEATURE
+        U &matchSlot=last[hashKey(h)>>14];
+        if(!match){
+            match=matchSlot;
+            U context=0;
+            if(match){
+                for(U t=4;t;t--)context=context*256+result[match-t];
+                if(context!=h)match=0;
+            }
+        }
+        if(pos>=4)matchSlot=pos;
+        // The unused embedding rows start at 16640 + 8192.
+        U feature=match?24832+result[match]:0;
+#endif
         U key[3]={h&255,256+(hashKey(h&65535)>>18),16640+(hashKey(h)>>19)};
         for(int j=0;j<K;j++){
 #if DIFFER & 4
@@ -173,6 +204,9 @@ void start(){
                 seed=1664525*seed+1013904223;
                 float x=hidden[slot(j)][i]*((DIFFER&2)?((j&2)?.875f:.625f):.75f)+(int(seed>>24)-128)/1024.f;
                 for(U k:key)x+=rows[slot(j)][k][i];
+#if MATCH_FEATURE
+                if(feature)x+=rows[slot(j)][feature][i];
+#endif
                 hidden[slot(j)][i]=x/(1+__builtin_fabsf(x));
             }
         }
@@ -269,6 +303,10 @@ void start(){
             U y=(byte>>bit)&1;
 #ifdef CAPACITY_TRACE
             diagnostics::observe(p,base,node,y,slot);
+#endif
+#ifdef TOKEN_TRACE
+            unsigned short observed=y?prob:65536-prob;
+            fwrite(&observed,2,1,traceFile);
 #endif
 #ifdef GUIDE
             U part=pos/(LENGTH/4);
@@ -411,6 +449,9 @@ void start(){
             if(j==omit)continue;
 #endif
             float a=1-__builtin_fabsf(hidden[slot(j)][i]);
+#if MATCH_FEATURE
+            if(feature)rows[slot(j)][feature][i]+=.015625f*a*a*grad[j][i];
+#endif
             for(U k:key)rows[slot(j)][k][i]+=.015625f*a*a*grad[j][i];
         }
 #if SAT_BLOCK
@@ -475,7 +516,10 @@ void start(){
             ++section;
         }
 #endif
-#ifndef ENCODE
+#if MATCH_FEATURE
+        match=(MATCH_FEATURE==2 && match && result[match]==node-256)?match+1:0;
+#endif
+#if !defined(ENCODE) || MATCH_FEATURE
         result[pos]=node-256;
 #endif
     }
@@ -492,10 +536,34 @@ void start(){
 #ifdef CAPACITY_TRACE
     diagnostics::report();
 #endif
+#ifdef TOKEN_TRACE
+    if(fclose(traceFile))return 3;
+#endif
     for(int i=0;i<4;i++){putchar(lo>>24);lo<<=8;}
 #else
-    for(U off=0;off<LENGTH;){
-        long n=call(1,1,result+off,LENGTH-off);
+#ifdef TOKEN_OUTPUT
+    // Prefix contains an escape byte and sixteen four-byte phrases.
+    static unsigned char restored[TOKEN_OUTPUT];
+    U used=0;
+    for(U i=65;i<LENGTH;){
+        U c=result[i++], id=0;
+        if(c==result[0]){
+            if(i==LENGTH)call(60,2);
+            id=result[i++];
+        }
+        if(id>16 || used+(id?4:1)>TOKEN_OUTPUT)call(60,2);
+        if(id)for(U j=0;j<4;++j)restored[used++]=result[4*id-3+j];
+        else restored[used++]=c;
+    }
+    if(used!=TOKEN_OUTPUT)call(60,2);
+    auto output=restored;
+    constexpr U size=TOKEN_OUTPUT;
+#else
+    auto output=result;
+    constexpr U size=LENGTH;
+#endif
+    for(U off=0;off<size;){
+        long n=call(1,1,output+off,size-off);
         if(n<=0)call(60,1);
         off+=n;
     }
