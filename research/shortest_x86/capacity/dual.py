@@ -41,13 +41,17 @@ def candidate(data, mode):
     return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
 
 
-def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, regional=None):
+def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, banks=1, regional=None):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         architecture, count, width = plan
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
                  f'-DAUX_END={aux[0]}', f'-DAUX_RATE={aux[1]}', f'-DAUX_FOLD={aux[2]}',
                  f'-DTRANSFER={transfer}', f'-fno-math-errno', f'-DSAT_DECAY={int(decay)}', f'-DSAT_BLOCK={block}', f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
+        if banks != 1:
+            if regional is not None or banks not in (2,4,8,16) or architecture != 1 or count < 8 or width > 64:
+                raise ValueError('unsupported sparse capacity')
+            flags.append(f'-DBANKS={banks}')
         if regional is not None:
             boost,persistence=regional
             if not (phase and phase[2] and guide==(8,1) and 1<=boost<=64 and 0<=persistence<=449):
