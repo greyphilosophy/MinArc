@@ -381,6 +381,11 @@ python3 -m optimization.x86 apm-fisher audit
 lean -DwarningAsError=true research/shortest_x86/regional/RegionalPrices.lean
 python3 -m unittest research.shortest_x86.regional.test_regional
 python3 -m optimization.x86 regional-mixer audit
+lean -DwarningAsError=true research/shortest_x86/evidence/LearningEvidence.lean
+lean -DwarningAsError=true research/shortest_x86/evidence/Fixed.lean
+lean -DwarningAsError=true research/shortest_x86/evidence/EvidencePrices.lean
+python3 -m unittest research.shortest_x86.evidence.test_evidence
+python3 -m optimization.x86 evidence-mixer audit
 (
   cd research/shortest_x86/split
   lean -DwarningAsError=true -o "$build/Gap.olean" Gap.lean

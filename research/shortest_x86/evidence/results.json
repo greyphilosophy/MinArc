@@ -1,0 +1,354 @@
+{
+  "base": {
+    "sources": [
+      "5bb3dac736499f0fa20c5bdf82650ce5c072ebc30e6cc6e83fe3b72f205323a1",
+      "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+    ],
+    "forecast": "6b6bd1fca63e99e9280202fc7b2b3312438924a709ec58374187ff34166506b2",
+    "groups": [
+      {
+        "coded": 15875936,
+        "ideal_bytes": 442992.5829,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "coded": 2138496,
+        "ideal_bytes": 49938.07384,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "main": 492931,
+    "layouts": [
+      {
+        "main": 492931,
+        "packed": 14818,
+        "total": 569118,
+        "key": 0,
+        "columns": true,
+        "sha": "32cf139f3ae1a84b5094fc65e63ce184d0e0b0e1c0ba05f1a237aeb102831093"
+      },
+      {
+        "main": 492931,
+        "packed": 14817,
+        "total": 569117,
+        "key": 87,
+        "columns": true,
+        "sha": "3d4033534b28c58674a55b42152df40c1282e5bbdc8d573438f690c0b6d38849"
+      },
+      {
+        "main": 492931,
+        "packed": 14835,
+        "total": 569135,
+        "key": 0,
+        "columns": false,
+        "sha": "4756f52e162983345456b0c1dd78aa5fa7cd0f9ec6de3eef63b1b6391fa0b515"
+      },
+      {
+        "main": 492931,
+        "packed": 14830,
+        "total": 569130,
+        "key": 87,
+        "columns": false,
+        "sha": "33de7cc4fa2883dcbf6187956dc982607ff6e4c090902af6c911754fcc0b92ca"
+      }
+    ],
+    "build": {
+      "cpu": 508.47046125500003,
+      "wall": 963.4082906620006,
+      "peak": 275840
+    },
+    "replay": {
+      "sha": "3d4033534b28c58674a55b42152df40c1282e5bbdc8d573438f690c0b6d38849",
+      "status": 0,
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "exact": true,
+      "size": 3141622,
+      "wall": 3152.403768368,
+      "cpu": 1713.876049,
+      "peak": 887836,
+      "native": true
+    }
+  },
+  "fixed": {
+    "sources": [
+      "01e84b03929c53984668ebb6b78e9c6e025d42b17b5928a144a2bf1de4bb45c4",
+      "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+    ],
+    "forecast": "a3f6eaea028ed2a127c8da93bc42b820795fad175a6d1249c2c88c627cf996bf",
+    "groups": [
+      {
+        "coded": 15875936,
+        "ideal_bytes": 442992.68501,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "coded": 2138496,
+        "ideal_bytes": 49938.08627,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "main": 492931,
+    "layouts": [
+      {
+        "main": 492931,
+        "packed": 14921,
+        "total": 569221,
+        "key": 0,
+        "columns": true,
+        "sha": "c7d6e30725671fca630a7809dda04043572b46d3a04f4165c23e0e5668d1e485"
+      },
+      {
+        "main": 492931,
+        "packed": 14922,
+        "total": 569222,
+        "key": 87,
+        "columns": true,
+        "sha": "d71a92ccbc2e34d21c8a91e252701eb2c69770bc3a7d8da1b537337c3d7edd4a"
+      },
+      {
+        "main": 492931,
+        "packed": 14931,
+        "total": 569231,
+        "key": 0,
+        "columns": false,
+        "sha": "413ea49c066cd173f92862ea21c076a3d4a897bf54ac0b3d8a7da30bffc0a22d"
+      },
+      {
+        "main": 492931,
+        "packed": 14930,
+        "total": 569230,
+        "key": 87,
+        "columns": false,
+        "sha": "75e8a9a89752c6f227996cdcf421d1620dfc818782cefb220f7385ffddefa6fd"
+      }
+    ],
+    "build": {
+      "cpu": 435.903771397,
+      "wall": 525.246029725,
+      "peak": 275840
+    },
+    "replay": {
+      "sha": "c7d6e30725671fca630a7809dda04043572b46d3a04f4165c23e0e5668d1e485",
+      "status": 0,
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "exact": true,
+      "size": 3141622,
+      "wall": 2172.9029552849997,
+      "cpu": 1373.020457,
+      "peak": 888504,
+      "native": true
+    }
+  },
+  "slow": {
+    "sources": [
+      "ed1dd254c03f36f66a514503987bac08bdf2bc105658756fcc3fd9f043c79d11",
+      "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+    ],
+    "forecast": "348a13bd5897b6a4ce145d56f55b20ad4466feb9de6012929b5ee55e3f93a5ba",
+    "groups": [
+      {
+        "coded": 15875936,
+        "ideal_bytes": 442992.6826,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "coded": 2138496,
+        "ideal_bytes": 49938.08786,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "main": 492931,
+    "layouts": [
+      {
+        "main": 492931,
+        "packed": 14979,
+        "total": 569279,
+        "key": 0,
+        "columns": true,
+        "sha": "54fe80c557743dc11b4d35ad6f3b2653d46b6928bb018410db6a0cb71378ee95"
+      },
+      {
+        "main": 492931,
+        "packed": 14975,
+        "total": 569275,
+        "key": 87,
+        "columns": true,
+        "sha": "445c12166f58cd30b81d2ee8c86760d2abccfe396c66e9b3118f1886d59b7592"
+      },
+      {
+        "main": 492931,
+        "packed": 14976,
+        "total": 569276,
+        "key": 0,
+        "columns": false,
+        "sha": "b1b7247fc971f0f2c32d3a4086794fbc16a7909b572cf59e1d501a30dcd6f167"
+      },
+      {
+        "main": 492931,
+        "packed": 14974,
+        "total": 569274,
+        "key": 87,
+        "columns": false,
+        "sha": "1a67af24a9e4a872ca6d5267fd87b6c50afa3f58f4a20cacfbcc0345c25c983a"
+      }
+    ],
+    "build": {
+      "cpu": 391.10183122200004,
+      "wall": 713.0058843420002,
+      "peak": 275968
+    },
+    "replay": {
+      "sha": "1a67af24a9e4a872ca6d5267fd87b6c50afa3f58f4a20cacfbcc0345c25c983a",
+      "status": 0,
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "exact": true,
+      "size": 3141622,
+      "wall": 1909.5768088639998,
+      "cpu": 1266.118961,
+      "peak": 888504,
+      "native": true
+    }
+  },
+  "fast": {
+    "sources": [
+      "720790b7e7381da5448dc5241125e1b7760b1091c69da3bd0d86c550292c5344",
+      "1de9af0e9bfbaed29f6e0fcce66594cbefe3f10c3dc122aaa8284e18ab27c05f"
+    ],
+    "forecast": "8d8e32de7325ae25c8542ff66488356163c299483515f50a23434c05d06a9656",
+    "groups": [
+      {
+        "coded": 15875936,
+        "ideal_bytes": 442992.65324,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "coded": 2138496,
+        "ideal_bytes": 49938.07163,
+        "grid_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "main": 492931,
+    "layouts": [
+      {
+        "main": 492931,
+        "packed": 14979,
+        "total": 569279,
+        "key": 0,
+        "columns": true,
+        "sha": "b062c7a22f08271e3d9e68b1aaf32dc08d6e1b2f7f6e5d5532ed1b62ff533b13"
+      },
+      {
+        "main": 492931,
+        "packed": 14975,
+        "total": 569275,
+        "key": 87,
+        "columns": true,
+        "sha": "449cd69bdcb44f98ad198b705334e02344afbb66f45a7cac3d88460a10e1ab43"
+      },
+      {
+        "main": 492931,
+        "packed": 14976,
+        "total": 569276,
+        "key": 0,
+        "columns": false,
+        "sha": "8b5f9ee1338f5c6d1434c2919330a3ca4559c31c38321e9c8f8b11c51199be9a"
+      },
+      {
+        "main": 492931,
+        "packed": 14974,
+        "total": 569274,
+        "key": 87,
+        "columns": false,
+        "sha": "1b6230f4a5d95dbe7e35595965c84bd2be46afc75245edec3e5c311fa5e49feb"
+      }
+    ],
+    "build": {
+      "cpu": 573.7745770170001,
+      "wall": 819.4120503619997,
+      "peak": 275712
+    },
+    "replay": {
+      "sha": "1b6230f4a5d95dbe7e35595965c84bd2be46afc75245edec3e5c311fa5e49feb",
+      "status": 0,
+      "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+      "exact": true,
+      "size": 3141622,
+      "wall": 3345.0233354659995,
+      "cpu": 1789.1071610000001,
+      "peak": 888348,
+      "native": true
+    }
+  }
+}
