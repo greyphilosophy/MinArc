@@ -301,6 +301,7 @@ if __name__=='__main__':
     p.add_argument('--lift',type=Path,help='new directory for --x86 instruction records')
     modes.add_argument('--ocm1',action='store_true',help='skip CompactSwitch')
     modes.add_argument('--predictor-groups',action='store_true',help='compare fast ELF and grouped DEFLATE readers')
+    modes.add_argument("--contribution",action="store_true",help="Physical expert removal study for book1")
     modes.add_argument("--sparse",action="store_true",help="Joint available and active expert search")
     modes.add_argument("--nonlinear",action="store_true",help="Probe widths from nonlinear threshold bounds")
     modes.add_argument("--converge",action="store_true",help="Continue trust search to a certified unit poll with distant probes")
@@ -343,6 +344,11 @@ if __name__=='__main__':
         sys.path.insert(0, str(ROOT.parents[1]))
         from research.shortest_x86.predictor_groups import optimize
         blob,report=optimize(data)
+    elif args.contribution:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.contribution import search
+        blob,report=search(data)
     elif args.sparse:
         import sys
         sys.path.insert(0, str(ROOT.parents[1]))

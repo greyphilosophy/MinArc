@@ -4,6 +4,9 @@
 #ifdef GUIDE
 #include <cmath>
 static double loss[4];
+#ifdef FROZEN_LOO
+static double omitted[72][4];
+#endif
 #endif
 #else
 extern "C" const unsigned char packet[], packet_end[];
@@ -144,10 +147,19 @@ void start(){
 #else
         auto slot=[&](int j){return j<K-8 ? j : j+8*int(hashKey(h&255)%BANKS);};
 #endif
+#ifdef OMIT_SLOT
+        static_assert(MODE==1 && K==64 && BANKS==2 && W==30 && GUIDE==8);
+        static_assert(OMIT_SLOT>=0 && OMIT_SLOT<72);
+        const int omit=OMIT_SLOT<56 ? OMIT_SLOT :
+            (slot(56)==(OMIT_SLOT&~7) ? 56+(OMIT_SLOT&7) : K);
+#endif
         U key[3]={h&255,256+(hashKey(h&65535)>>18),16640+(hashKey(h)>>19)};
         for(int j=0;j<K;j++){
 #if DIFFER & 4
             key[2]=16640+(hashKey((j&4)?h&0xffffff:h)>>19);
+#endif
+#if defined(OMIT_SLOT) && !defined(ISOLATED)
+            if(j==omit)continue;
 #endif
             U seed=hashKey(h+1+7919*slot(j));
             for(int i=0;i<active;i++){
@@ -188,9 +200,18 @@ void start(){
             }
             float base=logit(prior), z[K],p[K];
             for(int j=0;j<K;j++){
+#if defined(OMIT_SLOT) && !defined(ISOLATED)
+                if(j==omit){p[j]=0;continue;}
+#endif
                 z[j]=dot(hidden[slot(j)],weights[slot(j)][node]);
                 p[j]=logistic(base+z[j]);
             }
+#ifdef ISOLATED
+            // No other lane reads this physical slot. Keep its local
+            // arithmetic to save branches, but do not let it vote.
+            static_assert(DIFFER==12 && !TRANSFER && !AUX_END && !SAT_BLOCK);
+            if(omit<K)p[omit]=0;
+#endif
             float q=p[0],gate=.5f;
 #ifdef ROUTES
             static constexpr unsigned char groups[256]={ROUTES};
@@ -200,7 +221,11 @@ void start(){
 #endif
 #if MODE==1
             for(int j=1;j<K;j++) q+=p[j];
+#ifdef OMIT_SLOT
+            q/=(K-(omit<K));
+#else
             q/=K;
+#endif
 #elif MODE==2
             q=logistic(base+z[0]+z[1]);
 #elif MODE==3
@@ -238,6 +263,18 @@ void start(){
 #ifdef GUIDE
             U part=pos/(LENGTH/4);
             loss[part<3?part:3]-=std::log2((y?prob:65536-prob)/65536.);
+#ifdef FROZEN_LOO
+            // Match each deletion's original left-to-right float summation.
+            static_assert(K==64 && BANKS==2);
+            float sums[K]={};
+            for(int i=0;i<K;i++)
+                for(int j=0;j<K;j++)sums[j]+=i==j?0.f:p[i];
+            double ref=std::log2((y?prob:65536-prob)/65536.);
+            for(int j=0;j<K;j++){
+                U alt=1+U((sums[j]/(K-1))*65533);
+                omitted[slot(j)][part<3?part:3]+=ref-std::log2((y?alt:65536-alt)/65536.);
+            }
+#endif
 #endif
 #else
             U y=code<=mid;
@@ -295,6 +332,9 @@ void start(){
                     for(int i=0;i<W;i++)extra[bank][j][node][i]+=correction*hidden[slot(j)][i];
                 }
 #endif
+#if defined(OMIT_SLOT) && !defined(ISOLATED)
+                if(j==omit)continue;
+#endif
                 float error=y-((MODE==2&&j)?q:p[j]);
 #if GUIDE==8
                 error+=(STEER/4.f)*(p[j]-q);
@@ -349,6 +389,9 @@ void start(){
                 grad[j+1][i]-=d;
             }
 #endif
+#if defined(OMIT_SLOT) && !defined(ISOLATED)
+            if(j==omit)continue;
+#endif
             float a=1-__builtin_fabsf(hidden[slot(j)][i]);
             for(U k:key)rows[slot(j)][k][i]+=.015625f*a*a*grad[j][i];
         }
@@ -401,6 +444,9 @@ void start(){
 #ifdef ENCODE
 #ifdef GUIDE
     for(double v:loss)fprintf(stderr,"%.10f ",v);
+#ifdef FROZEN_LOO
+    for(auto &row:omitted)for(double v:row)fprintf(stderr,"%.10f ",v);
+#endif
 #endif
 #ifdef CAPACITY_TRACE
     diagnostics::report();
