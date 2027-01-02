@@ -22,8 +22,8 @@ def edit(src, old, new):
     return src.replace(old, new)
 
 
-def build(work, raw, data, entries):
-    src = (HERE/'dual.cpp').read_text()
+def build(work, raw, data, entries, *, source=None):
+    src = source if source is not None else (HERE/'dual.cpp').read_text()
     flags = FLAGS + [f'-DLENGTH={len(data)}']
     table = b''.join(entries)
     if entries:
