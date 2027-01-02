@@ -195,7 +195,7 @@ def spatial_improves(candidate, incumbent):
 
 
 def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,reconstruct=False,
-         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False,guild=False,hurwitz=False,auto_hurwitz=True):
+         frontier_depth=None,frontier_limit=None,splice=False,targets=False,sets=False,online=True,retain=None,experts=True,ledger=None,joint=True,x86_search=False,automatic=False,steiner=False,paq=False,causal=False,alphabets=False,derived=False,forest=False,spatial=False,guild=False,hurwitz=False,auto_hurwitz=True,apm=False):
     if causal:
         from collections import Counter
         from optimization import generators, graph_codec
@@ -391,6 +391,24 @@ def pack(src,out,temp,chunk,cache,residual=False,use_bank=False,stats=None,recon
                         ledger[-1]["filter_"+str(packet[4])]=len(packet)
                 if stats is not None:
                     stats["paq_saved"] = stats.get("paq_saved", 0) + old_size - len(buf)
+            if apm and ONLINE_MIN_BYTES <= len(data) <= 64*MIB:
+                old_size = len(buf)
+                with tempfile.TemporaryDirectory(dir=temp) as td:
+                    source, trial = Path(td)/"source", Path(td)/"trial"
+                    source.write_bytes(data)
+                    run("online", ["apm", source], td, trial)
+                    packet = trial.read_bytes()
+                    check(len(packet)>=17 and packet[:4]==b"OCA1" and
+                          int.from_bytes(packet[4:8],"little")==len(data), "invalid OCA1")
+                    if len(packet) < len(buf):
+                        with tempfile.TemporaryDirectory(dir=temp) as rt:
+                            replay = decode_member(packet, len(data), size, b"MNA1", (), Path(rt))
+                        check(replay == data, "OCA1 replay mismatch")
+                        buf = packet
+                    if ledger is not None and len(ledger)>rows:
+                        ledger[-1]["apm"]=len(packet)
+                if stats is not None:
+                    stats["apm_saved"] = stats.get("apm_saved", 0) + old_size - len(buf)
             if forest and 4096 <= len(data) <= 64*MIB:
                 from optimization import format_tree
                 old_size = len(buf)
@@ -478,7 +496,7 @@ def uncode(src,temp,out,cache=()):
             signature=f.read(4)
         if signature==b"JX01":
             run("joint_read",["d",src],temp,out)
-        elif signature in (b"OCM1",b"OCX1",b"OCP1",b"OCF2"):
+        elif signature in (b"OCM1",b"OCX1",b"OCP1",b"OCF2",b"OCA1"):
             run("online" if (CORE/"online").is_file() else "joint_read",["d",src],temp,out)
         else:
             run("restore",[src],temp,out)
@@ -669,6 +687,8 @@ def main():
                                help="compare causal shared predictors (G page mode 4)")
                 p.add_argument("--paq",action="store_true",
                                help="offer structural models and filters (requires OCP1/OCF1 reader)")
+                p.add_argument("--apm",action="store_true",
+                               help="offer 3-stage APM/SSE + leaky diagonal Fisher candidate (requires OCA1 reader)")
                 hz=p.add_mutually_exclusive_group()
                 hz.add_argument("--hurwitz",action="store_true",
                                 help="try all seven Hurwitz models up to 8 MiB (MNAC)")
@@ -735,6 +755,8 @@ def main():
         parser.error("--forest requires online experts")
     if getattr(args,"paq",False) and (args.general_only or args.no_experts):
         parser.error("--paq requires online experts")
+    if getattr(args,"apm",False) and (args.general_only or args.no_experts):
+        parser.error("--apm requires online experts")
     if getattr(args,"function_depth",None) is not None:
         check(args.functions and 1<=args.function_depth<=32,
               "--function-depth requires --functions and a depth of 1..32")
@@ -846,7 +868,7 @@ def main():
                      retain=temp/"whole" if flex else None,
                      experts=not SLIM and not args.no_experts,ledger=online_rows,
                      joint=not SLIM and not args.no_joint,x86_search=not SLIM and args.x86_search,automatic=automatic,steiner=not SLIM and args.steiner,
-                     paq=not SLIM and args.paq,causal=not SLIM and args.generators,forest=not SLIM and args.forest,
+                     paq=not SLIM and args.paq,apm=not SLIM and args.apm,causal=not SLIM and args.generators,forest=not SLIM and args.forest,
                      spatial=not SLIM and args.spatial,guild=not SLIM and args.guild,hurwitz=not SLIM and args.hurwitz,
                      auto_hurwitz=not SLIM and not args.no_hurwitz)
             if recipe is not None:

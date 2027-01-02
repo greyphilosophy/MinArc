@@ -3,6 +3,7 @@
 
 #include "joint_src/weights.h"
 #include "joint_src/images.h"
+#include "online_apm.h"
 
 #ifdef FIT_CAPTURE
 static const char *argvTrace;
@@ -184,7 +185,7 @@ static void decode(istream &in){
 // A decoder-only installation can omit core/online and retain OCM1/OCX1.
 static void legacy(istream &in,U size){
     char magic[4];require(size>=17 && size<=block+12 && in.read(magic,4) &&
-                          (!memcmp(magic,"OCM1",4)||!memcmp(magic,"OCX1",4)||!memcmp(magic,"OCP1",4)||!memcmp(magic,"OCF2",4)));
+                          (!memcmp(magic,"OCM1",4)||!memcmp(magic,"OCX1",4)||!memcmp(magic,"OCP1",4)||!memcmp(magic,"OCF2",4)||!memcmp(magic,"OCA1",4)));
     U n=rd(in),crc=rd(in);
     require(n&&n<=block);
     Bytes packet(size-12);
@@ -201,6 +202,8 @@ static void legacy(istream &in,U size){
         }else if(magic[2]=='P'){
             auto context=make_unique<PaqContexts>();
             online_model<true>(out,ac,cells,last,context.get());
+        }else if(magic[2]=='A'){
+            online_apm_model<true>(out,ac,cells,last);
         }else online_model<true>(out,ac,cells,last);
         ac.check_end();out.erase(out.begin(),out.begin()+pad);
     }
