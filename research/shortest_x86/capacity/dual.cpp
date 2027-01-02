@@ -75,6 +75,9 @@ static float logistic(float x){
     int bits=1065353216-int(bounded(x)*8388608);
     return 1/(1+__builtin_bit_cast(float,bits));
 }
+#if TRAIN
+#include "plastic_rate.h"
+#endif
 static float logit(float p){
     return (__builtin_bit_cast(int,p)-__builtin_bit_cast(int,1-p))/8388608.f;
 }
@@ -147,6 +150,15 @@ void start(){
 #ifdef ENCODE
     U alarms[K]={};
 #endif
+#endif
+#if TRAIN
+    for(auto &state:rates){
+        state.rate=1;
+#if TRAIN>=6
+        state.center=16;
+        state.radius=4*FLOOR_RATE;
+#endif
+    }
 #endif
     U lo=0,hi=~0u,h=0;
 #if MATCH_FEATURE
@@ -411,6 +423,13 @@ void start(){
                 error*=((j>>3&1)==route)?1.5f:.5f;
 #endif
 #endif
+#if TRAIN
+                if(!guiding && j!=omit){
+                    auto &policy=rates[slot(j)];
+                    policy.observe(node,hidden[slot(j)],base+z[j],p[j],q,y,error);
+                    error*=policy.rate;
+                }
+#endif
                 for(int i=0;i<active;i++){
                     float &w=weights[slot(j)][node][i];
                     grad[j][i]+=w*error;
@@ -509,6 +528,9 @@ void start(){
             }
         }
 #endif
+#if TRAIN
+        if(!guiding)for(int j=0;j<K;j++)if(j!=omit)rates[slot(j)].finish();
+#endif
         h=h*256+(node-256);
 #if defined(ENCODE) && defined(PROFILE_SECTIONS)
         if(pos+1==section*LENGTH/24){
@@ -527,6 +549,20 @@ void start(){
 #ifdef GUIDE
 #if BOOST
     for(U n:alarms)fprintf(stderr,"%u ",n);
+#endif
+#if TRAIN
+    for(auto &state:rates)
+        fprintf(stderr,"%u %u %u %u ",state.stopped,state.restarted,state.doubled,state.paused);
+    double gap=0,normalGap=0,slopes=0,curvature=0;
+    U blocks=0;
+    for(auto &state:rates){
+        gap+=state.gap;
+        normalGap+=state.normalGap;
+        slopes+=state.slopes;
+        curvature+=state.curvature;
+        blocks+=state.blocks;
+    }
+    fprintf(stderr,"%u %.17g %.17g %.17g %.17g ",blocks,gap,normalGap,slopes,curvature);
 #endif
     for(double v:loss)fprintf(stderr,"%.10f ",v);
 #ifdef FROZEN_LOO
