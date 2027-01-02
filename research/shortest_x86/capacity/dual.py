@@ -41,16 +41,17 @@ def candidate(data, mode):
     return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
 
 
-def build_plan(data, name, plan, *, verify, rate64=2, differ=0):
+def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         architecture, count, width = plan
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
-                 f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
+                 f'-DSAT_DECAY={int(decay)}', f'-DSAT_BLOCK={block}', f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
         subprocess.run([*flags, '-O3', '-DENCODE', SOURCE, '-o', 'encode'],
                        cwd=work, check=True)
         start = time.monotonic()
-        packet = subprocess.check_output([work/'encode'], input=data, timeout=900)
+        encoded = subprocess.run([work/'encode'], input=data, capture_output=True, check=True, timeout=900)
+        packet = encoded.stdout
         encode = round(time.monotonic()-start, 3)
         (work/'payload').write_bytes(packet)
         image = work/'image'
@@ -69,7 +70,8 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0):
         ram, = struct.unpack_from('<Q', builds[chosen], 64+56+40)
         elapsed = replay(image, data) if verify else None
         blob = image.read_bytes()
-        return blob, dict(name=name, experts=count, width=width,
+        trace = {"decisions": encoded.stderr.decode()} if block else {}
+        return blob, dict(**trace, name=name, experts=count, width=width,
                           stream=len(packet), reader=len(blob)-len(packet),
                           total=len(blob), ram=ram, option=chosen,
                           builds={k:len(v) for k,v in builds.items()}, encode=encode, decode=elapsed, sha256=sfx.sha(blob))

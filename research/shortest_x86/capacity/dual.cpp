@@ -40,9 +40,22 @@ static float logistic(float x){
 static float logit(float p){
     return (__builtin_bit_cast(int,p)-__builtin_bit_cast(int,1-p))/8388608.f;
 }
-static float dot(float *a,float *b){
+#ifndef SAT_BLOCK
+#define SAT_BLOCK 0
+#endif
+#if SAT_BLOCK
+static_assert(MODE==1 && W>=4);
+static int active;
+#else
+constexpr int active=W;
+#endif
+#ifdef SAT_TRACE
+#include <cmath>
+static float frozen[K][256][W];
+#endif
+static float dot(float *a,float *b,int n=active){
     float x=0;
-    for(int i=0;i<W;i++)x+=a[i]*b[i];
+    for(int i=0;i<n;i++)x+=a[i]*b[i];
     return x;
 }
 static U hashKey(U x){return x*2654435761u;}
@@ -57,11 +70,24 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
     U code=0;
     for(int i=0;i<4;i++)code=code*256+*src++;
 #endif
+#if SAT_BLOCK
+    bool wide=true;
+    float gain=0;
+    float peak=0;
+#endif
+#ifdef SAT_TRACE
+    U sectionId=1;
+    double loss=0, ablation=0, frozenLoss=0;
+#endif
     U lo=0,hi=~0u,h=0;
     for(U pos=0;pos<LENGTH;pos++){
 #ifdef ENCODE
         int byte=getchar();
         if(byte<0)return 1;
+#endif
+#if SAT_BLOCK
+        // Frozen tail. Probe it for the first eighth of each narrow block.
+        active=(wide || pos%SAT_BLOCK<SAT_BLOCK/8)?W:W/4;
 #endif
         U key[3]={h&255,256+(hashKey(h&65535)>>18),16640+(hashKey(h)>>19)};
         for(int j=0;j<K;j++){
@@ -69,7 +95,7 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             key[2]=16640+(hashKey((j&4)?h&0xffffff:h)>>19);
 #endif
             U seed=hashKey(h+1+7919*j);
-            for(int i=0;i<W;i++){
+            for(int i=0;i<active;i++){
                 seed=1664525*seed+1013904223;
                 float x=hidden[j][i]*((DIFFER&2)?((j&2)?.875f:.625f):.75f)+(int(seed>>24)-128)/1024.f;
                 for(U k:key)x+=rows[j][k][i];
@@ -117,6 +143,25 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #else
             U y=code<=mid;
 #endif
+#if SAT_BLOCK || defined(SAT_TRACE)
+            if(active==W){
+                float shortQ=0;
+                for(int j=0;j<K;j++)
+                    shortQ+=logistic(base+dot(hidden[j],weights[j][node],W/4));
+                shortQ/=K;
+#if SAT_BLOCK
+                gain+=(q-shortQ)*(2*y-q-shortQ);
+#endif
+#ifdef SAT_TRACE
+                float old=0;
+                for(int j=0;j<K;j++)old+=logistic(base+dot(hidden[j],frozen[j][node]));
+                old/=K;
+                loss-=std::log2(y?q:1-q);
+                ablation-=std::log2(y?shortQ:1-shortQ);
+                frozenLoss-=std::log2(y?old:1-old);
+#endif
+            }
+#endif
             if(y)hi=mid;else lo=mid+1;
             while((lo>>24)==(hi>>24)){
 #ifdef ENCODE
@@ -140,7 +185,7 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 // Reweight the loss by previous byte class, before both updates.
                 error*=((j>>3&1)==route)?1.5f:.5f;
 #endif
-                for(int i=0;i<W;i++){
+                for(int i=0;i<active;i++){
                     float &w=weights[j][node][i];
                     grad[j][i]+=w*error;
                     w+=((RATE64+((DIFFER&1)?((j&1)?1:-1):0))/64.f)*error*hidden[j][i];
@@ -152,13 +197,45 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             }
             node=node*2+y;
         }
-        for(int j=0;j<K;j++)for(int i=0;i<W;i++){
+        for(int j=0;j<K;j++)for(int i=0;i<active;i++){
 #if DIFFER & 4
             key[2]=16640+(hashKey((j&4)?h&0xffffff:h)>>19);
 #endif
             float a=1-__builtin_fabsf(hidden[j][i]);
             for(U k:key)rows[j][k][i]+=.015625f*a*a*grad[j][i];
         }
+#if SAT_BLOCK
+        if((pos+1)%SAT_BLOCK==0){
+#if SAT_DECAY==2
+            wide=pos<LENGTH/2;
+#elif SAT_DECAY==3
+            wide=(pos/SAT_BLOCK)%2!=0;
+#elif SAT_DECAY
+            float score=wide?gain:8*gain;
+            peak=score>peak?score:peak*.95f;
+            wide=score>peak*.8f;
+#else
+            wide=gain>0;
+#endif
+#ifdef ENCODE
+            if(!wide)fputc(78,stderr);else fputc(87,stderr);
+#endif
+            gain=0;
+        }
+#endif
+#ifdef SAT_TRACE
+        if(pos%64==0){
+            fwrite(hidden,sizeof hidden,1,stderr);
+            fwrite(grad,sizeof grad,1,stderr);
+        }
+        if(pos+1==sectionId*LENGTH/24){
+            double stats[]={loss,ablation,frozenLoss};
+            fwrite(stats,sizeof stats,1,stderr);
+            __builtin_memcpy(frozen,weights,sizeof weights);
+            loss=ablation=frozenLoss=0;
+            ++sectionId;
+        }
+#endif
         h=h*256+(node-256);
 #if defined(ENCODE) && defined(PROFILE_SECTIONS)
         if(pos+1==section*LENGTH/24){
