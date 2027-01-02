@@ -41,7 +41,7 @@ def candidate(data, mode):
     return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
 
 
-def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, banks=1):
+def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, banks=1, regional=None):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         architecture, count, width = plan
@@ -49,9 +49,14 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
                  f'-DAUX_END={aux[0]}', f'-DAUX_RATE={aux[1]}', f'-DAUX_FOLD={aux[2]}',
                  f'-DTRANSFER={transfer}', f'-fno-math-errno', f'-DSAT_DECAY={int(decay)}', f'-DSAT_BLOCK={block}', f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
         if banks != 1:
-            if banks not in (2,4,8,16) or architecture != 1 or count < 8 or width > 64:
+            if regional is not None or banks not in (2,4,8,16) or architecture != 1 or count < 8 or width > 64:
                 raise ValueError('unsupported sparse capacity')
             flags.append(f'-DBANKS={banks}')
+        if regional is not None:
+            boost,persistence=regional
+            if not (phase and phase[2] and guide==(8,1) and 1<=boost<=64 and 0<=persistence<=449):
+                raise ValueError('regional parameters')
+            flags.extend([f'-DBOOST={boost}',f'-DPERSIST={persistence}'])
         if partition is not None:
             lag, table, split = partition
             if lag not in range(1,5) or len(table)!=256 or not 0<split<count or any(x not in (0,1) for x in table):
@@ -91,6 +96,9 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
             trace['loss_bits'] = list(map(float, encoded.stderr.split()))
         if phase is not None:
             values = trace['loss_bits']
+            if regional is not None:
+                trace['alarms'] = list(map(int,values[-4-count:-4]))
+                del values[-4-count:-4]
             trace['switch'] = (int(values.pop(0)) if len(values)==5 else len(data)) if errors else len(data)//4
         return blob, dict(**trace, name=name, experts=count, width=width,
                           stream=len(packet), reader=len(blob)-len(packet),

@@ -101,3 +101,28 @@ difference is specific to this implementation. The 73 encodes and
 initial build pass took 33m12s with seven workers. A second pass relinked
 the packets and checked byte equality of the cheapest explicit-skip
 images against the first pass. Control and winning images stay local.
+
+## A prospective overtraining test
+
+The omission table cannot diagnose overtraining. In Contribution.lean,
+UpdateEffect records the stronger branch's loss minus the weaker branch's
+loss at three points. The two branches begin from the same checkpoint.
+
+1. Apply the normal update versus a reduced update to the same completed
+   training block. Re-score that past block without further training.
+2. Compare the same expert's future loss on identical observations, each
+   scored before learning. Include only visits where that expert votes.
+3. Compare the ensemble's future loss on every observation. Track the
+   phase transition separately so a switch can be distinguished from a
+   change in weights.
+
+A negative fit difference with positive future expert difference flags
+overtraining on that window. If the expert's future performance holds or
+improves but ensemble performance worsens, flag interference instead.
+The removalInsufficient theorem constructs both possibilities with equal
+ensemble loss differences. Repeat over multiple disjoint windows and
+check for distribution changes before attributing a pattern to the
+learning rate. The fit score cannot save any transmitted bytes. Charge
+any policy or reader costs against the prospective gain. This diagnostic
+is a model for a follow-up experiment. The removal run did not measure
+these paired updates.

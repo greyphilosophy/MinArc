@@ -20,6 +20,9 @@ class SparseTest(unittest.TestCase):
 
     def test_bad_count(self):
         with self.assertRaises(ValueError):
+            s.ph.dual.build_plan(bytes(4),"mixed",(1,32,30),verify=False,banks=2,
+                                 regional=(4,0),phase=(64,3.75,32768),guide=(8,1))
+        with self.assertRaises(ValueError):
             s.build(bytes(4),[33,32,1,30])
         with self.assertRaises(ValueError):
             s.search(bytes(3))

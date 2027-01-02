@@ -124,6 +124,7 @@ python3 -m optimization.history
 python3 proofs/search_costs.py
 lean -DwarningAsError=true -o "$build/proofs/Mixer.olean" proofs/Mixer.lean
 lean -DwarningAsError=true proofs/MixerTests.lean
+lean -DwarningAsError=true proofs/V3.lean
 lean -DwarningAsError=true -o "$build/proofs/SFX.olean" proofs/SFX.lean
 lean -DwarningAsError=true research/shortest_x86/guild/Direct.lean
 lean -DwarningAsError=true proofs/SFXTests.lean
@@ -365,6 +366,10 @@ python3 -m optimization.x86 inheritance audit
 )
 python3 -m unittest research.shortest_x86.inheritance.test_transitions
 python3 -m optimization.x86 transitions audit
+lean -DwarningAsError=true research/shortest_x86/fisher/Calibration.lean
+lean -DwarningAsError=true research/shortest_x86/fisher/FisherPrices.lean
+python3 -m unittest research.shortest_x86.fisher.test_model
+python3 -m optimization.x86 apm-fisher audit
 (
   cd research/shortest_x86/split
   lean -DwarningAsError=true -o "$build/Gap.olean" Gap.lean

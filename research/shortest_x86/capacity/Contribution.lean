@@ -94,3 +94,33 @@ def grid := (72 :: List.range 72).map fun i => [i,72,64,30]
 theorem size : grid.length = 73 := by decide
 
 end MinArc.Contribution
+
+namespace MinArc.Contribution
+
+-- Compare a stronger update to a weaker one from identical starting
+-- state. Fit loss re-scores the past after the update. Future loss is
+-- always scored before each new observation is used for learning.
+structure UpdateEffect where
+  fit : Int
+  own : Int
+  ensemble : Int
+
+def overtrains (e : UpdateEffect) := e.fit < 0 ∧ 0 < e.own
+def interferes (e : UpdateEffect) := e.own ≤ 0 ∧ 0 < e.ensemble
+
+theorem differentMechanisms (e : UpdateEffect) :
+    ¬ (overtrains e ∧ interferes e) := by
+  unfold overtrains interferes
+  omega
+
+theorem removalInsufficient (loss : Int) (h : 0 < loss) :
+    ∃ a b : UpdateEffect, a.ensemble = loss ∧ b.ensemble = loss ∧
+      overtrains a ∧ interferes b := by
+  exact ⟨⟨-1,1,loss⟩, ⟨-1,-1,loss⟩, rfl, rfl, ⟨by simp,by simp⟩, ⟨by simp,h⟩⟩
+
+-- Rerating the past never earns bytes. Only future savings can pay
+-- for an adaptive switch, including arithmetic and reader overhead.
+theorem switchPays (base reduced extra : Int) :
+    reduced + extra < base ↔ extra < base - reduced := by omega
+
+end MinArc.Contribution

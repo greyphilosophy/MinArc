@@ -87,7 +87,23 @@ theorem joint (a : Cell) (xs : List Cell) :
     have h := ih (best a b)
     simp only [List.foldl_cons,List.mem_cons] at *
     unfold best at *
-    split at * <;> grind
+    by_cases hab : a.bytes ≤ b.bytes
+    · simp only [if_pos hab] at h ⊢
+      refine ⟨?_, ?_⟩
+      · rcases h.1 with e | e
+        · exact Or.inl e
+        · exact Or.inr (Or.inr e)
+      · intro x hx
+        rcases hx with rfl | rfl | hx
+        · exact h.2 _ (Or.inl rfl)
+        · exact Nat.le_trans (h.2 _ (Or.inl rfl)) (by assumption)
+        · exact h.2 _ (Or.inr hx)
+    · simp only [if_neg hab] at h ⊢
+      refine ⟨Or.inr h.1, ?_⟩
+      intro x hx
+      rcases hx with rfl | hx
+      · exact Nat.le_trans (h.2 _ (Or.inl rfl)) (by omega)
+      · exact h.2 _ hx
 
 -- 7. A certified future floor can stop search. An extrapolation alone cannot.
 theorem stop (inc floor : Nat) (unseen : List Cell)
