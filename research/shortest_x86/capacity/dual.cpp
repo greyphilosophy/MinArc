@@ -94,6 +94,13 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if PHASE_ERRORS
     U misses=0;
 #endif
+#if BOOST
+    U fast[K],slow[K],persist[K]={},cool[K]={},left[K]={};
+    for(int j=0;j<K;j++)fast[j]=slow[j]=1024;
+#ifdef ENCODE
+    U alarms[K]={};
+#endif
+#endif
     U lo=0,hi=~0u,h=0;
     for(U pos=0;pos<LENGTH;pos++){
 #ifdef ENCODE
@@ -136,6 +143,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #else
         bool guiding=STOP==4 || pos<(LENGTH/4)*STOP;
 #endif
+#endif
+#if BOOST
+        U surprise[K]={};
 #endif
         float grad[K][W]={};
         U node=1;
@@ -255,6 +265,12 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                     for(int i=0;i<W;i++)extra[bank][j][node][i]+=correction*hidden[j][i];
                 }
 #endif
+#if BOOST
+                // Linear interpolation of -log2 on each binary exponent interval.
+                float observed=y?p[j]:1.f-p[j];
+                U raw=__builtin_bit_cast(U,observed);
+                surprise[j]+=(127u<<9)-((observed>1.f/65536?raw:(111u<<23))>>14);
+#endif
                 float error=y-((MODE==2&&j)?q:p[j]);
 #if GUIDE==8
                 error+=(STEER/4.f)*(p[j]-q);
@@ -280,7 +296,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if GUIDE==2
                     if(guiding)w*=.9999f;
 #endif
-#if GUIDE==8
+#if BOOST
+                    w+=((guiding?INITIAL:(left[j]?BOOST:RATE64))/64.f)*error*hidden[j][i];
+#elif GUIDE==8
                     w+=((guiding?INITIAL:RATE64)/64.f)*error*hidden[j][i];
 #elif GUIDE==3 || GUIDE==6 || GUIDE==7
                     w+=((guiding?(GUIDE==6?5:9):RATE64)/64.f)*error*hidden[j][i];
@@ -344,6 +362,26 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if PHASE_ERRORS && defined(ENCODE)
         if(guiding && misses>=PHASE_ERRORS)fprintf(stderr,"%u ",pos+1);
 #endif
+#if BOOST
+        // Only completed bytes can affect future learning rates.
+        for(int j=0;j<K;j++){
+            fast[j]=(31*fast[j]+surprise[j])/32;
+            slow[j]=(511*slow[j]+surprise[j])/512;
+            bool high=20*fast[j]>20*slow[j]+37*512;
+            persist[j]=(63*persist[j]+512*U(high))/64;
+            if(left[j])--left[j];
+            if(cool[j])--cool[j];
+            else if(!guiding && pos>=4096 && high && persist[j]>=PERSIST){
+                slow[j]=fast[j];
+                persist[j]=0;
+                cool[j]=4096;
+                left[j]=1024;
+#ifdef ENCODE
+                ++alarms[j];
+#endif
+            }
+        }
+#endif
         h=h*256+(node-256);
 #if defined(ENCODE) && defined(PROFILE_SECTIONS)
         if(pos+1==section*LENGTH/24){
@@ -357,6 +395,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
     }
 #ifdef ENCODE
 #ifdef GUIDE
+#if BOOST
+    for(U n:alarms)fprintf(stderr,"%u ",n);
+#endif
     for(double v:loss)fprintf(stderr,"%.10f ",v);
 #endif
     for(int i=0;i<4;i++){putchar(lo>>24);lo<<=8;}
