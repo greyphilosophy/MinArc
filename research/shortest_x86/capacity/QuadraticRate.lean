@@ -474,3 +474,22 @@ theorem calibrated {cap b w e n bad} (hb : 0 ≤ b) (h : History cap b w e n bad
   omega
 
 end MinArc.QuadraticRate.Moving.Prospective
+
+namespace MinArc.QuadraticRate.Moving.Prospective
+
+def plans : List (List Nat) := ([6,7].flatMap fun mode =>
+  [1,2].map fun k => [mode,256,k,47]) ++ [[8,256,2,47],[9,256,2,47]]
+
+-- A pair selects before the feedback triple is known. Both triples
+-- refer to the original probe window, even when the new center moves.
+def pair (cap : Int) (w : Window) (e : Int) (s t : Samples) :=
+  (step cap e w s, adjust e (distance s t))
+
+theorem causal (cap : Int) (w : Window) (e : Int) (s t u : Samples) :
+    (pair cap w e s t).1 = (pair cap w e s u).1 := rfl
+
+theorem feedbackExamples :
+    pair 48 ⟨16,4⟩ 0 ⟨16,9,4⟩ ⟨4,9,16⟩ = (⟨20,8⟩,9) ∧
+    pair 48 ⟨20,8⟩ 9 ⟨16,9,4⟩ ⟨116,109,104⟩ = (⟨20,8⟩,8) := by decide
+
+end MinArc.QuadraticRate.Moving.Prospective

@@ -115,3 +115,65 @@ int main(){
         rows[-1]['comparison']['blocks']+=1
         with self.assertRaises(ValueError):
             pr.proof(rows,quadratic=True)
+
+    def test_moving_pairs(self):
+        import subprocess
+        import tempfile
+        src=r"""
+#include <cassert>
+using U=unsigned;
+constexpr int MODE=1,K=64,BANKS=2,W=30,RATE64=1,OMIT_SLOT=47,available=72;
+#define TRAIN 7
+#define PERIOD 256
+#define FLOOR_RATE 1
+#define ENCODE
+float logistic(float x){return x;}
+#include "plastic_rate.h"
+int main(){
+    auto &s=rates[0];
+    s.rate=1;
+    s.center=16;
+    s.radius=4;
+    auto block=[&](int l,int m,int r){
+        s.score[0]=l/16.f; s.score[1]=m/16.f; s.score[2]=r/16.f;
+        for(int i=0;i<PERIOD;i++)s.finish();
+    };
+    // Same two pairs as the Lean witnesses.
+    block(16,9,4);
+    assert(s.rate==1.25f && s.feedback && !s.allowance);
+    assert(s.multiplier(0)==.75f && s.multiplier(2)==1.25f);
+    block(4,9,16);
+    assert(s.center==20 && s.radius==8 && s.allowance==9 && !s.feedback);
+    assert(s.blocks==1 && s.normalGap==1 && s.gap==1);
+    block(16,9,4);
+    block(116,109,104);
+    assert(s.center==20 && s.radius==8 && s.allowance==8);
+    block(64,0,64);
+    block(64,0,64);
+    assert(s.radius==4 && s.allowance==7 && s.paused==1);
+    assert(rates[1].blocks==0);
+}
+"""
+        with tempfile.TemporaryDirectory() as t:
+            exe=Path(t)/'pairs'
+            subprocess.run(['g++','-std=c++17','-I',str(Path(__file__).parent),
+                            '-x','c++','-','-o',exe],input=src,text=True,check=True)
+            subprocess.run([exe],check=True)
+
+    def test_moving_grid(self):
+        root=Path(__file__).parent
+        result=json.loads((root/'moving-book1.json').read_text())
+        rows=[]
+        for name in ('plastic-rate-book1.json','fractional-book1.json','quadratic-book1.json'):
+            base=json.loads((root/name).read_text())
+            self.assertEqual(result['input_sha256'],base['input_sha256'])
+            rows.extend(base['rows'])
+        rows.extend(result['rows'])
+        self.assertEqual(len(rows),23)
+        self.assertEqual(result['selected'],min(range(len(rows)),key=lambda i:rows[i]['total']))
+        pr.d.lean(pr.proof(rows,moving=True))
+        with self.assertRaises(ValueError):
+            pr.proof(rows[:-1],moving=True)
+        rows[-1]['comparison']['misses']=-1
+        with self.assertRaises(ValueError):
+            pr.proof(rows,moving=True)

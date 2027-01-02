@@ -301,6 +301,7 @@ if __name__=='__main__':
     p.add_argument('--lift',type=Path,help='new directory for --x86 instruction records')
     modes.add_argument('--ocm1',action='store_true',help='skip CompactSwitch')
     modes.add_argument('--predictor-groups',action='store_true',help='compare fast ELF and grouped DEFLATE readers')
+    modes.add_argument("--moving-rate",action="store_true",help="Compare adaptive and zero uncertainty windows")
     modes.add_argument("--quadratic-rate",action="store_true",help="Fit per-expert quadratic rates")
     modes.add_argument("--fractional-rate",action="store_true",help="Include reduced per-expert steps")
     modes.add_argument("--plastic-rate",action="store_true",help="Compare per-expert rates, pauses and restarts")
@@ -363,11 +364,11 @@ if __name__=='__main__':
         sys.path.insert(0, str(ROOT.parents[1]))
         from research.shortest_x86.capacity.neural_order import optimize
         blob,report=optimize([data]+[f.read_bytes() for f in args.next_file],args.order_jobs,args.probability_order)
-    elif args.plastic_rate or args.fractional_rate or args.quadratic_rate:
+    elif args.plastic_rate or args.fractional_rate or args.quadratic_rate or args.moving_rate:
         import sys
         sys.path.insert(0, str(ROOT.parents[1]))
         from research.shortest_x86.capacity.plastic_rate import search
-        blob,report=search(data,fractional=args.fractional_rate,quadratic=args.quadratic_rate)
+        blob,report=search(data,fractional=args.fractional_rate,quadratic=args.quadratic_rate,moving=args.moving_rate)
     elif args.contribution:
         import sys
         sys.path.insert(0, str(ROOT.parents[1]))

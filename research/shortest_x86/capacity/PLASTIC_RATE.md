@@ -208,7 +208,7 @@ first 39 measurements are reused from the prior verified runs. The new
 
 ## Moving windows in Lean
 
-QuadraticRate.Moving is a proof-only extension. The measured controller
+QuadraticRate.Moving specifies the optional moving controller below. The quadratic controller
 above keeps its center fixed. The new transition uses the same three
 scores, each in integer loss units. Let e be a nonnegative uniform bound
 on each score's deviation from the corresponding next-block loss. The
@@ -275,4 +275,64 @@ center are the only outcomes under the supplied loss function.
 Calibration needs feedback for the original three rates before the
 next threshold update. When only local surrogate scores are available,
 the guarantee concerns those scores. It cannot certify actual downstream
-coding savings. These are Lean models only and do not change the reader.
+coding savings. The optional moving reader below implements the online rule.
+
+## Paired moving-window benchmark
+
+Use standalone.py --moving-rate INPUT OUTPUT or the module command
+with --moving. This adds six policies to the previous 17. The runner
+checks a combined Lean minimum over 69 complete static ELF lengths. The
+committed measurement appends moving-book1.json to the three previous
+reports in the order of its base list. The selected index is global.
+
+Each physical expert starts at 1× and a radius of k/4, with the same
+guide, isolated slot, routing, state, quantized arithmetic coder and
+individual squared-loss probes as the earlier controller. Rates are
+integer sixteenths bounded by 1 and 48 ticks. Every pair consists of
+two consecutive 256-active-byte blocks for that slot.
+
+1. Round the three accumulated losses to integer ticks. Apply the
+   Moving.step rule above and immediately deploy the new center.
+2. Keep probing the original grid for another block. Compare these
+   scores with the previous three after removing their common shift.
+   Update the allowance and install the new grid for the next pair.
+
+The fixed-allowance controls always use zero. Modes 6 and 7 use 16
+ticks per unit of squared loss. After observing very few center changes
+we added modes 8 and 9 with 1024 ticks per unit at radius 0.50. Odd
+modes calibrate with the +9/-1 rule. All use individual scores.
+The finite bound with the full score cap is loose for short per-expert
+histories. Measurements here concern the local surrogate. Changed
+learning trajectories are assessed by full independent encodes.
+
+The four moving_activity entries per slot count downward and upward
+center changes, expansions and contractions. The aggregate comparison
+counts completed pairs, uncertainty misses, and moves where the deployed
+endpoint tied or lost to the old center on the feedback block. It also
+sums pre-decision allowances and deployed center ticks. Unfinished pairs
+can affect coding but do not contribute to those diagnostics. All
+diagnostics are encoder-only. No controller metadata is transmitted.
+
+| Mode | Initial radius | Calibration | Moves | Misses | Stream B | Reader B | Total B | Delta B | Encode s | Decode s |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 0.25 | Off | 0 | 25425 | 237527 | 3144 | 240671 | +976 | 270.796 | 660.605 |
+| 6 | 0.50 | Off | 6 | 26084 | 237546 | 3144 | 240690 | +995 | 209.984 | 550.914 |
+| 7 | 0.25 | On | 0 | 7232 | 237527 | 3224 | 240751 | +1056 | 264.369 | 767.305 |
+| 7 | 0.50 | On | 10 | 7401 | 237563 | 3224 | 240787 | +1092 | 387.178 | 500.367 |
+| 8 | 0.50 | Off | 8526 | 90451 | 237291 | 3160 | 240451 | +756 | 556.683 | 373.384 |
+| 9 | 0.50 | On | 24 | 10204 | 237493 | 3224 | 240717 | +1022 | 264.908 | 400.012 |
+
+Each policy completed 90,460 pairs and recovered all 768,771 bytes in
+isolation. Each writable segment reserves 292,588,387 bytes, up 2,304
+from the static quadratic policies. Wall times under concurrent load
+exclude compilation and proof checking. File sizes include the full
+reader and all packet overhead. The original 51 builds are reused.
+
+At fine precision, calibration cut misses but changed centers for
+only 24 of 71 voting slots across the banks. Of 24 moves, 19 failed
+to improve the local feedback score. With zero allowance all 71 moved,
+and 4,217 of 8,526 moves failed to improve. The mean selected multiplier
+across pairs was 1.159 with calibration and 1.559 without. The respective
+streams saved 34 and 236 bytes over fixed 1×. A higher constant rate
+could explain part of this gain. No attribution to adaptation alone
+is warranted. The 239,695-byte fixed control remains the size winner.

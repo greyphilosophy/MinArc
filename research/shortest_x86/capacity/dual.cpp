@@ -152,7 +152,13 @@ void start(){
 #endif
 #endif
 #if TRAIN
-    for(auto &state:rates)state.rate=1;
+    for(auto &state:rates){
+        state.rate=1;
+#if TRAIN>=6
+        state.center=16;
+        state.radius=4*FLOOR_RATE;
+#endif
+    }
 #endif
     U lo=0,hi=~0u,h=0;
 #if MATCH_FEATURE

@@ -56,7 +56,7 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
                 raise ValueError('incompatible per-expert reader')
             mode,period,floor=plastic
             if (any(type(v)!=int for v in plastic) or
-                    (plastic!=(0,0,0) and (mode not in (1,2,3,4,5) or period not in (256,2048)
+                    (plastic!=(0,0,0) and (mode not in (1,2,3,4,5,6,7,8,9) or (mode>=8 and floor!=2) or (mode>=6 and period!=256) or period not in (256,2048)
                                            or floor not in ((1,2) if mode>=4 else (1,2,3) if mode==3 else (0,1))))):
                 raise ValueError('invalid per-expert policy')
             flags.extend(['-DOMIT_SLOT=47','-DISOLATED',f'-DTRAIN={mode}',
@@ -128,7 +128,11 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
                                              values[-9:-4]))
                 counters=list(map(int,values[-297:-9]))
                 trace['activity']=[counters[i:i+4] for i in range(0,288,4)]
-                if plastic[0]>=4:
+                if plastic[0]>=6:
+                    trace['moving_activity']=trace.pop('activity')
+                    trace['comparison']=dict(zip(('pairs','misses','nonimproving','allowance_sum','center_sum'),
+                                                 values[-9:-4]))
+                elif plastic[0]>=4:
                     trace['quadratic_activity']=trace.pop('activity')
                     stats=trace['comparison']
                     stats['convex']=stats.pop('gap')

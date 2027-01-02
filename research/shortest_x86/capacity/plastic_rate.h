@@ -2,7 +2,7 @@
 // hidden state and rescore only the previous output-vector step. The
 // stored normal step is hypothetical even during a pause.
 static_assert(MODE==1 && K==64 && BANKS==2 && W==30 && RATE64==1);
-static_assert(OMIT_SLOT==47 && TRAIN>=1 && TRAIN<=5);
+static_assert(OMIT_SLOT==47 && TRAIN>=1 && TRAIN<=9);
 static_assert(PERIOD>0 && (TRAIN>=4 ? (FLOOR_RATE==1 || FLOOR_RATE==2) : TRAIN==3 ? FLOOR_RATE>=1 && FLOOR_RATE<=3 : FLOOR_RATE==0 || FLOOR_RATE==1));
 struct RateState {
     float normal[256][W], applied[256], score[3], rate;
@@ -13,12 +13,17 @@ struct RateState {
     U blocks;
 #endif
 
+#if TRAIN>=6
+#include "moving_rate.inc"
+    float multiplier(int i) const { return (center+(i-1)*radius)/16.f; }
+#else
     // Mode 3 uses index zero for a positive multiple of one quarter.
     static constexpr float multiplier(int i){
         if(TRAIN>=4)return 1.f+(i-1)*(FLOOR_RATE*.25f);
         return TRAIN==3 && i==0 ? FLOOR_RATE*.25f : float(i);
     }
 
+#endif
     void observe(U node,float *state,float logOdds,float individual,float mean,U y,float error){
         float direction=0;
         for(int i=0;i<W;i++){
@@ -27,7 +32,7 @@ struct RateState {
         }
         for(int r=0;r<=2;r++){
             float candidate=logistic(logOdds+(multiplier(r)-applied[node])*direction);
-#if TRAIN==1 || TRAIN==3 || TRAIN==4
+#if TRAIN==1 || TRAIN==3 || TRAIN==4 || TRAIN>=6
             float residual=y-candidate;
 #else
             float residual=(y-mean)+(individual-candidate)/63.f;
@@ -42,7 +47,9 @@ struct RateState {
         paused+=rate==0;
 #endif
         if(++visits!=PERIOD)return;
-#if TRAIN>=4
+#if TRAIN>=6
+        window();
+#elif TRAIN>=4
         // Fit in offset coordinates -1, 0, +1. Clamp before division
         // so a flat or concave fit never produces an unstable quotient.
         float tilt=score[0]-score[2];
