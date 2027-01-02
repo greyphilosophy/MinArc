@@ -48,6 +48,9 @@ static float dot(float *a,float *b){
 static U hashKey(U x){return x*2654435761u;}
 #ifdef ENCODE
 int main(){
+#ifdef PROFILE_SECTIONS
+    U emitted=0,section=1;
+#endif
 #else
 extern "C" __attribute__((force_align_arg_pointer)) void start(){
     auto src=packet;
@@ -118,6 +121,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             while((lo>>24)==(hi>>24)){
 #ifdef ENCODE
                 putchar(lo>>24);
+#ifdef PROFILE_SECTIONS
+                ++emitted;
+#endif
 #else
                 if(src==packet_end)call(60,2);
                 code=code*256+*src++;
@@ -154,6 +160,12 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             for(U k:key)rows[j][k][i]+=.015625f*a*a*grad[j][i];
         }
         h=h*256+(node-256);
+#if defined(ENCODE) && defined(PROFILE_SECTIONS)
+        if(pos+1==section*LENGTH/24){
+            fprintf(stderr,"%u\n",emitted);
+            ++section;
+        }
+#endif
 #ifndef ENCODE
         result[pos]=node-256;
 #endif
