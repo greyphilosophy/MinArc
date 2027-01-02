@@ -9,8 +9,17 @@ static double loss[4];
 extern "C" const unsigned char packet[], packet_end[];
 static unsigned char result[LENGTH];
 static long call(long n,long a=0,unsigned char *b=nullptr,long c=0){
+#ifdef __aarch64__
+    register long x8 asm("x8")=n==60?93:64;
+    register long x0 asm("x0")=a;
+    register unsigned char *x1 asm("x1")=b;
+    register long x2 asm("x2")=c;
+    asm volatile("svc 0":"+r"(x0):"r"(x8),"r"(x1),"r"(x2):"memory","cc");
+    return x0;
+#else
     asm volatile("syscall":"+a"(n):"D"(a),"S"(b),"d"(c):"rcx","r11","memory");
     return n;
+#endif
 }
 #endif
 using U=unsigned;
@@ -31,9 +40,23 @@ constexpr int K=MODE==5?4:(MODE==1?PARALLEL:(MODE?2:1));
 #define EXPERT_WIDTH (256/K)
 #endif
 constexpr int W=EXPERT_WIDTH;
+#ifdef SPARK512
+static_assert((W==512 || W==8) && K>=32 && K<=512 && PARALLEL+8*(BANKS-1)==512);
+#else
 static_assert(W>0 && W<=256);
 static_assert(K==1 || K==2 || K==4 || K==8 || K==16 || K==32 || K==48 || K==64 || K==96 || K==128);
-static float rows[K][32768][W], weights[K][256][W], hidden[K][W];
+#endif
+#ifndef BANKS
+#define BANKS 1
+#endif
+#if BANKS != 1
+static_assert(MODE==1 && K>=8 && GUIDE==8 && !TRANSFER && !SAT_BLOCK && !AUX_END);
+#ifndef SPARK512
+static_assert(BANKS==2 || BANKS==4 || BANKS==8 || BANKS==16);
+#endif
+#endif
+constexpr int available=K+8*(BANKS-1);
+static float rows[available][32768][W], weights[available][256][W], hidden[available][W];
 static unsigned short counts[1<<20][2];
 static float gates[256];
 #if AUX_END
@@ -77,7 +100,11 @@ int main(){
     U emitted=0,section=1;
 #endif
 #else
-extern "C" __attribute__((force_align_arg_pointer)) void start(){
+extern "C"
+#ifndef __aarch64__
+__attribute__((force_align_arg_pointer))
+#endif
+void start(){
     auto src=packet;
     U code=0;
     for(int i=0;i<4;i++)code=code*256+*src++;
@@ -107,17 +134,24 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if TRANSFER
         resizeAt(pos);
 #endif
+        // Retain K-8 shared slots. The final eight address one persistent
+        // bank chosen entirely from preceding decoded bytes.
+#ifdef SPARK512
+        auto slot=[&](int j){return j<K-8 ? j : j+8*int((h&65535)%BANKS);};
+#else
+        auto slot=[&](int j){return j<K-8 ? j : j+8*int(hashKey(h&255)%BANKS);};
+#endif
         U key[3]={h&255,256+(hashKey(h&65535)>>18),16640+(hashKey(h)>>19)};
         for(int j=0;j<K;j++){
 #if DIFFER & 4
             key[2]=16640+(hashKey((j&4)?h&0xffffff:h)>>19);
 #endif
-            U seed=hashKey(h+1+7919*j);
+            U seed=hashKey(h+1+7919*slot(j));
             for(int i=0;i<active;i++){
                 seed=1664525*seed+1013904223;
-                float x=hidden[j][i]*((DIFFER&2)?((j&2)?.875f:.625f):.75f)+(int(seed>>24)-128)/1024.f;
-                for(U k:key)x+=rows[j][k][i];
-                hidden[j][i]=x/(1+__builtin_fabsf(x));
+                float x=hidden[slot(j)][i]*((DIFFER&2)?((j&2)?.875f:.625f):.75f)+(int(seed>>24)-128)/1024.f;
+                for(U k:key)x+=rows[slot(j)][k][i];
+                hidden[slot(j)][i]=x/(1+__builtin_fabsf(x));
             }
         }
 #if AUX_END
@@ -125,7 +159,7 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if AUX_FOLD
         if(pos==retire){
             for(int j=0;j<K;j++)for(int n=1;n<256;n++)for(int i=0;i<W;i++)
-                weights[j][n][i]+=.5f*(extra[0][j][n][i]+extra[1][j][n][i]);
+                weights[slot(j)][n][i]+=.5f*(extra[0][j][n][i]+extra[1][j][n][i]);
         }
 #endif
 #endif
@@ -151,7 +185,7 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             }
             float base=logit(prior), z[K],p[K];
             for(int j=0;j<K;j++){
-                z[j]=dot(hidden[j],weights[j][node]);
+                z[j]=dot(hidden[slot(j)],weights[slot(j)][node]);
                 p[j]=logistic(base+z[j]);
             }
             float q=p[0],gate=.5f;
@@ -181,7 +215,7 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             if(pos<retire){
                 q=0;
                 for(int j=0;j<K;j++){
-                    z[j]=logistic(base+z[j]+dot(hidden[j],extra[bank][j][node]));
+                    z[j]=logistic(base+z[j]+dot(hidden[slot(j)],extra[bank][j][node]));
                     q+=z[j];
                 }
                 q/=K;
@@ -209,14 +243,14 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             if(active==W){
                 float shortQ=0;
                 for(int j=0;j<K;j++)
-                    shortQ+=logistic(base+dot(hidden[j],weights[j][node],W/4));
+                    shortQ+=logistic(base+dot(hidden[slot(j)],weights[slot(j)][node],W/4));
                 shortQ/=K;
 #if SAT_BLOCK
                 gain+=(q-shortQ)*(2*y-q-shortQ);
 #endif
 #ifdef SAT_TRACE
                 float old=0;
-                for(int j=0;j<K;j++)old+=logistic(base+dot(hidden[j],frozen[j][node]));
+                for(int j=0;j<K;j++)old+=logistic(base+dot(hidden[slot(j)],frozen[j][node]));
                 old/=K;
                 loss-=std::log2(y?q:1-q);
                 ablation-=std::log2(y?shortQ:1-shortQ);
@@ -245,14 +279,14 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if TRANSFER==4
                 if(pos<cut){
                     auto v=student[j][node];
-                    float e=p[j]-logistic(base+dot(hidden[j],v,D));
-                    for(int i=0;i<D;i++)v[i]+=(RATE64/64.f)*e*hidden[j][i];
+                    float e=p[j]-logistic(base+dot(hidden[slot(j)],v,D));
+                    for(int i=0;i<D;i++)v[i]+=(RATE64/64.f)*e*hidden[slot(j)][i];
                 }
 #endif
 #if AUX_END
                 if(pos<retire){
                     float correction=(AUX_RATE/512.f)*(y-z[j]);
-                    for(int i=0;i<W;i++)extra[bank][j][node][i]+=correction*hidden[j][i];
+                    for(int i=0;i<W;i++)extra[bank][j][node][i]+=correction*hidden[slot(j)][i];
                 }
 #endif
                 float error=y-((MODE==2&&j)?q:p[j]);
@@ -275,17 +309,17 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
 #endif
                 for(int i=0;i<active;i++){
-                    float &w=weights[j][node][i];
+                    float &w=weights[slot(j)][node][i];
                     grad[j][i]+=w*error;
 #if GUIDE==2
                     if(guiding)w*=.9999f;
 #endif
 #if GUIDE==8
-                    w+=((guiding?INITIAL:RATE64)/64.f)*error*hidden[j][i];
+                    w+=((guiding?INITIAL:RATE64)/64.f)*error*hidden[slot(j)][i];
 #elif GUIDE==3 || GUIDE==6 || GUIDE==7
-                    w+=((guiding?(GUIDE==6?5:9):RATE64)/64.f)*error*hidden[j][i];
+                    w+=((guiding?(GUIDE==6?5:9):RATE64)/64.f)*error*hidden[slot(j)][i];
 #else
-                    w+=((RATE64+((DIFFER&1)?((j&1)?1:-1):0))/64.f)*error*hidden[j][i];
+                    w+=((RATE64+((DIFFER&1)?((j&1)?1:-1):0))/64.f)*error*hidden[slot(j)][i];
 #endif
                 }
             }
@@ -306,8 +340,8 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 grad[j+1][i]-=d;
             }
 #endif
-            float a=1-__builtin_fabsf(hidden[j][i]);
-            for(U k:key)rows[j][k][i]+=.015625f*a*a*grad[j][i];
+            float a=1-__builtin_fabsf(hidden[slot(j)][i]);
+            for(U k:key)rows[slot(j)][k][i]+=.015625f*a*a*grad[j][i];
         }
 #if SAT_BLOCK
         if((pos+1)%SAT_BLOCK==0){
