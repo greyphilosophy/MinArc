@@ -205,3 +205,38 @@ quadratic image adds 63 stream bytes and 768 reader bytes over the control.
 The combined 51-build certificate keeps the 239,695-byte control. The
 first 39 measurements are reused from the prior verified runs. The new
 17-policy CLI smoke test reproduced the original 13 tiny-input images by hash.
+
+## Moving windows in Lean
+
+QuadraticRate.Moving is a proof-only extension. The measured controller
+above keeps its center fixed. The new transition uses the same three
+scores, each in integer loss units. Let e be a nonnegative uniform bound
+on each score's deviation from the corresponding next-block loss. The
+compose theorem allows adding probe approximation error and temporal
+drift. Write A = L + R - 2M and B = R - L.
+
+* Hold unless A > 4e. This certifies positive next-block fitted curvature.
+* Move right if B + 2A < -8e, or left if B - 2A > 8e. The next fitted
+  vertex is beyond the respective endpoint, and that endpoint strictly
+  improves next-block loss over the old center under the bound.
+* On a move, translate by one radius. Double the radius if the new
+  symmetric interval fits. Otherwise try the old radius and hold if
+  necessary. Expansion contains the whole old interval.
+* Halve the radius, rounding up, if |B| + 4e ≤ A. The next fitted vertex
+  is inside the middle half. All other cases hold.
+
+The derivative coefficients at the right endpoint are (1,-4,3) and at
+the left they are (-3,4,-1). Their absolute sums give the 8e threshold.
+The corresponding half-radius coefficients have absolute sums of four.
+The invariant holds unconditionally for every finite sequence starting
+from a valid window. Every probe stays between one fixed-point tick and
+the cap. The examples theorem checks seven transitions.
+
+For comparable integer losses, budget proves that the number of center
+changes plus final loss is bounded by initial loss plus the accumulated
+upper bounds on loss increases at each incumbent. Each accepted change
+saves at least one tick under the accuracy hypothesis. This limits
+oscillation for bounded total drift. It does not ensure convergence to
+the global minimum. For interacting experts, simultaneous changes by
+other experts must be covered by the error bound. Establishing a usable
+bound prospectively and measuring decoder costs remain open.
