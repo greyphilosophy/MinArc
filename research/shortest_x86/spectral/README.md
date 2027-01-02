@@ -419,3 +419,79 @@ for the local endpoint's gain relative to the teacher. Reprice any new
 implementation. Prefer causal log scoring with positive masses and compare
 finished executable sizes. The bounds do not cover changes to earlier
 predictor state or a larger correction range.
+
+### Final log-score feedback
+
+This opt-in cold search rebuilds the neural forecasts for each model.
+It cannot replay a fixed teacher trace as the model changes its own future
+inputs. The cached joint trace supplies labels and file boundaries only.
+Use the same private split ROOT, CACHE and Calgary originals as above.
+On x86-64 Linux with GCC 14.2, run from the repository root with a new OUT.
+
+```sh
+python -m optimization.x86 spectral-logloss "$ROOT" "$CACHE" "$CAL" "$OUT"
+python -m research.shortest_x86.spectral.score "$OUT"
+python -m optimization.x86 spectral-logloss
+python -m unittest research.shortest_x86.spectral.test_logloss
+```
+
+The last two commands check the committed receipts and tests. The first
+writes new receipts and a Lean certificate into OUT. Keep OUT private.
+The diagnostic replays neural probabilities excluding 8064 implied obj2
+decisions. Those labels still update causal history.
+
+* Control rebuilds the unmodified split reader.
+* Network uses y minus the coded probability (2p+1)/65536 for the
+  correction and mixer rows. Each row receives the pre-update skip
+  factor 1+active[j]. Backpropagate through the quarter-scaled bit
+  feature into the bit head and recurrent input updates. The context
+  mixers blend three parts local logit residual and one part final.
+  Word softmax and auxiliary bit heads retain local cross-entropy training.
+  This is a surrogate gradient through the approximate exponential,
+  quantization and clipping. There is no differentiation through the
+  arithmetic coder, discrete vocabulary selection or across the full history.
+* Joint also selects all three scales with the existing amplitude bins.
+  Start gain at +1 so the hidden weights can learn from zero. For signed
+  displacement d toward the observed outcome and doubled observed mass M,
+  move the Q15 gain by trunc(4096 d / max(1,M)) then clip to ±32768.
+  Hidden readout updates use the old gain, available probability room
+  and inverse observed mass. Raster uses the adjusted probability for
+  its own logistic update and has no half-step. The spectral peak
+  selector still uses residual energy. The joint comparison measures
+  the entire added path, including its effect on subsequent learning.
+
+| File | Earlier ELF | Rebuilt control | Network | Joint | Streams (control / network / joint) |
+|---|---:|---:|---:|---:|---|
+| obj2 | 123736 | 123800 | 123328 | 126584 | 42820 / 42796 / 42796 |
+| pic | 99168 | 99232 | 98784 | 102040 | 18253 / 18253 / 18253 |
+| book1 | 262216 | 262280 | 261776 | 265032 | 179485 / 179430 / 179432 |
+
+The rebuilt control costs 64 extra bytes per file versus amplitude.json
+with identical stream lengths. Keep both baselines. Neural-only saves
+472, 448 and 504 bytes versus the matched build. Only 24, 0 and 55 bytes
+respectively come from the streams. The remainder is a linked reader size
+change. In particular pic bypasses the neural path. These are individual
+executables and do not imply a saving of three readers in a joint archive.
+
+| Ideal coded bits | Control | Network | Joint |
+|---|---:|---:|---:|
+| obj2 | 342520.163 | 342333.079 | 342329.005 |
+| book1 | 1435841.858 | 1435403.396 | 1435418.737 |
+
+Count each complete linked ELF, including reader, code, tables, ELF
+metadata, alignment, header, the joint seven-byte descriptor and terminated
+stream with lookahead. The integer gain requires no transmitted history.
+logloss.json includes standalone output and ELF hashes and wall seconds
+for encoding including linking and for running the standalone reader.
+Times reflect concurrent load and exclude shared compilation, input
+preparation and failed attempts. All nine new executables recovered the
+manifest originals with empty environment, empty working directory and
+no stdin. One joint book1 encoding was killed and retried with less
+concurrency.
+
+LogFeedback.lean proves the logistic residual identity, reciprocal score
+ordering, clipped step bounds and direction, and a conditional range guard.
+LogPrices.lean certifies the least observed cost among the three new
+builds and the earlier control per file. Hash checks, code generation,
+native recovery and floating-point diagnostics are empirical. No global
+optimality or executable equivalence claim is made. Defaults stay unchanged.
