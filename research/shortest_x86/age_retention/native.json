@@ -1,0 +1,11 @@
+{
+  "sha": "40397ae720310a6c0e2e50b35f2f95bd1108db97817aefc7c6d08d72346e70ae",
+  "status": 0,
+  "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+  "exact": true,
+  "size": 3141622,
+  "wall": 3309.1806181420006,
+  "cpu": 2154.057112,
+  "peak": 888092,
+  "native": true
+}
