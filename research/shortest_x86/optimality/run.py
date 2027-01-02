@@ -99,6 +99,9 @@ def search(path):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ["axes"]:
+        from .axes import main as axes_main
+        sys.exit(axes_main(sys.argv[2:]))
     if sys.argv[1:2] == ["width"]:
         from .width import main as width_main
         sys.exit(width_main(sys.argv[2:]))
@@ -115,4 +118,4 @@ if __name__ == '__main__':
     elif len(sys.argv) == 4:
         main(*sys.argv[1:])
     else:
-        sys.exit('optimality [width | recurrent | neural FILE --target BYTES | search FILE | CAL JOINT_ELF FORECAST_DIRECTORY]')
+        sys.exit('optimality [axes | width | recurrent | neural FILE --target BYTES | search FILE | CAL JOINT_ELF FORECAST_DIRECTORY]')
