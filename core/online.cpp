@@ -7,9 +7,18 @@ static const char magic[] = "OCM1";
 #endif
 #include "general_experts.h"
 #include "forest.h"
-template<bool decode> void process(vector<B>& data, AC& ac,bool enhanced=false,AC* trial=nullptr,bool paq=false,bool forest=false){
+#include "online_apm.h"
+template<bool decode> void process(vector<B>& data, AC& ac,bool enhanced=false,AC* trial=nullptr,bool paq=false,bool forest=false,bool apm=false){
     vector<Cell> cells(1<<25);
     vector<U> last(1<<21);
+#ifndef GLN_CONTEXT
+    if(apm){
+        online_apm_model<decode>(data,ac,cells,last);
+        return;
+    }
+#else
+    (void)apm;
+#endif
     if(forest){
         auto context=make_unique<Forest>();
         online_model<decode>(data,ac,cells,last,context.get(),trial);
@@ -31,11 +40,15 @@ int main(int argc,char**argv){
     U size=in.tellg();in.seekg(0);tables();AC ac;
     bool forest=string(argv[1])=="forest";
     bool paq=forest||string(argv[1])=="paq";
-    if(paq||pair||string(argv[1])=="c"){
+    bool apm=string(argv[1])=="apm";
+#ifdef GLN_CONTEXT
+    if(apm)return 2;
+#endif
+    if(apm||paq||pair||string(argv[1])=="c"){
         vector<B> v(pad+size);
         if(!in.read((char*)v.data()+pad,size))return 2;
         AC alt;
-        process<false>(v,ac,pair,(pair||paq)?&alt:nullptr,paq,forest);
+        process<false>(v,ac,pair,(pair||paq)?&alt:nullptr,paq,forest,apm);
         if(paq)ac=move(alt);
         ac.finish();
         if(pair){
@@ -45,14 +58,20 @@ int main(int argc,char**argv){
             f.write((char*)alt.b.v.data(),alt.b.v.size());
             f.close();if(!f)return 2;
         }
-        cout.write(forest?"OCF2":paq?"OCP1":magic,4);wr(cout,size);wr(cout,crc32(0,v.data()+pad,size));
+        cout.write(apm?"OCA1":forest?"OCF2":paq?"OCP1":magic,4);wr(cout,size);wr(cout,crc32(0,v.data()+pad,size));
         cout.write((char*)ac.b.v.data(),ac.b.v.size());
     }else{
-        char sig[4];if(size<17||!in.read(sig,4)||(memcmp(sig,magic,4)&&memcmp(sig,"OCX1",4)&&memcmp(sig,"OCP1",4)&&memcmp(sig,"OCF2",4)))return 2;
+        char sig[4];
+        bool ok=size>=17&&in.read(sig,4)&&(!memcmp(sig,magic,4)||!memcmp(sig,"OCX1",4)||!memcmp(sig,"OCP1",4)||!memcmp(sig,"OCF2",4)
+#ifndef GLN_CONTEXT
+            ||!memcmp(sig,"OCA1",4)
+#endif
+        );
+        if(!ok)return 2;
         U n=rd(in),crc=rd(in);if(!n||n>67108864)return 2;
         vector<B> v(pad+n);ac.b.v.resize(size-12);
         if(!in.read((char*)ac.b.v.data(),size-12))return 2;
-        ac.x=ac.b.get(32);process<true>(v,ac,!memcmp(sig,"OCX1",4),nullptr,!memcmp(sig,"OCP1",4),!memcmp(sig,"OCF2",4));ac.check_end();
+        ac.x=ac.b.get(32);process<true>(v,ac,!memcmp(sig,"OCX1",4),nullptr,!memcmp(sig,"OCP1",4),!memcmp(sig,"OCF2",4),!memcmp(sig,"OCA1",4));ac.check_end();
         if(crc32(0,v.data()+pad,n)!=crc)return 2;
         cout.write((char*)v.data()+pad,n);
     }
