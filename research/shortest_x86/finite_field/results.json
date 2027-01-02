@@ -1,0 +1,62 @@
+[
+  {
+    "file": "pic",
+    "mode": "control",
+    "header": 11,
+    "stream": 18253,
+    "reader": 80904,
+    "total": 99168,
+    "sha256": "3548764e3f66bb52c6617b8707688b2f4295924a7fd7194f5975546a37354791",
+    "decode_seconds": 348.099
+  },
+  {
+    "file": "obj2",
+    "mode": "control",
+    "header": 11,
+    "stream": 42820,
+    "reader": 80905,
+    "total": 123736,
+    "sha256": "7a7f9810bf9ea8a78128e9f43f0721715578ffc56e9e5a1e19f8848edfe5796e",
+    "decode_seconds": 170.912
+  },
+  {
+    "file": "book1",
+    "mode": "control",
+    "header": 1826,
+    "stream": 179485,
+    "reader": 80905,
+    "total": 262216,
+    "sha256": "9d64d49d3668ed61d281cc74cace50c268d7b8ea249ebd253d4f18585a5162b7",
+    "decode_seconds": 855.974
+  },
+  {
+    "file": "pic",
+    "mode": "field",
+    "header": 11,
+    "stream": 19570,
+    "reader": 82419,
+    "total": 102000,
+    "sha256": "d1a7daffcea4be0cc242109d33336c49810d797e28e654e488e96af5d08221a5",
+    "decode_seconds": 217.601
+  },
+  {
+    "file": "obj2",
+    "mode": "field",
+    "header": 11,
+    "stream": 42891,
+    "reader": 82418,
+    "total": 125320,
+    "sha256": "e61caa2e1c1151c8bc71aa01e6e1d6c180cfc61c879a12284078881d1fcc8ac6",
+    "decode_seconds": 249.39
+  },
+  {
+    "file": "book1",
+    "mode": "field",
+    "header": 1826,
+    "stream": 179485,
+    "reader": 82417,
+    "total": 263728,
+    "sha256": "eaf6b105da1e9901ced4280f47ae6ad15dfba6cf926c4b9e55a0757dc7587157",
+    "decode_seconds": 658.6
+  }
+]

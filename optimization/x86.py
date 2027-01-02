@@ -6,6 +6,10 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args[:1] == ['finite-field']:
+        module = 'audit' if len(args) == 1 else 'bench'
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.finite_field.' + module, *args[1:]]))
     if args[:1] == ['apm-fisher']:
         sys.exit(subprocess.call([sys.executable, '-m', 'research.shortest_x86.fisher.run', *args[1:]]))
     if args and args[0]=='transitions':
