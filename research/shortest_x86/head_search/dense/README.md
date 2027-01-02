@@ -46,6 +46,9 @@ That run measured 492747 raw and 492660 Long20 bytes. The best cross-built
 prefix gives a projected 492660 + 61369 + 16597 = **570626** bytes.
 Beating the verified 569079 from #251 requires a reader of at most 15049
 bytes at that stream length, a saving of 1548 bytes.
+The [r96 result from #246](../../optimality/width.md) tightens the target
+to 569061 total bytes. A strict win needs at most 15031 packed bytes,
+a saving of 1566 bytes with the same stream.
 
 prices.json records compile and train seconds, source hashes, prefix tests
 and four layouts per stream. The historical single_keep control reproduces

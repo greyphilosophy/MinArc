@@ -35,4 +35,8 @@ theorem matched_price (packed : Nat) :
     (492660 + 61369 + packed < 569079 ↔ packed ≤ 15049) ∧
     492660 + 61369 + 16597 = 570626 ∧ 570626 - 569079 = 1547 := by omega
 
+theorem r96_price (packed : Nat) :
+    (492660 + 61369 + packed < 569061 ↔ packed ≤ 15031) ∧
+    16597 - 15031 = 1566 := by omega
+
 end MinArc.DenseLadder
