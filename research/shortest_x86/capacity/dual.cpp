@@ -1,4 +1,4 @@
-// MODE 0 single, 1 parallel, 2 residual, 3 specialized, 4 learned gate.
+// MODE 0 single, 1 parallel, 2 residual, 3 specialized, 4 learned gate, 5 gated pairs.
 #ifdef ENCODE
 #include <cstdio>
 #else
@@ -13,7 +13,11 @@ using U=unsigned;
 #ifndef PARALLEL
 #define PARALLEL 2
 #endif
-constexpr int K=MODE==1?PARALLEL:(MODE?2:1);
+#ifndef RATE64
+#define RATE64 2
+#endif
+static_assert(RATE64>=1 && RATE64<=8);
+constexpr int K=MODE==5?4:(MODE==1?PARALLEL:(MODE?2:1));
 #ifndef EXPERT_WIDTH
 #define EXPERT_WIDTH (256/K)
 #endif
@@ -87,9 +91,14 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             q=logistic(base+z[0]+z[1]);
 #elif MODE==3
             q=p[route];
-#elif MODE==4
+#elif MODE==4 || MODE==5
+#if MODE==5
+            float left=(p[0]+p[1])*.5f, right=(p[2]+p[3])*.5f;
+#else
+            float left=p[0], right=p[1];
+#endif
             gate=logistic(gates[node]);
-            q=p[0]+gate*(p[1]-p[0]);
+            q=left+gate*(right-left);
 #endif
             U prob=1+U(q*65533), mid=lo+((unsigned long long)(hi-lo)*prob>>16);
 #ifdef ENCODE
@@ -107,8 +116,8 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
                 lo<<=8;hi=hi*256+255;
             }
-#if MODE==4
-            gates[node]=bounded(gates[node]+.125f*(y-q)*(p[1]-p[0]));
+#if MODE==4 || MODE==5
+            gates[node]=bounded(gates[node]+.125f*(y-q)*(right-left));
 #endif
             for(int j=0;j<K;j++){
                 if(MODE==3&&route!=U(j))continue;
@@ -116,7 +125,7 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 for(int i=0;i<W;i++){
                     float &w=weights[j][node][i];
                     grad[j][i]+=w*error;
-                    w+=.03125f*error*hidden[j][i];
+                    w+=(RATE64/64.f)*error*hidden[j][i];
                 }
             }
             for(U id:ids){
