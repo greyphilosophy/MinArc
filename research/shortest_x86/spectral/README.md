@@ -158,3 +158,54 @@ establish that a decoder can infer the chosen schedule for free.
 
 These are Lean results on integer signals and supplied costs. No native
 reader, benchmark measurements or default policies change in this step.
+
+## Causal multiscale hidden layer
+
+Run the local search with the same trusted ROOT, CACHE, CAL and optional
+raster trace used for the hidden experiment. NEW_OUT must be new.
+
+```sh
+python -m optimization.x86 spectral-local "$ROOT" "$CACHE" "$CAL" "$NEW_OUT"
+python -m optimization.x86 spectral-local
+python -m unittest research.shortest_x86.spectral.test_local
+```
+
+The file descriptor is a one-byte scale mask plus three 16-bit frequency
+indices from the original offline search. The reader adds bins 16, 32, 64,
+128, 256, 512, 768 and 1024 and removes duplicates. Every 64 teacher
+decisions it scores signed quadratures on the last 64, 256 and 1024
+decisions. Each enabled complete window picks the first maximum positive
+power. Identical winners share a centered ReLU pair. Inactive weights are
+retained and frozen. The window selection uses teacher errors while the
+active readout learns from its own error. Both histories are causal after
+the descriptor has been read. No local switches are serialized.
+
+| File | Control ELF | Best multiscale ELF | Stream change | Full-bank active set changes |
+| --- | ---: | ---: | ---: | ---: |
+| obj2 | 123736 | 126760 | -1 | 29070 |
+| pic | 99168 | 102192 | 0 | 33170 |
+| book1 | 262216 | 265240 | 0 | 75533 |
+
+The stream column refers to the shortest stream among minimum-size
+multiscale readers. All seven policies tie in full ELF size on each file.
+The last column and activity.json use mask 7 only. The offline counters
+record changes between consecutive frames, including initial activation.
+Helped and hurt count changes in the probability assigned to the observed
+bit across all teacher decisions, including implied bits. These counts
+ignore magnitude. The arithmetic stream determines the actual byte cost.
+
+The prefix ring uses 16 × 22 unsigned 32-bit entries of zero-initialized
+runtime memory. Its 1408 bytes are not transmitted. Reader charges include
+all ELF metadata, static code and data, and alignment. Header and stream
+charges retain side data, termination and lookahead. Each standalone
+reader is charged independently.
+
+Local.lean covers prefix differences, retention until the oldest slot is
+read, signed recovery after 32-bit wrap and 64-bit power bounds. The
+independent test compares each native probability and activation mask
+against direct window recomputation for all scale policies on synthetic
+traces. LocalPrices.lean certifies the four multiscale choices, all seven
+local choices and the union of 22 measured choices per file. The union
+uses the original split control once and both earlier seven-choice menus.
+The proofs cover the mathematical model and observed prices. Neither
+machine-code equivalence nor an unrestricted minimum is claimed.

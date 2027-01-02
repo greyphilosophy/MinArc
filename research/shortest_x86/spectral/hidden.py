@@ -29,10 +29,10 @@ def descriptor(bins,mask):
     return struct.pack('<B'+'H'*len(chosen),len(chosen),*chosen)
 
 
-def build(root,w):
+def build(root,w,source_name="hidden.h"):
     src=root/'single_keep-keys'
     s.setup(w,src)
-    modes=(HERE/'hidden.h').read_text()
+    modes=(HERE/source_name).read_text()
     code=s.variant((src/'decoder.cpp').read_text(),False)
     code=edit(code,'cursor=11+side;', 'cursor=11+side; cursor+=spectral::load(packet+cursor); auto rasterStart=packet+cursor;')
     code=edit(code,'216,bbStart);','216,rasterStart);')
@@ -56,7 +56,7 @@ def build(root,w):
         subprocess.run(['g++','-O3','-I',s.HERE,name+'.cpp','-o',name],cwd=w,check=True)
 
 
-def measure(w,cache,files,i):
+def measure(w,cache,files,i,describe=descriptor):
     name=s.FILES[i]
     old=cache/name
     payload=(old/'payload').read_bytes()
@@ -67,7 +67,7 @@ def measure(w,cache,files,i):
     for mask in range(8):
         d=w/f'{name}-{mask}'
         d.mkdir()
-        spec=descriptor(fit['bins'],mask)
+        spec=describe(fit['bins'],mask)
         stream=encode(w,cache,d,i,int.from_bytes(spec,'little'))
         if mask:
             elf=s.link(w.parent,w.name,d,header+spec+stream)
