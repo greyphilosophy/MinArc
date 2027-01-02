@@ -1,5 +1,7 @@
 # Five switches for shared word prediction
 
+[Dense gated recurrence, width and schedule results](dense/README.md)
+
 [Joint 22,000-word tier boundaries and widths — Spark instructions](TIERS_SPARK.md)
 
 [Compact long20 and 22,000-word Spark benchmark](COMPACT.md)

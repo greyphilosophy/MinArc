@@ -1,0 +1,411 @@
+{
+  "control": [
+    {
+      "columns": true,
+      "key": 0,
+      "packed": 14837,
+      "projected_total": 569120
+    },
+    {
+      "columns": true,
+      "key": 87,
+      "packed": 14832,
+      "projected_total": 569115
+    },
+    {
+      "columns": false,
+      "key": 0,
+      "packed": 14855,
+      "projected_total": 569138
+    },
+    {
+      "columns": false,
+      "key": 87,
+      "packed": 14847,
+      "projected_total": 569130
+    }
+  ],
+  "models": {
+    "w32_fixed": {
+      "source": "520d5ce2bb0db15020420c76d4959e3481075138fde2903394d88a71b77b2765",
+      "seconds": 58.73712048120797,
+      "prefix_test": {
+        "events": 65536,
+        "musl_mismatches": 0,
+        "glibc_mismatches": 2593
+      },
+      "cross": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 16562,
+          "projected_total": 570897
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 16560,
+          "projected_total": 570895
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 16573,
+          "projected_total": 570908
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 16573,
+          "projected_total": 570908
+        }
+      ]
+    },
+    "w32_progressive": {
+      "source": "6c39160daf4a23b41b932ad1e20db7767d3a0483e2fe5c7ce944ac0bfa8d8e16",
+      "seconds": 70.38335332693532,
+      "prefix_test": {
+        "events": 65536,
+        "musl_mismatches": 0,
+        "glibc_mismatches": 2
+      },
+      "cross": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 16603,
+          "projected_total": 570888
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 16605,
+          "projected_total": 570890
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 16615,
+          "projected_total": 570900
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 16619,
+          "projected_total": 570904
+        }
+      ]
+    },
+    "w64_fixed": {
+      "source": "ac55ea7493a3cb09082cc92a55f597fb287b47b163d5849e0865e668384a27b8",
+      "seconds": 113.79866694193333,
+      "prefix_test": {
+        "events": 65536,
+        "musl_mismatches": 0,
+        "glibc_mismatches": 3000
+      },
+      "cross": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 16574,
+          "projected_total": 570679
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 16575,
+          "projected_total": 570680
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 16565,
+          "projected_total": 570670
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 16571,
+          "projected_total": 570676
+        }
+      ]
+    },
+    "w64_progressive": {
+      "source": "0a5ae64fad5d237299b3bcb1e8a3e1ea1d1d01de8556dc437572b8e85f80f3b7",
+      "seconds": 100.15287109976634,
+      "prefix_test": {
+        "events": 65536,
+        "musl_mismatches": 0,
+        "glibc_mismatches": 4
+      },
+      "cross": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 16605,
+          "projected_total": 570640
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 16606,
+          "projected_total": 570641
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 16598,
+          "projected_total": 570633
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 16601,
+          "projected_total": 570636
+        }
+      ]
+    },
+    "w128_fixed": {
+      "source": "d8f3f2d545110fb650c1cda90219ec72c76ea4ee66121c9d0ecf48b4b4bcf739",
+      "seconds": 232.02307030931115,
+      "prefix_test": {
+        "events": 65536,
+        "musl_mismatches": 0,
+        "glibc_mismatches": 43
+      },
+      "cross": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 16573,
+          "projected_total": 570770
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 16572,
+          "projected_total": 570769
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 16593,
+          "projected_total": 570790
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 16591,
+          "projected_total": 570788
+        }
+      ]
+    },
+    "w128_progressive": {
+      "source": "3ddd9347cdfc17f947caadce1a6b3e5a2e556051ec7ed467b4258d1936b02bd7",
+      "seconds": 297.35394743364304,
+      "prefix_test": {
+        "events": 65536,
+        "musl_mismatches": 0,
+        "glibc_mismatches": 13
+      },
+      "cross": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 16613,
+          "projected_total": 570687
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 16614,
+          "projected_total": 570688
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 16618,
+          "projected_total": 570692
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 16619,
+          "projected_total": 570693
+        }
+      ]
+    },
+    "w256_fixed": {
+      "source": "b3d84e1a0a194cf48d129372bf7c5b8fa640874e0cc7b9b6abade0bd6213b424",
+      "seconds": 627.8037067037076,
+      "prefix_test": {
+        "events": 65536,
+        "musl_mismatches": 0,
+        "glibc_mismatches": 86
+      },
+      "cross": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 16588,
+          "projected_total": 571155
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 16587,
+          "projected_total": 571154
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 16595,
+          "projected_total": 571162
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 16597,
+          "projected_total": 571164
+        }
+      ]
+    },
+    "w256_progressive": {
+      "source": "a2a296399bb7bffb5e7a7123328d92963ba373121c4fc985aadf9832af776a4a",
+      "seconds": 730.3309424100444,
+      "prefix_test": {
+        "events": 65536,
+        "musl_mismatches": 0,
+        "glibc_mismatches": 5
+      },
+      "cross": [
+        {
+          "columns": true,
+          "key": 0,
+          "packed": 16620,
+          "projected_total": 571431
+        },
+        {
+          "columns": true,
+          "key": 87,
+          "packed": 16618,
+          "projected_total": 571429
+        },
+        {
+          "columns": false,
+          "key": 0,
+          "packed": 16619,
+          "projected_total": 571430
+        },
+        {
+          "columns": false,
+          "key": 87,
+          "packed": 16623,
+          "projected_total": 571434
+        }
+      ]
+    }
+  },
+  "matched": {
+    "name": "w64_progressive",
+    "events": 18022496,
+    "raw": {
+      "main": 492747,
+      "forecast": "01e11f853b40588a35bfbdcaac917262414943937c194d3db2d7fc764c1862ec",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 442814.88035,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49931.61803,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "long20": {
+      "main": 492660,
+      "forecast": "4f0b75e5fac1ddaee6b17936ae4a0b12b7a9e4e1282593a6aacdaeba0a0658cc",
+      "groups": [
+        {
+          "coded": 15875936,
+          "ideal_bytes": 442732.4462,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coded": 2138496,
+          "ideal_bytes": 49926.98623,
+          "grid_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "layouts": [
+      {
+        "columns": true,
+        "key": 0,
+        "packed": 16604,
+        "projected_total": 570633
+      },
+      {
+        "columns": true,
+        "key": 87,
+        "packed": 16606,
+        "projected_total": 570635
+      },
+      {
+        "columns": false,
+        "key": 0,
+        "packed": 16597,
+        "projected_total": 570626
+      },
+      {
+        "columns": false,
+        "key": 87,
+        "packed": 16601,
+        "projected_total": 570630
+      }
+    ],
+    "x86_emulation_seconds": 5374,
+    "matched_all_events": true,
+    "standalone_recovery": false
+  }
+}
