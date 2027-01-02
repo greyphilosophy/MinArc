@@ -61,3 +61,30 @@ The seed winner was 8×64 at 3/64 (245,417 bytes). Expansion found 8×32 at
 The winning data segment is 37,723,875 bytes. Only the leading topology
 received extra trials, so the final ranking cannot isolate topology from
 training rate or search allocation.
+
+## Autonomous search
+
+    python -m research.shortest_x86.capacity.autonomous book1 --jobs 5 --batches 5 --seconds 300 --output /tmp/auto.run
+
+The standalone CLI also exposes --autonomous with conservative defaults.
+The optional --memory PATH stores a JSON dictionary of winning neural
+plans grouped by input length and prefix alphabet size. Use a dedicated
+path and one writer. No measurements are reused. The default starting
+hint comes from the earlier discovery ledger, with a smaller seed for
+short inputs. Batch size equals jobs and therefore affects search order.
+Seconds limit admission after the initial batch. Compilation, the final
+batch and Lean/recovery checks can extend wall time beyond this budget.
+
+The planner rotates through capacity doubling and halving, changes to
+width and rate, joint changes and router substitutions. It explores
+alternatives from lower-ranked plans when proposals run out. Parallel
+counts stop at 32, aggregate width at 1024 and rate at 16/64.
+Lean selects and certifies the minimum over distinct measured neural
+plans only. Python compares the fast reader and verifies final recovery.
+No bound excludes other plans. The global gap remains unknown.
+
+The five-batch run above (no hint file) priced 25 neural plans and
+75 builds. It selected 32×27 at 6/64, 243,137 stream bytes and 1,728
+reader bytes, totaling 244,865. This saved 128 bytes against 8×31
+while increasing the writable segment from 37,723,875 to 119,097,475
+bytes. The winning count is at the supported boundary.

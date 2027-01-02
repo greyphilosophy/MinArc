@@ -16,14 +16,14 @@ using U=unsigned;
 #ifndef RATE64
 #define RATE64 2
 #endif
-static_assert(RATE64>=1 && RATE64<=8);
+static_assert(RATE64>=1 && RATE64<=16);
 constexpr int K=MODE==5?4:(MODE==1?PARALLEL:(MODE?2:1));
 #ifndef EXPERT_WIDTH
 #define EXPERT_WIDTH (256/K)
 #endif
 constexpr int W=EXPERT_WIDTH;
 static_assert(W>0 && W<=256);
-static_assert(K==1 || K==2 || K==4 || K==8);
+static_assert(K==1 || K==2 || K==4 || K==8 || K==16 || K==32);
 static float rows[K][32768][W], weights[K][256][W], hidden[K][W];
 static unsigned short counts[1<<20][2];
 static float gates[256];

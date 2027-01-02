@@ -45,7 +45,7 @@ def refine(rows):
     return lean("def seed : List Row := " + literal(rows) + "\n#eval refineGrid seed\n", evaluate=True)
 
 
-def certificate(rows, idx):
+def certificate(rows, idx, *, adaptive=False):
     # Only integers are interpolated. The generated proof checks the actual
     # ordering of the measured plans against the Lean expansion rule.
     if type(idx) is not int or not 0 <= idx < len(rows):
@@ -54,13 +54,15 @@ def certificate(rows, idx):
         if len(r['plan']) != 4 or any(type(x) is not int or x < 0 for x in r['plan']):
             raise ValueError('bad plan')
     price = min(rows[idx]['sizes'])
+    coverage = ('theorem distinct : plans.Nodup := by decide' if adaptive else
+                'theorem covered : plans = firstTwo rows ++ refineGrid rows := by decide')
     return f"""
 namespace Measured
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000
 def rows : List Row := {literal(rows)}
 def plans : List (List Nat) := {[r['plan'] for r in rows]}
-theorem covered : plans = firstTwo rows ++ refineGrid rows := by decide
+{coverage}
 theorem bound : complete plans rows {idx} {price} = true := by decide
 theorem minimum : rows[{idx}]?.map Row.price = some {price} ∧
     ∀ r ∈ rows, {price} ≤ r.plain ∧ {price} ≤ r.ter ∧ {price} ≤ r.noInline :=
