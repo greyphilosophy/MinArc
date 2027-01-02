@@ -23,7 +23,7 @@ constexpr int K=MODE==5?4:(MODE==1?PARALLEL:(MODE?2:1));
 #endif
 constexpr int W=EXPERT_WIDTH;
 static_assert(W>0 && W<=256);
-static_assert(K==1 || K==2 || K==4 || K==8 || K==16 || K==32);
+static_assert(K==1 || K==2 || K==4 || K==8 || K==16 || K==32 || K==48 || K==64 || K==96 || K==128);
 static float rows[K][32768][W], weights[K][256][W], hidden[K][W];
 static unsigned short counts[1<<20][2];
 static float gates[256];

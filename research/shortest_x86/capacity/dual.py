@@ -31,7 +31,7 @@ def replay(image, data):
     with tempfile.TemporaryDirectory() as empty:
         start = time.monotonic()
         out = subprocess.check_output([image], cwd=empty, stdin=subprocess.DEVNULL,
-                                      timeout=300, env={})
+                                      timeout=900, env={})
         if out != data:
             raise ValueError('standalone mismatch')
         return round(time.monotonic()-start, 3)
@@ -50,7 +50,7 @@ def build_plan(data, name, plan, *, verify, rate64=2):
         subprocess.run([*flags, '-O3', '-DENCODE', SOURCE, '-o', 'encode'],
                        cwd=work, check=True)
         start = time.monotonic()
-        packet = subprocess.check_output([work/'encode'], input=data, timeout=300)
+        packet = subprocess.check_output([work/'encode'], input=data, timeout=900)
         encode = round(time.monotonic()-start, 3)
         (work/'payload').write_bytes(packet)
         image = work/'image'
