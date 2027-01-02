@@ -317,9 +317,18 @@ if __name__=='__main__':
     modes.add_argument('--minarc',action='store_true',help='also fit and replay MinArc SFX')
     p.add_argument('--lean',action='store_true',help='check measured prices with --minarc or --x86')
     modes.add_argument('--raw',action='store_true',help='wrap one existing raw DEFLATE stream')
+    modes.add_argument('--neural-order',action='store_true',
+                       help='partition, reorder and verify a framed corpus with Lean')
+    p.add_argument('--next-file',type=Path,action='append',default=[],
+                   help='append an input to --neural-order (repeatable)')
+    p.add_argument('--order-jobs',type=int,default=1)
     args=p.parse_args()
-    if args.lean and not (args.minarc or args.x86 or args.certified):
-        p.error('--lean needs --minarc, --x86 or --certified')
+    if (args.next_file or args.order_jobs!=1) and not args.neural_order:
+        p.error('--next-file and --order-jobs require --neural-order')
+    if args.order_jobs<1 or len(args.next_file)>13:
+        p.error('expected positive job count and at most 14 inputs')
+    if args.lean and not (args.minarc or args.x86 or args.certified or args.neural_order):
+        p.error('--lean needs --minarc, --x86, --neural-order or --certified')
     data=args.source.read_bytes()
     if args.lift and not args.x86:
         p.error('--lift requires --x86')
@@ -345,6 +354,11 @@ if __name__=='__main__':
         sys.path.insert(0, str(ROOT.parents[1]))
         from research.shortest_x86.predictor_groups import optimize
         blob,report=optimize(data)
+    elif args.neural_order:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.neural_order import optimize
+        blob,report=optimize([data]+[f.read_bytes() for f in args.next_file],args.order_jobs)
     elif args.contribution:
         import sys
         sys.path.insert(0, str(ROOT.parents[1]))
