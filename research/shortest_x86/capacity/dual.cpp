@@ -91,6 +91,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
     U sectionId=1;
     double loss=0, ablation=0, frozenLoss=0;
 #endif
+#if PHASE_ERRORS
+    U misses=0;
+#endif
     U lo=0,hi=~0u,h=0;
     for(U pos=0;pos<LENGTH;pos++){
 #ifdef ENCODE
@@ -127,7 +130,12 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
 #endif
 #ifdef GUIDE
+#if PHASE_ERRORS
+        // At byte entry only completed decision errors are visible.
+        bool guiding=misses<PHASE_ERRORS;
+#else
         bool guiding=STOP==4 || pos<(LENGTH/4)*STOP;
+#endif
 #endif
         float grad[K][W]={};
         U node=1;
@@ -189,6 +197,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #else
             U y=code<=mid;
 #endif
+#if PHASE_ERRORS
+        misses+=(y!=(prob>=32768));
+#endif
 #if SAT_BLOCK || defined(SAT_TRACE)
             if(active==W){
                 float shortQ=0;
@@ -240,7 +251,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 }
 #endif
                 float error=y-((MODE==2&&j)?q:p[j]);
-#if GUIDE==7
+#if GUIDE==8
+                error+=(STEER/4.f)*(p[j]-q);
+#elif GUIDE==7
                 error+=.25f*(p[j]-q);
 #endif
 #if GUIDE==1
@@ -258,7 +271,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if GUIDE==2
                     if(guiding)w*=.9999f;
 #endif
-#if GUIDE==3 || GUIDE==6 || GUIDE==7
+#if GUIDE==8
+                    w+=((guiding?INITIAL:RATE64)/64.f)*error*hidden[j][i];
+#elif GUIDE==3 || GUIDE==6 || GUIDE==7
                     w+=((guiding?(GUIDE==6?5:9):RATE64)/64.f)*error*hidden[j][i];
 #else
                     w+=((RATE64+((DIFFER&1)?((j&1)?1:-1):0))/64.f)*error*hidden[j][i];
@@ -316,6 +331,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             loss=ablation=frozenLoss=0;
             ++sectionId;
         }
+#endif
+#if PHASE_ERRORS && defined(ENCODE)
+        if(guiding && misses>=PHASE_ERRORS)fprintf(stderr,"%u ",pos+1);
 #endif
         h=h*256+(node-256);
 #if defined(ENCODE) && defined(PROFILE_SECTIONS)

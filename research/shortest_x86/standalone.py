@@ -301,6 +301,7 @@ if __name__=='__main__':
     p.add_argument('--lift',type=Path,help='new directory for --x86 instruction records')
     modes.add_argument('--ocm1',action='store_true',help='skip CompactSwitch')
     modes.add_argument('--predictor-groups',action='store_true',help='compare fast ELF and grouped DEFLATE readers')
+    modes.add_argument("--phases",action="store_true",help="Lean-certified joint rate, steering and phase search")
     modes.add_argument("--diversity",action="store_true",help="Lean-certified 32x27 expert differentiation grid")
     modes.add_argument("--autonomous",action="store_true",help="adaptive neural search with fast fallback")
     modes.add_argument("--discover",action="store_true",help="Lean-guided neural architecture search")
@@ -337,6 +338,11 @@ if __name__=='__main__':
         sys.path.insert(0, str(ROOT.parents[1]))
         from research.shortest_x86.predictor_groups import optimize
         blob,report=optimize(data)
+    elif args.phases:
+        import sys
+        sys.path.insert(0, str(ROOT.parents[1]))
+        from research.shortest_x86.capacity.phases import search
+        blob,report=search(data)
     elif args.diversity:
         import sys
         sys.path.insert(0, str(ROOT.parents[1]))
