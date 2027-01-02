@@ -41,7 +41,7 @@ def candidate(data, mode):
     return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
 
 
-def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, competition=None, reuse=0, fused=False, pair=None):
+def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, competition=None, reuse=0, fused=False, pair=None, corpus=None):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         architecture, count, width = plan
@@ -49,6 +49,13 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
                  f'-DAUX_END={aux[0]}', f'-DAUX_RATE={aux[1]}', f'-DAUX_FOLD={aux[2]}',
                  f'-DTRANSFER={transfer}', f'-fno-math-errno', f'-DSAT_DECAY={int(decay)}', f'-DSAT_BLOCK={block}', f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
         expected = data
+        if corpus is not None:
+            from .neural_order import layout
+            if (pair or competition or reuse or partition or transfer or block or aux[0]
+                    or plan[0]!=1 or guide!=(8,1) or not phase or not phase[2]):
+                raise ValueError('incompatible corpus options')
+            data, flags_extra, expected = layout(data, *corpus)
+            flags.extend(flags_extra)
         if pair is not None:
             cut, rev, reset = pair
             if not (0 < cut < len(data) < 2**32-4 and type(rev) is bool and
@@ -112,7 +119,11 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
             trace['loss_bits'] = list(map(float, encoded.stderr.split()))
         if phase is not None:
             values = trace['loss_bits']
-            trace['switch'] = (int(values.pop(0)) if len(values)==5 else len(data)) if errors else len(data)//4
+            if corpus is not None:
+                trace['switches'] = [int(x) for x in values[:-4]]
+                del values[:-4]
+            else:
+                trace['switch'] = (int(values.pop(0)) if len(values)==5 else len(data)) if errors else len(data)//4
         return blob, dict(**trace, name=name, experts=count, width=width,
                           stream=len(packet), reader=len(blob)-len(packet),
                           total=len(blob), ram=ram, option=chosen,

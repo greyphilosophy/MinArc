@@ -7,7 +7,10 @@ static double loss[4];
 #endif
 #else
 extern "C" const unsigned char packet[], packet_end[];
-#if CUT
+#if CORPUS
+static constexpr unsigned lengths[]={FILES};
+static unsigned char result[LENGTH+sizeof(lengths)];
+#elif CUT
 static unsigned char result[LENGTH+4];
 #else
 static unsigned char result[LENGTH];
@@ -108,6 +111,12 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if RESET==2
     float regret[K]={};
 #endif
+#if CORPUS
+    // Each word pair specifies the end in learning order and the output
+    // offset. The high bit requests a state reset before this run.
+    static constexpr U schedule[]={RUNS};
+    U run=0,limit=0,dest=0;
+#endif
     U lo=0,hi=~0u,h=0;
     for(U pos=0;pos<LENGTH;pos++){
 #ifdef ENCODE
@@ -120,6 +129,25 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
 #if TRANSFER
         resizeAt(pos);
+#endif
+#if CORPUS
+        if(pos==limit){
+            limit=schedule[run++];
+            U address=schedule[run++];
+            dest=address&0x7fffffffu;
+#if FORGET
+            if(address>>31){
+                h=0;
+                for(auto &state:hidden)for(float &v:state)v=0;
+#if FORGET==2
+                misses=0;
+                for(auto &c:counts)c[0]=c[1]=0;
+                for(auto &e:rows)for(auto &r:e)for(float &v:r)v=0;
+                for(auto &e:weights)for(auto &r:e)for(float &v:r)v=0;
+#endif
+            }
+#endif
+        }
 #endif
 #if RESET
         if(pos==CUT){
@@ -443,7 +471,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
         }
 #endif
 #ifndef ENCODE
-#if CUT
+#if CORPUS
+        result[sizeof(lengths)+dest++]=node-256;
+#elif CUT
         U dest=REVERSE ? (pos<CUT ? pos+LENGTH-CUT : pos-CUT) : pos;
         result[4+dest]=node-256;
 #else
@@ -457,7 +487,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
     for(int i=0;i<4;i++){putchar(lo>>24);lo<<=8;}
 #else
-#if CUT
+#if CORPUS
+    __builtin_memcpy(result,lengths,sizeof(lengths));
+#elif CUT
     U first=REVERSE ? LENGTH-CUT : CUT;
     __builtin_memcpy(result,&first,4);
 #endif
