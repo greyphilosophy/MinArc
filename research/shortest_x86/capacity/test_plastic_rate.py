@@ -1,0 +1,36 @@
+import json
+from pathlib import Path
+import unittest
+
+from . import plastic_rate as pr
+
+
+class Tests(unittest.TestCase):
+    def test_restart(self):
+        # Cross the phase boundary immediately to exercise both banks.
+        import random
+        data=random.Random(42).randbytes(8192)
+        _,r=pr.dual.build_plan(data,'restart',(1,64,30),verify=True,rate64=1,differ=12,
+                                guide=(8,1),phase=(64,3.75,1),banks=2,plastic=(1,256,0))
+        self.assertGreater(sum(a[1] for a in r['activity']),0)
+        self.assertEqual(r['activity'][47],[0]*4)
+        self.assertTrue(all(0<=a[0]-a[1]<=1 for a in r['activity']))
+
+    def test_invalid(self):
+        with self.assertRaises(ValueError):
+            pr.build(b'abcd',[2,128,0,47])
+        with self.assertRaises(ValueError):
+            pr.dual.build_plan(b'abcd','bad',(1,32,30),verify=False,plastic=(1,256,0))
+
+    def test_measured(self):
+        report=json.loads(Path(__file__).with_name('plastic-rate-book1.json').read_text())
+        self.assertEqual(report['input_sha256'],'9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951')
+        rows=report['rows']
+        self.assertEqual(rows[0]['sha256'],'40530268898a5d7c9d2476d5919bd96109aadc85771cc53e19f180dee47235c3')
+        self.assertEqual(report['selected'],min(range(len(rows)),key=lambda i:rows[i]['total']))
+        pr.d.lean(pr.proof(rows))
+        with self.assertRaises(ValueError):
+            pr.proof(rows[:-1])
+        rows[1]['reader']-=1
+        with self.assertRaises(ValueError):
+            pr.proof(rows)

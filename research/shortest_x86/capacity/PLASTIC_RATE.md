@@ -1,0 +1,98 @@
+# Per-expert learning on book1
+
+Use GCC 14.2, Linux x86-64 and Lean 4.19. From the repository root run
+
+```sh
+python -m research.shortest_x86.capacity.plastic_rate /tmp/cal/book1 --jobs 5 --output /tmp/book.run > /tmp/results.json
+python -m unittest research.shortest_x86.capacity.test_plastic_rate
+```
+
+The serial entry is standalone.py --plastic-rate INPUT OUTPUT. Keep images local.
+Five workers are optional. Lower the job count for lower peak memory.
+
+## Experiment
+
+Use the 72-slot, width-30 reader with two private banks and 64 active lanes.
+Slot 47 still computes in isolation, leaving 63 votes. The denominator,
+routing, steering, initialization and early update schedule match the
+control. Only completed bytes count toward the 32768-miss switch.
+
+Each unmasked physical slot independently scores three possible multipliers
+for its preceding output update at the same binary tree node. Store the
+unit-rate vector v, including the steered residual and context weighting,
+and the applied multiplier a. On the next visit, h is the current hidden
+vector and z includes the prior. Re-evaluate the reader's sigmoid at
+
+`z + (r - a) dot(v,h)` for r in {0,1,2}.
+
+The dot product measures how the previous residual-weighted direction
+projects onto the current state. At first use all candidates coincide.
+This local comparison holds recurrence and other slots fixed. It does
+not undo their intervening learning. Floating-point order can affect ties.
+Full independent encodes evaluate downstream consequences.
+
+* Mode 1 accumulates squared error of the candidate probability.
+* Mode 2 replaces just that vote in the ensemble mean and accumulates
+  squared error of the resulting mean.
+* After 256 or 2048 active byte visits, prefer the lowest accumulated
+  score, breaking ties in order 1, 2, 0. Reset scores and use the result
+  on the following visits. Floor 1 excludes pauses. Floor 0 allows them.
+* A zero multiplier freezes both the output and context-row updates.
+  Recurrence, probability scoring, hypothetical directions and the visit
+  clock continue, allowing a restart. Inactive private slots retain state.
+* The controller uses completed observations only. No rates, decisions,
+  validation data or traces accompany the packet.
+
+Plan fields are mode, visit period, minimum multiplier and masked slot.
+The all-zero policy prefix selects the original reader. Each slot's four
+activity counters are stops, restarts, decisions to double and paused byte
+visits. Encoder-only comparison fields sum the doubled central slope and
+curvature and report total excess squared loss of the applied and normal
+rates over each block's best allowed action. These are fixed-state local
+diagnostics, not bits. They exclude partial blocks. The four loss bins
+use actual quantized coding probabilities.
+
+## Lean scope
+
+PlasticRate.lean proves the gradient inner-product identity, finite-difference
+derivatives, flat and local-optimum tests, the distinction between individual
+and ensemble scores, optimal selection over the allowed actions, pause and
+restart criteria, a next-block regret bound under bounded score drift, and
+a conditional limit on squared-loss savings. If each action changes by at
+most d between two blocks, the previous unrestricted minimizer costs at most
+2d above the new optimum on the same probe trace. No such drift limit is
+assumed for pruning. These are discrete, fixed-grid arguments. The C++
+implementation, its floating-point probes and the measurements are empirical.
+
+The generated proof checks the exact grid, price coverage and the minimum of
+the 27 reported static ELF lengths. It does not establish a global optimum
+over architectures, learning policies or untested rates.
+
+## Results on book1
+
+The input was recovered from recorded true bits and whitespace data and
+checked against the 768,771-byte book1 SHA-256 before use. All nine
+smallest-per-policy images reproduced those bytes in an empty directory
+with empty environment and null stdin. The control reproduces the prior
+masked reader SHA-256. All policies switched after byte 33,207.
+
+| Score | Visits | Pause | Stream B | Reader B | Total B | Delta B | Stops | Restarts | Encode s | Decode s |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Control | – | no | 237527 | 2168 | 239695 | 0 | 0 | 0 | 287.807 | 428.388 |
+| Individual | 256 | yes | 237886 | 2776 | 240662 | 967 | 43159 | 43105 | 397.228 | 606.766 |
+| Individual | 256 | no | 237397 | 2744 | 240141 | 446 | 0 | 0 | 587.029 | 839.229 |
+| Individual | 2048 | yes | 237677 | 2776 | 240453 | 758 | 4525 | 4486 | 337.781 | 444.096 |
+| Individual | 2048 | no | 237452 | 2744 | 240196 | 501 | 0 | 0 | 321.395 | 540.004 |
+| Ensemble | 256 | yes | 238229 | 2808 | 241037 | 1342 | 45822 | 45768 | 222.976 | 731.702 |
+| Ensemble | 256 | no | 237425 | 2776 | 240201 | 506 | 0 | 0 | 183.05 | 325.431 |
+| Ensemble | 2048 | yes | 238143 | 2808 | 240951 | 1256 | 5865 | 5814 | 174.619 | 715.303 |
+| Ensemble | 2048 | no | 237404 | 2776 | 240180 | 485 | 0 | 0 | 177.545 | 483.718 |
+
+The smallest adaptive image saves 130 stream bytes and adds 576 reader
+bytes. It requires a further 447 bytes of savings to win outright. Pausing
+increases total size in all four matched pairs. The second ELF load segment
+(model and output buffer) grows from 290,299,075 to 292,586,083 bytes.
+The static file sizes include headers, code, padding and packet termination.
+No side file or external model is required. Timings are concurrent wall
+seconds under variable load, excluding compilation and proof checking.
+The JSON records all build lengths and per-slot counters.

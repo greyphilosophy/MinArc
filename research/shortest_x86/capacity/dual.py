@@ -41,7 +41,7 @@ def candidate(data, mode):
     return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
 
 
-def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, banks=1, regional=None, observed=None, restore=None, match_feature=0):
+def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, banks=1, regional=None, observed=None, restore=None, match_feature=0, plastic=None):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         architecture, count, width = plan
@@ -49,6 +49,18 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
                  f'-DAUX_END={aux[0]}', f'-DAUX_RATE={aux[1]}', f'-DAUX_FOLD={aux[2]}',
                  f'-DTRANSFER={transfer}', f'-fno-math-errno', f'-DSAT_DECAY={int(decay)}', f'-DSAT_BLOCK={block}', f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
+        if plastic is not None:
+            if (plan!=(1,64,30) or banks!=2 or guide!=(8,1) or differ!=12 or rate64!=1
+                    or not phase or not phase[2] or transfer or block or aux[0] or match_feature
+                    or partition is not None or restore is not None or observed is not None):
+                raise ValueError('incompatible per-expert reader')
+            mode,period,floor=plastic
+            if (any(type(v)!=int for v in plastic) or
+                    (plastic!=(0,0,0) and (mode not in (1,2) or period not in (256,2048)
+                                           or floor not in (0,1)))):
+                raise ValueError('invalid per-expert policy')
+            flags.extend(['-DOMIT_SLOT=47','-DISOLATED',f'-DTRAIN={mode}',
+                          f'-DPERIOD={period}',f'-DFLOOR_RATE={floor}'])
         if banks != 1:
             if regional is not None or banks not in (2,4,8,16) or architecture != 1 or count < 8 or width > 64:
                 raise ValueError('unsupported sparse capacity')
@@ -109,6 +121,14 @@ def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=F
             trace['loss_bits'] = list(map(float, encoded.stderr.split()))
         if phase is not None:
             values = trace['loss_bits']
+            if plastic is not None and plastic[0]:
+                if len(values) not in (297,298):
+                    raise ValueError('invalid per-expert trace')
+                trace['comparison']=dict(zip(('blocks','gap','normal_gap','slope_sum','curvature_sum'),
+                                             values[-9:-4]))
+                counters=list(map(int,values[-297:-9]))
+                trace['activity']=[counters[i:i+4] for i in range(0,288,4)]
+                del values[-297:-4]
             if regional is not None:
                 trace['alarms'] = list(map(int,values[-4-count:-4]))
                 del values[-4-count:-4]
