@@ -1,0 +1,33 @@
+{
+  "raw": {
+    "sha": "8d18b19b95978f6b18ecc2062f76825f44e0e6bcfee58d987752b3b0af8f54ae",
+    "status": 0,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "exact": true,
+    "size": 3141622,
+    "wall": 1590.446014509,
+    "cpu": 1368.734913,
+    "peak": 798756,
+    "native": true
+  },
+  "long20": {
+    "sha": "1fb27b0792f9a0cddbf1145bf871c98f4f5c2b2af33c9e91e11f17d66d48b444",
+    "status": 0,
+    "output": "3a1586fb28c0d9b767e561b604092ce73336cd3eedc5df0f29c9db1a63f0f124",
+    "exact": true,
+    "size": 3141622,
+    "wall": 1453.496475425,
+    "cpu": 1268.100604,
+    "peak": 803008,
+    "native": true
+  },
+  "forecasts": {
+    "0": "e8df51cb416702dbaa4da22c7b9b2726d2cb6a7217a7ecebad962c3ce1ae3379",
+    "1": "e8df51cb416702dbaa4da22c7b9b2726d2cb6a7217a7ecebad962c3ce1ae3379",
+    "2": "e8df51cb416702dbaa4da22c7b9b2726d2cb6a7217a7ecebad962c3ce1ae3379",
+    "18": "e8df51cb416702dbaa4da22c7b9b2726d2cb6a7217a7ecebad962c3ce1ae3379",
+    "19": "e8df51cb416702dbaa4da22c7b9b2726d2cb6a7217a7ecebad962c3ce1ae3379",
+    "31": "e8df51cb416702dbaa4da22c7b9b2726d2cb6a7217a7ecebad962c3ce1ae3379",
+    "43": "e8df51cb416702dbaa4da22c7b9b2726d2cb6a7217a7ecebad962c3ce1ae3379"
+  }
+}
