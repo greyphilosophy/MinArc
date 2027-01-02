@@ -1,0 +1,72 @@
+# Spectral output-layer synthesis
+
+The opt-in search keeps the split reader's neural and raster teachers
+unchanged. It tries every nonempty subset of three discrete oscillators plus
+the original single-bank split control. Each oscillator adds two adaptive
+weights. This varies the final layer's width from two to six, leaving the
+hidden network fixed. The decoder uses a shared six-slot implementation
+and a one-byte mask. All variants pay for both decoding paths.
+
+## Experiment
+
+| File | Control ELF | Best spectral ELF | Extra bytes | Best stream change |
+| --- | ---: | ---: | ---: | ---: |
+| obj2 | 123736 | 127040 | 3304 | -1 |
+| pic | 99168 | 102480 | 3312 | 0 |
+| book1 | 262216 | 265520 | 3304 | 0 |
+
+The optimizer minimizes the full linked size. It breaks ties by lower
+mask. All spectral masks tie on obj2 and pic after alignment. Mask 2 wins
+among spectral readers on book1. The original control wins all three.
+The reader charge includes ELF headers, code, tables, symbols and padding.
+The stream includes termination and lookahead. The header includes side
+information. No weights or fitted coefficients travel outside the ELF.
+Runtime weights, the original input and search traces are not archive bytes.
+
+## Dynamics
+
+Bits 0, 1 and 2 select periods 4, 8 and 16 in **teacher decisions**.
+The neural teacher sees transformed decisions, including implied bits.
+The raster teacher sees oriented pixels. Neither is a character clock.
+Each mode uses a quantized cosine and its quarter-period shift. Their
+weighted sum adjusts the teacher probability in proportion to the distance
+to the nearer endpoint. One shared prediction error updates the enabled
+weights, with integer damping and clipping. The teacher learns on its
+original output so a cold forecast trace is reusable across masks.
+
+The offline diagnostic in spectrum.json projects the teacher errors onto
+the same columns. For an orthogonal pair, the projected squared error
+energy in probability units is (cosine² + quadrature²) / (norm × scale²).
+It peaks at period 16 on obj2 (0.3245), 16 on pic (0.0306), and 4 on
+book1 (0.0579). These are sums over full periods, not bits saved.
+Only this diagnostic drops the final eight decisions on obj2. All coding
+and replay use the entire sequence. No projection from future data enters
+the online predictor.
+
+## Reproduction
+
+Use trusted x86-64 Linux inputs with GCC 14.2 and POPCNT. Follow the
+[split benchmark](../split/README.md) to generate ROOT and CACHE (its WORK)
+for files 0, 11 and 13, retaining cold traces and standalone readers.
+OUT must be a new directory. Keep executables, traces and corpus local.
+
+```sh
+python -m optimization.x86 spectral "$ROOT" "$CACHE" "$CAL" "$OUT"
+python -m optimization.x86 spectral
+python -m unittest research.shortest_x86.spectral.test_spectral
+```
+
+The first command generates new evidence in OUT. The second checks the
+committed receipts against split controls and regenerates the Lean witness
+in memory. The native replay checks each control and the smallest spectral
+ELF per file against manifest-verified originals, with empty environment
+and stdin. The remaining 18 candidates are linked and priced only.
+Timings are from concurrent jobs and are not a speed comparison.
+
+Spectral.lean proves the quantized Gram matrix, projection decomposition,
+superposition and interference identities, resonance, damping, shared
+feedback, energy and readout bounds, and finite cost selection.
+SpectralPrices.lean certifies the two minima per file from the supplied
+measurements. These results concern this fixed grid and this build.
+They depend on empirical native measurements. The theory does not prove
+machine-code equivalence or optimality over arbitrary frequencies or nets.

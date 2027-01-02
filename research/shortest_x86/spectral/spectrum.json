@@ -1,0 +1,77 @@
+{
+  "book1": {
+    "omitted_bits": 0,
+    "bits": 5031488,
+    "scale": 32768,
+    "modes": [
+      {
+        "period": 4,
+        "cosine": -79083904,
+        "quadrature": 61268432,
+        "norm": 161007616
+      },
+      {
+        "period": 8,
+        "cosine": -80580816,
+        "quadrature": -64236808,
+        "norm": 171070592
+      },
+      {
+        "period": 16,
+        "cosine": -11861098,
+        "quadrature": 21869668,
+        "norm": 158491872
+      }
+    ]
+  },
+  "obj2": {
+    "omitted_bits": 8,
+    "bits": 1974512,
+    "scale": 32768,
+    "modes": [
+      {
+        "period": 4,
+        "cosine": -24178504,
+        "quadrature": -5108968,
+        "norm": 63184384
+      },
+      {
+        "period": 8,
+        "cosine": -35768810,
+        "quadrature": 11862854,
+        "norm": 67133408
+      },
+      {
+        "period": 16,
+        "cosine": 143519631,
+        "quadrature": -32717579,
+        "norm": 62197128
+      }
+    ]
+  },
+  "pic": {
+    "omitted_bits": 0,
+    "bits": 4105728,
+    "scale": 65536,
+    "modes": [
+      {
+        "period": 4,
+        "cosine": 4629776,
+        "quadrature": -82462344,
+        "norm": 131383296
+      },
+      {
+        "period": 8,
+        "cosine": -67220682,
+        "quadrature": 107681550,
+        "norm": 139594752
+      },
+      {
+        "period": 16,
+        "cosine": -108043651,
+        "quadrature": 72943723,
+        "norm": 129330432
+      }
+    ]
+  }
+}
