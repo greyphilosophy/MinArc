@@ -43,7 +43,7 @@ static float logit(float p){
 #ifndef SAT_BLOCK
 #define SAT_BLOCK 0
 #endif
-#if SAT_BLOCK
+#if SAT_BLOCK || TRANSFER
 static_assert(MODE==1 && W>=4);
 static int active;
 #else
@@ -58,6 +58,9 @@ static float dot(float *a,float *b,int n=active){
     for(int i=0;i<n;i++)x+=a[i]*b[i];
     return x;
 }
+#if TRANSFER
+#include "transfer.h"
+#endif
 static U hashKey(U x){return x*2654435761u;}
 #ifdef ENCODE
 int main(){
@@ -88,6 +91,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #if SAT_BLOCK
         // Frozen tail. Probe it for the first eighth of each narrow block.
         active=(wide || pos%SAT_BLOCK<SAT_BLOCK/8)?W:W/4;
+#endif
+#if TRANSFER
+        resizeAt(pos);
 #endif
         U key[3]={h&255,256+(hashKey(h&65535)>>18),16640+(hashKey(h)>>19)};
         for(int j=0;j<K;j++){
@@ -180,6 +186,13 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
             for(int j=0;j<K;j++){
                 if(MODE==3&&route!=U(j))continue;
+#if TRANSFER==4
+                if(pos<cut){
+                    auto v=student[j][node];
+                    float e=p[j]-logistic(base+dot(hidden[j],v,D));
+                    for(int i=0;i<D;i++)v[i]+=(RATE64/64.f)*e*hidden[j][i];
+                }
+#endif
                 float error=y-((MODE==2&&j)?q:p[j]);
 #if DIFFER & 8
                 // Reweight the loss by previous byte class, before both updates.
