@@ -362,9 +362,13 @@ python3 -m optimization.x86 inheritance audit
   export LEAN_PATH="$build"
   lean -DwarningAsError=true -o "$build/Transitions.olean" Transitions.lean
   lean -DwarningAsError=true TransitionPrices.lean
+  lean -DwarningAsError=true -o "$build/Selective.olean" Selective.lean
+  lean -DwarningAsError=true SelectivePrices.lean
 )
 python3 -m unittest research.shortest_x86.inheritance.test_transitions
 python3 -m optimization.x86 transitions audit
+python3 -m unittest research.shortest_x86.inheritance.test_selective
+python3 -m optimization.x86 selective audit
 (
   cd research/shortest_x86/split
   lean -DwarningAsError=true -o "$build/Gap.olean" Gap.lean

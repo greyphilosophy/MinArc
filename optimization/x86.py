@@ -6,6 +6,9 @@ import sys
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]/'research'/'shortest_x86'
     args=sys.argv[1:]
+    if args and args[0]=='selective':
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.inheritance.selective', *args[1:]]))
     if args and args[0]=='transitions':
         sys.exit(subprocess.call([sys.executable, '-m',
                                   'research.shortest_x86.inheritance.transitions', *args[1:]]))
