@@ -209,3 +209,76 @@ local choices and the union of 22 measured choices per file. The union
 uses the original split control once and both earlier seven-choice menus.
 The proofs cover the mathematical model and observed prices. Neither
 machine-code equivalence nor an unrestricted minimum is claimed.
+
+## Persistence and predictive contribution
+
+Run the offline comparison with the same split CACHE and the completed
+spectral-local output directory LOCAL. NumPy is required to recompute the
+window tables. The second command checks the recorded evidence.
+
+```sh
+python -m optimization.x86 spectral-persistence "$CACHE" "$LOCAL" "$OUT_JSON"
+python -m optimization.x86 spectral-persistence
+python -m unittest research.shortest_x86.spectral.test_persistence
+```
+
+### Does the strongest frequency persist?
+
+Use the same frequency bank as the full local reader. Compare disjoint
+64, 256 and 1024 decision windows at lags 1, 2, 4 and 8 window widths.
+Drop incomplete windows. A silent starting window is ineligible, and a
+silent target counts as a miss. The independence reference is the dot
+product of marginal peak frequencies on the eligible pairs, stored as
+independent_numerator divided by starts squared. Alignment means a strictly
+positive dot product of signed quadratures among repeats. These descriptive
+rates are not significance tests. Pairs can share an endpoint with other pairs.
+
+| Adjacent 64-decision frames | Raw repeat | Centered repeat | Centered independence | Aligned among centered repeats |
+|---|---:|---:|---:|---:|
+| book1 | 9.50% | 10.71% | 10.76% | 49.75% |
+| obj2 | 12.06% | 13.17% | 12.67% | 51.65% |
+| pic | 67.65% | 23.44% | 15.03% | 22.73% |
+
+Centering removes the local residual mean before projection. For instance,
+a wave with a period longer than the window can have a nonzero sum within
+that window. A constant residual then contributes apparent frequency power.
+The centered table is diagnostic only. It does not alter the native gate.
+
+### Is the prediction worth using?
+
+Each coded decision is scored against the unmodified teacher using the
+nominal probability mass for the observed outcome. A positive number is
+an ideal log-loss saving in bits summed over the entire file. Actual
+arithmetic byte counts include termination and lookahead. The 8064 implied
+obj2 bits update history without contributing loss or stream bytes.
+
+| File | Full energy | Repeat | Earned | Both | Teacher bytes | Both bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| book1 | -12.0543 | -6.7732 | -9.2769 | -4.6757 | 179485 | 179485 |
+| obj2 | +6.7492 | +3.1076 | +6.1316 | +3.7610 | 42820 | 42819 |
+| pic | -0.5835 | +0.1713 | +0.3089 | +0.2910 | 18253 | 18253 |
+
+The full three-scale model learns as before. Repeat admits an active
+pair only if it was also active on the previous 64-decision hop. Longer
+analysis windows overlap in this policy. Earned admits it only when the
+score from completed hops is positive. Both requires both tests. At each
+boundary, multiply the old score by 15/16 and add the last hop's conditional
+gain. This gain is log2 of the observed mass with the full model divided
+by its mass with just that pair's contribution removed before rounding.
+Individual gains need not sum to the total. The per-bin frame counts
+exclude a final partial hop, while cumulative bits include it.
+
+This is a paired replay with frozen learning trajectories. It measures
+immediate readout changes, without simulating retraining after removal.
+The candidate bins come from the original whole-file descriptor. Only the
+gating decisions use exclusively past observations given that descriptor.
+The new gates are offline diagnostics. Their decoder cost has not been
+priced and their sizes are excluded from the standalone certificates.
+Even the best one-byte stream saving cannot pay the existing seven-byte
+descriptor. The compression defaults remain unchanged.
+
+Persistence.lean proves a squared-error threshold for carrying a phase
+vector forward, invariance to constant shifts after centering, disjoint
+window separation, causality of the scaled evidence recurrence, and exact
+likelihood-product and byte-cost comparisons. Floating-point logs, empirical
+rankings and coder execution are outside these proofs.
