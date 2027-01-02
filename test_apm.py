@@ -1,5 +1,6 @@
 """Regression tests for OCA1 (3-stage APM/SSE + leaky diagonal Fisher) and --apm."""
 import hashlib
+import json
 import random
 import subprocess
 import sys
@@ -78,6 +79,36 @@ class TestOCA1(unittest.TestCase):
             res = subprocess.run([*CLI, "decompress", str(bad), str(bad_out)], capture_output=True)
             self.assertNotEqual(res.returncode, 0)
             self.assertFalse(bad_out.exists())
+
+    def test_cli_apm_with_automatic_selection(self):
+        """--apm must reconcile apm_saved with automatic screening and not leak into bank."""
+        data = (
+            b"def compress(block):\n    return block.replace(b'foo', b'bar')\n" * 80
+            + bytes(range(256)) * 4
+        )
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            src = d / "src"
+            apm = d / "apm.min"
+            out = d / "out"
+            src.write_bytes(data)
+            res = subprocess.run(
+                [*CLI, "compress", str(src), str(apm), "--apm"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            report = json.loads(res.stdout)
+            self.assertIn("auto", report)
+            self.assertIn("apm_saved", report)
+            self.assertGreater(report["apm_saved"], 0)
+            self.assertNotIn("bank", report)
+            self.assertEqual(
+                report["auto"]["selected_bytes"],
+                report["output_bytes"] + report.get("hurwitz_saved", 0) + report["apm_saved"],
+            )
+            subprocess.run([*CLI, "decompress", str(apm), str(out)], check=True)
+            self.assertEqual(out.read_bytes(), data)
 
     def test_cli_requires_experts(self):
         with tempfile.TemporaryDirectory() as td:
