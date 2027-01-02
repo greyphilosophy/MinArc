@@ -10,6 +10,11 @@ static long call(long n,long a=0,unsigned char *b=nullptr,long c=0){
 }
 #endif
 using U=unsigned;
+#ifndef DIFFER
+#define DIFFER 0
+#endif
+static_assert(DIFFER>=0 && DIFFER<16);
+
 #ifndef PARALLEL
 #define PARALLEL 2
 #endif
@@ -57,10 +62,13 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
         U key[3]={h&255,256+(hashKey(h&65535)>>18),16640+(hashKey(h)>>19)};
         for(int j=0;j<K;j++){
+#if DIFFER & 4
+            key[2]=16640+(hashKey((j&4)?h&0xffffff:h)>>19);
+#endif
             U seed=hashKey(h+1+7919*j);
             for(int i=0;i<W;i++){
                 seed=1664525*seed+1013904223;
-                float x=hidden[j][i]*.75f+(int(seed>>24)-128)/1024.f;
+                float x=hidden[j][i]*((DIFFER&2)?((j&2)?.875f:.625f):.75f)+(int(seed>>24)-128)/1024.f;
                 for(U k:key)x+=rows[j][k][i];
                 hidden[j][i]=x/(1+__builtin_fabsf(x));
             }
@@ -122,10 +130,14 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             for(int j=0;j<K;j++){
                 if(MODE==3&&route!=U(j))continue;
                 float error=y-((MODE==2&&j)?q:p[j]);
+#if DIFFER & 8
+                // Reweight the loss by previous byte class, before both updates.
+                error*=((j>>3&1)==route)?1.5f:.5f;
+#endif
                 for(int i=0;i<W;i++){
                     float &w=weights[j][node][i];
                     grad[j][i]+=w*error;
-                    w+=(RATE64/64.f)*error*hidden[j][i];
+                    w+=((RATE64+((DIFFER&1)?((j&1)?1:-1):0))/64.f)*error*hidden[j][i];
                 }
             }
             for(U id:ids){
@@ -135,6 +147,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             node=node*2+y;
         }
         for(int j=0;j<K;j++)for(int i=0;i<W;i++){
+#if DIFFER & 4
+            key[2]=16640+(hashKey((j&4)?h&0xffffff:h)>>19);
+#endif
             float a=1-__builtin_fabsf(hidden[j][i]);
             for(U k:key)rows[j][k][i]+=.015625f*a*a*grad[j][i];
         }
