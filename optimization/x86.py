@@ -14,6 +14,10 @@ if __name__=='__main__':
     if args[:1] == ['spectral-persistence']:
         sys.exit(subprocess.call([sys.executable, '-m',
                                   'research.shortest_x86.spectral.persistence', *args[1:]]))
+    if args[:1] == ['spectral-amplitude']:
+        module = 'amplitude_audit' if len(args) == 1 else 'amplitude'
+        sys.exit(subprocess.call([sys.executable, '-m',
+                                  'research.shortest_x86.spectral.' + module, *args[1:]]))
     if args[:1] == ['spectral-local']:
         module = 'local_audit' if len(args) == 1 else 'local'
         sys.exit(subprocess.call([sys.executable, '-m',

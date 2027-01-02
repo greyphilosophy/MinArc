@@ -33,6 +33,8 @@ def build(root,w,source_name="hidden.h"):
     src=root/'single_keep-keys'
     s.setup(w,src)
     modes=(HERE/source_name).read_text()
+    if source_name=='amplitude.h':
+        modes=edit(modes,'#include "local.h"',(HERE/'local.h').read_text())
     code=s.variant((src/'decoder.cpp').read_text(),False)
     code=edit(code,'cursor=11+side;', 'cursor=11+side; cursor+=spectral::load(packet+cursor); auto rasterStart=packet+cursor;')
     code=edit(code,'216,bbStart);','216,rasterStart);')

@@ -321,3 +321,63 @@ beats keeping when the next dot product is negative. It beats silence only
 when minus twice that dot product exceeds the prior vector's power. The
 thresholds describe a realized pair of vectors. They do not predict the
 future dot product or establish arithmetic savings.
+
+## Bounded signed amplitude
+
+Run with the same trusted ROOT, CACHE, CAL and optional raster trace used by
+spectral-local. Pass a fresh NEW_OUT. Executables and traces stay local.
+
+```sh
+python -m optimization.x86 spectral-amplitude "$ROOT" "$CACHE" "$CAL" "$NEW_OUT"
+python -m optimization.x86 spectral-amplitude
+python -m unittest research.shortest_x86.spectral.test_amplitude
+```
+
+The inner predictor retains all three time scales and learns on its original
+path. Let p be the teacher forecast, n the probability scale, d the signed
+difference between the local prediction and p, and e = n × outcome − p.
+Start with C = E = 0. Before observing the next outcome, use the minimizer
+of the fitted quadratic (E + λ) a² − 2 C a on [−1,1].
+
+* Set λ = n²/64, then clip C/(E + λ) to [−1,1].
+* Quantize to the nearest multiple of 1/32768, breaking half ties away
+  from zero. Add the resulting scaled correction to p, truncating the
+  correction toward zero. Both endpoints are representable.
+* After observing the bit, update C ← C − trunc(C/H) + d e and
+  E ← E − trunc(E/H) + d². The seven policy IDs 1 through 7 use
+  H = 2^(4+2×ID), ranging from 64 to 262144 decisions.
+
+All history is available to the reader, including implied object bits.
+The descriptor is one policy byte plus three 16-bit frequency indices.
+The scale policy replaces the former window mask. No amplitude trajectory
+is serialized. The reader includes the local predictor, gain logic, ELF
+headers and alignment. The stream includes termination and lookahead.
+The benchmark charges the complete per-file executable, including side
+data, without amortization across files.
+
+| File | Control ELF | Adaptive ELF | Selected H | Stream change | Fractional nonzero gains / decisions |
+|---|---:|---:|---:|---:|---:|
+| obj2 | 123736 | 127328 | 1024 | −1 | 1937588 / 1974520 |
+| pic | 99168 | 102760 | 64 | 0 | 2419383 / 4105728 |
+| book1 | 262216 | 265808 | 64 | 0 | 5030637 / 5031488 |
+
+All seven adaptive variants tie on executable size per file. Resolve ties
+by stream size then policy ID. The selected obj2 stream also matches the
+best earlier local stream. The histogram in gains.json counts −1, (−1,0),
+0, (0,1), +1 in that order across all decisions. A fractional gain may
+leave the integer forecast unchanged. The diagnostics run separately.
+
+Amplitude.lean proves clipping optimality for a squared normal-equation
+residual and the monotone, 1-Lipschitz projection under explicit ordered
+scalar laws. It also proves nearest-grid optimality for positive denominators,
+the equivalent integer quadratic comparison, bounded signed corrections
+and prefix causality. These are per-decision fitted objectives. Minimizing
+them does not imply minimal arithmetic length. The rounded decay recurrence
+approximates exponential weighting.
+
+AmplitudePrices.lean separately certifies measured minima among the seven
+adaptive readers and across 29 candidates per file, including previous
+menus with a single control. Native replay covers the control and selected
+adaptive reader per file. Other adaptive builds are linked and priced.
+The certificates depend on observed costs and do not establish machine-code
+equivalence or an optimum over arbitrary predictors. Defaults stay unchanged.
