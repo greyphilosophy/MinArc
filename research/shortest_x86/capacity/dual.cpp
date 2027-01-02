@@ -155,7 +155,12 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 p[j]=logistic(base+z[j]);
             }
             float q=p[0],gate=.5f;
+#ifdef ROUTES
+            static constexpr unsigned char groups[256]={ROUTES};
+            U route=groups[(h>>(8*(LAG-1)))&255];
+#else
             U route=((h&255)>=97&&(h&255)<=122);
+#endif
 #if MODE==1
             for(int j=1;j<K;j++) q+=p[j];
             q/=K;
@@ -263,7 +268,11 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
 #endif
 #if DIFFER & 8
                 // Reweight the loss by previous byte class, before both updates.
+#ifdef ROUTES
+                error*=(U(j<SPLIT)==route)?1.5f:.5f;
+#else
                 error*=((j>>3&1)==route)?1.5f:.5f;
+#endif
 #endif
                 for(int i=0;i<active;i++){
                     float &w=weights[j][node][i];
