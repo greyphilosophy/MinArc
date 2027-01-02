@@ -1,5 +1,9 @@
 # Compression optimality witnesses
 
+Run `python -m optimization.x86 optimality search FILE` for a fresh six-reader
+comparison on an arbitrary nonempty input smaller than 2 GiB. The baseline
+is the base probe. The result outside the menu remains unknown.
+
 Run `python -m optimization.x86 optimality` for the checked-in comparison.
 [Results](results.md) lists every price in bytes. The optimizer minimizes
 the entire Linux x86-64 ELF separately for each target. Selection is at

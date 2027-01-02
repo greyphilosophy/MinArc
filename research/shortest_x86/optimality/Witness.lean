@@ -106,3 +106,34 @@ theorem collision (a b c d p q : Nat) (hq : q > 0)
   exact dependence a b c d h (Nat.eq_of_mul_eq_mul_right hq he)
 
 end Optimality
+
+namespace Optimality
+
+inductive Verdict where
+  | beaten
+  | minimal
+  | unknown
+  deriving DecidableEq
+
+-- upper is attained, lower bounds all admissible descriptions, and the
+-- incumbent is admissible. A tied search alone cannot close a gap.
+def classify (inc upper lower : Nat) : Verdict :=
+  if upper < inc then .beaten
+  else if inc ≤ lower then .minimal
+  else .unknown
+
+theorem sound {α : Type} (ok : α → Prop) (cost : α → Nat)
+    (inc best : α) (lower : Nat) (valid : ok best)
+    (floor : ∀ y, ok y → lower ≤ cost y) :
+    (classify (cost inc) (cost best) lower = .beaten → Beaten ok cost inc) ∧
+    (classify (cost inc) (cost best) lower = .minimal → ¬ Beaten ok cost inc) := by
+  unfold classify
+  split
+  · rename_i h
+    exact ⟨fun _ => ⟨best, valid, h⟩, by simp⟩
+  · split
+    · rename_i h
+      exact ⟨by simp, fun _ => closedGap ok cost inc lower floor h⟩
+    · simp
+
+end Optimality

@@ -85,10 +85,25 @@ def main(cal, joint, work):
     audit()
 
 
+def search(path):
+    raw = Path(path).read_bytes()
+    if not 0 < len(raw) < 2**31:
+        raise ValueError('expected a nonempty file smaller than 2 GiB')
+    rows = {}
+    for mode in MODES:
+        _, _, rows[mode] = probe(('input', raw, mode))
+    winner = min(rows, key=lambda k: rows[k][0])
+    print(json.dumps(dict(prices=rows, winner=winner,
+                          saved_vs_base=rows['base'][0]-rows[winner][0],
+                          outside_menu='unknown'), indent=2))
+
+
 if __name__ == '__main__':
     if len(sys.argv) == 1:
         audit()
+    elif len(sys.argv) == 3 and sys.argv[1] == 'search':
+        search(sys.argv[2])
     elif len(sys.argv) == 4:
         main(*sys.argv[1:])
     else:
-        sys.exit('optimality [CAL JOINT_ELF FORECAST_DIRECTORY]')
+        sys.exit('optimality [search FILE | CAL JOINT_ELF FORECAST_DIRECTORY]')
