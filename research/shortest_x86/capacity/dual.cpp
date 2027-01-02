@@ -157,9 +157,15 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                 prior=prior<.0001f?.0001f:prior>.9999f?.9999f:prior;
             }
             float base=logit(prior), z[K],p[K];
+#if FUSED_VOTES
+            float votes[4]={};
+#endif
             for(int j=0;j<K;j++){
                 z[j]=dot(hidden[j],weights[j][node]);
                 p[j]=logistic(base+z[j]);
+#if FUSED_VOTES
+                votes[j%4]+=p[j]/8;
+#endif
             }
             float q=p[0],gate=.5f;
 #ifdef ROUTES
@@ -169,8 +175,11 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
             U route=((h&255)>=97&&(h&255)<=122);
 #endif
 #if ADAPT
-            float votes[4]={}, norm=0;
+            float norm=0;
+#if !FUSED_VOTES
+            float votes[4]={};
             for(int j=0;j<K;j++) votes[j%4]+=p[j]/8;
+#endif
             q=0;
             for(int k=0;k<4;k++){
                 float share=logistic(trust[k]);
@@ -284,9 +293,21 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                     -previous[node]*sign:((q>.375f && q<.625f)?-1:0);
                 float scale=guiding?1.f:(8+COMPETE*direction)/8.f;
 #endif
+#if REUSE
+                // The bit is already decoded. Rank each expert by its
+                // probability of the actual outcome relative to the mean.
+                float delta=p[j]-q;
+                bool better=y ? delta>0 : delta<0;
+                float step=guiding ? INITIAL/64.f :
+                    (RATE64/64.f)*(1.f+(better?REUSE:-REUSE)/128.f);
+#endif
                 float error=y-((MODE==2&&j)?q:p[j]);
 #if GUIDE==8
+#if REUSE
+                error+=(STEER/4.f)*delta;
+#else
                 error+=(STEER/4.f)*(p[j]-q);
+#endif
 #elif GUIDE==7
                 error+=.25f*(p[j]-q);
 #endif
@@ -310,7 +331,9 @@ extern "C" __attribute__((force_align_arg_pointer)) void start(){
                     if(guiding)w*=.9999f;
 #endif
 #if GUIDE==8
-#if COMPETE
+#if REUSE
+                    w+=step*error*hidden[j][i];
+#elif COMPETE
                     w+=(scale*(guiding?INITIAL:RATE64)/64.f)*error*hidden[j][i];
 #else
                     w+=((guiding?INITIAL:RATE64)/64.f)*error*hidden[j][i];

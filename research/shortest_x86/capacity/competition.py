@@ -20,10 +20,14 @@ def measure(data, plan):
 
 
 def certificate(rows):
-    if [r['plan'] for r in rows] != list(map(list, PLANS)):
+    return certify_menu(rows, PLANS, 'menu')
+
+
+def certify_menu(rows, plans, menu):
+    if [r['plan'] for r in rows] != list(map(list, plans)):
         raise ValueError('incomplete competition')
     literals = []
-    for (t, s, a), r in zip(PLANS, rows):
+    for (t, s, a), r in zip(plans, rows):
         sizes = [r['builds'][k] for k in ('', '-fno-tree-ter', '-fno-inline')]
         if (any(type(n) is not int or n <= 0 for n in [*sizes, r['stream'], r['reader']])
                 or min(sizes) != r['total'] or r['stream'] + r['reader'] != r['total']
@@ -35,17 +39,17 @@ def certificate(rows):
                   'set_option maxHeartbeats 4000000\ndef ledger : List Row := [\n'
                   + ',\n'.join(literals) + ']\n'
                   + f'def winner : Row := {literals[best]}\n'
-                  + 'theorem measured : certified ledger winner := by unfold certified; decide\n')
+                  + f'theorem measured : certifiedFor {menu} ledger winner := by unfold certifiedFor; decide\n')
 
 
-def finish(data, results):
+def finish(data, results, certify=certificate, extra=""):
     import subprocess
     rows = [r for _, r in results]
-    best, source = certificate(rows)
+    best, source = certify(rows)
     blob, row = results[best]
     with tempfile.TemporaryDirectory() as tmp:
         proof = Path(tmp) / 'Check.lean'
-        proof.write_text(Path(__file__).with_name('Competition.lean').read_text() + source)
+        proof.write_text(Path(__file__).with_name('Competition.lean').read_text() + extra + source)
         subprocess.run(['lean', proof], check=True, timeout=180)
         image = Path(tmp) / 'winner'
         if len(blob) != row['total'] or dual.sfx.sha(blob) != row['sha256']:

@@ -59,13 +59,15 @@ def valid (r : Row) : Bool :=
   r.sizes.contains (r.packet+r.reader) &&
   r.sizes.all (fun n => decide (r.packet+r.reader ≤ n))
 
-def certified (rs : List Row) (winner : Row) : Prop :=
-  rs.map Row.plan = menu ∧ rs.all valid = true ∧
+def certifiedFor (expected : List Plan) (rs : List Row) (winner : Row) : Prop :=
+  rs.map Row.plan = expected ∧ rs.all valid = true ∧
   (winner.packet + winner.reader, winner.plan) ∈
     rs.map (fun r => (r.packet+r.reader,r.plan)) ∧
   rs.all (fun r => r.sizes.all fun n => decide (winner.packet+winner.reader ≤ n)) = true
 
-theorem minimum (rs w) (h : certified rs w) (r : Row) (hr : r ∈ rs)
+abbrev certified := certifiedFor menu
+
+theorem minimum (expected rs w) (h : certifiedFor expected rs w) (r : Row) (hr : r ∈ rs)
     (n : Nat) (hn : n ∈ r.sizes) : w.packet + w.reader ≤ n := by
   exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h.2.2.2 r hr) n hn)
 

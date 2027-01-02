@@ -41,13 +41,22 @@ def candidate(data, mode):
     return build_plan(data, MODES[mode], PLANS[MODES[mode]], verify=True)
 
 
-def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, competition=None):
+def build_plan(data, name, plan, *, verify, rate64=2, differ=0, block=0, decay=False, transfer=0, aux=(0,0,0), guide=None, phase=None, partition=None, competition=None, reuse=0, fused=False):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         architecture, count, width = plan
         flags = ['g++', '-std=c++17', '-ffp-contract=off', '-march=x86-64',
                  f'-DAUX_END={aux[0]}', f'-DAUX_RATE={aux[1]}', f'-DAUX_FOLD={aux[2]}',
                  f'-DTRANSFER={transfer}', f'-fno-math-errno', f'-DSAT_DECAY={int(decay)}', f'-DSAT_BLOCK={block}', f'-DDIFFER={differ}', f'-DRATE64={rate64}', f'-DMODE={architecture}', f'-DPARALLEL={count}', f'-DEXPERT_WIDTH={width}', f'-DLENGTH={len(data)}']
+        if fused:
+            if not competition or not competition[1]:
+                raise ValueError('fused votes require adaptive competition')
+            flags.append('-DFUSED_VOTES=1')
+        if reuse:
+            if (competition is not None or guide != (8,1) or phase is None or
+                    plan != (1,32,27) or type(reuse) is not int or abs(reuse)>128):
+                raise ValueError('invalid residual competition')
+            flags.append(f'-DREUSE={reuse}')
         if competition is not None:
             spread, adapt = competition
             if (plan != (1,32,27) or guide != (8,1) or phase is None or
