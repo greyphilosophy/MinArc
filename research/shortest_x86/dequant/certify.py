@@ -129,7 +129,11 @@ def prove(work, *, check_only=False):
         d = Path(tmp)
         (d/'proofs').mkdir()
         transcript = []
-        for root,name,out in [(ROOT,'proofs/SFX.lean','proofs/SFX.olean'),
+        # Reproduce the frozen transcript with the exact SFX module that
+        # produced it. Fresh certificates still compile the live module.
+        archived = (HERE/'evidence').resolve()
+        source = archived if check_only and work == archived else ROOT
+        for root,name,out in [(source,'proofs/SFX.lean','proofs/SFX.olean'),
                               (HERE,'Dequant.lean','Dequant.olean'),
                               (work,'Samples.lean',None),
                               (work,'Calgary.lean',None)]:
