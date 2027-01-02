@@ -119,3 +119,80 @@ The two winning readers and the canonical control reproduced the complete
 249.227 seconds (canonical resets), and 325.119 seconds (continuous canonical).
 The sum of ten concurrent encoder durations was 2721.150 seconds. These
 are process wall durations, not CPU time or end-to-end latency.
+
+## Probability schedules
+
+Append `--probability-order` to either neural-order command above to price
+12 schedules and 36 builds. Without it the original 10 schedules remain.
+Replay uses the report's probability flag to regenerate the same menu.
+
+* Probability sorts by the fraction of set bits in Q16 with stable ties.
+  From zero this minimizes absolute tick travel (ProbabilityOrder.sortedOptimal).
+* Conditional uses byte histograms from at most 4096 bytes on each side
+  of a boundary. Under Laplace smoothing each destination byte costs
+  ceil(log2((256 + tail length)/(1 + tail count))). A cold start costs
+  eight bits per byte. Internal resets add eight proxy bits. Both choices
+  leave the same last document, so the cheaper edge suffices. A cached
+  subset search minimizes this proxy in O(n² 2^n) time and O(n 2^n) space.
+
+ProbabilityOrder.lean proves the generic recurrence, state sufficiency and
+conditional regret bounds. The Python cache is tested against brute force,
+not formally refined to Lean. No uniform neural error bound is assumed.
+No proxy score prunes a measured schedule. NeuralOrder checks the minimum
+over the submitted builds including reader, schedule and stream. Neither
+the search code nor its probability tables are shipped in the decoder.
+Run python -m unittest research.shortest_x86.capacity.test_probability_order
+from the repository root with Lean on PATH.
+
+## Full Calgary probability benchmark
+
+Measured at `599f5da72d5d499cab84b43c359077b0f066a5a7` with GCC 14.2.0 on Linux
+x86-64 and Lean 4.19.0. Use the 14-input command above with
+`--probability-order --jobs 3` (replace the original job count).
+The [ledger](probability-order.json) includes hashes and all 36 sizes.
+Each row uses the smallest static ELF from the default, -fno-tree-ter
+and -fno-inline builds. Reader includes the ELF, framing, order and reset
+metadata and all non-stream bytes. No external dictionary or weights.
+This is the raw 32 by 32 experimental reader, separate from the specialized
+Calgary champion.
+
+| Schedule | Stream | Reader | Total | Above minimum | Replay seconds |
+|---|---:|---:|---:|---:|---:|
+| canonical | 1004564 | 2136 | 1006700 | 124843 | 433.409 |
+| reverse | 948752 | 2232 | 950984 | 69127 | — |
+| ordered | 950915 | 2232 | 953147 | 71290 | — |
+| short | 951799 | 2296 | 954095 | 72238 | — |
+| fresh | 879401 | 2456 | 881857 | 0 | 399.25 |
+| independent | 879401 | 2456 | 881857 | 0 | 516.601 |
+| transfer0 | 940728 | 2456 | 943184 | 61327 | — |
+| transfer128 | 943414 | 2456 | 945870 | 64013 | — |
+| content | 942632 | 2424 | 945056 | 63199 | — |
+| segments | 933901 | 2648 | 936549 | 54692 | — |
+| probability | 936546 | 2200 | 938746 | 56889 | 274.872 |
+| conditional | 938851 | 2456 | 941307 | 59450 | 467.959 |
+
+Fresh and independent tie. The first minimum is fresh. All ten original
+schedules matched their prior three build sizes and winning ELF hashes.
+Bit-density sorting saves 67,954 bytes over canonical. The conditional
+proxy requested no internal resets. Neither new proposal improved the
+incumbent. Lean checked the minimum over the submitted 36 measured prices
+and exact span coverage. The hashes, builds and execution results are
+empirical. There is no claim of optimality over other orders or models.
+
+The harness called proposals, measure, check and verify_report, retaining
+each selected ELF locally. It separately replayed the five indicated
+images in empty directories with empty environments and closed input.
+Each matched the entire 3,141,682-byte frame including 60 header bytes
+and 3,141,622 payload bytes in the original order. All 14 input hashes
+matched. The ledger test checks the numeric certificate without the files.
+To regenerate proposals from the originals, call verify_report with the
+ordered byte strings and parsed ledger.
+
+Three measurement workers under shared load, plus a concurrent independent
+replay. Wall time 2213.745 s from proposal generation through the last replay,
+including 72.323 s for initial proposals. Aggregate CPU 2298.66 s
+including compilation, verification and five replays. Excludes input
+acquisition, separate tests and CI. Summed encoder wall time
+3466.618 s overlaps across workers. Largest child
+in the main run 395588 KiB RSS, distinct from the ELF writable segment
+(142,606,386 bytes for every schedule).

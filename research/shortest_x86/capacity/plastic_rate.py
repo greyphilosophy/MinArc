@@ -6,7 +6,9 @@ from . import discovery as d
 from . import dual
 
 
-def grid(fractional=False):
+def grid(fractional=False,quadratic=False):
+    if quadratic:
+        return grid(True)+[[mode,256,k,47] for mode in (4,5) for k in (1,2)]
     if fractional:
         return grid()+[[3,256,k,47] for k in (1,2,3)]+[[3,2048,2,47]]
     return [[0,0,0,47]]+[[mode,period,floor,47] for mode in (1,2)
@@ -14,15 +16,15 @@ def grid(fractional=False):
 
 
 def build(data,p):
-    if p not in grid(True):
+    if p not in grid(quadratic=True):
         raise ValueError('out of grid')
     blob,r=dual.build_plan(data,str(p),(1,64,30),verify=True,rate64=1,differ=12,
                            guide=(8,1),phase=(64,3.75,32768),banks=2,plastic=tuple(p[:3]))
     return blob,dict(r,plan=p,sizes=[r['builds'][k] for k in d.OPTIONS])
 
 
-def proof(rows,fractional=False):
-    if [r['plan'] for r in rows]!=grid(fractional):
+def proof(rows,fractional=False,quadratic=False):
+    if [r['plan'] for r in rows]!=grid(fractional,quadratic):
         raise ValueError('incomplete or reordered policies')
     for r in rows:
         mode,period,floor,mask=r['plan']
@@ -30,7 +32,19 @@ def proof(rows,fractional=False):
                 min(r['sizes'])!=r['total'] or r['total']!=r['reader']+r['stream'] or
                 r['decode'] is None or r['switch']!=rows[0]['switch']):
             raise ValueError('inconsistent measurement')
-        if mode==3:
+        if mode>=4:
+            activity=r['quadratic_activity']
+            if len(activity)!=72 or any(activity[mask]):
+                raise ValueError('invalid quadratic slots')
+            if any(len(a)!=4 or min(a)<0 for a in activity):
+                raise ValueError('invalid rate counts')
+            stats=r['comparison']
+            n=sum(map(sum,activity))
+            if (stats['blocks']!=n or not 0<=stats['convex']<=n
+                    or not (1-floor/4)*n<=stats['rate_sum']<=(1+floor/4)*n
+                    or sum(a[3] for a in activity)>stats['convex']):
+                raise ValueError('invalid quadratic summary')
+        elif mode==3:
             activity=r['fractional_activity']
             if len(activity)!=72 or any(activity[mask]):
                 raise ValueError('invalid fractional slots')
@@ -52,25 +66,28 @@ def proof(rows,fractional=False):
     i=min(range(len(rows)),key=lambda j:rows[j]['total'])
     source=Path(__file__).with_name('PlasticRate.lean').read_text().removeprefix('import Std')
     expected='MinArc.PlasticRate.grid'
-    if fractional:
+    if fractional or quadratic:
         expected+=' ++ MinArc.PlasticRate.Fractional.plans'
+    if quadratic:
+        source+='\n'+Path(__file__).with_name('QuadraticRate.lean').read_text().removeprefix('import Std')
+        expected+=' ++ MinArc.QuadraticRate.plans'
     return source+d.certificate(rows,i,adaptive=True)+f"""
 theorem plasticCoverage : Measured.plans = {expected} := by decide
 """
 
 
-def finish(data,rows,fractional=False):
-    d.lean(proof(rows,fractional))
+def finish(data,rows,fractional=False,quadratic=False):
+    d.lean(proof(rows,fractional,quadratic))
     idx=min(range(len(rows)),key=lambda j:rows[j]['total'])
     return dict(input_sha256=dual.sfx.sha(data),length=len(data),rows=rows,selected=idx)
 
 
-def search(data,jobs=1,fractional=False):
+def search(data,jobs=1,fractional=False,quadratic=False):
     if not 4<=len(data)<=1<<26:
         raise ValueError('invalid input length')
     with ThreadPoolExecutor(jobs) as pool:
-        entries=list(pool.map(lambda p:build(data,p),grid(fractional)))
-    report=finish(data,[r for _,r in entries],fractional)
+        entries=list(pool.map(lambda p:build(data,p),grid(fractional,quadratic)))
+    report=finish(data,[r for _,r in entries],fractional,quadratic)
     return entries[report['selected']][0],report
 
 
@@ -81,8 +98,9 @@ if __name__=='__main__':
     parser.add_argument('--jobs',type=int,default=1)
     parser.add_argument('--output',type=Path)
     parser.add_argument('--fractional',action='store_true')
+    parser.add_argument('--quadratic',action='store_true')
     args=parser.parse_args()
-    blob,report=search(args.source.read_bytes(),args.jobs,args.fractional)
+    blob,report=search(args.source.read_bytes(),args.jobs,args.fractional,args.quadratic)
     if args.output:
         dual.standalone.write(args.output,blob)
     print(json.dumps(report,indent=2))

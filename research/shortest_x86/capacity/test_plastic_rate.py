@@ -58,3 +58,60 @@ class Tests(unittest.TestCase):
         self.assertEqual(r['fractional_activity'][47],[0]*4)
         with self.assertRaises(ValueError):
             pr.build(data,[3,256,4,47])
+
+    def test_quadratic_controller(self):
+        import subprocess
+        import tempfile
+        src=r"""
+#include <cassert>
+using U=unsigned;
+constexpr int MODE=1,K=64,BANKS=2,W=30,RATE64=1,OMIT_SLOT=47,available=72;
+#define TRAIN 4
+#define PERIOD 256
+#define FLOOR_RATE 2
+float logistic(float x){return x;}
+#include "plastic_rate.h"
+int main(){
+    auto &s=rates[0];
+    auto check=[&](float l,float m,float r,float expected){
+        s.score[0]=l; s.score[1]=m; s.score[2]=r;
+        float old=s.rate;
+        for(int i=1;i<PERIOD;i++)s.finish();
+        assert(s.rate==old);
+        s.finish();
+        assert(s.rate==expected && !s.visits);
+        for(float v:s.score)assert(v==0);
+    };
+    check(1,1,1,1);
+    check(0,2,0,.5f);
+    check(2,1,0,1.5f);
+    check(0,3,8,.5f);
+    check(8,3,0,1.5f);
+    check(4,1,0,1.5f);
+    check(3,0,1,1.125f);
+    check(1,0,3,.875f);
+}
+"""
+        with tempfile.TemporaryDirectory() as t:
+            exe=Path(t)/'rates'
+            subprocess.run(['g++','-std=c++17','-I',str(Path(__file__).parent),
+                            '-x','c++','-','-o',exe],input=src,text=True,check=True)
+            subprocess.run([exe],check=True)
+
+    def test_quadratic_grid(self):
+        root=Path(__file__).parent
+        result=json.loads((root/'quadratic-book1.json').read_text())
+        rows=[]
+        for name in ('plastic-rate-book1.json','fractional-book1.json'):
+            base=json.loads((root/name).read_text())
+            self.assertEqual(result['input_sha256'],base['input_sha256'])
+            rows.extend(base['rows'])
+        rows.extend(result['rows'])
+        self.assertEqual(len(rows),17)
+        self.assertEqual(result['selected'],min(range(len(rows)),key=lambda i:rows[i]['total']))
+        pr.d.lean(pr.proof(rows,quadratic=True))
+        with self.assertRaises(ValueError):
+            pr.proof(rows[:-1],quadratic=True)
+        rows[-1]['comparison']['blocks']+=1
+        with self.assertRaises(ValueError):
+            pr.proof(rows,quadratic=True)
